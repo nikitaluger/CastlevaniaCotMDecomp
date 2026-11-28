@@ -46,14 +46,14 @@ void sub_080BA9EC(u8 *self)
   {
     setFacingDirection((s32) r5, *((s32 *) (ptr + 0x08)));
   }
-  r5 += 0x35;
   {
     s32 r4_arm;
     s32 t = (*((s32 *) (r9 + 0x4C))) & 1;
     r2 = (s32) D_08102EEC;
     r0 = r2 + (t << 3);
-    r0 = *((s32 *) r0);
+    r5 += 0x35;
     r4_arm = (s8) r5[0];
+    r0 = *((s32 *) r0);
     r3 = r0;
     r3 = r3 * r4_arm;
     r0 = *((s32 *) (ptr + 0x08));
@@ -140,8 +140,8 @@ void sub_080BA9EC(u8 *self)
   r6 = r6 & r2;
   sp8 = r6;
   r3 = sp10;
-  r0 = r1 - r3;
   r1 = sp4;
+  r0 = r1 - r3;
   r1 = r5;
   r0 = getAngleFromDelta(r0, r1);
   __repair_r4_2 = __repair_r4_2 - r0;
@@ -170,4 +170,3 @@ void sub_080BA9EC(u8 *self)
     }
   }
 }
-

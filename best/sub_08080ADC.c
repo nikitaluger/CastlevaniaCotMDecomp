@@ -53,6 +53,7 @@ void sub_08080ADC(u8 *arg0) {
     struct R4 *r4;
     u8 *base68;
     u8 *__base_D_080E596C;
+    u8 *p18;
 
     __base_D_080E596C = D_080E596C;
 
@@ -105,13 +106,15 @@ void sub_08080ADC(u8 *arg0) {
     }
     {
         u8 *b;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *(u32 *)0x08671BB0);
+        u32 *slot = (u32 *)0x08671BB0;
+        p18 = arg0 + 0x18;
+        sub_080C31E4(p18, arg0 + 0x22, *slot);
         b = (u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0);
         *(u8 *)(b + 0x19) = *(u8 *)(b + 0x19) + 1;
     }
     {
         s32 i = (s32)(s16)(*(s16 *)(arg0 + 0x22)) * 2;
-        u8 *b = arg0 + 0x18 + i;
+        u8 *b = p18 + i;
         u8 byte = *b;
         s32 funcptr = *(s32 *)((u32)(byte * 4) + *(u32 *)(arg0 + 0x14));
         sub_080C31E0((s32)arg0, funcptr);

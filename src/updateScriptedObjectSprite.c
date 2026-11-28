@@ -16,7 +16,7 @@ void sub_080C31E8(void *, void *, u32, u32);
  * animation state, handles a flip request, advances the step script and
  * dispatches the sprite's current step handler.
  */
-void sub_0802DA54(void *obj) {
+void updateScriptedObjectSprite(void *obj) {
     void *sprite;
     void *owner;
     void *ownerWork;

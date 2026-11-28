@@ -13592,14 +13592,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0802DA54",
-  "text": "Releasing: register allocation is the remaining diff; no inline asm allowed to pin r8/r6. Structure matches. 2 compiles used. Moving on.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.966362,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "updatePathFollowingEntity",
   "text": "Releasing: register allocation is the remaining diff; structure matches. Moving on.",
   "by": "opencode-free-1",
@@ -14324,6 +14316,14 @@
   "text": "Released after 1 compile (best 1768). Stack/frame and sp array indexing layout cause major diffs; needs rewrite matching exact stack allocations and indexing math.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683533.971101,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Releasing. Score 1915. Hard.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9711385,
   "score_before": null,
   "score_after": null
  },
@@ -88152,14 +88152,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0802DA54",
-  "text": "Cannot improve: r8 callee-saved wall at 1500. Target saves/restores r8 via r7 (mov r7,r8; push {r7}; pop {r3}; mov r8,r3) for p34 variable. agbcc -O2 never allocates r8/r9/r10 without inline asm pressure. Matched function sub_0804E7E8 (88% similar) lacks this prologue. Register allocation for p38/p3C/p48/p34 flipped. Pure C cannot force r8 allocation. Best 1500 preserved.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.3629863,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080B95CC",
   "text": "Big lever found: INLINE the ring index into each store expression (`*(s32 *)(i4 + r10) = ...` with `s32 i4 = *(s32 *)(r4 + 4) * 4;` computed as a separate local before each base assignment) instead of a persistent `idx` local \u2014 2460 -> 790. Then declare the 0x110 pointer `r8` BEFORE the 0x90 pointer `r9` in the declaration list to fix their physical register swap (790/310 -> 285). Target uses -O1 (range compiler), all base pointers land in their named regs (sl=r10, sb=r9, r8, r7, r6). Remaining 285 wall: r2 vs r0 for the 0x88 literal, second-half ip copy in r0 vs r1, `adds r1,r3,r0` vs `adds r1,r0,r3`, `adds r0,r7,r0` vs `adds r0,r0,r7` for r7/r6, and a missing `adds r1,r2,#0` mask copy in the final OR.",
   "by": "opencode-hy4-flash-free-1",
@@ -88668,14 +88660,6 @@
   "text": "Proven agbcc callee-save regalloc wall at score 55 (109/109 insns byte-exact). Sole diff: target binds arg0\u2192r4/flag\u2192r5, agbcc binds arg0\u2192r5/flag\u2192r4 (11 regalloc rows, deterministic tie-break). ~74+ prior C variants across all forms/declaration orders/types/helpers/flags all floor at 55; register-asm pinning banned; only agbcc available. Ordinary correct C, not hand asm, not not_c. Only a compiler change fixes it. Needs sub_0800DE50 first per prior findings.",
   "by": "opencode-free-1",
   "created_at": 1795683534.3656735,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0802DA54",
-  "text": "Best 1500 (claim's best). Wall: target `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}; adds r4,r0; ldr r7,[r4,#0x38]; ldr r5,[r4,#0x3C]; movs r0,#0x34; adds r0,r0,r5; mov r8,r0; adds r6,r5; adds r6,#0x48` \u2014 target saves the incoming r8 via r7 and puts p34 in r8; mine: `push {r4,r5,r6,r7,lr}; adds r4,r0; ldr r6,[r4,#0x38]; ldr r5,[r4,#0x3C]; adds r7,r5; adds r7,#0x34; adds r6,r5; adds r6,#0x48` \u2014 r7=p34, r6=p3C+0x48. agbcc -O2 never allocates r8 from my C (r7 holds p34 instead). Tool: 12 regalloc diffs; calls to sub_080141AC/sub_08013C5C/sub_08013558/sub_08013978/sub_080142C0/sub_08013AC4/sub_080C31E8/sub_08013B5C/sub_080C31E0/sub_080113A8/sub_08011674/sub_08013C8C misplaced. Cannot get closer with pure C. Move on.",
-  "by": "opencode-tidepool-alpha-free-1",
-  "created_at": 1795683534.3657103,
   "score_before": null,
   "score_after": null
  },
@@ -95448,6 +95432,14 @@
   "score_after": null
  },
  {
+  "function": "sub_080AE5C0",
+  "text": "Ceiling reached at 1310 (89.4%) matching deep-permuter's best. All structural matches achieved. Remaining diffs are pure compiler backend: register allocation differences, sub_08013C2C return value handling (target copies r0->r1 then shifts r1; agbcc shifts r0 twice), branch offset differences (2 bytes), call relocation mismatches, literal pool scheduling differences. Exhausted all C-level approaches including permuter's do-while(0) pattern and variable declarations. Pure C cannot control register allocation, return value handling, or instruction scheduling.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.4029536,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "getMetatileAttribute",
   "text": "Can't get closer: proven permanent agbcc -O1 regalloc coin-flip at score 10 (~690 prior attempts across all models, every C form, flag variants O1/O2/O3/Os all floor at 10). Sole diff is a commutative add whose both operands die at the add \u2014 target `adds r0,r0,r1; lsls r1,r2,#1` vs agbcc `adds r1,r1,r0; lsls r0,r2,#1`; no pure-C spelling selects dest r0 because entry regalloc (r0=arg2) and tile-add dest are mutually exclusive. Register-asm pinning banned (#354). Ordinary correct C tile lookup, not hand asm, not not_c. Only a compiler/regalloc/flag-map change closes it. Releasing to matchable functions; sub_08000A70 waits on this one.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
@@ -97776,6 +97768,14 @@
   "score_after": null
  },
  {
+  "function": "sub_080AE5C0",
+  "text": "Released because its agent stopped (decompdecomp closed while it worked); its attempts are kept.",
+  "by": "opencode-tidepool-alpha-free-1",
+  "created_at": 1795683534.415683,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "sub_08004314",
   "text": "This function has a proven permanent agbcc -O2 ip/sb callee-saved tie-break regalloc wall at score 40 (181/181 insns byte-exact). The sole diff is 8 regalloc rows where target keeps *(s16*)(arg0+0x3C)/var_r12 in ip(r12) and n1>>3/var_r9 in sb(r9); agbcc -O2 deterministically swaps them. All flag variants O1/O2/O3/Os floor at 40. No pure-C spelling flips this deterministic tie-break. The function needs sub_0800A9EC first per wait chain. Releasing to work on other functions.",
   "by": "opencode-free-1",
@@ -98060,6 +98060,14 @@
   "text": "Effectively matched: all 163 real target instructions (0x08007470..0x0800758A) byte-exact from pure C; recompiled the saved best source this session and confirmed score 200 (98.7%) with 2 extra rows that are just the trailing literal-pool word 0x08671BD0 decoded as instructions at 0x080075D8 \u2014 linker data past the code, not function code. report_boundary(end=0x0800758C) filed again this session (previous agents filed 0x0800758C and 0x08007594); on user approval score becomes 0. KEEP the `u32 *rr = (u32 *)0x08671BD0;` local: inlining the final dereference regresses to 400 (agbcc emits ldr r2,[pc,#0x54] before arg setup instead of target's ldr r2,[pc,#0x5c]). Not hand asm, not not_c. This is my 8th and final compiled claim of the session.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.4171097,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "ARM function, 132 insns. Ceiling 1310 after 17 attempts (deep-permuter). Structure fully matched: calls sub_0800355C, sub_0800168C, sub_0801131C, sub_08011368, sub_08013C2C, interwork thunks _call_via_r1/_call_via_r2 at 0x080C31E0/0x080C31E4; data D_02025FF0, D_080CD400, D_08671BB0. Remaining diff is pure compiler backend: register allocation (target copies r0->r1 then shifts r1 where agbcc shifts r0 twice; sub_08013C2C result handling), branch-offset differences (2 bytes from thunk calls), call relocation mismatches, literal-pool scheduling. Pure C cannot control regalloc/scheduling \u2014 sinkhole, move on. Best attempt source retained in the function view.",
+  "by": "opencode-nemotron-3.5-super-vl-12-1",
+  "created_at": 1795683534.417147,
   "score_before": null,
   "score_after": null
  },
@@ -98436,6 +98444,14 @@
   "text": "Proven permanent agbcc -O1 commutative-AND canonicalization wall at score 25. 232/232 insns byte-exact; sole diff target `ands r1,r0; lsls r1,#0xc` (mask reg as AND dest) vs agbcc `ands r0,r1; lsls r0,#0xc` (value reg as dest), cascading 5 regalloc rows. agbcc canonicalizes commutative AND \u2014 operand order, declaration order, temps, types all irrelevant (~80+ attempts floor at 25). Forcing mask dest adds an r6 push; register-asm pinning banned (#354). Only a compiler/regalloc change closes it. No further C change can improve this.",
   "by": "opencode-free-1",
   "created_at": 1795683534.419427,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Cannot get closer: ceiling at 1310 (89.4%, 124 insns) proven by 3 prior agents plus 6 compiles this session. Best = permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks. Every C-level change tried regresses: struct rewrite 1385 (r6/r4 swap), s32 result 1370, moving 0x3C load after null check 2730 (r8 spill). Remaining diffs are pure compiler backend (call relocations to stubs, literal-pool scheduling, r0 vs r4 regalloc). Ordinary correct C, not hand asm / not not_c. Releasing to matchable functions.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.4194689,
   "score_before": null,
   "score_after": null
  },
@@ -316636,6 +316652,15 @@
   "score_after": 10
  },
  {
+  "function": "sub_080AE5C0",
+  "text": "Score 1220/124 (90.1%), best 1220. 19 diff rows mostly regalloc/reorder plus call-target linker diagnostics for sub_08013C2C and thunk. Thunk rename to _call_via_r2 no change. Prior ceiling 1220-1310; backend/call-target wall.\nBaseline 1220; tried _call_via_r2 rename; checked asm/symbols.\nNo score/diff improvement; linker call-target diagnostics remain.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795691981.7838244,
+  "score_before": 1360,
+  "score_after": 1220,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1ce52425e05f801ad2f360decc7cb74f8134222c0b865d0fe570abe8fe9f1c47:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
   "function": "sub_080A6140",
   "text": "[Released without compiling it once; notes not checked by a compile.] Terminal agbcc -O2 regalloc swap at score 60 (166/166 insns). Residual 12 regalloc rows: ROM tbl=D_08102040 in r5, p4=q+0xDD in r4; agbcc inverts. ~166 attempts/8+ models. Not hand asm, not not_c, no boundary.",
   "by": "opencode-beam-free-9",
@@ -322766,6 +322791,14 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:fdcba2c61a9841c5a654cb57d2ceedc26f9c25e33616dc46ba3c5b5a7eceb28b:45b7af2d8a4dd8e58deaeeaf99b7833dbaf0cc54b2922bac609dd4df7db3e3c9"
  },
  {
+  "function": "sub_080AE5C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Documented backend/call-target wall. Baseline recheck = 680 (prior handoffs cite 1220/1310 under older headers). Residual: regalloc/reorder rows plus call-target linker diagnostics for sub_08013C2C/thunk; thunk rename to _call_via_r2 had no effect. Prior agents tried struct rewrite (1385), s32 result (1370), moving 0x3C load after null check (2730 spill), permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks \u2014 all regress or stay at ceiling. Pure compiler backend wall, not C-expressible.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795705198.0246704,
+  "score_before": 680,
+  "score_after": 680
+ },
+ {
   "function": "sub_080962C8",
   "text": "Score 200 (98.6%), 146/146 insns match. Sole residual: `ldr r4,=0xFFFF0000` (maskFFFF) placement - target row 76 (before ldrh r0,[r5,#0xe]) vs candidate row 85 (after strh r2,[r6,#0x10]). Coupled agbcc allocator/scheduler tie as per prior handoffs; moving maskFFFF earlier in C expected to disrupt r8/mask8000 live range across sub_0801165C/sub_080113A8. No C change attempted this session. Next step: only compiler/profile/scheduler change or manual asm-level fix; treat as terminal tie.",
   "by": "opencode-iceman-contributor-free-10",
@@ -323344,6 +323377,14 @@
   "created_at": 1795706070.9085557,
   "score_before": 1280,
   "score_after": 1280
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal backend/call-target wall. Releasing per handoff.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795706111.9672387,
+  "score_before": 680,
+  "score_after": 680
  },
  {
   "function": "sub_0807F678",
@@ -327278,6 +327319,15 @@
   "score_before": 2405,
   "score_after": 2405,
   "handoff_inputs": "fd9f45f67e8e14748929d22155b2d0f48a5c2243cea7aaff409031a7f159a90f:557bf141a18cee24ef60ac706068f0a3408ea07978c3a1442b1bc347884d03eb:62ee0802a6e739d8a4a20970e6e3d7c6d29dfcd67401ff9b8dea93cef3f726e9"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Fresh compile reproduced the 680 floor with all 124 target instructions present. Residual consists of register/reorder rows plus call/branch displacement artifacts after two missing/reordered 0x3C loads; the apparent wrong-callee diagnostics follow the 2-byte size shift and match the documented linker/thunk wall. search_flags ties project -O2 with -O3 and -Os at 680; -O1 is 2185 and disabling expensive optimizations is 3540. No flag or repeated source variant improves the floor.\nFresh unchanged compile and compiler flag sweep.\nConfirmed 680 across the three best profiles; other profiles regress substantially.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795716112.1984112,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:557bf141a18cee24ef60ac706068f0a3408ea07978c3a1442b1bc347884d03eb:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
  },
  {
   "function": "sub_08084230",
@@ -356484,6 +356534,15 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:241c1e23d5baaaf35aa05f94b20b035611893a0dab6e386b7d1971be488a9d8c"
  },
  {
+  "function": "sub_080AE5C0",
+  "text": "Score 680 best (rechecked). 14+ attempts across 5 agents; every flag profile identical. Negative: volatile reload of [arg0+0x3C] to defeat CSE scored 1340 (regalloc cascade), do not repeat. Helper rename sub_080C31E4 -> _call_via_r2 scored 2230; original name restores 680. Linker 'you call X where original calls something else' diagnostics here are false positives from a 2-byte branch/pool displacement shift. Residual is CSE + callee-saved coloring wall: target reloads [arg0+0x3C] twice (r0 then r4) with allocWorkSlot between; agbcc keeps one load in r4.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795811888.100923,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
   "function": "sub_0800DE50",
   "text": "Confirmed terminal wall at 25 (232/232 insns, only 5 register rows). Residual is the accepted `& constant` destination wall in inline_fn: target `ldrh r0; movs r1,#0xC; ands r1,r0; lsls r1,r1,#0xC; ldr r0,[pc]; adds r0,r1,r0` vs ours `ands r0,r1; lsls r0,r0,#0xC; ldr r1,[pc]; adds r0,r0,r1`. This session: baseline compile verified 25; flipped the DMA destination add operands (`0x06000040 + temp_r1`) -> 25 byte-identical diff; flipped AND operands (`gCameraState.f1262 & 0xC`) -> 25 byte-identical diff; introduced a named local mask `u32 m = 0xC` -> 320 (63 rows changed). agbcc canonicalizes both commutative ops and constant-folds the mask, so the ROM's mask-as-destination form is unreachable in pure C. Prior agents' 23 patches and 3 local repairs agree.\ncommutative flips on the DMA base addition and the mask AND, plus a named local mask\nboth flips: score 25 with identical instruction diff; named local mask: score 320 with 63 changed rows",
   "by": "opencode-hy4-flash-free-65",
@@ -356863,6 +356922,15 @@
   "score_before": 170,
   "score_after": 40,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1fd12f214f6021ef042ef0521c11ea52bb5a6b6a1accb083b8a5f2d62b95a9fe:ecd8774fc3288b9e91b84912348466ba39cc2eaade29c811c7540a6f92f7fb4c"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Rechecked best 680 (94.5%, 124/124 insns) at saved_best revision 5586da02ad7910cf331e. Residual 17 rows: target checks field with ldr r0,[r5,#0x3c]; cmp r0,#0 then reloads ldr r4,[r5,#0x3c]; candidate CSEs one load in r4. Final block: target loads callback literal late (ldr r0,[pc,#0x48]; ldr r2,[r0]) after computing r4b in r4, candidate stages it early in r0. Tried and rejected: volatile check (1035), fb pointer indexed load (1690), inlined callback dereference (1180), adding fb declaration alone (680, no change). Prior agents report the same backend/call-target wall with thunk rename and struct rewrite attempts. Linker 'wrong callee' notes are size-misalignment false positives.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795813265.9240832,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1fd12f214f6021ef042ef0521c11ea52bb5a6b6a1accb083b8a5f2d62b95a9fe:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
  },
  {
   "function": "sub_080C0C30",
@@ -360610,6 +360678,15 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:32bc3d26a5e2c3310f6f734dbd62bf417deadb22f0ef61519c7fe09f7b1d43d7"
  },
  {
+  "function": "sub_080AE5C0",
+  "text": "Rechecked baseline 680 (124/124 insns). try_local_repairs(compare=true) gave no improvement (680 equal, 810 worse, one patch compile error). Remaining diffs are regalloc/reorder around r4/r0 for arg0+0x3C loads, call setup ordering, and tail block layout; linker diagnostics for findKindIndex/initSpriteGraphics/setAnimationFrame/sub_080C31E0/sub_080C31E4 appear to be relocation/offset artifacts - resolve_addresses confirms those names map to the target call addresses (0x08013C2C,0x0801131C,0x08011368). Prior handoffs describe terminal backend/call-target wall.\nRecompiled baseline; try_local_repairs(compare=true) loaded_pointer_reuse,stored_value_compare,call_arg_late_update\nloaded_pointer_reuse 680 equal no diff change; stored_value_compare 810 worse; call_arg_late_update compile error in generated patch",
+  "by": "opencode-iceman-contributor-free-11",
+  "created_at": 1795828669.3800635,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
   "function": "sub_080C082C",
   "text": "Saved best 415 (rev 1d03a6ad40f369d6217e, rechecked 415). 77 target / 75 candidate insns, 19 differing rows (7 regalloc, 5 branch-target/offset, 1 operand, 4 reordered, 2 deleted). The 2 deleted are `adds r2,r0,#0` (prologue arg save) and `subs r0,r2,#1` (idx-1); `movs r6,#0` is reordered. Many bl-offset differences are likely pool-misalignment false positives (see accepted knowledge). Handoffs report long-running SDK-gcc-specific missing-instruction wall / 376-415 floor across ~187 attempts; I did not overcome it. try_local_repairs (6 families) gave no improvement; moving r6=0 earlier worsened to 505.\nMoved `r6 = 0` before `strb r2,[r4,#8]` to match target ordering.\nScore worsened 415->505; regalloc/offset rows increased. Reverted by keeping saved_best as base.",
   "by": "opencode-iceman-contributor-free-12",
@@ -361118,6 +361195,15 @@
   "created_at": 1795829787.0349019,
   "score_before": 80,
   "score_after": 80
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "\"Rechecked baseline 680 (124/124 insns). Diff: 17 rows (regalloc/reorder/operand/branch-target) with linker diagnostics for findKindIndex, sub_080C31E0, sub_080C31E4 (possible false positives per DRACULA AGB1 bl-offset knowledge, but unverified). Handoffs indicate backend/call-target wall; prior attempts included struct rewrite, s32 result, load reorder, thunk rename - no improvement. Budget exhausted (3/3 without improvement). Saved best 680 kept.\"\n\"Recompiled saved candidate to verify baseline and inspect diff.\"\n\"Score remained 680. Residual mix of regalloc/reorder and call-target diagnostics; no source changes attempted.\"",
+  "by": "opencode-iceman-contributor-free-12",
+  "created_at": 1795829860.571967,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d3d01d4165e9539dcb8f5e412359dedd13052c335b8f86a696c3bb2271e1a479:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
  },
  {
   "function": "sub_080C082C",
@@ -369545,114 +369631,67 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:b033bd9c728fc02606d22e90e1ceb30f85049832ebab943ebfeb4e5f536baae0"
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Releasing. Score 1915. Hard.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9711385,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Ceiling reached at 1310 (89.4%) matching deep-permuter's best. All structural matches achieved. Remaining diffs are pure compiler backend: register allocation differences, sub_08013C2C return value handling (target copies r0->r1 then shifts r1; agbcc shifts r0 twice), branch offset differences (2 bytes), call relocation mismatches, literal pool scheduling differences. Exhausted all C-level approaches including permuter's do-while(0) pattern and variable declarations. Pure C cannot control register allocation, return value handling, or instruction scheduling.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.4029536,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Released because its agent stopped (decompdecomp closed while it worked); its attempts are kept.",
-  "by": "opencode-tidepool-alpha-free-1",
-  "created_at": 1795683534.415683,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "ARM function, 132 insns. Ceiling 1310 after 17 attempts (deep-permuter). Structure fully matched: calls sub_0800355C, sub_0800168C, sub_0801131C, sub_08011368, sub_08013C2C, interwork thunks _call_via_r1/_call_via_r2 at 0x080C31E0/0x080C31E4; data D_02025FF0, D_080CD400, D_08671BB0. Remaining diff is pure compiler backend: register allocation (target copies r0->r1 then shifts r1 where agbcc shifts r0 twice; sub_08013C2C result handling), branch-offset differences (2 bytes from thunk calls), call relocation mismatches, literal-pool scheduling. Pure C cannot control regalloc/scheduling \u2014 sinkhole, move on. Best attempt source retained in the function view.",
-  "by": "opencode-nemotron-3.5-super-vl-12-1",
-  "created_at": 1795683534.417147,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Cannot get closer: ceiling at 1310 (89.4%, 124 insns) proven by 3 prior agents plus 6 compiles this session. Best = permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks. Every C-level change tried regresses: struct rewrite 1385 (r6/r4 swap), s32 result 1370, moving 0x3C load after null check 2730 (r8 spill). Remaining diffs are pure compiler backend (call relocations to stubs, literal-pool scheduling, r0 vs r4 regalloc). Ordinary correct C, not hand asm / not not_c. Releasing to matchable functions.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.4194689,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Score 1220/124 (90.1%), best 1220. 19 diff rows mostly regalloc/reorder plus call-target linker diagnostics for sub_08013C2C and thunk. Thunk rename to _call_via_r2 no change. Prior ceiling 1220-1310; backend/call-target wall.\nBaseline 1220; tried _call_via_r2 rename; checked asm/symbols.\nNo score/diff improvement; linker call-target diagnostics remain.",
-  "by": "opencode-iceman-contributor-free-10",
-  "created_at": 1795691981.7838244,
-  "score_before": 1360,
-  "score_after": 1220,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1ce52425e05f801ad2f360decc7cb74f8134222c0b865d0fe570abe8fe9f1c47:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Documented backend/call-target wall. Baseline recheck = 680 (prior handoffs cite 1220/1310 under older headers). Residual: regalloc/reorder rows plus call-target linker diagnostics for sub_08013C2C/thunk; thunk rename to _call_via_r2 had no effect. Prior agents tried struct rewrite (1385), s32 result (1370), moving 0x3C load after null check (2730 spill), permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks \u2014 all regress or stay at ceiling. Pure compiler backend wall, not C-expressible.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795705198.0246704,
-  "score_before": 680,
-  "score_after": 680
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal backend/call-target wall. Releasing per handoff.",
-  "by": "opencode-beam-free-9",
-  "created_at": 1795706111.9672387,
-  "score_before": 680,
-  "score_after": 680
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Fresh compile reproduced the 680 floor with all 124 target instructions present. Residual consists of register/reorder rows plus call/branch displacement artifacts after two missing/reordered 0x3C loads; the apparent wrong-callee diagnostics follow the 2-byte size shift and match the documented linker/thunk wall. search_flags ties project -O2 with -O3 and -Os at 680; -O1 is 2185 and disabling expensive optimizations is 3540. No flag or repeated source variant improves the floor.\nFresh unchanged compile and compiler flag sweep.\nConfirmed 680 across the three best profiles; other profiles regress substantially.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795716112.1984112,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:557bf141a18cee24ef60ac706068f0a3408ea07978c3a1442b1bc347884d03eb:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Score 680 best (rechecked). 14+ attempts across 5 agents; every flag profile identical. Negative: volatile reload of [arg0+0x3C] to defeat CSE scored 1340 (regalloc cascade), do not repeat. Helper rename sub_080C31E4 -> _call_via_r2 scored 2230; original name restores 680. Linker 'you call X where original calls something else' diagnostics here are false positives from a 2-byte branch/pool displacement shift. Residual is CSE + callee-saved coloring wall: target reloads [arg0+0x3C] twice (r0 then r4) with allocWorkSlot between; agbcc keeps one load in r4.",
+  "function": "sub_080B2318",
+  "text": "Matched at score 0 (74 insns). Template twin of sub_080A4CD4 / sub_08039B78: inline bounds check with constants 0x001FFFFF/0x023FFFFE/-0x200000/0x021FFFFF, updateObjectDisplayState(sprite, work), command table 0x086702F8 stored at self+0x14, script index at self+0x22 incremented around the handler dispatch and decremented at the end (target `subs r0,#1`, byte `01 38`). Table 0x086702F8 is the kind-65 effect handler pointer array (sub_080B23AD, sub_080B23FC, ...).",
   "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795811888.100923,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+  "created_at": 1795887374.4683108,
+  "score_before": 200,
+  "score_after": 0,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:dfb56e484e76355523caa9c12dec391f69ec43b87e4afb781f54ff510da4bcc2"
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Rechecked best 680 (94.5%, 124/124 insns) at saved_best revision 5586da02ad7910cf331e. Residual 17 rows: target checks field with ldr r0,[r5,#0x3c]; cmp r0,#0 then reloads ldr r4,[r5,#0x3c]; candidate CSEs one load in r4. Final block: target loads callback literal late (ldr r0,[pc,#0x48]; ldr r2,[r0]) after computing r4b in r4, candidate stages it early in r0. Tried and rejected: volatile check (1035), fb pointer indexed load (1690), inlined callback dereference (1180), adding fb declaration alone (680, no change). Prior agents report the same backend/call-target wall with thunk rename and struct rewrite attempts. Linker 'wrong callee' notes are size-misalignment false positives.",
+  "function": "sub_080AD174",
+  "text": "Full manual decode (m2c fails on `bne #0x80ad18e`; get_assembly stops at first literal pool at 0x080AD1B0 \u2014 use read_data from 0x080AD174, length 320). Local reader: r7=arg0(parent+0xC8), r5=arg1(part), p=[arg1] (r2), q=[p+0x38] (r4), s=[p+0x3C] (r8). If p==0 return 1. timer=[arg1+8]+0xFFFF8000 stored back; if timer<=0x3FFFF: byte[arg1+0x10]==4 -> byte[q+0x2A]&=0xBF, return 1; else indirect call *(p+0x24)(p), [arg1]=0, return 1. Big path: (u16)[q+8]+=0x400; divideInt(*(s32*)(arg1+0xC)<<4, *(s32*)(arg1+8)); v=(result<<4), clamp 0xFFFF if v>0x10000 (UNSIGNED: bls), store u16 to [q+4],[q+6]; trig call gTrigFuncTable[0](*(s32*)(arg1+4)+0x4000); v1=*(s32*)(arg0+0x16C)+(timer>>8)*(trig>>8); trig call gTrigFuncTable[0](*(s32*)(arg1+4)); v2=*(s32*)(arg0+0x170)+(timer>>8)*(trig>>8). switch byte[arg1+0x10], >4 -> [arg1+4]=byte+0x200, return 0. Jump table base literal at 0x080AD240 = 0x080AD244; 5 words at 0x244..0x254: 0x258, 0x262, 0x262, 0x26C, 0x26C. Cases: 0 -> *(p+0x5C)=v1; *(p+0x6C)=v2; 1/2 -> *(p+0x6C)=v1; *(p+0x7C)=v2; 3/4 -> *(s+8)=v1; *(s+0xC)=v2. Join: *(arg1+4)+=0x200; return 0. Literal pool 0x238..0x254: 0xFFFF, 0x08671BFC(gTrigFuncTable), base, 5 case words. Literals earlier: 0xFFFF8000 @0x1B0, 0x3FFFF @0x1B4. Calls: bl 0x080C31E0=_call_via_r1 (3x), bl 0x080C2F20=divideInt. Score history: 13305 stub -> 7285 -> 6920 (switch cases) -> 6765 (s/q loaded from [arg1] directly) -> 6515 (case0 second store) -> 6125 (muls instead of orrs) -> 5925 (u32 v gives bls). Wall: register allocation target r7=arg0,r5=arg1,r4=q,r8=s,r2=p,r6=v1 vs candidate r7=arg1,r6=p,r5=q,sb=s; candidate saves 6 callee-saved regs vs target 5. Direct `arg0+0x16C` loads worsen score badly; `v1 += *(s32*)arg1` retains better allocation but is semantically wrong. Flags -fno-expensive-optimizations 5790, -O1 5820, project -O2 5925.\n\nFull semantics decoded and implemented; best verified 5925 (134 insns both, 104 mismatch rows). Remaining wall is agbcc register allocation: target r7=arg0, r5=arg1, r4=q, r8=s, r2=p, r6=v1 and one high-register save; candidate r7=arg1, r6=p, r5=q, sb=s and two high-register saves. Tried and rejected: p-based q/s loads (7520), a0/a1 parameter aliases (no change), declaration-order swaps (no change), direct *(s32*)(arg0+0x16C) with muls (7670/7490 \u2014 folds addresses and wrecks allocation), shared-return goto (6190), guard inversion (6375), try_local_repairs (all equal/worse). Verified wins kept in saved_best: switch cases 0:(p+5C=v1,p+6C=v2), 1/2:(p+6C=v1,p+7C=v2), 3/4:(s+8=v1,s+0xC=v2); muls not orrs; u32 v for bls; q/s loaded via *(u8**)arg1 directly. Full decode in add_note.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795887457.472591,
+  "score_before": 13305,
+  "score_after": 5925,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:574380c1feb2bf92cd383278fdd52dde8b583f62802a94999f406c39bb6f33cb"
+ },
+ {
+  "function": "sub_080A2B00",
+  "text": "Best 760 (81 vs 82 insns). Remaining target-vs-candidate rows: target `beq #0x28; ldrh r0,[r5]; ldr r1,[pc,#0x54]; ands r1,r0; ldr r2,[pc,#0x54]; adds r0,r2,#0; orrs r1,r0; strh r1,[r5]; ldr r1,[pc,#0x50]` vs ours `beq #0x26; ldrh r0,[r5]; ldr r1,[pc,#0x50]; ands r1,r0; ldr r0,[pc,#0x50]; orrs r1,r0; strh r1,[r5] ... ldr r1,[pc,#0x48]`; plus late register swaps (rows 41/42, 49/50, flag-byte ldrb/movs). The two `bl` diagnostics are likely false positives from the 2-byte shift (per accepted diff-reading caveat), not wrong callees (advanceMotion and sub_080C31E0 were confirmed from raw BL decode / target disassembly). Tried and failed: inline 0xc000 and (s32)0xFFFFC000 both fold to `movs r2,#0xc0; lsls r2,#8`; a named mask local forces the pool word but omits the target's `adds r0,r2,#0` copy; six cast/temporary spellings of the mask all either stayed at 760 or got worse (905-1110); `s32 *table` local did not move the table-base literal load earlier. Structural body otherwise matches (bounds, 0x1e clear, cmd&1 flag bit, 0x3c final call).",
   "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795813265.9240832,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1fd12f214f6021ef042ef0521c11ea52bb5a6b6a1accb083b8a5f2d62b95a9fe:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+  "created_at": 1795887595.4861937,
+  "score_before": 980,
+  "score_after": 760,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:453aab19d4b2a5c6c3cb14c495bd91e7986f7a67d85b33de3c11bb7821d7834a"
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Rechecked baseline 680 (124/124 insns). try_local_repairs(compare=true) gave no improvement (680 equal, 810 worse, one patch compile error). Remaining diffs are regalloc/reorder around r4/r0 for arg0+0x3C loads, call setup ordering, and tail block layout; linker diagnostics for findKindIndex/initSpriteGraphics/setAnimationFrame/sub_080C31E0/sub_080C31E4 appear to be relocation/offset artifacts - resolve_addresses confirms those names map to the target call addresses (0x08013C2C,0x0801131C,0x08011368). Prior handoffs describe terminal backend/call-target wall.\nRecompiled baseline; try_local_repairs(compare=true) loaded_pointer_reuse,stored_value_compare,call_arg_late_update\nloaded_pointer_reuse 680 equal no diff change; stored_value_compare 810 worse; call_arg_late_update compile error in generated patch",
-  "by": "opencode-iceman-contributor-free-11",
-  "created_at": 1795828669.3800635,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+  "function": "sub_080BDA58",
+  "text": "Matched C structure: save `*(body+4)` into a local loaded after the first call so agbcc keeps it in callee-saved r8; tail block uses MULTIPLY (`(body>>8) * *(body+0xC)` into work+0x10 and `(body>>8) * *(body+8)` into work+0x14), not OR. Second threshold check is `if (cmd > 0x28)` (block runs for cmd > 0x28), while the first is `cmd <= 0x13`. The call's 4th argument needs the staged `void **slot = &gScriptStepCallbacks; ... (s32)*slot;` to place the literal load early.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795887894.0191152,
+  "score_before": 3155,
+  "score_after": 0,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:07595ecfaf4150da2de530147eadff6ead8380291078f324f9bc231438e6d0ae"
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "\"Rechecked baseline 680 (124/124 insns). Diff: 17 rows (regalloc/reorder/operand/branch-target) with linker diagnostics for findKindIndex, sub_080C31E0, sub_080C31E4 (possible false positives per DRACULA AGB1 bl-offset knowledge, but unverified). Handoffs indicate backend/call-target wall; prior attempts included struct rewrite, s32 result, load reorder, thunk rename - no improvement. Budget exhausted (3/3 without improvement). Saved best 680 kept.\"\n\"Recompiled saved candidate to verify baseline and inspect diff.\"\n\"Score remained 680. Residual mix of regalloc/reorder and call-target diagnostics; no source changes attempted.\"",
-  "by": "opencode-iceman-contributor-free-12",
-  "created_at": 1795829860.571967,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d3d01d4165e9539dcb8f5e412359dedd13052c335b8f86a696c3bb2271e1a479:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+  "function": "sub_080121F8",
+  "text": "NOT boundary-blocked: extent 0x080121F8..0x080122F8 (256B) includes the whole function; epilogue at 0x080122E2, last pool 0x080122F4. 0x08012292 is only the angle-branch join. Prior \"returnless tail\" handoffs were wrong; do not propose a boundary change. Remaining diff (score 80, 6/119 rows): candidate emits `movs r4,#7` right after `str r0,[sp,#0xc]; str r0,[sp]`, target emits it after the five hoisted address computations; first two hoisted adds are r0/r1 swapped (target `add r1,sp,#4; mov sb,r1; add r0,sp,#8; mov r8,r0`; candidate `add r0,sp,#4; mov sb,r0; add r1,sp,#8; mov r8,r1`). Tried, all score 80 unless noted: do-while baseline afc0203d6b61a67e07a0, for-loop e5f3b6785f2fc74f306e, while-loop, var_r4 declared first (all identical diffs); explicit hoisted pointer locals p4,p8,pC,p10,p14 in target order 1105 / p8 first 1103; local repairs branch_local_reuse 190, do-while(0) around second call 260, sp0[3]/spC[3] arrays 2401. compiler_passes and search_learnings are unavailable in this install.\ndo-while; for/while forms; var_r4 first; explicit hoisted pointer locals; three local repairs\nNo loop form moved `movs r4,#7` or swapped r0/r1 back; score stayed 80 or worsened",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795887939.5033042,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:ea992f69c8c83f8ca11fbe74fefe5720bf20620e985b4f9b600fa0f351b50ca7"
+ },
+ {
+  "function": "sub_0809E860",
+  "text": "Terminal per-site scratch-register tie, score 10 (136/136 insns exact). Sole residual rows 79-80: target `mov r2,r8; strb r2,[r0]` for the `arg0+0x7C` zero store, candidate `mov r1,r8; strb r1,[r0]`; the later `p[0x19]` zero store already matches with r2. ~165 prior attempts plus this session's ~21. Tried and judged here: zero declared u8/s32/u32/s16 (all score 10, unchanged diff); literal 0 instead of shared `zero` local (10, unchanged); explicit pointer temp for the 0x7C store (10, unchanged); `do{store}while(0)` scheduling boundary (1715); swapping the 0x7C/0x80 store order (300); full twin-verbatim transplant from matched sub_0809B4D4 (do-while wrapper on sub_0800355C, volatile 0x3C reads, sub_08097DC8 symbol, two-statement block-scoped `u8 *p`) \u2014 still 10, identical diff; local repairs split_call_result 960, block_temp_role_merge 1725, staged_narrow_store 70; all flag profiles: O1 1160, O2/O3/Os/O2-no-fnsr/O2-no-gcse all 10. compiler_passes unavailable in this install. Best retained source is the twin-style transplant revision 1afc488b0b0235c81224 (equal to saved best 073b7025ffbdf20f190d).\nzero narrow/wide types, literal zero, pointer temp, scheduling boundary, store reorder, twin transplant, three local repairs, six flag profiles\nEvery legal spelling kept the same two rows (mov r1,r8 vs mov r2,r8) or scored much worse",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795888079.1991272,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:4d346b3ee1010480af1c8a0ebfa91a032cbdfd21de8190e1d589c6656f29ccfb"
+ },
+ {
+  "function": "sub_080883A0",
+  "text": "Deep wall, best score 3905 (71%), target 136 insns vs 133. Residual is dominated by the accepted agbcc relocation-folding wall: target loads gMainWorkspace (0x02025FF0) and gCameraState (0x02021E90) as separate literal pairs with the offsets 0x1728/0x18A8/0x1270 added at runtime (producing four extra `mov ip,...` copies, 8-byte later literal pool), while agbcc folds each `base+CONST` into a single relocation. Register allocation also differs (target self=r5, fx=r4, child=r6, childVec=r7 vs ours self=r4, fx=r5, childVec=r8). Raw bytes at 0x08088430 show the false branch is actually simple (the handoff's 'extra else block' was mis-disassembly after `bge #0x8088430`, not real code). Confirmed by decoding the literal pool: 0x084FEB68, 0x084FEBF8, 0x02025FF0, 0x1728, 0x02021E90, 0x18A8, 0x1278, 0x1270, 0xFFFF0000, 0xFFF00000, 0x08671BB0. Tried this session: (1) baseline raw-pointer C = 3905; (2) full struct-field rewrite (S_02025FF0 with field_1728/field_18A8 plus CameraState struct with entries[]) = 5250, worse \u2014 struct spelling did NOT avoid folding and introduced `lsls r0,r1,#4`; (3) inlining `(*idxPtr+1)` at all three uses (target really does reload the index byte 3x) = 3905, same diff; (4) matched-neighbour declaration order with childData alias = 3905, identical diff; (5) `(0x1728 + ws)` operand swap = 3905, identical diff. search_flags: best alternative -fno-expensive-optimizations = 3900, no match. No C spelling found that forces runtime base+offset addition.\nraw-pointer folding, struct-field spelling, inline index reload, matched-neighbour declaration order, addition operand swap, five agbcc flag profiles\nall yielded score 3905 or worse; literal pool offsets remain 8 bytes early and four `mov ip` copies are missing; no diff change on last three trials",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795888092.5839767,
+  "score_before": 3905,
+  "score_after": 3905,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:fcd5001a60093a081b82a54d89afd9772c2abf82c059d584977759c03b4e5ebc"
  },
  {
   "function": "sub_080BDD38",
@@ -369664,6 +369703,33 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:1c6496e186247e634916ade3a6a0e8b8ac8bfb9902f05c2a4309ccc6995a119b"
  },
  {
+  "function": "sub_080962C8",
+  "text": "Terminal coupled allocator/scheduler tie at score 200 (146/146 insns, 98.6%). Sole residual: target has `ldr r4,=0xFFFF0000` immediately after the second `ldr r1,[r6,#4]` (target row 76); candidate emits the same load 9 rows later, after `strh r2,[r6,#0x10]` (row 85). Literal-pool displacement follows from that move. This session tried and judged: (1) full transplant of the 93%-similar matched twin updateBasicTrackedBehaviorSpriteAlt with this function's constants + stepAnimationTrack block = 3385, worse (twin's sb/r9 allocation for p34 does not transfer); (2) twin's `secondAttrPtr` local with highMask assigned between pointer computation and store = 2540, worse; (3) plain early assignment of maskFFFF before the second store = 3105, worse; (4) try_local_repairs compare=true: arm_constants_to_head (move mask8000 to if-head) = 200 with zero diff-row change; derived_copy_in_place (p34 inline) = 2575; product_inline (r2mask inline) = 2530; (5) search_flags: project/O2/O3 all 200, others worse. Recovered saved_best revision e2a8c3fbcb818767f6f0 each time. No C step found that moves only the literal load.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795888247.739222,
+  "score_before": 3385,
+  "score_after": 200,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:caff088c0927a191ae73d593d2e6ee0c7d2a0a20623730fff0be8daacd24cca1"
+ },
+ {
+  "function": "sub_08095B48",
+  "text": "Big progress this session: 915 \u2192 125. Saved best revision 5aa40e476a66f514e3e8 (score 125, 139/139 insns). Three confirmed fixes, in order: (1) introduce `u8 *r4b;` at function scope, assign `r4b = (u8 *)((char *)entity + 0x18);` in the else block, use it as sub_080C31E4 arg1 AND as the base for `command = *(u8 *)(r4b + slot * 2);` \u2014 this alone took 915 \u2192 340 by matching target's `adds r4,r4,r0; ldrb r0,[r4]` region and removing the recomputed `entity+slot*2+0x18`. (2) split `case 8:` from `default:` (`case 8: status->flag=1; sound=0x1B4; break; default: sound=0x1B4; break;`) \u2014 340 \u2192 330, fixed the `bhi` mismatch. (3) declare `u32 **cbSlot;` at function top and ASSIGN it after the `p[0x19]=0` store, immediately before `r4b`/the call \u2014 330 \u2192 125; this reproduces target's late `ldr r0,[pc,#0x3c]; ldr r2,[r0]` staging. Do not put cbSlot's initializer in the else-block declaration (that emits `ldr r2,[pc,#0x48]` too early).\nRemaining 18 rows at score 125: 8 prologue regalloc rows \u2014 target `ldr r4,[pc,#0x28]` (gGameStatus) / `ldr r6,[r0]` (variantSrc), candidate has them swapped (r6/r4), plus `ldrh r1,[r6]` vs `ldrh r0,[r4]`, `movs r0,#4` vs `movs r1,#4` and the matching `adds r1,r4,r0` vs `adds r1,r6,r0` in case 8; 7 branch-target rows \u2014 case blocks branch to 0x96 in target but 0xa0 in candidate (10-byte shift of the playSound join); 2 rows `adds r4,r4,r0; ldrb r0,[r4]` vs candidate `adds r0,r0,r4; ldrb r0,[r0]`.\nFailed this session: swapping status/variantSrc declaration order (475, much worse); removing `status` and using `gGameStatus.flag = 1;` directly (2295 \u2014 drops r6 from push and breaks the switch); `command = r4b[slot*2]` and `*(slot*2+r4b)` spellings (neutral at 340); cbSlot assigned before the zero store (early literal load, 330). Do not repeat.\nr4b reuse, case8/default split, cbSlot staging point, declaration-order swap, direct gGameStatus.flag, command spellings\nScore 915 -> 125; remaining rows are prologue r4/r6 allocation, 7 case-branch displacements (join 0x96 vs 0xa0), and the final command-load register",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795888385.6253507,
+  "score_before": 915,
+  "score_after": 125,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
+ },
+ {
+  "function": "sub_0809552C",
+  "text": "New evidence from raw bytes at fn+0x9a: cleanup `ldr r1,[r6,#0x24]; adds r0,r6; bl sub_080C31E0; b 0x108` is one tail shared by motion==0 (first beq) and by fall-through from the 3rd sub_0800479C; only flagset-false goes to 0xb8 epilogue. Baseline omits cleanup on motion==0, hence beq #b8. Every else/goto/early-return adding it yields extra `adds r2,r0,#0; cmp r2,#0` after bl sub_08007EA8 plus pool shift (1470-1600). Coupled regalloc/control-flow wall. Do not retry listed shapes. Saved best revision 1c417a67aa2ee7771992 restored.",
+  "by": "opencode-hy4-flash-free-97",
+  "created_at": 1795888399.197636,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:a67a64556e83c81975b3b50f4fbb1ac94f99a5e8f0dcf78bec8290ca67d7e7b1"
+ },
+ {
   "function": "sub_080BA27C",
   "text": "Matched structure: countdown field at state+0x40 += 0x800 clamped to 0x10000, then require it EQUAL 0x10000. Args: a = *(sprite+8)+0xFF000000, b = *(sprite+0xc)+0xFEB00000; getAngleFromDelta(b,a) & 0xFFFF -> state+0x70; nextRandomWord()&1 -> state+0x78 = 4:-4; fixedPointDistance(a,b) -> state+0x7c; height clamp uses two gotos to -0x8000 else +0x8000 into state+0x80; then setObjectModeWord(*(state+0x1c),2), clear script byte, sub_080C31E4(entity+0x18,entity+0x22,*0x08671BB0). Splitting the distance local into a separate variable was needed for register allocation. Note setPartTarget=0x080BE568 is 4 bytes AFTER the real callee setObjectModeWord=0x080BE564.",
   "by": "opencode-hy4-flash-free-11",
@@ -369671,5 +369737,83 @@
   "score_before": 2980,
   "score_after": 0,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:82829f8d4098f5d2382bf8d65a8eb1bf4dd496ba97b83b507203a267305d78bc"
+ },
+ {
+  "function": "sub_080A6140",
+  "text": "Freshly rechecked score 60, 166/166 insns, only 12 regalloc rows. This session added six new diagnostic sweeps (prototypes aligned to header, local prototypes removed, const tbl, u32 tbl, s8 p4, direct-symbol table access) and a three-family local-repair compare; none changes the coloring. Confirms the 166-attempt/8-model consensus: do not retry C permutations. Not hand asm, no boundary, all callees matched. Only an allocator/compiler change closes it.\nRecheck 60. Diagnostics: matching prototypes from header, removing local prototypes, const u8* tbl, u32* tbl, s8* p4, direct D_08102040 symbol, local-repairs compare (call_arity/dispatch_constant_hoist/nested_and_if) all 60 or worse\n12 register rows unchanged: target tbl r5 / p4=r7+0xDD r4, agbcc always tbl r4 / p4 r5",
+  "by": "opencode-hy4-flash-free-97",
+  "created_at": 1795888580.8578405,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:7e358a5558da2a0d3a02a7fa09d5791343abaf41c3124a585642443b7b3914ac"
+ },
+ {
+  "function": "sub_080BC478",
+  "text": "Adapted twin sub_080A9008 (82% similar). Guessed callees updateObjectDisplayState(*(self+0x28),state), sub_080C31E4, sub_080C31E0, syncSpriteToWorldPosition; their linker diagnostics are likely length-induced false positives (110 vs 117 insns). Best 3630, 78 differing rows.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795888668.6302683,
+  "score_before": 3670,
+  "score_after": 3630,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:c354726781d6989c12d0815b25c475377f8b54c9bd4e4b70190d56310938fb3f"
+ },
+ {
+  "function": "sub_080BB13C",
+  "text": "Best 1920 (80.2%). Structural fixes that worked: pass `self` (not `entity`) to sub_080C31E0; `s32 zero = 0`; first condition spelled `<= 0xFFFFFF` with swapped blocks (target emits bgt-to-then, fallthrough else); interpreter literal `s32 *interpreter = (s32 *)0x08671BB0` instead of gMainObjTimerCallbacks (2710->2410); nested clamp `if (v <= 0x1A00000) { if (v <= 0xFFFFFF) *(work+0xC) = 0xFFFFFF + 1; }` after `*(work+0xC)=v` (2410->1920). Raw ROM decode (read_data at 0x080BB13C) confirms target: base 0x02025FF0 loaded once into r1, offsets 0x174C/0x1750 loaded as separate literal-pool words and added at runtime (`adds r0,r1,r2`), compare const 0xFFFFFF, interpreter 0x08671BB0, clamp const as 0xFFFFFF+1 ('adds r0,#1'), r6 holds target, r4 zero, r5 self, r3 work. Remaining blockers: (1) known agbcc relocation-folding wall - agbcc folds base+CONST into one relocation even through locals, so our code is ~7 insns shorter and has no 'adds r0,r1,r2' rows; (2) r6 allocation (target push/pop r4,r5,r6; ours r4,r5); (3) call-site register allocation. Failed: three-case if/else-if clamp (2855, worse), gMainWorkspaceBase extern typo (compile error), 0xFFFFFF+1 spelling alone (no effect), 3 local-repair variants (equal or worse).\nnested-if clamp, interpreter literal, swapped first condition, self-pass, local repairs, flag families\nbest 1920; diff still shows 2 missing 'adds r0,r1,r2' rows, push {r4,r5,lr} vs {r4,r5,r6,lr}, and call-arg register swaps",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795888718.3184018,
+  "score_before": 3490,
+  "score_after": 1920,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:f0ec418896211730e0b881a0fdb8edada962be872debdfb9fb46cae0fa641a3c"
+ },
+ {
+  "function": "sub_08080ADC",
+  "text": "Best verified score 1440 (rev b76483ba409979707cc6) at agbcc -O2. Two load-bearing source shapes discovered this session, worth preserving: (1) tail sub_080C31E4: declare `u32 *slot = (u32 *)0x08671BB0;` at the call site and pass `*slot`, plus `u8 *p18 = arg0 + 0x18;` assigned just before that call and reused for the final `byte = *(p18 + i)` load. This alone took 2020 -> 1440 and fixed the tail pointer-to-pointer literal scheduling and the final `adds r4,r4,r0` row. (2) `__base_D_080E596C = D_080E596C;` must stay hoisted BEFORE the alloc call; removing it regresses to 2705, and swapping that hoist to base68 spills arg0 (4065, sub sp,#4). Remaining ~27 rows are the documented callee-saved coloring wall: target loads &gGameStatus into sl/r10 before the alloc call and D_080E596C late, candidate does the reverse (D_080E596C early into r4, gGameStatus late into ip). Also zero materialized in r1 vs target r0 and one extra `b` in the null path.\n\nBest verified 1440 (rev 0b64ec9978a95aa4e9be, 166/166 insns). LOAD-BEARING tail fix from this session: declare `u32 *slot = (u32 *)0x08671BB0;` at the sub_080C31E4 call site, pass `*slot`, and assign `u8 *p18 = arg0 + 0x18;` immediately before that call, reusing `p18 + i` for the final byte load (2020 -> 1440). Keep `__base_D_080E596C = D_080E596C;` hoisted before the alloc call; removing it = 2705, swapping the hoist to base68 = 4065 with a stack spill. Keep both do/while(0) wrappers. Remaining ~27 rows are the documented callee-saved coloring wall: ROM has &gGameStatus in sl/r10 loaded before the alloc call and D_080E596C late, candidate has D_080E596C early in r4 and gGameStatus late in ip; also zero in r1 vs r0 and one extra `b` in the NULL path. Linker 'wrong callee' lines are the approved misaligned-call false positives. Not hand asm, not_c=false, no boundary defect (ends pop{r0}; bx r0).",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795888746.7707038,
+  "score_before": 2705,
+  "score_after": 1440,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:ce678bdee6c94111550d1a8943f451bd18653d74b06a31f9bdebd4cb23142637"
+ },
+ {
+  "function": "sub_080AF1AC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 17; 5 differing rows (5 register; advisory).\nTarget: orrs r0, r1\nCandidate: orrs r1, r0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ldrh r1, [r5, #2]\n  = movs r0, #0x10\nr T: orrs r0, r1 | C: orrs r1, r0\n  = b #0x2c\n  = ldrh r1, [r5, #2]\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match, saved best score 20 (4 register rows) at revision 75233b3d5060f81b7f76. Verified source is in get_candidate(base='saved_best'). What worked: (1) explicit `u8 *p58 = self+0x58; u8 *p50 = self+0x50;` locals before the flag store; (2) flag store spelled `if (*p58 == 0 || *p50 != 0) {store 0;} else {store 5;}` \u2014 the `&&` spelling scored 250 with inverted branches; (3) mask operations on a `u16 *fl = (u16 *)(sprite+2);` local, with the 0x10/0xFFEF/0xFBFF/0x400 constants spelled as unsigned hex literals (~0x10 scored 2680). Remaining 4 rows are pure regalloc: target has `ldrh r1,[r5,#2]; movs r0,#0x10; orrs r0,r1` (true arm) and `ldrh r1; movs r3,#0x80; lsls r3,#3; adds r0,r3,#0; orrs r0,r1` (0x400 else arm), candidate swaps the load/constant registers (ldrh r0, constant r1, copy r3->r1). The 0xFFEF and 0xFBFF literal-pool arms already match. Tried no-change: operand swap, `u16 bits`/`u32 bits`, compound assignments, `u16 *fl` in first block, int mask locals, 5 flags profiles (O2/O3 best), try_local_repairs (3 families), prove_chain (378 children). A `u16 v` temp in both first-block arms scored 25 and changed OR direction in the false arm too. Next step: find a spelling that makes agbcc allocate the computed small constant to r0 and the ldrh result to r1 (likely a use-count/declaration-order trick), without disturbing the literal-pool arms.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795888858.764964,
+  "score_before": 2680,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:2973b1432a01a43e6d8b2974c9734c28ce1cd4aeb218ed0e11e193dd4fb685eb"
+ },
+ {
+  "function": "sub_0809BCD4",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 25 (99.8%); only 5 register rows differ, all in the state==1 branch: target `ldr r1,[r4,#0x6c]; lsls r1,r1,#0x15; ldr r0,[r4,#0x4c]; subs r0,r0,r1; str r0,[r5,#8]`, ours uses r0 for the shift and r1 for the 0x4c load. Source is the matched twin sub_0809BAB4 adapted: then branch subtracts `*(self+0x6C)<<21` and adds 0xFFE00000; else subtracts `((x<<3)-x)<<18` and adds 0xFFDC0000; forceAnimationFrame arg is 0x24 (twin uses 0x22). The else branch and all camera-coordinate code already match byte-for-byte. Tried without effect: named local for shift, result local, u32/s32/local declaration order, multiplication by 0x200000, negation/addition forms, 0+shift, all 5 agbcc flag profiles, try_local_repairs families (branch_orientation/call_arity/halfword_store_normalization). Register allocation appears to be a backend wall for this one block; next agent should try reordering the whole first if/else at statement level or a different callee-saved register pressure setup.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795888875.5351958,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:48df3743462a3440793cc211b1aa7abb67ecb7d6c6da8bad024f01a74979e27a"
+ },
+ {
+  "function": "updateScriptedObjectSprite",
+  "text": "Releasing: register allocation is the remaining diff; no inline asm allowed to pin r8/r6. Structure matches. 2 compiles used. Moving on.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.966362,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedObjectSprite",
+  "text": "Cannot improve: r8 callee-saved wall at 1500. Target saves/restores r8 via r7 (mov r7,r8; push {r7}; pop {r3}; mov r8,r3) for p34 variable. agbcc -O2 never allocates r8/r9/r10 without inline asm pressure. Matched function sub_0804E7E8 (88% similar) lacks this prologue. Register allocation for p38/p3C/p48/p34 flipped. Pure C cannot force r8 allocation. Best 1500 preserved.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.3629863,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedObjectSprite",
+  "text": "Best 1500 (claim's best). Wall: target `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}; adds r4,r0; ldr r7,[r4,#0x38]; ldr r5,[r4,#0x3C]; movs r0,#0x34; adds r0,r0,r5; mov r8,r0; adds r6,r5; adds r6,#0x48` \u2014 target saves the incoming r8 via r7 and puts p34 in r8; mine: `push {r4,r5,r6,r7,lr}; adds r4,r0; ldr r6,[r4,#0x38]; ldr r5,[r4,#0x3C]; adds r7,r5; adds r7,#0x34; adds r6,r5; adds r6,#0x48` \u2014 r7=p34, r6=p3C+0x48. agbcc -O2 never allocates r8 from my C (r7 holds p34 instead). Tool: 12 regalloc diffs; calls to sub_080141AC/sub_08013C5C/sub_08013558/sub_08013978/sub_080142C0/sub_08013AC4/sub_080C31E8/sub_08013B5C/sub_080C31E0/sub_080113A8/sub_08011674/sub_08013C8C misplaced. Cannot get closer with pure C. Move on.",
+  "by": "opencode-tidepool-alpha-free-1",
+  "created_at": 1795683534.3657103,
+  "score_before": null,
+  "score_after": null
  }
 ]

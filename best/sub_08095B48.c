@@ -15,7 +15,8 @@ void sub_08095B48(u8 *entity) {
     u16 effect;
     s16 slot;
     u8 command;
-    u8 *script;
+    u8 *r4b;
+    u32 **cbSlot;
 
     *(u16 *)variantSrc |= 4;
     do { do { sub_08007E24(*(u16 *)(*(u8 **)(variantSrc + 4) + 8)); } while (0); } while (0);
@@ -29,8 +30,8 @@ void sub_08095B48(u8 *entity) {
     case 5: sound = 0x1B4; break;
     case 6: sound = 0x3CC; break;
     case 7: sound = 0x3CD; break;
-    case 8:
-    default: status->flag = 1; sound = 0x1B4; break;
+    case 8: status->flag = 1; sound = 0x1B4; break;
+    default: sound = 0x1B4; break;
     }
     do { playSound(sound); } while (0);
     {
@@ -40,15 +41,15 @@ void sub_08095B48(u8 *entity) {
     if (effect == 0xFFFF) {
         sub_080C31E0(entity, *(s32 *)(entity + 0x24));
     } else {
-        u32 **cbSlot = (u32 **)&gMainObjTimerCallbacks;
         slot = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + slot * 2 + 0x19) = 0;
-        sub_080C31E4(entity + 0x18, entity + 0x22, (s32)*cbSlot);
+        cbSlot = (u32 **)&gMainObjTimerCallbacks;
+        r4b = (u8 *)((char *)entity + 0x18);
+        sub_080C31E4(r4b, (char *)entity + 0x22, (s32)*cbSlot);
         slot = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + slot * 2 + 0x19) += 1;
         slot = *(s16 *)(entity + 0x22);
-        script = entity + slot * 2;
-        command = script[0x18];
+        command = *(u8 *)(r4b + slot * 2);
         ((void (**)(void *))*(u32 *)(entity + 0x14))[command](entity);
     }
 }
