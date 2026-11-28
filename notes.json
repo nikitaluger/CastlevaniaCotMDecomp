@@ -369662,5 +369662,14 @@
   "score_before": 770,
   "score_after": 0,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:1c6496e186247e634916ade3a6a0e8b8ac8bfb9902f05c2a4309ccc6995a119b"
+ },
+ {
+  "function": "sub_080BA27C",
+  "text": "Matched structure: countdown field at state+0x40 += 0x800 clamped to 0x10000, then require it EQUAL 0x10000. Args: a = *(sprite+8)+0xFF000000, b = *(sprite+0xc)+0xFEB00000; getAngleFromDelta(b,a) & 0xFFFF -> state+0x70; nextRandomWord()&1 -> state+0x78 = 4:-4; fixedPointDistance(a,b) -> state+0x7c; height clamp uses two gotos to -0x8000 else +0x8000 into state+0x80; then setObjectModeWord(*(state+0x1c),2), clear script byte, sub_080C31E4(entity+0x18,entity+0x22,*0x08671BB0). Splitting the distance local into a separate variable was needed for register allocation. Note setPartTarget=0x080BE568 is 4 bytes AFTER the real callee setObjectModeWord=0x080BE564.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795888456.510355,
+  "score_before": 2980,
+  "score_after": 0,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:82829f8d4098f5d2382bf8d65a8eb1bf4dd496ba97b83b507203a267305d78bc"
  }
 ]
