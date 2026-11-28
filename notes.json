@@ -351872,15 +351872,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:0837da15e578e397c7e91b659b6b4f56a3fbe1e15ec0ecb924502a0218b70b13:1fdaba72e6ac9afd8839b507baf4a9d5f3444e2ee6c717f178e0af6b74c49b1d"
  },
  {
-  "function": "sub_0801FEF8",
-  "text": "Score 2045 (83.5%), 120/124 insns. Saved best rev 8a2000a81c326dc0bd67. Cannot get closer with C shaping alone after targeted attempts.\n\nStructure mostly right: prologue, setAnimationFrame(obj=self+0x38, work+0x34, 0x19,0), anim&2 -> _call_via_r1(self, self+0x24), timer[2] at work+0x50 decrement with <0 clamp to 0, spawnBudgetedEffect(*(s32*)(0x02025FF0+0x1870),0x9A) null check, two fixed-point adjustments (work+8->spawned+0x4C, work+0xC->spawned+0x54) as (v<0?v+0xFFFF:v)>>16 + sub_0800583C(10), tail sets spawned+0x6C = ((self+0x5C&2)?timer[2]-1:timer[2]-2)<<15, spawned+0x7C = 0x8000-scaleByRandom(0x20000), spawned+0x5C = (timer[2]%2==0)?0x100:(==1)?0x200.\n\nRemaining diffs (47 rows): (1) Spawn literal: target emits `ldr r0,=0x02025FF0; ldr r1,=0x1870; adds r0,r0,r1; ldr r0,[r0]` (2 pc-relative literals + add). C constant-folds to 0x02027860 producing 1 literal - 2 missing insns. 0x02025FF0 is gMainWorkspace (data, 0x02025FF0) but declaring extern gMainWorkspace gave worse score/linker weirdness. (2) Regalloc cascade: target keeps sub_0800583C result in r1, 0xFFFF in r2, v in r0; my code gets r2/r1/r0 swapped in adjustment blocks. (3) Tail mod2 branch shape differs slightly. (4) Pool-disassembly garbling in tail diff around embedded literals makes last rows noisy.\n\nTried: r1/off var reuse (try_local_repairs), gMainWorkspace extern (regressed to 2245, relocation changed), adjustment expression order, mod2 if/else nesting, declaration order tweaks. Same diff reached repeatedly.\nNext step: Force two-literal 0x02025FF0+0x1870 load for spawnBudgetedEffect arg (extern symbol with correct relocation/type, or manual literal) and re-tune adjustment block regalloc by declaration/temporary shaping to get sub_0800583C result in r1 and 0xFFFF in r2.\nu32 base+off constant forms, gMainWorkspace extern, adjustment reorder, mod2 nesting, declaration order, try_local_repairs paired_integer_lifetimes/single_use_inline/dead_local_stage\nScore remained 2045; gMainWorkspace extern regressed to 2245 due to relocation/diff changes. Regalloc in adjustment blocks remained r2/r1 swapped vs target r1/r2.",
-  "by": "opencode-iceman-contributor-free-10",
-  "created_at": 1795792667.0696287,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:0837da15e578e397c7e91b659b6b4f56a3fbe1e15ec0ecb924502a0218b70b13:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
- },
- {
   "function": "sub_08025C24",
   "text": "Cannot get closer from this state: machine draft generator fails on absolute-address conditional branch (beq #0x8025d06), no C to inherit, 377-instruction body too large to reconstruct from raw assembly within this session. Dense literal-pool arithmetic and many call sites make a hand build impractical here. Leaving notes for a later pass.",
   "by": "opencode-hy4-flash-free-64",
@@ -352887,15 +352878,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d0a97b110979fd05405cc81475f9e20e11033417c501a8af8932b4f8129d29c8:25bb8f9c1dec5bbae1ac8a93933839d06da8a9284fecea23cd7f62261c7debb7"
- },
- {
-  "function": "sub_0801FEF8",
-  "text": "Best 1335/124 (was 2045). Keep switch tail and shifted constants. Remaining: 2 missing ldr base/ldr offset/adds before spawnBudgetedEffect (agbcc folding wall) plus r0/r1/r2 allocation in both random-offset blocks and switch constant destination.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795798325.5404356,
-  "score_before": 2045,
-  "score_after": 1335,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d0a97b110979fd05405cc81475f9e20e11033417c501a8af8932b4f8129d29c8:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
  },
  {
   "function": "sub_08055990",
@@ -359979,14 +359961,6 @@
   "score_after": 470
  },
  {
-  "function": "sub_0801FEF8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 1335/124. Register allocation wall (r0 vs r1 for sprite). Release with move_on.",
-  "by": "opencode-beam-free-9",
-  "created_at": 1795827496.471536,
-  "score_before": 1165,
-  "score_after": 1165
- },
- {
   "function": "sub_0803E4A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 100/130. Terminal r4<->r5 register swap (state vs tiles2). Release with move_on.",
   "by": "opencode-beam-free-9",
@@ -360694,15 +360668,6 @@
   "score_before": 610,
   "score_after": 415,
   "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:e7f301a3299a3708c57360cddc1e57672fd133bbff1a7cb12c6d0c8aefd5ab56"
- },
- {
-  "function": "sub_0801FEF8",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795828717.022218,
-  "score_before": 1245,
-  "score_after": 1165,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
  },
  {
   "function": "sub_0804D12C",
@@ -361524,15 +361489,6 @@
   "score_before": 750,
   "score_after": 750,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:8b5e2b9599157e521a894a5f951eb00a41cb656837ede2a6f80b12acf4f3942c:5fbaa6cfdda9dc05576e1ef75a47f87985b5eff1f99facc5e55bbf61e1baaa43"
- },
- {
-  "function": "sub_0801FEF8",
-  "text": "Best 110 (revision 71c365f46c327ccd0e3a), score 3 differing rows only. KEY WINS this session: (1) `extern u8 gMainWorkspace[]; *(s32*)((u8*)gMainWorkspace + off)` instead of raw numeric `0x02025FF0 + off` changed 1165 -> 955 by reproducing the target's separate base/offset literal loads; (2) removing the m2c variable reuse `obj = *(s32*)(w48+8)` in the flag branch (use `v_4 = *(s32*)(w48+8) - 1;`) changed 955 -> 110. Remaining 3 rows: target case-0 switch arm `movs r0,#0x80; lsls r0,r0,#1` vs ours `movs r2,#0x80; lsls r2,r2,#1; adds r0,r2,#0` (one extra copy, 2 reg rows). Everything else byte-exact. Tried and failed to improve: removing hoisted_const (120), shared val local before/after switch (2065/645), 0x100 literal, (u16) cast, 0x80*2, 0x80+0x80, 0x100u, swapping arm order (435), scaleByRandom(0x20000), block-scoped zero local, obj-as-s32, try_local_repairs (call_arity/merge_integer_lifetimes/paired_integer_lifetimes), search_flags (O2/O3/O2-no-expensive all 110; Os 1435; O1 1615). Note: target assembly listing misdisassembles the three literal-pool words at 0x0801FFA4-AC as ldrsh/lsls/adds/movs \u2014 those are pool bytes, not real code; do not chase them.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795830663.741322,
-  "score_before": 1490,
-  "score_after": 110,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:8b5e2b9599157e521a894a5f951eb00a41cb656837ede2a6f80b12acf4f3942c:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
  },
  {
   "function": "sub_0808F2C0",
@@ -369815,5 +369771,49 @@
   "created_at": 1795683534.3657103,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "sub_0801FEF8",
+  "text": "Score 2045 (83.5%), 120/124 insns. Saved best rev 8a2000a81c326dc0bd67. Cannot get closer with C shaping alone after targeted attempts.\n\nStructure mostly right: prologue, setAnimationFrame(obj=self+0x38, work+0x34, 0x19,0), anim&2 -> _call_via_r1(self, self+0x24), timer[2] at work+0x50 decrement with <0 clamp to 0, spawnBudgetedEffect(*(s32*)(0x02025FF0+0x1870),0x9A) null check, two fixed-point adjustments (work+8->spawned+0x4C, work+0xC->spawned+0x54) as (v<0?v+0xFFFF:v)>>16 + sub_0800583C(10), tail sets spawned+0x6C = ((self+0x5C&2)?timer[2]-1:timer[2]-2)<<15, spawned+0x7C = 0x8000-scaleByRandom(0x20000), spawned+0x5C = (timer[2]%2==0)?0x100:(==1)?0x200.\n\nRemaining diffs (47 rows): (1) Spawn literal: target emits `ldr r0,=0x02025FF0; ldr r1,=0x1870; adds r0,r0,r1; ldr r0,[r0]` (2 pc-relative literals + add). C constant-folds to 0x02027860 producing 1 literal - 2 missing insns. 0x02025FF0 is gMainWorkspace (data, 0x02025FF0) but declaring extern gMainWorkspace gave worse score/linker weirdness. (2) Regalloc cascade: target keeps sub_0800583C result in r1, 0xFFFF in r2, v in r0; my code gets r2/r1/r0 swapped in adjustment blocks. (3) Tail mod2 branch shape differs slightly. (4) Pool-disassembly garbling in tail diff around embedded literals makes last rows noisy.\n\nTried: r1/off var reuse (try_local_repairs), gMainWorkspace extern (regressed to 2245, relocation changed), adjustment expression order, mod2 if/else nesting, declaration order tweaks. Same diff reached repeatedly.\nNext step: Force two-literal 0x02025FF0+0x1870 load for spawnBudgetedEffect arg (extern symbol with correct relocation/type, or manual literal) and re-tune adjustment block regalloc by declaration/temporary shaping to get sub_0800583C result in r1 and 0xFFFF in r2.\nu32 base+off constant forms, gMainWorkspace extern, adjustment reorder, mod2 nesting, declaration order, try_local_repairs paired_integer_lifetimes/single_use_inline/dead_local_stage\nScore remained 2045; gMainWorkspace extern regressed to 2245 due to relocation/diff changes. Regalloc in adjustment blocks remained r2/r1 swapped vs target r1/r2.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795792667.0696287,
+  "score_before": 2045,
+  "score_after": 2045,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:0837da15e578e397c7e91b659b6b4f56a3fbe1e15ec0ecb924502a0218b70b13:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
+ },
+ {
+  "function": "sub_0801FEF8",
+  "text": "Best 1335/124 (was 2045). Keep switch tail and shifted constants. Remaining: 2 missing ldr base/ldr offset/adds before spawnBudgetedEffect (agbcc folding wall) plus r0/r1/r2 allocation in both random-offset blocks and switch constant destination.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795798325.5404356,
+  "score_before": 2045,
+  "score_after": 1335,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d0a97b110979fd05405cc81475f9e20e11033417c501a8af8932b4f8129d29c8:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
+ },
+ {
+  "function": "sub_0801FEF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 1335/124. Register allocation wall (r0 vs r1 for sprite). Release with move_on.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795827496.471536,
+  "score_before": 1165,
+  "score_after": 1165
+ },
+ {
+  "function": "sub_0801FEF8",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795828717.022218,
+  "score_before": 1245,
+  "score_after": 1165,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
+ },
+ {
+  "function": "sub_0801FEF8",
+  "text": "Best 110 (revision 71c365f46c327ccd0e3a), score 3 differing rows only. KEY WINS this session: (1) `extern u8 gMainWorkspace[]; *(s32*)((u8*)gMainWorkspace + off)` instead of raw numeric `0x02025FF0 + off` changed 1165 -> 955 by reproducing the target's separate base/offset literal loads; (2) removing the m2c variable reuse `obj = *(s32*)(w48+8)` in the flag branch (use `v_4 = *(s32*)(w48+8) - 1;`) changed 955 -> 110. Remaining 3 rows: target case-0 switch arm `movs r0,#0x80; lsls r0,r0,#1` vs ours `movs r2,#0x80; lsls r2,r2,#1; adds r0,r2,#0` (one extra copy, 2 reg rows). Everything else byte-exact. Tried and failed to improve: removing hoisted_const (120), shared val local before/after switch (2065/645), 0x100 literal, (u16) cast, 0x80*2, 0x80+0x80, 0x100u, swapping arm order (435), scaleByRandom(0x20000), block-scoped zero local, obj-as-s32, try_local_repairs (call_arity/merge_integer_lifetimes/paired_integer_lifetimes), search_flags (O2/O3/O2-no-expensive all 110; Os 1435; O1 1615). Note: target assembly listing misdisassembles the three literal-pool words at 0x0801FFA4-AC as ldrsh/lsls/adds/movs \u2014 those are pool bytes, not real code; do not chase them.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795830663.741322,
+  "score_before": 1490,
+  "score_after": 110,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:8b5e2b9599157e521a894a5f951eb00a41cb656837ede2a6f80b12acf4f3942c:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
  }
 ]

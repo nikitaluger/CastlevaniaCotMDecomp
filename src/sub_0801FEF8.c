@@ -12,7 +12,6 @@ void sub_0801FEF8(void *self) {
     u8 *w48;
     s32 v_1;
     s32 v_2;
-    
     s32 v_4;
 s32 __repair_phase_v_4;
     s32 r1;
@@ -67,7 +66,7 @@ s32 __repair_phase_v_4;
     hoisted_const = 1;
     switch (*(s32 *)(w48 + 8) % 2) {
     case 0:
-        *(u16 *)(r4 + 0x5C) = 0x80 << 1;
+        *(u16 *)(r4 + 0x5C) = (0x80 << 1) + (hoisted_const - 1);
         break;
     case 1:
         *(u16 *)(r4 + 0x5C) = (0x80 << 2) + (hoisted_const - 1);
