@@ -1747,6 +1747,17 @@
     "-O1",
     "-fno-strength-reduce"
    ]
+  },
+  "728536:134946264": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "function": "sub_080B1DD8",
+   "vram": 134946264
   }
  },
  "instructions": "",
@@ -2140,7 +2151,8 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h"
+  "local_source_8589939390": "common_local_source_8589939390.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_08000468": {
