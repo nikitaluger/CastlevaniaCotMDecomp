@@ -369749,30 +369749,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:48df3743462a3440793cc211b1aa7abb67ecb7d6c6da8bad024f01a74979e27a"
  },
  {
-  "function": "updateScriptedObjectSprite",
-  "text": "Releasing: register allocation is the remaining diff; no inline asm allowed to pin r8/r6. Structure matches. 2 compiles used. Moving on.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.966362,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateScriptedObjectSprite",
-  "text": "Cannot improve: r8 callee-saved wall at 1500. Target saves/restores r8 via r7 (mov r7,r8; push {r7}; pop {r3}; mov r8,r3) for p34 variable. agbcc -O2 never allocates r8/r9/r10 without inline asm pressure. Matched function sub_0804E7E8 (88% similar) lacks this prologue. Register allocation for p38/p3C/p48/p34 flipped. Pure C cannot force r8 allocation. Best 1500 preserved.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.3629863,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateScriptedObjectSprite",
-  "text": "Best 1500 (claim's best). Wall: target `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}; adds r4,r0; ldr r7,[r4,#0x38]; ldr r5,[r4,#0x3C]; movs r0,#0x34; adds r0,r0,r5; mov r8,r0; adds r6,r5; adds r6,#0x48` \u2014 target saves the incoming r8 via r7 and puts p34 in r8; mine: `push {r4,r5,r6,r7,lr}; adds r4,r0; ldr r6,[r4,#0x38]; ldr r5,[r4,#0x3C]; adds r7,r5; adds r7,#0x34; adds r6,r5; adds r6,#0x48` \u2014 r7=p34, r6=p3C+0x48. agbcc -O2 never allocates r8 from my C (r7 holds p34 instead). Tool: 12 regalloc diffs; calls to sub_080141AC/sub_08013C5C/sub_08013558/sub_08013978/sub_080142C0/sub_08013AC4/sub_080C31E8/sub_08013B5C/sub_080C31E0/sub_080113A8/sub_08011674/sub_08013C8C misplaced. Cannot get closer with pure C. Move on.",
-  "by": "opencode-tidepool-alpha-free-1",
-  "created_at": 1795683534.3657103,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0801FEF8",
   "text": "Score 2045 (83.5%), 120/124 insns. Saved best rev 8a2000a81c326dc0bd67. Cannot get closer with C shaping alone after targeted attempts.\n\nStructure mostly right: prologue, setAnimationFrame(obj=self+0x38, work+0x34, 0x19,0), anim&2 -> _call_via_r1(self, self+0x24), timer[2] at work+0x50 decrement with <0 clamp to 0, spawnBudgetedEffect(*(s32*)(0x02025FF0+0x1870),0x9A) null check, two fixed-point adjustments (work+8->spawned+0x4C, work+0xC->spawned+0x54) as (v<0?v+0xFFFF:v)>>16 + sub_0800583C(10), tail sets spawned+0x6C = ((self+0x5C&2)?timer[2]-1:timer[2]-2)<<15, spawned+0x7C = 0x8000-scaleByRandom(0x20000), spawned+0x5C = (timer[2]%2==0)?0x100:(==1)?0x200.\n\nRemaining diffs (47 rows): (1) Spawn literal: target emits `ldr r0,=0x02025FF0; ldr r1,=0x1870; adds r0,r0,r1; ldr r0,[r0]` (2 pc-relative literals + add). C constant-folds to 0x02027860 producing 1 literal - 2 missing insns. 0x02025FF0 is gMainWorkspace (data, 0x02025FF0) but declaring extern gMainWorkspace gave worse score/linker weirdness. (2) Regalloc cascade: target keeps sub_0800583C result in r1, 0xFFFF in r2, v in r0; my code gets r2/r1/r0 swapped in adjustment blocks. (3) Tail mod2 branch shape differs slightly. (4) Pool-disassembly garbling in tail diff around embedded literals makes last rows noisy.\n\nTried: r1/off var reuse (try_local_repairs), gMainWorkspace extern (regressed to 2245, relocation changed), adjustment expression order, mod2 if/else nesting, declaration order tweaks. Same diff reached repeatedly.\nNext step: Force two-literal 0x02025FF0+0x1870 load for spawnBudgetedEffect arg (extern symbol with correct relocation/type, or manual literal) and re-tune adjustment block regalloc by declaration/temporary shaping to get sub_0800583C result in r1 and 0xFFFF in r2.\nu32 base+off constant forms, gMainWorkspace extern, adjustment reorder, mod2 nesting, declaration order, try_local_repairs paired_integer_lifetimes/single_use_inline/dead_local_stage\nScore remained 2045; gMainWorkspace extern regressed to 2245 due to relocation/diff changes. Regalloc in adjustment blocks remained r2/r1 swapped vs target r1/r2.",
   "by": "opencode-iceman-contributor-free-10",
@@ -369815,5 +369791,29 @@
   "score_before": 1490,
   "score_after": 110,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:8b5e2b9599157e521a894a5f951eb00a41cb656837ede2a6f80b12acf4f3942c:64f660ed52aadb868b686c4ba5a08688a0bc427bb0048d7b77216c52bb40c12a"
+ },
+ {
+  "function": "updateScriptedObjectSprite",
+  "text": "Releasing: register allocation is the remaining diff; no inline asm allowed to pin r8/r6. Structure matches. 2 compiles used. Moving on.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.966362,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedObjectSprite",
+  "text": "Cannot improve: r8 callee-saved wall at 1500. Target saves/restores r8 via r7 (mov r7,r8; push {r7}; pop {r3}; mov r8,r3) for p34 variable. agbcc -O2 never allocates r8/r9/r10 without inline asm pressure. Matched function sub_0804E7E8 (88% similar) lacks this prologue. Register allocation for p38/p3C/p48/p34 flipped. Pure C cannot force r8 allocation. Best 1500 preserved.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.3629863,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedObjectSprite",
+  "text": "Best 1500 (claim's best). Wall: target `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}; adds r4,r0; ldr r7,[r4,#0x38]; ldr r5,[r4,#0x3C]; movs r0,#0x34; adds r0,r0,r5; mov r8,r0; adds r6,r5; adds r6,#0x48` \u2014 target saves the incoming r8 via r7 and puts p34 in r8; mine: `push {r4,r5,r6,r7,lr}; adds r4,r0; ldr r6,[r4,#0x38]; ldr r5,[r4,#0x3C]; adds r7,r5; adds r7,#0x34; adds r6,r5; adds r6,#0x48` \u2014 r7=p34, r6=p3C+0x48. agbcc -O2 never allocates r8 from my C (r7 holds p34 instead). Tool: 12 regalloc diffs; calls to sub_080141AC/sub_08013C5C/sub_08013558/sub_08013978/sub_080142C0/sub_08013AC4/sub_080C31E8/sub_08013B5C/sub_080C31E0/sub_080113A8/sub_08011674/sub_08013C8C misplaced. Cannot get closer with pure C. Move on.",
+  "by": "opencode-tidepool-alpha-free-1",
+  "created_at": 1795683534.3657103,
+  "score_before": null,
+  "score_after": null
  }
 ]
