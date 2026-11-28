@@ -9,7 +9,7 @@ struct S_02025FF0_93090 {
     u16 mode;
 };
 extern struct S_02025FF0_93090 gMainWorkspace;
-extern u8 D_08100684[];
+extern u8 gProximityAiAnimTable[];
 
 /* Starts the animation for the current mode (unless mode 1 or an inactive
  * non-mode-2 state), records the script value and advances to the next step. */
@@ -24,7 +24,7 @@ void sub_08093090(void *arg0) {
     if (*(s16 *)(anim + 0x14) != 1 && mode != 2) return;
 
     {
-        u8 *animTable = D_08100684;
+        u8 *animTable = gProximityAiAnimTable;
         u32 offset = *(u32 *)anim << 2;
         animTable += 2;
         setObjectAnimationFrame((s32)sprite, (s32)animParams, *(s16 *)(animTable + offset), 0);

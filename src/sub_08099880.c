@@ -1,4 +1,4 @@
-s32 sub_08011EE8(void *, s32, s32);
+s32 executeMoveCommand(void *, s32, s32);
 s32 sub_080C31E4(void *, void *, s32);
 
 /* Advance the entity's physics block one step under gravity 0x16C1; when the
@@ -9,7 +9,7 @@ void sub_08099880(void *arg0)
   s32 *scriptTable;
   void *work;
   work = *((void **) (((u8 *) arg0) + 0x3C));
-  sub_08011EE8(work, 0x16C1, 0);
+  executeMoveCommand(work, 0x16C1, 0);
   if (4 & (*((u16 *) (((u8 *) work) + 2))))
   {
     *((u8 *) (((u8 *) (((*((s16 *) (((u8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;

@@ -9,7 +9,7 @@ void sub_08007870(Arg0 *arg0)
 {
     u16 buf[16];
     u8 *base, *base2;
-    u32 factor, m1, m2;
+    u32 factor, m0, m1, m2;
     u16 *src, *dst;
     s32 i;
     base = gMainWorkspace;
@@ -18,6 +18,7 @@ void sub_08007870(Arg0 *arg0)
     (*(u32 *)(base + 0x1894))++;
     updateObjectTree(*(void **)(base + 0x1888));
     (*(u32 *)(base + 0x14A8))++;
+    m0 = 0x1F;
     m1 = 0x3E0;
     m2 = 0x7C00;
     base2 = base;
@@ -30,7 +31,7 @@ void sub_08007870(Arg0 *arg0)
         u32 g;
         u32 b;
         c = *src;
-        r = c & 0x1F;
+        r = m0 & c;
         g = (c & m1) >> 5;
         b = (m2 & c) >> 10;
         r = (r * factor) >> 4;

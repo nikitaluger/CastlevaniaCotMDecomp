@@ -35,7 +35,7 @@ extern u32 gMainObjTimerCallbacks;
 void sub_08045BC4(void *owner) {
     struct EffectLogic *logic; struct SpawnSprite *sprite;
     u32 savedAC; s32 zero;
-    u8 *animData; struct ExtraRef *extraRef; s16 animId; s16 frame; u32 layer; u8 kind;
+    u8 *animData; struct ExtraRef *extraRef; s16 animId; u32 layer;
     u16 *attrTable; u32 *cmdTable; u8 *entries;
 
     savedAC = U32(owner, 0xAC);
@@ -53,12 +53,9 @@ void sub_08045BC4(void *owner) {
     initWorkStateForKind(owner, sprite, logic, savedAC, (u32)animId);
     logic->kind = 8;
     initSpriteGraphics(sprite, animData, (u8 *)gSpriteAnimDataTable + logic->cfgIndex * 12);
-    frame = D_080CF858[U8(owner, 0x4C)];
-    setAnimationFrame(sprite, animData, frame, 1);
-    kind = 8;
+    setAnimationFrame(sprite, animData, D_080CF858[U8(owner, 0x4C)], 1);
     setSpriteFacingToTarget(sprite, logic->moveX);
-    layer = 0xFFFFD000;
-    if (sprite->flags0 & 0x10) layer = 0x3000;
+    layer = (sprite->flags0 & 0x10) ? 0x3000 : 0xFFFFD000;
     logic->layer = layer;
     extraRef->val = U16(sprite, 0x28);
     extraRef->byte = 0x18;
@@ -66,7 +63,7 @@ void sub_08045BC4(void *owner) {
     logic->effect1 = allocEffectPart();
     if (logic->effect1 == NULL) { sub_080C31E0(owner, U32(owner, 0x24)); return; }
     logic->effect1->active = 5;
-    logic->effect1->kind = kind;
+    logic->effect1->kind = 8;
     logic->effect1->variant = 1;
     logic->effect1->gfxId = D_080CF5D8[logic->cfgIndex].gfxId;
     logic->effect1->extra0 = attrTable[0];

@@ -6,7 +6,7 @@ extern s32 gMainObjTimerCallbacks;
 s32 getAngleFromDelta(s32, s32);
 s32 setObjectAnimationFrame(s32, s32, s32, s32);
 s32 stepAnimationTrack(s32, s32);
-s32 sub_08011EE8(void *, s32, s32);
+s32 executeMoveCommand(void *, s32, s32);
 s32 setSpriteFlipForDirection(s32, s32);
 s32 sub_0803B0D8(void *, void *, s32);
 s32 sub_0803B0F8(void *, s32, void *, s32);
@@ -24,7 +24,7 @@ void sub_08039034(u8 *behav) {
     s32 dir;
     sub_0803B0D8(owner, ownerData, 0x4000);
     sub_0803B0F8(owner, target, ownerData, (s32)0x080CF114);
-    sub_08011EE8(owner, 0x16C1, 0);
+    executeMoveCommand(owner, 0x16C1, 0);
     stepAnimationTrack(target, ownerInfo);
     setSpriteFlipForDirection(target, *(s32 *)((u8 *)owner + 0x10));
     if (*(u8 *)(ownerData + 4) == 3) {

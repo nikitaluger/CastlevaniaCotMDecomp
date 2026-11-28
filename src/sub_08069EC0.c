@@ -1,6 +1,6 @@
 s32 sub_08005E80(s32);
 s32 setEntityForm(void *, void *, s32);
-s32 sub_0808BBAC(s32, s32, s32);
+s32 queuePaletteEffect(s32, s32, s32);
 void sub_080C31E0(void *, s32);
 void sub_080C31E4(void *, void *, s32);
 extern u8 gMainWorkspace[];
@@ -25,7 +25,7 @@ void sub_08069EC0(void *arg0) {
     *((s32 *) (((char *) subObj) + 0x110)) = *((s32 *) (((char *) obj) + 4)) + coordOffset - *((s32 *) (((char *) ctx) + 0x18));
   }
   *((volatile u16 *) 0x05000000) = 0x4210;
-  sub_0808BBAC(1, 2, 2);
+  queuePaletteEffect(1, 2, 2);
   {
     int state = gMainWorkspace[0x14EE];
     switch (state) {

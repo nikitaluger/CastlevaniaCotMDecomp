@@ -115,8 +115,8 @@ skip_kind:
     *(u32 *)(layer + 0x10) = (u32)sprite;
     *(u16 *)(layer + 0x14) = zero;
 
-    *(u16 *)(work + 4) = 8;
     *(u16 *)(thread + 2) |= 0x1000;
+    *(u16 *)(work + 4) = 8;
     *(u32 *)(work + 0x14) = 0x08671BB0;
     _call_via_r2(thread + 0x18, thread + 0x22, *(s32 *)0x08671BB0);
     *(u8 *)(thread + *(s16 *)(thread + 0x22) * 2 + 0x19) += 1;

@@ -6,7 +6,7 @@ extern void uploadPendingSpriteGraphic(void *, void *);
 extern void updateActorWorldPosition(void *);
 extern s32 updateObjectDisplayState(s32, void *);
 extern void stepAnimationTrack(s32, void *);
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void setAttackHitboxFromAction(s32, void *);
 extern void syncSpriteToWorldPosition(void *, s32);
 extern void _call_via_r1(void *, void *);
@@ -65,7 +65,7 @@ void updateScriptedCombatObject(u8 *self) {
     *(u16 *)(self + SCRIPT_STEP_INDEX_OFFSET) = (u16)(*(u16 *)(self + SCRIPT_STEP_INDEX_OFFSET) - 1);
     if ((*(u16 *)(self + 2) & SCRIPT_OBJ_FLAG_SKIP_ANIM) != 0) goto done;
     stepAnimationTrack(sprite, animTrack);
-    sub_08011EE8(work, *(s32 *)(stepState + 8), 0);
+    executeMoveCommand(work, *(s32 *)(stepState + 8), 0);
 cdc:
     setAttackHitboxFromAction(sprite, work);
     syncSpriteToWorldPosition(self, sprite);

@@ -7,7 +7,7 @@
 extern s32 sub_08005E80(s32 resource);  /* load a graphics resource */
 extern s32 sub_080BB984(s32 work, s32 anim);
 extern s32 sub_080BB9C8(void *self);
-extern s32 sub_080BBA4C(void *self);
+extern s32 positionAttachedParts(void *self);
 extern s32 sub_080BE838(void);  /* load tile set 0x08441630 */
 extern s32 sub_080C31E4(void *, void *, s32);
 
@@ -21,7 +21,7 @@ void sub_080BAE70(void *arg0)
     sub_080BB9C8(arg0);
     if (*(u8 *)((s8 *)((*(s16 *)((s8 *)arg0 + 0x22) * 2) + arg0) + 0x19) == 0xC) {
         sub_08005E80(0x1AB);
-        sub_080BBA4C(arg0);
+        positionAttachedParts(arg0);
     }
     if (*(u8 *)((s8 *)((*(s16 *)((s8 *)arg0 + 0x22) * 2) + arg0) + 0x19) == 0x3C) {
         sub_08005E80(0x1AD);

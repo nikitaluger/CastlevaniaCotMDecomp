@@ -1,4 +1,4 @@
-extern void sub_08011EE8(void *, u32, u32);
+extern void executeMoveCommand(void *, u32, u32);
 extern void stepAnimationTrack(void *, void *);
 extern void sub_08042130(void *, void *);
 extern s32 setAnimationFrame(s32, s32, s32, s32);
@@ -17,7 +17,7 @@ void sub_08041F84(void *arg0)
 u8 *__repair_phase_slot;
     s32 sign;
 
-    sub_08011EE8(work, 0x16C1, 0);
+    executeMoveCommand(work, 0x16C1, 0);
     stepAnimationTrack(sprite, state);
     sub_08042130(anim, sprite);
 

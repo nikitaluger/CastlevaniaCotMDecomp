@@ -1,5 +1,5 @@
 void stepAnimationTrack(void *, void *);
-void sub_08011EE8(void *, u32, u32);
+void executeMoveCommand(void *, u32, u32);
 s32 sub_08013558(void *, void *, void *);
 void spawnContactEffectOnHit(void *, void *);
 void updateActorWorldPosition(void *);
@@ -67,7 +67,7 @@ void sub_0803D588(void *obj) {
             return;
         }
         stepAnimationTrack(sprite, ownerWork);
-        sub_08011EE8(owner, 0x16C1, 0);
+        executeMoveCommand(owner, 0x16C1, 0);
     }
     sub_0803DDF0(sprite, owner);
     sub_08013C8C(obj, sprite);

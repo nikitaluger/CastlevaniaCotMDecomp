@@ -5,7 +5,7 @@
  * part update. */
 extern void sub_08005E80(s32);                    /* play sound */
 extern void stepAnimationTrack(s32, void *);            /* step animation */
-extern void sub_08011EE8(void *, s32, s32);       /* terrain/movement update */
+extern void executeMoveCommand(void *, s32, s32);       /* terrain/movement update */
 extern s32 sub_08013558(s32, void *, void *);     /* part damage/hit update */
 extern void spawnContactEffectOnHit(void *, void *);         /* spawn contact hit effect */
 extern void updateActorWorldPosition(void *);                 /* final position/score update */
@@ -105,7 +105,7 @@ static inline u32 andD(u16 v)
         if (and8000(*(u16 *)(entity + 2))) goto end;
         if (*(s16 *)(parts + 4) == 1)
             stepAnimationTrack(sprite, gfxInit);
-        sub_08011EE8(work, 0x16C1, 0);
+        executeMoveCommand(work, 0x16C1, 0);
     }
     sub_08042900(sprite, work);
     if ((andD(*(u16 *)work) == 0) && *(u16 *)(sprite + 0x28) == 0x14)

@@ -1,6 +1,6 @@
 extern s32 nextRandomWord(void);
 extern void setObjectAnimation(s32, s32, s32, s32);
-extern s32 sub_0801459C(void *, s32);
+extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void sub_080A17B0(s32, s32, void *);
 extern s32 sub_080A17DC(s32, void *, s32, void *, s32);
@@ -47,7 +47,7 @@ void stepActorDirectionChange(void *arg0)
             sub_080C31E8(self + 0x18, self + 0x22, 3, *table);
             return;
         }
-        if (sub_0801459C(anim, 0x200000) != 0)
+        if (objectWithinFocusRadius(anim, 0x200000) != 0)
         {
             setSpriteFacingToTarget(scene, *(s32 *)((u8 *)anim + 0x08));
             randomDir = (s8)(nextRandomWord() & 3);

@@ -3,7 +3,7 @@ extern void spawnEntity(void *a, s32 b, s32 c, s32 d);
 extern void sub_080C31E0(void *a, void *b);
 extern void sub_080C31E4(void *a, void *b, void *c);
 extern void releaseActorEffectParts(void);
-extern void sub_0808BBAC(s32, s32, s32);
+extern void queuePaletteEffect(s32, s32, s32);
 extern u32 gMainObjTimerCallbacks;
 
 /* Sets up an entity's appearance (graphics/palette/animation) and its destruction
@@ -28,7 +28,7 @@ void sub_080834D8(void *entity) {
     spawnEntity(self, 0x77, 0xA, 0x12);
     *(u32 *)(state + 0x10) = 0x80 << 1;
     *(vu16 *)0x05000000 = 0;
-    sub_0808BBAC(0x40, 1, 3);
+    queuePaletteEffect(0x40, 1, 3);
     *(u32 *)(state + 0x14) = 1;
 
     *(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;

@@ -5,7 +5,7 @@ struct MwFieldView {
 };
 extern struct MwFieldView gMainWorkspace;
 
-extern s32 sub_0801459C(void *, s32);
+extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFlipForDirection(void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
@@ -20,7 +20,7 @@ void sub_0804A968(void *arg0)
   u32 *scriptTable;
   u8 *actionList;
   u8 *scriptIndexPtr;
-  if (sub_0801459C(work, 0x700000) == 0)
+  if (objectWithinFocusRadius(work, 0x700000) == 0)
   {
     return;
   }

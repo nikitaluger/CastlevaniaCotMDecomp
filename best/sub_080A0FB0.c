@@ -1,6 +1,6 @@
 extern s32 nextRandomWord(void);
 extern void setObjectAnimation(s32, s32, s32, s32);
-extern s32 sub_0801459C(void *, s32);
+extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void sub_080A17B0(s32, s32, void *);
 extern s32 sub_080A17DC(s32, void *, s32, void *, s32);
@@ -48,7 +48,7 @@ void sub_080A0FB0(void *arg0)
       var_r2 = (s32 *)gMenuScriptCallback;
       goto block_9;
     }
-    if (sub_0801459C(temp_r5, 0x380000) != 0)
+    if (objectWithinFocusRadius(temp_r5, 0x380000) != 0)
     {
       setSpriteFacingToTarget(temp_r7, *((s32 *)((u8 *)temp_r5 + 8)));
       temp_r5_2 = (s8)(nextRandomWord() & 3);

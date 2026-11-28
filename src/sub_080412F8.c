@@ -1,6 +1,6 @@
 extern void stepAnimationTrack(void *, void *);
 extern void sub_080C31E4(void *, void *, s32);
-extern void sub_080415D4(s32, s32, void *, void *);
+extern void startEnemyAction(s32, s32, void *, void *);
 
 /* Advance the enemy's animation; once the animation reports completion (bit 1
  * of its status byte), switch it into the idle action, clear the current script
@@ -13,7 +13,7 @@ void sub_080412F8(void *arg0) {
     s32 *advanceFunc;
     stepAnimationTrack((void *)owner, (void *)animator);
     if (*(u8 *)animator & 2) {
-        sub_080415D4(0, owner, (void *)work, (void *)animator);
+        startEnemyAction(0, owner, (void *)work, (void *)animator);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         advanceFunc = (s32 *)0x08671BB0;
         sub_080C31E4(self + 0x18, self + 0x22, *advanceFunc);

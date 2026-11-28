@@ -41,12 +41,15 @@ void sub_0801B02C(void *arg0) {
         val = *(s32 *)(field + 8) + 0x240000;
 
     *(u32 *)(state + 0x30) = (u32)sub_0801C454(self, val, *(s32 *)(field + 0xC) - 0x280000);
-    *(u16 *)(state + 0x16) = 0x78;
-    ((struct AnimState *)state)->gfx = (struct GfxLayer *)allocEffectPart();
-    if (((struct AnimState *)state)->gfx == NULL)
-        return;
+    {
+        s32 zero = 0;
+        s32 kind = 0x78;
+        *(u16 *)(state + 0x16) = kind;
+        ((struct AnimState *)state)->gfx = (struct GfxLayer *)allocEffectPart();
+        if (((struct AnimState *)state)->gfx == NULL)
+            return;
 
-    { ((struct AnimState *)state)->gfx->renderKind = 0;
+        ((struct AnimState *)state)->gfx->renderKind = zero;
     ((struct AnimState *)state)->gfx->layer = 8;
     ((struct AnimState *)state)->gfx->priority = 1;
     ((struct AnimState *)state)->gfx->gfxIndex = gEffectGfxTable[*(s16 *)(field + 0x1C)].baseTile;

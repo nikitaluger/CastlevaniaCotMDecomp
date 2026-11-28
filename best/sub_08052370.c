@@ -1,0 +1,141 @@
+struct Entity {
+    u8 _0[2];
+    u16 flags;
+    u8 _04[0x10];
+    u32 dispatch;
+    u8 _18[0xA];
+    s16 step;
+    u32 script;
+    u8 _28[0x10];
+    u32 object;
+    u32 part;
+    u8 _40[0xC];
+    u32 f4C;
+    u8 _50[0xC];
+    u32 f5C;
+    u8 _60[0xC];
+    u32 f6C;
+};
+struct Part {
+    u8 _0[8];
+    u32 x;
+    u32 y;
+    u32 _10;
+    u8 _14[8];
+    s16 animId;
+    u8 _1E[4];
+    u16 animSlot;
+    u32 _24;
+    u32 subEffect;
+    u8 _2C[8];
+    u32 anim;
+};
+struct SpriteObj {
+    u16 graphics;
+    u8 _02[0x12];
+    u32 x;
+    u32 y;
+    u32 typeFlags;
+};
+struct SubEffect {
+    u8 f00, f01, f02, f03;
+    u16 f04, f06, f08, f0A, f0C, f0E;
+    u32 f10;
+};
+struct AnimEntry {
+    u16 w0;
+    u16 _2;
+    u16 w1;
+    u8 _6[14];
+};
+void *allocSpriteObject(void);
+void allocWorkSlot(void *, u32, u32, u32);
+void installUpdateHandler(void *, void *, void *);
+void updateScriptedEffectObject(void);
+void sub_080141F8(void *, void *, void *, void *, u32);
+void initSpriteGraphics(void *, void *, void *);
+void setAnimationFrame(void *, void *, u32, u32);
+void *allocEffectPart(void);
+void sub_080C31E0(void *, u32);
+void sub_080C31E4(void *, void *, u32);
+void sub_080148D8(void *);
+extern u8 gEffectGfxTable[];
+extern u8 gSpriteAnimDataTable[];
+extern u16 D_080CFAB8[];
+extern u8 gMainWorkspace[];
+extern u8 gCameraState[];
+extern u32 gMainObjTimerCallbacks;
+extern void registerScriptObject(void *, s32);
+
+void sub_08052370(struct Entity *owner)
+{
+  struct SpriteObj *sprite;
+  struct Part *part;
+  u8 *animData;
+  u8 *attrConfig;
+  u8 *spriteTable;
+  u8 *state;
+  s16 step;
+  void *savedAC;
+  s32 zero;
+
+  savedAC = *(void **)((u8 *)owner + 0xAC);
+  sprite = (struct SpriteObj *) allocSpriteObject();
+  if (sprite == NULL) goto fail;
+  owner->object = (u32) sprite;
+  allocWorkSlot(owner, 0, 0x48, 0);
+  if (owner->part == 0) goto fail;
+  sprite->typeFlags = 0x8000000A;
+  part = (struct Part *) owner->part;
+  animData = ((u8 *) part) + 0x34;
+  installUpdateHandler(owner, part, &updateScriptedEffectObject);
+  sub_080141F8(owner, sprite, part, savedAC, 0x33);
+  initSpriteGraphics(sprite, animData, (void *) (gSpriteAnimDataTable + (12 * ((s32) part->animId))));
+  setAnimationFrame(sprite, animData, 0, 0);
+  part->x = owner->f4C;
+  part->y = owner->f5C;
+  sub_080148D8(sprite);
+  attrConfig = (u8 *) D_080CFAB8;
+  part->subEffect = (u32) allocEffectPart();
+  if (part->subEffect == 0) {
+fail:
+    sub_080C31E0(owner, owner->script);
+    return;
+  }
+  zero = 0;
+  ((u8 *) part->subEffect)[1] = 5;
+  ((u8 *) part->subEffect)[2] = zero;
+  ((u8 *) part->subEffect)[3] = zero;
+  { u8 *sub = (u8 *) part->subEffect; spriteTable = gEffectGfxTable; ((struct SubEffect *) sub)->f04 = ((struct AnimEntry *) (spriteTable + (((s32) part->animId) * 20)))->w0; }
+  ((struct SubEffect *) part->subEffect)->f06 = *((u16 *) (&attrConfig[0]));
+  ((struct SubEffect *) part->subEffect)->f08 = *((u16 *) (&attrConfig[2]));
+  ((struct SubEffect *) part->subEffect)->f0A = *((u16 *) (&attrConfig[4]));
+  ((struct SubEffect *) part->subEffect)->f0C = *((u16 *) (&attrConfig[6]));
+  ((struct SubEffect *) part->subEffect)->f0E = ((struct AnimEntry *) (spriteTable + (((s32) part->animId) * 20)))->w1;
+  *((u32 *) (((u8 *) part->subEffect) + 0x10)) = (u32) sprite;
+  {
+    u8 *pt = gCameraState;
+    u8 *base1;
+    u8 *base2;
+    u32 idx;
+    state = gMainWorkspace;
+    idx = ((u32)*(state + 0x18A8) + 1) * 0x40;
+    base1 = pt + 0x1278;
+    sprite->x = part->x - ((*(u32 *)(base1 + idx) + 0x8000) & 0xFFFF0000);
+    idx = ((u32)*(gMainWorkspace + 0x18A8) + 1) * 0x40;
+    base2 = pt + 0x127C;
+    sprite->y = part->y - ((*(u32 *)(base2 + idx) + 0xFFFF8000) & 0xFFFF0000);
+  }
+  registerScriptObject(owner, 0);
+  owner->flags |= 0x1000;
+  step = *((s16 *) (((u8 *) owner) + 0x22));
+  *((((u8 *) owner) + (((s32) step) * 2)) + 0x19) = 0;
+  {
+    u32 *gptr = &gMainObjTimerCallbacks;
+    u8 *p18 = ((u8 *) owner) + 0x18;
+    u8 *p22 = ((u8 *) owner) + 0x22;
+    sub_080C31E4(p18, p22, *gptr);
+    { s16 i2 = *((s16 *) p22); u8 *p19 = (u8 *)((((s32) i2) * 2) + (u32) owner); p19[0x19] = (u8) (p19[0x19] + 1); }
+    { s16 i3 = *((s16 *) p22); u8 *q = p18 + (((s32) i3) * 2); sub_080C31E0(owner, *((u32 *) ((((u32) (*q)) * 4) + owner->dispatch))); }
+  }
+}

@@ -9,7 +9,7 @@ s32 updateObjectDisplayState(void *, void *);
 void _call_via_r1(void *, s32);
 void _call_via_r3(void *, void *, s32, s32);
 void sub_08011460(void *, void *, s32);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 void sub_08013C8C(void *, void *);
 extern u32 gScriptEventCallbacks;
 struct ContactStatus { u8 pad[0x14]; u16 status; };
@@ -86,7 +86,7 @@ void updateScriptedEnemySpeedCheck(u8 *enemy)
     *(u16 *)(enemy + 0x22) = *(u16 *)(enemy + 0x22) - 1;
     if (*(u16 *)(enemy + 2) & 0x8000) goto end;
     sub_08011460(sprite, animTrack, *(u32 *)stepState);
-    sub_08011EE8(work, 0x16C1, 0);
+    executeMoveCommand(work, 0x16C1, 0);
   }
   *(u16 *)(*(u8 **)(work + 0x28) + 0x14) = 0;
   sub_08013C8C(enemy, sprite);

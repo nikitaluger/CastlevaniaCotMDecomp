@@ -4,11 +4,11 @@ extern void sub_080C31E8(void *, void *, s32, void *);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u8 D_080E03A0[];
+extern u8 gCountdownAdjustmentTable[];
 extern u8 D_084A67F4[];
 extern void *gScriptStepCallbacks;
 
-/* If the scenario flag is set, copy one record of the D_080E03A0 table into
+/* If the scenario flag is set, copy one record of the gCountdownAdjustmentTable table into
  * the destination object, start an action on the actor, then clear this script
  * slot's parameter and advance the script. */
 s32 sub_0806865C(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -30,7 +30,7 @@ s32 sub_0806865C(void *arg0, void *arg1, void *arg2, void *arg3) {
         (*(u16 *)(workBase + 0x28) & *(u16 *)(flagTable + flagOffset)) :
         (altOffset = 0x146C, *(u16 *)((u32)gCameraState + altOffset) & *(u16 *)(flagTable + flagOffset))) {
         *(s32 *)(actor + 0x40) = 0;
-        tableBase = (u32)D_080E03A0;
+        tableBase = (u32)gCountdownAdjustmentTable;
         entryIndex = *(s32 *)(actor + 0x44);
         entryOffset = 0x58 * entryIndex;
         tableBase += 0x1C;

@@ -1,6 +1,6 @@
 s32 scaleByRandom(s32);
 s32 randomSignedOffset(s32);
-void sub_08091E3C(s32, s32, s32, s32, s32, s32);
+void spawnType211Effect(s32, s32, s32, s32, s32, s32);
 s16 divInt32(s16, s32);
 s16 signedRemainder(s16, s32);
 void sub_080C31E4(void *, void *, void *);
@@ -26,7 +26,7 @@ void sub_080965C0(void *self)
     s32 speed = scaleByRandom(0x8000) + 0x2000;
     s16 phase = divInt32(*(s16 *)(state + 0x14), 6);
     phase = signedRemainder(phase, 3);
-    sub_08091E3C(spawnX, spawnY, 0, speed, 0x16C1, phase);
+    spawnType211Effect(spawnX, spawnY, 0, speed, 0x16C1, phase);
   }
   (*(s16 *)(state + 0x14))--;
   if ((*(s16 *)(state + 0x14)) < 0)

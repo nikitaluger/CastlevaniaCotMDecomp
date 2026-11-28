@@ -55,7 +55,7 @@ s32 __repair_phase_y;
         return;
     }
 
-    do { do { do { node = *(u8 **)(actor + 0x30); } while (0); } while (0);
+    do { do { do { do { node = *(u8 **)(actor + 0x30); } while (0); } while (0);
     if (node != NULL) {
         do {
             i++;
@@ -72,19 +72,18 @@ s32 __repair_phase_y;
         return;
 
     *flagPtr = 0x5A; } while (0);
-    obj = spawnBudgetedEffect((s32)actor, 0xFC);
+    do { obj = spawnBudgetedEffect((s32)actor, 0xFC); } while (0);
     if (obj == NULL)
         return;
 
     __repair_phase_g = D_02025FF0.field;
-    lo = __repair_phase_g - 0x680000;
+    lo = __repair_phase_g - 0x680000; } while (0);
     if (lo < diff)
         lo = diff;
-    hi = __repair_phase_g + 0x680000;
-    if (hi > sum)
-        hi = sum;
-
+    r3 = __repair_phase_g + 0x680000;
+    if (r3 > sum)
     r3 = 0;
+        hi = sum;
     a = __repair_phase_g - lo;
     if (a > 0x3FFFFF) {
         __repair_phase_d = hi - __repair_phase_g;
@@ -117,6 +116,6 @@ path_b:
 
 common:
     __repair_phase_p = *(u8 **)(ref + 4);
-    choice = (*(u16 *)(__repair_phase_p + 2)) | 7;
+    z = (*(u16 *)(__repair_phase_p + 2)); choice = z | 7;
     *(s32 *)((u8 *)obj + 0x5C) = choice << 16;
 }

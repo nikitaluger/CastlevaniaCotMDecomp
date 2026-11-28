@@ -6,7 +6,7 @@ extern void sub_0806AB04(void *, s32, void *, void *);
 extern void sub_0806A884(s32, void *);
 extern s32 stepDelayTimer(void *, s32);
 extern void startEffectTimer(void *, s32, s32);
-extern void sub_0806932C(void *, void *);
+extern void spawnActorStateEffect(void *, void *);
 extern u16 sub_0806BCD8(void *, s32, void *, void *);
 extern void sub_0806C6B0(void *, s32, void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
@@ -76,7 +76,7 @@ void updateActorAiAlternateStep(u8 *actor) {
         cmdTable = (s32 *)SCRIPT_STEP_CALLBACK_TABLE;
         sub_080C31E8(actor + 0x18, actor + 0x22, ACTION_ALT_STEP_FAIL, *cmdTable);
     }
-    sub_0806932C(actor, ai);
+    spawnActorStateEffect(actor, ai);
     *(s32 *)((u8 *)work + 0xC8) = (u16)sub_0806BCD8(actor, target, ai, ai);
     if (((struct SpawnObj *)work)->command != 0) {
         u8 *stateByte;

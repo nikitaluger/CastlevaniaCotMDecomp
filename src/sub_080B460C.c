@@ -1,6 +1,6 @@
 s32 setObjectAnimation(s32, s32, s32, s32);
 s32 advanceAnimTrack(s32, s32);
-s32 sub_08011EE8(void *, s32, s32);
+s32 executeMoveCommand(void *, s32, s32);
 s32 sub_080C31E4(void *, void *, s32);
 
 /* Sprite-step script callback: switch the companion sprite to animation 0x33
@@ -18,7 +18,7 @@ void sub_080B460C(void *entity)
   seq = work + 0x34;
   setObjectAnimation(sprite, seq, 0x33, 0);
   advanceAnimTrack(sprite, seq);
-  sub_08011EE8(work, 0x4000, 0);
+  executeMoveCommand(work, 0x4000, 0);
   if (0x201 & (*((u16 *) (((s8 *) work) + 2))))
   {
     *((s32 *) (((s8 *) work) + 0x10)) = 0;

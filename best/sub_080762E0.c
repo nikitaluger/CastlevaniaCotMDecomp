@@ -44,7 +44,7 @@ void sub_080762E0(void *arg0)
   *((s32 *) (((u8 *) r4v) + 0x4)) = (*((s32 *) (((u8 *) r4v) + 0x4))) + (*((s32 *) (((u8 *) r4v) + 0xC)));
   p = &gMainWorkspace;
   *((u16 *) r6v) = p->f18C2;
-  t = (*((u16 *) (((u8 *) r6v) + 0x8))); *((u16 *) (((u8 *) r6v) + 0x8)) = t + 0x800;
+  t = *((u16 *) (((u8 *) r6v) + 0x8)); { u32 c = 0x800; t = c + t; } *((u16 *) (((u8 *) r6v) + 0x8)) = t;
   r8v = *((s32 *) (((u8 *) r4v) + 0x8));
   r9v = *((s32 *) (((u8 *) r4v) + 0xC));
   setDirectionVector(r4v, (u8) (0 - ((*((u16 *) (((u8 *) r6v) + 0x8))) >> 8)));
@@ -148,4 +148,3 @@ void sub_080762E0(void *arg0)
   return;
 
 }
-

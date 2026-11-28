@@ -1,6 +1,6 @@
 extern void sub_08005E80(s32);
 extern void stepAnimationTrack(s32, void *);
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void updateActorWorldPosition(void *);
 extern s32 updateObjectDisplayState(s32, void *);
 extern void applySpritePaletteVariant(void *, s32);
@@ -97,7 +97,7 @@ void updateScriptedActorWithParts(u8 *entity)
       return;
     }
     stepAnimationTrack(sprite, animTrack);
-    sub_08011EE8(work, 0x16C1, 0);
+    executeMoveCommand(work, 0x16C1, 0);
   }
   if ((*((u16 *) work) & 0x0D) == 0)
   {

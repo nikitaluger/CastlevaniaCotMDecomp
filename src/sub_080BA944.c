@@ -4,7 +4,7 @@ void setFacingDirection(void *, s32);
 void _call_via_r3(void *, void *, s32, s32);
 void sub_080BB984(void *, void *);
 void sub_080BB9C8(void *);
-void sub_080BBA4C(void *);
+void positionAttachedParts(void *);
 void sub_080BBA08(void *);
 void _call_via_r2(void *, void *, s32);
 
@@ -55,7 +55,7 @@ void sub_080BA998(void *arg0) {
     sub_080BB984(work, (u8 *)work + 0x48);
     sub_080BB9C8(arg0);
     if (*(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) == 0x0C) {
-        sub_080BBA4C(arg0);
+        positionAttachedParts(arg0);
     }
     if (*(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) == 0x3C) {
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;

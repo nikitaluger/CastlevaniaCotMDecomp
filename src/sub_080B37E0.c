@@ -17,7 +17,7 @@ void sub_080B37E0(void *arg0)
   setObjectAnimation(sprite, animState, 0, 1);
   advanceAnimTrack(sprite, animState);
   setSpriteFacingToTarget(sprite, *((u32 *) (work + 0x08)));
-  if ((gMainWorkspace.modeWord != 0) && ((sub_0801459C(work, 0x600000) != 0) || ((*((u16 *) work)) & 0x02)))
+  if ((gMainWorkspace.modeWord != 0) && ((objectWithinFocusRadius(work, 0x600000) != 0) || ((*((u16 *) work)) & 0x02)))
   {
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
     scriptTable = 0x08671BD0;

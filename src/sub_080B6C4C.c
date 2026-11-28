@@ -1,6 +1,6 @@
 void stepAnimationTrack(s32, void *);
 void setAnimationFrame(s32, void *, s32, s32);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 void sub_080B72CC(void *);
 void sub_08005E80(s32);
 void sub_080C31E4(void *, void *, s32);
@@ -14,7 +14,7 @@ void sub_080B6C4C(void *arg0) {
     u8 *animDesc = motion + 0x34;
 
     stepAnimationTrack(anim, animDesc);
-    sub_08011EE8(motion, 0, 0);
+    executeMoveCommand(motion, 0, 0);
     if ((1 & *(u16 *)(*(u8 **)(motion + 0x28) + 0x14)) || (*(u16 *)(motion + 2) != 0)) {
         void **litp;
         sub_080B72CC(arg0);

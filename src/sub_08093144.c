@@ -1,5 +1,5 @@
 extern void setObjectAnimationFrame(void *, void *, s32, s32);
-extern s64 sub_0809329C(void *);
+extern s64 isPlayerInEntityZone(void *);
 extern void sub_080C31E4(void *, void *, u32);
 extern s32 gMainObjTimerCallbacks[];
 extern struct GameState { u8 _0[0x3C]; u16 mode; } gMainWorkspace;
@@ -21,7 +21,7 @@ void sub_08093144(void *self) {
     *(u8 *)(sprite + 0x2A) &= 0xBF;
     if (gMainWorkspace.mode == 2) return;
     if (*(u16 *)(*(u8 **)(work + 0x18)) == 0x2000) return;
-    if ((s32)sub_0809329C(self) != 0) return;
+    if ((s32)isPlayerInEntityZone(self) != 0) return;
     setObjectAnimationFrame(sprite, animState, D_08100684[*(u32 *)work].frame, 0);
     zero = 0;
     *(u16 *)(work + 0x16) = 1;

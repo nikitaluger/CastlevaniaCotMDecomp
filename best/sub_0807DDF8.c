@@ -6,7 +6,7 @@ struct R5 { u8 _00[0x04]; u16 f04,f06,f08; u8 _0A[0x1A]; u32 f24; };
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u8 D_00001510[];
-extern u8 D_00001728[];
+extern u8 gPlayerWorldXOffset[];
 extern u32 D_0202771C;
 void startEffectTimer(u32, u32, u32);
 void *allocEffectPart(void);

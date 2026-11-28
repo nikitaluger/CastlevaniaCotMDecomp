@@ -39,7 +39,7 @@ struct S_02021E90
 extern struct S_02025FF0 gMainWorkspace;
 extern struct S_02021E90 gCameraState;
 extern u8 gGameStatus[];
-extern u8 D_080E03A0[];
+extern u8 gCountdownAdjustmentTable[];
 extern void *gScriptStepCallbacks;
 extern void *D_084A67FC;
 extern void *D_084A6814;
@@ -79,7 +79,7 @@ void sub_08067B10(struct Arg0 *arg0)
     u32 off;
     s32 cur;
     s32 lim;
-    tbl = D_080E03A0;
+    tbl = gCountdownAdjustmentTable;
     off = (*new_var2) * 0x58;
     do { do { g4->f0C = (cur = g4->f0C + (*((s32 *) (tbl - (-off))))); } while (0); } while (0);
     temp = off + 4;

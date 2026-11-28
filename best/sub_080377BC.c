@@ -139,15 +139,26 @@ init_second:
     *(u32 *)(sprite + 0x18) = *(u32 *)(work + 0x0C) - ((*(u32 *)(scrollYBase + scrollRow) + 0xFFFF8000) & 0xFFFF0000);
 
     sub_08016664(obj, 0);
-    *(u16 *)(obj + 2) |= 0x1000;
-    stepClear = (u8 *)(*(s16 *)(obj + 0x22) * 2 + obj + 0x19);
-    *stepClear = zero;
-    timerCallbacks = gMainObjTimerCallbacks;
-    sub_080C31E4(obj + 0x18, obj + 0x22, timerCallbacks[0]);
-    stepAdvance = (u8 *)(*(s16 *)(obj + 0x22) * 2 + obj + 0x19);
-    *stepAdvance = *stepAdvance + 1;
-    stepWord = (u8 *)(obj + 0x18 + *(s16 *)(obj + 0x22) * 2);
-    cleanupTable = *(u8 **)(obj + 0x14);
-    do { cleanupFn = (void *)cleanupTable[*stepWord]; } while (0);
-    sub_080C31E0(obj, cleanupFn);
+    {
+        u16 flags = *(u16 *)(obj + 2);
+        flags |= 0x1000;
+        *(u16 *)(obj + 2) = flags;
+    }
+    *(u8 *)((u32)(*(s16 *)(obj + 0x22) * 2) + (u32)obj + 0x19) = (u8)zero;
+    {
+        u32 *scriptCallback = gMainObjTimerCallbacks;
+        u8 *scriptState = obj + 0x18;
+        sub_080C31E4(scriptState, obj + 0x22, *scriptCallback);
+        {
+            u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(obj + 0x22) * 2) + (u32)obj + 0x19);
+            *stepBytePtr = (u8)(*stepBytePtr + 1);
+            stepBytePtr = scriptState;
+            stepBytePtr += *(s16 *)(obj + 0x22) * 2;
+            {
+                u8 stepByte = *stepBytePtr;
+                void *finalCleanupFn = ((void **)*(void **)(obj + 0x14))[stepByte];
+                sub_080C31E0(obj, finalCleanupFn);
+            }
+        }
+    }
 }

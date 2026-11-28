@@ -1,6 +1,6 @@
 extern void sub_0803B194(void *);
 extern void sub_080113A8(void *, void *);
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void sub_08012704(s32, s32, s32, s32, void *);
 extern s32 sub_08012A94(s32, s32, s32);
 extern void *spawnBudgetedEffect(s32, s32);
@@ -43,7 +43,7 @@ void sub_08036304(void *entity) {
                 *(u32 *)(component + 0x10) = *(u32 *)(component + 0x10) + 0x10000;
         }
     }
-    sub_08011EE8(component, 0x16C1, 0);
+    executeMoveCommand(component, 0x16C1, 0);
 
     if (*(u16 *)((u8 *)sprite + 0x28) == 0x22 && *(u8 *)(pose + 0x18) != 2 &&
         *(u32 *)(component + 0x10) == 0) {

@@ -1,4 +1,4 @@
-extern u8 D_080CF9BC[];
+extern u8 gScriptEffectLayerAttrs[];
 extern u32 gScriptStepCallbacks[];
 
 void stepAnimationTrack(s32, void *);
@@ -24,7 +24,7 @@ void sub_0804D048(u8 *arg0) {
         *(s32 *)(target + 0x10) = velocity;
         setSpriteFlipForDirection(sprite, velocity);
         setAnimationFrame((s32)sprite, anim, 0, 1);
-        copyPoseAttrs(*(void **)(target + 0x28), D_080CF9BC);
+        copyPoseAttrs(*(void **)(target + 0x28), gScriptEffectLayerAttrs);
         bounceState = (u16 *)(arg0 + 0x4C);
         zero = 0;
         one = 0x100;

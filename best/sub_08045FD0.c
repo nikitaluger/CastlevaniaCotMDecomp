@@ -1,8 +1,8 @@
 extern void stepAnimationTrack(void *, void *);
 extern s32 signOf(s32);
-extern s32 sub_0801459C(void *, s32);
+extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFacingToTarget(void *, s32);
-extern void sub_08011EE8(void *, volatile unsigned long long, s32);
+extern void executeMoveCommand(void *, volatile unsigned long long, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void _call_via_r2(void *, void *, void (*)(void *, void *));
 extern void (*gMainObjTimerCallbacks)(void *, void *);
@@ -25,7 +25,7 @@ void sub_08045FD0(void *arg0)
       sign = signOf(*((s32 *) (work + 8)));
       if (((((*((u16 *) (((u8 *) view) + 2))) & 0x10) != 0) && (sign == 1)) || ((((*((u16 *) (((u8 *) view) + 2))) & 0x10) == 0) && (sign == (-1))))
       {
-        if (sub_0801459C(work, 0x700000) != 0)
+        if (objectWithinFocusRadius(work, 0x700000) != 0)
         {
           setAnimationFrame(view, anim, D_080CF85E[*((u8 *) (arg + 0x4C))], 0);
           {
@@ -53,7 +53,7 @@ void sub_08045FD0(void *arg0)
   }
   if ((*((u8 *) (frame + 2))) != 0)
   {
-    sub_08011EE8(work, (s32) 0x16C1FFFF, 0);
+    executeMoveCommand(work, (s32) 0x16C1FFFF, 0);
     *((u8 *) (frame + 2)) = (*((u8 *) (frame + 2))) - 1;
   }
 }

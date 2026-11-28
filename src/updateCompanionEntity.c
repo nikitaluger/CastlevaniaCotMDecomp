@@ -6,7 +6,7 @@ extern void uploadPendingSpriteGraphic(void *, void *);
 extern void updateActorWorldPosition(void *);
 extern s32 updateObjectDisplayState(s32, void *);
 extern void stepAnimationTrack(s32, void *);
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void syncSpriteToWorldPosition(void *, s32);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
@@ -63,7 +63,7 @@ void updateCompanionEntity(u8 *companion) {
     *(u16 *)(companion + 0x22) = (u16)(*(u16 *)(companion + 0x22) - 1);
     if ((*(u16 *)(companion + 2) & 0x8000) != 0) goto done;
     stepAnimationTrack(owner, animTrack);
-    sub_08011EE8(entity, 0x16C1, 0);
+    executeMoveCommand(entity, 0x16C1, 0);
 cdc:
     if ((*(u16 *)entity & 0xC) == 0 && *(u16 *)(owner + 0x28) == 0x17) {
         struct SubObjectFlags *subObjectFlags = (struct SubObjectFlags *)*(u8 **)(timers + 0x14);

@@ -3,7 +3,7 @@ extern u32 D_08106E38[];     /* id table immediately after the 9 slots */
 
 /* Walk the nine fixed slots at 0x08106DCC and call the callback on each object
  * whose id differs from D_08106E38[arg1*2]; arg0 selects whether to pass arg3
- * too. (The twin sub_08005FC4 calls back on matching ids.) */
+ * too. (The twin callOnMatchingObjects calls back on matching ids.) */
 void sub_08006044(volatile s32 arg0, u16 arg1, s32 arg2, s32 arg3, void *arg4)
 {
     u32 i;

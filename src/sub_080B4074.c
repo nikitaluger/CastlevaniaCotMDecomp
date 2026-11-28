@@ -1,4 +1,4 @@
-extern s32 sub_0801459C(void *, s32);
+extern s32 objectWithinFocusRadius(void *, s32);
 extern s32 absXFromFocus(s32);
 extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E8(void *, void *, u16, s32);
@@ -21,7 +21,7 @@ void sub_080B4074(u8 *arg0)
   }
   else
   {
-    s32 distance = sub_0801459C(entity, 0x400000);
+    s32 distance = objectWithinFocusRadius(entity, 0x400000);
     reaction = (((-distance) | distance) >> 31) & 2;
   }
   timer = (*((u8 *) (body + 0x1F))) + 1;

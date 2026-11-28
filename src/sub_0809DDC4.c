@@ -1,4 +1,4 @@
-extern void sub_08005FC4(s32, s32, s32, s32, void *);
+extern void callOnMatchingObjects(s32, s32, s32, s32, void *);
 extern void setObjectAnimation(u16 *, s32, s32, s32);
 extern void spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
 extern void sub_0809E278(u16 *, s32, u8 *, s32);
@@ -35,7 +35,7 @@ void sub_0809DDC4(u8 *arg0) {
         spawnJitteredParticles(2, 2, posX, posY, 0x100000, 0x100000);
     }
     if (*((u8 *)((s16)*(s16 *)(arg0 + 0x22) * 2 + (u32)arg0) + 0x19) == 0xB4) {
-        sub_08005FC4(0, 0x186, 3, 0, &sub_080C0384);
+        callOnMatchingObjects(0, 0x186, 3, 0, &sub_080C0384);
         *((u8 *)((s16)*(s16 *)(arg0 + 0x22) * 2 + (u32)arg0) + 0x19) = 0;
         callback = (s32 *)0x08671BB0;
         sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *callback);

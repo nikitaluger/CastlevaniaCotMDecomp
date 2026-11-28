@@ -1,6 +1,6 @@
 extern u32 nextRandomWord(void);              /* pseudo-random number */
 extern s32 randomSignedOffset(s32);                /* random in [0, arg) */
-extern void sub_08005FC4(s32, s32, s32, s32, void *);
+extern void callOnMatchingObjects(s32, s32, s32, s32, void *);
 extern void spawnVariant2Effect(s32, s32, s32);     /* spawn a particle at x, y */
 extern void sub_08098428(s32, s32);          /* scale OBJ palettes by arg1/0x10000 */
 extern s32 sub_080C31E0(s32, s32);           /* call the sine table entry */
@@ -44,7 +44,7 @@ void updateFadingParticleEffect(void *effect) {
         spawnVariant2Effect(x, *(s32*)((u8*)bodyWork+0x0C) + ((spread >> 8) * (sub_080C31E0(angle, *sinTable) >> 8)) + 0x100000, 8);
     }
     if (gMainWorkspace.mode == 3) {
-        sub_08005FC4(0, 0x186, 3, 0, &sub_080C0384);
+        callOnMatchingObjects(0, 0x186, 3, 0, &sub_080C0384);
         childAnimFlag = (u8*)childObj + 0x34;
         zero = 0;               /* match: keep a zero value live in a register */
         *childAnimFlag = 1;

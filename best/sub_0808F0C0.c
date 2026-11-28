@@ -1,0 +1,147 @@
+extern u8 *allocSpriteObject(void);
+extern s32 allocWorkSlot(u8 *, s32, s32, s32);
+extern s32 sub_0808F61C(s32);
+extern u8 *allocMotionTracker(void);
+extern u8 *allocEffectPart(void);
+extern s32 _call_via_r1(s32, s32);
+extern s32 _call_via_r2(s32, s32, s32);
+extern void sub_0808F590(void *entity);
+extern void sub_0808F5BC(void *entity);
+extern u8 gMainWorkspace[];
+extern u8 gCameraState[];
+extern u32 D_0866F900[];
+extern u16 D_08100338[];
+extern s32 gMainObjTimerCallbacks;
+
+void sub_0808F0C0(u8 *entity)
+{
+    u8 *source;
+    u8 *sprite;
+    u8 *work;
+    u8 *stateTail;
+    u8 *motion;
+    u8 *effect;
+    s16 *params;
+    s16 *params_1;
+    s32 check;
+    u32 checkVal;
+    s32 slot;
+    u8 command;
+    s32 *callbacks;
+    s32 zero1;
+    s32 zero2;
+    u8 *ws;
+    u32 off1;
+    u32 off2;
+    u8 *roomIndex;
+    u8 *coordTable;
+    u8 *coordXPtr;
+    u32 tableIdx;
+    u32 xoff;
+    u32 yoff;
+    u32 xAdj;
+    u32 yAdj;
+
+    source = *(u8 **)(entity + 0xAC);
+    sprite = allocSpriteObject();
+    if (sprite == 0)
+        goto fail;
+    *(u32 *)(entity + 0x38) = (u32)sprite;
+    allocWorkSlot(entity, 0, 0x44, 0);
+    work = *(u8 **)(entity + 0x3C);
+    if (work == 0)
+        goto fail;
+    *(u32 *)(work + 0x24) = *(u32 *)(entity + 0x24);
+    *(u32 *)(entity + 0x24) = (u32)sub_0808F590;
+    params_1 = *(s16 **)(source + 4);
+    *(u32 *)(work + 8) = (u32)((s32)params_1[0] << 16);
+    *(u32 *)(work + 0xC) = (u32)((s32)params_1[1] << 16);
+    ws = gMainWorkspace;
+    off1 = 0x18C2;
+    {
+        u16 flags = *(u16 *)sprite | *(u16 *)(ws + off1);
+        zero1 = 0;
+        zero2 = 0;
+        zero1 += zero2;
+        *(u16 *)sprite = flags;
+    }
+    *(u32 *)(sprite + 0x1C) = 0x0800000C;
+    coordTable = gCameraState;
+    off2 = 0x18A8;
+    roomIndex = ws + off2;
+    {
+        u8 idx = *(u8 *)roomIndex;
+        tableIdx = ((u32)idx + 1) * 0x40;
+        xoff = 0x1278;
+        coordXPtr = coordTable + xoff;
+        xAdj = *(u32 *)(coordXPtr + tableIdx);
+    }
+    *(u32 *)(sprite + 0x14) = *(u32 *)(work + 8) - ((xAdj + 0x8000) & 0xFFFF0000);
+    {
+        u8 idx = *(u8 *)roomIndex;
+        tableIdx = ((u32)idx + 1) * 0x40;
+        yoff = 0x127C;
+        coordTable += yoff;
+        yAdj = *(u32 *)(coordTable + tableIdx);
+    }
+    *(u32 *)(sprite + 0x18) = *(u32 *)(work + 0xC) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
+    stateTail = work + 0x34;
+    check = sub_0808F61C(*(s32 *)(sprite + 0x18));
+    *(u32 *)(work + 0x34) = (u32)check;
+    if (check < 0)
+        goto fail;
+    checkVal = (u32)allocMotionTracker();
+    *(u32 *)(stateTail + 4) = checkVal;
+    if (checkVal == 0)
+        goto fail;
+    *(u8 *)(*(u8 * volatile *)(stateTail + 4) + 1) = 7;
+    *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 2) = (u16)zero2;
+    params = *(s16 **)(source + 4);
+    *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 4) = (u16)params[0];
+    *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 6) = (u16)(params[1] - 0xF);
+    *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 8) = 0x10;
+    *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 0xA) = 0x10;
+    *(u32 *)(*(u8 * volatile *)(stateTail + 4) + 0xC) = (u32)entity;
+    effect = allocEffectPart();
+    *(u32 *)(stateTail + 8) = (u32)effect;
+    if (effect == 0)
+        goto fail;
+    goto main;
+fail:
+    _call_via_r1((s32)entity, *(u32 *)(entity + 0x24));
+    return;
+main:
+    *(u8 *)(*(volatile u8 **)(stateTail + 8) + 1) = (u8)zero1;
+    *(u8 *)(*(volatile u8 **)(stateTail + 8) + 2) = 8;
+    *(u8 *)(*(volatile u8 **)(stateTail + 8) + 3) = 1;
+    *(u16 *)(*(volatile u8 **)(stateTail + 8) + 4) = 0x30;
+    *(u16 *)(*(volatile u8 **)(stateTail + 8) + 6) = 0xB;
+    *(u16 *)(*(volatile u8 **)(stateTail + 8) + 8) = 8;
+    *(u16 *)(*(volatile u8 **)(stateTail + 8) + 0xA) = 0xFFFF;
+    *(u16 *)(*(volatile u8 **)(stateTail + 8) + 0xC) = 0xFFF0;
+    *(u16 *)(*(volatile u8 **)(stateTail + 8) + 0xE) = 0x64;
+    *(u32 *)(*(volatile u8 **)(stateTail + 8) + 0x10) = (u32)sprite;
+    *(u16 *)(*(volatile u8 **)(stateTail + 8) + 0x14) = (u16)zero1;
+    *(u32 *)(stateTail + 0xC) = (u32)zero2;
+    *(u16 *)(work + 4) = 0x10;
+    {
+        u8 *tableA = D_0866F900;
+        checkVal = (u32)*(s32 *)(work + 0x34);
+        *(u32 *)(sprite + 0x24) = *(u32 *)(tableA + checkVal * 4);
+    }
+    {
+        u8 *tableB = D_08100338;
+        *(u16 *)(sprite + 0x28) = *(u16 *)(tableB + checkVal * 2);
+    }
+    *(u32 *)(entity + 0x9C) = (u32)sub_0808F5BC;
+    *(u16 *)(entity + 2) |= 0x1000;
+    slot = *(s16 *)(entity + 0x22);
+    *(u8 *)(entity + 0x19 + slot * 2) = (u8)zero1;
+    callbacks = &gMainObjTimerCallbacks;
+    _call_via_r2((s32)(entity + 0x18), (s32)(entity + 0x22), *callbacks);
+    slot = *(s16 *)(entity + 0x22);
+    *(u8 *)(entity + 0x19 + slot * 2) += 1;
+    slot = *(s16 *)(entity + 0x22);
+    command = *(u8 *)(entity + 0x18 + slot * 2);
+    _call_via_r1((s32)entity, *(u32 *)(*(u32 *)(entity + 0x14) + command * 4));
+}

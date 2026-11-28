@@ -1,7 +1,7 @@
 s32 isOutsideCameraBounds(s32 a, s32 b);
 s32 updateObjectDisplayState(void *a, void *b);
 void stepAnimationTrack(void *a, void *b);
-void sub_08011EE8(void *a, s32 b, s32 c);
+void executeMoveCommand(void *a, s32 b, s32 c);
 void sub_080C31E0(void *a, void *b);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
@@ -26,7 +26,7 @@ void sub_08059FF0(void *entity)
     goto calc;
   }
   stepAnimationTrack(sprite, anim);
-  sub_08011EE8(body, 0x2221, 0);
+  executeMoveCommand(body, 0x2221, 0);
   if ((*((u16 *) (((u8 *) body) + 0x02))) & 4)
   {
     goto end;

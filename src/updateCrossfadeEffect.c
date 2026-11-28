@@ -2,7 +2,7 @@
  * 0..16 blend wave into the object and the gfx state, then dispatches the
  * script-step handler on the timed or button-driven milestones. */
 extern void playSound(u16);
-extern void sub_08005FC4(s32, s32, s32, s32, void *);
+extern void callOnMatchingObjects(s32, s32, s32, s32, void *);
 extern void sub_080C0384(void);
 extern void sub_080C050C(s32);
 extern s64 sub_080C1BF0(s64, s64);
@@ -47,7 +47,7 @@ void updateCrossfadeEffect(u8 *self)
   gCrossfadeGfxState.weights = (u16) (blend | ((16 - blend) << 8));
   if (((u32) (*((s32 *) (self + 4)))) > 0x2EE)
   {
-    sub_08005FC4(0, 1, 6, 0, &sub_080C0384);
+    callOnMatchingObjects(0, 1, 6, 0, &sub_080C0384);
     gMenuState = 2;
     {
       u8 *stepTimer = (u8 *) ((((u32) (*((s16 *) (self + 0x22)))) * 2) + ((u32) self));

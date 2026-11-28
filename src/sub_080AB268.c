@@ -1,4 +1,4 @@
-s32 sub_0801459C(void *, s32);
+s32 objectWithinFocusRadius(void *, s32);
 void setSpriteFacingToTarget(void *, s32);
 void sub_080AC908(void *, void *, void *, void *);
 void sub_080C31E4(void *, void *, s32);
@@ -24,7 +24,7 @@ void sub_080AB268(void *entity) {
     setSpriteFacingToTarget(companion, *(s32 *)(scriptState + 0x08));
 
     if (gMainWorkspace.w != 0) {
-        if (sub_0801459C(scriptState, 0x700000) != 0 || (*(u16 *)scriptState & 2)) {
+        if (objectWithinFocusRadius(scriptState, 0x700000) != 0 || (*(u16 *)scriptState & 2)) {
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
             handlerTable = &gMainObjTimerCallbacks;
             sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);

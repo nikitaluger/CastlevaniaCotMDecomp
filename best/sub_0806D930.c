@@ -79,9 +79,8 @@ void sub_0806D930(u8 *arg0)
     }
     else
     {
-      e = (void *) D_080E0970;
+      e = (void *) (((char *) D_080E0970) + ((s32) ((*p2) * 8)));
     }
-    e = (void *) (((char *) e) + ((s32) ((*p2) * 8)));
     *((s16 *) (arg0 + 0x1A)) = (*((s16 *) (arg0 + 0x1A))) + (*((u16 *) (e + 0)));
     *((s16 *) (arg0 + 0x22)) = (*((s16 *) (arg0 + 0x22))) + (*((u16 *) (e + 2)));
     *((s16 *) (arg0 + 0x2A)) = (*((s16 *) (arg0 + 0x2A))) + (*((u16 *) (e + 4)));
@@ -101,7 +100,7 @@ void sub_0806D930(u8 *arg0)
     u8 v304 = base[0x304];
     u8 *entry = rec + ((v304 * 3) * 4);
     u8 *flagp = gMainWorkspace + 0x14ED;
-    u8 flag = *flagp;
+    volatile int flag = *flagp;
     if (flag != 0)
     {
       *((s16 *) (arg0 + 0x1C)) = sub_080C3824((*((s16 *) (arg0 + 0x1C))) * ((s32) (*((s16 *) (entry + 8)))), 100);
@@ -139,7 +138,8 @@ void sub_0806D930(u8 *arg0)
         break;
 
       case 0x2A:
- do { *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) / 2; break; } while (0);
+        *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) / 2;
+        break;
 
       case 0xA5:
         *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) + divInt32(*((s32 *) (base + 0x90)), 0x5460);
@@ -297,3 +297,4 @@ void sub_0806D930(u8 *arg0)
     *((s16 *) (arg0 + 0x36)) = 0x270F;
   }
 }
+

@@ -1,4 +1,4 @@
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void sub_080C31E4(void *, void *, u32);
 extern void sub_080C31E8(void *, void *, s32, u32);
 extern u32 gMainObjTimerCallbacks[];
@@ -16,7 +16,7 @@ void sub_0809980C(void *arg0)
     struct WorkFlags *work = (struct WorkFlags *)*(u8 **)((u8 *)arg0 + 0x3C);
     u32 flagBit;
 
-    sub_08011EE8(work, 0x2D82, 0);
+    executeMoveCommand(work, 0x2D82, 0);
     flagBit = 1 & work->flags;
     if (flagBit)
     {

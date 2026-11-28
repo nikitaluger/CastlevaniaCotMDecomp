@@ -75,7 +75,7 @@ void updateScriptedEntityAi(u8 *entity) {
         *(u16 *)(entity + 0x22) = (u16)(*(u16 *)(entity + 0x22) - 1);
         if (*(u16 *)(entity + 2) & 0x8000) return;
         sub_08011460(sprite, anim, *(s32 *)actor48);
-        sub_08011EE8(actor, 0x16C1, 0);
+        executeMoveCommand(actor, 0x16C1, 0);
     }
 label_else:
     *(u16 *)(*(void **)(actor + 0x28) + 0x14) = 0;

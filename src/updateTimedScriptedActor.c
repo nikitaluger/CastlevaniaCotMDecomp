@@ -7,7 +7,7 @@
 #define STEP_TIMER(obj) (*(u8 *)((u32)(*(s16 *)((u8 *)(obj) + 0x22)) * 2 + (u32)(obj) + 0x1B))
 void playSound(s32);
 void stepAnimationTrack(void *, void *);
-void sub_08011EE8(void *, void *, s32);
+void executeMoveCommand(void *, void *, s32);
 s32 sub_08013558(void *, void *, void *);
 void spawnContactEffectOnHit(void *, void *);
 void updateActorWorldPosition(void *);
@@ -16,7 +16,7 @@ void applySpritePaletteVariant(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 checkActorViewBounds(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
-void sub_08053DFC(void *, void *);
+void setTimedActorHitbox(void *, void *);
 s32 _call_via_r1(s32, s32);
 void _call_via_r3(void *, void *, u32, u32);
 
@@ -78,9 +78,9 @@ void updateTimedScriptedActor(void *obj) {
         }
         stepAnimationTrack(sprite, animTrack);
         if (STEP_OPCODE(obj) != 0) {
-            sub_08011EE8(work, *(void **)stepState, 0);
+            executeMoveCommand(work, *(void **)stepState, 0);
         }
     }
-    sub_08053DFC(sprite, work);
+    setTimedActorHitbox(sprite, work);
     syncSpriteToWorldPosition(obj, sprite);
 }

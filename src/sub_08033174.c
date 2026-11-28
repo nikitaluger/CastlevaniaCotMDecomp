@@ -94,7 +94,7 @@ void syncChildObjectParams(u8 *owner, u8 *source, u8 *params)
 /* Copy the motion-parameter entry for the actor's current action into its view
  * object: action indices 0x43..0x47 select table entries 1..5 (entry 0 is the
  * default), 8 bytes per entry at 0x080CEC8C. */
-void sub_08033950(void *arg0, void *arg1) {
+void setSpritePoseAttrs(void *arg0, void *arg1) {
     u16 action;
     u32 idx;
     u32 entry;

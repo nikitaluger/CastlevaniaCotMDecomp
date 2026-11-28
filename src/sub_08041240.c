@@ -1,6 +1,6 @@
 void stepAnimationTrack(void *, void *);
-void sub_08011EE8(void *, s32, s32);
-void sub_080415D4(s32, void *, void *, void *);
+void executeMoveCommand(void *, s32, s32);
+void startEnemyAction(s32, void *, void *, void *);
 void sub_080C31E4(void *, void *, u32);
 extern u32 gMainObjTimerCallbacks;
 
@@ -21,12 +21,12 @@ void sub_08041240(void *self)
   *activeFlag = one;
   *((u8 *) ((*((u8 **) (((u8 *) self) + 0x30))) + 0x70)) = one;
   stepAnimationTrack(fx, track);
-  sub_08011EE8(component, 0x16C1, 0);
+  executeMoveCommand(component, 0x16C1, 0);
   ;
   if ((*((u16 *) (((u8 *) component) + 2))) & 4)
   {
     u32 *pd;
-    sub_080415D4(2, fx, component, track);
+    startEnemyAction(2, fx, component, track);
     *((u8 *) initDone) = (u8) zero;
     *activeFlag = (u8) zero;
     *((u8 *) ((*((u8 **) (((u8 *) self) + 0x30))) + 0x70)) = (u8) zero;

@@ -155,7 +155,7 @@ _skip_kind:
     { u32 scrollOffset = 0x1278; *(u32 *)(sprite + 0x14) = work->x - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.frameCounter + 1) << 6)) + 0x8000) & 0xFFFF0000); }
     { u32 scrollOffset = 0x127C; *(u32 *)(sprite + 0x18) = work->y - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.frameCounter + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
     {
-        u8 *animPos = anim + 0x14;
+        u8 *animPos = ((u8 *)work + 0x34) + 0x14;
         *(u16 *)(animPos + 8) = zero;
         *(u16 *)(animPos + 0xA) = 0x28;
         *(u32 *)(anim + 0x14) = work->x;
@@ -164,7 +164,7 @@ _skip_kind:
     sub_080149A4(sprite,  work,  (u16 *)(anim + 0x1C));
     facingSign = getSpriteFacingSign(sprite);
     work->velX = facingSign > 0 ? 0xD000 : (u32)0xFFFF3000;
-    setAnimationFrame(sprite,  anim);
+    setAnimationFrame(sprite,  ((u8 *)work + 0x34));
     registerScriptObject((u8 *)thread, 0);
     thread->flags |= 0x1000;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;

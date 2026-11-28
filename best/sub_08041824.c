@@ -40,6 +40,7 @@ void sub_08041824(void *owner) {
     struct LogicEntityRef *entityRef;
     u32 savedAC; s32 zero;
     u8 *animData; u16 *attrTable; u8 *spriteTable;
+  struct SpawnEntity *temp;
 
     savedAC = U32(owner, 0xAC);
     sprite = allocSpriteObject();
@@ -70,26 +71,32 @@ ok0:
     logic->ent1->active = 5;
     logic->ent1->kind = 8;
     logic->ent1->variant = 1;
+    temp = logic->ent1;
     spriteTable = gEffectGfxTable;
-    logic->ent1->gfxId = ((u16 *)(spriteTable + logic->cfgIndex * 20))[0];
+    temp->gfxId = ((u16 *)(spriteTable + logic->cfgIndex * 20))[0];
     logic->ent1->extra0 = attrTable[0];
     logic->ent1->extra1 = attrTable[1];
     logic->ent1->extra2 = attrTable[2];
     logic->ent1->extra3 = attrTable[3];
     logic->ent1->gfxId2 = ((u16 *)(spriteTable + logic->cfgIndex * 20))[2];
     logic->ent1->sprite = (u32)sprite;
-    attrTable = D_080CF4D0;
     entityRef->entity = allocEffectPart();
     if (entityRef->entity == NULL) goto fail;
+    goto fields;
+fail:
+    sub_080C31E0(owner, U32(owner, 0x24));
+    return;
+fields:
     entityRef->entity->active = zero;
+    attrTable = D_080CF4D0;
     entityRef->entity->kind = 8;
     entityRef->entity->variant = 1;
-    entityRef->entity->gfxId = ((struct SpawnSpriteDef *)(spriteTable + logic->cfgIndex * 40))->gfxId;
+    entityRef->entity->gfxId = ((struct SpawnSpriteDef *)(gEffectGfxTable + logic->cfgIndex * 40))->gfxId;
     entityRef->entity->extra0 = attrTable[0];
     entityRef->entity->extra1 = attrTable[1];
     entityRef->entity->extra2 = attrTable[2];
     entityRef->entity->extra3 = attrTable[3];
-    entityRef->entity->gfxId2 = ((struct SpawnSpriteDef *)(spriteTable + logic->cfgIndex * 40))->gfxId2;
+    entityRef->entity->gfxId2 = ((struct SpawnSpriteDef *)(gEffectGfxTable + logic->cfgIndex * 40))->gfxId2;
     entityRef->entity->sprite = (u32)sprite;
     {
       u8 *pt = gCameraState;
@@ -110,8 +117,6 @@ ok0:
     U8(owner, 0x19 + (s16)U16(owner, 0x22) * 2) = zero;
     { const u32 *cmdTable = &gMainObjTimerCallbacks; u8 *entries = (u8 *)owner + 0x18; sub_080C31E4(entries, (s16 *)((u8 *)owner + 0x22), *cmdTable); }
     { s16 slot = *((s16 *)((u8 *)owner + 0x22)); u8 *counterPtr = (u8 *)((((s32) slot) * 2) + (u32) owner); counterPtr[0x19] = (u8) (counterPtr[0x19] + 1); }
-    { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = (u8 *)owner + 0x18 + (((s32) slot2) * 2); sub_080C31E0(owner, *(u32 *) ((((u32) (*entry)) * 4) + U32(owner, 0x14))); }
+    { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = ((u8 *)owner + (((s32) slot2) * 2)) + 0x18; sub_080C31E0(owner, *(u32 *) ((((u32) (*entry)) * 4) + U32(owner, 0x14))); }
     return;
-fail:
-    sub_080C31E0(owner, U32(owner, 0x24));
 }

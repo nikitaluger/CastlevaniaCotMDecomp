@@ -12,7 +12,7 @@ struct S_02021E90 { u8 _0[0x146C]; u16 f146C; };
 extern struct S_02025FF0 gMainWorkspace;
 extern struct S_02021E90 gCameraState;
 extern u8 gGameStatus[];                     /* level/enemy data block */
-extern u8 D_080E03A0[];                      /* per-state value/clamp table */
+extern u8 gCountdownAdjustmentTable[];                      /* per-state value/clamp table */
 extern void *gScriptStepCallbacks;
 
 extern s32 syncViewPosition(void *, void *);     /* select movement/camera mode */
@@ -41,12 +41,12 @@ void updateMultiPartBossPart(struct UpdateObj *obj) {
     resetActionResultState(obj, (void *)sprite, state, state);
     sub_0806BA20((void *)sprite, state, state);
     {
-        u8 *stateTable = D_080E03A0;
+        u8 *stateTable = gCountdownAdjustmentTable;
         u32 rowOffset = (2 * state->f44) * 44;
         s32 currentValue = state->f0C + *(u32 *)(stateTable + rowOffset);
         u32 valueLimit;
         state->f0C = currentValue;
-        valueLimit = *(u32 *)((u8 *)D_080E03A0 + rowOffset + 4);
+        valueLimit = *(u32 *)((u8 *)gCountdownAdjustmentTable + rowOffset + 4);
         if (currentValue > (s32)valueLimit) state->f0C = valueLimit;
     }
     sub_080694D8((void *)sprite, state, state);

@@ -1,6 +1,6 @@
 s32 scaleByRandom(s32);
 s32 randomSignedOffset(s32);
-s32 sub_08005FC4(s32, s32, s32, s32, s32 *);
+s32 callOnMatchingObjects(s32, s32, s32, s32, s32 *);
 s32 setObjectAnimation(u16 *, s32, s32, s32);
 s32 advanceAnimTrack(u16 *, s32);
 s32 spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
@@ -40,7 +40,7 @@ void stepParticleEffectScript(void *arg0)
         spawnEffectParticle(baseX, baseY, effectArg, 0 - (scaleByRandom(0x20000) + 0x18000));
     }
     if (*(u8 *)((u8 *)(*(s16 *)((u8 *)arg0 + 0x22) * 2 + arg0) + 0x19) == 0xB4) {
-        sub_08005FC4(0, 0x186, 0xF, 0, &sub_080C0384);
+        callOnMatchingObjects(0, 0x186, 0xF, 0, &sub_080C0384);
         *(s8 *)((u8 *)(*(s16 *)((u8 *)arg0 + 0x22) * 2 + arg0) + 0x19) = 0;
         scriptData = (s32 *)0x08671BB0;
         sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *scriptData);

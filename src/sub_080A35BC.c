@@ -1,4 +1,4 @@
-s32 sub_0801459C(void *, s32);
+s32 objectWithinFocusRadius(void *, s32);
 void sub_080A3E8C(s32, void *, void *, void *);
 void sub_080C31E4(void *, void *, s32);
 
@@ -16,7 +16,7 @@ void sub_080A35BC(void *entity) {
     u8 *aim = (u8 *)aimState + 0x48;
     sub_080A3E8C(sprite, anim, aimState, aim);
     if (gMainWorkspace.w != 0) {
-        if (sub_0801459C(aimState, 0x900000) != 0 || (*aimState & 2)) {
+        if (objectWithinFocusRadius(aimState, 0x900000) != 0 || (*aimState & 2)) {
             *(s32 *)(aim + 0x5C) = 1;
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
             {

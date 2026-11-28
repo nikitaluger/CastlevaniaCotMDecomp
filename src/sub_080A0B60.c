@@ -1,5 +1,5 @@
 void advanceAnimTrack(void *, void *);
-s32 sub_0801459C(void *, s32);
+s32 objectWithinFocusRadius(void *, s32);
 void sub_080A1744(void *, void *);
 void sub_080C31E4(void *, void *, s32);
 
@@ -20,7 +20,7 @@ void sub_080A0B60(void *actor) {
     advanceAnimTrack(sprite, (u8 *)work + 0x34);
     sub_080A1744(sprite, work);
     if (gMainWorkspace.globalFlag != 0) {
-        if (sub_0801459C(work, 0x600000) != 0 || (*(u16 *)work & 2)) {
+        if (objectWithinFocusRadius(work, 0x600000) != 0 || (*(u16 *)work & 2)) {
             s32 idx = *(s16 *)((u8 *)actor + 0x22);
             *(u8 *)((u8 *)actor + idx * 2 + 0x19) = 0;
             handlerTable = (s32 *)0x08671BB0;

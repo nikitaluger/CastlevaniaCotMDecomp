@@ -3,7 +3,7 @@ void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
 void sub_080C31E4(void *, void *, s32);
 void stepAnimationTrack(void *, void *);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 
 /* Action-script object shared with the command handlers at 0x080B5EF0..:
  * 0x14 command-pointer table, 0x18 per-step command bytes, 0x22 step index,

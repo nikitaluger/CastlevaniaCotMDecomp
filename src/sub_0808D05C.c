@@ -1,4 +1,4 @@
-void sub_08005FC4(s32, u16, s32, u16, void *);
+void callOnMatchingObjects(s32, u16, s32, u16, void *);
 
 struct SoundVolume {
     u8 pad0[0x14DC];
@@ -13,5 +13,5 @@ void sub_0808D05C(u16 arg0, u16 arg1)
 {
     gMainWorkspace.volume = arg1;
     gMainWorkspace.volumeTarget = arg1;
-    sub_08005FC4(1, arg0, 0xFFFF, arg1, (void *)0x080C129D);
+    callOnMatchingObjects(1, arg0, 0xFFFF, arg1, (void *)0x080C129D);
 }

@@ -7,7 +7,7 @@ struct GameState
 };
 struct MoveTableEntry { u8 pad[0xC]; s32 value; u8 rest[0x48]; };
 extern struct GameState gMainWorkspace;
-extern struct MoveTableEntry D_080E03A0[];
+extern struct MoveTableEntry gCountdownAdjustmentTable[];
 extern u16 gCameraState[];
 
 /* Write a facing-dependent table value to the output: the right flag gives
@@ -32,7 +32,7 @@ s32 sub_080694D8(void *selfArg, void *srcArg, void *outArg)
   }
   else if (!(gCameraState[0x146E / 2] & 0x10)) goto check20;
   right:
-  *((s32 *) (out + 8)) = D_080E03A0[*((u32 *)(src + 0x44))].value;
+  *((s32 *) (out + 8)) = gCountdownAdjustmentTable[*((u32 *)(src + 0x44))].value;
   *((u16 *) (self + 2)) &= 0xFFEF;
   return 1;
   check20:
@@ -43,7 +43,7 @@ s32 sub_080694D8(void *selfArg, void *srcArg, void *outArg)
   }
   else if (!(gCameraState[0x146E / 2] & 0x20)) goto ret0;
   left:
-  *((s32 *) (out + 8)) = -D_080E03A0[*((u32 *)(src + 0x44))].value;
+  *((s32 *) (out + 8)) = -gCountdownAdjustmentTable[*((u32 *)(src + 0x44))].value;
   flags = *((u16 *) (self + 2));
   newFlags = 0x10;
   newFlags |= flags;

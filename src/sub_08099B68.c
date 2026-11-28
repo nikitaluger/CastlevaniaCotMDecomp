@@ -1,6 +1,6 @@
 extern void sub_08005E80(s32);
 extern void setObjectAnimation(s32, void *, s32, s32);
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void setEffectBehavior(s32, s32);
 extern void sub_080C31E4(void *, void *, s32);
 struct S_02025FF0_1754 { u8 _0[0x1754]; s32 v; };
@@ -16,7 +16,7 @@ void sub_08099B68(void *arg0) {
     u8 *animState = work + 0x34;
     u8 *parts = work + 0x48;
     s32 *scriptCb;
-    sub_08011EE8(work, 0x2D82, 0);
+    executeMoveCommand(work, 0x2D82, 0);
     if (*(u16 *)(work + 2) & 4) {
         if (gMainWorkspace.v <= 0x10) gMainWorkspace.v = 0x11;
         sub_08005E80(0x167);

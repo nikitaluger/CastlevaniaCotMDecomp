@@ -7,7 +7,7 @@ extern void sub_0806C6B0(void *arg0, void *arg1, void *arg2, void *arg3);
 extern u32 sub_0806BCD8(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void sub_080C31E4(void *arg0, void *arg1, s32 arg2);
 extern void sub_080C31E8(void *arg0, void *arg1, s32 arg2, void *arg3);
-extern u8 D_080E03A0[];
+extern u8 gCountdownAdjustmentTable[];
 extern void *gMainObjTimerCallbacks;
 extern void *gMenuScriptCallback;
 void sub_080653B0(u8 *arg0)
@@ -37,7 +37,7 @@ void sub_080653B0(u8 *arg0)
       void **pd;
       setEntityForm(r6, r5, 0x1C);
       stepDelayTimer(r7p, r6);
-      base = D_080E03A0;
+      base = gCountdownAdjustmentTable;
       idx = *((s32 *) (r5 + 0x44));
       new_var = idx * 0x58;
       {

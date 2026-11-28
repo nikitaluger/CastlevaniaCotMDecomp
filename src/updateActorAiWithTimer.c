@@ -23,7 +23,7 @@ extern void spawnEntity(void *, s32, s32, s32);
 extern void sub_0806BA20(void *, void *, void *);
 extern void sub_08068704(void *, void *, void *);
 extern void *gScriptStepCallbacks;
-extern u8 D_080E03A0[];
+extern u8 gCountdownAdjustmentTable[];
 extern u8 D_084A67F4[];
 
 /* Updates an enemy/actor: advances its AI state and timer, handles phase
@@ -39,12 +39,12 @@ void updateActorAiWithTimer(struct Arg0 *actor) {
     resetActionResultState(actor, (void *)target, ai, ai);
     sub_0806BA20((void *)target, ai, ai);
     {
-        u8 *timerTable = D_080E03A0;
+        u8 *timerTable = gCountdownAdjustmentTable;
         u32 entryOff = (2 * ai->f44) * 44;
         s32 value = ai->f0C + *(u32 *)(timerTable + entryOff);
         u32 limit;
         ai->f0C = value;
-        limit = *(u32 *)((u8 *)D_080E03A0 + entryOff + 4);
+        limit = *(u32 *)((u8 *)gCountdownAdjustmentTable + entryOff + 4);
         if (value > (s32)limit) ai->f0C = limit;
     }
     sub_08068704((void *)target, ai, ai);

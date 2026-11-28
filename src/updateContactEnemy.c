@@ -6,7 +6,7 @@ extern void uploadPendingSpriteGraphic(void *, void *);
 extern void updateActorWorldPosition(void *);
 extern s32 updateObjectDisplayState(s32, void *);
 extern void stepAnimationTrack(s32, void *);
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void sub_08013C8C(void *, s32);
 extern void _call_via_r1(void *, void *);
 extern void _call_via_r3(void *, void *, s32, void *);
@@ -86,7 +86,7 @@ void updateContactEnemy(u8 *entity)
       return;
     }
     stepAnimationTrack(sprite, animState);
-    sub_08011EE8(state, 0x16C1, 0);
+    executeMoveCommand(state, 0x16C1, 0);
   }
   sub_08045970(entity, sprite);
   if (!((*((u16 *) state)) & 0x0D))

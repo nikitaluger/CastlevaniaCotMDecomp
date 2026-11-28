@@ -1,4 +1,4 @@
-extern s32 sub_080415D4(s32, s32, void *, s32);
+extern s32 startEnemyAction(s32, s32, void *, s32);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E4(void *, void *, s32);
 
@@ -16,7 +16,7 @@ void sub_08040FD8(void *arg0)
     work = *((u8 **)(self + 0x3C));
     statePtr = work;
 
-    sub_080415D4(0, sprite, statePtr, (s32)(statePtr + 0x34));
+    startEnemyAction(0, sprite, statePtr, (s32)(statePtr + 0x34));
     *((s32 *)(statePtr + 0x10)) = 0;
     *((s32 *)(statePtr + 0x14)) = 0;
     *((u8 *)((self + ((*((s16 *)(self + 0x22))) * 2)) + 0x19)) = 0;

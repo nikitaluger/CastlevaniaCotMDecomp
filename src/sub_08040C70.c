@@ -3,7 +3,7 @@ extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern void createChildObject(void *, s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_080415D4(s32, s32, void *, void *);
+extern void startEnemyAction(s32, s32, void *, void *);
 
 void sub_08029A7C(void *arg0) {
     u8 *r4 = (u8 *)arg0;
@@ -45,7 +45,7 @@ void sub_080412F8(void *arg0) {
     s32 *lit;
     stepAnimationTrack((void *)r6, (void *)r4);
     if (*(u8 *)r4 & 2) {
-        sub_080415D4(0, r6, (void *)r7, (void *)r4);
+        startEnemyAction(0, r6, (void *)r7, (void *)r4);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32 *)0x08671BB0;
         sub_080C31E4(self + 0x18, self + 0x22, *lit);

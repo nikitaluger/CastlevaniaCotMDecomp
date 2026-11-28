@@ -1,6 +1,6 @@
 extern s32 playSound(s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern s32 updateObjectDisplayState(void *, void *);
 extern s32 hitTestEntities(void *);
 extern s32 isOutsideCameraBounds(s32, s32);
@@ -63,7 +63,7 @@ void updateScriptedMover(void *self) {
     *(u16 *)((u8 *)self + 0x22) = *(u16 *)((u8 *)self + 0x22) - 1;
     if (*(u16 *)((u8 *)self + 2) & SCRIPT_STEP_SKIP_ANIM) goto end;
     stepAnimationTrack(sprite, animTrack);
-    sub_08011EE8(work, 0, 0);
+    executeMoveCommand(work, 0, 0);
 recycle:
     {
         struct ScriptedHitTarget *target2;

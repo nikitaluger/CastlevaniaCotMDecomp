@@ -27,6 +27,7 @@ void sub_0802B840(u8 *self)
   s32 ax;
   s32 ay;
   s16 val;
+  s16 val_web;
   u8 *step;
   u8 *kind;
 
@@ -82,6 +83,7 @@ void sub_0802B840(u8 *self)
       }
       if (facing > 0)
       {
+        s32 ax;
         u8 *e = (u8 *) effect;
         ax = (*((s32 *) (actor + 8)) + 0xFFFF) >> 16;
         ax += 0x0E;
@@ -120,8 +122,8 @@ void sub_0802B840(u8 *self)
         ay -= 0x18;
         *((s16 *) (e + 0x54)) = (s16) ay;
         *((s32 *) (e + 0x6C)) = -r2;
-        val = *((s16 *) (actor + 0x1C));
-        *((s16 *) (e + 0x7C)) = val;
+        val_web = *((s16 *) (actor + 0x1C));
+        *((s16 *) (e + 0x7C)) = val_web;
       }
     }
   }

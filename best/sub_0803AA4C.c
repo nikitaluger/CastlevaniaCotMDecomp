@@ -66,7 +66,7 @@ void sub_080C31E0(void *, u32);
 void sub_080C31E4(void *, void *, u32);
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 D_080CF188[];
+extern u32 gBudgetedEffectKindTable[];
 extern u16 D_080CF1C0[];
 extern u8 D_080CF1D8[];
 extern u8 gMainWorkspace[];
@@ -111,7 +111,7 @@ return;
   }
   temp = (entity->offsetIndex << 3) + 4;
   part->y = entity->y + *((u32 *)(D_080CF1D8 + temp));
-  part->animId = (s16) D_080CF188[entity->variant];
+  part->animId = (s16) gBudgetedEffectKindTable[entity->variant];
   kindSlot = findKindIndex(part->animId);
   part->animSlot = (u16) kindSlot;
   if (((s16) ((u16) kindSlot)) < 0) {
@@ -163,8 +163,8 @@ cont:
   stepIndex = *((s16 *) (((u8 *) entity) + 0x22));
   *((((u8 *) entity) + (((s32) stepIndex) * 2)) + 0x19) = 0;
   {
-    u32 *timerCallback = &gMainObjTimerCallbacks;
     u8 *steps = ((u8 *) entity) + 0x18;
+    u32 *timerCallback = &gMainObjTimerCallbacks;
     u8 *stepIndexPtr = ((u8 *) entity) + 0x22;
     sub_080C31E4(steps, stepIndexPtr, *timerCallback);
     { s16 stepA = *((s16 *) stepIndexPtr); u8 *stepByte = (u8 *)((((s32) stepA) * 2) + (u32) entity); stepByte[0x19] = (u8) (stepByte[0x19] + 1); }

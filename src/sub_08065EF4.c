@@ -1,6 +1,6 @@
 struct MoveParam { s32 increment; s32 maximum; u8 pad[0x50]; };
 struct MoveParamTable { struct MoveParam entries[1]; };
-extern struct MoveParamTable D_080E03A0;
+extern struct MoveParamTable gCountdownAdjustmentTable;
 extern void *gMainObjTimerCallbacks;
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
@@ -27,7 +27,7 @@ void sub_08065EF4(u8 *actor) {
         if (timer != 0) *(s32 *)(obj + 0x10) = timer - 1;
         sub_0806AB04(actor, position, obj, obj);
         if (*(s32 *)(obj + 0x40) == 0) {
-            params = &D_080E03A0;
+            params = &gCountdownAdjustmentTable;
             paramIndex = *(s32 *)(obj + 0x44);
             newSpeed = *(s32 *)(obj + 0x0C) + params->entries[paramIndex].increment;
             *(s32 *)(obj + 0x0C) = newSpeed;

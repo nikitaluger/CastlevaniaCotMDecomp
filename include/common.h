@@ -123,6 +123,10 @@ extern void *sub_080015E0(s32 mask, s32 object);
 /* Timer-effect payload passed to startEffectTimer by setupScriptedPropEffectStep. */
 #define SCRIPT_PROP_TIMER_DATA 0x08634AB4
 
+/* Behaviour-step handler table used by the scripted enemy AI update: Thumb
+ * entries selected by the current script opcode byte. */
+#define ENEMY_AI_BEHAVIOR_TABLE 0x0866E164
+
 /* Script/timer data tables and graphics image id used by the main-object effect spawner. */
 #define MAIN_OBJ_EFFECT_SCRIPT_TABLE 0x084D99AC
 #define MAIN_OBJ_EFFECT_TIMER_DATA   0x084D9A24
@@ -931,6 +935,21 @@ extern u16 gAnimatedEffectAffineParams[];
 #define KIND87_EFFECT_WORK_SLOT   0x48
 #define KIND87_EFFECT_GFX_ID      0x80000009
 #define KIND87_EFFECT_ANIM_FRAME  0x24
+
+/* Raw sprite object returned by allocSpriteObject and used by the effect
+ * spawners. Offsets are the GBA OAM shadow words plus the engine's
+ * camera-relative position and graphics words. */
+struct EffectSpriteObject {
+    u16 attrs0;     /* 0x00: OAM attribute 0 (shape, scale, animation) */
+    u16 attrs1;     /* 0x02: OAM attribute 1 (flip bits, gfxFlags) */
+    u8 _4[0x10];
+    u32 screenX;    /* 0x14: camera-relative X, 16.16 */
+    u32 screenY;    /* 0x18: camera-relative Y, 16.16 */
+    u32 gfxId;      /* 0x1C: graphics id installed on the sprite */
+    u8 _20[4];
+    u32 kindParam;  /* 0x24: parameter word from the per-kind animation table */
+    u16 animStep;   /* 0x28: animation step */
+};
 
 /* Attack-effect sprite constructor (spawnAttackEffectSprite). */
 #define ATTACK_SPRITE_KIND       20      /* animation/effect kind installed in the work slot */
@@ -3232,3 +3251,124 @@ struct CrossfadeColorTableMode2 {
 #define TRACK_TICK_SFX         0x14C /* sound played while tracking */
 #define TRACK_TICK_INTERVAL    0xA   /* frames between tracking sounds */
 #define TRACK_ABORT_MODE       0x1C  /* workspace mode that aborts tracking */
+
+/* Status-display object built by initStatusDisplayObject. The actor's work
+ * state (actor->+0x6C pointer + 4) holds a render layer at +0x3C:
+ *   0x00 mode, 0x01 kind, 0x02 layer, 0x03 priority, 0x04 gfxIndex,
+ *   0x06..0x0C animation params, 0x0E palette, 0x10 owner sprite,
+ *   0x16/0x18 tail fields. Values come from the global status state at
+ *   0x02025368: a display-active byte at +0x2D9, the mode at +0x8C and a
+ *   percentage at +0x2DE scaled into the palette by scalePercentSaturate16.
+ * gScriptStepCallbacks (0x08671BD0) and gMainObjTimerCallbacks (0x08671BB0)
+ * supply the callback passed to the indirect-call helpers on a step restart. */
+#define STATUS_MODE_ALTERNATE     1
+#define STATUS_SCALE_LIMIT_ALT    0x8D
+#define STATUS_SCALE_LIMIT_NORMAL 0x2D
+#define STATUS_STEP_TIMER_BYTE    0x19
+
+/* Actor whose +0x6C field points at an attached effect-parts block (minus 4). */
+struct AttachedEffectEntity {
+    u8 _0[0x14];
+    u32 *funcTable;    /* 0x14: script-step handler table */
+    u8 _18[0x0A];
+    s16 animIndex;     /* 0x22: current step index */
+    u32 updateFunc;    /* 0x24: previous update handler */
+    u8 _28[0x10];
+    u32 *spriteState;  /* 0x38: graphics-state block */
+    u8 _3C[0x30];
+    u8 *parts;         /* 0x6C: attached effect-parts block minus 4 */
+};
+
+/* Tables and hardware register used while attaching an effect to an actor.
+ * EFFECT_SPRITE_ANIM_TABLE holds render attributes installed at sprite+0x24;
+ * EFFECT_TIMER_SCRIPT_DATA is the payload handed to startEffectTimer. */
+#define EFFECT_SPRITE_ANIM_TABLE       0x084F240C
+#define EFFECT_TIMER_SCRIPT_DATA       0x084F24BC
+#define EFFECT_PARTS_RELEASE_CALLBACK  0x0808449D  /* Thumb entry of releaseActorEffectParts */
+#define PALETTE_RAM                    0x05000000
+
+/* Proximity-triggered AI step updater (updateProximityAiStep). The object's
+ * +0x14 holds a table of step callbacks, +0x18 a stream of two-byte steps
+ * (byte +0x18 is the step opcode, byte +0x19 a per-step phase counter),
+ * +0x22 is the current step index, +0x38 an animation channel and +0x3C a
+ * parameter block. */
+struct ProximityAiObject {
+    u8 _0[0x14];
+    u32 stepCallbacks;    /* 0x14: table of step-callback pointers */
+    u8 _18[0x22 - 0x18];  /* 0x18: step stream, two bytes per step */
+    s16 stepIndex;        /* 0x22: current step index */
+    u8 _24[0x38 - 0x24];
+    u32 animChannel;      /* 0x38: animation channel */
+    u32 params;           /* 0x3C: struct ProximityAiParams * */
+};
+
+/* Parameter block reached through ProximityAiObject.params. */
+struct ProximityAiParams {
+    s32 animKind;         /* 0x00: selects an entry of the animation table */
+    u32 stateBytes;       /* 0x04: state byte block */
+    u8 _08[0x10 - 8];
+    s32 xOffset;          /* 0x10: 16.16 value reduced to a halfword offset */
+    u16 result;           /* 0x14: action result */
+    u16 _16;
+};
+
+/* The second byte of a two-byte step entry, reached as obj + stepIndex*2. */
+struct ProximityAiStepPhase { u8 _0[0x19]; u8 phase; };
+
+/* Scripted companion update (updateScriptedCompanion): per-step handler table
+ * installed at object+0x14, and the parameters of its one-time spawn action. */
+#define COMPANION_STEP_TABLE   0x0866DA00  /* step-handler table installed at object+0x14 */
+#define COMPANION_SPAWN_SFX    0x8D        /* sound played by the one-time spawn action */
+#define COMPANION_SPAWN_TIMER  0xB60       /* timer written when the spawn action fires */
+#define COMPANION_SPECIAL_STEP 3           /* step value that skips the spawn action */
+
+/* Layout used by scriptCmdSpawnEntitySprite (and its sibling script commands):
+ * at the entity, +0x02 flags (0x1000 marks the sprite as ready), +0x14 the
+ * step-handler table, +0x18 the 2-byte step stream, +0x22 the current s16 step
+ * index, +0x24 the cleanup callback run when allocation fails, +0x38 the
+ * spawned sprite and +0x3C the work block. Inside the work block +0x1C is the
+ * animation kind, +0x22 the selected kind slot and +0x34 a GfxInit. Each step
+ * entry begins at stepStream + stepIndex*2 and carries a timer byte at +0x19.
+ * The sprite receives its graphics id at +0x1C and has a visibility bit
+ * cleared at +0x2A. */
+
+/* Kind-0x5F child-sprite spawner (spawnEntitySpriteKind5F). The script-driven
+ * entity's work state at +0x3C records the animation/kind and chosen slot; the
+ * spawned sprite's OAM attributes are derived from that slot. */
+#define KIND5F_SPRITE_KIND        0x5F        /* kind word written to work+0x1C */
+#define KIND5F_SPRITE_GFX_ID      0x80000009  /* graphics id installed at sprite+0x1C */
+#define KIND5F_WORK_SLOT_SIZE     0x48        /* size passed to allocWorkSlot */
+#define KIND5F_ANIM_FRAME         8           /* starting animation frame */
+#define KIND5F_ANIM_TABLE_STRIDE  0xC         /* bytes per kind in gSpriteAnimDataTable */
+#define SPRITE_ANIM_TABLE_BASE    0x080CD400  /* base of gSpriteAnimDataTable */
+#define KIND5F_LIFETIME_SCALE     0x5B0       /* random spread passed to scaleByRandom */
+#define KIND5F_LIFETIME_BASE      0xB60       /* minimum lifetime added to the scaled value */
+#define KIND5F_READY_FLAG         0x1000      /* bit set on the entity's flags on success */
+
+/* Attack hitbox written into a timed scripted actor's render part.
+ * Offsets are relative to the part: +1 active-hit flag, +6..+0xC edges. */
+struct AttackHitbox {
+    u8 pad[1];
+    u8 active;      /* 0x01: cleared for the two non-attacking actions */
+    u8 pad2[4];
+    u16 maxX;       /* 0x06 */
+    u16 maxY;       /* 0x08 */
+    u16 minX;       /* 0x0A */
+    u16 minY;       /* 0x0C */
+};
+
+/* Four-edge attack hitboxes selected by the actor's action index.
+ * gTimedHitboxMid holds two adjacent tables; the second (+8) covers 0x0B..0x19. */
+extern u16 gTimedHitboxDefault[];
+extern u16 gTimedHitboxMid[];
+extern u16 gTimedHitboxLate[];
+extern u16 gTimedHitboxEnd[];
+
+/* Constants for the kind-0x64 child-sprite constructor (spawnEntitySpriteKind64). */
+#define CHILD_KIND64_SPRITE_GFX_ID      0x32
+#define CHILD_KIND64_SPRITE_KIND        0x64
+#define CHILD_KIND64_WORK_SLOT_SIZE     0x48
+#define CHILD_KIND64_ANIM_FRAME         0x0D
+#define CHILD_KIND64_ATTR_FLAG          0x400
+#define CHILD_KIND64_ANIM_TABLE_STRIDE  0xC
+#define CHILD_KIND64_READY_FLAG         0x1000

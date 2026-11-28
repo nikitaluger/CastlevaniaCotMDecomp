@@ -29,7 +29,7 @@ struct WorkState {
 
 extern void sub_08005E80(s32);              /* play a sound effect */
 extern void sub_080113A8(s32, void *);      /* advance an animation track */
-extern void sub_08011EE8(void *, s32, s32); /* effect at the work state's position */
+extern void executeMoveCommand(void *, s32, s32); /* effect at the work state's position */
 extern s32 sub_08013B5C(s32, void *);       /* apply the object's display state */
 extern s32 hitTestEntities(void *);         /* hit-test the collision target */
 extern void sub_0802CB5C(s32, void *);      /* refresh the sprite's frame parameters */
@@ -115,7 +115,7 @@ void updateScriptedObject(struct ScriptObject *obj)
   }
   sub_080113A8((s32)sprite, animTrack);
   if (*(s16 *)stepState == 1) {
-    sub_08011EE8(work, 0x16C1, 0);
+    executeMoveCommand(work, 0x16C1, 0);
   }
 lab_de:
   sub_0802CB5C((s32)sprite, work);

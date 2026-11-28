@@ -142,7 +142,7 @@ void sub_08068978(u8 *arg0)
   block_12:
   if (gMainWorkspace.f24 != 0)
   {
-    if (gMainWorkspace.f2A & new_var2)
+    if (gMainWorkspace.f2A & 0x80)
     {
       goto block_16;
     }

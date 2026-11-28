@@ -1,7 +1,7 @@
 s32 sub_08005E80(s32);
 s32 sub_080BB984(s32, s32);
 s32 sub_080BB9C8(void *);
-s32 sub_080BBA4C(void *);
+s32 positionAttachedParts(void *);
 s32 sub_080BE6F8();
 s32 sub_080C31E4(void *, void *, s32);
 
@@ -18,7 +18,7 @@ void sub_080BA688(void *entity)
   if ((*((u8 *) (((s8 *) (((*((s16 *) (((s8 *) entity) + 0x22))) * 2) + entity)) + 0x19))) == 0xC)
   {
     sub_08005E80(0x1AA);
-    sub_080BBA4C(entity);
+    positionAttachedParts(entity);
   }
   if ((*((u8 *) (((s8 *) (((*((s16 *) (((s8 *) entity) + 0x22))) * 2) + entity)) + 0x19))) == 0x3C)
   {

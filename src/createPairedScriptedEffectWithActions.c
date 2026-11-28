@@ -3,7 +3,7 @@ extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
 extern void initWorkStateForKind(void *, void *, void *, void *, s32);
 extern void initSpriteGraphics(void *, void *, s32);
-extern void sub_080415D4(u8, void *, void *, void *);
+extern void startEnemyAction(u8, void *, void *, void *);
 extern void *spawnBudgetedEffect(void *, s32);
 extern void *allocEffectPart(void);
 extern void registerScriptObject(void *, s32);
@@ -59,7 +59,7 @@ inline s16 getPairedEffectKind(struct PairedEffectWork *work)
   variantPtr = entity + 0x74;
   initWorkStateForKind(entity, sprite, (u8 *) work, parent, *((s16 *) (kindTable + ((*variantPtr) * 4))));
   initSpriteGraphics(sprite, gfxInit, ((s32) gSpriteAnimDataTable) + ((*((s16 *) (((u8 *) work) + 0x1C))) * 0xC));
-  sub_080415D4(0, sprite, (u8 *) work, gfxInit);
+  startEnemyAction(0, sprite, (u8 *) work, gfxInit);
   child = spawnBudgetedEffect(entity, 0x10B);
   if (child == NULL)
   {

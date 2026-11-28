@@ -1,0 +1,54 @@
+extern u8 gMainWorkspace[];
+extern u8 gMainObjTimerCallbacks[];
+extern s32 applyAreaEffectBehavior(void *, void *, void *);
+extern s32 sub_0808D7BC(s32, s32, u32, u8);
+extern void playSound(u16);
+extern void sub_08003AC8(void *, s32, void *);
+extern void setSpriteScreenPosition(void *, void *);
+extern void stepDelayTimer(void *, void *);
+
+void sub_0806FF38(u8 *entity)
+{
+    u8 *work;
+    u8 *vec;
+    u8 *target;
+    u32 tmp;
+    s32 delta;
+
+    work = *(u8 **)(entity + 0x6C);
+    vec = work + 4;
+    target = *(u8 **)(entity + 0x38);
+    if (applyAreaEffectBehavior(entity, target, vec) != 0)
+        return;
+    if (gMainWorkspace[0x14EC] != 2)
+    {
+        if (*(s16 *)(target + 4) != 0x100)
+        {
+            *(u16 *)(target + 4) -= 0x10;
+            *(u16 *)(target + 6) -= 0x10;
+        }
+        tmp = *(u32 *)(vec + 0x10);
+        if ((tmp & 0x3F) == 0)
+        {
+            sub_0808D7BC(*(s32 *)(work + 4) - 0x10000, *(s32 *)(vec + 4) - 0xC0000, (tmp >> 6) - 1, 2);
+            if (*(u32 *)(vec + 0x10) & 0x40)
+                playSound(0x92);
+            else
+                playSound(0x93);
+        }
+        if (gMainWorkspace[0x173A] == 0x30 && (*(u32 *)(vec + 0x10) & 0x3F) == 0)
+            *(u32 *)(vec + 0x10) -= 1;
+        if (*(u32 *)(vec + 0x10) == 0)
+        {
+            sub_08003AC8(vec + 0x2C, 0, (void *)0x08472A80);
+            delta = *(s16 *)(work + 0x22) << 1;
+            *(u16 *)(work + delta) = 0x8080;
+        }
+    }
+    else
+    {
+        tmp = *(u32 *)(vec + 0x24);
+        stepDelayTimer(entity, vec);
+    }
+    setSpriteScreenPosition(vec + 0x2C, target);
+}

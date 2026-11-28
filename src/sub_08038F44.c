@@ -2,7 +2,7 @@ void sub_080144D8(void *, void *);
 void sub_080144FC(void *, void *);
 void sub_080C31E0(void *, void *);
 void stepAnimationTrack(void *, void *);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 
 /* Advance to the next script step (state table 0x0866DE68): stamp the step on
  * the sprite, bump and mark the step counter, dispatch the step's handler, then
@@ -57,7 +57,7 @@ void sub_080382AC(void *arg0) {
 void sub_0803895C(void *arg0) {
     s32 work = *(s32 *)((u8 *)arg0 + 0x3C);
     stepAnimationTrack(*(void **)((u8 *)arg0 + 0x38), (u8 *)work + 0x34);
-    sub_08011EE8((void *)work, 0x16C1, 0xE0 << 12);
+    executeMoveCommand((void *)work, 0x16C1, 0xE0 << 12);
 }
 
 /* Advance to the next script step (state table 0x0866DEE0): stamp the step on

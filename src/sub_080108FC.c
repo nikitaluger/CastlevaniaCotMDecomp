@@ -3,7 +3,7 @@ extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern void createChildObject(void *, s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_080415D4(s32, s32, void *, void *);
+extern void startEnemyAction(s32, s32, void *, void *);
 
 /* Restart the actor: play animation 9, install command table 0x0866DA6C, push
  * one script step (+0x22), dispatch that step's handler once, then pop the step
@@ -50,7 +50,7 @@ void sub_080412F8(void *arg0) {
     s32 *stepFnTable;
     stepAnimationTrack((void *)sprite, (void *)anim);
     if (*(u8 *)anim & 2) {
-        sub_080415D4(0, sprite, (void *)work, (void *)anim);
+        startEnemyAction(0, sprite, (void *)work, (void *)anim);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         stepFnTable = (s32 *)0x08671BB0;
         sub_080C31E4(self + 0x18, self + 0x22, *stepFnTable);

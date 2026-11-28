@@ -2,7 +2,7 @@ struct S_02025FF0 { u8 _pad[0xC]; u32 fieldC; u8 _pad2[0x18C5 - 0x10]; u8 field1
 extern struct S_02025FF0 gMainWorkspace;
 struct Entry_080E03A0 { s32 value; u8 rest[0x54]; };
 struct S_080E03A0 { u8 _pad[0x44]; struct Entry_080E03A0 entries[1]; };
-extern struct S_080E03A0 D_080E03A0;
+extern struct S_080E03A0 gCountdownAdjustmentTable;
 void sub_0806AB04(void *, void *, void *, void *);
 s32 stepDelayTimer(void *, void *);
 void sub_0806A884(void *, void *);
@@ -30,7 +30,7 @@ void sub_0806A510(void *arg0) {
         state->field18C6 = 1;
         state->field18C5 = 1;
         one = 1;
-        *(s32 *)((u8 *)gfxData + 0xC) += D_080E03A0.entries[*(s32 *)((u8 *)gfxData + 0x44)].value;
+        *(s32 *)((u8 *)gfxData + 0xC) += gCountdownAdjustmentTable.entries[*(s32 *)((u8 *)gfxData + 0x44)].value;
         sub_0806AB04(arg0, sprite, gfxData, gfxData);
         if (*(s32 *)((u8 *)gfxData + 0x40) == 1) {
             *(s32 *)((u8 *)gfxData + 8) = cameraMode;

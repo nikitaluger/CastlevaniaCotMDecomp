@@ -39,7 +39,7 @@ struct CountdownEntry {
     u32 limit;  /* upper clamp for the countdown */
     u8 _8[0x50];
 };
-extern struct CountdownEntry D_080E03A0[];
+extern struct CountdownEntry gCountdownAdjustmentTable[];
 extern u32 gMainObjTimerCallbacks;
 extern u8 D_0846FEA8[];
 extern s32 syncViewPosition(void *, void *);
@@ -67,9 +67,9 @@ void sub_08065E34(struct UpdateCtx *arg0) {
         u8 *timerPtr;
         s32 spawnFlag;
         resetActionResultState(arg0, work, entity, entity);
-        value = entity->countdown + D_080E03A0[entity->timingIndex].delta;
+        value = entity->countdown + gCountdownAdjustmentTable[entity->timingIndex].delta;
         entity->countdown = value;
-        limit = D_080E03A0[entity->timingIndex].limit;
+        limit = gCountdownAdjustmentTable[entity->timingIndex].limit;
         if (value > limit) entity->countdown = limit;
         sub_0806AB04(arg0, work, entity, entity);
         spawnFlag = entity->spawnFlag;

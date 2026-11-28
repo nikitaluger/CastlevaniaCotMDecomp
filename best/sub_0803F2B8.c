@@ -111,10 +111,10 @@ void sub_0803F2B8(struct MainObj *obj) {
     work->gfx->layer = 8;
     work->gfx->priority = 1;
     work->gfx->gfxIndex = gEffectGfxTable[work->kind].gfxIndex;
-    work->gfx->anim0 = ((u16 *)0x080CF43C)[0];
-    work->gfx->anim1 = ((u16 *)0x080CF43C)[1];
-    work->gfx->anim2 = ((u16 *)0x080CF43C)[2];
-    work->gfx->anim3 = ((u16 *)0x080CF43C)[3];
+    work->gfx->anim0 = gKind87EffectAffineParams[0];
+    work->gfx->anim1 = gKind87EffectAffineParams[1];
+    work->gfx->anim2 = gKind87EffectAffineParams[2];
+    work->gfx->anim3 = gKind87EffectAffineParams[3];
     work->gfx->palette = gEffectGfxTable[work->kind].palette;
     work->gfx->object = (u32)sprite;
     work->gfx->tail = 0;

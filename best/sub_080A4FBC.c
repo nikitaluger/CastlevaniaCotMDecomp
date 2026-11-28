@@ -1,0 +1,40 @@
+extern void setPolarOffset(u8 *, s32, s32);
+extern void advanceMotion(void *, s32);
+
+void sub_080A4FBC(void *arg0)
+{
+    u8 *self = arg0;
+    void *work = *(void **)(self + 0x3C);
+    s32 acc, sum, dir;
+    u16 *temp;
+
+    acc = *(s32 *)(self + 0x6C) + 0x2000;
+    *(s32 *)(self + 0x6C) = acc;
+    if (acc > 0x1FFFF)
+        *(s32 *)(self + 0x6C) = 0x20000;
+
+    temp = (u16 *)(self + 0x7C);
+    sum = *(u16 *)(self + 0x84) + *temp;
+    do { *(u16 *)(self + 0x7C) = sum;
+    dir = *(s16 *)(self + 0x84);
+    if (dir < 0) {
+        if ((u32)(sum << 16) > 0x40000000)
+            *(u16 *)(self + 0x84) = 0xFF90;
+    } else {
+        if ((u32)((0xFFFFC000 + dir) << 16) > 0x40000000)
+            *(u16 *)(self + 0x84) = 0x70;
+    }
+
+    do { setPolarOffset(work, sum, *(s32 *)(self + 0x6C));
+    advanceMotion(work, 0); } while (0);
+
+    dir = *(s16 *)(self + 0x84); } while (0);
+    if (dir < 0) {
+        if ((u32)((0xFFFFBFFF + sum) << 16) <= 0x9FFE0000) {
+            *(u16 *)(self + 0x7C) |= 1;
+            return;
+        }
+    } else if ((u32)((0xFFFFC000 + sum) << 16) > 0x60000000) {
+        *(u16 *)(self + 0x7C) |= 1;
+    }
+}

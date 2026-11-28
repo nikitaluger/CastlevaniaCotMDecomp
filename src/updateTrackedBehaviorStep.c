@@ -1,10 +1,10 @@
 extern void setObjectAnimation(void *, void *, s16, s32);
 extern void advanceAnimTrack(void *, void *);
-extern void sub_08011EE8(void *, u32, s32);
+extern void executeMoveCommand(void *, u32, s32);
 extern s32 moduloInt(u32, u32);
 extern s32 signOf(s32);
 extern s32 absXFromFocus(s32);
-extern s32 sub_0801459C(u8 *, u32);
+extern s32 objectWithinFocusRadius(u8 *, u32);
 extern void sub_080C31E8(void *, void *, s32, u32);
 extern void sub_080C31E4(void *, void *, u32);
 extern s16 gBehaviorAnimKinds[];
@@ -32,7 +32,7 @@ void updateTrackedBehaviorStep(u8 *entity) {
         speed = (u32)-(s32)speed;
     }
     *(u32 *)(work + 0x10) = speed;
-    sub_08011EE8(work, BEHAVIOR_SPEED_PARAM, 0);
+    executeMoveCommand(work, BEHAVIOR_SPEED_PARAM, 0);
     zero = 0;
     timer = *(u16 *)(behavior + 0x1C) - 1;
     *(u16 *)(behavior + 0x1C) = timer | zero;
@@ -71,7 +71,7 @@ void updateTrackedBehaviorStep(u8 *entity) {
     }
     xSign = signOf(*(u32 *)(work + 8));
     if ((*(u16 *)((u8 *)sprite + 2) & SPRITE_OAM_FLIP_X) ? (xSign == 1) : (xSign == -1)) {
-        if (sub_0801459C(work, BEHAVIOR_FOCUS_RANGE) != 0) {
+        if (objectWithinFocusRadius(work, BEHAVIOR_FOCUS_RANGE) != 0) {
             u32 *callback;
             (entity + *(s16 *)(entity + 0x22) * 2)[0x19] = 0;
             callback = &gScriptStepCallbacks;

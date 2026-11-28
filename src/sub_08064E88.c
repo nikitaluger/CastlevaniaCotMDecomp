@@ -19,7 +19,7 @@ extern void sub_080C31E8(void *, void *, s32, void *);
 extern void sub_080C31E4(void *, void *, s32);
 extern void *gMainObjTimerCallbacks;
 extern void *gMenuScriptCallback;
-extern struct S32Table D_080E03A0;
+extern struct S32Table gCountdownAdjustmentTable;
 
 /* Updates one actor for the current frame: picks a target position, resets its
  * contact state, applies the camera-relative position fix, runs the special
@@ -45,7 +45,7 @@ void sub_08064E88(struct ActorUpdate *entity) {
             break;
         case 3:
             sub_0806A800(actor, 0x87);
-            adjust = D_080E03A0.values[0x16 * *(s32 *)((u8 *)actor + 0x44)];
+            adjust = gCountdownAdjustmentTable.values[0x16 * *(s32 *)((u8 *)actor + 0x44)];
             if (*(u16 *)((u8 *)parent + 2) & 0x10) adjust = -adjust;
             *(s32 *)((u8 *)actor + 8) = adjust;
             *(u8 *)((u32)entity->step * 2 + (u32)entity + 0x19) = posMode;

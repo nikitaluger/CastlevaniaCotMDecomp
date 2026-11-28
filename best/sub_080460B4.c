@@ -1,4 +1,4 @@
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void stepAnimationTrack(void *, void *);
 extern void sub_08047164(void *, void *, void *, void *);
 extern void *spawnBudgetedEffect(s32, s32);
@@ -22,7 +22,7 @@ void sub_080460B4(u8 *self)
     s32 dir;
     s32 ofs;
 
-    sub_08011EE8(obj, 0x16C1, 0);
+    executeMoveCommand(obj, 0x16C1, 0);
     stepAnimationTrack(parent, sub);
     sub_08047164(self, obj, state, parent);
 

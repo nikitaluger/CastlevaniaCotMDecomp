@@ -1,4 +1,4 @@
-extern void sub_08011EE8(void *, s32, s32);
+extern void executeMoveCommand(void *, s32, s32);
 extern void stepAnimationTrack(void *, void *);
 extern void *spawnBudgetedEffect(s32, s32);
 extern s32 randomSignedOffset(s32);
@@ -25,7 +25,7 @@ extern u32 gMainObjTimerCallbacks;
     work = *(u8 **)(script + 0x3C);
     animTrack = work + 0x34;
 
-    sub_08011EE8(work, 0x16C1, 0);
+    executeMoveCommand(work, 0x16C1, 0);
     stepAnimationTrack(sprite, animTrack);
 
     if ((*(u8 *)(script + *(s16 *)(script + 0x22) * 2 + 0x19) & 3) == 0) {

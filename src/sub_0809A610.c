@@ -5,7 +5,7 @@ s32 nextRandomWord(void);
 void sub_0809C5F4(s32);
 void setEffectBehavior(s32, s32);
 void sub_0809C5E4(s32);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 void setSpriteFlipForDirection(void *, s32);
 
 void sub_0809A610(void *entity)
@@ -69,7 +69,7 @@ void sub_0809A610(void *entity)
     
     if (v0 != 0 && v0 != 0x25)
     {
-        sub_08011EE8(state, 0x16C1, 0);
+        executeMoveCommand(state, 0x16C1, 0);
     }
     
     v1 = *((s32 *)(state + 0x10));

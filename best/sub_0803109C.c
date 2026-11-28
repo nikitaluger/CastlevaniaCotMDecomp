@@ -4,7 +4,7 @@ extern s32 findKindIndex(s16);
 extern void initSpriteGraphics(void *, void *, u8 *);
 extern void *allocEffectPart(void);
 extern void *allocMotionTracker(void);
-extern void sub_08023BDC(u8 *, u8 *);
+extern void setTwoHitboxTiles(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, u32);
 extern void sub_080C31E4(u8 *, u8 *, u32);
 extern void destroyObject(void);
@@ -136,7 +136,7 @@ void sub_0803109C(u8 *obj) {
     if (*(u16 *)(*(u32 *)(ctx + 0x14) + 6) & 2) *(u16 *)(sprite + 2) |= 0x20;
     *(u16 *)(sprite + 0x12) = (FLAGS & 2) ? 0 : 1;
     *(u16 *)(sprite + 0x28) = zero;
-    sub_08023BDC(obj, sprite);
+    setTwoHitboxTiles(obj, sprite);
     *(u16 *)sprite |= 0x1000;
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
     { const u32 *cb = &gMainObjTimerCallbacks; sub_080C31E4(obj + 0x18, obj + 0x22, *cb); }

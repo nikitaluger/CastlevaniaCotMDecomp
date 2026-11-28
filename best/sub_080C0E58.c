@@ -17,9 +17,8 @@ int __repair_constant = 3;
     u8 temp_r1,var_r1,var_r0_2,var_r0_3;
     register struct S *var_r4,*var_r8; register s32 var_r6,var_r9;
     sp4 = D_03007FF0;
-    temp_r1 = sp4->f0A;
-    if (temp_r1 == 0) goto block_2;
-    sp4->f0A = (u8)(temp_r1 - 1);
+    if (sp4->f0A == 0) goto block_2;
+    sp4->f0A = (u8)(sp4->f0A - 1);
     goto block_3;
 block_2: sp4->f0A = 0xE;
 block_3: var_r6 = 1; var_r4 = sp4->f1C;
@@ -64,7 +63,7 @@ block_17:
 block_27:
             if (var_r4->f24==var_r4->f28) goto block_29;
             *sp8=(u8)sp14;
-            { u32 *s=(u32*)var_r4->f24; vu32 *d=&D_04000090; *d++=s[0]; *d++=s[1]; *d++=s[2]; *d++=s[3]; }
+            { u32 *s=(u32*)var_r4->f24; vu32 *d=&D_04000090; d[0]=s[0]; d[1]=s[1]; d[2]=s[2]; d[3]=s[3]; }
             var_r4->f28=var_r4->f24;
 block_29:
             *sp8=temp_r5; *var_r7=var_r4->f1E;

@@ -1,7 +1,7 @@
 void sub_0803B194(void *);
 void sub_080113A8(void *, void *);
 void sub_0803B140(s32, void *, void *, s32);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 void sub_0803B1A4(void *);
 void _call_via_r3(void *, void *, s32, s32);
 extern u32 gScriptStepCallbacks;
@@ -23,7 +23,7 @@ void sub_080333D0(void *self)
         else
             *(s32 *)((u8 *)work + 0x10) += 0x8000;
     }
-    sub_08011EE8(work, 0x16C1, 0);
+    executeMoveCommand(work, 0x16C1, 0);
     {
         u8 *stepState = (u8 *)moveState;
         stepState[0x18]++;

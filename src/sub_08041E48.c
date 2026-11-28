@@ -1,4 +1,4 @@
-extern s32 sub_08011EE8(void *, s32, s32);
+extern s32 executeMoveCommand(void *, s32, s32);
 extern void _call_via_r3(void *, void *, s32, void *);
 extern void sub_080C31E4(void *, void *, s32);
 
@@ -13,7 +13,7 @@ void sub_08041E48(u8 *obj)
     u16 flag4;
     s32 *callbackTable;
 
-    sub_08011EE8(physics, 0x16C1, 0);
+    executeMoveCommand(physics, 0x16C1, 0);
     combinedFlags = *(u16 *)(sprite + 2) | *(u16 *)(physics + 2);
     zero = 0;
     *(u16 *)(sprite + 2) = combinedFlags;

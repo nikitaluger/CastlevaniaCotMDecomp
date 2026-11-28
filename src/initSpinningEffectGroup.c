@@ -22,7 +22,7 @@ struct S_02025FF0 {
     u32 f172C;     /* 0x172C: camera Y */
 };
 extern struct S_02025FF0 gMainWorkspace;
-extern u8 D_00001728;   /* address constant for the camera X offset */
+extern u8 gPlayerWorldXOffset;   /* address constant for the camera X offset */
 extern u8 gGameStatus[]; /* game/player data */
 
 /* 0x34-byte effect record allocated by allocEffectPart. */
@@ -118,7 +118,7 @@ void initSpinningEffectGroup(u8 *entity) {
 
     startEffectTimer(parent + 0x20, 0, (void *)SPINNING_TIMER_DATA);
 
-    *(u32 *)(parent + 4) = *(u32 *)((u8 *)&gMainWorkspace + (u32)&D_00001728);
+    *(u32 *)(parent + 4) = *(u32 *)((u8 *)&gMainWorkspace + (u32)&gPlayerWorldXOffset);
     state->y = gMainWorkspace.f172C + 0xFFEC0000;
 
     state->spin = 0x20000;

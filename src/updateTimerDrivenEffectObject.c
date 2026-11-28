@@ -1,5 +1,5 @@
 void stepAnimationTrack(void *, void *);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 s32 detectActorHit(void *, void *, void *);
 void spawnContactEffectOnHit(void *, void *);
 void updateActorWorldPosition(void *);
@@ -72,7 +72,7 @@ void updateTimerDrivenEffectObject(void *obj) {
             return;
         }
         stepAnimationTrack(sprite, animTrack);
-        sub_08011EE8(work, 0x16C1, 0);
+        executeMoveCommand(work, 0x16C1, 0);
     }
     syncSpriteToWorldPosition(obj, sprite);
 }

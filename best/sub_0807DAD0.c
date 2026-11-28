@@ -1,0 +1,75 @@
+#define SUBPTR ( *(u8 * volatile *)((u8 *)m + 0x2C) )
+struct MWS { u8 _0[0x1510]; u8 flag; };
+extern struct MWS gMainWorkspace;
+extern u8 gGameStatus[];
+extern s32 D_02027718;
+extern s32 gMainObjTimerCallbacks[];
+void *allocEffectPart(void);
+void cleanupFailedEffectSpawn(void *a);
+u16 scalePercentSaturate16(u16 a, u16 b);
+void startEffectTimer(void *a, s32 b, void *c);
+void sub_080C31E0(void *a, void *b);
+void sub_080C31E4(void *a, void *b, s32 c);
+
+void sub_0807DAD0(void *entity)
+{
+    u8 *base = *((u8 **)((u8 *)entity + 0x6C));
+    u8 *target = *((u8 **)((u8 *)entity + 0x38));
+    u8 *m = base + 4;
+    u8 *gs = gGameStatus;
+    u8 *a;
+    s32 coord;
+
+    a = (u8 *)allocEffectPart();
+    *((u8 **)(m + 0x2C)) = a;
+    if (a == 0) {
+        cleanupFailedEffectSpawn(entity);
+        return;
+    }
+    *((s32 *)(m + 0x30)) = 0;
+    *((s32 *)(m + 0x34)) = 0;
+    *((s32 *)(m + 0x38)) = 0;
+    *((s32 *)(m + 0x3C)) = 0;
+    a[1] = gMainWorkspace.flag & 1;
+    SUBPTR[2] = 2;
+    SUBPTR[3] = 8;
+    *((u16 *)(SUBPTR + 4)) = gs[0x304];
+    *((u16 *)(SUBPTR + 6)) = 3;
+    *((u16 *)(SUBPTR + 8)) = 3;
+    *((u16 *)(SUBPTR + 0xA)) = 0;
+    *((u16 *)(SUBPTR + 0xC)) = 0;
+    *((u16 *)(SUBPTR + 0xE)) = scalePercentSaturate16(*((u16 *)(gs + 0x2E2)), 0x4D);
+    *((u16 *)(SUBPTR + 0x16)) = 0x1E;
+    *((u16 *)(SUBPTR + 0x18)) = 0x63;
+    *((void **)(SUBPTR + 0x10)) = target;
+    *((void **)(m + 0x18)) = *((void **)((u8 *)entity + 0x24));
+    *((void **)((u8 *)entity + 0x24)) = (void *)0x0808449D;
+    *((void **)(target + 0x24)) = (void *)0x084E6478;
+    startEffectTimer(base + 0x20, 0, (void *)0x084E64E8);
+    *((s32 *)(base + 4)) = *((s32 *)((u8 *)entity + 0x7C));
+    *((s32 *)(m + 4)) = *((s32 *)((u8 *)entity + 0x8C));
+    coord = *((s32 *)(base + 4));
+    if (coord > D_02027718) {
+        *((u16 *)(target + 2)) |= 0x10;
+        *((s32 *)(base + 4)) = coord + (s32)0xFFFA0000;
+        *((s32 *)(m + 8)) = (s32)0xFFFE0000;
+    } else {
+        *((u16 *)(target + 2)) &= 0xFFEF;
+        *((s32 *)(base + 4)) = coord + 0x60000;
+        *((s32 *)(m + 8)) = 0x20000;
+    }
+    *((s32 *)(m + 4)) += 0x40000;
+    *((s32 *)(m + 0xC)) = 0;
+    *((u8 *)((u8 *)entity + *((s16 *)((u8 *)entity + 0x22)) * 2 + 0x19)) = 0;
+    {
+        s32 *wp = gMainObjTimerCallbacks;
+        u8 *volatile sp[2];
+        s16 idx;
+        void *tbl;
+        sp[0] = (u8 *)entity + 0x18;
+        sub_080C31E4(sp[0], (u8 *)entity + 0x22, *wp);
+        idx = *((s16 *)((u8 *)entity + 0x22));
+        *((u8 *)((u8 *)entity + idx * 2 + 0x19)) += 1;
+        sub_080C31E0(entity, *((void **)(*((void **)((u8 *)m + 0x14)) + *((u8 *)(sp[0] + *((s16 *)((u8 *)entity + 0x22)) * 2)) * 4)));
+    }
+}

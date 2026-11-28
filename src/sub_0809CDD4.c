@@ -3,7 +3,7 @@
    stores the aim angle and calls the entity's behavior callback. */
 extern void setSpriteFacingToTarget(s32, s32);
 extern void sub_0809E278(s32, s32, void *, void *);
-extern s32 sub_0801459C(void *, s32);
+extern s32 objectWithinFocusRadius(void *, s32);
 extern s32 getAngleFromDelta(s32, s32);
 extern void sub_080C31E4(void *, void *, s32);
 
@@ -47,7 +47,7 @@ void sub_0809CDD4(u8 *entity) {
     sub_0809E278((s32)gfx, (s32)anim, (u8 *)work, (u8 *)effect);
 
     if (gMainWorkspace.mode != 0) {
-        if (sub_0801459C(work, 0x700000) != 0 || (work->flags & 2) != 0) {
+        if (objectWithinFocusRadius(work, 0x700000) != 0 || (work->flags & 2) != 0) {
             effect->active = 1;
             angle = getAngleFromDelta(0x01000000 - work->posY, gMainWorkspace.targetX - work->posX);
             {

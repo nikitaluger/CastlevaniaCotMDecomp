@@ -207,8 +207,8 @@ void sub_0805C3B4(struct Arg5 *arg0)
   scratch = anim + 0x14;
   *((u32 *) scratch) = state->x;
   *(((u32 *) scratch) + 1) = state->y;
-  *(((u32 *) scratch) + 2) = state->x + randomSignedOffset(0x2000);
-  *(((u32 *) scratch) + 3) = state->y + randomSignedOffset(0x2000);
+  *(((u32 *) scratch) + 2) = state->x + randomSignedOffset(0x200000);
+  *(((u32 *) scratch) + 3) = state->y + randomSignedOffset(0x200000);
   table2 = (u8 *) gEffectGfxTable;
   for (i = 0; i <= 4; i++)
   {

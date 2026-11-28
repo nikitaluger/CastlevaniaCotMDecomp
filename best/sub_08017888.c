@@ -1,7 +1,7 @@
 extern s32 sub_08014990(void *);
 extern void sub_08011368(void *, void *, s32, s32);
 extern void *sub_08018CB0(void *, s32, s32);
-extern void *sub_080121E8(s32);
+extern void *allocEffectPart(void);
 extern void sub_080C31E4(void *, void *, u32);
 
 struct GfxLayer {
@@ -43,28 +43,28 @@ void sub_08017888(void *arg0) {
 
     *(void **)(state + 0x30) = sub_08018CB0(self, val, *(s32 *)(field + 0xC) - 0x280000);
     {
+        u32 zero = 0;
         s32 kind = 0x78;
         *(u16 *)(state + 0x16) = kind;
-        ((struct AnimState *)state)->gfx = (struct GfxLayer *)sub_080121E8(kind);
-    }
-    if (((struct AnimState *)state)->gfx == 0)
-        return;
+        ((struct AnimState *)state)->gfx = (struct GfxLayer *)allocEffectPart();
+        if (((struct AnimState *)state)->gfx == 0)
+            return;
 
-    { ((struct AnimState *)state)->gfx->renderKind = 0;
-    ((struct AnimState *)state)->gfx->layer = 8;
-    ((struct AnimState *)state)->gfx->priority = 1;
-    ((struct AnimState *)state)->gfx->gfxIndex = gEffectGfxTable[*(s16 *)(field + 0x1C)].baseTile;
-    ((struct AnimState *)state)->gfx->affine0 = D_080CE680[0];
-    ((struct AnimState *)state)->gfx->affine1 = D_080CE680[1];
-    ((struct AnimState *)state)->gfx->affine2 = D_080CE680[2];
-    ((struct AnimState *)state)->gfx->affine3 = D_080CE680[3];
-    do { ((struct AnimState *)state)->gfx->palette = gEffectGfxTable[*(s16 *)(field + 0x1C)].extra; ((struct AnimState *)state)->gfx->sprite = (u32)sprite; } while (0);
-    }
-    ((struct AnimState *)state)->gfx->tail = 0;
+        ((struct AnimState *)state)->gfx->renderKind = zero;
+        ((struct AnimState *)state)->gfx->layer = 8;
+        ((struct AnimState *)state)->gfx->priority = 1;
+        ((struct AnimState *)state)->gfx->gfxIndex = gEffectGfxTable[*(s16 *)(field + 0x1C)].baseTile;
+        ((struct AnimState *)state)->gfx->affine0 = D_080CE680[0];
+        ((struct AnimState *)state)->gfx->affine1 = D_080CE680[1];
+        ((struct AnimState *)state)->gfx->affine2 = D_080CE680[2];
+        ((struct AnimState *)state)->gfx->affine3 = D_080CE680[3];
+        do { ((struct AnimState *)state)->gfx->palette = gEffectGfxTable[*(s16 *)(field + 0x1C)].extra; ((struct AnimState *)state)->gfx->sprite = (u32)sprite; } while (0);
+        ((struct AnimState *)state)->gfx->tail = 0;
 
-    *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
-    {
-        s32 *cb = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *cb);
+        *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
+        {
+            s32 *cb = (s32 *)0x08671BB0;
+            sub_080C31E4(self + 0x18, self + 0x22, *cb);
+        }
     }
 }

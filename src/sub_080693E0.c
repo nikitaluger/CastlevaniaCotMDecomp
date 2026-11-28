@@ -4,7 +4,7 @@ extern u8 gGameStatus[];
 extern u8 gCameraState[];
 struct SpawnEntry { void *p0; void *p1; u8 rest[0x58 - 8]; };
 struct SpawnEntryTable { u8 pad[0x18]; struct SpawnEntry entries[1]; };
-extern struct SpawnEntryTable D_080E03A0;
+extern struct SpawnEntryTable gCountdownAdjustmentTable;
 
 void startEffectTimer(void *, s32, void *);
 void sub_08005E80(s32);
@@ -24,7 +24,7 @@ s32 sub_080693E0(void *obj, void *unused, u8 *effect, void *target) {
         switch (phase) {
         case 0: {
             *(s32 *)(effect + 0x40) = phase;
-            *(s32 *)((u8 *)target + 0x0C) = (s32)D_080E03A0.entries[*(s32 *)(effect + 0x44)].p0;
+            *(s32 *)((u8 *)target + 0x0C) = (s32)gCountdownAdjustmentTable.entries[*(s32 *)(effect + 0x44)].p0;
             *(s32 *)(effect + 0x4C) = 1;
             *(s32 *)(effect + 0x50) = phase;
             startEffectTimer(effect + 0x28, 0, (void *)0x084FCA84);
@@ -37,7 +37,7 @@ s32 sub_080693E0(void *obj, void *unused, u8 *effect, void *target) {
             return 1;
         }
         case 1: {
-            *(s32 *)((u8 *)target + 0x0C) = (s32)D_080E03A0.entries[*(s32 *)(effect + 0x44)].p1;
+            *(s32 *)((u8 *)target + 0x0C) = (s32)gCountdownAdjustmentTable.entries[*(s32 *)(effect + 0x44)].p1;
             *(s32 *)(effect + 0x4C) = 2;
             *(s32 *)(effect + 0x50) = 0;
             startEffectTimer(effect + 0x28, 0, (void *)0x084FCA84);

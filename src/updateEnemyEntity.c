@@ -1,5 +1,5 @@
 void stepAnimationTrack(void *, void *);
-void sub_08011EE8(void *, s32, s32);
+void executeMoveCommand(void *, s32, s32);
 s32 sub_08013558(void *, void *, void *);
 void spawnContactEffectOnHit(void *, void *);
 s32 updateObjectDisplayState(void *, void *);
@@ -85,7 +85,7 @@ struct Flags2 { u16 f0; u16 f2; };
         if (*(u16 *)((u8 *)self + 2) & 0x8000)
             return;
         stepAnimationTrack(gfxObj, animData);
-        sub_08011EE8(anim, 0x16C1, 0);
+        executeMoveCommand(anim, 0x16C1, 0);
     }
     sub_08058978(gfxObj, anim);
     *(u16 *)(*(u8 **)((u8 *)anim + 0x28) + 0x14) = 0;

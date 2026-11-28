@@ -1,5 +1,5 @@
 void setAnimationFrame(void *, void *, s32, s32);
-s32 sub_080458CC(void *, void *);
+s32 isAttackTargetValid(void *, void *);
 void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gScriptStepCallbacks;
 
@@ -35,7 +35,7 @@ void sub_0804570C(void *arg0)
   selfPtr = arg0;
   if ((remaining << 16) < 0)
   {
-    if (sub_080458CC(arg0, sprite) == 1)
+    if (isAttackTargetValid(arg0, sprite) == 1)
     {
       ctrl->timer = 0x5A;
     }

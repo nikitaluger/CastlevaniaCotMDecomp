@@ -1,5 +1,5 @@
 extern s32 stepAnimationTrack(s32, s32);
-extern s32 sub_08011EE8(void *, s32, s32);
+extern s32 executeMoveCommand(void *, s32, s32);
 extern void sub_080C31E4(void *, void *, s32);
 
 /* Run one step of the entity's movement, merge its collision flags into the
@@ -17,7 +17,7 @@ void sub_08041D5C(void *arg0) {
     body = *(u8 **)(self + 0x3C);
     anim = body + 0x34;
     motion = body + 0x48;
-    sub_08011EE8(body, 0x16C1, 0);
+    executeMoveCommand(body, 0x16C1, 0);
     *(u16 *)(motion + 2) = *(u16 *)(motion + 2) | *(u16 *)(body + 2);
     stepAnimationTrack(sprite, (s32)anim);
     if (*(u8 *)anim & 2) {
