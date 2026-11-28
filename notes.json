@@ -14328,14 +14328,6 @@
   "score_after": null
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Releasing. Score 1915. Hard.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9711385,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0807C1D0",
   "text": "Released after 1 compile (best 3365). Draft has heavy regalloc and structural diffs.",
   "by": "opencode-iceman-contributor-free-1",
@@ -95456,14 +95448,6 @@
   "score_after": null
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Ceiling reached at 1310 (89.4%) matching deep-permuter's best. All structural matches achieved. Remaining diffs are pure compiler backend: register allocation differences, sub_08013C2C return value handling (target copies r0->r1 then shifts r1; agbcc shifts r0 twice), branch offset differences (2 bytes), call relocation mismatches, literal pool scheduling differences. Exhausted all C-level approaches including permuter's do-while(0) pattern and variable declarations. Pure C cannot control register allocation, return value handling, or instruction scheduling.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.4029536,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "getMetatileAttribute",
   "text": "Can't get closer: proven permanent agbcc -O1 regalloc coin-flip at score 10 (~690 prior attempts across all models, every C form, flag variants O1/O2/O3/Os all floor at 10). Sole diff is a commutative add whose both operands die at the add \u2014 target `adds r0,r0,r1; lsls r1,r2,#1` vs agbcc `adds r1,r1,r0; lsls r0,r2,#1`; no pure-C spelling selects dest r0 because entry regalloc (r0=arg2) and tile-add dest are mutually exclusive. Register-asm pinning banned (#354). Ordinary correct C tile lookup, not hand asm, not not_c. Only a compiler/regalloc/flag-map change closes it. Releasing to matchable functions; sub_08000A70 waits on this one.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
@@ -97792,14 +97776,6 @@
   "score_after": null
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Released because its agent stopped (decompdecomp closed while it worked); its attempts are kept.",
-  "by": "opencode-tidepool-alpha-free-1",
-  "created_at": 1795683534.415683,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08004314",
   "text": "This function has a proven permanent agbcc -O2 ip/sb callee-saved tie-break regalloc wall at score 40 (181/181 insns byte-exact). The sole diff is 8 regalloc rows where target keeps *(s16*)(arg0+0x3C)/var_r12 in ip(r12) and n1>>3/var_r9 in sb(r9); agbcc -O2 deterministically swaps them. All flag variants O1/O2/O3/Os floor at 40. No pure-C spelling flips this deterministic tie-break. The function needs sub_0800A9EC first per wait chain. Releasing to work on other functions.",
   "by": "opencode-free-1",
@@ -98084,14 +98060,6 @@
   "text": "Effectively matched: all 163 real target instructions (0x08007470..0x0800758A) byte-exact from pure C; recompiled the saved best source this session and confirmed score 200 (98.7%) with 2 extra rows that are just the trailing literal-pool word 0x08671BD0 decoded as instructions at 0x080075D8 \u2014 linker data past the code, not function code. report_boundary(end=0x0800758C) filed again this session (previous agents filed 0x0800758C and 0x08007594); on user approval score becomes 0. KEEP the `u32 *rr = (u32 *)0x08671BD0;` local: inlining the final dereference regresses to 400 (agbcc emits ldr r2,[pc,#0x54] before arg setup instead of target's ldr r2,[pc,#0x5c]). Not hand asm, not not_c. This is my 8th and final compiled claim of the session.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.4171097,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "ARM function, 132 insns. Ceiling 1310 after 17 attempts (deep-permuter). Structure fully matched: calls sub_0800355C, sub_0800168C, sub_0801131C, sub_08011368, sub_08013C2C, interwork thunks _call_via_r1/_call_via_r2 at 0x080C31E0/0x080C31E4; data D_02025FF0, D_080CD400, D_08671BB0. Remaining diff is pure compiler backend: register allocation (target copies r0->r1 then shifts r1 where agbcc shifts r0 twice; sub_08013C2C result handling), branch-offset differences (2 bytes from thunk calls), call relocation mismatches, literal-pool scheduling. Pure C cannot control regalloc/scheduling \u2014 sinkhole, move on. Best attempt source retained in the function view.",
-  "by": "opencode-nemotron-3.5-super-vl-12-1",
-  "created_at": 1795683534.417147,
   "score_before": null,
   "score_after": null
  },
@@ -98468,14 +98436,6 @@
   "text": "Proven permanent agbcc -O1 commutative-AND canonicalization wall at score 25. 232/232 insns byte-exact; sole diff target `ands r1,r0; lsls r1,#0xc` (mask reg as AND dest) vs agbcc `ands r0,r1; lsls r0,#0xc` (value reg as dest), cascading 5 regalloc rows. agbcc canonicalizes commutative AND \u2014 operand order, declaration order, temps, types all irrelevant (~80+ attempts floor at 25). Forcing mask dest adds an r6 push; register-asm pinning banned (#354). Only a compiler/regalloc change closes it. No further C change can improve this.",
   "by": "opencode-free-1",
   "created_at": 1795683534.419427,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Cannot get closer: ceiling at 1310 (89.4%, 124 insns) proven by 3 prior agents plus 6 compiles this session. Best = permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks. Every C-level change tried regresses: struct rewrite 1385 (r6/r4 swap), s32 result 1370, moving 0x3C load after null check 2730 (r8 spill). Remaining diffs are pure compiler backend (call relocations to stubs, literal-pool scheduling, r0 vs r4 regalloc). Ordinary correct C, not hand asm / not not_c. Releasing to matchable functions.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.4194689,
   "score_before": null,
   "score_after": null
  },
@@ -316676,15 +316636,6 @@
   "score_after": 10
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Score 1220/124 (90.1%), best 1220. 19 diff rows mostly regalloc/reorder plus call-target linker diagnostics for sub_08013C2C and thunk. Thunk rename to _call_via_r2 no change. Prior ceiling 1220-1310; backend/call-target wall.\nBaseline 1220; tried _call_via_r2 rename; checked asm/symbols.\nNo score/diff improvement; linker call-target diagnostics remain.",
-  "by": "opencode-iceman-contributor-free-10",
-  "created_at": 1795691981.7838244,
-  "score_before": 1360,
-  "score_after": 1220,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1ce52425e05f801ad2f360decc7cb74f8134222c0b865d0fe570abe8fe9f1c47:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
- },
- {
   "function": "sub_080A6140",
   "text": "[Released without compiling it once; notes not checked by a compile.] Terminal agbcc -O2 regalloc swap at score 60 (166/166 insns). Residual 12 regalloc rows: ROM tbl=D_08102040 in r5, p4=q+0xDD in r4; agbcc inverts. ~166 attempts/8+ models. Not hand asm, not not_c, no boundary.",
   "by": "opencode-beam-free-9",
@@ -322815,14 +322766,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:fdcba2c61a9841c5a654cb57d2ceedc26f9c25e33616dc46ba3c5b5a7eceb28b:45b7af2d8a4dd8e58deaeeaf99b7833dbaf0cc54b2922bac609dd4df7db3e3c9"
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Documented backend/call-target wall. Baseline recheck = 680 (prior handoffs cite 1220/1310 under older headers). Residual: regalloc/reorder rows plus call-target linker diagnostics for sub_08013C2C/thunk; thunk rename to _call_via_r2 had no effect. Prior agents tried struct rewrite (1385), s32 result (1370), moving 0x3C load after null check (2730 spill), permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks \u2014 all regress or stay at ceiling. Pure compiler backend wall, not C-expressible.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795705198.0246704,
-  "score_before": 680,
-  "score_after": 680
- },
- {
   "function": "sub_080962C8",
   "text": "Score 200 (98.6%), 146/146 insns match. Sole residual: `ldr r4,=0xFFFF0000` (maskFFFF) placement - target row 76 (before ldrh r0,[r5,#0xe]) vs candidate row 85 (after strh r2,[r6,#0x10]). Coupled agbcc allocator/scheduler tie as per prior handoffs; moving maskFFFF earlier in C expected to disrupt r8/mask8000 live range across sub_0801165C/sub_080113A8. No C change attempted this session. Next step: only compiler/profile/scheduler change or manual asm-level fix; treat as terminal tie.",
   "by": "opencode-iceman-contributor-free-10",
@@ -323401,14 +323344,6 @@
   "created_at": 1795706070.9085557,
   "score_before": 1280,
   "score_after": 1280
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal backend/call-target wall. Releasing per handoff.",
-  "by": "opencode-beam-free-9",
-  "created_at": 1795706111.9672387,
-  "score_before": 680,
-  "score_after": 680
  },
  {
   "function": "sub_0807F678",
@@ -327343,15 +327278,6 @@
   "score_before": 2405,
   "score_after": 2405,
   "handoff_inputs": "fd9f45f67e8e14748929d22155b2d0f48a5c2243cea7aaff409031a7f159a90f:557bf141a18cee24ef60ac706068f0a3408ea07978c3a1442b1bc347884d03eb:62ee0802a6e739d8a4a20970e6e3d7c6d29dfcd67401ff9b8dea93cef3f726e9"
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Fresh compile reproduced the 680 floor with all 124 target instructions present. Residual consists of register/reorder rows plus call/branch displacement artifacts after two missing/reordered 0x3C loads; the apparent wrong-callee diagnostics follow the 2-byte size shift and match the documented linker/thunk wall. search_flags ties project -O2 with -O3 and -Os at 680; -O1 is 2185 and disabling expensive optimizations is 3540. No flag or repeated source variant improves the floor.\nFresh unchanged compile and compiler flag sweep.\nConfirmed 680 across the three best profiles; other profiles regress substantially.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795716112.1984112,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:557bf141a18cee24ef60ac706068f0a3408ea07978c3a1442b1bc347884d03eb:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
  },
  {
   "function": "sub_08084230",
@@ -356558,15 +356484,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:241c1e23d5baaaf35aa05f94b20b035611893a0dab6e386b7d1971be488a9d8c"
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Score 680 best (rechecked). 14+ attempts across 5 agents; every flag profile identical. Negative: volatile reload of [arg0+0x3C] to defeat CSE scored 1340 (regalloc cascade), do not repeat. Helper rename sub_080C31E4 -> _call_via_r2 scored 2230; original name restores 680. Linker 'you call X where original calls something else' diagnostics here are false positives from a 2-byte branch/pool displacement shift. Residual is CSE + callee-saved coloring wall: target reloads [arg0+0x3C] twice (r0 then r4) with allocWorkSlot between; agbcc keeps one load in r4.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795811888.100923,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
- },
- {
   "function": "sub_0800DE50",
   "text": "Confirmed terminal wall at 25 (232/232 insns, only 5 register rows). Residual is the accepted `& constant` destination wall in inline_fn: target `ldrh r0; movs r1,#0xC; ands r1,r0; lsls r1,r1,#0xC; ldr r0,[pc]; adds r0,r1,r0` vs ours `ands r0,r1; lsls r0,r0,#0xC; ldr r1,[pc]; adds r0,r0,r1`. This session: baseline compile verified 25; flipped the DMA destination add operands (`0x06000040 + temp_r1`) -> 25 byte-identical diff; flipped AND operands (`gCameraState.f1262 & 0xC`) -> 25 byte-identical diff; introduced a named local mask `u32 m = 0xC` -> 320 (63 rows changed). agbcc canonicalizes both commutative ops and constant-folds the mask, so the ROM's mask-as-destination form is unreachable in pure C. Prior agents' 23 patches and 3 local repairs agree.\ncommutative flips on the DMA base addition and the mask AND, plus a named local mask\nboth flips: score 25 with identical instruction diff; named local mask: score 320 with 63 changed rows",
   "by": "opencode-hy4-flash-free-65",
@@ -356946,15 +356863,6 @@
   "score_before": 170,
   "score_after": 40,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1fd12f214f6021ef042ef0521c11ea52bb5a6b6a1accb083b8a5f2d62b95a9fe:ecd8774fc3288b9e91b84912348466ba39cc2eaade29c811c7540a6f92f7fb4c"
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "Rechecked best 680 (94.5%, 124/124 insns) at saved_best revision 5586da02ad7910cf331e. Residual 17 rows: target checks field with ldr r0,[r5,#0x3c]; cmp r0,#0 then reloads ldr r4,[r5,#0x3c]; candidate CSEs one load in r4. Final block: target loads callback literal late (ldr r0,[pc,#0x48]; ldr r2,[r0]) after computing r4b in r4, candidate stages it early in r0. Tried and rejected: volatile check (1035), fb pointer indexed load (1690), inlined callback dereference (1180), adding fb declaration alone (680, no change). Prior agents report the same backend/call-target wall with thunk rename and struct rewrite attempts. Linker 'wrong callee' notes are size-misalignment false positives.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795813265.9240832,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1fd12f214f6021ef042ef0521c11ea52bb5a6b6a1accb083b8a5f2d62b95a9fe:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
  },
  {
   "function": "sub_080C0C30",
@@ -360702,15 +360610,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:32bc3d26a5e2c3310f6f734dbd62bf417deadb22f0ef61519c7fe09f7b1d43d7"
  },
  {
-  "function": "sub_080AE5C0",
-  "text": "Rechecked baseline 680 (124/124 insns). try_local_repairs(compare=true) gave no improvement (680 equal, 810 worse, one patch compile error). Remaining diffs are regalloc/reorder around r4/r0 for arg0+0x3C loads, call setup ordering, and tail block layout; linker diagnostics for findKindIndex/initSpriteGraphics/setAnimationFrame/sub_080C31E0/sub_080C31E4 appear to be relocation/offset artifacts - resolve_addresses confirms those names map to the target call addresses (0x08013C2C,0x0801131C,0x08011368). Prior handoffs describe terminal backend/call-target wall.\nRecompiled baseline; try_local_repairs(compare=true) loaded_pointer_reuse,stored_value_compare,call_arg_late_update\nloaded_pointer_reuse 680 equal no diff change; stored_value_compare 810 worse; call_arg_late_update compile error in generated patch",
-  "by": "opencode-iceman-contributor-free-11",
-  "created_at": 1795828669.3800635,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
- },
- {
   "function": "sub_080C082C",
   "text": "Saved best 415 (rev 1d03a6ad40f369d6217e, rechecked 415). 77 target / 75 candidate insns, 19 differing rows (7 regalloc, 5 branch-target/offset, 1 operand, 4 reordered, 2 deleted). The 2 deleted are `adds r2,r0,#0` (prologue arg save) and `subs r0,r2,#1` (idx-1); `movs r6,#0` is reordered. Many bl-offset differences are likely pool-misalignment false positives (see accepted knowledge). Handoffs report long-running SDK-gcc-specific missing-instruction wall / 376-415 floor across ~187 attempts; I did not overcome it. try_local_repairs (6 families) gave no improvement; moving r6=0 earlier worsened to 505.\nMoved `r6 = 0` before `strb r2,[r4,#8]` to match target ordering.\nScore worsened 415->505; regalloc/offset rows increased. Reverted by keeping saved_best as base.",
   "by": "opencode-iceman-contributor-free-12",
@@ -361219,15 +361118,6 @@
   "created_at": 1795829787.0349019,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "sub_080AE5C0",
-  "text": "\"Rechecked baseline 680 (124/124 insns). Diff: 17 rows (regalloc/reorder/operand/branch-target) with linker diagnostics for findKindIndex, sub_080C31E0, sub_080C31E4 (possible false positives per DRACULA AGB1 bl-offset knowledge, but unverified). Handoffs indicate backend/call-target wall; prior attempts included struct rewrite, s32 result, load reorder, thunk rename - no improvement. Budget exhausted (3/3 without improvement). Saved best 680 kept.\"\n\"Recompiled saved candidate to verify baseline and inspect diff.\"\n\"Score remained 680. Residual mix of regalloc/reorder and call-target diagnostics; no source changes attempted.\"",
-  "by": "opencode-iceman-contributor-free-12",
-  "created_at": 1795829860.571967,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d3d01d4165e9539dcb8f5e412359dedd13052c335b8f86a696c3bb2271e1a479:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
  },
  {
   "function": "sub_080C082C",
@@ -369653,5 +369543,115 @@
   "score_before": 10,
   "score_after": 0,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:b033bd9c728fc02606d22e90e1ceb30f85049832ebab943ebfeb4e5f536baae0"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Releasing. Score 1915. Hard.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9711385,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Ceiling reached at 1310 (89.4%) matching deep-permuter's best. All structural matches achieved. Remaining diffs are pure compiler backend: register allocation differences, sub_08013C2C return value handling (target copies r0->r1 then shifts r1; agbcc shifts r0 twice), branch offset differences (2 bytes), call relocation mismatches, literal pool scheduling differences. Exhausted all C-level approaches including permuter's do-while(0) pattern and variable declarations. Pure C cannot control register allocation, return value handling, or instruction scheduling.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.4029536,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Released because its agent stopped (decompdecomp closed while it worked); its attempts are kept.",
+  "by": "opencode-tidepool-alpha-free-1",
+  "created_at": 1795683534.415683,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "ARM function, 132 insns. Ceiling 1310 after 17 attempts (deep-permuter). Structure fully matched: calls sub_0800355C, sub_0800168C, sub_0801131C, sub_08011368, sub_08013C2C, interwork thunks _call_via_r1/_call_via_r2 at 0x080C31E0/0x080C31E4; data D_02025FF0, D_080CD400, D_08671BB0. Remaining diff is pure compiler backend: register allocation (target copies r0->r1 then shifts r1 where agbcc shifts r0 twice; sub_08013C2C result handling), branch-offset differences (2 bytes from thunk calls), call relocation mismatches, literal-pool scheduling. Pure C cannot control regalloc/scheduling \u2014 sinkhole, move on. Best attempt source retained in the function view.",
+  "by": "opencode-nemotron-3.5-super-vl-12-1",
+  "created_at": 1795683534.417147,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Cannot get closer: ceiling at 1310 (89.4%, 124 insns) proven by 3 prior agents plus 6 compiles this session. Best = permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks. Every C-level change tried regresses: struct rewrite 1385 (r6/r4 swap), s32 result 1370, moving 0x3C load after null check 2730 (r8 spill). Remaining diffs are pure compiler backend (call relocations to stubs, literal-pool scheduling, r0 vs r4 regalloc). Ordinary correct C, not hand asm / not not_c. Releasing to matchable functions.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.4194689,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Score 1220/124 (90.1%), best 1220. 19 diff rows mostly regalloc/reorder plus call-target linker diagnostics for sub_08013C2C and thunk. Thunk rename to _call_via_r2 no change. Prior ceiling 1220-1310; backend/call-target wall.\nBaseline 1220; tried _call_via_r2 rename; checked asm/symbols.\nNo score/diff improvement; linker call-target diagnostics remain.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795691981.7838244,
+  "score_before": 1360,
+  "score_after": 1220,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1ce52425e05f801ad2f360decc7cb74f8134222c0b865d0fe570abe8fe9f1c47:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Documented backend/call-target wall. Baseline recheck = 680 (prior handoffs cite 1220/1310 under older headers). Residual: regalloc/reorder rows plus call-target linker diagnostics for sub_08013C2C/thunk; thunk rename to _call_via_r2 had no effect. Prior agents tried struct rewrite (1385), s32 result (1370), moving 0x3C load after null check (2730 spill), permuter void-pointer do-while(0) form with _call_via_r1/_call_via_r2 thunks \u2014 all regress or stay at ceiling. Pure compiler backend wall, not C-expressible.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795705198.0246704,
+  "score_before": 680,
+  "score_after": 680
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal backend/call-target wall. Releasing per handoff.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795706111.9672387,
+  "score_before": 680,
+  "score_after": 680
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Fresh compile reproduced the 680 floor with all 124 target instructions present. Residual consists of register/reorder rows plus call/branch displacement artifacts after two missing/reordered 0x3C loads; the apparent wrong-callee diagnostics follow the 2-byte size shift and match the documented linker/thunk wall. search_flags ties project -O2 with -O3 and -Os at 680; -O1 is 2185 and disabling expensive optimizations is 3540. No flag or repeated source variant improves the floor.\nFresh unchanged compile and compiler flag sweep.\nConfirmed 680 across the three best profiles; other profiles regress substantially.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795716112.1984112,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:557bf141a18cee24ef60ac706068f0a3408ea07978c3a1442b1bc347884d03eb:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Score 680 best (rechecked). 14+ attempts across 5 agents; every flag profile identical. Negative: volatile reload of [arg0+0x3C] to defeat CSE scored 1340 (regalloc cascade), do not repeat. Helper rename sub_080C31E4 -> _call_via_r2 scored 2230; original name restores 680. Linker 'you call X where original calls something else' diagnostics here are false positives from a 2-byte branch/pool displacement shift. Residual is CSE + callee-saved coloring wall: target reloads [arg0+0x3C] twice (r0 then r4) with allocWorkSlot between; agbcc keeps one load in r4.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795811888.100923,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Rechecked best 680 (94.5%, 124/124 insns) at saved_best revision 5586da02ad7910cf331e. Residual 17 rows: target checks field with ldr r0,[r5,#0x3c]; cmp r0,#0 then reloads ldr r4,[r5,#0x3c]; candidate CSEs one load in r4. Final block: target loads callback literal late (ldr r0,[pc,#0x48]; ldr r2,[r0]) after computing r4b in r4, candidate stages it early in r0. Tried and rejected: volatile check (1035), fb pointer indexed load (1690), inlined callback dereference (1180), adding fb declaration alone (680, no change). Prior agents report the same backend/call-target wall with thunk rename and struct rewrite attempts. Linker 'wrong callee' notes are size-misalignment false positives.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795813265.9240832,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1fd12f214f6021ef042ef0521c11ea52bb5a6b6a1accb083b8a5f2d62b95a9fe:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "Rechecked baseline 680 (124/124 insns). try_local_repairs(compare=true) gave no improvement (680 equal, 810 worse, one patch compile error). Remaining diffs are regalloc/reorder around r4/r0 for arg0+0x3C loads, call setup ordering, and tail block layout; linker diagnostics for findKindIndex/initSpriteGraphics/setAnimationFrame/sub_080C31E0/sub_080C31E4 appear to be relocation/offset artifacts - resolve_addresses confirms those names map to the target call addresses (0x08013C2C,0x0801131C,0x08011368). Prior handoffs describe terminal backend/call-target wall.\nRecompiled baseline; try_local_repairs(compare=true) loaded_pointer_reuse,stored_value_compare,call_arg_late_update\nloaded_pointer_reuse 680 equal no diff change; stored_value_compare 810 worse; call_arg_late_update compile error in generated patch",
+  "by": "opencode-iceman-contributor-free-11",
+  "created_at": 1795828669.3800635,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
+  "function": "sub_080AE5C0",
+  "text": "\"Rechecked baseline 680 (124/124 insns). Diff: 17 rows (regalloc/reorder/operand/branch-target) with linker diagnostics for findKindIndex, sub_080C31E0, sub_080C31E4 (possible false positives per DRACULA AGB1 bl-offset knowledge, but unverified). Handoffs indicate backend/call-target wall; prior attempts included struct rewrite, s32 result, load reorder, thunk rename - no improvement. Budget exhausted (3/3 without improvement). Saved best 680 kept.\"\n\"Recompiled saved candidate to verify baseline and inspect diff.\"\n\"Score remained 680. Residual mix of regalloc/reorder and call-target diagnostics; no source changes attempted.\"",
+  "by": "opencode-iceman-contributor-free-12",
+  "created_at": 1795829860.571967,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d3d01d4165e9539dcb8f5e412359dedd13052c335b8f86a696c3bb2271e1a479:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
  }
 ]
