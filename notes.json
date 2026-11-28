@@ -369653,5 +369653,14 @@
   "score_before": 680,
   "score_after": 680,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d3d01d4165e9539dcb8f5e412359dedd13052c335b8f86a696c3bb2271e1a479:d5df19856e315ef9ea206851bd9815fde4ac30e63c83d22e732086260b7a2017"
+ },
+ {
+  "function": "sub_080BDD38",
+  "text": "Matched by adapting the twin sub_080A20B4. Callees: sub_08097E38 and sub_08097EF4 (both 4-arg: 1, tablePtr, 0, 1), then sub_080C31E4(entity+0x18, entity+0x22, *0x08671BC0) in the flag==0 branch. Key: pass literal 0 as the third argument, NOT a `u32 zero = 0;` local \u2014 that local forces r7 and shifts every branch displacement and the literal pool by one instruction.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795888179.1378138,
+  "score_before": 770,
+  "score_after": 0,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:1c6496e186247e634916ade3a6a0e8b8ac8bfb9902f05c2a4309ccc6995a119b"
  }
 ]
