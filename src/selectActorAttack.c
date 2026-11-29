@@ -13,7 +13,7 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 
-void sub_080B3CE0(u8 *self) {
+void selectActorAttack(u8 *self) {
     void *sprite;
     u8 *state;
     u8 *anim;

@@ -34,7 +34,7 @@ void sub_080C1C58(s32 wordA0, s32 wordA1, s32 wordB0, s32 wordB1) {
     u32 sp60;
     u32 sp64;
     s32 sp68;
-    volatile s32 sp6C;
+    s32 sp6C;
     volatile s32 sp70;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -206,7 +206,7 @@ block_30:
                     var_r12_2 = ((u32 *)result)[2];
                     do {
                         var_r12_2 -= 1;
-                        var_r5 = (var_r4 >> 0x1F) | (var_r5 * 2);
+                        var_r1_2 = (var_r4 >> 0x1F); var_r5 = var_r1_2 | (var_r5 * 2);
                         var_r4 *= 2;
                         do { if (0x80000000 & var_r7) {
                             var_r4 |= 1;

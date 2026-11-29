@@ -113,13 +113,13 @@ body:
     *(u16 *)((u8 *)entity + 2) |= 0x1000;
     *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = 0;
     {
-        u8 *stateBytePtr = (u8 *)entity + *(u8 *)((u8 *)entity + 0x1A) * 2;
-        stateBytePtr[0x19]++;
-    }
-    {
-        u8 *scriptPtr = (u8 *)entity + 0x18 + *(u8 *)((u8 *)entity + 0x22);
-        s32 *callbackTable = *(s32 **)((u8 *)entity + 0x14);
-        sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
-        sub_080C31E0((u8 *)entity, callbackTable[*scriptPtr]);
+        u8 *scriptBase = (u8 *)entity + 0x18;
+        sub_080C31E4(scriptBase, (u8 *)entity + 0x22, (s32)gMainObjTimerCallbacks);
+        *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) += 1;
+        {
+            u8 *scriptPtr = scriptBase + *(s16 *)((u8 *)entity + 0x22) * 2;
+            s32 *callbackTable = *(s32 **)((u8 *)entity + 0x14);
+            sub_080C31E0((u8 *)entity, callbackTable[*scriptPtr]);
+        }
     }
 }

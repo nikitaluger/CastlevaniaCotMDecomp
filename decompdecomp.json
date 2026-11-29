@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795920284.9033856,
- "revision": 75010,
+ "saved_at": 1795920523.7245214,
+ "revision": 75016,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1823,16 +1823,16 @@
     "-fprologue-bugfix"
    ]
   },
-  "638164:134855892": {
+  "656412:134874140": {
+   "vram": 134874140,
+   "function": "sub_080A041C",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
     "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateActorFacingAndScreenCoordsWithOffset",
-   "vram": 134855892
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
   }
  },
  "instructions": "",
@@ -2358,11 +2358,11 @@
   "local_source_8589937841": "common_local_source_8589937841.h",
   "local_source_8589937855": "common_local_source_8589937855.h",
   "local_source_8589937860": "common_local_source_8589937860.h",
+  "local_source_8589938117": "common_local_source_8589938117.h",
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -6200,10 +6200,10 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_0801FEF8": {
+  "spawnJitteredEffect": {
    "vram": 134348536,
    "matched_by": "opencode-hy4-flash-free-95",
-   "readable": false
+   "readable": true
   },
   "sub_0801FFFC": {
    "vram": 134348796,
@@ -11252,7 +11252,7 @@
   },
   "sub_0804D12C": {
    "vram": 134533420,
-   "best_score": 2220,
+   "best_score": 330,
    "best_by": "opencode-hy4-flash-free-64"
   },
   "updateEntityActionScript": {
@@ -18787,8 +18787,8 @@
   },
   "sub_08097294": {
    "vram": 134836884,
-   "best_score": 8030,
-   "best_by": "permuter-8589939358"
+   "best_score": 5035,
+   "best_by": "opencode-iceman-contributor-free-10"
   },
   "sub_08097438": {
    "vram": 134837304,
@@ -20102,8 +20102,8 @@
   },
   "sub_080A041C": {
    "vram": 134874140,
-   "best_score": 215,
-   "best_by": "opencode-hy4-flash-free-1"
+   "matched_by": "opencode-hy4-flash-free-11",
+   "readable": false
   },
   "sub_080A042C": {
    "vram": 134874156,
@@ -22580,7 +22580,7 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_080B3CE0": {
+  "selectActorAttack": {
    "vram": 134954208,
    "matched_by": "opencode-hy4-flash-free-96",
    "readable": false
@@ -24557,7 +24557,7 @@
   },
   "sub_080C1C58": {
    "vram": 135011416,
-   "best_score": 17448,
+   "best_score": 17297,
    "best_by": "opencode-hy4-flash-free-107"
   },
   "sub_080C2088": {
@@ -24784,6 +24784,7 @@
   "sub_0809683C": "local_source_8589937841",
   "sub_08096F5C": "local_source_8589937855",
   "sub_08097234": "local_source_8589937860",
+  "sub_080A041C": "local_source_8589938117",
   "sub_080AC374": "local_source_8589939390",
   "sub_080BE99C": "local_source_8589938934"
  },
@@ -29895,7 +29896,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801FEF8",
+   "name": "spawnJitteredEffect",
    "vram": 134348536,
    "size": 260,
    "status": "open"
@@ -50355,7 +50356,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080B3CE0",
+   "name": "selectActorAttack",
    "vram": 134954208,
    "size": 260,
    "status": "open"
@@ -54671,6 +54672,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnJitteredEffect",
+   "address": 134348536,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "spawnFixedKindEffect",
    "address": 134348960,
    "size": 508,
@@ -57626,6 +57633,12 @@
    "name": "updateTrackedBehaviorStep",
    "address": 134953336,
    "size": 464,
+   "kind": "func"
+  },
+  {
+   "name": "selectActorAttack",
+   "address": 134954208,
+   "size": 260,
    "kind": "func"
   },
   {
