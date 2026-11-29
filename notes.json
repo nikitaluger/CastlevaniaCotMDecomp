@@ -368418,15 +368418,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:b2bc78cac2338110a4c8f24fbf929de35c041966c74a436fbbb241673bf95604:f5bc9998cd1820a6fa04dddcf8688bf8ec5288c8dd7f596951d371852b8d3590"
  },
  {
-  "function": "sub_0809D78C",
-  "text": "Best 1145 (79 target insns vs 81 yours), saved revision ab690b2dec80933f9a43. What finally worked: copied matched neighbour sub_0809D8C8's conventions \u2014 void* callee signatures instead of s32 casts, `*(u8 *)(entity + (*(s16 *)(entity + 0x22) * 2) + 0x19) = 0;` (ZERO, not `x = x - 1`), case order 7/0x1F before 0xF/0x17, and `u32 *cmdTable = gMainObjTimerCallbacks; sub_080C31E4(...)`. That took 1785 -> 1145 and fixed the whole switch and both calls. Remaining 24 rows: only entity/parts callee-saved swap (target r5=entity/r4=parts, ours r4=entity/r5=parts), the resulting extra `movs r1,#0` before the final `strb`, pool byte `.byte 0xfe,0xff` vs `0xff,0xff` and shifted literal/branch offsets. Failed/tried: void* parameter + local copy, parts declared first, reintroduced `cmd` and `slot` locals \u2014 all byte-identical at 1145; a block-scoped `s32 zero = 0;` spanning the if and the store grew an r8 frame and scored 2000. The `bl #0x25a58` caller diagnostic is the known false positive from the 2-byte length difference.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795883888.7251003,
-  "score_before": 1785,
-  "score_after": 1145,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:b2bc78cac2338110a4c8f24fbf929de35c041966c74a436fbbb241673bf95604:d91de0523799afb10b616ad8d2fc202bfd59e79f000e5b01e7bf0f1f74d0ca53"
- },
- {
   "function": "sub_080A2A28",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 13; 18 differing rows (8 register, 2 branch target, 4 operand, 1 inserted, 3 deleted; advisory).\nTarget: ldrh r0, [r2]\nCandidate: ldrh r1, [r2]\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = cmp r0, #0\n  = beq #0x26\nr T: ldrh r0, [r2] | C: ldrh r1, [r2]\nr T: ldr r1, [pc, #0x28] | C: ldr r0, [pc, #0x28]\nr T: ands r1, r0 | C: ands r0, r1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 750 (revision 1306c1a0aaeca8c61ad7). Decoded full target from raw bytes. Working C uses: separate `if (step[0x19] & 2)` sprite update; named extern arrays `extern s32 D_08101AC4[]; extern s32 D_08101ACC[];` (literal casts hoisted loads wrongly; named symbols fixed all three table sites and took 1205->750); callees moveEntityWithCollision / advanceMotion / sub_0808DBF8 / randomSignedOffset(0x10000); `if (*(s32 *)(work+0xC) > 0x500000)`; `if ((step[0x19] & 7) == (*(u8 *)(actor+0x4C) & 7))`; `if (*(u16 *)(work+2) != 0)`; final step byte = 0 and `u32 *cmdTable = gMainObjTimerCallbacks; sub_080C31E4(...)`. Flags block needs `u32 flags; u32 masked = 0xFFF & flags; flags = 0xFFFFC000; flags |= masked;` (u32 locals keep the 0xFFFFC000 literal from being truncated to 0xC000). Remaining 16 rows: 4 regalloc rows in the flags AND (target ldrh in r0/mask in r1/ands r1,r0, ours swapped), a missing `adds r0,r3,#0` copy (2 bytes; our function is 100 insns vs target 102, causing an extra delay-slot nop and all later branch/pool offsets to shift), and a r1-vs-r3 swap in the final zero-store. Tried and failed: flags locals mask/bits (hoisted loads), table pointer locals (no change), AND/OR operand permutations, add instead of OR, -0x4000, (u16) casts, branch_orientation repair (1065, swapped callees), call_index_load_stage and split_read_modify_write repairs. Next step: find a C spelling that makes agbcc emit the `adds r0,r3,#0` copy of the 0xFFFFC000 literal before `orrs r1,r0` \u2014 that alone should align the pool and fix most remaining rows.",
   "by": "opencode-hy4-flash-free-64",
@@ -370407,15 +370398,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:c814f091fac383262682c84a4dfd5a69c5abbcdafe54093d0caf18b5ad262135"
  },
  {
-  "function": "sub_0809D78C",
-  "text": "Best 595 at revision c839541a63b05bf30b52. Diff is regalloc: target entity r5/parts r4 with reused r4 zero; ours swapped with two extra movs. void* entity/parts, u32 v, declaration swap gave 595-615; shared zero local gave 1450/1825 with r8 push.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795898469.9721909,
-  "score_before": 770,
-  "score_after": 595,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:d91de0523799afb10b616ad8d2fc202bfd59e79f000e5b01e7bf0f1f74d0ca53"
- },
- {
   "function": "sub_080943D4",
   "text": "Best 1615 (rev 2ded4f5dae54ac1c0716, goto-based failure tails, restored as inherited). The matched twin spawnAttackEffect has the same algorithm but its chained-if + comma-expression shape scores 5210 here: keep the separate goto failure tails. Removing the `(unsigned short)checkVal` cast (target reads status once as 32-bit then lsls #2) plus a twin-style tail (commandPtr local, `= zero` store) gives 1665. Moving zero's declaration before src and short->u32 gives identical 1665: declaration order/type cannot swap r8/sb. Remaining: target src=r8, zero=sb (candidate reversed), commandPtr in r4 across sub_080C31E4, one `strh r0,[r0]` vs `lsrs r0,r0,#0x20` near tail. Linker call warnings are the known shifted-pool false positive.\ntwin chained-if rewrite=5210; cast removal + twin tail=1665; declaration reorder + short->u32=1665 with identical instruction diff\ndeclaration order and integer type did not affect r8/sb allocation; cast removal fixed the double 16-bit status read but net score rose to 1665",
   "by": "opencode-hy4-flash-free-96",
@@ -371487,15 +371469,6 @@
   "score_before": 215,
   "score_after": 215,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:f60b32245a7ffb3a087ea0698fe63ec586b85293ffbdcab55e7c232e1845be52"
- },
- {
-  "function": "sub_0809D78C",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 595 at revision c839541a63b05bf30b52. Only structural difference left is callee-saved allocation: target entity=r5, parts(work+0x48)=r4 and reuses dead r4 as the zero for both `str r4,[sp]` (setTrackAnimFrame arg) and `strb r4,[r0,#0x19]`; candidate swaps them (entity=r4, parts=r5) and emits two extra zero materializations (`movs r0,#0`, `movs r1,#0`) plus a trailing alignment `movs r0,r0`. All shifted literal-pool and `bl #0x96` rows are false positives from being 2 bytes longer. Tested this pass with NO change at 595: parts-before-anim declaration order, u32/u8 v, void* sprite/parts, void* arg0 with u8* entity alias, split declarations with assignments, all matched callee prototype corrections (setObjectAnimation u8 flags, advanceAnimTrack struct TrackState*, sub_080C31E4 u32), explicit casts. Previous agents also got 595-615 from void* entity/parts and declaration swaps; shared zero local gave 1450/1825 with an extra r8 push. Treat as an agbcc regalloc wall; the matched twin sub_0809D834 uses the same `void *arg0 / u8 *self` structure and still would not reproduce the target register order here.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795901294.8065166,
-  "score_before": 595,
-  "score_after": 595,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:d91de0523799afb10b616ad8d2fc202bfd59e79f000e5b01e7bf0f1f74d0ca53"
  },
  {
   "function": "sub_080C3218",
@@ -375121,5 +375094,32 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:48df3743462a3440793cc211b1aa7abb67ecb7d6c6da8bad024f01a74979e27a"
+ },
+ {
+  "function": "sub_0809D78C",
+  "text": "Best 1145 (79 target insns vs 81 yours), saved revision ab690b2dec80933f9a43. What finally worked: copied matched neighbour sub_0809D8C8's conventions \u2014 void* callee signatures instead of s32 casts, `*(u8 *)(entity + (*(s16 *)(entity + 0x22) * 2) + 0x19) = 0;` (ZERO, not `x = x - 1`), case order 7/0x1F before 0xF/0x17, and `u32 *cmdTable = gMainObjTimerCallbacks; sub_080C31E4(...)`. That took 1785 -> 1145 and fixed the whole switch and both calls. Remaining 24 rows: only entity/parts callee-saved swap (target r5=entity/r4=parts, ours r4=entity/r5=parts), the resulting extra `movs r1,#0` before the final `strb`, pool byte `.byte 0xfe,0xff` vs `0xff,0xff` and shifted literal/branch offsets. Failed/tried: void* parameter + local copy, parts declared first, reintroduced `cmd` and `slot` locals \u2014 all byte-identical at 1145; a block-scoped `s32 zero = 0;` spanning the if and the store grew an r8 frame and scored 2000. The `bl #0x25a58` caller diagnostic is the known false positive from the 2-byte length difference.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795883888.7251003,
+  "score_before": 1785,
+  "score_after": 1145,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:b2bc78cac2338110a4c8f24fbf929de35c041966c74a436fbbb241673bf95604:d91de0523799afb10b616ad8d2fc202bfd59e79f000e5b01e7bf0f1f74d0ca53"
+ },
+ {
+  "function": "sub_0809D78C",
+  "text": "Best 595 at revision c839541a63b05bf30b52. Diff is regalloc: target entity r5/parts r4 with reused r4 zero; ours swapped with two extra movs. void* entity/parts, u32 v, declaration swap gave 595-615; shared zero local gave 1450/1825 with r8 push.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795898469.9721909,
+  "score_before": 770,
+  "score_after": 595,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:d91de0523799afb10b616ad8d2fc202bfd59e79f000e5b01e7bf0f1f74d0ca53"
+ },
+ {
+  "function": "sub_0809D78C",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 595 at revision c839541a63b05bf30b52. Only structural difference left is callee-saved allocation: target entity=r5, parts(work+0x48)=r4 and reuses dead r4 as the zero for both `str r4,[sp]` (setTrackAnimFrame arg) and `strb r4,[r0,#0x19]`; candidate swaps them (entity=r4, parts=r5) and emits two extra zero materializations (`movs r0,#0`, `movs r1,#0`) plus a trailing alignment `movs r0,r0`. All shifted literal-pool and `bl #0x96` rows are false positives from being 2 bytes longer. Tested this pass with NO change at 595: parts-before-anim declaration order, u32/u8 v, void* sprite/parts, void* arg0 with u8* entity alias, split declarations with assignments, all matched callee prototype corrections (setObjectAnimation u8 flags, advanceAnimTrack struct TrackState*, sub_080C31E4 u32), explicit casts. Previous agents also got 595-615 from void* entity/parts and declaration swaps; shared zero local gave 1450/1825 with an extra r8 push. Treat as an agbcc regalloc wall; the matched twin sub_0809D834 uses the same `void *arg0 / u8 *self` structure and still would not reproduce the target register order here.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795901294.8065166,
+  "score_before": 595,
+  "score_after": 595,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:d91de0523799afb10b616ad8d2fc202bfd59e79f000e5b01e7bf0f1f74d0ca53"
  }
 ]
