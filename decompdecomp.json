@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795919383.711471,
- "revision": 74986,
+ "saved_at": 1795919456.8594015,
+ "revision": 74990,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1852,6 +1852,18 @@
     "-fprologue-bugfix"
    ],
    "timeout": 20
+  },
+  "591020:134808748": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ],
+   "timeout": 20,
+   "function": "sub_080904AC",
+   "vram": 134808748
   }
  },
  "instructions": "",
@@ -2293,7 +2305,8 @@
   "local_source_8589937860": "common_local_source_8589937860.h",
   "local_source_8589937841": "common_local_source_8589937841.h",
   "local_source_8589937855": "common_local_source_8589937855.h",
-  "local_source_8589937815": "common_local_source_8589937815.h"
+  "local_source_8589937815": "common_local_source_8589937815.h",
+  "local_source_8589937696": "common_local_source_8589937696.h"
  },
  "functions": {
   "sub_08000468": {
@@ -17853,8 +17866,8 @@
   },
   "sub_080904AC": {
    "vram": 134808748,
-   "best_score": 455,
-   "best_by": "opencode-hy4-flash-free-11"
+   "matched_by": "opencode-deepseek-v4.1-flash-free-4",
+   "readable": false
   },
   "sub_080904CC": {
    "vram": 134808780,

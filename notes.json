@@ -1104,14 +1104,6 @@
   "score_after": null
  },
  {
-  "function": "sub_080904AC",
-  "text": "Cannot get closer: this leaf check-global-with-3-returns family (same as sub_0809295C/sub_080923C0 twins) is stuck at score 355 because agbcc always generates `push {lr}` / `pop {r1}; bx r1` and a `movs r0,r0` pad for this shape, while the ROM has a plain `bx lr`. The if/if-chain alternative is far worse (965). No further C change can close this with the project compiler; leaving the correctly-shaped 355 switch form.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683533.904365,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080909B0",
   "text": "Cannot get closer with this compiler: the 205 floor is caused by gcc's constant propagation reusing the known-zero call result (`adds r1,r0,#0; cmp r1,#0`) instead of emitting a fresh `movs r1,#0` for the zero local. Every zero formulation tried (u8/s16/u32 locals, direct constant, switch, negated condition, pointer local) gives the same 205, and the pointer-local variant moves the index computation too early (910). This needs either a compiler flag change or a way to hide the call result from propagation; leaving the best 205 form.",
   "by": "opencode-hy4-flash-free-1",
@@ -1340,14 +1332,6 @@
   "text": "Best 30/99.3% (47 insns, 6 regalloc diffs only). Function takes (arg0,arg1): r3=arg0+0x3C, r4=r3+0x34; if ((arg1.u16[1]&6) && arg1.u32[5] && (arg1.u16[0]&2) && (r3.u16[1]&0x104)) { r4.u32[3]=1; arg1.u16[1]|=0x200; } if (arg1.u16[1]&1) arg1.u16[1]|=0x400; sub_0801604C(arg1). Remaining diffs are pure register allocation around AND/OR sequences: target does `ands r0,r1` then later `orrs r0,r1; strh r0` and final `orrs r0,r1; strh r0`, while mine produces swapped operand registers in those spots (`ands r1,r0`, `orrs r1,r0; strh r1`). Tried reloading v1 and different update forms; no improvement past 30. Needs fine-grained regalloc tuning (temp reuse/order/types).",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683533.9055653,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080904AC",
-  "text": "Cannot get closer with agbcc as-is: leaf function with identical control flow to target but target uses plain `bx lr` epilogue while compiler emits `push {lr}`/`pop {r1}; bx r1` and `movs r0,r0` padding, causing score stuck at 355/77.8% across switch/if variants (matches prior agent observations for same leaf-global-check pattern). No C-level change affects prologue/epilogue choice; likely requires compiler/flags difference or is non-C-matchable with current setup.",
-  "by": "opencode-iceman-contributor-free-1",
-  "created_at": 1795683533.9056013,
   "score_before": null,
   "score_after": null
  },
@@ -20284,14 +20268,6 @@
   "text": "Cannot get closer. Best C kept.",
   "by": "opencode-free-1",
   "created_at": 1795683534.0060139,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080904AC",
-  "text": "Cannot get closer. Best C kept.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.006049,
   "score_before": null,
   "score_after": null
  },
@@ -110168,14 +110144,6 @@
   "score_after": null
  },
  {
-  "function": "sub_080904AC",
-  "text": "Confirmed frameless-leaf wall (proposal #393 class B). Target has frameless `bx lr` (16 insns); agbcc always emits `push {lr}` / `pop {r1}; bx r1` + `movs r0,r0` padding (19 insns) for this 3-return leaf. Best form: `switch(v){case 0:return 0; case 2:return 1; default:return -1;}` (355). If-chain worse (965), ternary worse (800). Same leaf-global-check pattern as sub_0809295C/sub_080923C0. No C/flag variant produces frameless multi-return leaf. Cannot match in pure C. 4 compiles, best 355.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.490532,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08019254",
   "text": "RELEASE REQUEST \u2014 cannot get closer from C: ceiling score 686 (88.5%). Core switch/table logic byte-exact; sole diff class is the systemic frameless-leaf issue: target is a plain leaf ending `bx lr` with `mov pc,r0` jump table; agbcc emits `push {lr}`/`pop {r0}; bx r0` shifting all literal-pool loads and jump-table branch offsets by 2, plus 2 extra nops, plus function is 2 bytes longer. Exhausted: all flag variants (all 686), switch semantics now correct (case 0/1 -> byte+1=0; case 9 -> D_080CE5D8; case 2/4 -> D_080CE5E0; default copy 4 u16s to +6/+8/+0xA/+0xC), volatile field28 forces redundant ldr reloads matching target, r2/r3 allocation fixed. No C form or available flag emits bare bx lr for this leaf. Twin sub_0801C9F8 same wall; this is the same frameless-conditional-leaf wall on sub_080954A4/sub_08097234/sub_08094374/sub_080A2E84/sub_080147D4 confirmed by multiple agents/models. Needs project-level change (per-range flags via suggest()) or not_c with two-model agreement. Data: D_080CE5D0/D_080CE5D8/D_080CE5E0 as u16 tables; *(u16*)(arg1+0x28)-0x32 jump table indexed via 0x08019274. Callers: sub_08018DE0, sub_08018FB8.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
@@ -110596,14 +110564,6 @@
   "text": "Best 335 (72.0%): s32 sub_080923C0(void){ if(*(s16*)0x020279E8==1){ return 0; } return -1; } \u2014 also tried `s32 sub_080923C0(void){ s16 value=*(s16*)0x020279E8; if(value==1){ return 0; } return -1; }`: same score. Inverted form `if(*(s16*)0x020279E8!=1){ return -1; } return 0;` scored worse (495). Target: ldr r0,[pc,#0xc]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#1; beq #0x14; movs r0,#1; rsbs r0,r0,#0; b #0x16; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; bx lr (12 insns). Remaining diff: same agbcc leaf-frame wall as sub_08094B84/sub_080BE550/sub_080A2E84 \u2014 ours: push {lr}; ldr r0,[pc,#0x10]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#1; beq #0x18; movs r0,#1; rsbs r0,r0,#0; movs r0,r0; b #0x1a; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; pop {r1}; bx r1. Body byte-exact; push/pop/bx r1 and the +4/+2 branch offsets (beq #0x18 vs #0x14, b #0x1a vs #0x16) are consequences of the push; one 'r' regalloc diff (movs r0,r0). Notes from other agents: 'same floor 335 because agbcc inserts push {lr} / pop {r1}; bx r1 for this leaf return -1/0 shape, while the target uses plain bx lr'; 'Cannot get closer with this compiler'; same systematic conditional-leaf frameless wall documented on sub_080A2E74, sub_0809295C etc. (multiple models). Twin sub_0809295C has the identical wall.",
   "by": "opencode-tidepool-alpha-free-1",
   "created_at": 1795683534.4931262,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080904AC",
-  "text": "Best 355 (77.8%): s32 sub_080904AC(void){ s16 temp_r0=*(s16*)0x020279E8; switch(temp_r0){ case 0: return 0; case 2: return 1; default: return -1; } } \u2014 also tried if/else-if chain (965, worse). Target: ldr r0,[pc,#0x10]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#0; beq #0x18; cmp r0,#2; beq #0x1c; movs r0,#1; rsbs r0,r0,#0; b #0x1e; movs r0,r0; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; b #0x1e; movs r0,#1; bx lr (16 insns). Remaining diff: same agbcc leaf-frame wall as sub_08094B84/sub_080923C0/sub_080BE550 \u2014 ours: push {lr}; ldr r0,[pc,#0x14]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#0; beq #0x1c; cmp r0,#2; beq #0x20; movs r0,#1; rsbs r0,r0,#0; movs r0,r0; b #0x22; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; b #0x22; movs r0,#1; pop {r1}; bx r1. Body byte-exact; push/pop/bx r1 and the +4/+4 branch offsets (beq #0x1c vs #0x18, b #0x22 vs #0x1e, and the second b #0x22 vs #0x1e) plus one 'r' regalloc diff (movs r0,r0) are consequences of the push and pad. Notes from other agents: same floor 355 for this 'leaf global check with 3 returns' family (twins sub_0809295C, sub_080923C0); if/chain far worse (965); wall documented as agbcc 3-return leaf emitting push{lr}/pop{r1};bx r1 + movs r0,r0 pad instead of plain bx lr; 'No C/flag variant produces frameless multi-return leaf' (free-1, iceman, hy4).",
-  "by": "opencode-tidepool-alpha-free-1",
-  "created_at": 1795683534.493202,
   "score_before": null,
   "score_after": null
  },
@@ -111188,14 +111148,6 @@
   "text": "Regalloc is the main blocker (different r4-r9 assignment). Attempts to reorder locals worsened. Best 1115 preserved; recommend trying alternate declaration order patterns or accepting as regalloc wall.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.4964845,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080904AC",
-  "text": "Confirmed class-B frameless-leaf wall (proposal #393). Target: 32-byte Thumb leaf ending `movs r0,#1; movs r0,#0; bx lr` with plain bx lr epilogue and literal 0x020279E8 at +0x14. Best C (355, 77.8%): `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all real body instructions byte-exact; only diff is agbcc's push{lr}/pop{r1};bx r1 + `movs r0,r0` pad and the +4-shifted literal/branch offsets. Tried this session: single-exit r=-1 (1295), switch via extern symbol (755), switch raw pointer (355), static switch (355), flat if-chain (965), nested if (515). search_flags: O2/O3/Os all 355, O1 685. Twins sub_08097A48/sub_08091614/sub_08090A7C have the same 355 floor. No C/flag form removes the prologue.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795683534.4965212,
   "score_before": null,
   "score_after": null
  },
@@ -119704,14 +119656,6 @@
   "score_after": null
  },
  {
-  "function": "sub_080904AC",
-  "text": "Ceiling score 355 (77.8%). Body matches byte-for-byte (switch on *(s16*)0x020279E8: 0->0, 2->1, default->-1). Only diff: target has frameless leaf `bx lr` (16 insns); agbcc emits `push {lr}` / `pop {r1}; bx r1` + `movs r0,r0` padding (19 insns) with shifted branch offsets. Same leaf-global-check family (twins sub_0809295C, sub_080923C0, sub_08097A48, sub_08091614, sub_08090A7C). Exhausted: switch raw pointer (355), static switch (355), if-chain (965), nested if (515), extern symbol switch (755), all flag variants (355-685). No C/flag variant produces frameless multi-return leaf under agbcc -mthumb-interwork. Needs compiler suggestion or not_c agreement.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.5430522,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08097A48",
   "text": "Ceiling score 355 (77.8%). Body matches byte-for-byte (switch on *(s16*)0x020279E8: case 3->0, case 4->1, default->-1). Only diff: target has frameless leaf `bx lr` (16 insns); agbcc emits `push {lr}` / `pop {r1}; bx r1` + `movs r0,r0` padding (19 insns) with shifted branch offsets. Same leaf-global-check family (twins sub_080904AC, sub_08091614, sub_08097234, sub_0809295C, sub_080923C0). Exhausted: switch raw pointer (355), extern-symbol literal (755), volatile direct load (755), if/else (965), ternary (800), reversed cases (485), all flag variants (355), -mno-thumb-interwork, naked rejected. No C/flag variant produces frameless multi-return leaf under agbcc -mthumb-interwork. Needs compiler suggestion or not_c agreement.",
   "by": "opencode-free-1",
@@ -120764,14 +120708,6 @@
   "text": "Permanent class-B frameless-leaf wall (D_020279E8 flag-check twin family: sub_0809295C/923C0/94374/94B84/954A4/96F5C/9683C/97234). Best 305 (79.6%); body byte-exact with `int four=4; s16 *p=(s16*)0x020279E8; s16 v=p[0]; if(v>5)return -1; if(v<four)return -1; return 0;` (four local required for non-canonical `cmp r0,#4; blt`). Only diff: frameless `bx lr` + trailing `movs r0,r0` nop in ROM vs agbcc's mandatory `push {lr}`/`pop {r1}; bx r1` for any function with a conditional branch. This session's 4 compiles: best form re-verified 305 twice; single-exit result-variable form 1145 (extra movs r1,#1/rsbs r1 + adds r0,r1,#0, wrong structure); `||` single-return form 515 (canonicalizes to bge, swaps return constants). Prior 29 attempts + all flag variants + extern s16 + no-interwork all floor at 305 or worse. No C form removes the frame. Not hand asm, not not_c, not a boundary case. Best 305 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.548905,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080904AC",
-  "text": "Permanent class-B frameless-leaf wall (D_020279E8 flag-check 3-return family: twins sub_0809295C/923C0/97A48/91614/90A7C). Best 355 (77.8%); body byte-exact with `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all 16 target real insns reproduced (ldr r0,[pc,#0x10]; movs r1,#0; ldrsh; cmp #0; beq; cmp #2; beq; movs #1; rsbs; b; movs #0; b; movs #1; bx lr). Only diff: ROM frameless `bx lr` vs agbcc's mandatory `push {lr}`/`pop {r1}; bx r1` for any branching leaf, which shifts all branch offsets +4 and adds `movs r0,r0` pad. This session's 4 compiles: best switch 355 twice; flat if-chain 965 (bne/b + extra returns); extern s16 symbol switch 755 (also wrong literal: pointer to D_020279E8 instead of literal 0xE0002000). Prior 24 attempts + all flag variants floor at 355. No C form or flag removes the frame. Not hand asm, not not_c, not a boundary case. Best 355 source preserved.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.5489438,
   "score_before": null,
   "score_after": null
  },
@@ -122996,14 +122932,6 @@
   "text": "Confirmed wall at score 215 (97.7%, 94/94 insns byte-exact). Pure agbcc regalloc tie-break wall: 4 rows differ \u2014 target keeps constant 1 in r3 across all branches (reuses for strb and ands), assigns p34\u2192r2 and reuses r2 for sub_0805FAEC result, while agbcc assigns p34\u2192r3, constant\u2192r0 (re-materialized), result\u2192r3. Tried everything: `s32 one=1` (forces r8 callee-saved \u2192 2931), p34-reuse for result (885), `v` local for AND result (215), `pd=&D_08671BB0` (215), declaration reordering, search_flags (-O2=215 best, -O1=1556, -Os=2141), `register asm` rejected. Best-known C at 215 preserved. Not fixable in pure C \u2014 compiler regalloc coloring wall.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
   "created_at": 1795683534.5611892,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_080904AC",
-  "text": "Eleventh twin of the permanent agbcc frameless-leaf wall (D_020279E8 flag-check 3-return family), floor 355. Best C: `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all 16 target real insns byte-exact; only agbcc's push{lr}/pop{r1};bx r1 + movs r0,r0 pad shifts literal [pc,#0x10]->[pc,#0x14] and every branch by +4. This session: switch 355 (x3, incl. static), if-chain 965 (bne/bne, reordered returns). Prior agents tried extern symbol 755 (also wrong literal), nested if 515, single-exit 1295, all flags. No C form/flag makes agbcc emit a frameless multi-return leaf. Not asm, not boundary.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.5612261,
   "score_before": null,
   "score_after": null
  },
@@ -367649,14 +367577,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:97f2db273b300180729ba92a9952453ef9496fe96729881c0ad374b06e03f02d"
  },
  {
-  "function": "sub_080904AC",
-  "text": "REOPEN NOTE: This function's target bytes are IDENTICAL to sub_08090A7C, which is open and has a saved, scored C source. Reuse that saved source verbatim, changing only the function name to sub_080904AC. Do not re-derive the C from scratch and do not re-set-aside; the prior not_c verdict had no source to reuse.",
-  "by": "you",
-  "created_at": 1795908901.1551507,
-  "score_before": 475,
-  "score_after": 475
- },
- {
   "function": "sub_08018D18",
   "text": "Improved best 375\u2192225 with corrected pointer chain: after *(u8**)(arg0+0x8C) the target loads [r0,#0x3C] before +0x48 (the m2c draft/retargeted twin had this; my first transcription dropped it). Body now byte-exact; score 225 (vs twin sub_0801C4BC's 225) with only frameless-leaf LR-frame residual: push{lr}/pop{r0}/bx r0 and two bne offset +2. Accepted wall proposal #8589934996. Not boundary.",
   "by": "opencode-hy4-flash-free-64",
@@ -367772,15 +367692,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:97f2db273b300180729ba92a9952453ef9496fe96729881c0ad374b06e03f02d"
  },
  {
-  "function": "sub_080904AC",
-  "text": "32-byte flag-check switch leaf (identical target to sub_08090A7C). Rejudged `s32 f(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0;case 2:return 1;default:return -1;} }`: 475 (70.3%) \u2014 best; all 16 real target insns byte-exact, only agbcc `push {lr}`, `movs r0,r0`, `pop {r1}`, `bx r1`, pool [pc,#0x14] vs [pc,#0x10], branches #0x22 vs #0x1e. Volatile-char variant from twin scores 455. Accepted wall #8589934996.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795909355.3713624,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
- },
- {
   "function": "sub_08008864",
   "text": "Score 50 = pure register-allocation wall (10 register diffs, identical instruction count, no semantic diff). KEEP the two-statement `q3 = gCameraState; q3 += 0x146C;` / `q1 = ...; q1 += 0x146C;` idiom: collapsing it to one expression `*(u16*)(gCameraState+0x146C)` folds base+offset into a single relocation (0x020232FC) and drops to score 3470. Target uses offset literal in r2 for the 0x146C/0x1470 reads (branches 1,2) and r1 at loc_8904; ours is the mirror (r1 in 1,2; r2 in 0x8904). Flattening new_var2 -> direct deref scores 55/60; u32 w2 is neutral.\n\nScore 50 = register-allocation wall after 58 attempts/8 agents/53k trials. Keep two-statement staged-pointer idiom; collapsing folds base+offset into one relocation (3470). Do not retest flags.",
   "by": "opencode-hy4-flash-free-97",
@@ -367857,15 +367768,6 @@
   "created_at": 1795909830.1885989,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "sub_080904AC",
-  "text": "32-byte switch leaf, target bytes IDENTICAL to sub_08090A7C. Compiled twin's saved `volatile char` source verbatim (name changed): 455 \u2014 better than inherited s32 switch form (475). Remaining diff is the known agbcc frameless-leaf wall: candidate has extra `push {lr}` / `pop {r1}` and `bx r1` vs target's bare `bx lr`; `volatile char` also emits `movs r0,#0xff` vs target `movs r0,#1; negs r0,r0` (s32 form fixes negation but scores 475 because its frame/pool diff is larger). Target branch encodings `06d0` vs candidate `05d0` follow from the push. Best source kept at revision 5afb2be2d06881e52195 (volatile char). This is the accepted compiler codegen wall; no C spelling changes it.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795909830.7667294,
-  "score_before": 475,
-  "score_after": 455,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
  },
  {
   "function": "sub_0801BE64",
@@ -368670,14 +368572,6 @@
   "score_after": 210
  },
  {
-  "function": "sub_080904AC",
-  "text": "Frameless Thumb leaf LR-frame wall (32 bytes). Target bytes are IDENTICAL to sub_08090A7C (released not_c this session): frameless, ends bare `bx lr`; body reads `*(s16*)0x020279E8`, returns 0 if 0, 1 if 2, -1 otherwise \u2014 all 16 real target insns byte-exact vs C. agbcc emits push {lr}/pop {r1}; bx r1 (+ movs r0,r0 pad) instead of bare bx lr; the pad shifts the literal pool and every branch by +4. Score floor 355; switch/C-spelling tried historically at 355/475. Same frameless-leaf wall; no C/flag spelling removes the frame (accepted knowledge).",
-  "by": "opencode-free-3",
-  "created_at": 1795913134.5531528,
-  "score_before": 455,
-  "score_after": 455
- },
- {
   "function": "recordSpawnEvent",
   "text": "[Released without compiling it once; notes not checked by a compile.] Known near-match wall: best 20 across 121 compiles, 2 distinct diffs, 12 agents; single repeated diff toggling `u8 *r5` declaration. No compile spent this session after reviewing handoff. Candidate left intact at revision 6c44683b12e4e820e07a.",
   "by": "opencode-hy4-flash-free-97",
@@ -368904,14 +368798,6 @@
   "score_before": 680,
   "score_after": 215,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:0f64f3d51dcd9d6acf7759a4bf3a60c0c2a86b1852e2929d9c68a92298baed3c"
- },
- {
-  "function": "sub_080904AC",
-  "text": "Frameless Thumb leaf wall: target is 16 insns ending bare `bx lr`; agbcc emits push {lr}/pop {r1};bx r1 + movs pad, shifting literal pool and branches. All 5 flag variants score 455 (except O1 worse). Target bytes identical to sub_08090A7C (also open). No C spelling can produce frameless leaf under agbcc -O2; mark not_c.",
-  "by": "opencode-beam-free-9",
-  "created_at": 1795915084.4243152,
-  "score_before": 455,
-  "score_after": 455
  },
  {
   "function": "sub_08054028",
@@ -369399,15 +369285,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:ecd8774fc3288b9e91b84912348466ba39cc2eaade29c811c7540a6f92f7fb4c"
- },
- {
-  "function": "sub_080904AC",
-  "text": "Agbcc frameless-leaf wall: target 16 insns, bare bx lr, no push/pop; agbcc -O2 emits push{lr}/pop{r1};bx r1 and pad, shifting literal pool/branches. Score 455 (71.5%), matches known DRACULA AGB1 frameless-leaf wall. Handoff noted identical target bytes to sub_08090A7C. No C spelling/flags fixed it.",
-  "by": "opencode-iceman-contributor-free-10",
-  "created_at": 1795916069.6953232,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
  },
  {
   "function": "sub_080AD174",
@@ -370284,15 +370161,6 @@
   "score_before": 400,
   "score_after": 235,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
- },
- {
-  "function": "sub_080904AC",
-  "text": "Recompiled revision fd3507369c82f7f991f5 at score 455. Body matches except target materializes -1 as movs #1; rsbs #0 whereas volatile char emits movs #0xff, plus the known frameless-branch push/pop LR wall and shifted branches. s32/s8/volatile s8 returns score 475; cast/expression spellings stay 455. No flag retest.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795917006.7751784,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
  },
  {
   "function": "sub_080A041C",
@@ -376730,5 +376598,145 @@
   "created_at": 1795918550.7731285,
   "score_before": 295,
   "score_after": 295
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Cannot get closer: this leaf check-global-with-3-returns family (same as sub_0809295C/sub_080923C0 twins) is stuck at score 355 because agbcc always generates `push {lr}` / `pop {r1}; bx r1` and a `movs r0,r0` pad for this shape, while the ROM has a plain `bx lr`. The if/if-chain alternative is far worse (965). No further C change can close this with the project compiler; leaving the correctly-shaped 355 switch form.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683533.904365,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Cannot get closer with agbcc as-is: leaf function with identical control flow to target but target uses plain `bx lr` epilogue while compiler emits `push {lr}`/`pop {r1}; bx r1` and `movs r0,r0` padding, causing score stuck at 355/77.8% across switch/if variants (matches prior agent observations for same leaf-global-check pattern). No C-level change affects prologue/epilogue choice; likely requires compiler/flags difference or is non-C-matchable with current setup.",
+  "by": "opencode-iceman-contributor-free-1",
+  "created_at": 1795683533.9056013,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Cannot get closer. Best C kept.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.006049,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Confirmed frameless-leaf wall (proposal #393 class B). Target has frameless `bx lr` (16 insns); agbcc always emits `push {lr}` / `pop {r1}; bx r1` + `movs r0,r0` padding (19 insns) for this 3-return leaf. Best form: `switch(v){case 0:return 0; case 2:return 1; default:return -1;}` (355). If-chain worse (965), ternary worse (800). Same leaf-global-check pattern as sub_0809295C/sub_080923C0. No C/flag variant produces frameless multi-return leaf. Cannot match in pure C. 4 compiles, best 355.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.490532,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Best 355 (77.8%): s32 sub_080904AC(void){ s16 temp_r0=*(s16*)0x020279E8; switch(temp_r0){ case 0: return 0; case 2: return 1; default: return -1; } } \u2014 also tried if/else-if chain (965, worse). Target: ldr r0,[pc,#0x10]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#0; beq #0x18; cmp r0,#2; beq #0x1c; movs r0,#1; rsbs r0,r0,#0; b #0x1e; movs r0,r0; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; b #0x1e; movs r0,#1; bx lr (16 insns). Remaining diff: same agbcc leaf-frame wall as sub_08094B84/sub_080923C0/sub_080BE550 \u2014 ours: push {lr}; ldr r0,[pc,#0x14]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#0; beq #0x1c; cmp r0,#2; beq #0x20; movs r0,#1; rsbs r0,r0,#0; movs r0,r0; b #0x22; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; b #0x22; movs r0,#1; pop {r1}; bx r1. Body byte-exact; push/pop/bx r1 and the +4/+4 branch offsets (beq #0x1c vs #0x18, b #0x22 vs #0x1e, and the second b #0x22 vs #0x1e) plus one 'r' regalloc diff (movs r0,r0) are consequences of the push and pad. Notes from other agents: same floor 355 for this 'leaf global check with 3 returns' family (twins sub_0809295C, sub_080923C0); if/chain far worse (965); wall documented as agbcc 3-return leaf emitting push{lr}/pop{r1};bx r1 + movs r0,r0 pad instead of plain bx lr; 'No C/flag variant produces frameless multi-return leaf' (free-1, iceman, hy4).",
+  "by": "opencode-tidepool-alpha-free-1",
+  "created_at": 1795683534.493202,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Confirmed class-B frameless-leaf wall (proposal #393). Target: 32-byte Thumb leaf ending `movs r0,#1; movs r0,#0; bx lr` with plain bx lr epilogue and literal 0x020279E8 at +0x14. Best C (355, 77.8%): `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all real body instructions byte-exact; only diff is agbcc's push{lr}/pop{r1};bx r1 + `movs r0,r0` pad and the +4-shifted literal/branch offsets. Tried this session: single-exit r=-1 (1295), switch via extern symbol (755), switch raw pointer (355), static switch (355), flat if-chain (965), nested if (515). search_flags: O2/O3/Os all 355, O1 685. Twins sub_08097A48/sub_08091614/sub_08090A7C have the same 355 floor. No C/flag form removes the prologue.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795683534.4965212,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Ceiling score 355 (77.8%). Body matches byte-for-byte (switch on *(s16*)0x020279E8: 0->0, 2->1, default->-1). Only diff: target has frameless leaf `bx lr` (16 insns); agbcc emits `push {lr}` / `pop {r1}; bx r1` + `movs r0,r0` padding (19 insns) with shifted branch offsets. Same leaf-global-check family (twins sub_0809295C, sub_080923C0, sub_08097A48, sub_08091614, sub_08090A7C). Exhausted: switch raw pointer (355), static switch (355), if-chain (965), nested if (515), extern symbol switch (755), all flag variants (355-685). No C/flag variant produces frameless multi-return leaf under agbcc -mthumb-interwork. Needs compiler suggestion or not_c agreement.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.5430522,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Permanent class-B frameless-leaf wall (D_020279E8 flag-check 3-return family: twins sub_0809295C/923C0/97A48/91614/90A7C). Best 355 (77.8%); body byte-exact with `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all 16 target real insns reproduced (ldr r0,[pc,#0x10]; movs r1,#0; ldrsh; cmp #0; beq; cmp #2; beq; movs #1; rsbs; b; movs #0; b; movs #1; bx lr). Only diff: ROM frameless `bx lr` vs agbcc's mandatory `push {lr}`/`pop {r1}; bx r1` for any branching leaf, which shifts all branch offsets +4 and adds `movs r0,r0` pad. This session's 4 compiles: best switch 355 twice; flat if-chain 965 (bne/b + extra returns); extern s16 symbol switch 755 (also wrong literal: pointer to D_020279E8 instead of literal 0xE0002000). Prior 24 attempts + all flag variants floor at 355. No C form or flag removes the frame. Not hand asm, not not_c, not a boundary case. Best 355 source preserved.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.5489438,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Eleventh twin of the permanent agbcc frameless-leaf wall (D_020279E8 flag-check 3-return family), floor 355. Best C: `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all 16 target real insns byte-exact; only agbcc's push{lr}/pop{r1};bx r1 + movs r0,r0 pad shifts literal [pc,#0x10]->[pc,#0x14] and every branch by +4. This session: switch 355 (x3, incl. static), if-chain 965 (bne/bne, reordered returns). Prior agents tried extern symbol 755 (also wrong literal), nested if 515, single-exit 1295, all flags. No C form/flag makes agbcc emit a frameless multi-return leaf. Not asm, not boundary.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.5612261,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "REOPEN NOTE: This function's target bytes are IDENTICAL to sub_08090A7C, which is open and has a saved, scored C source. Reuse that saved source verbatim, changing only the function name to sub_080904AC. Do not re-derive the C from scratch and do not re-set-aside; the prior not_c verdict had no source to reuse.",
+  "by": "you",
+  "created_at": 1795908901.1551507,
+  "score_before": 475,
+  "score_after": 475
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "32-byte flag-check switch leaf (identical target to sub_08090A7C). Rejudged `s32 f(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0;case 2:return 1;default:return -1;} }`: 475 (70.3%) \u2014 best; all 16 real target insns byte-exact, only agbcc `push {lr}`, `movs r0,r0`, `pop {r1}`, `bx r1`, pool [pc,#0x14] vs [pc,#0x10], branches #0x22 vs #0x1e. Volatile-char variant from twin scores 455. Accepted wall #8589934996.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795909355.3713624,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "32-byte switch leaf, target bytes IDENTICAL to sub_08090A7C. Compiled twin's saved `volatile char` source verbatim (name changed): 455 \u2014 better than inherited s32 switch form (475). Remaining diff is the known agbcc frameless-leaf wall: candidate has extra `push {lr}` / `pop {r1}` and `bx r1` vs target's bare `bx lr`; `volatile char` also emits `movs r0,#0xff` vs target `movs r0,#1; negs r0,r0` (s32 form fixes negation but scores 475 because its frame/pool diff is larger). Target branch encodings `06d0` vs candidate `05d0` follow from the push. Best source kept at revision 5afb2be2d06881e52195 (volatile char). This is the accepted compiler codegen wall; no C spelling changes it.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795909830.7667294,
+  "score_before": 475,
+  "score_after": 455,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Frameless Thumb leaf LR-frame wall (32 bytes). Target bytes are IDENTICAL to sub_08090A7C (released not_c this session): frameless, ends bare `bx lr`; body reads `*(s16*)0x020279E8`, returns 0 if 0, 1 if 2, -1 otherwise \u2014 all 16 real target insns byte-exact vs C. agbcc emits push {lr}/pop {r1}; bx r1 (+ movs r0,r0 pad) instead of bare bx lr; the pad shifts the literal pool and every branch by +4. Score floor 355; switch/C-spelling tried historically at 355/475. Same frameless-leaf wall; no C/flag spelling removes the frame (accepted knowledge).",
+  "by": "opencode-free-3",
+  "created_at": 1795913134.5531528,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Frameless Thumb leaf wall: target is 16 insns ending bare `bx lr`; agbcc emits push {lr}/pop {r1};bx r1 + movs pad, shifting literal pool and branches. All 5 flag variants score 455 (except O1 worse). Target bytes identical to sub_08090A7C (also open). No C spelling can produce frameless leaf under agbcc -O2; mark not_c.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795915084.4243152,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Agbcc frameless-leaf wall: target 16 insns, bare bx lr, no push/pop; agbcc -O2 emits push{lr}/pop{r1};bx r1 and pad, shifting literal pool/branches. Score 455 (71.5%), matches known DRACULA AGB1 frameless-leaf wall. Handoff noted identical target bytes to sub_08090A7C. No C spelling/flags fixed it.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795916069.6953232,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Recompiled revision fd3507369c82f7f991f5 at score 455. Body matches except target materializes -1 as movs #1; rsbs #0 whereas volatile char emits movs #0xff, plus the known frameless-branch push/pop LR wall and shifted branches. s32/s8/volatile s8 returns score 475; cast/expression spellings stay 455. No flag retest.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917006.7751784,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Frameless Thumb leaf wall: target has 16 insns ending bare `bx lr` with branches (beq/beq/b). agbcc -O2 always emits push {lr}/pop {rN};bx rN for any branch, adding 2 insns and shifting literal pool. All flag variants score 455. Target identical to sub_08090A7C. Hand-written asm; no C can match.",
+  "by": "opencode-nemotron-3-ultra-550b-a5-2",
+  "created_at": 1795918432.4250457,
+  "score_before": 455,
+  "score_after": 455
  }
 ]
