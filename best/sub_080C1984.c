@@ -16,12 +16,12 @@ void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
   u32 ta;
   u32 tb;
   s32 f0;
-  volatile unsigned int f1;
+  unsigned int f1;
   s32 f2;
   s32 f3;
   s32 f4;
   s32 f5;
-  s32 f6;
+  
   s32 f7;
   s32 sa;
   s32 __repair_phase_sa;
@@ -48,9 +48,8 @@ void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
   {
     return a;
   }
-  tb = b[0];
   f1 = 0;
-  if (tb <= 1U)
+  if ((tb = b[0]) <= 1U)
   {
     f1 = 1;
   }
@@ -96,12 +95,12 @@ void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
   }
   if (f5 != 0)
   {
-    f6 = 0;
+    f4 = 0;
     if (ta == 2)
     {
-      f6 = 1;
+      f4 = 1;
     }
-    if (f6 == 0)
+    if (f4 == 0)
     {
       return a;
     }
@@ -214,8 +213,8 @@ void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
     lo = la + lb;
     out[0] = 3;
     out[1] = (u32) __repair_phase_sa;
-    out[2] = (u32) cnt;
     out[3] = lo;
+    out[2] = (u32) cnt;
     hi = (ha + hb) + ((lo < la) ? (1) : (0));
     out[4] = hi;
     if ((hi > 0x1FFFFFFF) || ((hi == 0x1FFFFFFF) && (lo > ((u32) (-2)))))

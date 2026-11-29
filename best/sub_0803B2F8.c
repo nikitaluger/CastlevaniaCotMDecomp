@@ -72,9 +72,9 @@ void sub_0803B2F8(u8 *thread_in)
     *(u16 *)(__base_gCameraState_1 + 0xE) = *(u16 *)(gSpriteKindTable + 0x63 * 0x14 + 4);
     *(u32 *)(__base_gCameraState_1 + 0x10) = (u32)sprite;
     *(u16 *)(__base_gCameraState_1 + 0x14) = 0;
-    do { do { do { do { attrs = (*(u16 *)sprite & 0xC00) |
+    attrs = (*(u16 *)sprite & 0xC00) |
             (((*(s16 *)(work + 0x22) << 6) + 0x200) |
-             ((*(u16 *)(work + 0x22) + 8) << 12)); } while (0); } while (0); } while (0); } while (0);
+             ((*(u16 *)(work + 0x22) + 8) << 12));
     *(u16 *)sprite = attrs;
     __base_gMainWorkspace = gMainWorkspace;
     *(u16 *)sprite = attrs | *(u16 *)(__base_gMainWorkspace + 0x18C2);
@@ -117,14 +117,14 @@ void sub_0803B2F8(u8 *thread_in)
     *(u16 *)(layer3 + 0xE) = *(u16 *)(gSpriteKindTable + 0x63 * 0x14 + 4);
     *(u32 *)(layer3 + 0x10) = (u32)sprite;
     *(u16 *)(layer3 + 0x14) = 0;
-    do { do { do { do { setAnimationFrame(sprite, gfxInit, 0, 1); } while (0); } while (0); } while (0); } while (0);
+    do { do { do { do { do { setAnimationFrame(sprite, gfxInit, 0, 1); } while (0); } while (0); } while (0); } while (0); } while (0);
     if (signOf(*(s32 *)(work + 8)) == 0)
         *(u16 *)(sprite + 2) |= 0x10;
     sub_0803BB10(thread, sprite);
     registerScriptObject(thread, 1);
     *(u16 *)(thread + 2) |= 0x1000;
     *(u8 *)(thread + *(s16 *)(thread + 0x22) * 2 + 0x19) = 0;
-    _call_via_r2(thread + 0x18, thread + 0x22, *(s32 *)gMainObjTimerCallbacks);
+    do { do { _call_via_r2(thread + 0x18, thread + 0x22, *(s32 *)gMainObjTimerCallbacks); } while (0); } while (0);
     *(u8 *)(thread + *(s16 *)(thread + 0x22) * 2 + 0x19) += 1;
     {
         u8 *p;

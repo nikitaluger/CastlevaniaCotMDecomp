@@ -40,7 +40,7 @@ void sub_08046500(u8 *entity)
   u32 spriteAttr;
   s32 slot;
 
-  sprite = allocSpriteObject();
+  do { sprite = allocSpriteObject(); } while (0);
   if (sprite == 0)
     goto fail;
   *(u32 *)(entity + 0x38) = (u32)sprite;
@@ -59,40 +59,41 @@ void sub_08046500(u8 *entity)
   *(u16 *)(work + 0x22) = slot;
   if ((slot << 16) < 0)
     goto fail;
-  /*__repair_chain_scope*/do { spriteAttr = (u32)(((s32)*(s16 *)(work + 0x22)) << 6); spriteAttr += (0x80 << 2); } while (0);
-  /*__repair_chain_scope*/do { spriteAttr |= (slot + 8) << 12; } while (0);
+  spriteAttr = (u32)(((s32)*(s16 *)(work + 0x22)) << 6); spriteAttr += (0x80 << 2);
+  spriteAttr |= (slot + 8) << 12;
   __base_gMainWorkspace = gMainWorkspace;
   spriteAttr |= *(u16 *)(__base_gMainWorkspace + 0x18C2);
   *(u16 *)sprite = (u16)spriteAttr;
   do { initSpriteGraphics(sprite, animState, (void *)(0x080CD400 + (*(s16 *)(work + 0x1C) * 12))); } while (0);
-  setAnimationFrame((s32)sprite, animState, 13, 0);
+  do { do { do { setAnimationFrame((s32)sprite, animState, 13, 0); } while (0); } while (0); } while (0);
   setSpriteFlipForDirection(sprite, *(s32 *)(work + 0x10));
   attrs = (u8 *)0x080CF5F8;
-  gfxAttrs = (u8 *)0x080CBDD0;
+  do { gfxAttrs = (u8 *)0x080CBDD0; } while (0);
   do { SETUP_LAYER(work + 0x28, 0x0); } while (0);
   SETUP_LAYER(work + 0x48, 0x68);
   SETUP_LAYER(work + 0x4C, 0xD0);
   SETUP_LAYER(work + 0x50, 0x138);
   SETUP_LAYER(work + 0x54, 0x1A0);
   {
-    u8 *camera = gCameraState;
-    u8 *scrollPtr = __base_gMainWorkspace + 0x18A8;
-    spriteAttr = ((u32)*scrollPtr + 1) * 0x40;
+    u8 *camera;
+    camera = gCameraState;
+    __base_gMainWorkspace += 0x18A8;
+    spriteAttr = ((u32)*__base_gMainWorkspace + 1) * 0x40;
     *(u32 *)(sprite + 0x14) = *(u32 *)(work + 8) - ((*(u32 *)(gCameraState + 0x1278 + spriteAttr) + 0x8000) & 0xFFFF0000);
     *(u32 *)(sprite + 0x18) = *(u32 *)(work + 0xC) - ((*(u32 *)(gCameraState + 0x127C + spriteAttr) + 0xFFFF8000) & 0xFFFF0000);
   }
   *(u16 *)(entity + 2) |= 0x1000;
   {
-    s32 step;
+    
     u8 cmd;
-    step = *(s16 *)(entity + 0x22);
-    *(u16 *)(entity + 0x22) = step + 1;
-    *(u8 *)(entity + step * 2 + 0x19) += 1;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *(u32 *)gMainObjTimerCallbacks);
-    step = *(s16 *)(entity + 0x22);
-    *(u16 *)(entity + 0x22) = step - 1;
+    spriteAttr = *(s16 *)(entity + 0x22);
+    *(u16 *)(entity + 0x22) = spriteAttr + 1;
+    *(u8 *)(entity + spriteAttr * 2 + 0x19) += 1;
+    do { do { sub_080C31E4(entity + 0x18, entity + 0x22, *(u32 *)gMainObjTimerCallbacks); } while (0); } while (0);
+    spriteAttr = *(s16 *)(entity + 0x22);
+    *(u16 *)(entity + 0x22) = spriteAttr - 1;
     cmd = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19);
-    sub_080C31E0(entity, *(u32 *)(*(u32 *)(entity + 0x14) + cmd * 4));
+    do { do { sub_080C31E0(entity, *(u32 *)(*(u32 *)(entity + 0x14) + cmd * 4)); } while (0); } while (0);
   }
   return;
 fail:

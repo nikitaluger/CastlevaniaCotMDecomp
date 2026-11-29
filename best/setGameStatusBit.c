@@ -1,4 +1,4 @@
-void sub_08007E24(s32 arg0) {
+void setGameStatusBit(s32 arg0) {
     u32 t = (u32)arg0 << 16;
     u32 idx = t >> 21;
     u32 bit = (t & 0x1F0000) >> 16;

@@ -30,7 +30,7 @@ void sub_08007EF8(void) {
         p += 0xF; *p = one;
 
         
-        *(u16 *)(base + 0x3CE) = one;
+        *(u16 *)(base + 0x3CE) = (z4 = 0, one);
         *(u16 *)(base + shl2(0xF3)) = 2;
         *(u16 *)(base + shl2(0xF4)) = 0x100;
         *(u16 *)(base + 0x3D2) = 0x200;
@@ -50,7 +50,7 @@ void sub_08007EF8(void) {
     off += 0xCF;
     base[off] = z4;
 
-    if (*(s16 *)(base + 0x9C) == 2) {
+    do { if (*(s16 *)(base + 0x9C) == 2) {
         u8 *row;
         off = shl2(0xC7);
         row = base + off;
@@ -59,7 +59,7 @@ void sub_08007EF8(void) {
             for (j = 0; j <= 9; j++)
                 *q++ = 1;
         }
-    }
+    } } while (0);
     if (base[0x0C] != 0) {
         sub_0808B4C8();
     }

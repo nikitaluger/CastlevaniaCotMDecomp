@@ -1,6 +1,6 @@
 s32 sub_080103F0(u8);
 
-void sub_0800B888(void *arg0, void *arg1) {
+void scanSaveSlotFlags(void *arg0, void *arg1) {
     u8 one;
     u8 zero;
     u32 i;

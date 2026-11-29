@@ -13,7 +13,7 @@ extern u8 gSpriteAnimDataTable[];
 
 /* Spawns and initializes a child sprite, gives it a randomized velocity,
  * then switches the entity to its dedicated step handler. */
-void sub_080A5268(void *entity)
+/* Spawns and initializes a child sprite, gives it a randomized velocity via setPolarOffset, then switches the entity to its dedicated step handler and dispatches it. Bails out to the next script callback if allocation, work-slot setup or kind lookup fails. */ void spawnRandomizedChild(void *entity)
 {
   void *sprite;
   void *motion;

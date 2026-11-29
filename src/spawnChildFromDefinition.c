@@ -53,7 +53,7 @@ struct S_R4
 
 /* Spawns an entity's child sprite, copies its motion/animation setup from a
  * definition object, then advances the entity's step script. */
-void sub_080A9A38(struct S_Obj *entity)
+/* Spawns an entity's child sprite, copies its position/animation setup from a definition object, then advances the entity's step script and dispatches the next callback. Bails out to a fail handler if allocation, work-slot setup or kind lookup fails. */ void spawnChildFromDefinition(struct S_Obj *entity)
 {
   struct S_R6 *sprite;
   struct S_R4 *motion;

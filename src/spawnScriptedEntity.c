@@ -14,7 +14,7 @@ extern struct S_02025FF0 gMainWorkspace;
 
 /* Allocates a new scripted entity, sets its sprite/animation state and then
  * dispatches its first behaviour through the script function table. */
-void sub_080A21A8(void *arg0)
+/* Allocates a scripted entity, copies its kind/parameters into the work slot, initializes its sprite graphics and animation, marks the action step, then dispatches the entity's first behavior. Bails out to the next script callback if allocation, work-slot setup or kind lookup fails. */ void spawnScriptedEntity(void *arg0)
 {
   void *newObj;
   void *component;

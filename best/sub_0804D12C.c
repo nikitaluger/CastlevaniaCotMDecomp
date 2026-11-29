@@ -104,17 +104,18 @@ body:
     state->tracker->fA = 0x14;
     state->tracker->parent = (u32)entity;
     state->f4 = 0x10;
-    if (*(u16 *)(*(u8 **)((u8 *)ref + 4) + 6) & enabled) {
+    do { if (*(u16 *)(*(u8 **)((u8 *)ref + 4) + 6) & enabled) {
         *(u16 *)(sprite + 2) |= 0x10;
-    }
+    } } while (0);
     *(u16 *)(trackerSlot + 6) = enabled;
-    setAnimationFrame((s32)(u32)trackerSlot, gfxInit, 0, 0);
+    setAnimationFrame((s32)(u32)sprite, gfxInit, 0, 0);
     registerScriptObject((void *)entity, 0);
     *(u16 *)((u8 *)entity + 2) |= 0x1000;
     *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = 0;
     {
+        void **callbacksPtr = &gMainObjTimerCallbacks;
         u8 *scriptBase = (u8 *)entity + 0x18;
-        sub_080C31E4(scriptBase, (u8 *)entity + 0x22, (s32)gMainObjTimerCallbacks);
+        sub_080C31E4(scriptBase, (u8 *)entity + 0x22, (s32)*callbacksPtr);
         *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) += 1;
         {
             u8 *scriptPtr = scriptBase + *(s16 *)((u8 *)entity + 0x22) * 2;

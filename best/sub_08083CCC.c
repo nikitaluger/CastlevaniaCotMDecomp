@@ -39,7 +39,7 @@ void sub_08083CCC(void *entity)
     *(u8 *)(*(u8 **)(body + 0x2C) + 1) = temp2;
     *(u8 *)(*(u8 **)(body + 0x2C) + 2) = 2;
     *(u8 *)(*(u8 **)(body + 0x2C) + 3) = 8;
-    *(u16 *)(*(u8 **)(body + 0x2C) + 4) = gs[0x304];
+    do { *(u16 *)(*(u8 **)(body + 0x2C) + 4) = gs[0x304];
     *(u16 *)(*(u8 **)(body + 0x2C) + 6) = 4;
     *(u16 *)(*(u8 **)(body + 0x2C) + 8) = 4;
     *(u16 *)(*(u8 **)(body + 0x2C) + 0xA) = 0;
@@ -48,7 +48,7 @@ void sub_08083CCC(void *entity)
     *(u16 *)(*(u8 **)(body + 0x2C) + 0x16) = 0x1E;
     *(u16 *)(*(u8 **)(body + 0x2C) + 0x18) = 0x83;
     *(u8 **)(*(u8 **)(body + 0x2C) + 0x10) = view;
-    *(void **)(body + 0x18) = *(void **)(self + 0x24);
+    *(void **)(body + 0x18) = *(void **)(self + 0x24); } while (0);
     *(void **)(self + 0x24) = (void *)0x08671BB0;
     *(u16 *)(view + 4) = 0x100;
     *(u16 *)(view + 6) = 0x100;

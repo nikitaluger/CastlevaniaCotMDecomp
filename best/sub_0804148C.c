@@ -58,7 +58,7 @@ void sub_0804148C(void *arg0)
           }
           else
           {
-            upd2 = (*((u8 *) inline_fn(anim, 0x2A))) & 0xBF;
+            __base_gCameraState = (void *) (*((u8 *) inline_fn(anim, 0x2A))); upd2 = (u32) __base_gCameraState & 0xBF;
           }
           *((u8 *) inline_fn(anim, 0x2A)) = upd2;
           work[1]++;

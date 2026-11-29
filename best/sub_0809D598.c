@@ -11,7 +11,7 @@ void sub_0809D598(u8 *self)
     s32 x;
     s32 y;
     s16 slot;
-    u8 *step;
+    
     u8 *step_1;
     u8 *step_3;
     u8 *step_2;
@@ -20,15 +20,19 @@ void sub_0809D598(u8 *self)
     void **scriptFn;
     u8 *table;
     u32 rnd;
+    u8 *temp;
+    s32 temp2;
 
     mode = 0;
-    ai = *(u8 **)(self + 0x3c);
+    handler = *(u8 **)(self + 0x3c); ai=(u8 *)handler;
+    
     if (sub_080A02AC() == 0) {
         mode = 1;
     }
 
     x = *(s32 *)(ai + 8);
-    y = *(s32 *)(ai + 0xC);
+    temp2 = *(s32 *)(ai + 0xC);
+    y = temp2;
     y += (s32)0xFFDE0000;
     x += (s32)0xFFBFFFFF;
     if ((u32)x > 0x017FFFFEu) goto dispatch;
@@ -41,8 +45,8 @@ dispatch:
     {
     case 0:
         slot = *(s16 *)(self + 0x22);
-        step = self + slot * 2;
-        *(u8 *)(step + 0x19) = 0;
+        do { ai = self + slot * 2; } while (0);
+        *(u8 *)(ai + 0x19) = 0;
         scriptFn = &gScriptStepCallbacks;
         table = self + 0x18;
         sub_080C31E8(table, self + 0x22, 2, *scriptFn);
@@ -67,7 +71,7 @@ dispatch:
         slot = *(s16 *)(self + 0x22);
         *(u8 *)(self + slot * 2 + 0x19) += 1;
         slot = *(s16 *)(self + 0x22);
-        table = self + 0x18 + slot * 2;
+        table = (self + slot * 2) + 0x18;
         command = *table;
         handler = *(void **)(*(u32 *)(self + 0x14) + command * 4);
         sub_080C31E0(self, handler);

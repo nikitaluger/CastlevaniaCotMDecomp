@@ -29,7 +29,7 @@ extern u32 gScriptStepCallbacks;
 /* Conditional entity action: test a flag, seed the action state from an s16
  * value table, play animation 3 (flag set) or 1 (clear), advance the action
  * sub-step, then dispatch the next action callback. */
-void sub_080921A4(struct S_080921A4_Obj *action)
+/* Conditional entity-action node: tests a status flag; when set it seeds state from the odd s16 entry of D_08100624, adds 0x40000 to the accumulator and plays animation 3, otherwise it seeds from the even entry and plays animation 1. Then it advances the current action sub-step and dispatches the next callback via the animation table. */ void updateConditionalAction(struct S_080921A4_Obj *action)
 {
     u32 field38;
     struct S_080921A4_Params *params;

@@ -5,7 +5,7 @@ extern void sub_080C31E4(void *, void *, s32);
 extern s32 sub_08014A04(void *, s32, s32, s32);
 extern void sub_08014B1C(void *, void *, s32, s32);
 extern void updateFollowPath(void *, void *, s32, s32);
-extern void sub_08027A4C(void *, s32, s32 *, s32 *);
+extern void computeRotatedChildOffset(void *, s32, s32 *, s32 *);
 
 extern s32 gTrigFuncTable[];
 extern s32 gMainObjTimerCallbacks[];
@@ -18,7 +18,7 @@ void sub_0802754C(void *arg0) {
     s32 *lit;
 
     temp_r5 = *(void **)((u8 *)arg0 + 0x3C);
-    sub_08027A4C(arg0, *(s32 *)((u8 *)temp_r5 + 0x50), &sp4, &sp8);
+    computeRotatedChildOffset(arg0, *(s32 *)((u8 *)temp_r5 + 0x50), &sp4, &sp8);
     if (sub_08014A04(temp_r5, sp4, sp8, 0xC0000) == 1) {
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         lit = gMainObjTimerCallbacks;

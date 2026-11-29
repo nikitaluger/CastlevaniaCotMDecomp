@@ -7,13 +7,13 @@ App versions: started on 1.0.11-rr.1 (branch build), upgraded to 1.0.13-rr.1, th
 
 | Metric | Baseline (`c0108aa`) | Now | Delta |
 |---|---:|---:|---:|
-| Matched functions | 3,894 | 4,070 | **+176** |
-| Set aside (`asm`) | 368 | 313 | −55 (phantom deletions, recovered functions matched) |
-| Layout entries | 4,551 | 4,786 | +235 (268 functions added, 33 phantoms deleted) |
+| Matched functions | 3,894 | 4,131 | **+237** |
+| Set aside (`asm`) | 368 | 317 | −51 (phantom deletions, recovered functions matched) |
+| Layout entries | 4,551 | 4,797 | +246 (282 functions added, 36 phantoms deleted) |
 
 A large share of the new matches is directly attributable to the repairs below: 3 boundary cuts, 30+ extent
 extensions, 1 compiler-profile correction, 7 source restorations, six re-point pairs, two jump-table/data
-splits, three recovered 4-byte prologue stubs, **268 functions recovered from gaps the importer never declared**,
+splits, three recovered 4-byte prologue stubs, **282 functions recovered from gaps the importer never declared**,
 and numerous phantom deletions. The remainder came from autopilot/deep-permuter passes and the app's token-free
 local-source reuse. Many agent notes blamed "terminal compiler walls"; the corrected bytes matched within
 4–45 attempts.
@@ -127,11 +127,29 @@ The same pure-data case was `sub_0803CE96` (12 B, 1,540 attempts, no function re
 ### Functions the splitter never declared
 
 A literal-pointer / `bl`-target scan over the ROM found gaps containing real code with no function entry at all.
-**268 such functions were added** in fourteen batches (5 pilot, six batches of 10, six batches of 30, and a
-final 23). One (`sub_0805A500`, 244 B) matched at score 0 after 13 attempts; all were registered as `open` with
-a symbol, target bytes, a Thumb disassembly and a manifest layout entry, with no attempt or note history —
-the cleanest work in the project. A final re-scan surfaced 2 more candidates that were **not** added; they may
-be artifacts of the changed gaps and can be rechecked later.
+**282 such functions were added** in seventeen batches (5 pilot, six batches of 10, six batches of 30, a final
+23, and three smaller batches from an external runtime recomp cross-check — see below). One (`sub_0805A500`,
+244 B) matched at score 0 after 13 attempts; all were registered as `open` with a symbol, target bytes, a Thumb
+disassembly and a manifest layout entry, with no attempt or note history — the cleanest work in the project.
+
+### Cross-check with the Circle of the Moon static recomp
+
+`Zaxaerith/CastlevaniaCircleOfTheMoonRecomp` (gbarecomp, same AAME ROM) publishes runtime-discovered function
+seeds in `game.toml` (~222 cart addresses) and a full ~4,092-entry guest symbol map in `src/game/symbol_map.cpp`.
+Those are addresses the recomp's interpreter **actually executed**, so they are independent evidence of real code.
+The published C is machine-translated CPU-state code, not semantic C — worthless as a donor — but the addresses
+are valuable:
+- 106 of the `game.toml` seeds matched our existing starts, 93 were mid-body jump targets, 23 were in gaps.
+- Of the gap seeds, 10 had real Thumb prologues and passed `function_at()` + ownership checks; 8 were added
+  (`sub_08002C08`, `sub_0800377C`, `sub_0805F194`, `sub_0805F31C`, `sub_0805F590`, `sub_0805F7BC`,
+  `sub_0806E054`, `sub_080C23F8`). Two IWRAM `code_copy` sources (`0x080C3CA8`, `0x080C40FC`) were excluded
+  as unmatchable at ROM base.
+- The full symbol map then yielded only 3 more unverified gap prologues, all added: `sub_0800022C` (572 B),
+  `sub_0806BCD8` (1,988 B), `sub_08085440` (3,584 B). Each contained only mid-body jump targets, not other
+  functions.
+
+After this, of 4,092 recomp addresses: 438 match our starts, 3,271 are mid-body, and every gap prologue is
+covered. The recomp angle is exhausted.
 
 The high-confidence filter ended up using the app's own machinery rather than a custom heuristic:
 `decompnet.consoles.gba.split.function_at(rom, addr, limit, name)` derives a missed function's extent from its
@@ -147,8 +165,8 @@ Batches were inserted with the app closed (it holds DB write locks for minutes),
 and the manifest `priority` array** (newest first), so agents worked the fresh functions before anything with a
 history. The operator unmarked entries as soon as each received its first compile. A batch used the forced-stop
 window of a frozen app whenever one occurred: stop → verify → insert → validate → detached restart, so no extra
-downtime was needed. At the point this was written, the verified backlog was exhausted except for the 2 candidates
-mentioned above.
+downtime was needed. At the point this was written, the verified backlog was exhausted (the two earlier re-scan
+candidates were superseded by the recomp cross-check).
 
 A batch is safe only with the app closed: it holds DB write locks for minutes and an in-place insert once waited
 >5 minutes. Each batch used fresh DB + manifest backups and post-insert manifest validation. Watch for stale
@@ -180,7 +198,7 @@ is obsolete, but 1,140 attempts stayed between scores 17,805 and 18,005 and ther
 new agent would need to reconstruct a large function from scratch.
 
 Two set-asides are **genuine not-C cases**, not extent defects. `sub_080BF7C8` (904 B) is `m4aSoundMain`
-(magic `0x68736D53`) with two inline raw ARM opcode blobs entered via `add rX,pc,#4; bx rX`; none of the 4,070
+(magic `0x68736D53`) with two inline raw ARM opcode blobs entered via `add rX,pc,#4; bx rX`; none of the 4,131
 matched sources uses inline asm, while the other m4a functions in the same region match without such blobs.
 `sub_080BFDBE` (610 B) has a hand-crafted split prologue and a `pop {r3}; bx r3` return that agbcc cannot emit;
 agents reached `not_c` after the extent fix. Leave both set aside — unlike the cases above, their verdicts are
@@ -254,6 +272,18 @@ Two mitigating settings were applied by the operator: `maintenance_cpu_percent =
 ~3.3 GB, but the app still froze, so thread caps do **not** address this lock contention. Deep-pass concurrency
 (concurrent compiles / functions at a time / threads per function) is a separate set of controls and also needs
 capping before an autopilot/deep-permuter sweep.
+
+By the end of the session there were 12+ forced restarts and the project DB had grown to **6 GB** (~1.1M attempts,
+2.3M `reuse_trials`). The worst stall was a **485-second project-lock hold** in `progress.py:_sync` phase
+"Comparing saved files", while `/api/agents/stop` and UI requests sat 230+ seconds in `writer_gate.hold →
+store.tx`; `/api/stats` still answered, so this was a severe stall rather than a full freeze. Thread stacks were
+captured to `logs/request-lane-stacks.log` (copies in `/tmp/opencode/freeze_20261129_{decomp,stacks}.log`).
+The unused app cleanup tools cannot fix this: `reuse_trials` is not pruned by source cleanup (0 eligible attempts at
+7/14/30-day cutoffs) and compaction would reclaim only ~16 MB of free pages.
+
+A stale cached sync error was also observed blocking claim dispatch: `claim_ahead.py:115 → claim_state.brief →
+agent_tokens.candidate → core._function → progress.sync → _StillFailing("you hold another claim: sub_080008A0")`
+long after that claim was gone. Removing stale priority names and restarting restored dispatch.
 
 More fundamentally, every repair in this document was made **outside the app's supported write path**: GBA has no
 extent adapter (`propose_change` trim/split is MIPS-only), no supported boundary review, no "find missed functions"

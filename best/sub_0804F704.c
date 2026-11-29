@@ -25,7 +25,7 @@ void sub_0804F704(struct RefSpawnThread *thread) {
     u8 *sprite; struct RefSpawnWork *work, *newWork; u8 *anim;
     s32 slot; u32 attrs, zero; u8 *camera; u8 *kindTable; s32 *callbackSlot;
     void *refHolder; s16 refType; s32 facingSign;
-    refHolder = (void *)thread->refHolder;
+    do { do { refHolder = (void *)thread->refHolder; } while (0); } while (0);
     sprite = allocSpriteObject(); work = NULL; slot = 0;
     if ((sprite == NULL) ||
         (thread->sprite = sprite, allocWorkSlot((u8 *)thread, 0, 0x78, 0), newWork = thread->state, newWork == NULL) ||
@@ -37,7 +37,7 @@ void sub_0804F704(struct RefSpawnThread *thread) {
          work->x = *(s16 *)((u8 *)*(void **)((u8 *)refHolder + 4)) << 16, work->y = *(s16 *)((u8 *)*(void **)((u8 *)refHolder + 4) + 2) << 16,
          slot = findKindIndex(work->kind), zero = 0, work->slot = slot, ((s32)(slot << 16) < 0)) ||
         (initSpriteGraphics(sprite, anim, (s32)gSpriteAnimDataTable + work->kind * 0xC), work->spriteLayer = (struct RefSpawnLayer *)allocEffectPart(), work->spriteLayer == NULL)) {
-        _call_via_r1((u8 *)thread, *(s32 *)((u8 *)thread + 0x24)); return;
+        do { do { _call_via_r1((u8 *)thread, *(s32 *)((u8 *)thread + 0x24)); } while (0); } while (0); return;
     }
     work->spriteLayer->kind = 0; work->spriteLayer->subkind = 8; work->spriteLayer->state = 1;
     work->spriteLayer->gfxA = ((u16 *)kindTable)[work->kind * 6];
@@ -51,28 +51,31 @@ void sub_0804F704(struct RefSpawnThread *thread) {
     *(u32 *)(sprite + 0x14) = work->x - ((*(u32 *)(camera + 0x1278 + ((gMainWorkspace.frameCounter + 1) << 6)) + 0x8000) & 0xFFFF0000);
     *(u32 *)(sprite + 0x18) = work->y - ((*(u32 *)(camera + 0x127C + ((gMainWorkspace.frameCounter + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000);
     {
-        u8 *animPos = anim + 0x14;
+        u8 *animPos;
+        animPos = anim + 0x14;
         *(u16 *)(animPos + 8) = zero; *(u16 *)(animPos + 0xA) = 0x28;
-        *(u32 *)(anim + 0x14) = work->x; *(u32 *)(animPos + 4) = work->y;
+        *(u32 *)((anim + 0x14) + 4) = work->y; *(u32 *)(anim + 0x14) = work->x;
     }
     sub_080149A4(sprite, work, (u16 *)(anim + 0x1C), 0x28, 0x3C);
     facingSign = getSpriteFacingSign(sprite);
     work->velX = facingSign > 0 ? 0xD000 : (u32)0xFFFF3000;
     setAnimationFrame(sprite, anim, 0, 1);
-    registerScriptObject((u8 *)thread, 0);
-    thread->flags |= 0x1000;
+    do { do { registerScriptObject((u8 *)thread, 0); } while (0); } while (0);
+    do { do { thread->flags |= 0x1000; } while (0); } while (0);
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     callbackSlot = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
+    do { do { _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot); } while (0); } while (0);
     {
-        u32 timerAddr = 2 * (u32)thread->stateIndex;
+        u32 timerAddr;
         u8 *timerByte;
+        timerAddr = 2 * (u32)thread->stateIndex;
         timerAddr += (u32)thread; timerByte = (u8 *)timerAddr;
         *(u8 *)(timerByte + 0x19) = *(u8 *)(timerByte + 0x19) + 1;
     }
     {
-        u8 *stepByte = (u8 *)thread + 0x18;
-        stepByte += thread->stateIndex * 2;
-        _call_via_r1((u8 *)thread, *(s32 *)(*(u8 **)((u8 *)thread + 0x14) + *stepByte * 4));
+        u8 *stepByte;
+        do { stepByte = (u8 *)thread + 0x18; } while (0);
+        do { do { stepByte += thread->stateIndex * 2; } while (0); } while (0);
+        do { do { _call_via_r1((u8 *)thread, *(s32 *)(*(u8 **)((u8 *)thread + 0x14) + *stepByte * 4)); } while (0); } while (0);
     }
 }

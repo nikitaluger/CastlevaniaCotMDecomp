@@ -1,5 +1,5 @@
 extern void sub_080C18AC(void *src, void *dst);
-extern s32 sub_080C2088(void *a, void *b);
+extern s32 compareScriptValues(void *a, void *b);
 
 /* Compare two two-word values after normalising them; returns -1 when either
  * value is invalid, otherwise the signed comparison result. */
@@ -18,6 +18,6 @@ s32 sub_080C224C(s32 v0, s32 v1, s32 v2, s32 v3)
     if (badFirst != 0) return -1;
     badSecond = 0;
     if (second[0] <= 1) badSecond = 1;
-    if (badSecond == 0) return sub_080C2088(first, second);
+    if (badSecond == 0) return compareScriptValues(first, second);
     return -1;
 }

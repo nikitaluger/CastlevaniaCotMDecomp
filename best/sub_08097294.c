@@ -37,7 +37,7 @@ int __repair_literal;
     u32 coordIdx;
     u32 yAdj;
     s32 diffY;
-    s32 zero;
+    u8 zero;
     s32 command;
     u8 *stepStream;
     u8 *entry;

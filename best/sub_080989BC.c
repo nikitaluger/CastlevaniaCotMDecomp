@@ -71,7 +71,7 @@ void sub_080989BC(struct Arg0 *arg0)
   void *h;
   s32 tmp;
   int new_var;
-  volatile u16 sp4;
+  u16 sp4[3];
   u16 *data;
   u8 *base;
   int temp;
@@ -102,7 +102,7 @@ void sub_080989BC(struct Arg0 *arg0)
     u16 v;
     do { do { v = *((u16 *) (p + 4)); } while (0); } while (0);
     do { do { do { temp = v | 0x10; } while (0); } while (0); } while (0);
-    sp4 = 0;
+    sp4[2] = 0;
     *((u16 *) (p + 4)) = temp;
   }
   data = D_081017AC;
@@ -174,7 +174,7 @@ void sub_080989BC(struct Arg0 *arg0)
   *((s32 *) (r6 + 0x18)) = spawnBudgetedEffect((void *) gMainWorkspace.v, 0x176);
   registerScriptObject((u8 *) arg0, 0);
   arg0->f2 |= 0x1000;
-  *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) = *((u8 *) (&sp4));
+  *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) = *((u8 *) (&sp4[2]));
   base = ((u8 *) arg0) + 0x18;
   sub_080C31E4(base, ((u8 *) arg0) + 0x22, *((s32 *) 0x08671BB0));
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) += 1;
@@ -183,4 +183,3 @@ void sub_080989BC(struct Arg0 *arg0)
   return;
 
 }
-

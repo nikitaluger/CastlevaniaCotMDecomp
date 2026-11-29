@@ -10,6 +10,7 @@ void sub_080C18AC(void *src, void *dst) {
     volatile u32 *d = (volatile u32 *)dst;
     struct DoubleBits x;
     u32 lo, mant, exp, mh, ml;
+    u32 temp;
     x.lo = s[1];
     ((u32 *)&x)[1] = s[0];
     lo = x.lo;
@@ -35,17 +36,18 @@ void sub_080C18AC(void *src, void *dst) {
             d[4] = mh;
         }
     } else if (exp == 0x7FF) {
-        if ((lo | mant) != 0) {
-            d[0] = (mant & 0x80000) ? 1 : 0;
+        if ((lo | mant) == 0) {
+            d[0] = 4;
+        } else {
+            temp = mant & 0x80000;
+            d[0] = temp ? 1 : 0;
             d[3] = lo;
             d[4] = mant;
-        } else {
-            d[0] = 4;
         }
     } else {
+        d[3] = lo << 8;
         d[2] = exp - 1023;
         d[0] = 3;
-        d[3] = lo << 8;
         d[4] = 0x10000000 | lo >> 24 | mant << 8;
     }
 }

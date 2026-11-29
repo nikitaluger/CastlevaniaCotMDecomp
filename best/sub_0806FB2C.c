@@ -32,7 +32,7 @@ void sub_0806FB2C(void *arg0)
   }
   if (((u8) (*((u8 *) (gMainWorkspace + off_173A)) - 0x10)) > 1)
   {
-    sub_080C31E0(self, *((void **) (self + 0x24)));
+    do { sub_080C31E0(self, *((void **) (self + 0x24))); } while (0);
     return;
   }
   advanceRoomScroll(self, 3);
@@ -48,15 +48,14 @@ void sub_0806FB2C(void *arg0)
   }
   if (mode == 2)
   {
-    v = *((s32 *) (gMainWorkspace + off_1748));
+    *((s32 *) (object + 4)) = (*((s32 *) (gMainWorkspace + off_1748))) + ((s32) 0xFFEC0000);
   }
   else
   {
-    v = *((s32 *) (gMainWorkspace + off_172C));
+    *((s32 *) (object + 4)) = (*((s32 *) (gMainWorkspace + off_172C))) + ((s32) 0xFFEC0000);
   }
-  *((s32 *) (object + 4)) = v + ((s32) 0xFFEC0000);
   setSpriteScreenPosition(parent, object);
-  startEffectTimer(object + 0x2C, 0, (void *) 0x08472A3C);
+  do { startEffectTimer(object + 0x2C, 0, (void *) 0x08472A3C); } while (0);
   {
     u8 *other = *((u8 **) (self + 0x28));
     u16 otherFlags = *((u16 *) ((*((u8 **) (other + 0x38))) + 2));
@@ -71,5 +70,5 @@ void sub_0806FB2C(void *arg0)
   }
   dst = *((u8 **) (object + 0x3C));
   dst[1] = (*((u8 *) (gMainWorkspace + off_1510))) & 5;
-  if (mode == 1) { int temp; temp = (*((u16 *) (parent + 2))) & 0x10; v = (s32) 0xFFFD0000; if (temp != 0) { v = 0x30000; } } else { int temp2; v = 0x30000; temp2 = ((u32) (*((u16 *) (parent + 2)))) & 0x10; if (temp2 != 0) { v = (s32) 0xFFFD0000; } } *((s32 *) (object + 8)) = v; *((s32 *) (object + 0x48)) = -(v / 64); *((s32 *) (object + 0x10)) = 0x20; *((s32 *) (object + 0x14)) = 1; { u8 *p = self + (((*((s16 *) (self + 0x22))) * 2) + 0x22); *((u8 *) (p + 0x19)) = 0; } { const s32 *gMainObjTimerCallbacks_ptr = &gMainObjTimerCallbacks; sub_080C31E4(self + 0x18, self + 0x22, *gMainObjTimerCallbacks_ptr); }
+  if (mode == 1) { int temp; temp = (*((u16 *) (parent + 2))) & 0x10; v = (s32) 0xFFFD0000; if (temp != 0) { v = 0x30000; } } else { int temp2; temp2 = ((u32) (*((u16 *) (parent + 2)))) & 0x10; v = 0x30000; if (temp2 != 0) { v = (s32) 0xFFFD0000; } } *((s32 *) (object + 8)) = v; *((s32 *) (object + 0x48)) = -(v / 64); *((s32 *) (object + 0x10)) = 0x20; *((s32 *) (object + 0x14)) = 1; { u8 *p = self + (((*((s16 *) (self + 0x22))) * 2) + 0x22); *((u8 *) (p + 0x19)) = 0; } { const s32 *gMainObjTimerCallbacks_ptr = &gMainObjTimerCallbacks; sub_080C31E4(self + 0x18, self + 0x22, *gMainObjTimerCallbacks_ptr); }
 }

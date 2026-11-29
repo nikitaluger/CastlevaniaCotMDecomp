@@ -16,7 +16,7 @@ struct AIComponentExt { u8 unk0[0xC]; void *target; };
 /* Runs one tick of a scripted AI behaviour: refreshes contact with the enemy's
  * target, then either runs an effect routine or dispatches the next behaviour
  * through the function table the entity holds at +0x14. */
-void sub_080381AC(u8 *self) {
+/* Runs one tick of a scripted AI behaviour: refreshes contact with the enemy's target, runs an effect routine when the actor flag is set, otherwise clears the motion override and dispatches the next behaviour through the entity's function table. */ void updateScriptedAIBehaviour(u8 *self) {
     u8 *parent;        /* entity +0x38 */
     u8 *enemy;         /* entity +0x3C */
     u8 *enemyExt;      /* enemy +0x48 */

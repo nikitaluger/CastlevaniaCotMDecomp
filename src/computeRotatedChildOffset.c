@@ -3,7 +3,7 @@ extern u32 gTrigFuncTable;
 
 /* Rotates a child offset about an entity's origin using the sine lookup held
  * in gTrigFuncTable, writing the resulting X/Y coordinates to outX/outY. */
-void sub_08027A4C(u8 *entity, s32 angle, s32 *outX, s32 *outY)
+/* Rotates a child offset about an entity's origin using the sine lookup in gTrigFuncTable and writes the resulting X/Y coordinates to outX/outY. */ void computeRotatedChildOffset(u8 *entity, s32 angle, s32 *outX, s32 *outY)
 {
   s32 quarterTurn;
   u32 sinFnAddr;

@@ -175,14 +175,14 @@ block_30:
                 if (s < p2) {
                     sp70 = 1;
                 }
-                var_r6 = sp5C;
                 sp60 = (u32) (p1 >> 32);
+                var_r6 = sp5C;
                 var_r7 = (u32) s + sp60;
                 if ((sp60 > var_r7) || ((sp60 == var_r7) && (sp5C > var_r6))) {
                     sp6C = 1;
                 }
                 {
-                    u64 hi = ((u64) (u32) (s >> 32)) + (((u64) sp68 << 32) | sp64) + (((u64) (u32) sp70) << 32) + (u32) sp6C;
+                    u64 hi = ((u64) (u32) (s >> 32))  + (((u64) (u32) sp70) << 32) + (((u64) sp68 << 32) | sp64) + (u32) sp6C;
                     var_r4 = (u32) hi;
                     var_r5 = (u32) (hi >> 32);
                 }
@@ -221,7 +221,7 @@ block_30:
                         do { if (0x80000000 & var_r7) {
                             var_r4 |= 1;
                         } } while (0);
-                        var_r7 = (var_r6 >> 0x1F) | (var_r7 * 2);
+                        sp68 = (var_r6 >> 0x1F); var_r7 = sp68 | (var_r7 * 2);
                         var_r6 *= 2;
                     } while (var_r5 <= 0x0FFFFFFFU);
                     pr[2] = var_r12_2;

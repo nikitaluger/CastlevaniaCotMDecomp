@@ -16,10 +16,12 @@ void sub_08037CA4(void *a) {
     s32 s;
     void *p;
     void *t;
+    u8 *temp;
     r8p = *(void **)(pa + 0x38);
     p3C = *(void **)(pa + 0x3C);
+    temp = (u8 *)p3C + 0x48;
     r4 = (u8 *)p3C + 0x34;
-    r2 = (u8 *)p3C + 0x48;
+    r2 = temp;
     r3 = 0;
     stepAnimationTrack(r8p, r4, r2, r3, r2, r3);
 

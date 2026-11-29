@@ -48,7 +48,7 @@ struct R5 {
 };
 extern u8 D_02025FF0[];
 extern u8 D_00001510[];
-extern u8 gPlayerWorldXOffset[];
+extern u8 D_00001728[];
 extern u32 D_0202771C;
 extern u8 D_02025368[];
 
@@ -91,7 +91,7 @@ int __repair_literal;
     *(u32 *)(arg0 + 0x24) = 0x0808449D;
     r5->f24 = 0x084E3A38;
     sub_08003A6C((s32)((u8 *)r8 + 0x20), 0, 0x084E3AF8);
-    r8->f04 = *(u32 *)((u32)D_02025FF0 + (u32)gPlayerWorldXOffset);
+    r8->f04 = *(u32 *)((u32)D_02025FF0 + (u32)D_00001728);
     z = D_0202771C;
     r7->f04 = z + 0xFF800000;
     z = 0;

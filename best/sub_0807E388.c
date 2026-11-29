@@ -20,7 +20,7 @@ extern u8 D_084E80D8[];
 extern u8 D_080E47E8[];
 extern u8 D_080E50D4[];
 static inline u8 *e388_plus4(u8 *p) { return p + 4; }
-s32 applyAreaEffectBehavior(void *, void *, void *);
+s32 applyAreaEffectBehavior(void *);
 void turnHeadingToward(void *, s32, s32, void *);
 void startEffectTimer(void *, u32, void *);
 void *spawnEntity(u32, u32, u32, u32);
@@ -46,7 +46,7 @@ void sub_0807E388(void *arg0)
     do { v38 = *(u8 **)(s + 0x38); } while (0);
     p5 = p8;
     g = gGameStatus;
-    if (applyAreaEffectBehavior(s, v38, p5) != 0) return;
+    if (applyAreaEffectBehavior(s) != 0) return;
 
     timer = ++*(s32 *)(p5 + 0x10);
     x = *(s32 *)((u8 *)&gMainWorkspace + 0x1728);
@@ -87,7 +87,9 @@ void sub_0807E388(void *arg0)
     *(s32 *)(p5 + 4) += v >> 8;
 
     if (gMainWorkspace.f24 != 0) {
-        if (gMainWorkspace.f2A & *(u16 *)(g + 0x3BC)) {
+        if (!(gMainWorkspace.f2A & *(u16 *)(g + 0x3BC))) {
+            r6 = p5 + 0x1C;
+        } else {
             r6 = p5 + 0x1C;
             if (*(u32 *)(p5 + 0x54) != 0) { timer = *(u32 *)(p5 + 0x54) - 1; *(u32 *)(p5 + 0x54) = timer;
             if (timer == 0x18) {
@@ -95,18 +97,16 @@ void sub_0807E388(void *arg0)
                 if (other != 0) {
                     u8 *o = (u8 *)other;
                     s32 a1;
-                    score = (u32 *)(g + 0x2CC);
                     *(u32 *)(o + 0x7C) = *(u32 *)p5;
                     *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
                     a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
+                    score = (u32 *)(g + 0x2CC);
                     *score -= *(u32 *)(D_080E47E8 + 4 + a1);
                 }
             }
             goto skip; }
             startEffectTimer(r6, 0, D_084E80D8);
             *(u32 *)(p5 + 0x54) = 0x20;
-        } else {
-            r6 = p5 + 0x1C;
         }
     } else {
         u8 *__base_gCameraState_a1;
@@ -121,10 +121,10 @@ void sub_0807E388(void *arg0)
                 if (other_w1 != 0) {
                     u8 *o = (u8 *)other_w1;
                     s32 a1;
-                    score = (u32 *)(g + 0x2CC);
                     *(u32 *)(o + 0x7C) = *(u32 *)p5;
                     *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
                     a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
+                    score = (u32 *)(g + 0x2CC);
                     *score -= *(u32 *)(D_080E47E8 + 4 + a1);
                 }
             }
@@ -141,10 +141,10 @@ void sub_0807E388(void *arg0)
         if (other_w2 != 0) {
             u8 *o = (u8 *)other_w2;
             s32 a1;
-            score = (u32 *)(g + 0x2CC);
             *(u32 *)(o + 0x7C) = *(u32 *)p5;
             *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
             a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
+            score = (u32 *)(g + 0x2CC);
             *score -= *(u32 *)(D_080E47E8 + 4 + a1);
         }
     }

@@ -7,6 +7,11 @@ inline static u8 *inline_fn()
   return (u8 *) gActorResourceTable;
 }
 
+inline static int inline_fn2(u32 arg0, int arg1)
+{
+  return (arg0 & arg1) != 0;
+}
+
 void sub_08071BE0(void *arg0)
 {
   u8 *work;
@@ -46,7 +51,14 @@ void sub_08071BE0(void *arg0)
     }
     while ((*pp) == 0);
   }
-  do { cnt = idx; } while (0);
+  do
+  {
+    cnt = idx;
+    if (1)
+    {
+    }
+  }
+  while (0);
   idx -= 1;
   __repair_phase_pp = (void *) ((u32 *) (work + 0x1808)); __repair_phase_pp = (void *) (((char *) __repair_phase_pp) + ((s32) idx));
   while ((*__repair_phase_pp) == 0)
@@ -63,19 +75,44 @@ void sub_08071BE0(void *arg0)
   ;
 
   ;
+  ;
   if (idx < 0)
   {
-    do { do { temp = D_080E0558[cnt * 2]; } while (0); } while (0);
+    do
+    {
+      do
+      {
+        temp = D_080E0558[cnt * 2];
+      }
+      while (0);
+    }
+    while (0);
     D_040000D4 = temp;
   }
   else
   {
     val = (*((u32 *) (work + 0x183C))) + D_080E0558[(cnt * 2) + 1];
     *((u32 *) (work + 0x183C)) = val;
-    if ((val & 0x100) != 0)
+    if (inline_fn2(val, 0x100))
     {
-      val &= 0xFF;
-      val = val;
+      do
+      {
+        val &= 0xFF;
+      }
+      while (0);
+      do
+      {
+        do
+        {
+          do
+          {
+            val = val;
+          }
+          while (0);
+        }
+        while (0);
+      }
+      while (0);
     }
   }
   {
@@ -95,7 +132,11 @@ void sub_08071BE0(void *arg0)
     {
       goto tail2;
     }
-    obj = *((u8 **) (work + 0x171C));
+    do
+    {
+      obj = *((u8 **) (work + 0x171C));
+    }
+    while (0);
     *obj &= 0xBF;
     tail2:
     __repair_phase_obj = *((u8 **) (work + 0x171C));

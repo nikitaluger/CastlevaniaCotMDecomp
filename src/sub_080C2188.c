@@ -1,8 +1,8 @@
 extern void sub_080C18AC(void *src, void *dst);
-extern s32 sub_080C2088(void *a, void *b);
+extern s32 compareScriptValues(void *a, void *b);
 
 /* Builds two internal comparison values from the argument pairs and
-   three-way compares them with sub_080C2088. */
+   three-way compares them with compareScriptValues. */
 void sub_080C2188(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     u32 value0[5];
@@ -14,5 +14,5 @@ void sub_080C2188(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
     sub_080C18AC(&pair0Lo, value0);
     sub_080C18AC(&pair1Lo, value1);
-    sub_080C2088(value0, value1);
+    compareScriptValues(value0, value1);
 }

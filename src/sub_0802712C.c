@@ -1,4 +1,4 @@
-extern s32 sub_08027A4C(void *, s32, void *, void *);
+extern s32 computeRotatedChildOffset(void *, s32, void *, void *);
 extern s32 sub_080C31E4(void *, void *, s32);
 
 /* Path command: reset the motion vector; when flag 0x4 is set, snap the
@@ -21,5 +21,5 @@ void sub_0802712C(void *arg0)
     sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *stream);
     return;
   }
-  sub_08027A4C(arg0, *((s32 *) (((s8 *) motion) + 8)), work + 8, work + 0xC);
+  computeRotatedChildOffset(arg0, *((s32 *) (((s8 *) motion) + 8)), work + 8, work + 0xC);
 }

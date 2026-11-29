@@ -51,6 +51,7 @@ void sub_080565B8(void *owner) {
     u8 *gfxTable;
     u8 *temp;
     u8 *temp2;
+    struct SpawnEntity *temp3;
 
     savedAC = U32(owner, 0xAC);
     logic = (struct SpawnLogic *)U32(owner, 0x3C);
@@ -86,9 +87,10 @@ void sub_080565B8(void *owner) {
     }
     zero = 0;
     logic->entity->active = 5; logic->entity->kind = 8; logic->entity->variant = 1;
+    temp3 = logic->entity;
     attrTable = D_080CFBF8;
     spriteTable = gEffectGfxTable;
-    logic->entity->gfxId = ((struct SpawnSpriteDef *)(spriteTable + ((s32)logic->cfgIndex) * 40))->gfxId;
+    temp3->gfxId = ((struct SpawnSpriteDef *)(spriteTable + ((s32)logic->cfgIndex) * 40))->gfxId;
     logic->entity->extra0 = attrTable[0];
     logic->entity->extra1 = attrTable[1];
     logic->entity->extra2 = attrTable[2];

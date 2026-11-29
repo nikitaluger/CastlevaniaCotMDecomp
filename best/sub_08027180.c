@@ -1,5 +1,5 @@
 extern s32 sub_080C31E8(void *, void *, s32, s32);
-extern void sub_08027A4C(void *, s32, void *, void *);
+extern void computeRotatedChildOffset(void *, s32, void *, void *);
 
 void sub_08027180(void *arg0)
 {
@@ -37,6 +37,6 @@ s32 *__repair_phase_dispatch;
       *((s32 *) (state48 + 0xC)) = 0xC000;
     else
       *((s32 *) (state48 + 0xC)) = (val + 0x1200) & 0xFFFF;
-    sub_08027A4C(effect, *((s32 *) (state48 + 0xC)), state + 8, state + 0xC);
+    computeRotatedChildOffset(effect, *((s32 *) (state48 + 0xC)), state + 8, state + 0xC);
   }
 }

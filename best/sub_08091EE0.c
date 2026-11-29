@@ -27,6 +27,7 @@ void sub_08091EE0(u8 *a)
     u8 *stateTail;
     u8 *obj;
     s16 *params;
+    struct WS_FIELDS *wsPtr;
     struct CS_1278 *camPtr;
     u8 *cmdPtr;
     u32 idx;
@@ -59,16 +60,25 @@ s32 __repair_phase_zero;
     *(u32 *)(work + 4) = (u32)((s32)params[0] << 16);
     *(u32 *)(work + 8) = (u32)((s32)params[1] << 16);
     {
-        u16 flags = *(u16 *)sprite | gMainWorkspace.flags;
+        u16 flags;
+        wsPtr = &gMainWorkspace;
+        flags = *(u16 *)sprite | wsPtr->flags;
         zero = 0;
         *(u16 *)sprite = flags;
     }
     *(u32 *)(sprite + 0x1C) = 0x8000000C;
     camPtr = &gCameraState;
-    /*__repair_chain_scope*/do { idx = gMainWorkspace.roomIdx;
-    xAdj = camPtr->cams[idx + 1].x; } while (0);
+    /*__repair_chain_scope*/loop_goto_1:
+    {
+ idx = wsPtr->roomIdx;
+    xAdj = camPtr->cams[idx + 1].x;
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     *(u32 *)(sprite + 0x14) = *(u32 *)(work + 4) - ((xAdj + 0x8000) & 0xFFFF0000);
-    /*__repair_chain_scope*/do { __repair_phase_idx = gMainWorkspace.roomIdx; } while (0);
+    /*__repair_chain_scope*/__repair_phase_idx = wsPtr->roomIdx;
     yAdj = camPtr->cams[__repair_phase_idx + 1].y;
     diffY = *(u32 *)(work + 8) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
     *(u32 *)(sprite + 0x18) = diffY;
@@ -108,6 +118,6 @@ main:
     __repair_slot_2 = *(s16 *)(a + 0x22);
     *(u8 *)(a + 0x19 + __repair_slot_2 * 2) += 1;
     __repair_phase_zero = *(s16 *)(a + 0x22);
-    command = *(u8 *)(cmdPtr + __repair_phase_zero * 2);
+    command = cmdPtr[(__repair_phase_zero << 1)];
     sub_080C31E0(a, *(u32 *)(*(u32 *)(a + 0x14) + command * 4));
 }

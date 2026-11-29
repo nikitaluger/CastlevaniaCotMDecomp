@@ -11,7 +11,7 @@ extern void setPolarOffset(u8 *, s32, s32);
 extern void advanceMotion(void *, s32);
 extern u32 gMainObjTimerCallbacks[];
 
-void sub_0809D498(u8 *self)
+/* Per-frame update for an entity that turns toward a target: until aligned it ramps up its speed and steers toward the target's angle; once aligned it charges, then returns to the step script. */ void updateSeekingEntity(u8 *self)
 {
   u8 *gfx;
   u8 *ai;

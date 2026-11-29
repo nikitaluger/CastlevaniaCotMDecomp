@@ -25,10 +25,10 @@ s32 sub_08015BA8(u8 *p, s32 x, s32 y, s32 dx, s32 dy, s32 *outA, s32 *outB, u16 
             t = bx - 0x10000;
             if (x < t)
             {
-                if (dy > 0 && r7 >= t)
+                if (dx > 0 && r7 >= t)
                 {
                     do { t = y + (s32)D_080C3218(sub_080C37B4(dy, bx - x), dx); } while (0);
-                    if (dy > 0) { if (r6 < t) t = r6; }
+                    if (dy > 0) { if (t > r6) t = r6; }
                     else if (t < r6) t = r6;
                     if (t >= top && t < bottom) { bx = left - 0x8000; by = t; hits |= 2; }
                 }
@@ -60,7 +60,7 @@ s32 sub_08015BA8(u8 *p, s32 x, s32 y, s32 dx, s32 dy, s32 *outA, s32 *outB, u16 
             }
             else if (r7 < t)
             {
-                if (dy <= 0)
+                if (dx <= 0)
                 {
                     if (r6 < top && y >= top) { bx = right + 0x8000; by = top; hits |= 0x40; }
                     else if (r6 >= bottom && y < bottom) { bx = right + 0x8000; by = bottom - 1; hits |= 0x40; }
@@ -111,12 +111,12 @@ do { bx = r7; by = top - 0x8000; hits |= 1;
                 t = bottom + 0x10000;
                 if (y >= t)
                 {
-                    if (dx < 0 && r6 < t)
+                    if (dy < 0 && r6 < t)
                     {
                         do { t = x + (s32)D_080C3218(sub_080C37B4(dx, bottom - y), dy); } while (0);
                         do { if (dx > 0) { if (t > r7) t = r7; }
                         else if (t < r7) t = r7; } while (0);
-                        if (t >= left && t < right) { by = bottom + 0x8000; hits |= 8; bx = t; }
+                        if (t >= left && t < right) { by = bottom + 0x8000; bx = t; hits |= 8; }
                     }
                 }
                 else if (r6 < t)
@@ -125,7 +125,7 @@ do { bx = r7; by = top - 0x8000; hits |= 1;
                     {
                         if (r7 < left && x >= left) { by = bottom + 0x8000; bx = left; hits |= 0x80; }
                         else if (r7 >= right && x < right) { by = bottom + 0x8000; bx = right - 1; hits |= 0x80; }
-                        else if (r7 >= left && r7 < right) { bx = r7; by = bottom + 0x8000; hits |= 8; }
+                        else if (r7 >= left && r7 < right) { by = bottom + 0x8000; bx = r7; hits |= 8; }
                     }
                     else if (r7 >= left && r7 < right) { by = r6; bx = r7; hits |= 8; }
                 }

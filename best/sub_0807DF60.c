@@ -18,8 +18,8 @@ void sub_0807DF60(void *self) {
     if (action != 0) return;
     *(s32 *)(ctx + 0x10) = *(s32 *)(ctx + 0x10) + 1;
     if (*(s32 *)(ctx + 0x4c) != 0) {
-        if (*(u8 *)(*(u8 **)(ctx + 0x4c) + 1) == *(u8 *)(comp + 0x54))
-            return;
+        do { if (*(u8 *)(*(u8 **)(ctx + 0x4c) + 1) == *(u8 *)(comp + 0x54))
+            return; } while (0);
         *(s32 *)(ctx + 0x4c) = 0;
     }
     {

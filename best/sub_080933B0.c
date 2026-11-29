@@ -13,7 +13,7 @@ extern u8 D_081007D0[];
 extern s32 gMainObjTimerCallbacks;
 void sub_080933B0(u8 *a)
 {
-  u8 *source;
+  s8 *source;
   u8 *sprite;
   u8 *work;
   u8 *stateTail;

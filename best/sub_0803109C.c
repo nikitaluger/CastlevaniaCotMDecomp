@@ -64,6 +64,7 @@ void sub_0803109C(u8 *obj) {
     u16 *kindTable;
     u32 attrs;
     u8 *cameraBase;
+    s16 temp;
 
     ctx = *(u8 **)(obj + 0xAC);
     sprite = allocSpriteObject();
@@ -86,8 +87,9 @@ void sub_0803109C(u8 *obj) {
     work->fC = (u32)DEF[1] << 16;
     kindIndex = findKindIndex(work->f1C);
     zero = 0;
-    work->f22 = (s16)kindIndex;
-    if ((s16)kindIndex < 0) goto fail;
+    temp = (s16)kindIndex;
+    work->f22 = temp;
+    if (temp < 0) goto fail;
     work->f4 = 0x10;
     initSpriteGraphics(sprite, gfxInit, gSpriteAnimDataTable + work->f1C * 12);
     work->f28 = allocEffectPart();
@@ -139,7 +141,7 @@ void sub_0803109C(u8 *obj) {
     setTwoHitboxTiles(obj, sprite);
     *(u16 *)sprite |= 0x1000;
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
-    { const u32 *cb = &gMainObjTimerCallbacks; sub_080C31E4(obj + 0x18, obj + 0x22, *cb); }
+    { const u32 *cb = &gMainObjTimerCallbacks; do { sub_080C31E4(obj + 0x18, obj + 0x22, *cb); } while (0); }
     *(u16 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x14) += 1;
     {
         u32 scriptIndex = *(u8 *)(obj + 0x18 + *(s16 *)(obj + 0x22) * 2);

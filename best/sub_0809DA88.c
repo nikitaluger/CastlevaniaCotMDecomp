@@ -35,20 +35,26 @@ void sub_0809DA88(void *arg0) {
     state = *((u8 *)(((u8 *)arg0) + ((*(s16 *)(((u8 *)arg0) + 0x22)) * 2) + 0x19)) & 1;
     if (state == 0) {
         sub_080A042C(arg0, body);
-        i = ++*((u32 *)(((u8 *)arg0) + 4));
-        if (i <= 0xA0) goto tail;
     }
+    i = ++*((u32 *)(((u8 *)arg0) + 4));
+    if (i <= 0xA0) goto tail;
     v_1 = *((s32 *)(((u8 *)body) + 0x10));
-    if (v_1 > 0) d = -0x2000; else d = 0x80 << 6;
-    *((volatile s32 *)(((u8 *)body) + 0x10)) = v_1 + d;
-    if ((*((volatile s32 *)(((u8 *)body) + 0x14))) > 0) d = -0x2000; else d = 0x80 << 6;
-    *((s32 *)(((u8 *)body) + 0x14)) = (*((volatile s32 *)(((u8 *)body) + 0x14))) + d;
+    if (v_1 > 0) {
+        *((s32 *)(((u8 *)body) + 0x10)) = v_1 - 0x2000;
+    } else {
+        *((s32 *)(((u8 *)body) + 0x10)) = v_1 + (0x80 << 6);
+    }
+    if (*((s32 *)(((u8 *)body) + 0x14)) > 0) {
+        *((s32 *)(((u8 *)body) + 0x14)) -= 0x2000;
+    } else {
+        *((s32 *)(((u8 *)body) + 0x14)) += 0x80 << 6;
+    }
     v = *((s32 *)(((u8 *)body) + 0x10));
     if (v == 0) {
         sub_080A040C(*((s32 *)(((u8 *)motion) + 0x28)));
         *((s32 *)(motion + 8)) = *((s32 *)(((u8 *)body) + 0xC));
-        *((s32 *)(motion + 0x44)) = v;
         *((u8 *)(((u8 *)arg0) + ((*(s16 *)(((u8 *)arg0) + 0x22)) * 2) + 0x19)) = (u8)v;
+        *((s32 *)(motion + 0x44)) = v;
         msgPtr = &gMainObjTimerCallbacks;
         ((callback_t)(*msgPtr))(((u8 *)arg0) + 0x18, ((u8 *)arg0) + 0x22);
     }
