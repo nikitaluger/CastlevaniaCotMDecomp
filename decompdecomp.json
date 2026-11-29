@@ -1832,7 +1832,8 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ]
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
