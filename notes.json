@@ -13320,14 +13320,6 @@
   "score_after": null
  },
  {
-  "function": "updateScriptedSteeringEntity",
-  "text": "Score 1520. Releasing.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9655025,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0807599C",
   "text": "Score 1540. Releasing.",
   "by": "opencode-free-1",
@@ -33096,14 +33088,6 @@
   "score_after": null
  },
  {
-  "function": "updateScriptedSteeringEntity",
-  "text": "Releasing after 1 compile. Best 1520. Cannot get closer within budget.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0764604,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08046CF0",
   "text": "MATCHED (byte-identical). Key fix beyond the recorded 435 base: the +0x90 store's VALUE must be evaluated BEFORE its ADDRESS (RHS-first). Original failing shape kept the 0x90 store written as one expression BEFORE nothing special \u2014 agbcc hoisted the address computation `adds r2,r3,#0; adds r2,#0x90` before the ldrsh recomputation block and the call result landed in r3 instead of r2 (7 r-diffs + 2 extra/2 missing all followed from that). Restructuring to `b3 = 3 & *(u8*)(arg0 + idx*2 + 0x19); *(u8*)(obj+0x90) = b3;` (value into a named u8 temp, then the store) made the address computation land naturally after `ands r0,r1`, flipped the call result to r2, put the address temp in r1, and matched instantly. Also: two SEPARATE u8 temps for the 0x7C and 0x4C copies (b1/b2) instead of one shared temp; combined `if ((obj = sub_0805FAEC(...)) != 0)` made no difference. Prototype now in context.h: void *sub_0805FAEC(u32, s32) \u2014 arg0 = *(u32*)(0x02025FF0+0x1870), arg1 = 0x122 here.",
   "by": "opencode-glm-5.3-flash-free-1",
@@ -34952,14 +34936,6 @@
   "score_after": null
  },
  {
-  "function": "updateScriptedSteeringEntity",
-  "text": "Best 1520. Releasing after 1 compile; cannot improve quickly.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0859113,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0805176C",
   "text": "Best 2196. Releasing after 1 compile; cannot improve quickly.",
   "by": "opencode-free-1",
@@ -35492,14 +35468,6 @@
   "text": "Best 380 (96.5%). Started from prior 2515; fixed structure, thunks, data loads. Remaining: (1) table access at r5+0x44: target `ldr r1,=D_080E03A0; ldr r2,[r5,#0x44]; muls; adds r1,#0x20; adds r0,r0,r1` but my attempts either fold +0x20 into literal/ldr offset or schedule `adds r1,#0x20` immediately after base load. (2) sub_0806BCD8 result: target `bl; mov r7,r8; adds r7,#0xC4; lsls/lsrs r0; str r0,[r7]; cmp r0,#0` but I get zero-extend before computing r7 (tried dst before/after call, res u16/u32). (3) Two trailing `movs r0,r0` nops make output 111 insns vs 109. (4) Call symbols: target calls via thunks at 0x080C31E4 (_call_via_r2 bx r2) and 0x080C31E8 (_call_via_r3 bx r3); I tried both direct names and _call_via_*; linker still reports mismatches for calls including sub_0806BCD8 (asm shows `bl _0806BCD8` but DB name unclear) and others - may need symbol rename/alignment. D_08671BD8 also used in 4th arg of call_via_r3. Current best keeps r8/r5 aliasing, tr in callee-saved across calls, pd=&D_08671BB0 deref scheduling close.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.088724,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateScriptedSteeringEntity",
-  "text": "Matched (score 0) from the matched sibling sub_08028E94's structure. Differences here: sub_08013C5C comes before the sub_080141AC early-return check (which calls sub_080C31E0 on arg0+0x24); the 13558!=0 branch stores zero at +0x1B, calls sub_080C31E8 with arg 3, then sub_08013978; the flag&1 branch (after sub_08013AC4) stores zero at *(void**)(p+0x28)+1 and reuses the same zero at +0x1B, then sub_080C31E8 arg 2; no trailing sub_0801165C. Last scheduling fix: load `u8 *pp = *(u8 **)(p + 0x28);` BEFORE `u8 zero = 0;` so `movs r1,#0` lands after `ldr r0,[r5,#0x28]`.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.0887601,
   "score_before": null,
   "score_after": null
  },
@@ -383545,5 +383513,37 @@
   "score_before": 6965,
   "score_after": 230,
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:044311470d85e1da2710e72cf8012e5654e058f929689e031a31e2abd93e2ba7"
+ },
+ {
+  "function": "updateScriptedSteeringEntity",
+  "text": "Score 1520. Releasing.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9655025,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedSteeringEntity",
+  "text": "Releasing after 1 compile. Best 1520. Cannot get closer within budget.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0764604,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedSteeringEntity",
+  "text": "Best 1520. Releasing after 1 compile; cannot improve quickly.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0859113,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedSteeringEntity",
+  "text": "Matched (score 0) from the matched sibling sub_08028E94's structure. Differences here: sub_08013C5C comes before the sub_080141AC early-return check (which calls sub_080C31E0 on arg0+0x24); the 13558!=0 branch stores zero at +0x1B, calls sub_080C31E8 with arg 3, then sub_08013978; the flag&1 branch (after sub_08013AC4) stores zero at *(void**)(p+0x28)+1 and reuses the same zero at +0x1B, then sub_080C31E8 arg 2; no trailing sub_0801165C. Last scheduling fix: load `u8 *pp = *(u8 **)(p + 0x28);` BEFORE `u8 zero = 0;` so `movs r1,#0` lands after `ldr r0,[r5,#0x28]`.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.0887601,
+  "score_before": null,
+  "score_after": null
  }
 ]

@@ -2234,6 +2234,17 @@
     "-fprologue-bugfix",
     "-O2"
    ]
+  },
+  "375364:134593092": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "function": "updateScriptedSteeringEntity",
+   "vram": 134593092
   }
  },
  "instructions": "",
@@ -2863,7 +2874,8 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h"
+  "local_source_8589939390": "common_local_source_8589939390.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -13474,7 +13486,7 @@
   "updateScriptedSteeringEntity": {
    "vram": 134593092,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": true
+   "readable": false
   },
   "updateSteerTowardPlayerStep": {
    "vram": 134593344,
