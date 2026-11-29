@@ -2172,6 +2172,18 @@
     "-fprologue-bugfix"
    ],
    "timeout": 20
+  },
+  "100060:134317788": {
+   "vram": 134317788,
+   "function": "sub_080186DC",
+   "toolchain": "agbcc",
+   "flags": [
+    "-fprologue-bugfix",
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -2800,7 +2812,8 @@
   "local_source_8589935185": "common_local_source_8589935185.h",
   "local_source_8589937706": "common_local_source_8589937706.h",
   "local_source_8589935188": "common_local_source_8589935188.h",
-  "local_source_8589935243": "common_local_source_8589935243.h"
+  "local_source_8589935243": "common_local_source_8589935243.h",
+  "local_source_8589935233": "common_local_source_8589935233.h"
  },
  "functions": {
   "sub_08000468": {
@@ -5655,8 +5668,8 @@
   },
   "sub_080186DC": {
    "vram": 134317788,
-   "best_score": 215,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-64",
+   "readable": false
   },
   "initFixedEffectSprite": {
    "vram": 134317824,

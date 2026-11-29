@@ -38788,19 +38788,19 @@
     "platform": "gba",
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
-   "symbols_sha256": "52c0bd10fc33b19fb3c842e018dd3ce9264d4fc00859a75eac525d3356311852",
-   "recorded_at": 1795923872.8612356,
-   "attempt_id": 8591124810,
+   "symbols_sha256": "ea50c67ce6346b1b35de53deead25ee667f6f634d3fb9e3ee521ee14d7b4de21",
+   "recorded_at": 1795951283.3589697,
+   "attempt_id": 8591141835,
    "source_sha256": "2054ab13acda2f8325f5d0bffa30f20f43370821cd13c5d095469cc1f03035c2",
    "header_sha256": "b536caef62890bf786a84306a888566c57c22ee5418e517517ee2695ef055300",
-   "context_version": 286,
+   "context_version": 295,
    "compiler": {
     "toolchain": "agbcc",
     "flags": [
+     "-fprologue-bugfix",
      "-mthumb-interwork",
      "-O2",
-     "-fno-strength-reduce",
-     "-fprologue-bugfix"
+     "-fno-strength-reduce"
     ],
     "timeout": 20
    },
@@ -38816,10 +38816,10 @@
     "compiler": {
      "toolchain": "agbcc",
      "flags": [
+      "-fprologue-bugfix",
       "-mthumb-interwork",
       "-O2",
-      "-fno-strength-reduce",
-      "-fprologue-bugfix"
+      "-fno-strength-reduce"
      ],
      "timeout": 20
     },
@@ -38840,10 +38840,10 @@
      "{src}",
      "{obj}",
      "{include}",
+     "-fprologue-bugfix",
      "-mthumb-interwork",
      "-O2",
-     "-fno-strength-reduce",
-     "-fprologue-bugfix"
+     "-fno-strength-reduce"
     ],
     "language": "c",
     "context_unit": "local_source_8589935233",
