@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795984631.43836,
- "revision": 75708,
+ "saved_at": 1795985447.4640388,
+ "revision": 75714,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -13471,10 +13471,10 @@
    "matched_by": "opencode-hy4-flash-free-44",
    "readable": false
   },
-  "sub_0805BA44": {
+  "updateScriptedSteeringEntity": {
    "vram": 134593092,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "updateSteerTowardPlayerStep": {
    "vram": 134593344,
@@ -14773,7 +14773,7 @@
   },
   "sub_0806BCD8": {
    "vram": 134659288,
-   "best_score": 95105,
+   "best_score": 84244,
    "best_by": "opencode-hy4-flash-free-109"
   },
   "resetActorForm": {
@@ -24828,8 +24828,8 @@
   },
   "sub_080BEF60": {
    "vram": 134999904,
-   "best_score": 705,
-   "best_by": "autopilot"
+   "best_score": 700,
+   "best_by": "opencode-nemotron-3.5-super-vl-12-2"
   },
   "sub_080BEFB0": {
    "vram": 134999984,
@@ -38845,7 +38845,7 @@
    "status": "asm"
   },
   {
-   "name": "sub_0805BA44",
+   "name": "updateScriptedSteeringEntity",
    "vram": 134593092,
    "size": 252,
    "status": "open"
@@ -56736,6 +56736,12 @@
    "name": "updateScriptedAttack",
    "address": 134590584,
    "size": 364,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedSteeringEntity",
+   "address": 134593092,
+   "size": 252,
    "kind": "func"
   },
   {

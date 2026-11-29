@@ -12,14 +12,11 @@ struct S_02021E90_b {
 extern struct S_02021E90_b gCameraState;
 
 void sub_080BEF60(void) {
-    u8 r2, r1;
     gCameraState.f1361 = 7;
-    r2 = gCameraState.b1364;
-    gCameraState.b1366 = r2;
-    r1 = gCameraState.b1365;
-    gCameraState.b1367 = r1;
-    if (r2 == 0)
+    gCameraState.b1366 = gCameraState.b1364;
+    gCameraState.b1367 = gCameraState.b1365;
+    if (gCameraState.b1364 == 0)
         *(vu8 *)0x04000005 = 0xE2;
     else
-        *(vu8 *)0x04000005 = r2 - 1;
+        *(vu8 *)0x04000005 = gCameraState.b1364 - 1;
 }
