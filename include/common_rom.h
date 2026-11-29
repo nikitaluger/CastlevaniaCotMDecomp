@@ -3381,3 +3381,24 @@ extern u16 gTimedHitboxEnd[];
  * struck/killed; a per-step byte of 5 selects the special scripted call. */
 #define ENTITY_VIEW_CONTACT         1
 #define ENTITY_SCRIPT_SPECIAL_STEP  5
+
+/* Render part of the scripted multi-part actor. Each part carries a kind byte
+ * at +1 (cleared to 0 to disable the part for a pose) and four u16 tile/affine
+ * words at +0x06..+0x0C copied from a pose-specific tile table. The three parts
+ * live at work+0x28, work+0x4C and work+0x50. */
+struct ScriptedPartTileAttrs {
+    u8 pad0[1];
+    u8 kind;   /* 0x01: render-part kind, 0 disables the part */
+    u8 pad2[4];
+    u16 tile0; /* 0x06 */
+    u16 tile1; /* 0x08 */
+    u16 tile2; /* 0x0A */
+    u16 tile3; /* 0x0C */
+};
+
+/* Special-variant data stored on an entity at +0xAC. */
+struct EntityVariant {
+    u16 flags;  /* bit 2 (0x4): this variant has been resolved */
+    u16 pad;
+    u8 *def;    /* variant definition: +6 = variant index, +8 = status flag id */
+};

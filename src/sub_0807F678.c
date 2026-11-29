@@ -7,10 +7,14 @@ extern u8 gMainWorkspace[];
 extern s32 gMainObjTimerCallbacks;
 
 void sub_0807F678(u8 *arg0) {
-    u32 zero = 0;
-    u8 *r7 = *(u8 **)(arg0 + 0x6C);
-    u8 *r4 = r7 + 4;
-    u8 *rp = *(u8 **)(arg0 + 0x38);
+    u32 zero;
+    u8 *r7, *r4, *rp;
+    do {
+        r7 = *(u8 **)(arg0 + 0x6C);
+        r4 = r7 + 4;
+        rp = *(u8 **)(arg0 + 0x38);
+        zero = 0;
+    } while (0);
 
     *(u32 *)(r4 + 0x2C) = zero;
     *(u32 *)(r4 + 0x30) = zero;
