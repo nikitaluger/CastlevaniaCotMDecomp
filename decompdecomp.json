@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795938270.3897994,
- "revision": 75211,
+ "saved_at": 1795939437.9462628,
+ "revision": 75223,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2040,17 +2040,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "44556:134262284": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "handleMenuSelection",
-   "vram": 134262284
   }
  },
  "instructions": "",
@@ -2647,8 +2636,7 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -4014,7 +4002,7 @@
   "handleMenuSelection": {
    "vram": 134262284,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "updateSaveCopyMenu": {
    "vram": 134262540,
@@ -7676,10 +7664,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0802AE88": {
+  "updateChildSprite": {
    "vram": 134393480,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "updateCompanionAttack": {
    "vram": 134393736,
@@ -10351,10 +10339,10 @@
    "best_score": 3010,
    "best_by": "opencode-beam-free-9"
   },
-  "sub_08042C58": {
+  "runScriptedBehaviorStep": {
    "vram": 134491224,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08042D58": {
    "vram": 134491480,
@@ -12653,8 +12641,8 @@
   },
   "sub_080565B8": {
    "vram": 134571448,
-   "best_score": 5865,
-   "best_by": "permuter-8589939290"
+   "best_score": 5800,
+   "best_by": "opencode-iceman-contributor-free-10"
   },
   "sub_080567E0": {
    "vram": 134572000,
@@ -24843,7 +24831,7 @@
   },
   "sub_080C1C58": {
    "vram": 135011416,
-   "best_score": 14765,
+   "best_score": 14431,
    "best_by": "opencode-hy4-flash-free-107"
   },
   "sub_080C2088": {
@@ -31695,7 +31683,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0802AE88",
+   "name": "updateChildSprite",
    "vram": 134393480,
    "size": 256,
    "status": "open"
@@ -34965,7 +34953,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08042C58",
+   "name": "runScriptedBehaviorStep",
    "vram": 134491224,
    "size": 256,
    "status": "open"
@@ -55373,6 +55361,12 @@
    "kind": "func"
   },
   {
+   "name": "updateChildSprite",
+   "address": 134393480,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "updateCompanionAttack",
    "address": 134393736,
    "size": 312,
@@ -55886,6 +55880,12 @@
    "name": "updateThreePartEnemy",
    "address": 134489448,
    "size": 384,
+   "kind": "func"
+  },
+  {
+   "name": "runScriptedBehaviorStep",
+   "address": 134491224,
+   "size": 256,
    "kind": "func"
   },
   {
@@ -61527,7 +61527,7 @@
   },
   {
    "address": 140975068,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {

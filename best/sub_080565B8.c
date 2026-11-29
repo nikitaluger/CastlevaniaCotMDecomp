@@ -25,7 +25,7 @@ struct SpawnSpriteDef { u8 _pad[4]; u16 gfxId; u16 gfxId2; u8 _08[0x20]; };
 
 extern struct SpawnSprite *allocSpriteObject(void);
 extern void sub_080C31E0(void *a, u32 b);
-extern void installUpdateHandler(void *a);
+extern void installUpdateHandler(void *a, struct SpawnLogic *b);
 extern void initWorkStateForKind(void *a, struct SpawnSprite *b, struct SpawnLogic *c, u32 d, u32 e);
 extern void initSpriteGraphics(struct SpawnSprite *a, u8 *b, u8 *desc);
 extern void setAnimationFrame(s32 obj, void *anim, s16 frame, u8 mode);
@@ -63,7 +63,7 @@ void sub_080565B8(void *owner) {
     U32(owner, 0x38) = (u32)sprite;
     gfxTable = D_080CFBF8;
     { struct SpawnSpriteDef *def = (struct SpawnSpriteDef *)(gfxTable + ((s32)U8(entityRef, 9)) * 0x24); sprite->typeId = *(u32 *)def; }
-    installUpdateHandler(owner);
+    installUpdateHandler(owner, logic);
     initWorkStateForKind(owner, sprite, logic, savedAC, 0xF);
     {
         s32 idx = ((s32)U8(entityRef, 9)) * 0x24;

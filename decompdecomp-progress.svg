@@ -3317,7 +3317,7 @@
 <g><title>sub_0802ABD0: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0802AE88: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateChildSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateCompanionAttack: {&#x27;matched&#x27;: 1}</title>
@@ -4952,7 +4952,7 @@
 <g><title>sub_080429DC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="460.000" y="360" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08042C58: {&#x27;matched&#x27;: 1}</title>
+<g><title>runScriptedBehaviorStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08042D58: {&#x27;attempt&#x27;: 1}</title>

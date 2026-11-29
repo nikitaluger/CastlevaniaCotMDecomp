@@ -15,7 +15,7 @@ extern s32 gScriptEventCallbacks;
 /* Runs one step of an entity's scripted behaviour: checks visibility/contact,
  * handles a flip request with a sound cue, advances the step script and
  * dispatches the current opcode through the entity's jump table. */
-void sub_08042C58(void *entity) {
+/* Runs one step of an entity's scripted behaviour: checks visibility and contact, handles a flip request with a sound cue, advances the step script and dispatches the current opcode through the entity's jump table. */ void runScriptedBehaviorStep(void *entity) {
     void *parent;
     void *component;
     void *scriptPlayer;

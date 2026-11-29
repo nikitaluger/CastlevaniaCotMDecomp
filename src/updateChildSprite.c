@@ -16,7 +16,7 @@ extern u8 D_0866DAE4[];
 
 /* Updates an entity's child sprite: checks visibility/animation, handles a
  * flip request, advances the step script, then dispatches the current handler. */
-void sub_0802AE88(void *obj) {
+void updateChildSprite(void *obj) {
     void *sprite;
     void *owner;
     void *ownerWork;

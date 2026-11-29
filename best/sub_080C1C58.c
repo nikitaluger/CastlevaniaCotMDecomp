@@ -155,10 +155,16 @@ block_30:
                 sp50 = 0;
                 sp54 = ((s32 *)packedB)[4];
                 sp58 = 0;
-                p1 = sub_080C37B4(((u32 *)packedB)[3], 0, (u32)temp_r0_2, 0);
+                {
+                    u32 pb3 = ((u32 *)packedB)[3];
+                    p1 = sub_080C37B4(pb3, sp50, (u32)temp_r0_2, sp58);
+                }
                 sp5C = (u32) p1;
-                p2 = sub_080C37B4(sp54, sp58, (u32)temp_r0_2, 0);
-                p3 = sub_080C37B4(((u32 *)packedB)[3], 0, sp4C, sp50);
+                p2 = sub_080C37B4(sp54, sp58, (u32)temp_r0_2, sp50);
+                {
+                    u32 pb3b = ((u32 *)packedB)[3];
+                    p3 = sub_080C37B4(pb3b, sp58, sp4C, sp50);
+                }
                 p4 = sub_080C37B4(sp54, sp58, sp4C, sp50);
                 sp64 = (u32) p4;
                 sp68 = (u32) (p4 >> 32);
