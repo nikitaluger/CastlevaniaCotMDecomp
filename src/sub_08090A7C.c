@@ -1,4 +1,4 @@
-volatile char sub_08090A7C(void)
+s32 sub_08090A7C(void)
 {
   s16 temp_r0;
   temp_r0 = *((s16 *) 0x020279E8);
