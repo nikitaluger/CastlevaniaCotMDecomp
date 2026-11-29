@@ -14,16 +14,20 @@ void sub_0809BCD4(void *arg0) {
     *(u32 *)(component + 0x10) = *(u32 *)(self + 0x6C);
 
     if ((s8)self[0x7C] == 1) {
+      u16 flipFlags_1;
         *(s32 *)(component + 0x08) = *(s32 *)(self + 0x4C) - (*(s32 *)(self + 0x6C) << 21);
         *(s32 *)(component + 0x0C) = *(s32 *)(self + 0x5C) + (s32)0xFFE00000;
-        flipFlags = 0x800;
+        flipFlags_1 = 0x800;
+      *(u16 *)((u8 *)parent + 0x08) = flipFlags_1;
     } else {
+      u16 flipFlags_2;
         s32 x = *(s32 *)(self + 0x6C);
         *(s32 *)(component + 0x08) = *(s32 *)(self + 0x4C) - (((x << 3) - x) << 18);
         *(s32 *)(component + 0x0C) = *(s32 *)(self + 0x5C) + (s32)0xFFDC0000;
-        flipFlags = 0xFC00;
+        flipFlags_2 = 0xFC00;
+      *(u16 *)((u8 *)parent + 0x08) = flipFlags_2;
     }
-    *(u16 *)((u8 *)parent + 0x08) = flipFlags;
+    
 
     setSpriteFlipForDirection(parent, *(s32 *)(component + 0x10));
 
