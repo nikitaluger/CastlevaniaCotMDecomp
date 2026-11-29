@@ -2128,6 +2128,17 @@
     "-fno-strength-reduce"
    ],
    "timeout": 20
+  },
+  "592508:134810236": {
+   "vram": 134810236,
+   "function": "sub_08090A7C",
+   "toolchain": "agbcc",
+   "flags": [
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -2753,7 +2764,8 @@
   "local_source_8589939390": "common_local_source_8589939390.h",
   "rom": "common_rom.h",
   "local_source_8589935324": "common_local_source_8589935324.h",
-  "local_source_8589935185": "common_local_source_8589935185.h"
+  "local_source_8589935185": "common_local_source_8589935185.h",
+  "local_source_8589937706": "common_local_source_8589937706.h"
  },
  "functions": {
   "sub_08000468": {
@@ -18363,8 +18375,8 @@
   },
   "sub_08090A7C": {
    "vram": 134810236,
-   "best_score": 475,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": false
   },
   "sub_08090A9C": {
    "vram": 134810268,

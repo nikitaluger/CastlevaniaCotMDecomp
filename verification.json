@@ -207481,16 +207481,15 @@
     "platform": "gba",
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
-   "symbols_sha256": "52c0bd10fc33b19fb3c842e018dd3ce9264d4fc00859a75eac525d3356311852",
-   "recorded_at": 1795923622.5880942,
-   "attempt_id": 8591123659,
+   "symbols_sha256": "ea50c67ce6346b1b35de53deead25ee667f6f634d3fb9e3ee521ee14d7b4de21",
+   "recorded_at": 1795950714.0732944,
+   "attempt_id": 8591141744,
    "source_sha256": "7d409bf3ad31ce546e2fb4ed72234551cce012c0945d8aa140727293b1fa9d1d",
    "header_sha256": "b536caef62890bf786a84306a888566c57c22ee5418e517517ee2695ef055300",
-   "context_version": 286,
+   "context_version": 292,
    "compiler": {
     "toolchain": "agbcc",
     "flags": [
-     "-mthumb-interwork",
      "-O2",
      "-fno-strength-reduce",
      "-fprologue-bugfix"
@@ -207509,7 +207508,6 @@
     "compiler": {
      "toolchain": "agbcc",
      "flags": [
-      "-mthumb-interwork",
       "-O2",
       "-fno-strength-reduce",
       "-fprologue-bugfix"
@@ -207533,7 +207531,6 @@
      "{src}",
      "{obj}",
      "{include}",
-     "-mthumb-interwork",
      "-O2",
      "-fno-strength-reduce",
      "-fprologue-bugfix"
