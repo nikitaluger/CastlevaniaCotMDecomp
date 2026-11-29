@@ -2070,6 +2070,18 @@
     "-fprologue-bugfix"
    ],
    "timeout": 20
+  },
+  "65244:134282972": {
+   "vram": 134282972,
+   "function": "sub_0800FEDC",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -2618,7 +2630,8 @@
   "local_source_8589938116": "common_local_source_8589938116.h",
   "local_source_8589938850": "common_local_source_8589938850.h",
   "local_source_8589938845": "common_local_source_8589938845.h",
-  "local_source_8589938329": "common_local_source_8589938329.h"
+  "local_source_8589938329": "common_local_source_8589938329.h",
+  "local_source_8589934997": "common_local_source_8589934997.h"
  },
  "functions": {
   "sub_08000468": {
@@ -4413,8 +4426,8 @@
   },
   "sub_0800FEDC": {
    "vram": 134282972,
-   "best_score": 215,
-   "best_by": "opencode-iceman-contributor-free-1"
+   "matched_by": "opencode-hy4-flash-free-95",
+   "readable": false
   },
   "formatPlayTime": {
    "vram": 134282992,
