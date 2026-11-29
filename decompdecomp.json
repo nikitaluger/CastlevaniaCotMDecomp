@@ -1844,6 +1844,17 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
+  },
+  "717452:134935180": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "function": "updateKind64EffectVariant1",
+   "vram": 134935180
   }
  },
  "instructions": "",
@@ -2374,7 +2385,8 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h"
+  "local_source_8589939390": "common_local_source_8589939390.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_08000468": {
@@ -21980,7 +21992,7 @@
   "updateKind64EffectVariant1": {
    "vram": 134935180,
    "matched_by": "opencode-hy4-flash-free-65",
-   "readable": true
+   "readable": false
   },
   "sub_080AF954": {
    "vram": 134936916,

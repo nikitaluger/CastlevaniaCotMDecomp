@@ -2,10 +2,10 @@ extern void setObjectAnimation(s32, void *, s16, u8);
 extern void copyPoseAttrs(void *, void *);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern s16 gKind64PoseAnimIds[][2];
+extern s16 D_08102550[][2];
 extern u8 D_08102524[];
 
-void updateKind64EffectVariant1(u8 *arg0) {
+void sub_080AF28C(u8 *arg0) {
     u16 c10 = 0x10;
     u8 *gfx;
     u8 *target;
@@ -45,7 +45,7 @@ void updateKind64EffectVariant1(u8 *arg0) {
     }
 
     {
-        s16 (*tbl)[2] = gKind64PoseAnimIds;
+        s16 (*tbl)[2] = D_08102550;
         idx = *(u32 *)(arg0 + 0x7c);
         setObjectAnimation((s32)gfx, p34, tbl[idx][0], 0);
     }

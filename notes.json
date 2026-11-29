@@ -377991,24 +377991,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:8e7c67aa99ea63c073e49ba0bba5fd86c30b184ba11688740975b64c0eae9f99"
  },
  {
-  "function": "updateKind64EffectVariant1",
-  "text": "Improved 2345 -> 1240 (90.2%). Key source fixes found by decoding raw bytes: (1) the second condition is `arg0[0x58] == 0 || arg0[0x50] != 0` (the inherited C had `== 0`, wrong); (2) the second `if` re-reads `arg0[0x58]` from memory rather than reusing a local `b`; (3) the animation index is read from `arg0 + 0x7c`, NOT `target + 0x7c` (this alone removed ~13 diff rows); (4) declare the table as `s16 D_08102550[][2]` and use `D_08102550[idx][0]`. Remaining 15 diff rows: target emits `ldr r1,[pc,#0x68]` (table base) BEFORE `ldr r0,[r4,#0x7c]` (index), then `movs r1,#0; ldrsh r2,[r0,r1]`, while current agbcc emits index load first and `ldrh r2,[r0]`; that missing `movs` also shifts the literal pool by 4 bytes and creates two false \"missing instruction\" rows from mis-disassembled pool words (0x0202 lsls r2,r0,#8 and 0x5FF0 ldrsh r0,[r6,r7] are pool bytes, not code). Three RMW rows are register swaps (target ldrh r1/movs r0 vs ours ldrh r0/movs r1) unaffected by operand order or struct field spelling. The two `bl #0xfff...` rows are the known false-positive call-offset diagnostic. Tried and failed: struct AnimEntry field access (1540, introduces r7), fully sized [3][2] table, `s16 anim` intermediate, `u32 zero = 0` second index, literal `0x10 | x` operand swaps, `try_local_repairs` (all three families worse or neutral), search_flags (project flags best).",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795893798.7449098,
-  "score_before": 2345,
-  "score_after": 1240,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:5c970276d4579c9bd5947b63013761a926a3b842810b6c8792857849ace97dfb"
- },
- {
-  "function": "updateKind64EffectVariant1",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 52; 12 differing rows (4 register, 2 branch target, 2 operand, 1 inserted, 3 deleted; advisory).\nTarget: movs r2, #0x80\nCandidate: movs r0, #0x80\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = movs r0, r0\n  = ldrh r1, [r5, #2]\nr T: movs r2, #0x80 | C: movs r0, #0x80\nr T: lsls r2, r2, #3 | C: lsls r0, r0, #3\n< T: adds r0, r2, #0 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 (revision 22a514764b4d74f17e30). Path from 1240: (1) declare `u16 c10 = 0x10;` at top and use `*(u16 *)(gfx + 2) = *(u16 *)(gfx + 2) | c10;` -> 1230 (fixes first OR branch regalloc: target ldrh r1 / movs r0,#0x10 / orrs r0,r1). (2) change prototype `extern void setObjectAnimation(s32, void *, s16, u8);` (third arg SIGNED; u16 gave `ldrh`, target has `ldrsh r2,[r0,r1]`) -> 30. (3) wrap the animation-index call in a block with `s16 (*tbl)[2] = D_08102550;` and use `tbl[idx][0]` -> 10 (fixes target's `ldr r1,[pc,#0x68]` before `ldr r0,[r4,#0x7c]` load order). Remaining 2 register rows are the 0x400 OR branch: target `ldrh r1,[r5,#2]; movs r2,#0x80; lsls r2,r2,#3; adds r0,r2,#0; orrs r0,r1; strh r0,[r5,#2]`, candidate `ldrh r0; ... adds r1,r2,#0; orrs r0,r1`. Tried and FAILED (all much worse or no change): `u16/u32/s32 c400` at function top (1040), block-scoped c400 before the if (740), c400 in the else block, `1 << 10`, `u16 v = *fl` temp, `= *fl | 0x400`. Same wall as sub_080AF1AC second branch. Next step: find a spelling where 0x400's shift result is copied into r0 at the OR site without materializing the local early \u2014 perhaps a struct-field constant or a second live use of the constant after the store.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795899869.0163438,
-  "score_before": 1240,
-  "score_after": 10,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:5c970276d4579c9bd5947b63013761a926a3b842810b6c8792857849ace97dfb"
- },
- {
   "function": "sub_0804D12C",
   "text": "Best 270 (99.1%). Tail decoded from raw bytes at 0x804D2E0..0x804D38E (linear disasm stops at literal pool). Correct body tail order: zero byte at entity+anim*2+0x19, then sub_080C31E4(entity+0x18, entity+0x22, (s32)gMainObjTimerCallbacks), then increment that byte, then sub_080C31E0(entity, callbackTable[*scriptPtr]) with table = *(entity+0x14), scriptPtr = entity+0x18+anim*2 (anim = *(s16*)(entity+0x22)). Use named scriptBase local and inline the table deref. Remaining 16 diffs are register/scheduling-only (known agbcc wall); flags and local repairs give no improvement.",
   "by": "opencode-hy4-flash-free-64",
@@ -378034,5 +378016,23 @@
   "score_before": 34490,
   "score_after": 34490,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:53c10f2177115a637edcee738aade1e44cde2b7fd20fa21d1613cb22f0363f88"
+ },
+ {
+  "function": "updateKind64EffectVariant1",
+  "text": "Improved 2345 -> 1240 (90.2%). Key source fixes found by decoding raw bytes: (1) the second condition is `arg0[0x58] == 0 || arg0[0x50] != 0` (the inherited C had `== 0`, wrong); (2) the second `if` re-reads `arg0[0x58]` from memory rather than reusing a local `b`; (3) the animation index is read from `arg0 + 0x7c`, NOT `target + 0x7c` (this alone removed ~13 diff rows); (4) declare the table as `s16 D_08102550[][2]` and use `D_08102550[idx][0]`. Remaining 15 diff rows: target emits `ldr r1,[pc,#0x68]` (table base) BEFORE `ldr r0,[r4,#0x7c]` (index), then `movs r1,#0; ldrsh r2,[r0,r1]`, while current agbcc emits index load first and `ldrh r2,[r0]`; that missing `movs` also shifts the literal pool by 4 bytes and creates two false \"missing instruction\" rows from mis-disassembled pool words (0x0202 lsls r2,r0,#8 and 0x5FF0 ldrsh r0,[r6,r7] are pool bytes, not code). Three RMW rows are register swaps (target ldrh r1/movs r0 vs ours ldrh r0/movs r1) unaffected by operand order or struct field spelling. The two `bl #0xfff...` rows are the known false-positive call-offset diagnostic. Tried and failed: struct AnimEntry field access (1540, introduces r7), fully sized [3][2] table, `s16 anim` intermediate, `u32 zero = 0` second index, literal `0x10 | x` operand swaps, `try_local_repairs` (all three families worse or neutral), search_flags (project flags best).",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795893798.7449098,
+  "score_before": 2345,
+  "score_after": 1240,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:5c970276d4579c9bd5947b63013761a926a3b842810b6c8792857849ace97dfb"
+ },
+ {
+  "function": "updateKind64EffectVariant1",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 52; 12 differing rows (4 register, 2 branch target, 2 operand, 1 inserted, 3 deleted; advisory).\nTarget: movs r2, #0x80\nCandidate: movs r0, #0x80\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = movs r0, r0\n  = ldrh r1, [r5, #2]\nr T: movs r2, #0x80 | C: movs r0, #0x80\nr T: lsls r2, r2, #3 | C: lsls r0, r0, #3\n< T: adds r0, r2, #0 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 (revision 22a514764b4d74f17e30). Path from 1240: (1) declare `u16 c10 = 0x10;` at top and use `*(u16 *)(gfx + 2) = *(u16 *)(gfx + 2) | c10;` -> 1230 (fixes first OR branch regalloc: target ldrh r1 / movs r0,#0x10 / orrs r0,r1). (2) change prototype `extern void setObjectAnimation(s32, void *, s16, u8);` (third arg SIGNED; u16 gave `ldrh`, target has `ldrsh r2,[r0,r1]`) -> 30. (3) wrap the animation-index call in a block with `s16 (*tbl)[2] = D_08102550;` and use `tbl[idx][0]` -> 10 (fixes target's `ldr r1,[pc,#0x68]` before `ldr r0,[r4,#0x7c]` load order). Remaining 2 register rows are the 0x400 OR branch: target `ldrh r1,[r5,#2]; movs r2,#0x80; lsls r2,r2,#3; adds r0,r2,#0; orrs r0,r1; strh r0,[r5,#2]`, candidate `ldrh r0; ... adds r1,r2,#0; orrs r0,r1`. Tried and FAILED (all much worse or no change): `u16/u32/s32 c400` at function top (1040), block-scoped c400 before the if (740), c400 in the else block, `1 << 10`, `u16 v = *fl` temp, `= *fl | 0x400`. Same wall as sub_080AF1AC second branch. Next step: find a spelling where 0x400's shift result is copied into r0 at the OR site without materializing the local early \u2014 perhaps a struct-field constant or a second live use of the constant after the store.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795899869.0163438,
+  "score_before": 1240,
+  "score_after": 10,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:5c970276d4579c9bd5947b63013761a926a3b842810b6c8792857849ace97dfb"
  }
 ]
