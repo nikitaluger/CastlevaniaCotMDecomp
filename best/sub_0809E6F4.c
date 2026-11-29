@@ -29,8 +29,7 @@ void sub_0809E6F4(struct ScriptedEffectEntity *actor) {
     }
 
     step = a->scriptStep;
-    command = *((u8 *)(((u32)step * 2) + (u32)a + 0x19));
-    if ((command & 2) != 0) {
+    if (((command = *((u8 *)(((u32)step * 2) + (u32)a + 0x19))) & 2) != 0) {
         sub_08097EF4(1, 0x083CEA8C, 2, 1);
     } else {
         sub_08097EF4(1, 0x083CEAEC, 2, 1);
@@ -59,8 +58,8 @@ skip_palette:
             break;
         default:
             work->state = 0xFFFF8000;
-            work->radiusB = 0x03000830;
             work->updateCb = 0x00000808;
+            work->radiusB = 0x03000830;
             *(u32 *)((u8 *)work + 0x1C) = 0x02021E90;
             break;
     }

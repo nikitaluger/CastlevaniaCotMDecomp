@@ -1,4 +1,4 @@
-extern s32 checkGlobalStateChange(void *, void *, void *);
+extern s32 checkGlobalStateChange(void *);
 extern void sub_080C31E0(void *, void *);
 extern void sub_08071A20(void *, s32);
 extern void setSpriteScreenPosition(void *, void *);
@@ -8,21 +8,25 @@ extern u8 gMainWorkspace[];
 extern s32 gMainObjTimerCallbacks;
 
 void sub_0806F4C0(u8 *entity) {
-    u8 *state = *(u8 **)(entity + 0x6C) + 4;
-    u8 *objectData = state;
-    u8 *sprite = *(u8 **)(entity + 0x38);
+    u8 *state;
+    u8 *objectData;
+    u8 *sprite;
     u8 *gw;
     u16 *modePtr;
     s32 v;
     u8 *other;
     u16 otherFlags;
+    state = *(u8 **)(entity + 0x6C) + 4;
+    objectData = state;
+    sprite = *(u8 **)(entity + 0x38);
 
-    if (checkGlobalStateChange(entity, sprite, objectData) != 0) return;
+    if (checkGlobalStateChange(entity) != 0) return;
     if (--*(s32 *)(objectData + 0x10) != 0) return;
 
-    gw = gMainWorkspace;
+    do { gw = gMainWorkspace; } while (0);
     {
-        u8 val = *(gw + 0x173A);
+        u8 val;
+        do { do { do { val = *(gw + 0x173A); } while (0); } while (0); } while (0);
         val = val - 0x10;
         if ((u8)val > 1) {
             sub_080C31E0(entity, *(void **)(entity + 0x24));
@@ -39,11 +43,10 @@ void sub_0806F4C0(u8 *entity) {
         *(s32 *)(objectData + 0) = *(s32 *)(gw + 0x1728);
     }
     if (*modePtr == 2) {
-        v = *(s32 *)(gw + 0x1748);
+        *(s32 *)(objectData + 4) = (*(s32 *)(gw + 0x1748)) + 0xFFEC0000;
     } else {
-        v = *(s32 *)(gw + 0x172C);
+        *(s32 *)(objectData + 4) = (*(s32 *)(gw + 0x172C)) + 0xFFEC0000;
     }
-    *(s32 *)(objectData + 4) = v + 0xFFEC0000;
 
     setSpriteScreenPosition(sprite, objectData);
 
@@ -52,15 +55,15 @@ void sub_0806F4C0(u8 *entity) {
     startEffectTimer(state + 0x2C, 0, (void *)0x08472A9C);
 
     other = *(u8 **)(entity + 0x28);
-    otherFlags = *(u16 *)(*(u8 **)(other + 0x38) + 2);
-    if ((otherFlags & 0x10) == 0) {
+    if (((otherFlags = *(u16 *)(*(u8 **)(other + 0x38) + 2)) & 0x10) == 0) {
         *(u16 *)(sprite + 2) |= 0x10;
     } else {
         *(u16 *)(sprite + 2) &= 0xFFEF;
     }
 
     {
-        u8 *dst = *(u8 **)(state + 0x3C);
+        u8 *dst;
+        dst = *(u8 **)(state + 0x3C);
         dst[1] = *(u8 *)(gw + 0x1510) & 5;
     }
 
@@ -79,7 +82,8 @@ void sub_0806F4C0(u8 *entity) {
     *(s32 *)(objectData + 0x14) = 1;
 
     {
-        u8 *p = entity + 0x22 + *(s16 *)(entity + 0x22) * 2;
+        u8 *p;
+        p = (void *) ((0x22 + *(s16 *)(entity + 0x22) * 2) + (s32) entity);
         *(u8 *)(p + 0x19) = 0;
     }
     { const s32 *gMainObjTimerCallbacks_ptr = &gMainObjTimerCallbacks; sub_080C31E4(entity + 0x18, entity + 0x22, *gMainObjTimerCallbacks_ptr); }

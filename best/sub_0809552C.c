@@ -39,7 +39,7 @@ void sub_0809552C(u8 *entity)
                          *(s32 *)motion >> 0x15,
                          (*(s32 *)(motion + 4) + 0x300000) >> 0x15,
                          *(u16 *)(*(u8 **)(motion + 8) + 4));
-            sub_080C31E0(entity, *(s32 *)(entity + 0x24));
+            do { sub_080C31E0(entity, *(s32 *)(entity + 0x24)); } while (0);
             return;
         }
     }

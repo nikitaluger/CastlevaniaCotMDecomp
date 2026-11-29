@@ -1,4 +1,4 @@
-void sub_080AC9B4(u8, void *);
+void spawnTimedRandomEffect(u8, void *);
 void sub_080C31E4(void *, void *, s32);
 
 /* Script step: update the voice state from the data block, then advance the
@@ -6,7 +6,7 @@ void sub_080C31E4(void *, void *, s32);
 void sub_080AC334(void *obj) {
     u8 *self = (u8 *)obj;
     u8 *data = *(u8 **)(self + 0x3C);
-    sub_080AC9B4(*(u8 *)((u32 *)data + 0x91), data + 0x68);
+    spawnTimedRandomEffect(*(u8 *)((u32 *)data + 0x91), data + 0x68);
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0x78) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795913282.412257,
- "revision": 74773,
+ "saved_at": 1795913517.0365517,
+ "revision": 74775,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1747,28 +1747,6 @@
     "-O1",
     "-fno-strength-reduce"
    ]
-  },
-  "638164:134855892": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_0809BCD4",
-   "vram": 134855892
-  },
-  "645004:134862732": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_0809D78C",
-   "vram": 134862732
   }
  },
  "instructions": "",
@@ -2205,8 +2183,7 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -3481,7 +3458,7 @@
   },
   "sub_0800A164": {
    "vram": 134259044,
-   "best_score": 640,
+   "best_score": 440,
    "best_by": "opencode-hy4-flash-free-106"
   },
   "sub_0800A358": {
@@ -6676,8 +6653,8 @@
   },
   "sub_08025C24": {
    "vram": 134372388,
-   "best_score": 25430,
-   "best_by": "opencode-hy4-flash-free-82"
+   "best_score": 19080,
+   "best_by": "permuter-8589939179"
   },
   "sub_08025F38": {
    "vram": 134373176,
@@ -7221,8 +7198,8 @@
   },
   "sub_0802A974": {
    "vram": 134392180,
-   "best_score": 12345,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 10375,
+   "best_by": "permuter-8589939188"
   },
   "sub_0802AB88": {
    "vram": 134392712,
@@ -9466,8 +9443,8 @@
   },
   "sub_0803F2B8": {
    "vram": 134476472,
-   "best_score": 10755,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 10610,
+   "best_by": "permuter-8589939234"
   },
   "updateScriptedActorFrame": {
    "vram": 134477040,
@@ -12396,8 +12373,8 @@
   },
   "sub_08057FF0": {
    "vram": 134578160,
-   "best_score": 34905,
-   "best_by": "opencode-hy4-flash-free-93"
+   "best_score": 34032,
+   "best_by": "permuter-8589939294"
   },
   "sub_080582EC": {
    "vram": 134578924,
@@ -12766,8 +12743,8 @@
   },
   "sub_0805B504": {
    "vram": 134591748,
-   "best_score": 1895,
-   "best_by": "opencode-hy4-flash-free-95"
+   "best_score": 1550,
+   "best_by": "permuter-8589939299"
   },
   "sub_0805B64C": {
    "vram": 134592076,
@@ -13711,8 +13688,8 @@
   },
   "sub_0806637C": {
    "vram": 134636412,
-   "best_score": 7005,
-   "best_by": "opencode-hy4-flash-free-92"
+   "best_score": 6040,
+   "best_by": "permuter-8589939304"
   },
   "sub_08066558": {
    "vram": 134636888,
@@ -13996,7 +13973,7 @@
   },
   "sub_08069F8C": {
    "vram": 134651788,
-   "best_score": 16100,
+   "best_score": 23995,
    "best_by": "permuter-8589939305"
   },
   "sub_0806A36C": {
@@ -14041,8 +14018,8 @@
   },
   "sub_0806AB04": {
    "vram": 134654724,
-   "best_score": 73805,
-   "best_by": "opencode-iceman-contributor-free-11"
+   "best_score": 73616,
+   "best_by": "permuter-8589939306"
   },
   "sub_0806B280": {
    "vram": 134656640,
@@ -14381,8 +14358,8 @@
   },
   "sub_0806F4C0": {
    "vram": 134673600,
-   "best_score": 9975,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 8410,
+   "best_by": "permuter-8589939309"
   },
   "updateObjectTileCollision": {
    "vram": 134674012,
@@ -15511,8 +15488,8 @@
   },
   "sub_0807C53C": {
    "vram": 134726972,
-   "best_score": 35780,
-   "best_by": "opencode-iceman-contributor-free-12"
+   "best_score": 35085,
+   "best_by": "permuter-8589939316"
   },
   "sub_0807C824": {
    "vram": 134727716,
@@ -15576,8 +15553,8 @@
   },
   "sub_0807D7FC": {
    "vram": 134731772,
-   "best_score": 3920,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 3610,
+   "best_by": "permuter-8589939319"
   },
   "sub_0807D9F0": {
    "vram": 134732272,
@@ -16436,8 +16413,8 @@
   },
   "sub_080883A0": {
    "vram": 134775712,
-   "best_score": 3905,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 1670,
+   "best_by": "permuter-8589939330"
   },
   "sub_080884BC": {
    "vram": 134775996,
@@ -17236,7 +17213,7 @@
   },
   "sub_0808B688": {
    "vram": 134788744,
-   "best_score": 34540,
+   "best_score": 34490,
    "best_by": "permuter-8589939333"
   },
   "sub_0808BA78": {
@@ -17586,8 +17563,8 @@
   },
   "sub_0808EB08": {
    "vram": 134802184,
-   "best_score": 9415,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 8045,
+   "best_by": "permuter-8589939335"
   },
   "sub_0808ED04": {
    "vram": 134802692,
@@ -17961,8 +17938,8 @@
   },
   "sub_08091EE0": {
    "vram": 134815456,
-   "best_score": 3780,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 1510,
+   "best_by": "permuter-8589939346"
   },
   "stepPositionedTaskScript": {
    "vram": 134815900,
@@ -18006,8 +17983,8 @@
   },
   "sub_08092420": {
    "vram": 134816800,
-   "best_score": 1055,
-   "best_by": "opencode-hy4-flash-free-97"
+   "best_score": 260,
+   "best_by": "permuter-8589939347"
   },
   "stepPositionedEntityScript": {
    "vram": 134817256,
@@ -18136,8 +18113,8 @@
   },
   "sub_080933B0": {
    "vram": 134820784,
-   "best_score": 1040,
-   "best_by": "opencode-hy4-flash-free-95"
+   "best_score": 860,
+   "best_by": "permuter-8589939351"
   },
   "sub_08093560": {
    "vram": 134821216,
@@ -18396,8 +18373,8 @@
   },
   "sub_0809552C": {
    "vram": 134829356,
-   "best_score": 225,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 80,
+   "best_by": "permuter-8589939354"
   },
   "sub_08095640": {
    "vram": 134829632,
@@ -18436,8 +18413,8 @@
   },
   "sub_08095B48": {
    "vram": 134830920,
-   "best_score": 120,
-   "best_by": "opencode-hy4-flash-free-97"
+   "matched_by": "opencode-hy4-flash-free-11",
+   "readable": false
   },
   "sub_08095C68": {
    "vram": 134831208,
@@ -18631,8 +18608,8 @@
   },
   "sub_08097294": {
    "vram": 134836884,
-   "best_score": 8735,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 8030,
+   "best_by": "permuter-8589939358"
   },
   "sub_08097438": {
    "vram": 134837304,
@@ -19416,8 +19393,8 @@
   },
   "sub_0809CE78": {
    "vram": 134860408,
-   "best_score": 1685,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 1175,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_0809CFE0": {
    "vram": 134860768,
@@ -20551,8 +20528,8 @@
   },
   "sub_080A4FBC": {
    "vram": 134893500,
-   "best_score": 1560,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 1550,
+   "best_by": "permuter-8589939383"
   },
   "sub_080A507C": {
    "vram": 134893692,
@@ -21459,7 +21436,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080ABF04": {
+  "updateActorFacingStep": {
    "vram": 134921988,
    "matched_by": "permuter-8589939389",
    "readable": false
@@ -21534,7 +21511,7 @@
    "matched_by": "opencode-free-2",
    "readable": false
   },
-  "sub_080AC9B4": {
+  "spawnTimedRandomEffect": {
    "vram": 134924724,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -21544,7 +21521,7 @@
    "best_score": 4320,
    "best_by": "permuter-8589938439"
   },
-  "sub_080ACE4C": {
+  "updateTargetFlagTimer": {
    "vram": 134925900,
    "matched_by": "autopilot",
    "readable": false
@@ -21981,8 +21958,8 @@
   },
   "sub_080B09C4": {
    "vram": 134941124,
-   "best_score": 1955,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 1200,
+   "best_by": "permuter-8589939398"
   },
   "stepSceneEntityScript": {
    "vram": 134941684,
@@ -22361,8 +22338,8 @@
   },
   "sub_080B34C8": {
    "vram": 134952136,
-   "best_score": 910,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 375,
+   "best_by": "permuter-8589939402"
   },
   "sub_080B3634": {
    "vram": 134952500,
@@ -22436,8 +22413,8 @@
   },
   "sub_080B3E60": {
    "vram": 134954592,
-   "best_score": 2205,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 2195,
+   "best_by": "permuter-8589939404"
   },
   "sub_080B402C": {
    "vram": 134955052,
@@ -24386,8 +24363,8 @@
   },
   "sub_080C1984": {
    "vram": 135010692,
-   "best_score": 25602,
-   "best_by": "opencode-hy4-flash-free-99"
+   "best_score": 18578,
+   "best_by": "permuter-8589939417"
   },
   "sub_080C1BF0": {
    "vram": 135011312,
@@ -24576,8 +24553,8 @@
   },
   "sub_080C3218": {
    "vram": 135016984,
-   "best_score": 45730,
-   "best_by": "opencode-hy4-flash-free-100"
+   "best_score": 41072,
+   "best_by": "permuter-8589939414"
   },
   "sub_080C395C": {
    "vram": 135018844,
@@ -48988,7 +48965,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080ABF04",
+   "name": "updateActorFacingStep",
    "vram": 134921988,
    "size": 336,
    "status": "open"
@@ -49078,13 +49055,13 @@
    "status": "open"
   },
   {
-   "name": "sub_080AC9B4",
+   "name": "spawnTimedRandomEffect",
    "vram": 134924724,
    "size": 56,
    "status": "open"
   },
   {
-   "name": "sub_080AC9EC",
+   "name": "buildCompositeParts",
    "vram": 134924780,
    "size": 200,
    "status": "asm"
@@ -49096,7 +49073,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080ACE4C",
+   "name": "updateTargetFlagTimer",
    "vram": 134925900,
    "size": 42,
    "status": "open"
@@ -57276,9 +57253,33 @@
    "kind": "func"
   },
   {
+   "name": "updateActorFacingStep",
+   "address": 134921988,
+   "size": 336,
+   "kind": "func"
+  },
+  {
    "name": "updatePartJoinTimeline",
    "address": 134923632,
    "size": 780,
+   "kind": "func"
+  },
+  {
+   "name": "spawnTimedRandomEffect",
+   "address": 134924724,
+   "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "buildCompositeParts",
+   "address": 134924780,
+   "size": 200,
+   "kind": "func"
+  },
+  {
+   "name": "updateTargetFlagTimer",
+   "address": 134925900,
+   "size": 42,
    "kind": "func"
   },
   {
@@ -59532,7 +59533,7 @@
   },
   {
    "address": 33710064,
-   "type": "struct S_02025FF0",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -60847,7 +60848,7 @@
   },
   {
    "address": 140975024,
-   "type": "s32",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -66535,7 +66536,7 @@
    "asm_code": "3 agents (opencode-hungerg-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Confirmed exact inherited floor 245 after this session's compile. The four residuals are mutually coupled: removing the write-back anchor collapses ~92 instructions/~2250, while restoring the post-call result copy shifts the call layout. Prior 140+ attempts by six models exhausted declaration order,"
   },
   {
-   "name": "sub_080AC9EC",
+   "name": "buildCompositeParts",
    "vram": 134924780,
    "not_c": {
     "opencode-hy4-flash-free-1": {

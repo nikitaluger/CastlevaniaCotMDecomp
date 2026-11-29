@@ -17,8 +17,6 @@ extern u8 D_08100618[];
 extern s32 gMainObjTimerCallbacks;
 
 struct TrackerFields { u8 f0; u8 f1; u16 f2; u16 f4; u16 f6; u16 f8; u16 fA; u32 fC; };
-#define OBJ8 (*(u8 **)(work + 0x1C))
-#define PARAMS16 (*(u16 **)(source + 4))
 
 void sub_08091EE0(u8 *a)
 {
@@ -29,20 +27,26 @@ void sub_08091EE0(u8 *a)
     u8 *obj;
     s16 *params;
     u32 idx;
+u32 __repair_phase_idx;
     u32 xAdj;
     u32 yAdj;
     s32 check;
+s32 __repair_phase_check;
     s32 diffY;
-    s32 slot;
+    
+    s32 __repair_slot_2;
     u8 command;
     s32 *callbacks;
     s32 zero;
+s32 __repair_phase_zero;
+    u8 *temp;
 
-    source = *(u8 **)(a + 0xAC);
+    temp = *(u8 **)(a + 0xAC);
+    source = temp;
     sprite = allocSpriteObject();
     if (sprite == 0) goto fail;
     *(u32 *)(a + 0x38) = (u32)sprite;
-    allocWorkSlot(a, 0, 0x38, 0);
+    do { allocWorkSlot(a, 0, 0x38, 0); } while (0);
     work = *(u8 **)(a + 0x3C);
     if (work == 0) goto fail;
     stateTail = work + 0x24;
@@ -57,11 +61,11 @@ void sub_08091EE0(u8 *a)
         *(u16 *)sprite = flags;
     }
     *(u32 *)(sprite + 0x1C) = 0x8000000C;
-    idx = gMainWorkspace.roomIdx;
-    xAdj = gCameraState.cams[idx + 1].x;
+    /*__repair_chain_scope*/do { idx = gMainWorkspace.roomIdx;
+    xAdj = gCameraState.cams[idx + 1].x; } while (0);
     *(u32 *)(sprite + 0x14) = *(u32 *)(work + 4) - ((xAdj + 0x8000) & 0xFFFF0000);
-    idx = gMainWorkspace.roomIdx;
-    yAdj = gCameraState.cams[idx + 1].y;
+    /*__repair_chain_scope*/do { __repair_phase_idx = gMainWorkspace.roomIdx; } while (0);
+    yAdj = gCameraState.cams[__repair_phase_idx + 1].y;
     diffY = *(u32 *)(work + 8) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
     *(u32 *)(sprite + 0x18) = diffY;
     check = sub_080923C0(diffY);
@@ -75,30 +79,30 @@ fail:
     sub_080C31E0(a, *(s32 *)(a + 0x24));
     return;
 main:
-    *(u32 *)(work + 0x20) = (u32)&D_08100628[PARAMS16[3]];
-    ((struct TrackerFields *)OBJ8)->f1 = 7;
-    ((struct TrackerFields *)OBJ8)->f2 = (u16)zero;
-    ((struct TrackerFields *)OBJ8)->f4 = PARAMS16[0];
-    ((struct TrackerFields *)OBJ8)->f6 = PARAMS16[1] + 1;
-    ((struct TrackerFields *)OBJ8)->f8 = 0x10;
-    ((struct TrackerFields *)OBJ8)->fA = 0xA;
-    ((struct TrackerFields *)OBJ8)->fC = (u32)a;
+    *(u32 *)(work + 0x20) = (u32)&D_08100628[(*(u16 **)(source + 4))[3]];
+    ((struct TrackerFields *)(*(u8 **)(work + 0x1C)))->f1 = 7;
+    ((struct TrackerFields *)(*(u8 **)(work + 0x1C)))->f2 = (u16)zero;
+    ((struct TrackerFields *)(*(u8 **)(work + 0x1C)))->f4 = (*(u16 **)(source + 4))[0];
+    ((struct TrackerFields *)(*(u8 **)(work + 0x1C)))->f6 = (*(u16 **)(source + 4))[1] + 1;
+    ((struct TrackerFields *)(*(u8 **)(work + 0x1C)))->f8 = 0x10;
+    ((struct TrackerFields *)(*(u8 **)(work + 0x1C)))->fA = 0xA;
+    ((struct TrackerFields *)(*(u8 **)(work + 0x1C)))->fC = (u32)a;
     *(u16 *)(work + 0xC) = (u16)zero;
     *(u16 *)(work + 0xE) = (u16)zero;
     *(u32 *)(work + 0x10) = *(u32 *)(work + 8);
     *(u32 *)(work + 0x14) = *(u32 *)(work + 8);
-    check = *(s32 *)work;
-    sub_0801131C(sprite, stateTail, (void *)(D_08100618 + check * 3 * 4));
+    __repair_phase_check = *(s32 *)work;
+    do { sub_0801131C(sprite, stateTail, (void *)(D_08100618 + __repair_phase_check * 3 * 4)); } while (0);
     *(u32 *)(a + 0x9C) = (u32)sub_08092374 + 1;
     *(u16 *)(a + 2) |= 0x1000;
-    slot = *(s16 *)(a + 0x22);
-    *(u8 *)(a + 0x19 + slot * 2) = 0;
+    zero = *(s16 *)(a + 0x22);
+    *(u8 *)(a + 0x19 + zero * 2) = 0;
     callbacks = &gMainObjTimerCallbacks;
-    slot = *(s16 *)(a + 0x22);
+    zero = *(s16 *)(a + 0x22);
     sub_080C31E4(a + 0x18, a + 0x22, *callbacks);
-    slot = *(s16 *)(a + 0x22);
-    *(u8 *)(a + 0x19 + slot * 2) += 1;
-    slot = *(s16 *)(a + 0x22);
-    command = *(u8 *)(a + 0x18 + slot * 2);
+    __repair_slot_2 = *(s16 *)(a + 0x22);
+    *(u8 *)(a + 0x19 + __repair_slot_2 * 2) += 1;
+    __repair_phase_zero = *(s16 *)(a + 0x22);
+    command = *(u8 *)(a + 0x18 + __repair_phase_zero * 2);
     sub_080C31E0(a, *(u32 *)(*(u32 *)(a + 0x14) + command * 4));
 }

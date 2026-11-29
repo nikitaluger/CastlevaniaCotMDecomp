@@ -70,7 +70,8 @@ void sub_0805B504(void *arg0) {
 
                     stored1 = 0;
                     goto loop1_body;
-                    loop1_header: 
+                    for (;;)
+                    {
                         if (stored1 <= *base1Ptr - 0x00300000) goto loop1_exit;
                     loop1_body: 
                         r0_1 = (s32)scaleByRandom(0x00C00000);
@@ -81,14 +82,16 @@ void sub_0805B504(void *arg0) {
                         r1 = r0 + 0x00188000;
                         *(s32 *)(o + 0x4c) = r1;
                         stored1 = r1;
-                        if (stored1 < *base1Ptr + 0x00300000) goto loop1_header;
+                        if (stored1 < *base1Ptr + 0x00300000) continue;
+                    break;
+                    }
                     loop1_exit: ;
 
                     r5 = (u8 *)0x02025FF0;
                     d2p = (u8 *)0x0202310C;
-                    base2Ptr = (s32 *)(r5 + 0x1750);
-
                     r7 = d2p;
+
+                    base2Ptr = (s32 *)(r5 + 0x1750);
 
                     stored2 = 0;
                     goto loop2_body;

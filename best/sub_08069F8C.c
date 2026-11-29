@@ -15,12 +15,13 @@ extern void *gMainObjTimerCallbacks;
 void sub_08069F8C(void *arg0)
 {
   void **__base_gMainObjTimerCallbacks;
-  void *pgMainObjTimerCallbacks;
   u8 *r5 = (u8 *) arg0;
   u8 *r4 = *((u8 **) (r5 + 0x6C));
   u8 *r8 = r4 + 4;
   void *sl = *((void **) (r5 + 0x38));
   s32 i;
+  s32 i_5;
+  s32 i_1;
   if (syncViewPosition(sl, r8) != 0)
   {
     goto end;
@@ -35,7 +36,7 @@ if (0) goto __repair_rows;
     s32 diff = val - cur;
     if (diff < 0)
     {
-      i = (diff + 0xF); diff = i >> 4;
+      diff = (diff + 0xF) >> 4;
       *((s32 *) (r8 + 4)) = cur + diff;
     }
   }
@@ -56,8 +57,8 @@ if (0) goto __repair_rows;
     switch (idx)
     {
       case 0:
-        sub_08003A6C(r8 + 0x28, 0);
         *((s32 *) (r8 + 0xB8)) = 0x3C;
+        sub_08003A6C(r8 + 0x28, 0);
         for (i = 0; i <= 4; i++)
       {
         s32 *ent = (s32 *) spawnEntity(r5, 0x4E, 0xA, 0x12);
@@ -65,7 +66,7 @@ if (0) goto __repair_rows;
         {
           ent[0x1F] = ((*((s32 *) r8)) + (i << 21)) + 0x00070004;
           ent[0x23] = (0x00E80000 - (*((s32 *) (((u8 *) sl) + 0x18)))) + (*((s32 *) (r8 + 4)));
-          ent[0x27] = D_080E4DF4[i];
+          ent[0x27] = (*(u32 *)((i << 2) + (u8 *)D_080E4DF4));
         }
       }
 
@@ -74,14 +75,14 @@ if (0) goto __repair_rows;
       case 1:
         sub_08003A6C(r8 + 0x28, 0);
         *((s32 *) (r8 + 0xB8)) = 0x3C;
-        for (i = 0; i <= 2; i++)
+        for (i_1 = 0; i_1 <= 2; i_1++)
       {
         s32 *ent = (s32 *) spawnEntity(r5, 0x4F, 0xA, 0x12);
         if (ent != 0)
         {
-          ent[0x1F] = ((*((s32 *) r8)) + (i << 21)) + 0x00070004;
+          ent[0x1F] = ((*((s32 *) r8)) + (i_1 << 21)) + 0x00070004;
           ent[0x23] = ((*((s32 *) (r8 + 4))) + 0x000C0000) - (*((s32 *) (((u8 *) sl) + 0x18)));
-          ent[0x27] = D_080E4E08[i];
+          ent[0x27] = D_080E4E08[i_1];
         }
       }
 
@@ -90,14 +91,14 @@ if (0) goto __repair_rows;
       case 5:
         sub_08003A6C(r8 + 0x28, 0);
         *((s32 *) (r8 + 0xB8)) = 0x3C;
-        for (i = 0; 0 <= 7; i++)
+        for (i_5 = 0; 0 <= 7; i_5++)
       {
         s32 *ent = (s32 *) spawnEntity(r5, 0x51, 0xA, 0x12);
         if (ent != 0)
         {
-          ent[0x1F] = ((*((s32 *) r8)) + (i << 21)) + 0x00070004;
+          ent[0x1F] = ((*((s32 *) r8)) + (i_5 << 21)) + 0x00070004;
           ent[0x23] = ((*((s32 *) (r8 + 4))) + 0x000C0000) - (*((s32 *) (((u8 *) sl) + 0x18)));
-          ent[0x27] = D_080E4E34[i];
+          ent[0x27] = D_080E4E34[i_5];
         }
       }
 
@@ -164,16 +165,14 @@ if (0) goto __repair_rows;
     s16 idx2 = *((s16 *) (r5 + 0x22));
     *((((u8 *) r5) + (idx2 * 2)) + 0x19) = 0;
     __base_gMainObjTimerCallbacks = &gMainObjTimerCallbacks;
-    pgMainObjTimerCallbacks = *__base_gMainObjTimerCallbacks;
-    do { do { do { do { sub_080C31E4(r5 + 0x18, (void *) (r5 + 0x22), (s32) pgMainObjTimerCallbacks); } while (0); } while (0); } while (0); } while (0);
+    do { do { sub_080C31E4(r5 + 0x18, (void *) (r5 + 0x22), (s32) (*__base_gMainObjTimerCallbacks)); } while (0); } while (0);
   }
   goto end;
   skip:
   {
     s16 idx2 = *((s16 *) (r5 + 0x22));
-    pgMainObjTimerCallbacks = *__base_gMainObjTimerCallbacks;
     *((((u8 *) r5) + (idx2 * 2)) + 0x19) = 0;
-    sub_080C31E4(r5 + 0x18, (void *) (r5 + 0x22), (s32) pgMainObjTimerCallbacks);
+    sub_080C31E4(r5 + 0x18, (void *) (r5 + 0x22), (s32) (*__base_gMainObjTimerCallbacks));
     resetActionResultState((s32) r5, (s32) sl, (void *) r8, (void *) r8);
   }
 

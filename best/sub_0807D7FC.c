@@ -62,8 +62,16 @@ void sub_0807D7FC(void *arg0)
   s32 *temp;
   s = (u8 *) arg0;
   other = *((u8 **) (s + 0x6C)); p4=(u8 *)other;
-  p8 = inline_fn2(p4);
-  do { v38 = *((u8 **) (s + 0x38)); } while (0);
+  do
+  {
+    do
+    {
+      p8 = inline_fn2(p4);
+    }
+    while (0);
+  }
+  while (0);
+  { v38 = *((u8 **) (s + 0x38)); }
   p5 = p8;
   g = gGameStatus;
   if (applyAreaEffectBehavior(s, v38, p5) != 0)
@@ -126,7 +134,7 @@ void sub_0807D7FC(void *arg0)
     goto skip;
   }
   dEnd = (u8 *) (&gMainWorkspace);
-  timer = (*((u32 *) (p8 + 0x54))) - 1;
+  other_gc = (void *) (*((u32 *) (p8 + 0x54))); timer = (u32) other_gc - 1;
 dec:
 
   *((u32 *) (p8 + 0x54)) = timer;
@@ -138,8 +146,8 @@ dec:
     {
       s32 timer_a1;
       other_gc = other;
-      other = NULL;
       *((u32 *) (((u8 *) other_gc) + 0x7C)) = *new_var6;
+      other = NULL;
       *((u32 *) inline_fn(((u8 *) other_gc) + 0x8C)) = *((u32 *) (p5 + 4));
       timer_a1 = (((*((u8 *) (g + 0x304))) - 1) * 12) + ((idx = (*((u8 *) (g + 0x305))) - 1) * 120);
       *((u32 *) (gGameStatus + 0x2CC)) -= *((u32 *) (inline_fn2(D_080E47E8) + timer_a1));

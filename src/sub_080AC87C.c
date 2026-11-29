@@ -1,4 +1,4 @@
-void sub_080AC9B4(u8, void *);
+void spawnTimedRandomEffect(u8, void *);
 void sub_080C31E4(void *, void *, s32);
 void queuePaletteEffect(s32, s32, s32);
 void _0808D0A4(s32);
@@ -8,7 +8,7 @@ void sub_080B0974(void *);
 void sub_080AC278(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *r1 = *(void **)(self + 0x3C);
-    sub_080AC9B4(*(u8 *)((u32 *)r1 + 0x91), (u8 *)r1 + 0x68);
+    spawnTimedRandomEffect(*(u8 *)((u32 *)r1 + 0x91), (u8 *)r1 + 0x68);
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0x3C) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
@@ -21,7 +21,7 @@ void sub_080AC278(void *arg0) {
 void sub_080AC334(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *r1 = *(void **)(self + 0x3C);
-    sub_080AC9B4(*(u8 *)((u32 *)r1 + 0x91), (u8 *)r1 + 0x68);
+    spawnTimedRandomEffect(*(u8 *)((u32 *)r1 + 0x91), (u8 *)r1 + 0x68);
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0x78) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {

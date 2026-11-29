@@ -2,18 +2,16 @@ extern void sub_08007E24(u16);
 extern void playSound(u16);
 extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E4(void *, void *, s32);
-struct GameState { u8 _0[0x3CE]; u8 flag; };
-extern struct GameState gGameStatus;
+extern u8 gGameStatus[];
 extern u8 D_08100A7E[];
 extern u8 gMainObjTimerCallbacks[];
 
 struct VS { u16 flags; u16 pad; u8 *sub; };
 
 void sub_08095B48(u8 *entity) {
-    struct GameState *status = &gGameStatus;
+    u8 *status = gGameStatus;
     struct VS *variantSrc = *(struct VS **)(entity + 0xAC);
     u16 variant;
-    u16 sound;
     u16 effect;
     s16 slot;
     u8 command;
@@ -21,21 +19,21 @@ void sub_08095B48(u8 *entity) {
     u32 **cbSlot;
 
     variantSrc->flags |= 4;
-    do { do { sub_08007E24(*(u16 *)(variantSrc->sub + 8)); } while (0); } while (0);
+    do { { sub_08007E24(*(u16 *)(variantSrc->sub + 8)); } } while (0);
     variant = *(u16 *)(variantSrc->sub + 6) & 0xF;
     switch (variant) {
-    case 0: sound = 0x3C7; break;
-    case 1: sound = 0x3C8; break;
-    case 2: sound = 0x3C9; break;
-    case 3: sound = 0x3CA; break;
-    case 4: sound = 0x3CB; break;
-    case 5: sound = 0x1B4; break;
-    case 6: sound = 0x3CC; break;
-    case 7: sound = 0x3CD; break;
-    case 8: status->flag = 1; sound = 0x1B4; break;
-    default: sound = 0x1B4; break;
+    case 0: status[0x3C7] = 1; break;
+    case 1: status[0x3C8] = 1; break;
+    case 2: status[0x3C9] = 1; break;
+    case 3: status[0x3CA] = 1; break;
+    case 4: status[0x3CB] = 1; break;
+    case 5: break;
+    case 6: status[0x3CC] = 1; break;
+    case 7: status[0x3CD] = 1; break;
+    case 8: status[0x3CE] = 1; break;
+    default: break;
     }
-    do { playSound(sound); } while (0);
+    { playSound(0x1B4); }
     {
         u8 *table = D_08100A7E;
         effect = *(u16 *)(table + ((*(u16 *)(variantSrc->sub + 6) & 0xF) << 3));
@@ -51,7 +49,8 @@ void sub_08095B48(u8 *entity) {
         slot = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + slot * 2 + 0x19) += 1;
         slot = *(s16 *)(entity + 0x22);
-        command = *(u8 *)(r4b + slot * 2);
+        r4b += slot * 2;
+        command = *r4b;
         ((void (**)(void *))*(u32 *)(entity + 0x14))[command](entity);
     }
 }

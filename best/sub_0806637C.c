@@ -52,6 +52,8 @@ void sub_0806637C(void *entity)
     u32 *p;
     s32 v305, v304, computed, tmp;
     s32 result;
+    u32 *temp;
+    u32 temp2;
 
     if (syncViewPosition(actor, actor) != 0)
         return;
@@ -64,41 +66,45 @@ void sub_0806637C(void *entity)
     resetActorForm(sprite, actor);
     stepDelayTimer(delay, sprite);
 
-    gMainWorkspace.f1818 = 1;
     gMainWorkspace.f183C = 0x100;
+    gMainWorkspace.f1818 = 1;
     v305 = gs->b305;
     v304 = gs->b304;
     computed = v305 * 16 + v304;
     gMainWorkspace.state = computed;
     gMainWorkspace.f1848 &= 0xB601FFFF;
 
-    if (gs->b307 == 0x28 || (gs->b308 == 0x28 && (u8)computed == 0xAA)) {
+    result = 0x28;
+    if (gs->b307 == result || (gs->b308 == 0x28 && (u8)computed == 0xAA)) {
+        temp = (u32 *)D_080E1630;
         state->b12C = 1;
-        p = (u32 *)D_080E1630;
+        p = temp;
     } else {
         state->b128 = 0;
         v305 = gs->b305;
+        temp2 = (u32)D_080E0BC8 + v305 * 15;
         v304 = gs->b304;
-        tmp = (u32)D_080E0BC8 + v305 * 15;
+        tmp = temp2;
         p = (u32 *)(tmp + 8 * (tmp + 2 * v304));
     }
 
     {
         u32 *dst = (u32 *)0x040000D4;
         u32 x;
+  u32 x_web;
         dst[0] = p[0];
         dst[1] = p[1];
         x = p[2];
         dst[2] = ((s32)(x + (x >> 31)) >> 1) | 0x80000000;
         dst[0] = p[3];
         dst[1] = p[4];
-        x = p[5];
-        dst[2] = ((s32)(x + (x >> 31)) >> 1) | 0x80000000;
+        x_web = p[5];
+        dst[2] = ((s32)(x_web + (x_web >> 31)) >> 1) | 0x80000000;
     }
 
     {
-        u8 *ws = (u8 *)&gMainWorkspace;
         u32 off = 0x14F4;
+        u8 *ws = (u8 *)&gMainWorkspace;
         *(u32 *)(ws + off) = 0;
         off += 4;
         *(u32 *)(ws + off) = 0;
@@ -110,11 +116,11 @@ void sub_0806637C(void *entity)
 
     result = sub_08084D10(entity, sprite, actor);
     *(u32 *)(actor + 0xC4) = (u16)result;
-    {
+    do { {
         s32 slot = *(s16 *)((u8 *)entity + 0x22);
         *(u8 *)((u8 *)actor + 0xC4 + slot * 2 + 0x19) = 0;
         (*gScriptStepCallbacks)((u8 *)entity + 0x18, slot, slot);
-    }
+    } } while (0);
 late:
     sub_0806C6B0(entity, sprite, actor, sprite);
 }

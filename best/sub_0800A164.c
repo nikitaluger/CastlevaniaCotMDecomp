@@ -35,7 +35,7 @@ void sub_0800A164(void *arg0) {
         break;
     case 2:
     case 4:
-        sub_0800BDBC(source + 0x600, source, 0x06004A20 + ((gCameraState[0x12A2] & 0xC) << 12));
+        sub_0800BDBC(source + 0x600, source, 0x06004A20 + ((gCameraState[0x951] & 0xC) << 12));
         break;
     case 5:
         if (*(u8 *)(source + 0x638) != 0)

@@ -20,6 +20,7 @@ void sub_080B34C8(u8 *entity) {
     u8 *stateField48;
     u16 spriteAttrs;
     s32 handler;
+    u16 upd1;
 
     sprite = *(void **)(entity + 0x38);
     work = *(void **)(entity + 0x3C);
@@ -31,7 +32,9 @@ void sub_080B34C8(u8 *entity) {
     sub_08097F88(3, sprite, work, *(void **)((u8 *)work + 0x28));
     if (*(u8 *)((u8 *)work + 0x69) == 0 && (*(u16 *)work & 1)) {
         u32 *eventCallback;
-        *(u16 *)work &= 0xFFFE;
+        upd1 = *(u16 *)work;
+        upd1 &= 0xFFFE;
+        *(u16 *)work = upd1;
         *(u32 *)((u8 *)work + 0x18) = *(u32 *)(entity + 0x4c);
         *(u8 *)((u8 *)work + 0x69) = 2;
         {

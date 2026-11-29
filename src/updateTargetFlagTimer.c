@@ -3,7 +3,7 @@ extern void sub_080B0900(void *);
 
 /* While the target's flag is clear, bump the object's tick counter and, every
  * 240th tick, set that flag. */
-void sub_080ACE4C(void *obj) {
+void updateTargetFlagTimer(void *obj) {
     s32 count;
 
     if (*(u8 *)((s8 *)*(void **)((s8 *)obj + 0xC) + 0x4C) == 0) {

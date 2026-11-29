@@ -1,4 +1,4 @@
-extern void sub_080AC9B4(u8, void *);
+extern void spawnTimedRandomEffect(u8, void *);
 extern void _call_via_r2(void *, void *, s32);
 
 /* Tick the actor's animation, and every 60 frames (0x3C) of the current script
@@ -6,7 +6,7 @@ extern void _call_via_r2(void *, void *, s32);
 void sub_080AC278(void *arg0) {
     u8 *actor = (u8 *)arg0;
     u8 *work = *(u8 **)(actor + 0x3C);
-    sub_080AC9B4(work[0x244], work + 0x68);
+    spawnTimedRandomEffect(work[0x244], work + 0x68);
     if (*(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) == 0x3C) {
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
         {

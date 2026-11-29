@@ -1,4 +1,4 @@
-extern void sub_080AC9B4(u8, void *);
+extern void spawnTimedRandomEffect(u8, void *);
 extern void sub_080C31E4(void *, void *, s32, s32);
 
 void sub_080AC374(void *obj) {
@@ -8,7 +8,7 @@ void sub_080AC374(void *obj) {
     u32 i;
     s32 *delta;
     s32 *entry;
-    sub_080AC9B4(*(u8 *)((u32 *)data + 0x91), data + 0x68);
+    spawnTimedRandomEffect(*(u8 *)((u32 *)data + 0x91), data + 0x68);
     flag = 1;
     i = 0;
     {

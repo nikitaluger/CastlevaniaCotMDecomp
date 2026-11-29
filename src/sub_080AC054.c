@@ -1,5 +1,5 @@
 extern s32 sub_080ACCA4(s32, s32, void *, void *);
-extern void sub_080AC9B4(u8, void *);
+extern void spawnTimedRandomEffect(u8, void *);
 extern void sub_080C31E4(void *, void *, u32);
 
 /* Effect-actor update: tick the animation table, apply action-byte flags, map the
@@ -18,7 +18,7 @@ void sub_080AC054(u8 *arg0)
     work = *(u8 **)(arg0 + 0x3C);
     body = work + 0x48;
 
-    sub_080AC9B4(work[0x244], work + 0x68);
+    spawnTimedRandomEffect(work[0x244], work + 0x68);
 
     action = arg0[*(s16 *)(arg0 + 0x22) * 2 + 0x19];
     if (action == 8) {

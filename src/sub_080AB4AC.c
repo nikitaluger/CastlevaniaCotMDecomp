@@ -1,7 +1,7 @@
 void sub_080AC908(s32, void *, void *, void *);
 void setPolarOffset(void *, s32, s32);
 void advanceMotion(void *, s32);
-void sub_080AC9B4(u8, void *);
+void spawnTimedRandomEffect(u8, void *);
 void sub_080C31E4(void *, void *, s32);
 extern s32 gMainObjTimerCallbacks;
 
@@ -28,7 +28,7 @@ void sub_080AB4AC(void *arg0) {
     }
     setPolarOffset(work, *(s32 *)(aim + 0x14), *(s32 *)(aim + 0x18));
     advanceMotion(work, 0);
-    sub_080AC9B4(*(u8 *)(work + 0x244), work + 0x68);
+    spawnTimedRandomEffect(*(u8 *)(work + 0x244), work + 0x68);
     if (*(s32 *)(aim + 0x18) == 0) {
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
         lit = &gMainObjTimerCallbacks;

@@ -90,8 +90,8 @@ void sub_0803F2B8(struct MainObj *obj) {
     anim = (u8 *)work + 0x34;
     work->updateCb = *(u32 *)((u8 *)obj + 0x24);
     *(u32 *)((u8 *)obj + 0x24) = (u32)sub_0801D5F8;
-    zero = 0;
     work->kind = 0x57;
+    zero = 0;
     work->active = 1;
     work->worldX = obj->posX << 16;
     work->worldY = obj->posY << 16;

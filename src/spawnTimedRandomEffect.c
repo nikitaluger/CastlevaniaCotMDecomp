@@ -4,7 +4,7 @@ void sub_080B0778(void);
 struct S3 { u32 a, b, c; };
 
 /* Every N frames (N from the interval table indexed by kind), spawn a random on-screen effect. */
-void sub_080AC9B4(u32 kind, u32 *state) {
+void spawnTimedRandomEffect(u32 kind, u32 *state) {
     struct S3 intervals;
     u32 indexShifted = kind << 24;
     u32 count;

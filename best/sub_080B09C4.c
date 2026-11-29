@@ -49,7 +49,6 @@ void sub_080B09C4(u8 *actor) {
     allocWorkSlot(actor, 0, 0x38, 1);
     if (*(u32 *)(actor + 0x4C) == 0) goto fail;
     *(u8 *)(sprite + 0x2A) &= 0xBF;
-    zero = 0;
     work = (struct Work *)*(u32 *)(actor + 0x3C);
     kindPtr = (u8 *)*(u32 *)(actor + 0x4C);
     installUpdateHandler(actor, (void *)work, sub_080B1920);
@@ -58,18 +57,18 @@ void sub_080B09C4(u8 *actor) {
     attrs = (u16 *)0x081026B8;
     work->f28 = (u8 *)allocEffectPart();
     if (work->f28 == NULL) goto fail;
+    zero = 0;
     ((struct Layer *)work->f28)->f1 = zero;
     ((struct Layer *)work->f28)->f2 = 8;
     ((struct Layer *)work->f28)->f3 = 1;
-    cb = gSpriteKindTable;
-    ((struct Layer *)work->f28)->f4 = *(u16 *)(cb + (u32)work->f1C * 20);
+    ((struct Layer *)work->f28)->f4 = *(u16 *)((cb = gSpriteKindTable) + (u32)work->f1C * 20);
     ((struct Layer *)work->f28)->f6 = attrs[0];
     ((struct Layer *)work->f28)->f8 = attrs[1];
     ((struct Layer *)work->f28)->fA = attrs[2];
     ((struct Layer *)work->f28)->fC = attrs[3];
     ((struct Layer *)work->f28)->fE = *(u16 *)(cb + (u32)work->f1C * 20 + 4);
     ((struct Layer *)work->f28)->f10 = sprite;
-    attrs2 = attrs + 4;
+    { u16 *__fence_attrs; do { __fence_attrs = attrs; } while (0); attrs2 = __fence_attrs + 4; }
     work->f48 = (u8 *)allocEffectPart();
     if (work->f48 == NULL) goto fail;
     goto part2;
@@ -101,9 +100,9 @@ part2:
     registerScriptObject(actor, 0);
     *(u16 *)(actor + 2) |= 0x1000;
     *(u8 *)(actor + (u32)*(s16 *)(actor + 0x22) * 2 + 0x19) = zero;
+    timerCallbacks = &gMainObjTimerCallbacks;
     scriptStream = actor;
     scriptStream += 0x18;
-    timerCallbacks = &gMainObjTimerCallbacks;
     sub_080C31E4(scriptStream, actor + 0x22, (s32)*timerCallbacks);
     *(u8 *)(actor + (u32)*(s16 *)(actor + 0x22) * 2 + 0x19) += 1;
     scriptStep = scriptStream + (u32)*(s16 *)(actor + 0x22) * 2;

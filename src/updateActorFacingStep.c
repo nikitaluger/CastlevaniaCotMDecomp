@@ -1,6 +1,6 @@
-void sub_080AC9B4(u8, void *);
-void sub_080ACE4C(void *);
-void sub_080AC9EC(void *, void *, void *);
+void spawnTimedRandomEffect(u8, void *);
+void updateTargetFlagTimer(void *);
+void buildCompositeParts(void *, void *, void *);
 void sub_080ACCA4(s32, void *, void *, void *);
 s32 absXFromFocus(s32);
 s32 signOf(s32);
@@ -12,7 +12,7 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 
-void sub_080ABF04(u8 *arg0)
+void updateActorFacingStep(u8 *arg0)
 {
     u8 *gfx;
     u8 *work;
@@ -29,10 +29,10 @@ void sub_080ABF04(u8 *arg0)
     gfx = *(u8 **)(arg0 + 0x38);
     work = *(u8 **)(arg0 + 0x3c);
     state = work + 0x48;
-    sub_080AC9B4(*(u8 *)(work + 0x244), work + 0x68);
-    sub_080ACE4C(work + 0x68);
+    spawnTimedRandomEffect(*(u8 *)(work + 0x244), work + 0x68);
+    updateTargetFlagTimer(work + 0x68);
     parts = work + 0x98;
-    sub_080AC9EC(gfx, work, parts);
+    buildCompositeParts(gfx, work, parts);
     sub_080ACCA4(0, gfx, work, parts);
     sub_080ACCA4(1, gfx, work, parts);
 

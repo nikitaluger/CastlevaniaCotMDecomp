@@ -1,4 +1,4 @@
-s32 sub_080AC9B4(u8, void *);
+s32 spawnTimedRandomEffect(u8, void *);
 s32 sub_080C31E4(void *, void *, s32);
 /* Rising particle-emitter state: spawn the periodic random effect for emitter
  * type work+0x244, drift the work object up 0x1000 per frame, and once its y
@@ -9,7 +9,7 @@ void sub_080AC220(void *arg0)
   s32 y;
   void *work;
   work = *((void **) (((s8 *) arg0) + 0x3C));
-  sub_080AC9B4(*((u8 *) (((s8 *) work) + 0x244)), work + 0x68);
+  spawnTimedRandomEffect(*((u8 *) (((s8 *) work) + 0x244)), work + 0x68);
   y = (*((s32 *) (((s8 *) work) + 0xC))) + 0xFFFFF000;
   *((s32 *) (((s8 *) work) + 0xC)) = y;
   if (y <= 0x67FFFF)

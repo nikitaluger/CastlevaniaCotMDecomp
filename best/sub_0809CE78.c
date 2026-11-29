@@ -22,13 +22,13 @@ extern struct AimGameState gMainWorkspace;
 #define STATE ((u8)(*(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19)))
 
 void sub_0809CE78(u8 *entity) {
+    u8 __repair_narrow_0;
     u8 *gfx;
     u8 *body;
     u8 *bodyData;
     u8 *motion;
     s32 angle;
     s32 remaining;
-    s32 counter;
     u32 *cb;
 
     gfx = *(u8 **)(entity + 0x38);
@@ -49,7 +49,7 @@ void sub_0809CE78(u8 *entity) {
             remaining = 0x20000;
     }
     *(s32 *)(motion + 0x30) = remaining;
-    setPolarOffset(body, *(u16 *)(motion + 0x2E), *(s32 *)(motion + 0x30));
+    setPolarOffset(body, *(u16 *)(motion + 0x2E), *(volatile s32 *)(motion + 0x30));
     advanceMotion(body, 0);
     sub_0809E278((s32)gfx, bodyData, body, motion);
     setSpriteFacingToTarget((s32)gfx, *(s32 *)(body + 8));
@@ -59,7 +59,8 @@ void sub_0809CE78(u8 *entity) {
         if (v == 0)
             goto L2;
         v = v - 1;
-        *(u8 *)(motion + 0x11) = (u8)v;
+        __repair_narrow_0 = (u8) v;
+        *(u8 *)(motion + 0x11) = __repair_narrow_0;
         v = (u8)v;
         if (v != 0)
             goto L2;
@@ -68,16 +69,18 @@ void sub_0809CE78(u8 *entity) {
         *(u16 *)(motion + 0x12) = (u16)v;
         goto L2;
     }
-    counter = *(u16 *)(motion + 0x12) + 1;
-    *(u16 *)(motion + 0x12) = (u16)counter;
-    if ((u16)counter == 0x78)
+    *(u16 *)(motion + 0x12) = (u16)(*(u16 *)(motion + 0x12) + 1);
+    if ((u16)(*(u16 *)(motion + 0x12) + 1) == 0x78)
         sub_080A0204(*(s32 *)(motion + 0x24), 2);
     if (*(u16 *)(motion + 0x12) == 0x96)
         sub_080A0204(*(s32 *)(motion + 0x24), 3);
     if (sub_080A0274(*(s32 *)(motion + 0x24)) != 0)
         goto L2;
     *(u32 *)(motion + 0x34) = *(u32 *)(motion + 0x34) + 1;
-    *(u8 *)(motion + 0x10) = 0;
+    {
+        u8 z = 0;
+        *(u8 *)(motion + 0x10) = z;
+    }
     *(u16 *)(motion + 0x12) = 0;
     *(u8 *)(motion + 0x11) = 0xB4;
 L2:
@@ -92,8 +95,8 @@ L2:
             return;
         }
     }
-    if (*(u8 *)(motion + 0x10) == 0)
-        *(u8 *)(motion + 0x40) = 1;
-    else
+    if (*(u8 *)(motion + 0x10) != 0)
         *(u8 *)(motion + 0x40) = 0;
+    else
+        *(u8 *)(motion + 0x40) = 1;
 }

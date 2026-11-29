@@ -95,7 +95,7 @@ void sub_0807FE70(u8 *entity) {
     startEffectTimer(parent + 0x20, 0, (void *)0x084EC160);
     stepDelayTimer(parent + 0x20, (s32)sprite);
 
-    flag = *(u16 *)(sprite + 2) & 0x10;
+    v = *(u16 *)(sprite + 2); flag = v & 0x10;
     v = 0x100000;
     if (flag != 0) {
         v = 0xFFF00000;

@@ -1,6 +1,6 @@
 typedef s32 M2C_UNK;
 extern M2C_UNK sub_080ACCA4(s32, s32, void *, void *);
-extern M2C_UNK sub_080AC9B4(u8, void *);
+extern M2C_UNK spawnTimedRandomEffect(u8, void *);
 extern M2C_UNK sub_080C31E4(void *, void *, s32);
 void sub_080AC170(void *arg0)
 {
@@ -14,7 +14,7 @@ void sub_080AC170(void *arg0)
 
   temp_r6 = *((s32 *) (((s8 *) arg0) + 0x38));
   temp_r4 = *((void **) (((s8 *) arg0) + 0x3C));
-  sub_080AC9B4(*((u8 *) (((s8 *) temp_r4) + 0x244)), temp_r4 + 0x68);
+  spawnTimedRandomEffect(*((u8 *) (((s8 *) temp_r4) + 0x244)), temp_r4 + 0x68);
   sub_080ACCA4(0, temp_r6, temp_r4, temp_r4 + 0x98);
   sub_080ACCA4(1, temp_r6, temp_r4, temp_r4 + 0x98);
   var_r12 = 1;

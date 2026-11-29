@@ -70,8 +70,8 @@ void sub_0808B688(void *arg)
   (void) hdr[2];
   if (*((u32 *) (st + 0x48)))
   {
-    hdr[1] = ((u32) cam) + 0x249E;
     hdr[0] = *((u32 *) (st + 0x48));
+    hdr[1] = ((u32) cam) + 0x249E;
     hdr[2] = ((*((u32 *) (st + 0x4C))) & 0x249E) & 0x7FFFFFFF;
   }
   (void) hdr[2];

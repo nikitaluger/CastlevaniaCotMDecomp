@@ -6,10 +6,10 @@ void sub_080AC0FC(void *arg0) {
     u8 stepCount;
     s32 *cmdTable;
     /* work: +0x68 timer table, +0x98 two spinning sub-parts, +0xC6 facing. */
-    sub_080AC9B4(*(u8*)(work + 0x244), work + 0x68);
+    spawnTimedRandomEffect(*(u8*)(work + 0x244), work + 0x68);
     *(u8*)(work + 0xC6) = 0xFF;
     parts = work + 0x98;
-    sub_080AC9EC(sprite, work, parts);
+    buildCompositeParts(sprite, work, parts);
     sub_080ACCA4(0, sprite, work, parts);
     sub_080ACCA4(1, sprite, work, parts);
     stepCount = *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19);
