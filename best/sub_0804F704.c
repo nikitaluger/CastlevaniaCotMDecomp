@@ -126,9 +126,9 @@ void sub_0804F704(struct RefSpawnThread *thread)
     { u32 scrollOffset = 0x127C; *(u32 *)(sprite + 0x18) = work->y - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.frameCounter + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
     {
         u8 *animPos = anim + 0x14;
-        *(u16 *)(animPos + 8) = zero;
-        *(u16 *)(animPos + 0xA) = 0x28;
+        *(u16 *)((anim + 0x14) + 8) = zero;
         *(u32 *)(anim + 0x14) = work->x;
+        *(u16 *)(animPos + 0xA) = 0x28;
         *(u32 *)(animPos + 4) = work->y;
     }
     sub_080149A4(sprite, work, (u16 *)(anim + 0x1C), 0x28, 0x3C);

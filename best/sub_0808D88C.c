@@ -41,7 +41,7 @@ u32 __repair_phase_v_2;
             s32 k = (*counter + 1) << 6;
             v = *(u32 *)((u8 *)tabA + 0x1278 + k);
             *(u32 *)((u8 *)fx + 0x14) = *(u32 *)(obj + 0x4c) - ((v + 0x800000) & 0xFFFF0000);
-            __repair_phase_v_2 = *(u32 *)((u8 *)tabA + 0x127C + k);
+            __repair_phase_v_2 = *(u32 *)((u8 *)tabA + 0x127C + ((*counter + 1) << 6));
             *(u32 *)((u8 *)fx + 0x18) = *(u32 *)(obj + 0x5c) - ((__repair_phase_v_2 - 0x8000) & 0xFFFF0000);
             *(u32 *)((u8 *)fx + 0x1c) = 0x80000001;
             *(u32 *)((u8 *)fx + 0x24) = __repair_phase_v_2;

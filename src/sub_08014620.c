@@ -1,4 +1,4 @@
-s32 sub_0808DC88(s32, s32, s32);
+s32 spawnEffectWithFlags(s32, s32, s32);
 struct S_02025FF0_1728 { u8 _0x000[0x1728]; s32 layerBoundary; };
 extern struct S_02025FF0_1728 gMainWorkspace;
 
@@ -7,9 +7,9 @@ extern struct S_02025FF0_1728 gMainWorkspace;
  * x is past the boundary and -1 when it is not. */
 s32 sub_08014620(s32 x, s32 y, u16 flags) {
     if (gMainWorkspace.layerBoundary < x) {
-        sub_0808DC88(x, y, flags & 0xF);
+        spawnEffectWithFlags(x, y, flags & 0xF);
         return 1;
     }
-    sub_0808DC88(x, y, (flags & 0xF) | 0x10);
+    spawnEffectWithFlags(x, y, (flags & 0xF) | 0x10);
     return -1;
 }

@@ -35,7 +35,6 @@ void sub_080943D4(u8 *a)
     struct WorkState *stateTail;
     u8 *obj;
     s16 *params;
-    s16 *params_w1;
     u32 idx;
     u32 xAdj;
     u32 yAdj;
@@ -47,6 +46,7 @@ void sub_080943D4(u8 *a)
     s32 slot_w2;
     s32 *callbacks;
     u8 *workspace;
+    u8 *commandPtr;
 
     src = *(u8 **)(a + 0xAC);
     sprite = allocSpriteObject();
@@ -74,7 +74,8 @@ void sub_080943D4(u8 *a)
         flagPtr = workspace;
         flagPtr += 0x18C2;
         {
-            u16 flags = *(u16 *)sprite | *(u16 *)flagPtr;
+            u16 flags = *(u16 *)sprite;
+            flags |= *(u16 *)flagPtr;
             zero = 0;
             *(u16 *)sprite = flags;
         }
@@ -121,28 +122,31 @@ void sub_080943D4(u8 *a)
 main:
     stateTail->tracker->f1 = 7;
     stateTail->tracker->f2 = (u16)zero;
-    params_w1 = *(s16 **)(src + 4);
-    stateTail->tracker->f4 = (u16)params_w1[0];
-    stateTail->tracker->f6 = (u16)(params_w1[1] + 1);
+    stateTail->tracker->f4 = *(u16 *)(*(s16 **)(src + 4));
+    stateTail->tracker->f6 = *(u16 *)(*(u16 **)(src + 4) + 1) + 1;
     stateTail->tracker->f8 = 0x10;
     stateTail->tracker->fA = 8;
     stateTail->tracker->fC = (u32)a;
     stateTail->field8 = 0;
     *(u16 *)(work + 4) = 0x10;
-    /*__repair_chain_scope*/do { checkVal = (u32)stateTail->status;
-    *(u32 *)(sprite + 0x24) = *(u32 *)(&D_0866FA78[(unsigned short)checkVal]); } while (0);
-    /*__repair_chain_scope*/do { *(u16 *)(sprite + 0x28) = *(u16 *)(&D_08100860[checkVal * 10]); } while (0);
+    do { {
+        u32 *p = D_0866FA78;
+        u8 *p2;
+        checkVal = (u32)stateTail->status;
+        *(u32 *)(sprite + 0x24) = p[checkVal];
+        p2 = D_08100860;
+        *(u16 *)(sprite + 0x28) = *(u16 *)(p2 + checkVal * 10);
+    } } while (0);
     *(u32 *)(a + 0x9C) = (u32)sub_08094B65;
     *(u16 *)(a + 2) |= 0x1000;
     zero = *(s16 *)(a + 0x22);
     *(u8 *)(a + 0x19 + zero * 2) = 0;
     callbacks = (s32 *)0x08671BB0;
-    sub_080C31E4(a + 0x18, a + 0x22, *callbacks);
-    slot_w1 = *(s16 *)(a + 0x22);
-    *(u8 *)(a + 0x19 + slot_w1 * 2) += 1;
-    slot_w2 = *(s16 *)(a + 0x22);
-    command = *(u8 *)(a + 0x18 + slot_w2 * 2);
-    sub_080C31E0((s32)a, *(u32 *)(*(u32 *)(a + 0x14) + command * 4));
+    commandPtr = a + 0x18;
+    sub_080C31E4(commandPtr, a + 0x22, *callbacks);
+    ++*(u8 *)(a + *(s16 *)(a + 0x22) * 2 + 0x19);
+    commandPtr += *(s16 *)(a + 0x22) * 2;
+    sub_080C31E0((s32)a, *(u32 *)(*(u32 *)(a + 0x14) + *commandPtr * 4));
 done:
     return;
 }

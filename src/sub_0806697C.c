@@ -4,7 +4,7 @@ s32 sub_080C31E0(s32, s32);
 void sub_080C31E4(void *, void *, u32);
 
 struct ResourceEntry { u32 first; u32 second; };
-extern struct ResourceEntry D_080DEA88[];
+extern struct ResourceEntry gActorResourceTable[];
 struct GameStateFlags { u8 _0[0x24]; u32 useAlt; u8 _1[2]; volatile u16 flags; };
 extern struct GameStateFlags gMainWorkspace;
 struct AltGameStateFlags { u8 _pad[0x146E]; volatile u16 flags; };
@@ -20,7 +20,7 @@ void sub_0806697C(u8 *arg0) {
     state = *(u8 **)(arg0 + 0x6C);
     parent = *(u8 **)(arg0 + 0x38);
 
-    startEffectTimer(state + 0x2C, 0, D_080DEA88[0xD9].first);
+    startEffectTimer(state + 0x2C, 0, gActorResourceTable[0xD9].first);
     spawned = spawnEntity(arg0, 0x27, 0x0A, 0x12);
     if (spawned != 0) {
         *(u32 *)((u8 *)spawned + 0x7C) = *(u32 *)(state + 0xBC);

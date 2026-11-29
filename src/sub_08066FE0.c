@@ -1,6 +1,6 @@
 struct EffectEntry { void *ptr; u8 rest[4]; };
 struct EffectEntryTable { struct EffectEntry entries[0xDF]; };
-extern struct EffectEntryTable D_080DEA88;
+extern struct EffectEntryTable gActorResourceTable;
 s32 stepDelayTimer(void *, void *);
 void startEffectTimer(void *, s32, void *);
 void sub_0806AA64(void *, void *);
@@ -38,7 +38,7 @@ void sub_08066FE0(void *arg0)
         sub_0806AA64(mainObj, state);
         component = ((u8 *)component) + 0x2C;
         if (stepDelayTimer(component, mainObj) == 0) {
-            startEffectTimer(component, 0, D_080DEA88.entries[0xDE].ptr);
+            startEffectTimer(component, 0, gActorResourceTable.entries[0xDE].ptr);
             scriptSteps = ((u8 *)arg0) + 0x18;
             {
                 void *scriptIndex = ((u8 *)arg0) + 0x22;

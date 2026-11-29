@@ -9,10 +9,13 @@ void sub_08099BF8(void *arg0) {
     u8 *animState = work + 0x34;
     u8 *parts = work + 0x48;
     s32 *scriptCb;
-    if (*(s32 *)(work + 8) <= 0xFFFFFF)
-        *(u16 *)(sprite + 2) |= 0x10;
-    else
-        *(u16 *)(sprite + 2) &= 0xFFEF;
+    {
+        struct SpriteAttrs { u8 pad[2]; u16 flags; } *attrs = (struct SpriteAttrs *)sprite;
+        if (*(s32 *)(work + 8) <= 0xFFFFFF)
+            attrs->flags |= 0x10;
+        else
+            attrs->flags &= 0xFFEF;
+    }
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) != 10)
         return;
     { u16 tmp = *(u16 *)(work + 4) & 0xFFFB; s32 z0 = 0; s32 z1 = 0; *(u16 *)(work + 4) = tmp; *(s32 *)(work + 0x10) = z1; (void)z0; }

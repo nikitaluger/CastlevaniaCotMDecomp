@@ -8,12 +8,10 @@ void sub_08039604(void *arg0) {
     u8 *source;
     u16 state;
     
-    u32 zero;
     self = (u8 *)arg0;
     target = *(u8 **)(self + 0x38);
     do { attached = *(u8 **)(self + 0x3C); } while (0);
     do { do { do { p48 = attached + 0x48; } while (0); } while (0); } while (0);
-    zero = 0;
 
     if (self[0x84] != 0 && self[0x80] != 0) {
         s32 step;
@@ -41,10 +39,16 @@ void sub_08039604(void *arg0) {
 
     source = *(u8 * volatile *)(self + 0x28);
     source = *(u8 * volatile *)(source + 0x38);
-    *(u16 *)(target + 2) = *(u16 *)(source + 2);
-    *(u8 *)(target + 0x2A) &= 0xBF;
-    *(u8 *)(*(u8 **)(attached + 0x28) + 1) = 0;
-    *(u8 *)(*(u8 **)(p48) + 1) = 0;
+    {
+        u16 v;
+        s32 zero;
+        v = *(u16 *)(source + 2);
+        zero = 0;
+        *(u16 *)(target + 2) = v;
+        *(u8 *)(target + 0x2A) &= 0xBF;
+        *(u8 *)(*(u8 **)(attached + 0x28) + 1) = zero;
+        *(u8 *)(*(u8 **)(p48) + 1) = zero;
+    }
 
     state = *(s16 *)(*(u8 **)(*(u8 **)(self + 0x28) + 0x38) + 0x28);
     switch (state) {

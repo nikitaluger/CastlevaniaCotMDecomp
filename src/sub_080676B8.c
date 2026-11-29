@@ -1,5 +1,5 @@
 struct S_080DEA88 { u8 _pad[0xE3 << 3]; s32 field; };
-extern struct S_080DEA88 D_080DEA88;
+extern struct S_080DEA88 gActorResourceTable;
 extern s32 syncViewPosition(s32, s32);
 extern void resetActionResultState(void *, void *, void *, void *);
 extern void sub_0806AA64(void *, void *);
@@ -38,7 +38,7 @@ void sub_080676B8(void *arg0) {
         subObj = obj + 0x28;
         stepDelayTimer(subObj, ctx);
         if (sub_0808D330() != 0) {
-            startEffectTimer(subObj, 0, D_080DEA88.field);
+            startEffectTimer(subObj, 0, gActorResourceTable.field);
             *(s32 *)(obj + (0x86 << 1)) = *(s32 *)(obj + (0x82 << 1));
             *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
             {

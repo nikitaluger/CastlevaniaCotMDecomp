@@ -133,8 +133,6 @@ sub_080C31E0(entity, entity->script);
 return;
 }
   goto cont;
-
-  do { do { sub_080C31E0(entity, entity->script); } while (0); } while (0);
   return;
 cont:
   ((u8 *) part->subEffect)[1] = 0;
@@ -159,15 +157,15 @@ cont:
     scrollYRow = scroll + 0x127C;
     sprite->y = part->y - ((*(u32 *)(scrollYRow + rowIndex) + 0xFFFF8000) & 0xFFFF0000);
   }
-  entity->flags |= 0x10;
+  entity->flags |= 0x1000;
   stepIndex = *((s16 *) (((u8 *) entity) + 0x22));
   *((((u8 *) entity) + (((s32) stepIndex) * 2)) + 0x19) = 0;
   {
-    u8 *steps = ((u8 *) entity) + 0x18;
     u32 *timerCallback = &gMainObjTimerCallbacks;
+    u8 *steps = ((u8 *) entity) + 0x18;
     u8 *stepIndexPtr = ((u8 *) entity) + 0x22;
     sub_080C31E4(steps, stepIndexPtr, *timerCallback);
     { s16 stepA = *((s16 *) stepIndexPtr); u8 *stepByte = (u8 *)((((s32) stepA) * 2) + (u32) entity); stepByte[0x19] = (u8) (stepByte[0x19] + 1); }
-    { s16 stepB = *((s16 *) stepIndexPtr); u8 *handler = steps + (((s32) stepB) * 2); do { do { sub_080C31E0(entity, *((u32 *) ((((u32) (*handler)) * 4) + entity->dispatch))); } while (0); } while (0); }
+    { s16 stepB = *((s16 *) stepIndexPtr); u8 *handler = steps + (((s32) stepB) * 2); sub_080C31E0(entity, *((u32 *) ((((u32) (*handler)) * 4) + entity->dispatch))); }
   }
 }

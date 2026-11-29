@@ -11,7 +11,7 @@ extern u32 gGameStatus[];
 extern u16 gMenuGfxIdTable[];
 
 s32 createChildObject(s32, s32);
-void sub_0800EB44(s32, s32, s32);
+void loadTileGfx(s32, s32, s32);
 void drawDecimalNumber(s16, s32, s32, s32);
 void drawComparisonNumber(s16, s16, s32);
 void loadStateGraphicsSet(s32);
@@ -38,7 +38,7 @@ void setupMenuStatusDisplay(s32 parent) {
         slotIndex++;
     } while (slotIndex <= 4);
 
-    sub_0800EB44(gMenuGfxIdTable[gMenuState.stageIndex], MENU_SUB_OBJECT_STEP, 0xFC0);
+    loadTileGfx(gMenuGfxIdTable[gMenuState.stageIndex], MENU_SUB_OBJECT_STEP, 0xFC0);
 
     drawDecimalNumber(statusPairs[0xB1].y, 4, 0x511C, 0x0600696E);
     drawDecimalNumber(statusPairs[0xB3].y, 4, 0x511C, 0x060069AE);

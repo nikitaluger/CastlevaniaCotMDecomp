@@ -97,8 +97,8 @@ main:
     body->part->fC = 0xFFFA;
     body->part->fE = zero;
     body->part->f10 = (u32)sprite;
-    body->part->f14 = zero;
     work = gMainWorkspace;
+    body->part->f14 = zero;
     *(u16 *)sprite = *(u16 *)sprite | *(u16 *)(work + 0x18C2);
     *(u32 *)(sprite + 0x1C) = 0x08000007;
     camera = gCameraState;

@@ -36,7 +36,8 @@ void sub_0808F694(u8 *a)
     u8 *coordTable;
     u8 *coordXPtr;
     u32 coordIdx;
-    u32 xAdj;
+u32 __repair_phase_coordIdx;
+    
     u32 yAdj;
     s32 diffY;
     u8 command;
@@ -82,11 +83,11 @@ void sub_0808F694(u8 *a)
         u8 *roomIndex = workspace + offset;
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordXPtr = coordTable + 0x1278;
-        xAdj = *(u32 *)(coordXPtr + coordIdx);
-        *(u32 *)(sprite + 0x14) = *(u32 *)(work + 0xC) - ((xAdj + 0x8000) & 0xFFFF0000);
-        coordIdx = ((u32)*roomIndex + 1) * 0x40;
+        offset = *(u32 *)(coordXPtr + coordIdx);
+        *(u32 *)(sprite + 0x14) = *(u32 *)(work + 0xC) - ((offset + 0x8000) & 0xFFFF0000);
+        __repair_phase_coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordTable += 0x127C;
-        yAdj = *(u32 *)(coordTable + coordIdx);
+        yAdj = *(u32 *)(coordTable + __repair_phase_coordIdx);
         diffY = *(u32 *)(work + 0x10) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
         *(u32 *)(sprite + 0x18) = diffY;
     }
@@ -110,15 +111,11 @@ void sub_0808F694(u8 *a)
     ((struct TrackerFields *)(*(u32 *)(work + 4)))->f8 = 6;
     ((struct TrackerFields *)(*(u32 *)(work + 4)))->fA = 0x28;
     ((struct TrackerFields *)(*(u32 *)(work + 4)))->fC = (u32)a;
-    *(u16 *)(work + 0x14) = 0;
-    *(u16 *)(work + 0x16) = 0;
+    *(u16 *)(work + 0x14) = zero;
+    *(u16 *)(work + 0x16) = zero;
     *(u32 *)(a + 0x9C) = (u32)sub_0808FB8C;
-    {
-        s32 field = 0;
-        if (((s16 **)(src + 4))[0][3] & 1) {
-            field = *(u16 *)(sprite + 2) | 0x10;
-        }
-        *(u16 *)(sprite + 2) = field;
+    if (((s16 **)(src + 4))[0][3] & 1) {
+        *(u16 *)(sprite + 2) |= 0x10;
     }
     *(u16 *)(a + 2) |= 0x1000;
     entry = (u8 *)((u32)(*(s16 *)(a + 0x22)) * 2 + (u32)a);

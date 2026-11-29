@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795890393.8360395,
- "revision": 73956,
+ "saved_at": 1795912162.9112885,
+ "revision": 74758,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1747,39 +1747,6 @@
     "-O1",
     "-fno-strength-reduce"
    ]
-  },
-  "728536:134946264": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_080B1DD8",
-   "vram": 134946264
-  },
-  "130808:134348536": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_0801FEF8",
-   "vram": 134348536
-  },
-  "186964:134404692": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateScriptedObjectSprite",
-   "vram": 134404692
   }
  },
  "instructions": "",
@@ -1820,7 +1787,9 @@
   "DRACULA AGB1 / the agbcc -mno-thumb-interwork profile has the same no-call Thumb leaf LR-frame wall as -mthumb-interwork. When a function's body and all operands match but the residual is an inserted push{lr}, pop{pc} instead of bare bx lr, plus PC-relative pool-offset shifts, treat it as the frameless-leaf compiler wall rather than retrying return-type, branch, or declaration-order permutations.",
   "DRACULA AGB1 / agbcc large-function allocator wall: when a candidate has the target's exact instruction count and semantics but only a handful of register-allocation rows differ, a persistent reversal of two long-lived values between callee-saved registers can be a backend coloring tie rather than a C-shape error. The reversal can cascade into multiply operand order and address-staging register differences. Treat a tiny stable register-only residual after exhaustive type, declaration-order, alias, branch and flag experiments as a likely compiler allocator wall; changing correct semantics or co",
   "DRACULA AGB1 / agbcc relocation folding: when the ROM keeps a data base in a register and adds a constant offset at runtime (two literal-pool words: base + offset), agbcc folds `base + CONST` into a single relocation `base+CONST` whenever the offset is a compile-time constant, even through an intermediate local variable. This shifts pc-relative literal-pool offsets and breaks exact match. To force runtime addition, the offset must appear runtime-dependent (e.g., a variable that agbcc cannot constant-fold), but naive volatile tricks introduce UB or stack frames. Reusable technique needed: find ",
-  "DRACULA AGB1 / agbcc indirect-call literal scheduling: when the target loads a global function-pointer slot's address into the call register early, then dereferences that register just before an indirect call, stage a pointer-to-pointer local (`T **slot = &global; call(..., *slot);`) instead of staging the pointer value or inlining the global. This can preserve both the early literal load and the late dereference in the target register."
+  "DRACULA AGB1 / agbcc indirect-call literal scheduling: when the target loads a global function-pointer slot's address into the call register early, then dereferences that register just before an indirect call, stage a pointer-to-pointer local (`T **slot = &global; call(..., *slot);`) instead of staging the pointer value or inlining the global. This can preserve both the early literal load and the late dereference in the target register.",
+  "DRACULA AGB1 / agbcc pointer-to-pointer literal scheduling: when a target loads a global function-pointer slot's absolute address directly into the eventual argument register immediately before a thunk call, and then dereferences that register, stage an absolute pointer-to-pointer local and dereference it in the call argument. Declaring the same local as a pointer to the slot's value forces an extra memory load in the callee register and can shift the whole literal pool. Keep the slot local at the original call site; moving its initialization before unrelated stores changes allocation.",
+  "DRACULA AGB1 / agbcc frameless-leaf wall: small functions (11-22 bytes, frameless bx lr return) consistently lose 2 instructions (push {lr}, pop {rN}/bx rN) vs target when compiled with agbcc -mthumb-interwork -O2. Occurs across all source spellings and all 5 flag profiles. Historical evidence: multiple agents across several functions plateau at best scores with same 4-instruction diff. Cause: agbcc inserts function prologue/epilogue regardless of C structure; treat as compiler codegen wall. Next agent should accept compiler setting change, attempt hand-written assembly with not_c=true, or ver"
  ],
  "knowledge_evidence": {
   "DRACULA AGB1 near-match triage: when a function's residual is only `r` (register) rows and several structurally different legal C spellings give the same score (or merely rotate which register holds a value), it is an agbcc -O2 allocator-coloring tie, not a source problem. Check before spending a budget: try_local_repairs with compare=true, then a small compile_variants grid of type/declaration/expression changes, then compiler_experiments flag profiles. If non-project flags are all much worse and C variants keep the same score/diff, release with an explicit compiler-change handoff rather than": {
@@ -2126,34 +2095,75 @@
      "value": "sub_0805569C: inline `(s32)*gMenuScriptCallback` as 4th call argument placed `ldr r2,[pc,#0x10]` after the r0/r1 arg setup (score 200). Staging `u32 *slot = gMenuScriptCallback;` just before the call and passing `(s32)*slot` moved the pool load to `ldr r2,[pc,#0x18]` ahead of the arg setup and produced a byte-identical match (58 insns)."
     }
    ]
+  },
+  "DRACULA AGB1 / agbcc pointer-to-pointer literal scheduling: when a target loads a global function-pointer slot's absolute address directly into the eventual argument register immediately before a thunk call, and then dereferences that register, stage an absolute pointer-to-pointer local and dereference it in the call argument. Declaring the same local as a pointer to the slot's value forces an extra memory load in the callee register and can shift the whole literal pool. Keep the slot local at the original call site; moving its initialization before unrelated stores changes allocation.": {
+   "model": [
+    {
+     "by": "opencode-hungerg-free-3",
+     "value": "hungerg-free"
+    },
+    {
+     "by": "opencode-hy4-flash-free-64",
+     "value": "hy4-flash-free"
+    }
+   ],
+   "text": [
+    {
+     "by": "opencode-hungerg-free-3",
+     "value": "On a 117-instruction function, a pointer-to-value tail local emitted `ldr r0,[pc]; ldr r2,[r0]` and scored 265. Replacing it with an absolute pointer-to-pointer local emitted target `ldr r2,[pc]; ... ldr r2,[r2]` and scored 50. Hoisting the pointer-to-pointer initialization before the preceding byte store scored 475; an indirect function-pointer cast scored 1830. The same thunk pattern appears throughout the ROM."
+    },
+    {
+     "by": "opencode-hy4-flash-free-64",
+     "value": "sub_080A6F3C: baseline merged candidate without staged slot scored 235 with a spurious `ldr r2,[pc,#0x14]` vs target `ldr r2,[pc,#0x1c]`; staging fnSlot dropped to 35 (99.7%), fixing both the literal offset and row ordering. search_flags: O2/O3 both 35, Os/other flags worse."
+    }
+   ]
+  },
+  "DRACULA AGB1 / agbcc frameless-leaf wall: small functions (11-22 bytes, frameless bx lr return) consistently lose 2 instructions (push {lr}, pop {rN}/bx rN) vs target when compiled with agbcc -mthumb-interwork -O2. Occurs across all source spellings and all 5 flag profiles. Historical evidence: multiple agents across several functions plateau at best scores with same 4-instruction diff. Cause: agbcc inserts function prologue/epilogue regardless of C structure; treat as compiler codegen wall. Next agent should accept compiler setting change, attempt hand-written assembly with not_c=true, or ver": {
+   "model": [
+    {
+     "by": "opencode-free-4",
+     "value": "free"
+    },
+    {
+     "by": "opencode-hy4-flash-free-64",
+     "value": "hy4-flash-free"
+    },
+    {
+     "by": "opencode-hy4-flash-free-65",
+     "value": "hy4-flash-free"
+    }
+   ],
+   "text": [
+    {
+     "by": "opencode-hy4-flash-free-64",
+     "value": "This session re-verified with fresh compile_and_diff: sub_080186DC (18 insns vs 20, score 215), sub_0801BE80 (18 vs 20, 215), sub_08062770 (12 vs 14, 215), sub_080A040C (7 vs 9, 215 for NULL-correct form; 210 for unconditional-store form), sub_080A2E74 (7 vs 9, 215/210). In every case the body is byte-exact and the only residual is push{lr}/pop{r0};bx r0 vs bare `bx lr` plus a +2 branch displacement. Fresh queued functions sub_080A041C (7 insns, 44 compiles, 215), sub_08098754 (8 insns, 31 compiles, 215), sub_0808B458 (11 insns, 46 compiles, 215) show the identical signature. All 5 agbcc -O profiles and -mno-thumb-inter tested per accepted tips; no C spelling removes the frame."
+    },
+    {
+     "by": "opencode-hy4-flash-free-65",
+     "value": "sub_08094374 (24 bytes): C `s32 f(void){ if (*(s16*)0x020279E8 == 0xD) return 0; return -1; }` scores 465; byte-exact 12-insn body except agbcc adds `push {lr}`, `movs r0,r0`, `pop {r1}`, uses `bx r1` and shifts pool loads from [pc,#0xc] to [pc,#0x10] and branch from #0x16 to #0x1a. sub_0809295C (same shape, constant 0xE) and sub_080A0274 (20-byte two-condition leaf) show the same residual at best 455/215 across dozens of spellings and all flag profiles."
+    }
+   ]
   }
  },
  "claim_order": "",
  "priority": [
-  "sub_080C3218",
-  "sub_080C1764",
-  "sub_080BC478",
-  "sub_080B9930",
-  "sub_080B3E60",
-  "sub_080B3CE0",
-  "sub_080B34C8",
-  "sub_080B1DD8",
-  "sub_080B1350",
-  "sub_080B09C4",
-  "sub_080AF954",
-  "sub_0809D598",
-  "sub_080ABF04",
-  "sub_080A6F3C",
+  "sub_08031B60",
+  "sub_0804D7C4",
+  "sub_080A8BD8",
+  "sub_0809E860",
+  "sub_08078C6C",
+  "sub_08052370",
+  "sub_08058E78",
+  "sub_080904AC",
+  "sub_08018D18",
+  "sub_0801BE64",
+  "sub_080C1C58",
+  "sub_0800A164",
+  "sub_0801B120",
+  "sub_0801797C",
+  "sub_0803C874",
   "sub_080A3ADC",
   "sub_080A2648",
-  "sub_080A1434",
-  "sub_0809E980",
-  "sub_0809E6F4",
-  "sub_0809DA88",
-  "sub_0809CE78",
-  "sub_0809BCD4",
-  "sub_0809AD20",
-  "sub_0808ED04",
   "sub_08046AE4",
   "sub_08046304",
   "sub_08044C88",
@@ -2173,8 +2183,7 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -2267,7 +2276,7 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_08000E54": {
+  "postVramFill": {
    "vram": 134221396,
    "matched_by": "permuter",
    "readable": false
@@ -3447,6 +3456,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_0800A164": {
+   "vram": 134259044,
+   "best_score": 640,
+   "best_by": "opencode-hy4-flash-free-106"
+  },
   "sub_0800A358": {
    "vram": 134259544,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -3724,7 +3738,7 @@
   },
   "sub_0800D860": {
    "vram": 134273120,
-   "best_score": 10095,
+   "best_score": 10000,
    "best_by": "permuter-8589934946"
   },
   "sub_0800DE50": {
@@ -3807,7 +3821,7 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_0800EB44": {
+  "loadTileGfx": {
    "vram": 134277956,
    "matched_by": "opencode-glm-5.3-flash-free-1",
    "readable": false
@@ -3832,10 +3846,10 @@
    "best_score": 545,
    "best_by": "permuter-8589934970"
   },
-  "sub_0800EF3C": {
+  "loadMenuGfx": {
    "vram": 134278972,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_0800F040": {
    "vram": 134279232,
@@ -4889,8 +4903,8 @@
   },
   "sub_0801797C": {
    "vram": 134314364,
-   "best_score": 2025,
-   "best_by": "autopilot"
+   "best_score": 470,
+   "best_by": "permuter-8589935205"
   },
   "sub_08017AD8": {
    "vram": 134314712,
@@ -5027,10 +5041,10 @@
    "best_score": 215,
    "best_by": "opencode-hy4-flash-free-1"
   },
-  "sub_08018700": {
+  "initFixedEffectSprite": {
    "vram": 134317824,
-   "best_score": 920,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-95",
+   "readable": true
   },
   "sub_08018868": {
    "vram": 134318184,
@@ -5076,6 +5090,11 @@
    "vram": 134319280,
    "matched_by": "permuter",
    "readable": false
+  },
+  "sub_08018D18": {
+   "vram": 134319384,
+   "best_score": 225,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_08018D3C": {
    "vram": 134319420,
@@ -5374,7 +5393,7 @@
   },
   "sub_0801B120": {
    "vram": 134328608,
-   "best_score": 2025,
+   "best_score": 470,
    "best_by": "permuter-8589935297"
   },
   "sub_0801B27C": {
@@ -5501,6 +5520,11 @@
    "vram": 134331960,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "sub_0801BE64": {
+   "vram": 134332004,
+   "best_score": 215,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_0801BE80": {
    "vram": 134332032,
@@ -6479,7 +6503,7 @@
   },
   "sub_08024768": {
    "vram": 134367080,
-   "best_score": 1965,
+   "best_score": 1280,
    "best_by": "permuter-8589939182"
   },
   "sub_080248C0": {
@@ -7174,8 +7198,8 @@
   },
   "sub_0802A974": {
    "vram": 134392180,
-   "best_score": 13655,
-   "best_by": "opencode-beam-free-9"
+   "best_score": 12345,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_0802AB88": {
    "vram": 134392712,
@@ -7709,7 +7733,7 @@
   },
   "sub_0802FEAC": {
    "vram": 134413996,
-   "best_score": 720,
+   "best_score": 735,
    "best_by": "permuter-8589939197"
   },
   "sub_0802FFB4": {
@@ -8707,10 +8731,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08038C8C": {
+  "scriptCmdSpawnKind8Effect": {
    "vram": 134450316,
-   "best_score": 895,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-97",
+   "readable": false
   },
   "updateAttachedEffect": {
    "vram": 134450724,
@@ -8769,8 +8793,8 @@
   },
   "sub_08039604": {
    "vram": 134452740,
-   "best_score": 280,
-   "best_by": "permuter-8589939215"
+   "best_score": 25,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "sub_0803974C": {
    "vram": 134453068,
@@ -8879,8 +8903,8 @@
   },
   "sub_0803A820": {
    "vram": 134457376,
-   "best_score": 285,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 25,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_0803A968": {
    "vram": 134457704,
@@ -8899,8 +8923,8 @@
   },
   "sub_0803AA4C": {
    "vram": 134457932,
-   "best_score": 1655,
-   "best_by": "permuter-8589939220"
+   "best_score": 480,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "sub_0803AC94": {
    "vram": 134458516,
@@ -8994,7 +9018,7 @@
   },
   "sub_0803B2F8": {
    "vram": 134460152,
-   "best_score": 22202,
+   "best_score": 21812,
    "best_by": "permuter-8589939221"
   },
   "updateTwoSubObjectWeapon": {
@@ -9129,8 +9153,8 @@
   },
   "sub_0803C874": {
    "vram": 134465652,
-   "best_score": 5345,
-   "best_by": "permuter-8589939226"
+   "best_score": 60,
+   "best_by": "opencode-hy4-flash-free-105"
   },
   "sub_0803C9DC": {
    "vram": 134466012,
@@ -9322,10 +9346,10 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_0803E4A8": {
+  "updateScriptedPartTilesForFrame": {
    "vram": 134472872,
    "matched_by": "opencode-hy4-flash-free-64",
-   "readable": false
+   "readable": true
   },
   "sub_0803E5AC": {
    "vram": 134473132,
@@ -9694,8 +9718,8 @@
   },
   "sub_0804148C": {
    "vram": 134485132,
-   "best_score": 3600,
-   "best_by": "permuter-8589939237"
+   "best_score": 1350,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "startEnemyAction": {
    "vram": 134485460,
@@ -9734,8 +9758,8 @@
   },
   "sub_08041824": {
    "vram": 134486052,
-   "best_score": 2037,
-   "best_by": "permuter-8589939238"
+   "matched_by": "opencode-hy4-flash-free-95",
+   "readable": false
   },
   "updateEnemyAIBehavior": {
    "vram": 134486656,
@@ -10154,8 +10178,8 @@
   },
   "sub_080450E8": {
    "vram": 134500584,
-   "best_score": 22282,
-   "best_by": "opencode-hy4-flash-free-84"
+   "best_score": 20850,
+   "best_by": "permuter-8589939249"
   },
   "updateContactEnemy": {
    "vram": 134501384,
@@ -10237,10 +10261,10 @@
    "best_score": 10257,
    "best_by": "opencode-hy4-flash-free-64"
   },
-  "sub_08045E54": {
+  "updateScriptedEnemyAI": {
    "vram": 134504020,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08045F5C": {
    "vram": 134504284,
@@ -10289,8 +10313,8 @@
   },
   "sub_08046500": {
    "vram": 134505728,
-   "best_score": 21065,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 20520,
+   "best_by": "permuter-8589939253"
   },
   "sub_080468B4": {
    "vram": 134506676,
@@ -10489,8 +10513,8 @@
   },
   "sub_080489BC": {
    "vram": 134515132,
-   "best_score": 470,
-   "best_by": "permuter-8589936264"
+   "best_score": 270,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_08048AC8": {
    "vram": 134515400,
@@ -10524,8 +10548,8 @@
   },
   "sub_08048DC0": {
    "vram": 134516160,
-   "best_score": 200,
-   "best_by": "opencode-iceman-contributor-free-11"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "sub_08048FC8": {
    "vram": 134516680,
@@ -10649,8 +10673,8 @@
   },
   "sub_08049CB0": {
    "vram": 134519984,
-   "best_score": 495,
-   "best_by": "permuter-8589939261"
+   "best_score": 230,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "sub_08049E04": {
    "vram": 134520324,
@@ -10909,8 +10933,8 @@
   },
   "sub_0804C0EC": {
    "vram": 134529260,
-   "best_score": 3492,
-   "best_by": "opencode-iceman-contributor-free-11"
+   "best_score": 3487,
+   "best_by": "permuter-8589939267"
   },
   "sub_0804C258": {
    "vram": 134529624,
@@ -11074,8 +11098,8 @@
   },
   "sub_0804D618": {
    "vram": 134534680,
-   "best_score": 410,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 350,
+   "best_by": "permuter-8589939273"
   },
   "sub_0804D6E8": {
    "vram": 134534888,
@@ -11257,10 +11281,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "sub_0804F114": {
+  "runEntityScriptStep": {
    "vram": 134541588,
    "matched_by": "opencode-deepseek-v4.1-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0804F220": {
    "vram": 134541856,
@@ -11334,8 +11358,8 @@
   },
   "sub_0804F704": {
    "vram": 134543108,
-   "best_score": 21590,
-   "best_by": "opencode-iceman-contributor-free-10"
+   "best_score": 21240,
+   "best_by": "permuter-8589939276"
   },
   "updateScriptedDualTargetAttackObject": {
    "vram": 134543964,
@@ -11522,10 +11546,10 @@
    "matched_by": "opencode-hy4-flash-free-65",
    "readable": false
   },
-  "sub_080512FC": {
+  "updateTargetTrackingTask": {
    "vram": 134550268,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "sub_08051404": {
    "vram": 134550532,
@@ -11637,10 +11661,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080521BC": {
+  "spawnRangedEffect": {
    "vram": 134554044,
-   "best_score": 6315,
-   "best_by": "permuter-8589939282"
+   "matched_by": "opencode-hy4-flash-free-104",
+   "readable": true
   },
   "sub_08052328": {
    "vram": 134554408,
@@ -11874,8 +11898,8 @@
   },
   "sub_08054028": {
    "vram": 134561832,
-   "best_score": 8130,
-   "best_by": "permuter-8589939285"
+   "best_score": 7970,
+   "best_by": "opencode-hy4-flash-free-65"
   },
   "updateScriptedEnemyWithCounter": {
    "vram": 134562472,
@@ -11899,8 +11923,8 @@
   },
   "sub_080545D0": {
    "vram": 134563280,
-   "best_score": 1935,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 1240,
+   "best_by": "permuter-8589939302"
   },
   "sub_0805469C": {
    "vram": 134563484,
@@ -12112,10 +12136,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0805616C": {
+  "scriptStepDiagonalPatrol": {
    "vram": 134570348,
-   "best_score": 1275,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-97",
+   "readable": true
   },
   "sub_080562A8": {
    "vram": 134570664,
@@ -12164,8 +12188,8 @@
   },
   "sub_080565B8": {
    "vram": 134571448,
-   "best_score": 7765,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 5865,
+   "best_by": "permuter-8589939290"
   },
   "sub_080567E0": {
    "vram": 134572000,
@@ -12184,13 +12208,13 @@
   },
   "sub_080569BC": {
    "vram": 134572476,
-   "best_score": 725,
-   "best_by": "permuter-8589939291"
+   "best_score": 575,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "sub_08056ACC": {
    "vram": 134572748,
-   "best_score": 450,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-97",
+   "readable": false
   },
   "sub_08056B30": {
    "vram": 134572848,
@@ -12269,7 +12293,7 @@
   },
   "sub_08057358": {
    "vram": 134574936,
-   "best_score": 980,
+   "best_score": 30,
    "best_by": "permuter-8589939292"
   },
   "sub_080574C4": {
@@ -12449,8 +12473,8 @@
   },
   "sub_08058E78": {
    "vram": 134581880,
-   "best_score": 2505,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 1,
+   "best_by": "permuter-8589939295"
   },
   "sub_08059238": {
    "vram": 134582840,
@@ -12719,8 +12743,8 @@
   },
   "sub_0805B504": {
    "vram": 134591748,
-   "best_score": 2255,
-   "best_by": "permuter-8589939299"
+   "best_score": 1895,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_0805B64C": {
    "vram": 134592076,
@@ -12919,7 +12943,7 @@
   },
   "sub_0805D354": {
    "vram": 134599508,
-   "best_score": 4035,
+   "best_score": 3945,
    "best_by": "permuter-8589939300"
   },
   "updateProjectileEntity": {
@@ -13567,10 +13591,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08064E88": {
+  "updateActorFrame": {
    "vram": 134631048,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "updateEnemyAi": {
    "vram": 134631316,
@@ -13712,10 +13736,10 @@
    "best_score": 90,
    "best_by": "opencode-hy4-flash-free-65"
   },
-  "sub_08066C10": {
+  "runScrollEffectActionStep": {
    "vram": 134638608,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateMultiPartBossEffect": {
    "vram": 134638876,
@@ -13814,8 +13838,8 @@
   },
   "sub_08067B10": {
    "vram": 134642448,
-   "best_score": 1550,
-   "best_by": "permuter-8589936910"
+   "best_score": 1540,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_08067CCC": {
    "vram": 134642892,
@@ -13929,8 +13953,8 @@
   },
   "sub_08069BE8": {
    "vram": 134650856,
-   "best_score": 1025,
-   "best_by": "permuter-8589936934"
+   "best_score": 1005,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "sub_08069D18": {
    "vram": 134651160,
@@ -14049,8 +14073,8 @@
   },
   "sub_0806C6B0": {
    "vram": 134661808,
-   "best_score": 19197,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 18908,
+   "best_by": "permuter-8589936962"
   },
   "beginRoomTransition": {
    "vram": 134664260,
@@ -14289,8 +14313,8 @@
   },
   "sub_0806ED1C": {
    "vram": 134671644,
-   "best_score": 5195,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 4795,
+   "best_by": "permuter-8589939307"
   },
   "updateSteeredProjectile": {
    "vram": 134672072,
@@ -14369,8 +14393,8 @@
   },
   "sub_0806FB2C": {
    "vram": 134675244,
-   "best_score": 5490,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 4015,
+   "best_by": "permuter-8589939310"
   },
   "updateBoundedObject": {
    "vram": 134675624,
@@ -14389,8 +14413,8 @@
   },
   "sub_0806FF38": {
    "vram": 134676280,
-   "best_score": 22610,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 21050,
+   "best_by": "permuter-8589939311"
   },
   "sub_08070190": {
    "vram": 134676880,
@@ -14569,7 +14593,7 @@
   },
   "sub_08071BE0": {
    "vram": 134683616,
-   "best_score": 20107,
+   "best_score": 20092,
    "best_by": "permuter-8589939312"
   },
   "sub_08071E54": {
@@ -14674,13 +14698,13 @@
   },
   "sub_08072464": {
    "vram": 134685796,
-   "best_score": 103206,
-   "best_by": "opencode-hy4-flash-free-90"
+   "best_score": 97761,
+   "best_by": "permuter-8589939313"
   },
   "sub_08072ED4": {
    "vram": 134688468,
-   "best_score": 215135,
-   "best_by": "opencode-hy4-flash-free-88"
+   "best_score": 215115,
+   "best_by": "permuter-8589939332"
   },
   "sub_08074110": {
    "vram": 134693136,
@@ -15544,8 +15568,8 @@
   },
   "sub_0807DAD0": {
    "vram": 134732496,
-   "best_score": 4340,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 3630,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "sub_0807DC4C": {
    "vram": 134732876,
@@ -15589,8 +15613,8 @@
   },
   "sub_0807E388": {
    "vram": 134734728,
-   "best_score": 18245,
-   "best_by": "opencode-hy4-flash-free-89"
+   "best_score": 16450,
+   "best_by": "permuter-8589939322"
   },
   "sub_0807E630": {
    "vram": 134735408,
@@ -15619,8 +15643,8 @@
   },
   "sub_0807EC4C": {
    "vram": 134736972,
-   "best_score": 28180,
-   "best_by": "opencode-iceman-contributor-free-12"
+   "best_score": 27900,
+   "best_by": "permuter-8589939323"
   },
   "sub_0807EE98": {
    "vram": 134737560,
@@ -15724,8 +15748,8 @@
   },
   "sub_0807FE70": {
    "vram": 134741616,
-   "best_score": 4285,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 3825,
+   "best_by": "permuter-8589939326"
   },
   "sub_0807FFDC": {
    "vram": 134741980,
@@ -16097,10 +16121,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_0808371C": {
+  "setupMovingAttackEffect": {
    "vram": 134756124,
    "matched_by": "opencode-deepseek-v4.1-flash-2",
-   "readable": false
+   "readable": true
   },
   "sub_08083820": {
    "vram": 134756384,
@@ -16279,7 +16303,7 @@
   },
   "sub_08087018": {
    "vram": 134770712,
-   "best_score": 86005,
+   "best_score": 85640,
    "best_by": "permuter-8589939329"
   },
   "selectSceneMode": {
@@ -17379,7 +17403,7 @@
   },
   "sub_0808D88C": {
    "vram": 134797452,
-   "best_score": 25675,
+   "best_score": 25515,
    "best_by": "permuter-8589939334"
   },
   "sub_0808DB14": {
@@ -17402,7 +17426,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0808DC88": {
+  "spawnEffectWithFlags": {
    "vram": 134798472,
    "matched_by": "opencode-free-1",
    "readable": false
@@ -17542,6 +17566,11 @@
    "best_score": 9415,
    "best_by": "opencode-hy4-flash-free-65"
   },
+  "sub_0808ED04": {
+   "vram": 134802692,
+   "best_score": 20,
+   "best_by": "opencode-hy4-flash-free-65"
+  },
   "sub_0808EE8C": {
    "vram": 134803084,
    "matched_by": "autopilot",
@@ -17559,8 +17588,8 @@
   },
   "sub_0808F0C0": {
    "vram": 134803648,
-   "best_score": 5505,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 4380,
+   "best_by": "permuter-8589939336"
   },
   "sub_0808F2C0": {
    "vram": 134804160,
@@ -17609,8 +17638,8 @@
   },
   "sub_0808F694": {
    "vram": 134805140,
-   "best_score": 1045,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 25,
+   "best_by": "permuter-8589939338"
   },
   "sub_0808F848": {
    "vram": 134805576,
@@ -17669,8 +17698,8 @@
   },
   "sub_0808FCDC": {
    "vram": 134806748,
-   "best_score": 4690,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 3675,
+   "best_by": "permuter-8589939339"
   },
   "updateTargetedScriptedAttack": {
    "vram": 134807180,
@@ -17711,6 +17740,11 @@
    "vram": 134808708,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "sub_080904AC": {
+   "vram": 134808748,
+   "best_score": 455,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_080904CC": {
    "vram": 134808780,
@@ -17769,8 +17803,8 @@
   },
   "sub_08090AE4": {
    "vram": 134810340,
-   "best_score": 13165,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 9020,
+   "best_by": "permuter-8589939341"
   },
   "sub_08090C78": {
    "vram": 134810744,
@@ -17907,10 +17941,10 @@
    "best_score": 3780,
    "best_by": "opencode-hy4-flash-free-65"
   },
-  "sub_0809209C": {
+  "stepPositionedTaskScript": {
    "vram": 134815900,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_080921A4": {
    "vram": 134816164,
@@ -17949,8 +17983,8 @@
   },
   "sub_08092420": {
    "vram": 134816800,
-   "best_score": 1490,
-   "best_by": "opencode-hy4-flash-free-85"
+   "best_score": 1055,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "stepPositionedEntityScript": {
    "vram": 134817256,
@@ -18024,8 +18058,8 @@
   },
   "sub_08092CD4": {
    "vram": 134819028,
-   "best_score": 415,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 280,
+   "best_by": "permuter-8589939349"
   },
   "sub_08092E90": {
    "vram": 134819472,
@@ -18079,8 +18113,8 @@
   },
   "sub_080933B0": {
    "vram": 134820784,
-   "best_score": 1235,
-   "best_by": "permuter-8589939351"
+   "best_score": 1040,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_08093560": {
    "vram": 134821216,
@@ -18214,7 +18248,7 @@
   },
   "sub_080943D4": {
    "vram": 134824916,
-   "best_score": 1615,
+   "best_score": 200,
    "best_by": "permuter-8589939353"
   },
   "sub_08094580": {
@@ -18257,10 +18291,10 @@
    "matched_by": "opencode-free-2",
    "readable": false
   },
-  "sub_08094A40": {
+  "spawnStepParticles": {
    "vram": 134826560,
    "matched_by": "opencode-hy4-flash-free-11",
-   "readable": false
+   "readable": true
   },
   "sub_08094B44": {
    "vram": 134826820,
@@ -18379,8 +18413,8 @@
   },
   "sub_08095B48": {
    "vram": 134830920,
-   "best_score": 125,
-   "best_by": "opencode-hy4-flash-free-95"
+   "best_score": 120,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "sub_08095C68": {
    "vram": 134831208,
@@ -18889,8 +18923,8 @@
   },
   "sub_080999D8": {
    "vram": 134846936,
-   "best_score": 1905,
-   "best_by": "permuter-8589939361"
+   "best_score": 445,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "sub_08099B14": {
    "vram": 134847252,
@@ -18904,8 +18938,8 @@
   },
   "sub_08099BF8": {
    "vram": 134847480,
-   "best_score": 395,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 385,
+   "best_by": "opencode-hy4-flash-free-65"
   },
   "sub_08099C88": {
    "vram": 134847624,
@@ -19052,6 +19086,11 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
+  "sub_0809AD20": {
+   "vram": 134851872,
+   "best_score": 1345,
+   "best_by": "permuter-8589939368"
+  },
   "sub_0809AEC4": {
    "vram": 134852292,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -19107,10 +19146,10 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_0809B4D4": {
+  "initAttackEffectSprite": {
    "vram": 134853844,
    "matched_by": "permuter-8589937966",
-   "readable": false
+   "readable": true
   },
   "sub_0809B5D8": {
    "vram": 134854104,
@@ -19147,10 +19186,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_0809BAB4": {
+  "updateActorFacingAndScreenCoords": {
    "vram": 134855348,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0809BBB8": {
    "vram": 134855608,
@@ -19352,6 +19391,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_0809CE78": {
+   "vram": 134860408,
+   "best_score": 1685,
+   "best_by": "opencode-hy4-flash-free-11"
+  },
   "sub_0809CFE0": {
    "vram": 134860768,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -19407,6 +19451,11 @@
    "matched_by": "opencode-hy4-flash-free-65",
    "readable": false
   },
+  "sub_0809D598": {
+   "vram": 134862232,
+   "best_score": 2980,
+   "best_by": "opencode-hy4-flash-free-11"
+  },
   "sub_0809D6E4": {
    "vram": 134862564,
    "matched_by": "permuter",
@@ -19414,8 +19463,8 @@
   },
   "sub_0809D78C": {
    "vram": 134862732,
-   "best_score": 770,
-   "best_by": "permuter-8589939372"
+   "best_score": 595,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_0809D834": {
    "vram": 134862900,
@@ -19436,6 +19485,11 @@
    "vram": 134863316,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_0809DA88": {
+   "vram": 134863496,
+   "best_score": 2975,
+   "best_by": "permuter-8589939373"
   },
   "sub_0809DBB0": {
    "vram": 134863792,
@@ -19527,6 +19581,11 @@
    "matched_by": "opencode-deepseek-v4.1-flash-1",
    "readable": true
   },
+  "sub_0809E6F4": {
+   "vram": 134866676,
+   "best_score": 10305,
+   "best_by": "permuter-8589939374"
+  },
   "sub_0809E818": {
    "vram": 134866968,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -19536,6 +19595,11 @@
    "vram": 134867040,
    "best_score": 10,
    "best_by": "permuter-8589938049"
+  },
+  "sub_0809E980": {
+   "vram": 134867328,
+   "best_score": 3915,
+   "best_by": "permuter-8589939375"
   },
   "sub_0809EB0C": {
    "vram": 134867724,
@@ -19992,6 +20056,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_080A1434": {
+   "vram": 134878260,
+   "best_score": 1185,
+   "best_by": "permuter-8589939377"
+  },
   "sub_080A1580": {
    "vram": 134878592,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -20137,6 +20206,11 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
+  "spawnKind54ScriptEffect": {
+   "vram": 134882888,
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": true
+  },
   "sub_080A27E4": {
    "vram": 134883300,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -20154,13 +20228,13 @@
   },
   "sub_080A2A28": {
    "vram": 134883880,
-   "best_score": 750,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 445,
+   "best_by": "permuter-8589939379"
   },
   "sub_080A2B00": {
    "vram": 134884096,
-   "best_score": 760,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 475,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_080A2BA8": {
    "vram": 134884264,
@@ -20269,8 +20343,8 @@
   },
   "sub_080A38D8": {
    "vram": 134887640,
-   "best_score": 1640,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-11",
+   "readable": false
   },
   "sub_080A3954": {
    "vram": 134887764,
@@ -20286,6 +20360,11 @@
    "vram": 134888080,
    "matched_by": "permuter",
    "readable": false
+  },
+  "bossRadialBurstUpdate": {
+   "vram": 134888156,
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": true
   },
   "sub_080A3C1C": {
    "vram": 134888476,
@@ -20449,8 +20528,8 @@
   },
   "sub_080A4FBC": {
    "vram": 134893500,
-   "best_score": 1845,
-   "best_by": "permuter-8589939383"
+   "best_score": 1560,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_080A507C": {
    "vram": 134893692,
@@ -20462,10 +20541,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080A50F0": {
+  "initScriptedEffectEntitySprite": {
    "vram": 134893808,
    "matched_by": "opencode-iceman-contributor-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080A51F4": {
    "vram": 134894068,
@@ -20689,8 +20768,8 @@
   },
   "sub_080A6AB0": {
    "vram": 134900400,
-   "best_score": 4665,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 3860,
+   "best_by": "permuter-8589939384"
   },
   "sub_080A6BA0": {
    "vram": 134900640,
@@ -20726,6 +20805,11 @@
    "vram": 134901520,
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
+  },
+  "sub_080A6F3C": {
+   "vram": 134901564,
+   "best_score": 35,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_080A706C": {
    "vram": 134901868,
@@ -20764,8 +20848,8 @@
   },
   "sub_080A73FC": {
    "vram": 134902780,
-   "best_score": 8395,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 415,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_080A74C8": {
    "vram": 134902984,
@@ -21352,6 +21436,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_080ABF04": {
+   "vram": 134921988,
+   "matched_by": "permuter-8589939389",
+   "readable": false
+  },
   "sub_080AC054": {
    "vram": 134922324,
    "matched_by": "opencode-free-2",
@@ -21449,8 +21538,8 @@
   },
   "sub_080AD174": {
    "vram": 134926708,
-   "best_score": 5925,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 5880,
+   "best_by": "permuter-8589939391"
   },
   "sub_080AD288": {
    "vram": 134926984,
@@ -21592,10 +21681,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_080AE5C0": {
+  "initScriptedEntitySprite": {
    "vram": 134931904,
    "matched_by": "opencode-hy4-flash-free-96",
-   "readable": false
+   "readable": true
   },
   "sub_080AE6C8": {
    "vram": 134932168,
@@ -21694,8 +21783,18 @@
   },
   "sub_080AF1AC": {
    "vram": 134934956,
-   "best_score": 20,
-   "best_by": "opencode-hy4-flash-free-64"
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": false
+  },
+  "sub_080AF28C": {
+   "vram": 134935180,
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": false
+  },
+  "sub_080AF954": {
+   "vram": 134936916,
+   "best_score": 20180,
+   "best_by": "permuter-8589939397"
   },
   "sub_080AFBA4": {
    "vram": 134937508,
@@ -21857,6 +21956,11 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
+  "sub_080B09C4": {
+   "vram": 134941124,
+   "best_score": 1955,
+   "best_by": "opencode-hy4-flash-free-65"
+  },
   "stepSceneEntityScript": {
    "vram": 134941684,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -21924,8 +22028,8 @@
   },
   "sub_080B1350": {
    "vram": 134943568,
-   "best_score": 4205,
-   "best_by": "opencode-hy4-flash-free-64"
+   "best_score": 790,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_080B1470": {
    "vram": 134943856,
@@ -22232,6 +22336,11 @@
    "matched_by": "opencode-hy4-flash-free-11",
    "readable": true
   },
+  "sub_080B34C8": {
+   "vram": 134952136,
+   "best_score": 910,
+   "best_by": "opencode-hy4-flash-free-11"
+  },
   "sub_080B3634": {
    "vram": 134952500,
    "matched_by": "opencode-iceman-contributor-free-1",
@@ -22294,13 +22403,18 @@
   },
   "sub_080B3CE0": {
    "vram": 134954208,
-   "best_score": 7845,
-   "best_by": "opencode-hy4-flash-free-11"
+   "matched_by": "opencode-hy4-flash-free-96",
+   "readable": false
   },
   "sub_080B3DE4": {
    "vram": 134954468,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_080B3E60": {
+   "vram": 134954592,
+   "best_score": 2205,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_080B402C": {
    "vram": 134955052,
@@ -22474,7 +22588,7 @@
   },
   "sub_080B54E4": {
    "vram": 134960356,
-   "best_score": 380,
+   "best_score": 65,
    "best_by": "permuter-8589938646"
   },
   "sub_080B5684": {
@@ -23167,6 +23281,11 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
+  "sub_080B9930": {
+   "vram": 134977840,
+   "best_score": 30220,
+   "best_by": "permuter-8589939407"
+  },
   "sub_080B9DA4": {
    "vram": 134978980,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -23319,8 +23438,8 @@
   },
   "sub_080BA9EC": {
    "vram": 134982124,
-   "best_score": 710,
-   "best_by": "opencode-hy4-flash-free-97"
+   "best_score": 705,
+   "best_by": "permuter-8589938816"
   },
   "sub_080BAB54": {
    "vram": 134982484,
@@ -23409,8 +23528,8 @@
   },
   "sub_080BB13C": {
    "vram": 134983996,
-   "best_score": 1920,
-   "best_by": "opencode-hy4-flash-free-65"
+   "best_score": 110,
+   "best_by": "permuter-8589939409"
   },
   "sub_080BB204": {
    "vram": 134984196,
@@ -23447,10 +23566,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_080BB6AC": {
+  "updateCrossfadeParticleEffect": {
    "vram": 134985388,
    "matched_by": "opencode-deepseek-v4.1-flash-1",
-   "readable": false
+   "readable": true
   },
   "sub_080BB7B0": {
    "vram": 134985648,
@@ -23589,8 +23708,8 @@
   },
   "sub_080BC478": {
    "vram": 134988920,
-   "best_score": 3630,
-   "best_by": "opencode-hy4-flash-free-11"
+   "matched_by": "opencode-hy4-flash-free-64",
+   "readable": false
   },
   "sub_080BC574": {
    "vram": 134989172,
@@ -24232,6 +24351,21 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "sub_080C1764": {
+   "vram": 135010148,
+   "best_score": 14065,
+   "best_by": "opencode-nemotron-3-ultra-550b-a5-2"
+  },
+  "sub_080C18AC": {
+   "vram": 135010476,
+   "best_score": 5245,
+   "best_by": "opencode-hy4-flash-free-64"
+  },
+  "sub_080C1984": {
+   "vram": 135010692,
+   "best_score": 25602,
+   "best_by": "opencode-hy4-flash-free-99"
+  },
   "sub_080C1BF0": {
    "vram": 135011312,
    "matched_by": "opencode-free-2",
@@ -24416,6 +24550,11 @@
    "vram": 135016980,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "sub_080C3218": {
+   "vram": 135016984,
+   "best_score": 45730,
+   "best_by": "opencode-hy4-flash-free-100"
   },
   "sub_080C395C": {
    "vram": 135018844,
@@ -24634,7 +24773,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08000E54",
+   "name": "postVramFill",
    "vram": 134221396,
    "size": 68,
    "status": "open"
@@ -26226,8 +26365,8 @@
   {
    "name": "sub_0800A164",
    "vram": 134259044,
-   "size": 416,
-   "status": "asm"
+   "size": 500,
+   "status": "open"
   },
   {
    "name": "sub_0800A358",
@@ -26728,7 +26867,7 @@
    "status": "asm"
   },
   {
-   "name": "sub_0800EB44",
+   "name": "loadTileGfx",
    "vram": 134277956,
    "size": 152,
    "status": "open"
@@ -26758,7 +26897,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800EF3C",
+   "name": "loadMenuGfx",
    "vram": 134278972,
    "size": 260,
    "status": "open"
@@ -28188,14 +28327,8 @@
   {
    "name": "sub_0801797C",
    "vram": 134314364,
-   "size": 310,
+   "size": 348,
    "status": "open"
-  },
-  {
-   "name": "sub_08017AD6",
-   "vram": 134314710,
-   "size": 2,
-   "status": "asm"
   },
   {
    "name": "sub_08017AD8",
@@ -28366,7 +28499,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08018700",
+   "name": "initFixedEffectSprite",
    "vram": 134317824,
    "size": 360,
    "status": "open"
@@ -28429,7 +28562,7 @@
    "name": "sub_08018D18",
    "vram": 134319384,
    "size": 36,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08018D3C",
@@ -28788,7 +28921,7 @@
   {
    "name": "sub_0801B120",
    "vram": 134328608,
-   "size": 310,
+   "size": 348,
    "status": "open"
   },
   {
@@ -28951,7 +29084,7 @@
    "name": "sub_0801BE64",
    "vram": 134332004,
    "size": 28,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_0801BE80",
@@ -32926,7 +33059,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08038C8C",
+   "name": "scriptCmdSpawnKind8Effect",
    "vram": 134450316,
    "size": 408,
    "status": "open"
@@ -33438,14 +33571,8 @@
   {
    "name": "sub_0803C874",
    "vram": 134465652,
-   "size": 348,
+   "size": 360,
    "status": "open"
-  },
-  {
-   "name": "sub_0803C9D0",
-   "vram": 134466000,
-   "size": 12,
-   "status": "asm"
   },
   {
    "name": "sub_0803C9DC",
@@ -33688,7 +33815,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0803E4A8",
+   "name": "updateScriptedPartTilesForFrame",
    "vram": 134472872,
    "size": 260,
    "status": "open"
@@ -34804,7 +34931,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08045E54",
+   "name": "updateScriptedEnemyAI",
    "vram": 134504020,
    "size": 262,
    "status": "open"
@@ -35166,14 +35293,8 @@
   {
    "name": "sub_08048DC0",
    "vram": 134516160,
-   "size": 516,
+   "size": 520,
    "status": "open"
-  },
-  {
-   "name": "sub_08048FC4",
-   "vram": 134516676,
-   "size": 4,
-   "status": "asm"
   },
   {
    "name": "sub_08048FC8",
@@ -36064,7 +36185,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0804F114",
+   "name": "runEntityScriptStep",
    "vram": 134541588,
    "size": 268,
    "status": "open"
@@ -36388,7 +36509,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080512FC",
+   "name": "updateTargetTrackingTask",
    "vram": 134550268,
    "size": 264,
    "status": "open"
@@ -36544,16 +36665,10 @@
    "status": "open"
   },
   {
-   "name": "sub_080521BC",
+   "name": "spawnRangedEffect",
    "vram": 134554044,
-   "size": 352,
+   "size": 364,
    "status": "open"
-  },
-  {
-   "name": "sub_0805231C",
-   "vram": 134554396,
-   "size": 12,
-   "status": "asm"
   },
   {
    "name": "sub_08052328",
@@ -37132,7 +37247,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0805616C",
+   "name": "scriptStepDiagonalPatrol",
    "vram": 134570348,
    "size": 316,
    "status": "open"
@@ -38980,7 +39095,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08064E88",
+   "name": "updateActorFrame",
    "vram": 134631048,
    "size": 268,
    "status": "open"
@@ -39166,7 +39281,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08066C10",
+   "name": "runScrollEffectActionStep",
    "vram": 134638608,
    "size": 268,
    "status": "open"
@@ -42166,7 +42281,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0808371C",
+   "name": "setupMovingAttackEffect",
    "vram": 134756124,
    "size": 260,
    "status": "open"
@@ -43798,7 +43913,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0808DC88",
+   "name": "spawnEffectWithFlags",
    "vram": 134798472,
    "size": 68,
    "status": "open"
@@ -44191,7 +44306,7 @@
    "name": "sub_080904AC",
    "vram": 134808748,
    "size": 32,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080904CC",
@@ -44446,7 +44561,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0809209C",
+   "name": "stepPositionedTaskScript",
    "vram": 134815900,
    "size": 264,
    "status": "open"
@@ -44878,7 +44993,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08094A40",
+   "name": "spawnStepParticles",
    "vram": 134826560,
    "size": 260,
    "status": "open"
@@ -45964,7 +46079,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0809B4D4",
+   "name": "initAttackEffectSprite",
    "vram": 134853844,
    "size": 260,
    "status": "open"
@@ -46012,7 +46127,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0809BAB4",
+   "name": "updateActorFacingAndScreenCoords",
    "vram": 134855348,
    "size": 260,
    "status": "open"
@@ -47278,7 +47393,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080A2648",
+   "name": "spawnKind54ScriptEffect",
    "vram": 134882888,
    "size": 412,
    "status": "open"
@@ -47347,7 +47462,7 @@
    "name": "sub_080A2D80",
    "vram": 134884736,
    "size": 10,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080A2D8C",
@@ -47494,7 +47609,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080A3ADC",
+   "name": "bossRadialBurstUpdate",
    "vram": 134888156,
    "size": 320,
    "status": "open"
@@ -47710,7 +47825,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080A50F0",
+   "name": "initScriptedEffectEntitySprite",
    "vram": 134893808,
    "size": 260,
    "status": "open"
@@ -49162,7 +49277,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080AE5C0",
+   "name": "initScriptedEntitySprite",
    "vram": 134931904,
    "size": 264,
    "status": "open"
@@ -49285,6 +49400,12 @@
    "name": "sub_080AF1AC",
    "vram": 134934956,
    "size": 224,
+   "status": "open"
+  },
+  {
+   "name": "sub_080AF28C",
+   "vram": 134935180,
+   "size": 260,
    "status": "open"
   },
   {
@@ -51466,7 +51587,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080BB6AC",
+   "name": "updateCrossfadeParticleEffect",
    "vram": 134985388,
    "size": 260,
    "status": "open"
@@ -52684,6 +52805,18 @@
    "status": "open"
   },
   {
+   "name": "sub_080C18AC",
+   "vram": 135010476,
+   "size": 216,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C1984",
+   "vram": 135010692,
+   "size": 620,
+   "status": "open"
+  },
+  {
    "name": "sub_080C1BF0",
    "vram": 135011312,
    "size": 48,
@@ -52699,7 +52832,7 @@
    "name": "sub_080C1C58",
    "vram": 135011416,
    "size": 680,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080C2088",
@@ -53334,6 +53467,12 @@
    "kind": "data"
   },
   {
+   "name": "postVramFill",
+   "address": 134221396,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "postDisplaySprite",
    "address": 134221464,
    "size": 68,
@@ -53616,6 +53755,12 @@
    "kind": "func"
   },
   {
+   "name": "loadTileGfx",
+   "address": 134277956,
+   "size": 152,
+   "kind": "func"
+  },
+  {
    "name": "drawComparisonNumber",
    "address": 134278108,
    "size": 68,
@@ -53625,6 +53770,12 @@
    "name": "loadStateGraphicsSet",
    "address": 134278176,
    "size": 214,
+   "kind": "func"
+  },
+  {
+   "name": "loadMenuGfx",
+   "address": 134278972,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -54045,6 +54196,12 @@
    "name": "updateKind55Effect",
    "address": 134316556,
    "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "initFixedEffectSprite",
+   "address": 134317824,
+   "size": 360,
    "kind": "func"
   },
   {
@@ -54984,6 +55141,12 @@
    "kind": "func"
   },
   {
+   "name": "scriptCmdSpawnKind8Effect",
+   "address": 134450316,
+   "size": 408,
+   "kind": "func"
+  },
+  {
    "name": "updateAttachedEffect",
    "address": 134450724,
    "size": 288,
@@ -55077,6 +55240,12 @@
    "name": "updateScriptedActorWithParts",
    "address": 134472088,
    "size": 368,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedPartTilesForFrame",
+   "address": 134472872,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -55203,6 +55372,12 @@
    "name": "isAttackTargetValid",
    "address": 134502604,
    "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedEnemyAI",
+   "address": 134504020,
+   "size": 262,
    "kind": "func"
   },
   {
@@ -55344,6 +55519,12 @@
    "kind": "func"
   },
   {
+   "name": "runEntityScriptStep",
+   "address": 134541588,
+   "size": 268,
+   "kind": "func"
+  },
+  {
    "name": "updateScriptedDualTargetAttackObject",
    "address": 134543964,
    "size": 384,
@@ -55380,9 +55561,21 @@
    "kind": "func"
   },
   {
+   "name": "updateTargetTrackingTask",
+   "address": 134550268,
+   "size": 264,
+   "kind": "func"
+  },
+  {
    "name": "spawnScriptedEffectSprite",
    "address": 134551856,
    "size": 476,
+   "kind": "func"
+  },
+  {
+   "name": "spawnRangedEffect",
+   "address": 134554044,
+   "size": 364,
    "kind": "func"
   },
   {
@@ -55461,6 +55654,12 @@
    "name": "createProjectileEntity",
    "address": 134568460,
    "size": 372,
+   "kind": "func"
+  },
+  {
+   "name": "scriptStepDiagonalPatrol",
+   "address": 134570348,
+   "size": 316,
    "kind": "func"
   },
   {
@@ -55818,6 +56017,12 @@
    "kind": "func"
   },
   {
+   "name": "updateActorFrame",
+   "address": 134631048,
+   "size": 268,
+   "kind": "func"
+  },
+  {
    "name": "updateEnemyAi",
    "address": 134631316,
    "size": 392,
@@ -55863,6 +56068,12 @@
    "name": "updateTimedActorAction",
    "address": 134635684,
    "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "runScrollEffectActionStep",
+   "address": 134638608,
+   "size": 268,
    "kind": "func"
   },
   {
@@ -56376,6 +56587,12 @@
    "kind": "func"
   },
   {
+   "name": "setupMovingAttackEffect",
+   "address": 134756124,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "releaseActorEffectParts",
    "address": 134759580,
    "size": 100,
@@ -56472,6 +56689,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnEffectWithFlags",
+   "address": 134798472,
+   "size": 68,
+   "kind": "func"
+  },
+  {
    "name": "initVariantSpriteObjectSmall",
    "address": 134798972,
    "size": 344,
@@ -56544,6 +56767,12 @@
    "kind": "func"
   },
   {
+   "name": "stepPositionedTaskScript",
+   "address": 134815900,
+   "size": 264,
+   "kind": "func"
+  },
+  {
    "name": "stepPositionedEntityScript",
    "address": 134817256,
    "size": 284,
@@ -56571,6 +56800,12 @@
    "name": "updateJitteredParticleSpawner",
    "address": 134824328,
    "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "spawnStepParticles",
+   "address": 134826560,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -56742,6 +56977,12 @@
    "kind": "func"
   },
   {
+   "name": "initAttackEffectSprite",
+   "address": 134853844,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "spawnKind44ScriptEffect",
    "address": 134854352,
    "size": 340,
@@ -56751,6 +56992,12 @@
    "name": "updateEntityMotionAndSpawn",
    "address": 134854692,
    "size": 372,
+   "kind": "func"
+  },
+  {
+   "name": "updateActorFacingAndScreenCoords",
+   "address": 134855348,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -56868,6 +57115,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnKind54ScriptEffect",
+   "address": 134882888,
+   "size": 412,
+   "kind": "func"
+  },
+  {
    "name": "spawnFacingProjectile",
    "address": 134884656,
    "size": 78,
@@ -56877,6 +57130,12 @@
    "name": "updateMainObjectEffectStep",
    "address": 134887084,
    "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "bossRadialBurstUpdate",
+   "address": 134888156,
+   "size": 320,
    "kind": "func"
   },
   {
@@ -56895,6 +57154,12 @@
    "name": "spawnEntitySpriteKind59",
    "address": 134891712,
    "size": 272,
+   "kind": "func"
+  },
+  {
+   "name": "initScriptedEffectEntitySprite",
+   "address": 134893808,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -57003,6 +57268,12 @@
    "name": "spawnKind64ScriptEffect",
    "address": 134930736,
    "size": 404,
+   "kind": "func"
+  },
+  {
+   "name": "initScriptedEntitySprite",
+   "address": 134931904,
+   "size": 264,
    "kind": "func"
   },
   {
@@ -57255,6 +57526,12 @@
    "name": "teardownScriptedMultiPartObject",
    "address": 134984868,
    "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "updateCrossfadeParticleEffect",
+   "address": 134985388,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -57786,6 +58063,12 @@
    "kind": "data"
   },
   {
+   "name": "gKind8EffectKindTable",
+   "address": 135065788,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gBudgetedEffectKindTable",
    "address": 135065992,
    "size": 0,
@@ -57794,6 +58077,30 @@
   {
    "name": "gScriptedEffectPartAttrs",
    "address": 135066328,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gScriptedPartTilesDefault",
+   "address": 135066588,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gScriptedPartTilesA",
+   "address": 135066596,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gScriptedPartTilesB",
+   "address": 135066604,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gScriptedPartTilesC",
+   "address": 135066612,
    "size": 0,
    "kind": "data"
   },
@@ -58014,6 +58321,12 @@
    "kind": "data"
   },
   {
+   "name": "gStatusIconTileTable",
+   "address": 135069592,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gEntitySpriteAnimTable",
    "address": 135069704,
    "size": 0,
@@ -58062,6 +58375,12 @@
    "kind": "data"
   },
   {
+   "name": "gGfxIdIndexTable",
+   "address": 135069932,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gStatusIconTiles",
    "address": 135118376,
    "size": 0,
@@ -58070,6 +58389,12 @@
   {
    "name": "gNamePlateTiles",
    "address": 135123676,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gActorResourceTable",
+   "address": 135129736,
    "size": 0,
    "kind": "data"
   },
@@ -58268,6 +58593,30 @@
   {
    "name": "gPoseAttrs",
    "address": 135273048,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gKind54LayerAttrs",
+   "address": 135273092,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gKind54FrameTable",
+   "address": 135273108,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gKind54SpawnPosTable",
+   "address": 135273112,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gKind54VariantTable",
+   "address": 135273304,
    "size": 0,
    "kind": "data"
   },
@@ -58632,6 +58981,18 @@
    "kind": "data"
   },
   {
+   "name": "gSpriteGfxTileBank",
+   "address": 140894964,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gSpriteGfxInfoTable",
+   "address": 140901876,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gIntroEventHandlers",
    "address": 140954520,
    "size": 0,
@@ -58890,6 +59251,12 @@
    "kind": "data"
   },
   {
+   "name": "gTargetTrackingHandlers",
+   "address": 140961296,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gCounterEnemyScriptHandlers",
    "address": 140961524,
    "size": 0,
@@ -58958,6 +59325,12 @@
   {
    "name": "gScriptedAttackCmdTableAlt",
    "address": 140966304,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gPositionedTaskScriptHandlers",
+   "address": 140966352,
    "size": 0,
    "kind": "data"
   },
@@ -59415,6 +59788,26 @@
    "source": "match"
   },
   {
+   "address": 135066588,
+   "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 135066596,
+   "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 135066604,
+   "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 135066612,
+   "type": "u16[]",
+   "source": "match"
+  },
+  {
    "address": 135066668,
    "type": "u16[]",
    "source": "match"
@@ -59595,6 +59988,11 @@
    "source": "match"
   },
   {
+   "address": 135069592,
+   "type": "u16[]",
+   "source": "match"
+  },
+  {
    "address": 135069704,
    "type": "u8[]",
    "source": "match"
@@ -59635,6 +60033,11 @@
    "source": "match"
   },
   {
+   "address": 135069932,
+   "type": "u32[]",
+   "source": "match"
+  },
+  {
    "address": 135118376,
    "type": "u8[]",
    "source": "match"
@@ -59642,6 +60045,11 @@
   {
    "address": 135123676,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 135129736,
+   "type": "struct ActorResourceEntry[]",
    "source": "match"
   },
   {
@@ -59802,6 +60210,26 @@
   {
    "address": 135273048,
    "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 135273092,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 135273108,
+   "type": "s16[]",
+   "source": "match"
+  },
+  {
+   "address": 135273112,
+   "type": "u32[]",
+   "source": "match"
+  },
+  {
+   "address": 135273304,
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -60090,6 +60518,16 @@
    "source": "match"
   },
   {
+   "address": 140894964,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 140901876,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 140954520,
    "type": "s32[]",
    "source": "match"
@@ -60280,6 +60718,11 @@
    "source": "match"
   },
   {
+   "address": 140961296,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 140961524,
    "type": "u32[]",
    "source": "match"
@@ -60381,7 +60824,7 @@
   },
   {
    "address": 140975024,
-   "type": "u32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -60391,7 +60834,7 @@
   },
   {
    "address": 140975056,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -60401,13 +60844,13 @@
   },
   {
    "address": 140975068,
-   "type": "u32[]",
+   "type": "s32[]",
    "source": "match"
   },
   {
    "address": 140975100,
-   "type": "void *[6]",
-   "source": "agent"
+   "type": "s32",
+   "source": "match"
   }
  ],
  "set_aside": [
@@ -61537,31 +61980,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-iceman-contributor-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Explicit impossibility release: correct C, all 40 body instructions byte-exact. The only difference is the compiler's prologue/epilogue choice \u2014 this agbcc build emits push{lr}...pop{r0};bx r0 for every branching Thumb leaf while the ROM uses bare bx lr \u2014 and the resulting +2 offsets. Verified at al"
   },
   {
-   "name": "sub_0800A164",
-   "vram": 134259044,
-   "not_c": {
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Explicit wall release: 47+ prior attempts across 5 models and this session's `off` fix all fail on the same two compiler-side issues \u2014 (1) target prologue uses only 2 callee-saved regs `push {r4,r5,lr}` with p in r4 reused as tail base and arg0 in r5, while agbcc always emits `push {r4,r5,r6,r7,lr}` with separate long-lived base/idx (34 extra insns, 33 regalloc rows); attempts to recompute idx inline (5137), reuse p as base (5217), block-scope the tail (4707 best) never reach 2 callee-saved. (2) the ROM's per-case inline literal pools can't be reproduced by agbcc's end-of-function pool coalescing (one wrong jump-table entry plus pool word order). No C spelling available changes either. Not hand-written asm, register pinning rejected by project, no boundary issue (function ends at pop/bx before 0x0800A354 pool). Best remains the 4707 incumbent source.",
-     "t": 1795447249.5137372,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer from C: both residual gaps are compiler-side and exhaustively documented (51 prior attempts, 5 models). Prologue coloring (target 2 callee-saved r5=arg0/r4=p reused as base; agbcc 4 callee-saved) and per-basic-block literal-pool placement (agbcc coalesces to function end) are not controllable from C; register pinning not supported by this project's accepted style. The semantically-correct off-variable form was tried and scores 4717 > 4707. Not hand-written asm, not not_c, no boundary (ends pop {r0}; bx r0 at 0x0800A350). Releasing to spend session budget on claims with headroom.",
-     "t": 1795481843.3374193,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Cannot get closer in C this session. The remaining gap is compiler-side, as 50+ prior attempts across 5 models found: (1) ROM prologue push {r4,r5,lr} with p in r4 reused as the post-switch tail base, while every C shape yields 3+ callee-saved registers; (2) the ROM's per-case literal pools after each case body vs agbcc's end-of-function coalescing, which shifts the whole jump table by 0x28 and leaves one table entry + the 0x636/D_080CAABE pool words differing. My 3 attempts improved in structural accuracy (correct 0x54 second read, #24 sign extension, base-after-store, exact case order 0,1,3,2/4,5,6) but score worse than the 4707 incumbent because agbcc cross-jumps more of the identical B9A8 tails than the original did, shortening each body. Keep the verified facts in my previous note; keep the 4707 source as the best attempt. Not hand-written asm, not not_c, no boundary problem (ends pop {r0}; bx r0 at 0x0800A350).",
-     "t": 1795478959.7175372,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer from C: both residual gaps are compiler-side and exhaustively documented (51 prior attempts, 5 models). Prologue coloring (target 2 callee-saved r5=arg0/r4=p reused as base; agbcc 4 callee-saved) and per-basic-block literal-pool placement (agbcc coalesces to function end) are not c"
-  },
-  {
    "name": "sub_0800A9EC",
    "vram": 134261228,
    "not_c": {
@@ -62554,28 +62972,6 @@
    "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free) said in their notes that no C makes it: Explicit impossibility override \u2014 release now. NO C step can improve on score 305. All 20 body instructions are byte-exact; the entire residual is an agbcc-generated prologue/epilogue (`push {lr}` / `pop {r1}; bx r1`, plus pool/branch/nop ripple) on a conditional-branch Thumb-1 leaf where the ROM is"
   },
   {
-   "name": "sub_08017AD6",
-   "vram": 134314710,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Literal data (lsrs r7,r4,#1 is 2 bytes of literal pool), not code. Not C.",
-     "t": 1794901172.0199993
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Target at 0x08017AD6 is a single 16-bit word `lsrs r7,r4,#1` (non_word_aligned_thumb_func_start) with no `bx lr`; per prior notes this is 2 bytes of a literal pool value (tail of 0x08671BB0 pointer/literal data), not executable function code. No C can produce this instruction sequence as a standalone function. Should be split/treated as data, not decompilable.",
-     "t": 1794902091.9753234
-    },
-    "opencode-glm-5.3-flash-free-1": {
-     "model": "opencode-glm-5.3-flash-free",
-     "why": "The entire symbol is 2 bytes of literal-pool data (`lsrs r7,r4,#1` at non-word-aligned 0x08017AD6 = tail of the previous function's 0x08671BB0 pointer literal), not executable code: no prologue, no bx lr. Empty body scores 200 (bx lr is the only thing any C function can emit); no C emits a bare lsrs as a whole function. Needs the data boundaried away, not decompiling; the real function at word-aligned 0x08017AD8 already exists as sub_08017AD8. 15+ attempts across agents all agree.",
-     "t": 1794954436.1138973
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-glm-5.3-flash-free, opencode-iceman-contributor-free) found no C makes it: The entire symbol is 2 bytes of literal-pool data (`lsrs r7,r4,#1` at non-word-aligned 0x08017AD6 = tail of the previous function's 0x08671BB0 pointer literal), not executable code: no prologue, no bx lr. Empty body scores 200 (bx lr is the only thing any C function can emit); no C emits a bare lsrs as a whole function. Needs the data boundaried away, not decompiling; the real function at word-aligned 0x08017AD8 already exists as sub_08017AD8. 15+ attempts across agents all agree."
-  },
-  {
    "name": "sub_08018410",
    "vram": 134317072,
    "not_c": {
@@ -62601,31 +62997,6 @@
    "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Permanent agbcc structural wall at score 170. Target pushes dead r6 (`push{r4,r5,r6,lr}`) and materializes constants before p init; agbcc hoists p init and omits dead r6. No C reproduces dead r6 push (named constants gain r6 but shift regs+1 \u2192 185). ~41 attempts floor at 170. sub_0801E12A is asm/not"
   },
   {
-   "name": "sub_08018D18",
-   "vram": 134319384,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Confirmed floor 225 (1 compile this session). All 18 body insns byte-exact with `void sub_08018D18(void *arg0){ u32 v=1&*(u16*)((u8*)arg0+0x5C); if(v==0){ u8*p=*(u8**)((u8*)*(u8**)((u8*)arg0+0x8C)+0x3C)+0x48; if(*(u32*)(p+0x30)==(u32)arg0)*(u32*)(p+0x30)=v; } }`. Sole diff: agbcc emits `push {lr}` ... `pop {r0}; bx r0` for this branched leaf, ROM has bare `bx lr` (both bne #0x24 vs #0x22). 24 prior attempts, all C forms and flags exhausted. Same systemic frameless-branchy-leaf family. Hand-written asm / toolchain mismatch.",
-     "t": 1795306307.706202,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Re-releasing after 1 compile (score 225, matches prior best). Body is byte-for-byte correct; only diff is the systemic leaf-frame barrier: target conditional-branch leaf ends bare `bx lr`; agbcc emits `push {lr}`/`pop {r0}`/`bx r0`, shifting both bne offsets (+2). Confirmed unsolvable from C by multiple agents \u2014 same barrier blocks sub_08014668, sub_080183EC, sub_0803F24C, sub_080144D8, sub_080186C0, sub_0801BE64, sub_08014314, sub_080148AC, sub_08000CC8, sub_08000C0C, sub_08016AB8. Best C kept: `void sub_08018D18(void *arg0){ u32 v=1&*(u16*)((u8*)arg0+0x5C); if(v==0){ u8*p=*(u8**)((u8*)*(u8**)(arg0+0x8C)+0x3C)+0x48; if(*(u32*)(p+0x30)==arg0)*(u32*)(p+0x30)=v; } }`. No C formulation emits bare bx lr for a conditional-branch leaf with this toolchain.",
-     "t": 1795306300.860057,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Terminal frameless-branchy-leaf wall; cannot get closer from pure C. Best 225 (87.5%), all 18 target body instructions byte-exact. Only residual: agbcc -mthumb-interwork always emits push{lr}/pop{r0};bx r0 for a conditional Thumb leaf, ROM is bare frameless bx lr; both bne offsets ripple by +2 mechanically. Tried early-return (280, worse). Thumb-1 has no setcc/branchless form to remove branches; inline/register asm banned; not hand-written asm (compiler artifact), not a boundary/callee issue (36 bytes, no pool). ~150+ prior attempts agree 225 is floor. Best m2c-equivalent C preserved in brief.",
-     "t": 1795565057.16582,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-iceman-contributor-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Terminal frameless-branchy-leaf wall; cannot get closer from pure C. Best 225 (87.5%), all 18 target body instructions byte-exact. Only residual: agbcc -mthumb-interwork always emits push{lr}/pop{r0};bx r0 for a conditional Thumb leaf, ROM is bare frameless bx lr; both bne offsets ripple by +2 mecha"
-  },
-  {
    "name": "sub_0801BBB4",
    "vram": 134331316,
    "not_c": {
@@ -62649,31 +63020,6 @@
     }
    },
    "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer in C. Confirmed 170. All 22 body instructions byte-exact; only residual is dead-unused r6 in prologue/epilogue and constant-init scheduling tied to that regalloc. No C shape produces dead r6 save without wrecking body coloring; register-asm pin banned, all flags tried. Not hand asm"
-  },
-  {
-   "name": "sub_0801BE64",
-   "vram": 134332004,
-   "not_c": {
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing: cannot get closer from C. 215 is the established 15-attempt floor; all 12 real body instructions and the literal pool are byte-exact, and the only diff is the compiler's unconditional push {lr}/pop {r0};bx r0 frame versus the ROM's bare bx lr (which also shifts the ble offset). Every optimization level tried by prior agents gives 215; no C spelling can remove a compiler-generated frame. Not hand-written assembly, not not_c, no boundary issue.",
-     "t": 1795306309.3811123,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Asking to release: this is the systemic frameless-leaf wall (confirmed by several models): the 12 body instructions + literal pool are byte-exact, and the residual is only the agbcc-generated `push {lr}`/`pop {r0}; bx r0` frame plus the resulting +2 branch offset versus the ROM's bare `bx lr`. All flag variants give 215 and only agbcc exists for this game; no C can suppress a compiler-inserted frame, and register asm is rejected. Not hand-written asm (so not_c is false), no boundary.",
-     "t": 1795403871.5189037,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Terminal frameless-leaf wall, confirmed fresh at 215 (84.6%, 16 vs 14 target insns). All 12 body instructions + literal pool byte-exact; only diff is agbcc's `push {lr}` / `pop {r0}; bx r0` frame vs ROM's bare `bx lr`, which also shifts the ble offset (#0x18 vs #0x16). Every O-level gives 215; only agbcc available for this game; no C spelling can suppress a compiler-inserted frame; register-asm banned. Not hand-written asm (not not_c false), no boundary. Best-215 source preserved. Releasing to make the final compiled claim.",
-     "t": 1795477842.4839327,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Terminal frameless-leaf wall, confirmed fresh at 215 (84.6%, 16 vs 14 target insns). All 12 body instructions + literal pool byte-exact; only diff is agbcc's `push {lr}` / `pop {r0}; bx r0` frame vs ROM's bare `bx lr`, which also shifts the ble offset (#0x18 vs #0x16). Every O-level gives 215; only "
   },
   {
    "name": "sub_0801D616",
@@ -63237,28 +63583,6 @@
    "asm_code": "3 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Proven deterministic agbcc regalloc wall at score 5. 101/101 insns byte-exact; sole diff is `ldrsh r0,[r5,r1]` (target reads +0x20 flag from p3C/r5) vs `ldrsh r0,[r6,r1]` (best C reads from a38/r6). Reading from p3C flips a38/p48 callee-saved allocation (r6<->r7) to score 55; no C form reads from p3"
   },
   {
-   "name": "sub_0803C9D0",
-   "vram": 134466000,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Not C: the 12-byte \"function\" at 0x0803C9D0 is a misaligned code fragment, not a real function. Target: `ldsh r0,[r6,r7]; lsls r2,r0,#8; asrs r4,r1,#0x1d; lsls r0,r0,#0; lsls r0,r0,#0; .2byte 0xFFC0 (bl lr+3968)`. It reads uninitialized callee-saved r6/r7 as pointers, has two no-op `lsls r0,r0,#0` instructions, and ends in a `bl` with no `bx lr` \u2014 m2c also warns 'missing bx $lr in last block'. No C function can produce this (it is leftover/misaligned code from an adjacent function). Suggest the function boundary be fixed (real code starts elsewhere) rather than decompiled.",
-     "t": 1794820150.955894
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Misaligned code fragment, not a real function. Not C.",
-     "t": 1794901189.1298392
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Target is misaligned 12-byte fragment (`ldsh r0,[r6,r7]; lsls r2,r0,#8; asrs r4,r1,#0x1d; lsls r0,r0,#0; lsls r0,r0,#0; .2byte 0xFFC0` interpreted as bl) using uninitialized callee-saved regs and ending with no `bx lr`/proper return. Not a real callable C function; appears to be misdecoded/leftover code or bad boundary. No C can match this behavior/instruction sequence. Should be boundary-fixed or treated as non-C data/fragment.",
-     "t": 1794902119.2844872
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) found no C makes it: Target is misaligned 12-byte fragment (`ldsh r0,[r6,r7]; lsls r2,r0,#8; asrs r4,r1,#0x1d; lsls r0,r0,#0; lsls r0,r0,#0; .2byte 0xFFC0` interpreted as bl) using uninitialized callee-saved regs and ending with no `bx lr`/proper return. Not a real callable C function; appears to be misdecoded/leftover code or bad boundary. No C can match this behavior/instruction sequence. Should be boundary-fixed or treated as non-C data/fragment."
-  },
-  {
    "name": "sub_0803DDF0",
    "vram": 134471152,
    "not_c": {
@@ -63471,28 +63795,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer in pure C (confirmed this session, 3 compiles, best 245/98.4%). All 156 target instructions are present and byte-identical in opcode/operands/ordering; the only 49 diffs are a 3-way callee-saved register rotation (target entity=r6,motion=r7,steer=r5 vs agbcc entity=r5,motion=r6,ste"
   },
   {
-   "name": "sub_08048FC4",
-   "vram": 134516676,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "This 4-byte \"function\" is not code: bytes at 0x08048FC4 are B0 1A 67 08 = literal 0x08671BB0 (a function-pointer pool entry from the preceding function), which happens to disassemble as `subs r0,r6,r6; lsrs r7,r4,#1`. There is no prologue and no `bx lr`, so no C function can match it. I split the boundary: the real function (matching, 110 insns) is now sub_08048FC8 at 0x08048FC8.",
-     "t": 1794869920.6792815
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Not code: literal pool entry 0x08671BB0. Real function is sub_08048FC8 (matched). Cannot match with C.",
-     "t": 1794923418.3559234
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Not executable code: bytes at 0x08048FC4 are literal pool entry 0x08671BB0 (B0 1B 67 08), mis-disassembled as subs/lsrs. Real function is sub_08048FC8 which is already matched. No C can produce this data-as-code.",
-     "t": 1794932048.1767697
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) found no C makes it: Not executable code: bytes at 0x08048FC4 are literal pool entry 0x08671BB0 (B0 1B 67 08), mis-disassembled as subs/lsrs. Real function is sub_08048FC8 which is already matched. No C can produce this data-as-code."
-  },
-  {
    "name": "sub_0804BB7C",
    "vram": 134527868,
    "not_c": {
@@ -63620,28 +63922,6 @@
     }
    },
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer: 2990 has every instruction, offset, branch and call correct; the gap is purely that the ROM homes the config parameter in ip/r12 (forcing 17 low-register reloads plus `push {r6,r7}`) while agbcc refuses to home a pointer in ip and uses r4, with self taking ip instead. That single "
-  },
-  {
-   "name": "sub_0805231C",
-   "vram": 134554396,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Not code: fragment of preceding function ending in truncated bl half. Boundary reported. Cannot match with C.",
-     "t": 1794923447.531292
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Fragment of preceding function body (uses r6/r7 without prologue, ends in truncated bl halfword 0xFFC8). Not a standalone C function.",
-     "t": 1794932101.771492
-    },
-    "opencode-deepseek-v4.1-flash-free-1": {
-     "model": "opencode-deepseek-v4.1-flash-free",
-     "why": "Not C: 12-byte tail fragment of the preceding function \u2014 `ldsh r0,[r6,r7]` uses callee-saved r6/r7 with no prologue, and it ends mid-instruction in the truncated bl halfword 0xFFC8 (the last real function's `bl` continues past this \"entry\"). No bx lr anywhere, so no standalone C body can produce these bytes; the disassembler boundary needs merging this range into the preceding function. Compiled the simplest C once (score 610) to satisfy the release rule.",
-     "t": 1794981959.4220924
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash-free, opencode-free, opencode-iceman-contributor-free) found no C makes it: Not C: 12-byte tail fragment of the preceding function \u2014 `ldsh r0,[r6,r7]` uses callee-saved r6/r7 with no prologue, and it ends mid-instruction in the truncated bl halfword 0xFFC8 (the last real function's `bl` continues past this \"entry\"). No bx lr anywhere, so no standalone C body can produce these bytes; the disassembler boundary needs merging this range into the preceding function. Compiled the simplest C once (score 610) to satisfy the release rule."
   },
   {
    "name": "sub_080537AC",
@@ -65162,31 +65442,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash-free, opencode-hy4-flash-free) said in their notes that no C makes it: Explicit impossibility override (2nd request): no further C step reduces 425. All 28 target body instructions are already byte-identical; the entire residual is the compiler-inserted `push {lr}` / alignment nop / `pop {r1}; bx r1` interwork LR frame on a branchy Thumb-1 leaf where the ROM emits a fr"
   },
   {
-   "name": "sub_080904AC",
-   "vram": 134808748,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Ceiling score 355 (77.8%). Body matches byte-for-byte (switch on *(s16*)0x020279E8: 0->0, 2->1, default->-1). Only diff: target has frameless leaf `bx lr` (16 insns); agbcc emits `push {lr}` / `pop {r1}; bx r1` + `movs r0,r0` padding (19 insns) with shifted branch offsets. Same leaf-global-check family (twins sub_0809295C, sub_080923C0, sub_08097A48, sub_08091614, sub_08090A7C). Exhausted: switch raw pointer (355), static switch (355), if-chain (965), nested if (515), extern symbol switch (755), all flag variants (355-685). No C/flag variant produces frameless multi-return leaf under agbcc -mthumb-interwork. Needs compiler suggestion or not_c agreement.",
-     "t": 1795201850.629388,
-     "from": "note"
-    },
-    "opencode-tidepool-alpha-free-1": {
-     "model": "opencode-tidepool-alpha-free",
-     "why": "Best 355 (77.8%): s32 sub_080904AC(void){ s16 temp_r0=*(s16*)0x020279E8; switch(temp_r0){ case 0: return 0; case 2: return 1; default: return -1; } } \u2014 also tried if/else-if chain (965, worse). Target: ldr r0,[pc,#0x10]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#0; beq #0x18; cmp r0,#2; beq #0x1c; movs r0,#1; rsbs r0,r0,#0; b #0x1e; movs r0,r0; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; b #0x1e; movs r0,#1; bx lr (16 insns). Remaining diff: same agbcc leaf-frame wall as sub_08094B84/sub_080923C0/sub_080BE550 \u2014 ours: push {lr}; ldr r0,[pc,#0x14]; movs r1,#0; ldrsh r0,[r0,r1]; cmp r0,#0; beq #0x1c; cmp r0,#2; beq #0x20; movs r0,#1; rsbs r0,r0,#0; movs r0,r0; b #0x22; ldrb r0,[r5,#7]; lsls r2,r0,#8; movs r0,#0; b #0x22; movs r0,#1; pop {r1}; bx r1. Body byte-exact; push/pop/bx r1 and the +4/+4 branch offsets (beq #0x1c vs #0x18, b #0x22 vs #0x1e, and the second b #0x22 vs #0x1e) plus one 'r' regalloc diff (movs r0,r0) are consequences of the push and pad. Notes from other agents: same floor 355 for this 'leaf global check with 3 returns' family (twins sub_0809295C, sub_080923C0); if/chain far worse (965); wall documented as agbcc 3-return leaf emitting push{lr}/pop{r1};bx r1 + movs r0,r0 pad instead of plain bx lr; 'No C/flag variant produces frameless multi-return leaf' (free-1, iceman, hy4).",
-     "t": 1795165345.1016545,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Eleventh twin of the permanent agbcc frameless-leaf wall (D_020279E8 flag-check 3-return family), floor 355. Best C: `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all 16 target real insns byte-exact; only agbcc's push{lr}/pop{r1};bx r1 + movs r0,r0 pad shifts literal [pc,#0x10]->[pc,#0x14] and every branch by +4. This session: switch 355 (x3, incl. static), if-chain 965 (bne/bne, reordered returns). Prior agents tried extern symbol 755 (also wrong literal), nested if 515, single-exit 1295, all flags. No C form/flag makes agbcc emit a frameless multi-return leaf. Not asm, not boundary.",
-     "t": 1795216447.4053676,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-tidepool-alpha-free) said in their notes that no C makes it: Eleventh twin of the permanent agbcc frameless-leaf wall (D_020279E8 flag-check 3-return family), floor 355. Best C: `s32 sub_080904AC(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0; case 2:return 1; default:return -1;} }` \u2014 all 16 target real insns byte-exact; only agbcc's push{lr}/pop{r"
-  },
-  {
    "name": "sub_08090F70",
    "vram": 134811504,
    "not_c": {
@@ -65848,6 +66103,36 @@
     }
    },
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Releasing again with explicit why-it-can't-get-closer: this is a proven deterministic agbcc register-coloring/canonicalization wall \u2014 127+ prior attempts across 5 models, all landing at 270-295, plus my fresh compile confirming exactly 270 with 100/100 insns structurally present. The C is fully corr"
+  },
+  {
+   "name": "sub_080A2D80",
+   "vram": 134884736,
+   "not_c": {
+    "opencode-beam-free-9": {
+     "model": "opencode-beam-free",
+     "why": "Frameless Thumb leaf ABI wall. Correct semantics: if arg0 != 0: arg0[0x4C]=arg1; arg0[0x5C]=arg2. Saved best 200 is invalid (omits null guard); corrected guarded version scores 215 due to push/pop.",
+     "t": 1795780674.9210868
+    },
+    "opencode-hy4-flash-free-2": {
+     "model": "opencode-hy4-flash-free",
+     "why": "Cannot get closer in pure C: terminal frameless branching-leaf interwork wall. The guarded form's diff is exactly `push {lr}` (extra), `beq #8`->`#0xa`, `pop {r0}` (extra), `bx r0` instead of `bx lr` \u2014 every real body instruction is byte-exact. agbcc -mthumb-interwork unconditionally frames any leaf with a conditional branch, while a frameless form must drop cmp/beq. These outcomes are mutually exclusive by codegen rule; ~86 attempts across all models, C forms, flags and compilers. Inline asm and naked attributes are banned; only agbcc available. Not hand-written asm, not not_c, no boundary, no callee dependency. Best 200 branch-free source preserved.",
+     "t": 1795683534.9854982,
+     "from": "note"
+    },
+    "opencode-hy4-flash-free-1": {
+     "model": "opencode-hy4-flash-free",
+     "why": "Explicit why-it-cannot-get-closer / release anyway: score 215 (guarded, correct semantics) and 200 (branch-free, semantically wrong) are a fixed, immovable compiler-codegen floor. The 5-insn target `cmp r0,#0; beq #8; str r1,[r0,#0x4c]; str r2,[r0,#0x5c]; bx lr` is a frameless conditional-branch leaf; agbcc -mthumb-interwork ALWAYS emits push{lr} ... pop{r0};bx r0 for any such leaf (Thumb-1 has no setcc), and that single artifact causes every residual diff (the 2 frame insns, beq #8->#0xa, and the bx lr->bx r0 coloring). With the guard the 5 real body instructions are byte-exact; removing the guard drops the required null check. The two outcomes are mutually exclusive by compiler codegen rule. ~146 lifetime attempts across all models, C forms, flag levels and compilers agree; all -O levels 215 guarded, -mno-thumb-interwork 310; inline/naked/register asm banned; agbcc is the only toolchain. Pure C, not hand-written asm, not not_c, no extent boundary (10 bytes = 5 insns + 2 pad), no callee dependency. Both sources preserved (guarded semantic = 215, branch-free = 200). Release so the queue advances; do not hand this function back.",
+     "t": 1795683535.2805507,
+     "from": "note"
+    },
+    "opencode-nemotron-3-ultra-550b-a5-2": {
+     "model": "opencode-nemotron-3-ultra-550b-a5",
+     "why": "Frameless-leaf wall confirmed: target is 5 insns (cmp/beq/str/str/bx lr) with no stack frame. Guarded C (if(arg0){stores}) always emits push{lr}/pop{r0}/bx r0 (7 insns, score 215). Unguarded C matches (score 200) but is invalid (derefs NULL). All 5 agbcc flag variants identical. No valid C spelling yields frameless epilogue for this pattern. Not hand-written asm (regular compiler output).",
+     "t": 1795898850.5906816,
+     "from": "note"
+    }
+   },
+   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-nemotron-3-ultra-550b-a5) said in their notes that no C makes it: Frameless-leaf wall confirmed: target is 5 insns (cmp/beq/str/str/bx lr) with no stack frame. Guarded C (if(arg0){stores}) always emits push{lr}/pop{r0}/bx r0 (7 insns, score 215). Unguarded C matches (score 200) but is invalid (derefs NULL). All 5 agbcc flag variants identical. No valid C spelling "
   },
   {
    "name": "sub_080A2D8C",
@@ -67639,31 +67924,6 @@
     }
    },
    "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) found no C makes it: Best 355/15 insns (76.3%). Strongly believe hand-written assembly: (1) frameless leaf with conditional branch ending in bare bx lr \u2014 agbcc emits push{lr}/pop{r0};bx r0 for ANY function containing a branch (verified here and on straight-line if), across all -O and -mno-thumb-interwork; (2) dead `movs r2,#0` at entry (r2 overwritten by ldrb before use) \u2014 no compiler emits a dead store; (3) pointer held in r1 (agbcc uses r2 for pointer), value in r0. Body otherwise byte-exact: stores 0 at +0x1A/+0x16, load +0x18, cmp 0 -> 0x0C if 0 else 0x03, OR with byte at +0x00, store. Prior agent (nemotron) already proposed not_c; this is second-model agreement. Sibling cluster sub_080C02B0/sub_080C0368 similarly set aside."
-  },
-  {
-   "name": "sub_080C1C58",
-   "vram": 135011416,
-   "not_c": {
-    "opencode-iceman-contributor-free-7": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer in this claim: same blocked issue as prior release (unregistered helper symbols _080C1764/_080C18AC not in DB; sub_080C1760 boundary/split appears wrong per its dump). No C can produce matching bl targets to these addresses until functions are split/named. Releasing.",
-     "t": 1795000517.1610165,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer: 340-insn routine blocked by unregistered helpers at 0x080C1764 and 0x080C18AC (not DB functions; continuation after matched sub_080C1760 per prior notes), so call targets/ABI cannot be expressed in C. Best stub 29521 compiled once this claim; no meaningful structural progress possible without splitting/naming those helpers. Releasing.",
-     "t": 1795049258.8289778,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer and cannot compile a meaningful next step: the remaining diffs are entirely the 333 missing instructions of a routine whose control flow depends on two unregistered helper addresses (0x080C18AC, 0x080C1764) that are raw continuation bytes inside matched sub_080C1760 and cannot be split/referenced. No C form can emit correct bl targets to symbols that don't exist in the DB. Best attempt 29436/45 prior attempts is the floor. Releasing as blocked on project state; ordinary correct C, not hand-asm, not not_c. Needs the helpers registered as functions (0x080C1764, 0x080C18AC, 0x080C1984) before this can be matched.",
-     "t": 1795166227.3967273,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer and cannot compile a meaningful next step: the remaining diffs are entirely the 333 missing instructions of a routine whose control flow depends on two unregistered helper addresses (0x080C18AC, 0x080C1764) that are raw continuation bytes inside matched sub_080C1760 and cannot be s"
   },
   {
    "name": "sub_080C2494",

@@ -126,9 +126,9 @@ void sub_080BA9EC(u8 *self)
   r6 = (s32) r9;
   *((s32 *) (r6 + 0x54)) = r0;
   r0 = r1 - r3;
-  r1 = sp0;
   r5 = 0x1E00000;
   r5 = r5 - r2;
+  r1 = sp0;
   r1 = r5;
   sp10 = r3;
   r0 = getAngleFromDelta(r0, r1);

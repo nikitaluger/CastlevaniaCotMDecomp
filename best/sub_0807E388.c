@@ -32,10 +32,13 @@ void sub_080C31E0(u32, u32);
 
 void sub_0807E388(void *arg0)
 {
+    u8 *__base_gCameraState;
     u8 *s, *p4, *p8, *p5, *v38, *g, *tbl, *r6;
     s32 timer, x, y, d, diff, accel, speed, v, decel;
     u32 *score;
     void *other;
+    void *other_w1;
+    void *other_w2;
 
     s = (u8 *)arg0;
     p4 = *(u8 **)(s + 0x6C);
@@ -46,13 +49,13 @@ void sub_0807E388(void *arg0)
     if (applyAreaEffectBehavior(s, v38, p5) != 0) return;
 
     timer = ++*(s32 *)(p5 + 0x10);
-    tbl = (u8 *)D_080E50D4 + ((timer >> 7) & 0xf) * 8;
     x = *(s32 *)((u8 *)&gMainWorkspace + 0x1728);
-    if (gMainWorkspace.f1738 & 0x10)
-        x -= *(s32 *)tbl;
+    tbl = (u8 *)D_080E50D4 + ((timer >> 7) & 0xf) * 8;
+    __base_gCameraState = (void *) *(s32 *)tbl; if (gMainWorkspace.f1738 & 0x10)
+        x -= (u32) __base_gCameraState;
     else
         x += *(s32 *)tbl;
-    y = *(s32 *)((u8 *)&gMainWorkspace + 0x172C) + *(s32 *)(tbl + 4);
+    y = *(s32 *)(tbl + 4) + *(s32 *)((u8 *)&gMainWorkspace + 0x172C);
     turnHeadingToward(p5, x, y, p5 + 0x40);
 
     d = *(s32 *)p5 - x;
@@ -61,17 +64,17 @@ void sub_0807E388(void *arg0)
     speed = accel << 5;
     diff = *(s32 *)(p5 + 4) - y;
     decel = 0;
-    if (diff < 0) {
-        if (speed >= d - diff) decel = 1;
-    } else {
+    if (diff >= 0) {
         if (speed >= d + diff) decel = 1;
-    }
-    if (decel) {
-        accel -= 0x4000;
-        if (accel > 0x3FFF) accel = 0x4000;
     } else {
+        if (speed >= d - diff) decel = 1;
+    }
+    if (!(decel)) {
         accel += 0x1000;
         if (accel > 0x80000) accel = 0x80000;
+    } else {
+        accel -= 0x4000;
+        if (accel > 0x3FFF) accel = 0x4000;
     }
     *(s32 *)(p5 + 0x40) = accel;
     setDirectionVector(p5, *(u8 *)(p5 + 0x44));
@@ -86,30 +89,57 @@ void sub_0807E388(void *arg0)
     if (gMainWorkspace.f24 != 0) {
         if (gMainWorkspace.f2A & *(u16 *)(g + 0x3BC)) {
             r6 = p5 + 0x1C;
-            if (*(u32 *)(p5 + 0x54) != 0) { timer = *(u32 *)(p5 + 0x54) - 1; goto dec; }
+            if (*(u32 *)(p5 + 0x54) != 0) { timer = *(u32 *)(p5 + 0x54) - 1; *(u32 *)(p5 + 0x54) = timer;
+            if (timer == 0x18) {
+                other = spawnEntity(*(u32 *)(s + 0x28), 0x5D, 0x0A, 0x12);
+                if (other != 0) {
+                    u8 *o = (u8 *)other;
+                    s32 a1;
+                    score = (u32 *)(g + 0x2CC);
+                    *(u32 *)(o + 0x7C) = *(u32 *)p5;
+                    *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
+                    a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
+                    *score -= *(u32 *)(D_080E47E8 + 4 + a1);
+                }
+            }
+            goto skip; }
             startEffectTimer(r6, 0, D_084E80D8);
             *(u32 *)(p5 + 0x54) = 0x20;
         } else {
             r6 = p5 + 0x1C;
         }
     } else {
-        if (!(*(u16 *)(gCameraState + 0x146E) & *(u16 *)(g + 0x3BC))) {
+        u8 *__base_gCameraState_a1;
+        __base_gCameraState_a1 = gCameraState;
+        if (!(*(u16 *)(__base_gCameraState_a1 + 0x146E) & *(u16 *)(g + 0x3BC))) {
             r6 = p5 + 0x1C;
         } else {
             r6 = p5 + 0x1C;
-            if (*(u32 *)(p5 + 0x54) != 0) { timer = *(u32 *)(p5 + 0x54) - 1; goto dec; }
+            if (*(u32 *)(p5 + 0x54) != 0) { timer = *(u32 *)(p5 + 0x54) - 1; *(u32 *)(p5 + 0x54) = timer;
+            if (timer == 0x18) {
+                other_w1 = spawnEntity(*(u32 *)(s + 0x28), 0x5D, 0x0A, 0x12);
+                if (other_w1 != 0) {
+                    u8 *o = (u8 *)other_w1;
+                    s32 a1;
+                    score = (u32 *)(g + 0x2CC);
+                    *(u32 *)(o + 0x7C) = *(u32 *)p5;
+                    *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
+                    a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
+                    *score -= *(u32 *)(D_080E47E8 + 4 + a1);
+                }
+            }
+            goto skip; }
             startEffectTimer(r6, 0, D_084E80D8);
             *(u32 *)(p5 + 0x54) = 0x20;
         }
     }
     if (*(u32 *)(p5 + 0x54) == 0) goto skip;
     timer = *(u32 *)(p5 + 0x54) - 1;
-dec:
     *(u32 *)(p5 + 0x54) = timer;
     if (timer == 0x18) {
-        other = spawnEntity(*(u32 *)(s + 0x28), 0x5D, 0x0A, 0x12);
-        if (other != 0) {
-            u8 *o = (u8 *)other;
+        other_w2 = spawnEntity(*(u32 *)(s + 0x28), 0x5D, 0x0A, 0x12);
+        if (other_w2 != 0) {
+            u8 *o = (u8 *)other_w2;
             s32 a1;
             score = (u32 *)(g + 0x2CC);
             *(u32 *)(o + 0x7C) = *(u32 *)p5;

@@ -2,7 +2,7 @@ extern void *createChildObject(s32, s32);
 extern void loadStateGraphicsSet(s32);
 extern void sub_0800ECF8(void);
 extern void sub_0800EDAC(s32);
-extern void sub_0800EF3C(s32);
+extern void loadMenuGfx(s32);
 extern void sub_0800F040(void);
 extern void sub_0800F104(void);
 extern void sub_0800F1D8(u8, s32);
@@ -54,7 +54,7 @@ void sub_0800D4BC(s32 arg0)
     sub_0800F1D8(gMenuState[0x6A], 1);
     sub_0800F3C8(gMenuState[0x69], 0);
     sub_0800F040();
-    sub_0800EF3C(0xFF);
+    loadMenuGfx(0xFF);
 
     gCameraState[0xA3 << 5] = zero;
     gCameraState[0x1464] = 0x60;

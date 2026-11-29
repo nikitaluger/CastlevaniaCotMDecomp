@@ -55,8 +55,8 @@ struct S_02025FF0
 };
 extern struct S_02025FF0 gMainWorkspace;
 extern u8 gCameraState[];
-extern u32 D_080D00EC[];                    /* parameter index table */
-extern u8 D_0865FDF4[];                     /* animation entry table */
+extern u32 gGfxIdIndexTable[];                    /* parameter index table */
+extern u8 gSpriteGfxInfoTable[];                     /* animation entry table */
 extern u8 D_080D00A8[];
 extern s32 gMainObjTimerCallbacks[];
 extern void *allocSpriteObject(void);            /* create the sprite object */
@@ -136,9 +136,9 @@ void createEntityFromSpawnParams(struct InitObj *obj)
   ent->f34 = 0x258;
   paramOffset = 0xA;
   {
-    u32 *paramIndices = D_080D00EC;
+    u32 *paramIndices = gGfxIdIndexTable;
     u16 paramIndex = params->f8;
-    u8 *animEntry = D_0865FDF4 + (((u32) (*((u16 *) (&paramIndices[paramIndex])))) << 3);
+    u8 *animEntry = gSpriteGfxInfoTable + (((u32) (*((u16 *) (&paramIndices[paramIndex])))) << 3);
     *((u32 *) (((u8 *) sprite) + 0x24)) = (u32) ((void *) D_080D00A8);
     *((u16 *) (((u8 *) sprite) + 0x28)) = zero;
     *((u16 *) sprite) = (*((u16 *) sprite)) | (((*((u16 *) (animEntry + 4))) & 0xF000) + (((s32) (*((s16 *) (((u8 *) params) + paramOffset)))) << (byteScale = 2)));

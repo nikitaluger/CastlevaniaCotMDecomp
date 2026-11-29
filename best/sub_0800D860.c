@@ -26,7 +26,7 @@ extern void *gPoseScriptCallbacks;
 
 void playSound(s32);
 void sub_0800EDAC(s32);
-void sub_0800EF3C(s32);
+void loadMenuGfx(s32);
 void sub_0800F124(u32);
 void sub_0800F1D8(u32, u32);
 void sub_0800F3C8(u32, u32);
@@ -39,7 +39,6 @@ void sub_0800D860(u8 *a)
 {
     void **__base_gPoseScriptCallbacks;
     void **__base_gMainObjTimerCallbacks;
-    u32 *tbl;
     struct St *g;
     s8 *p6A;
     s32 idx;
@@ -54,7 +53,7 @@ void sub_0800D860(u8 *a)
     u32 t;
     u16 temp;
     
-    tbl = gGameStatus;
+    
     g = &gMenuState;
     p6A = &g->c6A;
     idx = *p6A;
@@ -63,7 +62,7 @@ void sub_0800D860(u8 *a)
     v = 0x300;
     if (r_1_ == v) goto D9A4;
     if (r_1_ != 0) {
-        copyBytes(g, (u8 *)&tbl[0xB1], 0x48);
+        copyBytes(g, (u8 *)&gGameStatus[0xB1], 0x48);
         sub_0806D930(g);
     }
     temp = gCameraState.c1470;
@@ -96,7 +95,7 @@ void sub_0800D860(u8 *a)
         sub_0800EDAC(0);
         i = *p6A;
         t_arm = ((s8)g->c6B[i]) + (i << 5);
-        sub_0800EF3C(*(u8 *)((u8 *)g + 0x73 + t_arm));
+        loadMenuGfx(*(u8 *)((u8 *)g + 0x73 + t_arm));
         return;
     }
 D9A4:
@@ -106,7 +105,7 @@ D9A4:
         s32 saved;
         saved = (s8)*q;
         r_arm = 0xC0 & gCameraState.c1470;
-        if (r_arm != 0xC0) {
+        do { if (r_arm != 0xC0) {
             r_arm = 0x40 & gCameraState.c1470;
             if (r_arm != 0) {
                 if ((s8)*q > 1) *q = *q - 2;
@@ -130,7 +129,7 @@ D9A4:
         if (saved != (s8)*q) {
             playSound(0x139);
             sub_0800EDAC(0);
-            sub_0800EF3C(g->c73[(s8)*q + idx * 32]);
+            loadMenuGfx(g->c73[(s8)*q + idx * 32]);
         }
         {
             u8 *rp = &g->c6F[idx];
@@ -155,7 +154,7 @@ D9A4:
                 sub_0800F1D8((u8)g->c6A, g->c69);
                 sub_0800F3C8(g->c69, 0);
             }
-        }
+        } } while (0);
     }
     v = gCameraState.c146C;
     r_3 = 2;
@@ -171,14 +170,14 @@ D9A4:
         if (obj != 0) sub_080C31E0(obj, *(void **)((u8 *)obj + 0x24));
         *pp = NULL;
         sub_0800EDAC(1);
-        sub_0800EF3C(0xFF);
+        loadMenuGfx(0xFF);
         {
             u8 *d;
             d = a + ((s16)*(u16 *)(a + 0x22) << 1);
             d[0x19] = 0;
         }
         __base_gPoseScriptCallbacks = &gPoseScriptCallbacks;
-        sub_080C31E4(a + 0x18, a + 0x22, *(void **)__base_gPoseScriptCallbacks);
+        do { sub_080C31E4(a + 0x18, a + 0x22, *(void **)__base_gPoseScriptCallbacks); } while (0);
         return;
     }
     t = 1;

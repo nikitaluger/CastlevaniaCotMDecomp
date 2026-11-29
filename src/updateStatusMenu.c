@@ -10,7 +10,7 @@ extern u32 gMainObjTimerCallbacks;
 void playSound(u32);                       /* play sound */
 void sub_0800F1D8(u32, u32);               /* draw the category's item list */
 void sub_0800F3C8(u32, u32);               /* set up the status-screen background */
-void sub_0800EF3C(u32);                    /* load the selected item's graphics */
+void loadMenuGfx(u32);                    /* load the selected item's graphics */
 void sub_0800EDAC(u32);                    /* redraw the stat values */
 void sub_0806D930(void *);                 /* recompute the panel's stat values */
 void *createChildObject(void *, u32);           /* allocate and link a child object */
@@ -109,7 +109,7 @@ void updateStatusMenu(u8 *entity)
       s32 category = (s8) gMenuState[MENU_CATEGORY];
       s32 itemOffset = (s8) (*((u8 *) ((gMenuState + MENU_ITEM_INDEX_BASE) + category)));
       itemOffset += category * 32;
-      sub_0800EF3C(*((u8 *) ((gMenuState + MENU_ICON_TABLE) + itemOffset)));
+      loadMenuGfx(*((u8 *) ((gMenuState + MENU_ICON_TABLE) + itemOffset)));
     }
     entity[((*((s16 *) (entity + 0x22))) * 2) + 0x19] = (u8) cancelMask;
     {

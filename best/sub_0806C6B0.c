@@ -1,7 +1,7 @@
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u32 gTilemapPages[];
-extern u16 D_020232FE;
+extern s16 D_020232FE;
 extern u8 D_080E4764[];
 extern u8 D_080E47E8[];
 extern u32 D_0866EB64[];
@@ -161,7 +161,7 @@ set1:
   *((u32 *)(h + 0x1750)) = d[1] + (u32)(inline_fn23(ph) << 16);
   j = *((u32 *)(h + 0x1718));
   *((u32 *)((h + 0x1518) + (j * 4))) = d[0];
-  *((u32 *)((h + 0x1618) + (j * 4))) = d[1];
   *((u32 *)(h + 0x1718)) = 1;
+  *((u32 *)((h + 0x1618) + (j * 4))) = d[1];
   *((u32 *)(h + 0x1718)) = (j + (*((u32 *)(h + 0x1718)))) & 0x3F;
 }

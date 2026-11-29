@@ -18,6 +18,7 @@ void sub_080933B0(u8 *a)
   u8 *work;
   u8 *stateTail;
   u8 *obj;
+  u8 *p18;
   s16 *params;
   s16 *params_1;
   u32 idx;
@@ -106,14 +107,13 @@ void sub_080933B0(u8 *a)
   slot = *((s16 *) (a + 0x22));
   *((u8 *) ((a + 0x19) + (slot * 2))) = 0;
   callbacks = &gMainObjTimerCallbacks;
-  {
-    u8 *stepStream = a + 0x18;
-    __repair_slot_1 = a + 0x22;
-    _call_via_r2((s32) stepStream, (s32) __repair_slot_1, *callbacks);
-  }
+  p18 = a;
+  p18 += 0x18;
+  __repair_slot_1 = a + 0x22;
+  _call_via_r2((s32) p18, (s32) __repair_slot_1, *callbacks);
   __repair_slot_1 = *((s16 *) (a + 0x22));
   *((u8 *) ((a + 0x19) + (__repair_slot_1 * 2))) += 1;
   slot = *((s16 *) (a + 0x22));
-  command = *((u8 *) ((a + 0x18) + (slot * 2)));
+  command = *((u8 *) ((u32) p18 + (u32) (slot * 2)));
   _call_via_r1((s32) a, *((u32 *) ((*((u32 *) (a + 0x14))) + (command * 4))));
 }

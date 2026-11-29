@@ -17,6 +17,7 @@ void sub_0808F0C0(u8 *entity)
 {
     u8 *source;
     u8 *sprite;
+    u8 *sprite_entry;
     u8 *work;
     u8 *stateTail;
     u8 *motion;
@@ -25,7 +26,9 @@ void sub_0808F0C0(u8 *entity)
     s16 *params_1;
     s32 check;
     u32 checkVal;
-    s32 slot;
+    s32 slot_1;
+    s32 slot_2;
+    s32 slot_3;
     u8 command;
     s32 *callbacks;
     s32 zero1;
@@ -41,28 +44,31 @@ void sub_0808F0C0(u8 *entity)
     u32 yoff;
     u32 xAdj;
     u32 yAdj;
+    s32 *__base_gMainObjTimerCallbacks;
+
+    __base_gMainObjTimerCallbacks = &gMainObjTimerCallbacks;
 
     source = *(u8 **)(entity + 0xAC);
-    sprite = allocSpriteObject();
-    if (sprite == 0)
+    sprite_entry = allocSpriteObject();
+    if (sprite_entry == 0)
         goto fail;
-    *(u32 *)(entity + 0x38) = (u32)sprite;
+    *(u32 *)(entity + 0x38) = (u32)sprite_entry;
     allocWorkSlot(entity, 0, 0x44, 0);
     work = *(u8 **)(entity + 0x3C);
     if (work == 0)
         goto fail;
     *(u32 *)(work + 0x24) = *(u32 *)(entity + 0x24);
     *(u32 *)(entity + 0x24) = (u32)sub_0808F590;
-    params_1 = *(s16 **)(source + 4);
+    params_1 = *(s16 **)((*(u8 **)(entity + 0xAC)) + 4);
     *(u32 *)(work + 8) = (u32)((s32)params_1[0] << 16);
     *(u32 *)(work + 0xC) = (u32)((s32)params_1[1] << 16);
     ws = gMainWorkspace;
     off1 = 0x18C2;
     {
-        u16 flags = *(u16 *)sprite | *(u16 *)(ws + off1);
+        u16 flags = *(u16 *)sprite_entry | *(u16 *)(ws + off1);
         zero1 = 0;
-        zero2 = 0;
-        zero1 += zero2;
+        do { zero2 = 0;
+        zero1 += zero2; } while (0);
         *(u16 *)sprite = flags;
     }
     *(u32 *)(sprite + 0x1C) = 0x0800000C;
@@ -135,13 +141,13 @@ main:
     }
     *(u32 *)(entity + 0x9C) = (u32)sub_0808F5BC;
     *(u16 *)(entity + 2) |= 0x1000;
-    slot = *(s16 *)(entity + 0x22);
-    *(u8 *)(entity + 0x19 + slot * 2) = (u8)zero1;
-    callbacks = &gMainObjTimerCallbacks;
+    slot_1 = *(s16 *)(entity + 0x22);
+    *(u8 *)(entity + 0x19 + slot_1 * 2) = (u8)zero1;
+    callbacks = __base_gMainObjTimerCallbacks;
     _call_via_r2((s32)(entity + 0x18), (s32)(entity + 0x22), *callbacks);
-    slot = *(s16 *)(entity + 0x22);
-    *(u8 *)(entity + 0x19 + slot * 2) += 1;
-    slot = *(s16 *)(entity + 0x22);
-    command = *(u8 *)(entity + 0x18 + slot * 2);
+    slot_2 = *(s16 *)(entity + 0x22);
+    *(u8 *)(entity + 0x19 + slot_2 * 2) += 1;
+    slot_3 = *(s16 *)(entity + 0x22);
+    command = *(u8 *)(entity + 0x18 + slot_3 * 2);
     _call_via_r1((s32)entity, *(u32 *)(*(u32 *)(entity + 0x14) + command * 4));
 }

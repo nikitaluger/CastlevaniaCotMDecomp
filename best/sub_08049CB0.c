@@ -42,9 +42,7 @@ void sub_08049CB0(u8 *arg0)
         return;
     }
     {
-        s32 camY = gMainWorkspace.f1750;
-        s32 y = *(s32 *)(work + 0xc);
-        if (camY > y - 0x280000 && camY < y + 0x100000)
+        if (gMainWorkspace.f1750 > *(s32 *)(work + 0xc) - 0x280000 && gMainWorkspace.f1750 < *(s32 *)(work + 0xc) + 0x100000)
             flagY = 1;
     }
     if (sprite[1] & 0x10) {

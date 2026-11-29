@@ -127,6 +127,10 @@ extern void *sub_080015E0(s32 mask, s32 object);
  * entries selected by the current script opcode byte. */
 #define ENEMY_AI_BEHAVIOR_TABLE 0x0866E164
 
+/* Thumb handler table dispatched by updateScriptedEnemyAI: the script opcode
+ * byte at self+0x18+2*stepIndex selects an entry (opcode * 4). */
+#define SCRIPTED_AI_HANDLER_TABLE 0x0866E2B8
+
 /* Script/timer data tables and graphics image id used by the main-object effect spawner. */
 #define MAIN_OBJ_EFFECT_SCRIPT_TABLE 0x084D99AC
 #define MAIN_OBJ_EFFECT_TIMER_DATA   0x084D9A24
@@ -3372,3 +3376,22 @@ extern u16 gTimedHitboxEnd[];
 #define CHILD_KIND64_ATTR_FLAG          0x400
 #define CHILD_KIND64_ANIM_TABLE_STRIDE  0xC
 #define CHILD_KIND64_READY_FLAG         0x1000
+
+/* runEntityScriptStep: checkActorViewBounds returns 1 when the actor has been
+ * struck/killed; a per-step byte of 5 selects the special scripted call. */
+#define ENTITY_VIEW_CONTACT         1
+#define ENTITY_SCRIPT_SPECIAL_STEP  5
+
+/* Render part of the scripted multi-part actor. Each part carries a kind byte
+ * at +1 (cleared to 0 to disable the part for a pose) and four u16 tile/affine
+ * words at +0x06..+0x0C copied from a pose-specific tile table. The three parts
+ * live at work+0x28, work+0x4C and work+0x50. */
+struct ScriptedPartTileAttrs {
+    u8 pad0[1];
+    u8 kind;   /* 0x01: render-part kind, 0 disables the part */
+    u8 pad2[4];
+    u16 tile0; /* 0x06 */
+    u16 tile1; /* 0x08 */
+    u16 tile2; /* 0x0A */
+    u16 tile3; /* 0x0C */
+};

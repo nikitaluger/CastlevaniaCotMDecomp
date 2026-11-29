@@ -15,18 +15,18 @@ void sub_0803C874(u8 *actor)
     u8 *p;
 u8 *__repair_phase_p;
     s32 a;
+    s32 aa;
     s32 diff;
     s32 sum;
     s32 i;
-    u8 *node;
     u8 *flagPtr;
     s32 t;
     void *obj;
     s32 g;
-s32 __repair_phase_g;
+    s32 gv;
     s32 lo;
     s32 hi;
-    
+
 s32 __repair_phase_d;
     s32 r3;
     s32 x;
@@ -37,6 +37,7 @@ s32 __repair_phase_y;
     s32 choice;
 
     i = 0;
+    r3 = 0;
     do { ref = *(u8 **)(actor + 0xAC); } while (0);
     if (sub_08014090(0x2D) != 0)
         return;
@@ -55,12 +56,12 @@ s32 __repair_phase_y;
         return;
     }
 
-    do { do { do { do { node = *(u8 **)(actor + 0x30); } while (0); } while (0);
-    if (node != NULL) {
+    do { do { do { do { obj = *(void **)(actor + 0x30); } while (0); } while (0);
+    if (obj != NULL) {
         do {
             i++;
-            node = *(u8 **)(node + 0x2C);
-        } while (node != NULL);
+            obj = *(void **)((u8 *)obj + 0x2C);
+        } while (obj != NULL);
     }
     if (i > 2)
         return;
@@ -76,46 +77,47 @@ s32 __repair_phase_y;
     if (obj == NULL)
         return;
 
-    __repair_phase_g = D_02025FF0.field;
-    lo = __repair_phase_g - 0x680000; } while (0);
+    gv = D_02025FF0.field;
+    lo = gv - 0x680000; } while (0);
     if (lo < diff)
         lo = diff;
-    r3 = __repair_phase_g + 0x680000;
-    if (r3 > sum)
-    r3 = 0;
+    hi = gv + 0x680000;
+    if (hi > sum)
         hi = sum;
-    a = __repair_phase_g - lo;
-    if (a > 0x3FFFFF) {
-        __repair_phase_d = hi - __repair_phase_g;
-        if (__repair_phase_d > 0x3FFFFF) {
+    aa = gv - lo;
+    if (aa <= 0x3FFFFF) {
+        r3 = 1;
+    } else {
+        __repair_phase_d = hi - gv;
+        if (__repair_phase_d <= 0x3FFFFF) {
+            r3 = 1;
+            r3 = -r3;
+        }
+        if (r3 == 0) {
             r3 = (s32)(nextRandomWord() & 1);
             if (r3 == 0) {
                 r3 = 1;
                 r3 = -r3;
             }
-        } else {
-            r3 = 1;
         }
-    } else {
-        r3 = 1;
     }
 
     if (r3 != 1)
         goto path_b;
 
-    x = hi - __repair_phase_g - 0x400000;
+    x = hi - D_02025FF0.field - 0x400000;
     y = (s32)scaleByRandom((u32)x);
-    *(s32 *)((u8 *)obj + 0x4C) = y + __repair_phase_g + 0x400000;
+    *(s32 *)((u8 *)obj + 0x4C) = y + D_02025FF0.field + 0x400000;
     goto common;
 
 path_b:
-    __repair_phase_x = lo - 0x400000 + __repair_phase_g;
+    __repair_phase_x = -lo - 0x400000 + D_02025FF0.field;
     __repair_phase_y = (s32)scaleByRandom((u32)__repair_phase_x);
-    z = __repair_phase_g - __repair_phase_y - 0x400000;
+    z = D_02025FF0.field - __repair_phase_y - 0x400000;
     *(s32 *)((u8 *)obj + 0x4C) = z;
 
 common:
     __repair_phase_p = *(u8 **)(ref + 4);
-    z = (*(u16 *)(__repair_phase_p + 2)); choice = z | 7;
+    { u16 h = *(u16 *)(__repair_phase_p + 2); choice = h | 7; }
     *(s32 *)((u8 *)obj + 0x5C) = choice << 16;
 }

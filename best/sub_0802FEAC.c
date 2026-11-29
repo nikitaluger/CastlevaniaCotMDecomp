@@ -5,8 +5,6 @@ extern void *gMainObjTimerCallbacks;
 
 void sub_0802FEAC(u8 *arg0)
 {
-int __repair_literal;
-
     void *sprite = *(void **)(arg0 + 0x38);
     u8 *work = *(u8 **)(arg0 + 0x3C);
     u8 *status = work + 0x34;
@@ -52,9 +50,7 @@ int __repair_literal;
         *(u16 *)(objB + 0x5C) = 0;
     }
     q = *(s32 *)(work + 0xC);
-__repair_literal = 0;
-
-    if (q < __repair_literal)
+    if (q < 0)
         q += FIXED_TRUNC_BIAS;
     q >>= 16;
     q -= 0xC;
@@ -67,7 +63,7 @@ __repair_literal = 0;
         u8 zero = 0;
         void **cbp = &gMainObjTimerCallbacks;
         s16 step = *(s16 *)(arg0 + 0x22);
-        *(u8 *)(arg0 + step * 2 + 0x19) = 0;
+        *(u8 *)(arg0 + step * 2 + 0x19) = zero;
         _call_via_r2(arg0 + 0x18, arg0 + 0x22, *cbp);
     }
 }

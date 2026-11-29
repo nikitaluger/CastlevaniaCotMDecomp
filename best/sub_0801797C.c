@@ -38,7 +38,8 @@ void sub_0801797C(void *arg0) {
         u32 *t2_a1;
         
         *(s32 *)(v3C + 0x14) = (s32)0xFFFF6000;
-        do { t2_a1 = (void *) *(s32 *)(r5 + 0x0C); } while (0); r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
+        __repair_rows: { t2_a1 = (void *) *(s32 *)(r5 + 0x0C); }
+if (0) goto __repair_rows; r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
         if (*(s32 *)(v3C + 0x0C) <= r0_a1) {
             *(s32 *)(v3C + 0x0C) = r0_a1;
             *(s32 *)(v3C + 0x14) = 0;

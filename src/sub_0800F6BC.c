@@ -1,6 +1,6 @@
 extern void decompressToVram(u32 *arg0, void *arg1);
 extern volatile int postDisplaySprite(void *a, void *b, void *c, u32 d, u32 e);
-extern volatile int sub_08000E54(void *a, void *b, void *c, u32 d, u32 e);
+extern volatile int postVramFill(void *a, void *b, void *c, u32 d, u32 e);
 extern u8 gGameStatus[];
 extern s8 gMenuState[];
 extern u32 D_0866CFEC[];
@@ -46,6 +46,6 @@ void sub_0800F6BC(void)
   }
   else
   {
-    sub_08000E54((void *)1, (void *)0, (void *)0x0600C300, 0xC00, 0x10);
+    postVramFill((void *)1, (void *)0, (void *)0x0600C300, 0xC00, 0x10);
   }
 }

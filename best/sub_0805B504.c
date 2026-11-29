@@ -22,6 +22,7 @@ void sub_0805B504(void *arg0) {
     
     u8 *o;
     u8 *d1;
+    s32 *base1Ptr;
     s32 stored1;
     s32 base1;
     s32 r0;
@@ -32,12 +33,10 @@ void sub_0805B504(void *arg0) {
     s32 add;
     s32 r1;
     s32 limit;
-    u8 *g2;
     u8 *d2p;
-    u8 *r6p;
+    s32 *base2Ptr;
     u8 *r5;
     u8 *r7;
-    u8 *r6b;
     s32 stored2;
     s32 base2;
     s32 limit2;
@@ -64,16 +63,15 @@ void sub_0805B504(void *arg0) {
                 gw = (u8 *)0x02025FF0;
                 parent = *(u32 *)(gw + 0x1870);
                 t2b = *(u32 *)(((u8 *)0x080CFDEC) + (*((u8 *)arg0 + 0x40)) * 4);
-                r1p = spawnBudgetedEffect((s32)parent, (s32)t2b);
-                if (r1p != 0) {
-                    o = (u8 *)r1p;
+                o = (u8 *)spawnBudgetedEffect((s32)parent, (s32)t2b);
+                if (o != 0) {
                     d1 = (u8 *)0x02023108;
+                    base1Ptr = (s32 *)(gw + 0x174C);
 
                     stored1 = 0;
                     goto loop1_body;
                     loop1_header: 
-                        base1 = *(s32 *)(gw + 0x174C);
-                        if (stored1 <= base1 - 0x00300000) goto loop1_exit;
+                        if (stored1 <= *base1Ptr - 0x00300000) goto loop1_exit;
                     loop1_body: 
                         r0_1 = (s32)scaleByRandom(0x00C00000);
                         frame = *(gw + 0x18A8);
@@ -83,23 +81,19 @@ void sub_0805B504(void *arg0) {
                         r1 = r0 + 0x00188000;
                         *(s32 *)(o + 0x4c) = r1;
                         stored1 = r1;
-                        base1 = *(s32 *)(gw + 0x174C);
-                        limit = base1 + 0x00300000;
-                        if (stored1 < limit) goto loop1_header;
+                        if (stored1 < *base1Ptr + 0x00300000) goto loop1_header;
                     loop1_exit: ;
 
                     r5 = (u8 *)0x02025FF0;
                     d2p = (u8 *)0x0202310C;
-                    r6p = r5 + 0x1750;
-                    
+                    base2Ptr = (s32 *)(r5 + 0x1750);
+
                     r7 = d2p;
-                    r6b = r6p;
 
                     stored2 = 0;
                     goto loop2_body;
                     loop2_header: 
-                        base2 = *(s32 *)r6b;
-                        if (stored2 <= base2 - 0x00300000) goto loop2_exit;
+                        if (stored2 <= *base2Ptr - 0x00300000) goto loop2_exit;
                     loop2_body: 
                         r0_2 = (s32)scaleByRandom(0x00800000);
                         frame = *(r5 + 0x18A8);
@@ -109,9 +103,7 @@ void sub_0805B504(void *arg0) {
                         r1 = r0 + 0x00108000;
                         *(s32 *)(o + 0x5c) = r1;
                         stored2 = r1;
-                        base2 = *(s32 *)r6b;
-                        limit2 = base2 + 0x00300000;
-                        if (stored2 < limit2) goto loop2_header;
+                        if (stored2 < *base2Ptr + 0x00300000) goto loop2_header;
                     loop2_exit: ;
                 }
             }

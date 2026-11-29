@@ -81,9 +81,9 @@ void sub_08067B10(struct Arg0 *arg0)
     s32 lim;
     tbl = gCountdownAdjustmentTable;
     off = (*new_var2) * 0x58;
-    do { do { g4->f0C = (cur = g4->f0C + (*((s32 *) (tbl - (-off))))); } while (0); } while (0);
-    temp = off + 4;
-    lim = *((s32 *) (tbl + temp));
+    do { do { g4->f0C = (cur = g4->f0C + (*((s32 *) (off + tbl)))); } while (0); } while (0);
+    tbl += 4;
+    lim = *((s32 *) (off + tbl));
     if (cur > lim)
     {
       g4->f0C = lim;

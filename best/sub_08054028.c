@@ -110,7 +110,7 @@ void sub_08054028(struct ScriptThread *thread)
   spawned = thread->work;
   animState = ((u8 *) spawned) + 0x34;
   spawned->callback = thread->callback;
-  thread->callback = 0x080CFB1C;
+  thread->callback = 0x080547B1;
   refType = refHolder->ref->type;
   {
     s32 kind;

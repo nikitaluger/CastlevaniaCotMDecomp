@@ -6,8 +6,6 @@ extern void playSound(u16);
 extern void sub_080C31E4(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern s32 *gMainObjTimerCallbacks;
-extern s32 *gScriptStepCallbacks;
 
 void sub_080999D8(u8 *entity)
 {
@@ -17,6 +15,8 @@ void sub_080999D8(u8 *entity)
     u8 *state;
     s32 v;
     s32 r;
+    s32 r_1;
+    s32 r_2;
     s32 threshold;
     s32 slot;
 s32 __repair_phase_slot;
@@ -25,6 +25,8 @@ s32 __repair_phase_slot;
   u8 command_web;
     u32 zero;
     u8 temp;
+    s32 *pBD0;
+    s32 *pBB0;
 
     sprite = *(s32 *)(entity + 0x38);
     work = *(u8 **)(entity + 0x3C);
@@ -35,7 +37,7 @@ s32 __repair_phase_slot;
     setEffectBehavior(*(void **)(state + 8), 1);
     zero = 0;
     *(u8 *)(state + 0x1E) = 1;
-    *(u8 *)(work + 0x69) = zero;
+    *(u8 *)(work + 0x69) = 0;
     *(u16 *)(work + 4) |= 4;
 
     v = *(s32 *)(work + 8);
@@ -47,14 +49,14 @@ s32 __repair_phase_slot;
         }
     }
     *(u32 *)(work + 0x14) = 0xFFFD8000;
-    r = threshold - v;
-    if (r < 0) {
-        r = v - threshold;
+    r_1 = threshold - v;
+    if (r_1 < 0) {
+        r_1 = v - threshold;
     }
-    r = divideInt(r, 0x1C);
-    *(s32 *)(work + 0x10) = r;
+    r_2 = divideInt(r_1, 0x1C);
+    *(s32 *)(work + 0x10) = r_2;
     if (*(s32 *)(work + 8) > threshold) {
-        *(s32 *)(work + 0x10) = -r;
+        *(s32 *)(work + 0x10) = -r_2;
     }
     setSpriteFlipForDirection(sprite, *(s32 *)(work + 0x10));
 
@@ -69,10 +71,10 @@ do_low:
     {
         u8 *stepStream;
         slot = *(s16 *)(entity + 0x22);
-        temp = (u8)zero;
-        *(u8 *)(entity + 0x19 + slot * 2) = temp;
+        *(u8 *)(entity + 0x19 + slot * 2) = 0;
+        pBD0 = (s32 *)0x08671BD0;
         stepStream = entity + 0x18;
-        sub_080C31E8(stepStream, entity + 0x22, 3, *gScriptStepCallbacks);
+        sub_080C31E8(pBD0 ? entity + 0x18 : entity + 0x18, entity + 0x22, 3, *pBD0);
         __repair_phase_slot = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + 0x19 + __repair_phase_slot * 2) += 1;
         stepStream += *(s16 *)(entity + 0x22) * 2;
@@ -87,8 +89,9 @@ do_high:
         playSound(0x165);
         slot = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + 0x19 + slot * 2) = (u8)zero;
+        pBB0 = (s32 *)0x08671BB0;
         stepStream = entity + 0x18;
-        sub_080C31E4(stepStream, entity + 0x22, *gMainObjTimerCallbacks);
+        sub_080C31E4(stepStream, entity + 0x22, *pBB0);
         slot_web = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + 0x19 + slot_web * 2) += 1;
         stepStream += *(s16 *)(entity + 0x22) * 2;

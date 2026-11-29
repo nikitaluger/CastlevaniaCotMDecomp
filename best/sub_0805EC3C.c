@@ -10,10 +10,10 @@ struct Arg5EC3C { u8 _0[2]; u16 f2; u8 _4[0x10]; u32 *f14; u8 _18[0xA]; s16 f22;
 struct R8_5EC3C { u8 _0[4]; s16 *f4; };
 extern u8 gCameraState[];
 extern struct { u8 _0[0x18A8]; u8 f18A8; u8 _18A9[0x19]; u16 f18C2; } gMainWorkspace;
-extern struct { u8 _0[0x2C]; u16 f2C; } D_080D00EC;
+extern struct { u8 _0[0x2C]; u16 f2C; } gGfxIdIndexTable;
 extern vu32 D_040000D4[];
-extern u8 D_0865FDF4[];
-extern u8 D_0865E2F4[];
+extern u8 gSpriteGfxInfoTable[];
+extern u8 gSpriteGfxTileBank[];
 extern s32 gMainObjTimerCallbacks[];
 void sub_0805EC3C(struct Arg5EC3C *arg0)
 {
@@ -72,9 +72,9 @@ cont:
     } } while (0);
     do { {
         vu32 *dma = D_040000D4;
-        u32 v = D_080D00EC.f2C << 3;
-        u8 *t = D_0865FDF4 + v;
-        __base_D_0865E2F4 = D_0865E2F4;
+        u32 v = gGfxIdIndexTable.f2C << 3;
+        u8 *t = gSpriteGfxInfoTable + v;
+        __base_D_0865E2F4 = gSpriteGfxTileBank;
         w = *(u16 *)(t + 4);
         dma[0] = (u32)(__base_D_0865E2F4 + ((w & 0xFFF) << 5));
         dma[1] = 0x06017C00;

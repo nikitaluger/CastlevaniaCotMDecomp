@@ -5,6 +5,7 @@ extern void *spawnBudgetedEffect(void *, s32);
 extern s32 getSpriteFacingSign(u8 *);
 extern void sub_080C31E4(void *, void *, s32);
 
+typedef struct { unsigned char pad_0[76]; unsigned short field_4C; unsigned char pad_4E[6]; unsigned short field_54; unsigned char pad_56[6]; int field_5C; unsigned char pad_60[12]; unsigned int field_6C; } __repair_record_effect;
 void sub_0804D618(void *obj)
 {
     u8 *sprite;
@@ -29,23 +30,23 @@ void sub_0804D618(void *obj)
         if (getSpriteFacingSign(sprite) > 0) {
             x = (*(s32 *)(work + 0x08) + (*(s32 *)(work + 0x08) < 0 ? 0xFFFF : 0)) >> 16;
             x += 0x0C;
-            *(u16 *)((u8 *)effect + 0x4C) = x;
-            *(s32 *)((u8 *)effect + 0x5C) = 0x18000;
+            ((__repair_record_effect*)effect)->field_4C = x;
+            ((__repair_record_effect*)effect)->field_5C = 0x18000;
         } else {
             x = *(s32 *)(work + 0x08);
             if (x < 0) x += 0xFFFF;
             x >>= 16;
             x -= 0x0C;
-            *(u16 *)((u8 *)effect + 0x4C) = x;
-            *(s32 *)((u8 *)effect + 0x5C) = -0x18000;
+            ((__repair_record_effect*)effect)->field_4C = x;
+            ((__repair_record_effect*)effect)->field_5C = -0x18000;
         }
 
         y = *(s32 *)(work + 0x0C);
         if (y < 0) y += 0xFFFF;
         y >>= 16;
         y -= 0x0A;
-        *(u16 *)((u8 *)effect + 0x54) = y;
-        *(u32 *)((u8 *)effect + 0x6C) = 0;
+        ((__repair_record_effect*)effect)->field_54 = y;
+        do { ((__repair_record_effect*)effect)->field_6C = 0; } while (0);
     }
 
     *(u16 *)(state + 4) = 0x3C;

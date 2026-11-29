@@ -7,14 +7,14 @@ App versions: started on 1.0.11-rr.1 (branch build), upgraded to 1.0.13-rr.1, th
 
 | Metric | Baseline (`c0108aa`) | Now | Delta |
 |---|---:|---:|---:|
-| Matched functions | 3,894 | 4,043 | **+149** |
-| Set aside (`asm`) | 368 | 321 | −47 (phantom deletions, recovered functions matched) |
-| Layout entries | 4,551 | 4,787 | +236 (268 functions added, 32 phantoms deleted) |
+| Matched functions | 3,894 | 4,070 | **+176** |
+| Set aside (`asm`) | 368 | 313 | −55 (phantom deletions, recovered functions matched) |
+| Layout entries | 4,551 | 4,786 | +235 (268 functions added, 33 phantoms deleted) |
 
 A large share of the new matches is directly attributable to the repairs below: 3 boundary cuts, 30+ extent
 extensions, 1 compiler-profile correction, 7 source restorations, six re-point pairs, two jump-table/data
 splits, three recovered 4-byte prologue stubs, **268 functions recovered from gaps the importer never declared**,
-and twelve phantom deletions. The remainder came from autopilot/deep-permuter passes and the app's token-free
+and numerous phantom deletions. The remainder came from autopilot/deep-permuter passes and the app's token-free
 local-source reuse. Many agent notes blamed "terminal compiler walls"; the corrected bytes matched within
 4–45 attempts.
 
@@ -180,7 +180,7 @@ is obsolete, but 1,140 attempts stayed between scores 17,805 and 18,005 and ther
 new agent would need to reconstruct a large function from scratch.
 
 Two set-asides are **genuine not-C cases**, not extent defects. `sub_080BF7C8` (904 B) is `m4aSoundMain`
-(magic `0x68736D53`) with two inline raw ARM opcode blobs entered via `add rX,pc,#4; bx rX`; none of the 4,043
+(magic `0x68736D53`) with two inline raw ARM opcode blobs entered via `add rX,pc,#4; bx rX`; none of the 4,070
 matched sources uses inline asm, while the other m4a functions in the same region match without such blobs.
 `sub_080BFDBE` (610 B) has a hand-crafted split prologue and a `pop {r3}; bx r3` return that agbcc cannot emit;
 agents reached `not_c` after the extent fix. Leave both set aside — unlike the cases above, their verdicts are
@@ -188,6 +188,26 @@ about code shape, not wrong bytes.
 
 Still open but close: `sub_080121F8` (256 B, best **80**, unclaimed), `sub_08085158` (576 B, best 560) and
 `sub_08084500` (1,188 B, best 9,860 / 82.4% after reconstructing the switch case bodies from the operator note).
+
+## Final audit — systematic hunt for remaining matchable functions
+
+After the recovery batches, seven read-only phases checked every remaining angle for functions that should match
+but don't:
+
+| Phase | Check | Result |
+|---|---|---|
+| 1 | `function_at()` extent comparison + twin/source detection | No new truncation. 3 exact-duplicate target pairs and 1 near-twin (`sub_08038C8C`, ~8% byte difference) |
+| 2 | Compile/verify donor sources against their twins | Reuse worked, but the donors were themselves unmatched (scores 215/225/455), so no score-0 win |
+| 3 | Compiler-profile misassignment vs matched neighbours | All 8 explicitly profiled functions already matched; all flag variants of the candidates had been tried |
+| 4 | Invalid "best" source restoration | 39 notes flag invalid bests, but only one lower-scoring payload exists (`sub_08084500` 2,460) and it is itself wrong; the earlier classic cases were already fixed |
+| 5 | Stale `report_boundary` entries | 2 open reports (`sub_0803157C`, `sub_080929BC`) both wanted to cut the function's own epilogue/pool — dismissed in the UI |
+| 6 | Score ≤ 30 near-matches with all instructions present | 42 candidates; 6 with concrete matched-donor evidence got reuse notes; the rest are long-run allocator walls |
+| 7 | Overlaps, unpromoted score-0 attempts, disk/DB source mismatches | 0 overlaps, 0 score-0 attempts unpromoted, 22 "mismatches" all a single trailing newline — benign |
+
+`function_at()` itself is conservative (first return, ignores trailing pools), so it under-reports extents we
+verified manually — do not re-flag those as truncations. The systematic angles are now exhausted: what remains
+is genuine frameless-leaf LR frames, allocator ties and hand-written ARM code, which only change if the toolchain
+or app changes.
 
 ## Tool defects observed (not project-data problems)
 

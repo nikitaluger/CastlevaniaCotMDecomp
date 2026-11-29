@@ -7,9 +7,11 @@ extern struct GameState gGameStatus;
 extern u8 D_08100A7E[];
 extern u8 gMainObjTimerCallbacks[];
 
+struct VS { u16 flags; u16 pad; u8 *sub; };
+
 void sub_08095B48(u8 *entity) {
     struct GameState *status = &gGameStatus;
-    u8 *variantSrc = *(u8 **)(entity + 0xAC);
+    struct VS *variantSrc = *(struct VS **)(entity + 0xAC);
     u16 variant;
     u16 sound;
     u16 effect;
@@ -18,9 +20,9 @@ void sub_08095B48(u8 *entity) {
     u8 *r4b;
     u32 **cbSlot;
 
-    *(u16 *)variantSrc |= 4;
-    do { do { sub_08007E24(*(u16 *)(*(u8 **)(variantSrc + 4) + 8)); } while (0); } while (0);
-    variant = *(u16 *)(*(u8 **)(variantSrc + 4) + 6) & 0xF;
+    variantSrc->flags |= 4;
+    do { do { sub_08007E24(*(u16 *)(variantSrc->sub + 8)); } while (0); } while (0);
+    variant = *(u16 *)(variantSrc->sub + 6) & 0xF;
     switch (variant) {
     case 0: sound = 0x3C7; break;
     case 1: sound = 0x3C8; break;
@@ -36,7 +38,7 @@ void sub_08095B48(u8 *entity) {
     do { playSound(sound); } while (0);
     {
         u8 *table = D_08100A7E;
-        effect = *(u16 *)(table + ((*(u16 *)(*(u8 **)(variantSrc + 4) + 6) & 0xF) << 3));
+        effect = *(u16 *)(table + ((*(u16 *)(variantSrc->sub + 6) & 0xF) << 3));
     }
     if (effect == 0xFFFF) {
         sub_080C31E0(entity, *(s32 *)(entity + 0x24));

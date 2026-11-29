@@ -1,6 +1,6 @@
 extern void playSound(s32);
 extern void sub_08006210(void);
-extern void sub_0800EB44(u16, s32, s32);
+extern void loadTileGfx(u16, s32, s32);
 extern void _call_via_r3(void *, void *, s32, s32);
 
 struct S_020278D0 {
@@ -62,7 +62,7 @@ void handleMenuSelectionInput(void *script)
         playSound(SFX_MENU_MOVE);
         gfxIds = gMenuGfxIdTable;
         selectedIndex = gMenuState.selection;
-        sub_0800EB44(*(u16 *)(gfxIds + selectedIndex * 2), FIVEWAY_MENU_TILE_ROW, FIVEWAY_MENU_TILE_SIZE);
+        loadTileGfx(*(u16 *)(gfxIds + selectedIndex * 2), FIVEWAY_MENU_TILE_ROW, FIVEWAY_MENU_TILE_SIZE);
     }
     pressedButtons = gCameraState.actionButtons;
     cancelBits = FIVEWAY_MENU_CANCEL_BITS;

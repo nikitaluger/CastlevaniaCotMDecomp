@@ -29,8 +29,8 @@ check2:
     if (U32(state, 0xc) == (s32)(U8(tbl, U8(entity, 0x78) * 36 + 0x20) + 0x18)) {
         work->vx = (~work->vx + 1) >> 1;
         work->vy = (~work->vy + 1) >> 1;
-    } else if ((u32)U32(state, 0xc) > (u32)(U8(tbl, U8(entity, 0x78) * 36 + 0x20) + 0x30)) {
-        if ((u32)U32(state, 0xc) < (u32)(U8(tbl, U8(entity, 0x78) * 36 + 0x20) + 0x60))
+    } else if ((u32)U32(state, 0xc) > (u32)(U8(tbl, U8(entity, 0x78) * 36 + 0x20) + 0xA4)) {
+        if ((u32)U32(state, 0xc) < (u32)(U8(tbl, U8(entity, 0x78) * 36 + 0x20) + 0xD4))
             advanceMotion(work, 0);
     }
 tail:

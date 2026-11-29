@@ -4,7 +4,7 @@
 extern s32 sub_0805FEC8(u16);
 extern void resetMapRender(void);
 extern void setScreenTransition(s32);
-extern void sub_08000E54(s32, s32, s32, s32, s32);
+extern void postVramFill(s32, s32, s32, s32, s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern u16 D_080CB062[];
 extern u8 gMenuState[];
@@ -24,8 +24,8 @@ void sub_0800E1F0(u8 *self)
         gfxBase = (u32)gCameraState;
         attrOffset = 0x1262;
         attrPtr = (u16 *)(gfxBase + attrOffset);
-        sub_08000E54(1, 0, ((*attrPtr & 0xC) << 12) + 0x06000040, 0xFC0, (attrSize = 0x10));
-        sub_08000E54(1, 0, ((*attrPtr & 0xC) << 12) + 0x06000020, 0x20, attrSize);
+        postVramFill(1, 0, ((*attrPtr & 0xC) << 12) + 0x06000040, 0xFC0, (attrSize = 0x10));
+        postVramFill(1, 0, ((*attrPtr & 0xC) << 12) + 0x06000020, 0x20, attrSize);
 
         {
             s16 scriptIndex = *(s16 *)(self + 0x22);

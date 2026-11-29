@@ -74,7 +74,7 @@ void sub_08069BE8(struct Arg69 *arg0) {
     (void)dma[2];
 
     if (gMainWorkspace[0x52A] == 0) {
-        *(u32 *)(gCameraState + off3) = 0;
+        *(u32 *)(gCameraState + off3) = (u32)cnt;
         ((struct Regs *)0x03000830)->reg = 0xBF;
         gMainWorkspace[0x52B] = 4;
         temp2 = arg0->f22 * 2 + 0x19;

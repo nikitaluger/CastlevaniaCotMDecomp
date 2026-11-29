@@ -61,24 +61,22 @@ s32 __repair_phase_diff;
     *(u32 *)(state + 0x08) += *(u32 *)((u8 *)work + 0x14);
 
     idx = *(s16 *)((u8 *)arg0 + 0x22);
-    part = (u8 *)arg0 + idx * 2;
-    __repair_rows: {
+    part = (u8 *)((idx * 2) + (s32)arg0);
+{
 if (part[0x19] == 0x3C)
     {
         s32 a;
-        s32 b;
         s32 r;
         s32 r_b1;
 
-        __repair_phase_angle = sub_08005910(
+        { s32 t = sub_08005910(
             gMainWorkspace.field_0x1750 - *(u32 *)((u8 *)work + 0x0C),
-            gMainWorkspace.field_0x174C - *(u32 *)((u8 *)work + 0x08));
-        a = (__repair_phase_angle + 0x7FFF) - ~(*(s32 *)(state + 0x0C));
+            gMainWorkspace.field_0x174C - *(u32 *)((u8 *)work + 0x08)) + 0x7FFF; a = t - ~(*(s32 *)(state + 0x0C)); }
         a &= 0xFFFF;
-        b = 0x10000 - a;
-        if (b < a)
+        angle = 0x10000 - a;
+        if (angle < a)
         {
-            r_b1 = sub_080C2F20(b, 0x0F);
+            r_b1 = sub_080C2F20(angle, 0x0F);
             *(s32 *)(state + 0x18) = r_b1;
         }
         else
@@ -94,7 +92,6 @@ if (part[0x19] == 0x3C)
         }
     }
     }
-if (0) goto __repair_rows;
 
     sub_08057B6C(arg0, sprite, work, state);
 }

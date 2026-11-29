@@ -1,7 +1,7 @@
 extern void sub_08005E80(s32);
 extern void moveEntityWithCollision(u8 *, s32);
 extern void spawnVariant2Effect(s32, s32, s32);
-extern void sub_0808DC88(s32, s32, s32);
+extern void spawnEffectWithFlags(s32, s32, s32);
 extern void sub_0808E670(s32, s32, s32, s32);
 extern void sub_080C050C(s32);
 extern void sub_080C31E4(u8 *, u8 *, s32);
@@ -34,8 +34,8 @@ void sub_080A3C1C(u8 *entity) {
     if (*(u16 *)(body + 2) != 0) {
         sub_080C050C(0x186);
         sub_08005E80(0x83);
-        sub_0808DC88(*(s32 *)(body + 8), *(s32 *)(body + 0xC), 8);
-        sub_0808DC88(*(s32 *)(body + 8), *(s32 *)(body + 0xC), 0x18);
+        spawnEffectWithFlags(*(s32 *)(body + 8), *(s32 *)(body + 0xC), 8);
+        spawnEffectWithFlags(*(s32 *)(body + 8), *(s32 *)(body + 0xC), 0x18);
         i = 0;
         attrByte = gfx + 0x2A;
         scriptPtr = entity + 0x18;

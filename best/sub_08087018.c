@@ -41,6 +41,11 @@ typedef struct Rec_sub_08087018_o
   u8 pad0[0x2];
   u16 m2;
 } Rec_sub_08087018_o;
+inline static u32 inline_fn(Rec_sub_08087018_gw *arg0)
+{
+  return arg0->m18;
+}
+
 void sub_08087018(Rec_sub_08087018_a *a)
 {
   u8 *st4;
@@ -70,7 +75,7 @@ void sub_08087018(Rec_sub_08087018_a *a)
       break;
 
     case 1:
-      if ((*gw).m1728 > (*((u32 *) (gw->m18 + 4))))
+      if ((*gw).m1728 > (*((u32 *) (inline_fn(gw) + 4))))
     {
       gw->m34 = 0x20;
       *((u32 *) (gMainWorkspace + 0x1724)) = 0x11;
@@ -91,7 +96,10 @@ void sub_08087018(Rec_sub_08087018_a *a)
       if (c == 0x82)
       {
         gw->m14D8 = 0xFFF4;
-        { int repair_store_value = 3; gw->m14DA = repair_store_value; }
+        {
+          volatile short repair_store_value = 3;
+          gw->m14DA = repair_store_value;
+        }
         return;
       }
       if (c == 0x83)
@@ -108,7 +116,7 @@ void sub_08087018(Rec_sub_08087018_a *a)
 
     case 4:
     {
-      unsigned short c;
+      short c;
       c = gw->m14ED;
       if (c == 0)
       {
@@ -127,7 +135,7 @@ void sub_08087018(Rec_sub_08087018_a *a)
     }
 
     case 5:
-      gw->m34 = *((u16 *) (gw->m18 + 4));
+      gw->m34 = *((u16 *) (inline_fn(gw) + 4));
       break;
 
     case 6:
@@ -246,6 +254,6 @@ void sub_08087018(Rec_sub_08087018_a *a)
   }
 
   gw->m14 = gw->m14 + 1;
-  gw->m18 = gw->m18 + 4;
+  gw->m18 = inline_fn(gw) + 4;
 }
 

@@ -1,7 +1,7 @@
 extern s32 sub_0805FEC8(u16);
 extern void resetMapRender(void);
 extern void setScreenTransition(u8);
-extern void sub_08000E54(void *a, void *b, void *c, u32 d, u32 e);
+extern void postVramFill(void *a, void *b, void *c, u32 d, u32 e);
 extern void sub_080C31E4(void *a, void *b, u32 c);
 
 extern s8 gMenuState[];
@@ -43,12 +43,12 @@ void sub_0800E7EC(u8 *self)
         {
             u32 bits = mask;
             bits &= attrs;
-            sub_08000E54((void *)1, (void *)0, (void *)((bits << 12) + 0x06000040), 0xFC0, 0x10);
+            postVramFill((void *)1, (void *)0, (void *)((bits << 12) + 0x06000040), 0xFC0, 0x10);
         }
         attrs = *attrPtr;
         {
             u32 bits = mask & attrs;
-            sub_08000E54((void *)1, (void *)0, (void *)((bits << 12) + 0x06000020), 0x20, 0x10);
+            postVramFill((void *)1, (void *)0, (void *)((bits << 12) + 0x06000020), 0x20, 0x10);
         }
 
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = (u8)result;

@@ -6,7 +6,7 @@ extern void drawPaddedDecimal(s32, s32, s32, s16 *);
 extern u32 formatPlayTime(u32);
 extern s32 divideInt(s32, s32);
 extern s32 moduloInt(s32, s32);
-extern void sub_08000E54(s32, s32, s32, s32, s32);
+extern void postVramFill(s32, s32, s32, s32, s32);
 extern void postDisplaySprite(s32, const void *, s32, s32, s32);
 extern u8 gGameStatus[];
 extern u16 D_02023132;
@@ -96,9 +96,9 @@ void sub_0800B9A8(u8 arg0, u8 arg1, void *arg2)
     if (sign >= 0)
       sub_0800B824((((u8 *)arg2)[0x635] == 1) ? 0x81DF : 0x81DE, *((u16 *)((D_080CAAC6 + off) + 2)), 0x300);
     else
-      sub_08000E54(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 2)))) << 5), 0x300, new_var);
-    sub_08000E54(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 4)))) << 5), 0x1A0, new_var);
-    sub_08000E54(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + ((u32)arg1 * 8)) + 6)))) << 5), 0x120, new_var);
+      postVramFill(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 2)))) << 5), 0x300, new_var);
+    postVramFill(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 4)))) << 5), 0x1A0, new_var);
+    postVramFill(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + ((u32)arg1 * 8)) + 6)))) << 5), 0x120, new_var);
   }
   else
   {

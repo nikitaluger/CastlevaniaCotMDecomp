@@ -27,6 +27,7 @@ u32 *__repair_phase_new_var;
   u32 *baseptr;
   u32 addr;
   u8 *sp;
+  s32 zero;
   if (e[0x4C] == 0)
   {
     idx = *((s16 *) (e + 0x22));
@@ -42,7 +43,7 @@ u32 *__repair_phase_new_var;
     sub_080C31E0((void *) e, (s32) (*((u32 **) (e + 0x14)))[byte]);
     return;
   }
-  do { advanceAnimTrack(v38, (void *) p34); } while (0);
+  do { do { advanceAnimTrack(v38, (void *) p34); } while (0); } while (0);
   baseptr = *((u32 **) (p34 + 0x08));
   idx = *((s16 *) (p34 + 0x0E));
   byte = *((u8 *) (p34 + 0x01));
@@ -86,17 +87,18 @@ u32 *__repair_phase_new_var;
         break;
     }
   }
-  do { do { copyPoseAttrs(*((void **) (p + 0x28)), (void *) (D_08102BBC + sel * 24));
+  do { do { do { copyPoseAttrs(*((void **) (p + 0x28)), (void *) (D_08102BBC + sel * 24)); } while (0);
   copyPoseAttrs(*((void **) p48), (void *) ((D_08102BBC + 8) + sel * 24)); } while (0); } while (0);
   copyPoseAttrs(inline_fn(p48), (void *) ((D_08102BBC + 0x10) + sel * 24));
   *((u8 *) (((u8 *) (*((void **) (p + 0x28)))) + 1)) = D_08102CAC[sel * 3 + 0];
-  *((u8 *) (((u8 *) (*((void **) (p + 0x48)))) + 1)) = (*(u8 *)((sel * 3 + 1) + (u8 *)D_08102CAC));
+  zero = 0;
+  *((u8 *) (((u8 *) (*((void **) p48))) + 1)) = (*(u8 *)((sel * 3 + 1) + (u8 *)D_08102CAC));
   *((u8 *) (((u8 *) inline_fn(p48)) + 1)) = D_08102CAC[sel * 3 + 2];
   if ((*((u8 *) p34)) & 0x02)
   {
-    e[0x4C] = 0;
+    e[0x4C] = zero;
     idx = *((s16 *) (e + 0x22));
-    *((u8 *) ((e + (idx * 2)) + 0x19)) = 0;
+    *((u8 *) ((e + (idx * 2)) + 0x19)) = zero;
     __repair_phase_new_var = gPoseScriptCallbacks;
     sub_080C31E4((void *) (e + 0x18), (void *) (e + 0x22), (s32) __repair_phase_new_var[0]);
   }

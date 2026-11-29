@@ -1,8 +1,12 @@
 #define SUBPTR ( *(u8 * volatile *)((u8 *)m + 0x2C) )
-struct MWS { u8 _0[0x1510]; u8 flag; };
+struct MWS {
+    u8 _0[0x1510];
+    u8 flag;
+    u8 _1[0x1728 - 0x1511];
+    s32 coordX;
+};
 extern struct MWS gMainWorkspace;
 extern u8 gGameStatus[];
-extern s32 D_02027718;
 extern s32 gMainObjTimerCallbacks[];
 void *allocEffectPart(void);
 void cleanupFailedEffectSpawn(void *a);
@@ -17,6 +21,7 @@ void sub_0807DAD0(void *entity)
     u8 *target = *((u8 **)((u8 *)entity + 0x38));
     u8 *m = base + 4;
     u8 *gs = gGameStatus;
+    struct MWS *gws;
     u8 *a;
     s32 coord;
 
@@ -30,7 +35,8 @@ void sub_0807DAD0(void *entity)
     *((s32 *)(m + 0x34)) = 0;
     *((s32 *)(m + 0x38)) = 0;
     *((s32 *)(m + 0x3C)) = 0;
-    a[1] = gMainWorkspace.flag & 1;
+    gws = &gMainWorkspace;
+    a[1] = gws->flag & 1;
     SUBPTR[2] = 2;
     SUBPTR[3] = 8;
     *((u16 *)(SUBPTR + 4)) = gs[0x304];
@@ -49,7 +55,7 @@ void sub_0807DAD0(void *entity)
     *((s32 *)(base + 4)) = *((s32 *)((u8 *)entity + 0x7C));
     *((s32 *)(m + 4)) = *((s32 *)((u8 *)entity + 0x8C));
     coord = *((s32 *)(base + 4));
-    if (coord > D_02027718) {
+    if (coord > gws->coordX) {
         *((u16 *)(target + 2)) |= 0x10;
         *((s32 *)(base + 4)) = coord + (s32)0xFFFA0000;
         *((s32 *)(m + 8)) = (s32)0xFFFE0000;

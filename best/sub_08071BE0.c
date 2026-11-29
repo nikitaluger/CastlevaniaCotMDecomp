@@ -1,18 +1,18 @@
-extern u32 D_080DEA88[];
+extern u32 gActorResourceTable[];
 extern u32 D_080E0558[];
 extern u32 D_040000D4;
 void postDisplaySprite(s32, u32, u32, u32, s32);
 inline static u8 *inline_fn()
 {
-  return (u8 *) D_080DEA88;
+  return (u8 *) gActorResourceTable;
 }
 
 void sub_08071BE0(void *arg0)
 {
-  u8 *work = (u8 *) 0x02025FF0;
-  u32 *dst = (u32 *) (work + 0x1800);
-  u32 *src = (u32 *) (work + 0x1804);
-  s32 prev = *src;
+  u8 *work;
+  u32 *dst;
+  u32 *src;
+  s32 prev;
   s32 idx;
   s32 cnt;
   u32 *pp;
@@ -23,11 +23,16 @@ void sub_08071BE0(void *arg0)
   u8 *__repair_phase_obj;
   u8 b;
   u32 temp;
+  work = (u8 *) 0x02025FF0;
+  dst = (u32 *) (work + 0x1800);
+  src = (u32 *) (work + 0x1804);
+  prev = *src;
   *dst = prev;
   *src = 0xFFFF;
   if (prev != 0xFFFF)
   {
-    u32 *e = (u32 *) (inline_fn() + (prev * 20));
+    u32 *e;
+    e = (u32 *) (inline_fn() + (prev * 20));
     postDisplaySprite(1, e[0], e[1], e[2], 0x10);
   }
   idx = 12;
@@ -41,7 +46,7 @@ void sub_08071BE0(void *arg0)
     }
     while ((*pp) == 0);
   }
-  cnt = idx;
+  do { cnt = idx; } while (0);
   idx -= 1;
   __repair_phase_pp = (void *) ((u32 *) (work + 0x1808)); __repair_phase_pp = (void *) (((char *) __repair_phase_pp) + ((s32) idx));
   while ((*__repair_phase_pp) == 0)
@@ -60,7 +65,7 @@ void sub_08071BE0(void *arg0)
   ;
   if (idx < 0)
   {
-    temp = D_080E0558[cnt * 2];
+    do { do { temp = D_080E0558[cnt * 2]; } while (0); } while (0);
     D_040000D4 = temp;
   }
   else
@@ -74,12 +79,13 @@ void sub_08071BE0(void *arg0)
     }
   }
   {
-    u32 *c = (u32 *) (work + 0x1840);
-    s32 v = (*c) - 1;
-    *c = v;
-    if (v == 0)
+    u32 *c;
+    c = (u32 *) (work + 0x1840);
+    idx = (*c) - 1;
+    *c = idx;
+    if (idx == 0)
     {
-      *((u32 *) (work + 0x183C)) = v;
+      *((u32 *) (work + 0x183C)) = idx;
     }
     if ((*((u32 *) (((u8 *) (*((u32 *) (work + 0x1724)))) + 0x8C))) == 0)
     {

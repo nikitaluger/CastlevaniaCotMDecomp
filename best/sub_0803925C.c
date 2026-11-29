@@ -59,7 +59,7 @@ extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 extern u8 gSpriteAnimDataTable[];
 extern struct EffectTemplate3925C gEffectGfxTable[];
-extern u32 D_080CF0BC[];
+extern u32 gKind8EffectKindTable[];
 extern u16 D_080CF0C4[];
 extern u32 gMainObjTimerCallbacks[];
 
@@ -90,7 +90,7 @@ void sub_0803925C(struct ScriptedObject3925C *arg0)
   work = arg0->work;
   animState = ((u8 *)work) + 0x34;
   installUpdateHandler((u8 *)arg0, (u8 *)work, (void *)sub_080397B0);
-  work->kind = D_080CF0BC[arg0->variant];
+  work->kind = gKind8EffectKindTable[arg0->variant];
   kindIndex = findKindIndex(work->kind);
   work->slot = kindIndex;
   if (((s32)(kindIndex << 16)) < 0) goto fail;

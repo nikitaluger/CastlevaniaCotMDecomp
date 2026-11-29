@@ -103,13 +103,26 @@ body:
     scrollY = cam + 0x127C;
     *((u32 *)((u8 *)sprite + 0x18)) = (*((u32 *)((u8 *)work + 0x0C))) - ((*((u32 *)(scrollY + idx)) + 0xFFFF8000) & 0xFFFF0000);
     registerScriptObject(arg0, 0);
-    U16(arg0, 2) |= 0x1000;
-    U8(arg0, 0x19 + (s16)U16(arg0, 0x22) * 2) = 0;
-    audioCmd = (u32 *)gMainObjTimerCallbacks;
-    scriptData = arg0 + 0x18;
-    sub_080C31E4(scriptData, (u8 *)arg0 + 0x22, *audioCmd);
-    U8(arg0, 0x19 + (s16)U16(arg0, 0x22) * 2)++;
-__repair_literal = 2;
-
-    sub_080C31E0(arg0, *(void **)(U32(arg0, 0x14) + U8(scriptData, (s16)U16(arg0, 0x22) * __repair_literal) * 4));
+    {
+        u16 flags = U16(arg0, 2);
+        flags |= 0x1000;
+        U16(arg0, 2) = flags;
+    }
+    *(u8 *)((u32)(*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0 + 0x19) = 0;
+    {
+        u32 *scriptCallback = (u32 *)gMainObjTimerCallbacks;
+        u8 *scriptState = arg0 + 0x18;
+        sub_080C31E4(scriptState, arg0 + 0x22, *scriptCallback);
+        {
+            u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0 + 0x19);
+            *stepBytePtr = (u8)(*stepBytePtr + 1);
+            stepBytePtr = scriptState;
+            stepBytePtr += *(s16 *)(arg0 + 0x22) * 2;
+            {
+                u8 stepByte = *stepBytePtr;
+                void *cleanupFn = ((void **)*(void **)(arg0 + 0x14))[stepByte];
+                sub_080C31E0(arg0, cleanupFn);
+            }
+        }
+    }
 }

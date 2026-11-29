@@ -37,7 +37,7 @@ void sub_08092CD4(u8 *a)
     u8 *coordTable;
     u8 *coordXPtr;
     u32 coordIdx;
-    u32 xAdj;
+    
     u32 yAdj;
     s32 diffY;
     u8 command;
@@ -83,8 +83,8 @@ void sub_08092CD4(u8 *a)
         u8 *roomIndex = workspace + offset;
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordXPtr = coordTable + 0x1278;
-        xAdj = *(u32 *)(coordXPtr + coordIdx);
-        *(u32 *)(sprite + 0x14) = *(u32 *)(work + 0xC) - ((xAdj + 0x8000) & 0xFFFF0000);
+        offset = *(u32 *)(coordXPtr + coordIdx);
+        *(u32 *)(sprite + 0x14) = *(u32 *)(work + 0xC) - ((offset + 0x8000) & 0xFFFF0000);
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordTable += 0x127C;
         yAdj = *(u32 *)(coordTable + coordIdx);

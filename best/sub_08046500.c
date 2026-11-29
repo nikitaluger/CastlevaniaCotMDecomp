@@ -31,6 +31,7 @@ extern u32 gMainObjTimerCallbacks;
 
 void sub_08046500(u8 *entity)
 {
+    u8 *__base_gMainWorkspace;
   u8 *sprite;
   u8 *work;
   u8 *animState;
@@ -58,26 +59,27 @@ void sub_08046500(u8 *entity)
   *(u16 *)(work + 0x22) = slot;
   if ((slot << 16) < 0)
     goto fail;
-  spriteAttr = (u32)(((s32)*(s16 *)(work + 0x22)) << 6) + (0x80 << 2);
-  spriteAttr |= (slot + 8) << 12;
-  spriteAttr |= *(u16 *)(gMainWorkspace + 0x18C2);
+  /*__repair_chain_scope*/do { spriteAttr = (u32)(((s32)*(s16 *)(work + 0x22)) << 6); spriteAttr += (0x80 << 2); } while (0);
+  /*__repair_chain_scope*/do { spriteAttr |= (slot + 8) << 12; } while (0);
+  __base_gMainWorkspace = gMainWorkspace;
+  spriteAttr |= *(u16 *)(__base_gMainWorkspace + 0x18C2);
   *(u16 *)sprite = (u16)spriteAttr;
-  initSpriteGraphics(sprite, animState, (void *)(0x080CD400 + (*(s16 *)(work + 0x1C) * 12)));
+  do { initSpriteGraphics(sprite, animState, (void *)(0x080CD400 + (*(s16 *)(work + 0x1C) * 12))); } while (0);
   setAnimationFrame((s32)sprite, animState, 13, 0);
   setSpriteFlipForDirection(sprite, *(s32 *)(work + 0x10));
   attrs = (u8 *)0x080CF5F8;
   gfxAttrs = (u8 *)0x080CBDD0;
-  SETUP_LAYER(work + 0x28, 0x0);
+  do { SETUP_LAYER(work + 0x28, 0x0); } while (0);
   SETUP_LAYER(work + 0x48, 0x68);
   SETUP_LAYER(work + 0x4C, 0xD0);
   SETUP_LAYER(work + 0x50, 0x138);
   SETUP_LAYER(work + 0x54, 0x1A0);
   {
     u8 *camera = gCameraState;
-    u8 *scrollPtr = gMainWorkspace + 0x18A8;
-    u32 scrollIndex = ((u32)*scrollPtr + 1) * 0x40;
-    *(u32 *)(sprite + 0x14) = *(u32 *)(work + 8) - ((*(u32 *)(camera + 0x1278 + scrollIndex) + 0x8000) & 0xFFFF0000);
-    *(u32 *)(sprite + 0x18) = *(u32 *)(work + 0xC) - ((*(u32 *)(camera + 0x127C + scrollIndex) + 0xFFFF8000) & 0xFFFF0000);
+    u8 *scrollPtr = __base_gMainWorkspace + 0x18A8;
+    spriteAttr = ((u32)*scrollPtr + 1) * 0x40;
+    *(u32 *)(sprite + 0x14) = *(u32 *)(work + 8) - ((*(u32 *)(gCameraState + 0x1278 + spriteAttr) + 0x8000) & 0xFFFF0000);
+    *(u32 *)(sprite + 0x18) = *(u32 *)(work + 0xC) - ((*(u32 *)(gCameraState + 0x127C + spriteAttr) + 0xFFFF8000) & 0xFFFF0000);
   }
   *(u16 *)(entity + 2) |= 0x1000;
   {

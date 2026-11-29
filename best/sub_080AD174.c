@@ -24,7 +24,7 @@ s32 sub_080AD174(u8 *arg0, u8 *arg1) {
         return 1;
     }
 
-    *(u16 *)(q + 8) = *(u16 *)(q + 8) + 0x400;
+    do { *(u16 *)(q + 8) = *(u16 *)(q + 8) + 0x400;
     d1 = divideInt(*(s32 *)(arg1 + 0xC) << 4, timer);
     v = d1 << 4;
     if (v > 0x10000) v = 0xFFFF;
@@ -35,7 +35,7 @@ s32 sub_080AD174(u8 *arg0, u8 *arg1) {
     v1 = (timer >> 8) * (d1 >> 8);
     v1 += *(s32 *)arg1;
 
-    d2 = ((s32 (*)(s32))gTrigFuncTable[0])(*(s32 *)(arg1 + 4));
+    d2 = ((s32 (*)(s32))gTrigFuncTable[0])(*(s32 *)(arg1 + 4)); } while (0);
     v2 = (timer >> 8) * (d2 >> 8);
     v2 += *(s32 *)arg1;
 

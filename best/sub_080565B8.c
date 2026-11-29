@@ -25,7 +25,7 @@ struct SpawnSpriteDef { u8 _pad[4]; u16 gfxId; u16 gfxId2; u8 _08[0x20]; };
 
 extern struct SpawnSprite *allocSpriteObject(void);
 extern void sub_080C31E0(void *a, u32 b);
-extern void installUpdateHandler(void *a, struct SpawnLogic *b, void (*c)(void));
+extern void installUpdateHandler(void *a);
 extern void initWorkStateForKind(void *a, struct SpawnSprite *b, struct SpawnLogic *c, u32 d, u32 e);
 extern void initSpriteGraphics(struct SpawnSprite *a, u8 *b, u8 *desc);
 extern void setAnimationFrame(s32 obj, void *anim, s16 frame, u8 mode);
@@ -46,8 +46,10 @@ void sub_080565B8(void *owner) {
     struct SpawnSprite *sprite;
     u32 savedAC; s32 zero;
     u8 *animData; struct LogicEntityRef *entityRef;
-    u16 *attrTable; u32 *cmdTable; u8 *entries; u8 *spriteTable;
+    u16 *attrTable; u32 *cmdTable;  u8 *spriteTable;
     u8 *gfxTable;
+    u8 *temp;
+    u8 *temp2;
 
     savedAC = U32(owner, 0xAC);
     logic = (struct SpawnLogic *)U32(owner, 0x3C);
@@ -61,12 +63,14 @@ void sub_080565B8(void *owner) {
     U32(owner, 0x38) = (u32)sprite;
     gfxTable = D_080CFBF8;
     { struct SpawnSpriteDef *def = (struct SpawnSpriteDef *)(gfxTable + ((s32)U8(entityRef, 9)) * 0x24); sprite->typeId = *(u32 *)def; }
-    installUpdateHandler(owner, logic, updateScriptedEffectObject);
+    installUpdateHandler(owner);
     initWorkStateForKind(owner, sprite, logic, savedAC, 0xF);
     {
         s32 idx = ((s32)U8(entityRef, 9)) * 0x24;
-        logic->moveX = U32(owner, 0x4C) + *(u32 *)(gfxTable + idx + 4);
-        logic->moveY = U32(owner, 0x5C) + *(u32 *)(gfxTable + idx + 8);
+        temp = gfxTable + 4;
+        savedAC = *(u32 *)(temp + idx); logic->moveX = U32(owner, 0x4C) + savedAC;
+        temp2 = gfxTable + 8;
+        logic->moveY = U32(owner, 0x5C) + *(u32 *)(temp2 + idx);
     }
     initSpriteGraphics(sprite, animData, gSpriteAnimDataTable + ((s32)logic->cfgIndex) * 12);
     { s16 frame = *(s16 *)(gfxTable + ((s32)U8(entityRef, 9)) * 0x24 + 0xC); setAnimationFrame(sprite, animData, frame, 1); }
@@ -88,7 +92,7 @@ void sub_080565B8(void *owner) {
     {
         s32 idx = ((s32)U8(entityRef, 9)) * 0x24;
         s8 frame = *(s8 *)(gfxTable + idx + 0xE);
-        sub_08056B30(entityRef, frame, *(void **)(gfxTable + idx + 0x10 + (s32)frame), 4, 4);
+        sub_08056B30(entityRef, frame, *(void **)((gfxTable + (s32)frame) + (idx + 0x10)), 4, 4);
     }
     {
         u8 *pt = gCameraState;
@@ -96,14 +100,14 @@ void sub_080565B8(void *owner) {
         u32 coordIndex;
         sceneState += 0x18A8;
         coordIndex = ((u32)*sceneState + 1) * 0x40;
-        sprite->worldX = logic->moveX - ((*(u32 *)(pt + 0x1278 + coordIndex) + 0x8000) & 0xFFFF0000);
+        sprite->worldX = logic->moveX - ((*(u32 *)(gCameraState + 0x1278 + coordIndex) + 0x8000) & 0xFFFF0000);
         coordIndex = ((u32)*sceneState + 1) * 0x40;
         sprite->worldY = logic->moveY - ((*(u32 *)(pt + 0x127C + coordIndex) + 0xFFFF8000) & 0xFFFF0000);
     }
     U16(owner, 0x02) = 0x1000 | U16(owner, 0x02);
     U8(owner, 0x19 + (s16)U16(owner, 0x22) * 2) = zero;
-    cmdTable = &gMainObjTimerCallbacks; entries = (u8 *)owner + 0x18;
-    sub_080C31E4(entries, (s16 *)((u8 *)owner + 0x22), *cmdTable);
+    cmdTable = &gMainObjTimerCallbacks; animData = (u8 *)owner + 0x18;
+    sub_080C31E4(animData, (s16 *)((u8 *)owner + 0x22), *cmdTable);
     { s16 slot = *((s16 *)((u8 *)owner + 0x22)); u8 *counterPtr = (u8 *)((((s32)slot) * 2) + (u32)owner); counterPtr[0x19] = (u8) (counterPtr[0x19] + 1); }
-    { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = entries + (((s32) slot2) * 2); sub_080C31E0(owner, *(u32 *) ((((u32) (*entry)) * 4) + U32(owner, 0x14))); }
+    { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = animData + (((s32) slot2) * 2); sub_080C31E0(owner, *(u32 *) ((((u32) (*entry)) * 4) + U32(owner, 0x14))); }
 }

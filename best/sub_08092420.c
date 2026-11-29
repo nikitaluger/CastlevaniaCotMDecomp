@@ -107,11 +107,8 @@ void sub_08092420(u8 *a)
     }
     ((struct TrackerFields2 *)obj)->f1 = 7;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f2 = (u16)zero;
-    {
-        s16 *p = *(s16 **)(src + 4);
-        ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f4 = (u16)p[0];
-        ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f6 = (u16)p[1] + 1;
-    }
+    ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f4 = *(u16 *)(*(u32 *)(src + 4));
+    ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f6 = *(u16 *)(*(u32 *)(src + 4) + 2) + 1;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f8 = 0x10;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->fA = 0xC;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->fC = (u32)a;
@@ -121,7 +118,10 @@ void sub_08092420(u8 *a)
     *(u32 *)(state + 0x14) = *(u32 *)(state + 8);
     *(u32 *)(state + 0x18) = *(u32 *)(state + 8);
     initSpriteGraphics((s32)sprite, (s32)animTrack, (s32)(D_08100630 + (*(u32 *)state) * 12));
-    setAnimationFrame((s32)sprite, (s32)animTrack, *(s16 *)(D_0810063C + (*(u32 *)state) * 4), 0);
+    {
+        u8 *frameTable = D_0810063C;
+        setAnimationFrame((s32)sprite, (s32)animTrack, *(s16 *)(frameTable + (*(u32 *)state) * 4), 0);
+    }
     *(u32 *)(a + 0x9C) = (u32)sub_0809291C + 1;
     *(u16 *)(a + 2) |= 0x1000;
     entry = (u8 *)((u32)(*(s16 *)(a + 0x22)) * 2 + (u32)a);

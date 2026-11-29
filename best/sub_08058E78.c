@@ -66,20 +66,40 @@ struct KindTable { u16 tile; s16 frame; u16 mode; u8 _6[0x14 - 6]; };
 extern struct MainWorkspace gMainWorkspace;
 extern struct CameraState gCameraState;
 
+typedef struct Rec_sub_08058E78_sprite {
+    u8 pad0[0x2];
+    u16 m2;
+    u8 pad4[0x10];
+    u32 m14;
+    u32 m18;
+    u32 m1C;
+} Rec_sub_08058E78_sprite;
+typedef struct Rec_sub_08058E78_anim14 {
+    u8 pad0[0x4];
+    u32 m4;
+} Rec_sub_08058E78_anim14;
+typedef struct Rec_sub_08058E78_timerByte {
+    u8 pad0[0x19];
+    u8 m19;
+} Rec_sub_08058E78_timerByte;
+typedef struct { s16 v; } Field_s16;
+typedef struct { u16 v; } Field_u16;
+typedef struct { u32 v; } Field_u32;
+typedef struct { u8 * v; } Field_u8;
 void sub_08058E78(struct ScriptThread *thread)
 {
-    u8 *sprite;
+    Rec_sub_08058E78_sprite *sprite;
     struct SpawnedObject *work;
     struct SpawnedObject *newWork;
     u8 *anim;
-    u8 *anim14;
+    Rec_sub_08058E78_anim14 *anim14;
     s32 slot;
     u32 attrs;
     u8 *camera;
     u8 *kindTable;
     s32 *callbackSlot;
     struct RefHolder *refHolder;
-    u16 refType;
+    s32 refType;
 
     refHolder = thread->refHolder;
     sprite = allocSpriteObject();
@@ -87,7 +107,7 @@ void sub_08058E78(struct ScriptThread *thread)
     slot = 0;
     if ((sprite == NULL) ||
         (thread->sprite = sprite, allocWorkSlot((u8 *)thread, 0, 0x6C, 0), newWork = thread->state, newWork == NULL) ||
-        (work = newWork, anim = (u8 *)work + 0x34, work->updateFn = *(u32 *)((u8 *)thread + 0x24), *(u32 *)((u8 *)thread + 0x24) = (u32)sub_080592F0,
+        (work = newWork, anim = (u8 *)work + 0x34, work->updateFn = (((Field_u32 *) ((u8 *)thread + 0x24))->v), (((Field_u32 *) ((u8 *)thread + 0x24))->v) = (u32)sub_080592F0,
          refType = refHolder->ref->type,
          ({ u16 spriteKind; switch (refType) { case 0x163: spriteKind = 0x53; break; case 0x164: spriteKind = 0x7B; break; default: goto _skip_kind; } work->kind = spriteKind; _skip_kind: 0; }),
          kindTable = (u8 *)gSpriteKindTable,
@@ -95,7 +115,7 @@ void sub_08058E78(struct ScriptThread *thread)
          work->x = (s16)refHolder->ref->value0 << 16, work->y = (s16)refHolder->ref->value1 << 16,
          slot = findKindIndex(work->kind), work->slot = slot, ((s32)(slot << 16) < 0)) ||
         (initSpriteGraphics(sprite, anim, gSpriteAnimDataTable + (work->kind * 0xC)), work->spriteDef = (struct SpriteDef *)allocEffectPart(), work->spriteDef == NULL)) {
-        sub_080C31E0((u8 *)thread, *(u32 *)((u8 *)thread + 0x24));
+        sub_080C31E0((u8 *)thread, (((Field_u32 *) ((u8 *)thread + 0x24))->v));
         return;
     }
     work->spriteDef->kind = 0;
@@ -110,27 +130,27 @@ void sub_08058E78(struct ScriptThread *thread)
     work->spriteDef->sprite = (u32)sprite;
     work->spriteDef->timer = 0;
     attrs = (*(u16 *)sprite & 0xC00) |
-          (((*(s16 *)((u8 *)work + 0x22) << 6) + 0x200) |
-           ((*(u16 *)((u8 *)work + 0x22) + 8) << 12));
+          ((((((Field_s16 *) ((u8 *)work + 0x22))->v) << 6) + 0x200) |
+           (((((Field_u16 *) ((u8 *)work + 0x22))->v) + 8) << 12));
     *(u16 *)sprite = attrs;
     *(u16 *)sprite = attrs | gMainWorkspace.gfxFlag;
-    *(u32 *)(sprite + 0x1C) = 0x8000000A;
+    sprite->m1C = 0x8000000A;
     camera = (u8 *)&gCameraState;
-    { u32 scrollOffset = 0x1278; *(u32 *)(sprite + 0x14) = work->x - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.mapIndex + 1) << 6)) + 0x8000) & 0xFFFF0000); }
-    { u32 scrollOffset = 0x127C; *(u32 *)(sprite + 0x18) = work->y - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.mapIndex + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
+    { u32 scrollOffset = 0x1278; sprite->m14 = work->x - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.mapIndex + 1) << 6)) + 0x8000) & 0xFFFF0000); }
+    { u32 scrollOffset = 0x127C; sprite->m18 = work->y - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.mapIndex + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
     anim14 = anim + 0x14;
     if (sub_080121F8((u8 *)work, anim + 0x18) == 0) {
-        sub_080C31E0((u8 *)thread, *(u32 *)((u8 *)thread + 0x24));
+        sub_080C31E0((u8 *)thread, (((Field_u32 *) ((u8 *)thread + 0x24))->v));
         return;
     }
-    *(u32 *)(anim14 + 4) = 0;
+    anim14->m4 = 0;
     if (refHolder->ref->flags & 1) {
-        *(u16 *)(sprite + 2) |= 0x10;
+        sprite->m2 |= 0x10;
         *(u32 *)anim14 = 0x4000;
     } else {
         *(u32 *)anim14 = 0xFFFFC000;
     }
-    *(u16 *)((u8 *)work + 4) |= 0x100;
+    (((Field_u16 *) ((u8 *)work + 4))->v) |= 0x100;
     setAnimationFrame(sprite, anim, 0, 1);
     registerScriptObject((u8 *)thread, 0);
     thread->flags |= 0x1000;
@@ -139,14 +159,14 @@ void sub_08058E78(struct ScriptThread *thread)
     _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
     {
         u32 timerAddr = 2 * (u32)thread->stateIndex;
-        u8 *timerByte;
+        Rec_sub_08058E78_timerByte *timerByte;
         timerAddr += (u32)thread;
         timerByte = (u8 *)timerAddr;
-        *(u8 *)(timerByte + 0x19) = *(u8 *)(timerByte + 0x19) + 1;
+        timerByte->m19 = timerByte->m19 + 1;
     }
     {
         u8 *stepByte = (u8 *)thread + 0x18;
         stepByte += thread->stateIndex * 2;
-        _call_via_r1((u8 *)thread, *(s32 *)(*(u8 **)((u8 *)thread + 0x14) + *stepByte * 4));
+        _call_via_r1((u8 *)thread, *(s32 *)((((Field_u8 *) ((u8 *)thread + 0x14))->v) + *stepByte * 4));
     }
 }

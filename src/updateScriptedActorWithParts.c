@@ -9,7 +9,7 @@ extern s32 checkActorViewBounds(s32, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern s32 sub_08013558(s32, void *, void *);
 extern void spawnContactEffectOnHit(void *, void *);
-extern void sub_0803E4A8(void *, void *);
+extern void updateScriptedPartTilesForFrame(void *, void *);
 extern void _call_via_r1(void *, s32);
 extern void _call_via_r3(void *, void *, s32, s32);
 extern u32 D_0866E038[];
@@ -116,6 +116,6 @@ void updateScriptedActorWithParts(u8 *entity)
       }
     }
   }
-  sub_0803E4A8(entity, sprite);
+  updateScriptedPartTilesForFrame(entity, sprite);
   sub_08013C8C(entity, sprite);
 }

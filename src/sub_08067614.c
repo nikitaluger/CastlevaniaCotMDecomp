@@ -10,7 +10,7 @@ extern void startEffectTimer(void *a, s32 b, s32 c);
 extern void sub_0806C6B0(void *a, s32 b, void *c, void *d);
 extern void sub_080C31E4(void *a, void *b, s32 c);
 
-extern u8 D_080DEA88[];
+extern u8 gActorResourceTable[];
 extern u8 gMainObjTimerCallbacks[];
 
 void sub_08067614(void *entity)
@@ -46,7 +46,7 @@ void sub_08067614(void *entity)
     timerResult = stepDelayTimer(timer, view);
     if (timerResult == 0) {
         u8 *effectData;
-        effectTable = D_080DEA88;
+        effectTable = gActorResourceTable;
         effectTable += 0x704;
         startEffectTimer(timer, 0, *(s32 *)effectTable);
         *(s8 *)((u8 *)entity + (*(s16 *)((u8 *)entity + 0x22) * 2) + 0x19) = (s8)timerResult;

@@ -17,9 +17,11 @@ extern u32 gMainObjTimerCallbacks;
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 
-void sub_0803B2F8(u8 *thread)
+void sub_0803B2F8(u8 *thread_in)
 {
+  u8 * thread;
     u8 *__base_gCameraState;
+    u8 *__base_gCameraState_1;
     u8 *__base_gMainWorkspace;
     u8 *refHolder;
     u8 *sprite;
@@ -33,7 +35,8 @@ void sub_0803B2F8(u8 *thread)
     s32 slot;
     u32 attrs;
 
-    refHolder = *(u8 **)(thread + 0xAC);
+    refHolder = *(u8 **)(thread_in + 0xAC);
+  thread = thread_in;
     { sprite = allocSpriteObject(); }
     if (sprite == 0)
         goto fail;
@@ -54,21 +57,21 @@ void sub_0803B2F8(u8 *thread)
     if ((slot << 16) < 0)
         goto fail;
     { u8 *__fence_gfxInit; do { __fence_gfxInit = gfxInit; } while (0); do { do { do { initSpriteGraphics(sprite, __fence_gfxInit, (s32)sub_0803BAC0 + 0x63 * 0xC); } while (0); } while (0); } while (0); }
-    __base_gCameraState = allocEffectPart();
-    *(u8 **)(work + 0x28) = __base_gCameraState;
-    if (__base_gCameraState == 0)
+    __base_gCameraState_1 = allocEffectPart();
+    *(u8 **)(work + 0x28) = __base_gCameraState_1;
+    if (__base_gCameraState_1 == 0)
         goto fail;
-    __base_gCameraState[1] = 0;
-    __base_gCameraState[2] = 8;
-    do { __base_gCameraState[3] = 1; } while (0);
-    *(u16 *)(__base_gCameraState + 4) = *(u16 *)(gSpriteKindTable + 0x63 * 0x14);
-    *(u16 *)(__base_gCameraState + 8) = D_080CF2A0[1];
-    *(u16 *)(__base_gCameraState + 0xA) = D_080CF2A0[2];
-    *(u16 *)(__base_gCameraState + 6) = D_080CF2A0[0];
-    *(u16 *)(__base_gCameraState + 0xC) = D_080CF2A0[3];
-    *(u16 *)(__base_gCameraState + 0xE) = *(u16 *)(gSpriteKindTable + 0x63 * 0x14 + 4);
-    *(u32 *)(__base_gCameraState + 0x10) = (u32)sprite;
-    *(u16 *)(__base_gCameraState + 0x14) = 0;
+    __base_gCameraState_1[1] = 0;
+    __base_gCameraState_1[2] = 8;
+    do { __base_gCameraState_1[3] = 1; } while (0);
+    *(u16 *)(__base_gCameraState_1 + 4) = *(u16 *)(gSpriteKindTable + 0x63 * 0x14);
+    *(u16 *)(__base_gCameraState_1 + 8) = D_080CF2A0[1];
+    *(u16 *)(__base_gCameraState_1 + 0xA) = D_080CF2A0[2];
+    *(u16 *)(__base_gCameraState_1 + 0xC) = D_080CF2A0[3];
+    *(u16 *)(__base_gCameraState_1 + 6) = D_080CF2A0[0];
+    *(u16 *)(__base_gCameraState_1 + 0xE) = *(u16 *)(gSpriteKindTable + 0x63 * 0x14 + 4);
+    *(u32 *)(__base_gCameraState_1 + 0x10) = (u32)sprite;
+    *(u16 *)(__base_gCameraState_1 + 0x14) = 0;
     do { do { do { do { attrs = (*(u16 *)sprite & 0xC00) |
             (((*(s16 *)(work + 0x22) << 6) + 0x200) |
              ((*(u16 *)(work + 0x22) + 8) << 12)); } while (0); } while (0); } while (0); } while (0);
