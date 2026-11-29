@@ -4,6 +4,6 @@ s32 sub_0809683C(void)
   {
     return 0;
   }
-  return (char) (-1);
+  return -1;
 }
 
