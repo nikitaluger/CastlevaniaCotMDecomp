@@ -6,7 +6,7 @@ void releaseEntityIfOffscreen(void *, void *);
 s32 checkGlobalStateChange(void *, void *, void *);
 void sub_0806D588(void *, void *);
 void spawnKind2CEntity(s32, s32, s32, s32);
-u8 sub_08072280(s32, s32, s32, s32);
+u8 getApproxAngle64(s32, s32, s32, s32);
 void sub_080C31E0(void *, s32);
 
 /* Update a scripted entity's motion while it is active: tick its timer and
@@ -34,7 +34,7 @@ void sub_08083EBC(void *entity) {
             s32 y0 = *(s32 *)((u8 *)body + 4);
             s32 x1 = x0 + *(s32 *)((u8 *)body + 8);
             s32 y1 = y0 + *(s32 *)((u8 *)body + 0x0C);
-            s32 frac = sub_08072280(x0, y0, x1, y1);
+            s32 frac = getApproxAngle64(x0, y0, x1, y1);
             s32 angle = 0x100 - frac;
             *(s16 *)((u8 *)component + 8) = (s16)(angle << 8);
         }

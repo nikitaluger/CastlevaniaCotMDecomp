@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795988587.1041806,
- "revision": 75774,
+ "saved_at": 1795992727.8787532,
+ "revision": 75827,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2235,17 +2235,6 @@
     "-O2"
    ]
   },
-  "375364:134593092": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateScriptedSteeringEntity",
-   "vram": 134593092
-  },
   "782176:134999904": {
    "vram": 134999904,
    "function": "sub_080BEF60",
@@ -2255,30 +2244,7 @@
     "-fno-strength-reduce",
     "-mthumb-interwork",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
-  },
-  "607188:134824916": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_080943D4",
-   "vram": 134824916
-  },
-  "450644:134668372": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_0806E054",
-   "vram": 134668372
+   ]
   }
  },
  "instructions": "",
@@ -2840,7 +2806,6 @@
  "claim_order": "",
  "priority": [
   "sub_08085440",
-  "sub_0806BCD8",
   "sub_0800022C",
   "sub_0805F7BC",
   "sub_0805F590",
@@ -2905,12 +2870,11 @@
   "local_source_8589938845": "common_local_source_8589938845.h",
   "local_source_8589938850": "common_local_source_8589938850.h",
   "local_source_8589938934": "common_local_source_8589938934.h",
+  "local_source_8589938947": "common_local_source_8589938947.h",
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h",
-  "local_source_8589938947": "common_local_source_8589938947.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -3540,8 +3504,8 @@
   },
   "sub_0800377C": {
    "vram": 134231932,
-   "best_score": 1435,
-   "best_by": "permuter-8589939419"
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": false
   },
   "sub_080038C0": {
    "vram": 134232256,
@@ -13521,7 +13485,7 @@
   "updateScriptedSteeringEntity": {
    "vram": 134593092,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "updateSteerTowardPlayerStep": {
    "vram": 134593344,
@@ -13915,8 +13879,8 @@
   },
   "sub_0805F7BC": {
    "vram": 134608828,
-   "best_score": 24156,
-   "best_by": "permuter-8589939423"
+   "best_score": 14512,
+   "best_by": "opencode-hy4-flash-free-110"
   },
   "isOutsideCameraBounds": {
    "vram": 134609332,
@@ -14820,7 +14784,7 @@
   },
   "sub_0806BCD8": {
    "vram": 134659288,
-   "best_score": 84244,
+   "best_score": 82050,
    "best_by": "opencode-hy4-flash-free-109"
   },
   "resetActorForm": {
@@ -15443,7 +15407,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08072280": {
+  "getApproxAngle64": {
    "vram": 134685312,
    "matched_by": "opencode-free-1",
    "readable": false
@@ -15535,8 +15499,8 @@
   },
   "sub_080749E4": {
    "vram": 134695396,
-   "best_score": 2540,
-   "best_by": "permuter-8589939314"
+   "best_score": 1390,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_08074B60": {
    "vram": 134695776,
@@ -17030,7 +16994,7 @@
   },
   "sub_08085440": {
    "vram": 134763584,
-   "best_score": 54865,
+   "best_score": 26285,
    "best_by": "opencode-hy4-flash-free-108"
   },
   "retargetActionForPhase": {
@@ -25135,8 +25099,8 @@
   },
   "sub_080C18AC": {
    "vram": 135010476,
-   "best_score": 4015,
-   "best_by": "permuter-8589939416"
+   "best_score": 3865,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_080C1984": {
    "vram": 135010692,
@@ -25424,6 +25388,7 @@
   "sub_080BB898": "local_source_8589938845",
   "sub_080BB984": "local_source_8589938850",
   "sub_080BE99C": "local_source_8589938934",
+  "sub_080BEF60": "local_source_8589938947",
   "sub_080C0DA0": "local_source_8589939021"
  },
  "layout": [
@@ -41340,7 +41305,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08072280",
+   "name": "getApproxAngle64",
    "vram": 134685312,
    "size": 96,
    "status": "open"
@@ -57380,6 +57345,12 @@
    "kind": "func"
   },
   {
+   "name": "getApproxAngle64",
+   "address": 134685312,
+   "size": 96,
+   "kind": "func"
+  },
+  {
    "name": "setDirectionVector",
    "address": 134685408,
    "size": 84,
@@ -60592,7 +60563,7 @@
   },
   {
    "address": 33693328,
-   "type": "struct CameraState",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -60662,7 +60633,7 @@
   },
   {
    "address": 33710064,
-   "type": "struct S_02025FF0",
+   "type": "u8[]",
    "source": "match"
   },
   {

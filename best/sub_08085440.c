@@ -26,6 +26,7 @@ extern void sub_08005E80(s32 sound);
     SUB_COST \
     recordSpawnEvent(); \
     sub_08005E80(snd); \
+    sub_0806DE0C(); \
     return;
 
 #define FULL_Z(f0, f1, f2, snd) \
@@ -35,58 +36,60 @@ extern void sub_08005E80(s32 sound);
     recordSpawnEvent(); \
     *(u32 *)((u8 *)a2 + 0x70) = 0; \
     sub_08005E80(snd); \
+    sub_0806DE0C(); \
     return;
 
 void sub_08085440(void *arg0, void *arg1, void *arg2, s32 arg3) {
-char *__repair_addr;
-
+    u8 *gs;
     void *a0 = arg0;
     void *a1 = arg1;
     void *a2 = arg2;
     s32 a3;
-    u8 *gs = gGameStatus;
-    u8 *ws = D_02025FF0;
-    s32 sel = (s32)ws[0x14ED] - 0x11;
+    u8 *ws;
+    
     a3 = arg3;
-    if ((u32)sel > 0x49) { sub_08005E80(0x6B); return; }
-    switch (sel) {
-__repair_addr = (char *)(ws + 0x14F4);
+    gs = gGameStatus;
+    ws = D_02025FF0;
+    a3 = (s32)ws[0x14ED] - 0x11;
+    if ((u32)a3 > 0x49) goto def;
+    switch (a3) {
 
     case 0: FULL(0x36,0x37,0x38,0xC9)
     case 1: FULL(0x39,0x3A,0x3B,0xCA)
     case 2: FULL(0x3C,0x3D,0x3E,0xCB)
-    case 4: FULL(0x42,0x43,0x44,0xCC)
-    case 3: FULL(0x3F,0x40,0x41,0xCD)
-    case 5: FULL(0x45,0x46,0x47,0xCF)
-    case 6: *(u32 *)(__repair_addr) = 0; FULL(0x48,0x49,0x4A,0xD0)
-    case 7: *(u32 *)(ws + 0x14F4) = 0; FULL(0x4B,0x4C,0x4D,0xD1)
-    case 8: *(u32 *)(ws + 0x14F4) = 0; FULL(0x4E,0x4F,0x50,0xCE)
+    case 4: FULL(0x3F,0x40,0x41,0xCD)
+    case 3: FULL(0x42,0x43,0x44,0xCC)
+    case 6: FULL(0x45,0x46,0x47,0xCF)
+    case 7: FULL(0x48,0x49,0x4A,0xD0)
+    case 8: *(u32 *)(ws + 0x14F4) = 0; FULL(0x4B,0x4C,0x4D,0xD1)
+    case 5: *(u32 *)(ws + 0x14F4) = 0; FULL(0x4E,0x4F,0x50,0xCE)
     case 9: *(u32 *)(ws + 0x14F4) = 0; FULL(0x51,0x52,0x53,0xD2)
     case 48: FULL_Z(0x5B,0x5C,0x5D,0xDD)
     case 49: FULL_Z(0x5E,0x5F,0x60,0xDE)
     case 50: FULL_Z(0x61,0x62,0x63,0xDF)
-    case 51: FORMS(0x64,0x65,0x66) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); sub_0806DE0C(); return;
+    case 51: FORMS(0x64,0x65,0x66) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; sub_0806DE0C(); return;
     case 52: FULL_Z(0x67,0x68,0x69,0xE1)
     case 53: FULL_Z(0x6A,0x6B,0x6C,0xE2)
-    case 54: FORMS(0x70,0x71,0x72) return;
+    case 54: *(u32 *)(ws + 0x14F4) = 0; FORMS(0x70,0x71,0x72) return;
     case 55: *(u32 *)(ws + 0x14F4) = 5; FORMS(0x73,0x74,0x75) return;
-    case 56: FORMS(0x76,0x77,0x78) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); sub_08005E80(0xE5); sub_0806DE0C(); return;
-    case 57: FORMS(0x79,0x7A,0x7B) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; return;
-    case 69: FORMS(0x6D,0x6E,0x6F) return;
-    case 72: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0xF0); sub_0806DE0C(); FORMS(0x7C,0x7D,0x7E) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); return;
-    case 70: FORMS(0x13,0x13,0x13) return;
+    case 56: FORMS(0x76,0x77,0x78) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; sub_08005E80(0xE5); sub_0806DE0C(); return;
+    case 57: *(u32 *)(ws + 0x14F4) = 0; FORMS(0x79,0x7A,0x7B) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; return;
+    case 69: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0x6B); sub_0806DE0C(); FORMS(0x6D,0x6E,0x6F) return;
+    case 73: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0xF0); sub_0806DE0C(); FORMS(0x7C,0x7D,0x7E) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); return;
+    case 70: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0xED); sub_0806DE0C(); FORMS(0x11,0x12,0x13) return;
     case 64:
     case 65:
     case 66:
     case 67:
     case 68:
-    case 62: sub_08005E80(0x6B); sub_0806DE0C(); FORMS(0x11,0x12,0x13) return;
+    case 72: recordSpawnEvent(); *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0x6B); sub_0806DE0C(); FORMS(0x11,0x12,0x13) return;
     case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
     case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25:
     case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 33:
     case 34: case 35: case 36: case 37: case 38: case 39: case 40: case 41:
     case 42: case 43: case 44: case 45: case 46: case 47:
-    case 58: case 59: case 60: case 61: case 71: case 73:
-    default: sub_08005E80(0x6B); return;
+    case 58: case 59: case 60: case 61: case 71:
+    default:
+def: sub_08005E80(0x6B); sub_0806DE0C(); FORMS(0x11,0x12,0x13) return;
     }
 }

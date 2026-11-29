@@ -34,7 +34,7 @@ void sub_080749E4(void *arg0)
   work[0x55] = v;
   switch (work[0x55])
   {
-    case 0x21:
+    case 0x21 ... 0x26:
 
     case 0x28:
 
@@ -53,8 +53,7 @@ void sub_080749E4(void *arg0)
     case 0x33:
       *((u32 *) (sprite + 0x24)) = (u32) 0x0849ACB4;
       startEffectTimer((struct Timer *) (work + 0x20), 0, (s32) 0x0849ACFC);
-      *((u32 *) (sprite + 0x1C)) = (u32) 0x80000404;
-      return;
+      break;
 
     case 0x34:
       *((u32 *) (sprite + 0x24)) = (u32) 0x0849BA50;
@@ -81,10 +80,9 @@ void sub_080749E4(void *arg0)
       startEffectTimer((struct Timer *) (work + 0x20), 0, (s32) 0x084A56A0);
       break;
 
-    default:
-      break;
-
   }
+
+  *((u32 *) (sprite + 0x1C)) = (u32) 0x80000406;
 
   {
     u32 zero;

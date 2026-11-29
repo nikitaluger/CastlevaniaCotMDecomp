@@ -9,12 +9,14 @@ extern u16 sub_0806D5C4(u16, u16);
 
 u16 sub_0806BCD8(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3)
 {
-    u8 *gs = gGameStatus;
-    volatile s32 a = 0, b = 0, c = 0, d = 0, e = 0;
-    s32 acc = 0;
-    u8 *gw = (u8 *)&gMainWorkspace;
+    u8 * volatile a0 = arg0;
+    u8 * volatile gs = gGameStatus;
+    volatile s32 a = 0, b = 0, e = 0, c = 0, d = 0;
     u8 *tbl = D_080DFC84;
+    u8 *gw = (u8 *)&gMainWorkspace;
+    volatile s32 acc = 0;
     u32 *p;
+    u32 *saved;
     u32 *cnt;
     u32 *q;
     u32 *cnt2;
@@ -24,7 +26,8 @@ u16 sub_0806BCD8(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3)
     s32 hf;
     if (*gw == 3) return 0;
     if (*(u32 *)(arg2 + 0x8c) != 0) return 0;
-    if (*(u32 *)(arg2 + 0x9c) == 2) {
+    saved = (u32 *)(arg2 + 0x9c);
+    if (*saved == 2) {
         p = (u32 *)(arg2 + 0xa8);
         cnt = (u32 *)(arg2 + 0xa4);
         *p += divInt32(*(u32 *)(gs + 0x2c8), 0x1770);
@@ -75,6 +78,20 @@ u16 sub_0806BCD8(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3)
             e = tbl[off + 2];
         }
     }
-    return (u16)(a + b + c + d + e + acc + (s32)arg0 + (s32)arg1 + (s32)arg3 + (s32)gs);
+    if (*saved == 3) {
+        acc *= 4;
+        if (e == 3) {
+            e = 0;
+            *saved = e;
+            if (*saved == 1) {
+                acc *= 4;
+                if (e == 1) {
+                    e = 0;
+                    *saved = e;
+                }
+            }
+        }
+    }
+    return (u16)(a + b + c + d + e + acc + (s32)a0 + (s32)arg1 + (s32)arg3 + (s32)gs);
 }
 

@@ -8,7 +8,7 @@ struct DoubleBits {
 void sub_080C18AC(void *src, void *dst) {
     u32 *s = (u32 *)src;
     volatile u32 *d = (volatile u32 *)dst;
-    struct DoubleBits x;
+    struct DoubleBits x __attribute__((aligned(8)));
     u32 lo, mant, exp, mh, ml;
     u32 temp;
     x.lo = s[1];
@@ -39,8 +39,7 @@ void sub_080C18AC(void *src, void *dst) {
         if ((lo | mant) == 0) {
             d[0] = 4;
         } else {
-            temp = mant & 0x80000;
-            d[0] = temp ? 1 : 0;
+            if (mant & 0x80000) { d[0] = 1; } else { d[0] = 0; }
             d[3] = lo;
             d[4] = mant;
         }

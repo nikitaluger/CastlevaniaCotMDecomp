@@ -1,5 +1,5 @@
 extern s32 isGameStatusFlagSet(s32);
-extern u8 D_02020BD8[];
+extern u8 gSpawnRecs[];
 extern u8 D_02027858[];
 extern u8 D_02027870[];
 extern u8 D_02027850[];
@@ -18,7 +18,7 @@ void sub_0805F590(u8 *obj)
   u8 *state = *((u8 **) (obj + 0x3c));
   s32 count = 0;
   u8 *item = *((u8 **) state);
-  u8 *buf = D_02020BD8;
+  u8 *buf = gSpawnRecs;
   s32 bounds[6];
   u32 i;
   u8 *temp;
@@ -97,7 +97,7 @@ void sub_0805F590(u8 *obj)
   for (i = 0; i < ((u16) (*((u16 *) (state + 4)))); i++)
   {
     u16 flags;
-    item = *((u8 **) ((D_02020BD8 + 4) + (i * 8)));
+    item = *((u8 **) ((gSpawnRecs + 4) + (i * 8)));
     flags = *((u16 *) (item + 0xa));
     if (!(flags & 0x100))
     {

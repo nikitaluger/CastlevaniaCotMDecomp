@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="780" viewBox="0 0 840 780" role="img" aria-labelledby="title desc">
-<title id="title">4,131 / 4,480 functions matched (92.2%)</title>
+<title id="title">4,135 / 4,480 functions matched (92.3%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="780" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">4,131 / 4,480 functions matched (92.2%)</text>
+<text x="20" y="59" font-size="16">4,135 / 4,480 functions matched (92.3%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="737.679" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="738.393" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 4,131</text>
+<text x="36" y="118" font-size="13">Matched: 4,135</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 349</text>
+<text x="236" y="118" font-size="13">Attempt: 345</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -458,8 +458,8 @@
 <g><title>stepDelayTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800377C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="690.000" y="170" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_0800377C: {&#x27;matched&#x27;: 1}</title>
+<rect x="690.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080038C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="170" width="8.000" height="8" fill="#238636"/>
@@ -7706,8 +7706,8 @@
 <g><title>sub_0806DF88: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0806E054: {&#x27;attempt&#x27;: 1}</title>
-<rect x="50.000" y="480" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_0806E054: {&#x27;matched&#x27;: 1}</title>
+<rect x="50.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnKind2CEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="480" width="8.000" height="8" fill="#238636"/>
@@ -7973,7 +7973,7 @@
 <g><title>sub_08072270: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08072280: {&#x27;matched&#x27;: 1}</title>
+<g><title>getApproxAngle64: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setDirectionVector: {&#x27;matched&#x27;: 1}</title>
@@ -10217,8 +10217,8 @@
 <g><title>sub_0809438C: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080943D4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="420.000" y="580" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_080943D4: {&#x27;matched&#x27;: 1}</title>
+<rect x="420.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08094580: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="580" width="8.000" height="8" fill="#238636"/>
@@ -13868,8 +13868,8 @@
 <g><title>sub_080BEE6C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="580.000" y="730" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080BEF60: {&#x27;attempt&#x27;: 1}</title>
-<rect x="590.000" y="730" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_080BEF60: {&#x27;matched&#x27;: 1}</title>
+<rect x="590.000" y="730" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080BEFB0: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="730" width="8.000" height="8" fill="#238636"/>
