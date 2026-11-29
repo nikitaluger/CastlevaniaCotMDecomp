@@ -2010,6 +2010,18 @@
     "-fprologue-bugfix"
    ],
    "timeout": 20
+  },
+  "624468:134842196": {
+   "vram": 134842196,
+   "function": "sub_08098754",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -2553,7 +2565,8 @@
   "local_source_8589937677": "common_local_source_8589937677.h",
   "local_source_8589935123": "common_local_source_8589935123.h",
   "local_source_8589939021": "common_local_source_8589939021.h",
-  "local_source_8589937631": "common_local_source_8589937631.h"
+  "local_source_8589937631": "common_local_source_8589937631.h",
+  "local_source_8589937906": "common_local_source_8589937906.h"
  },
  "functions": {
   "sub_08000468": {
@@ -19183,8 +19196,8 @@
   },
   "sub_08098754": {
    "vram": 134842196,
-   "best_score": 215,
-   "best_by": "opencode-free-1"
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": false
   },
   "updateSceneObjectFromActor": {
    "vram": 134842212,
