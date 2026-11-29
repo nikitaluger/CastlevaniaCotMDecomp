@@ -13,55 +13,57 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 
+/* Choose an attack from target facing and distance: play the forward-attack
+ * frame when the target is ahead, otherwise face it and pick a step callback. */
 void selectActorAttack(u8 *self) {
     void *sprite;
-    u8 *state;
+    u8 *work;
     u8 *anim;
     u8 *body;
-    s32 v;
+    s32 targetSide;
     s16 slot;
 
     sprite = *(void **)(self + 0x38);
-    state = *(u8 **)(self + 0x3c);
-    anim = state + 0x34;
-    body = state + 0x48;
+    work = *(u8 **)(self + 0x3c);
+    anim = work + 0x34;
+    body = work + 0x48;
 
     *(u8 *)(body + 0x1e) = 0;
-    v = sub_08014938(*(s32 *)(state + 8));
+    targetSide = sub_08014938(*(s32 *)(work + 8));
     if (*(u16 *)((u8 *)sprite + 2) & 0x10) {
-        if (v == 1) goto body_check;
+        if (targetSide == 1) goto body_check;
         goto fail;
     } else {
-        if (v != -1) goto fail;
+        if (targetSide != -1) goto fail;
     }
 body_check:
     if (*(u8 *)(body + 0x20) != 1) goto fail;
-    if (sub_08014900(*(s32 *)(state + 8)) <= 0x700000) goto fail;
-    if (*(s32 *)(state + 0x10) == 0) goto fail;
-    *(s32 *)(state + 0x14) = 0xFFFA0000;
+    if (sub_08014900(*(s32 *)(work + 8)) <= 0x700000) goto fail;
+    if (*(s32 *)(work + 0x10) == 0) goto fail;
+    *(s32 *)(work + 0x14) = 0xFFFA0000;
     sub_080114DC((s32)sprite, anim, 0x25, 0);
     slot = *(s16 *)(self + 0x22);
     *(u8 *)(self + slot * 2 + 0x19) = 0;
     goto call3;
 fail:
-    *(s32 *)(state + 0x10) = 0;
-    setSpriteFacingToTarget((s32)sprite, *(s32 *)(state + 8));
-    if (*(s32 *)(state + 0xc) - gMainWorkspace.field1750 <= (0xC0 << 15)) goto call4;
-    *(s32 *)(state + 0x14) = 0xFFFA0000;
+    *(s32 *)(work + 0x10) = 0;
+    setSpriteFacingToTarget((s32)sprite, *(s32 *)(work + 8));
+    if (*(s32 *)(work + 0xc) - gMainWorkspace.field1750 <= (0xC0 << 15)) goto call4;
+    *(s32 *)(work + 0x14) = 0xFFFA0000;
     sub_080114DC((s32)sprite, anim, 0x1F, 0);
     slot = *(s16 *)(self + 0x22);
     *(u8 *)(self + slot * 2 + 0x19) = 0;
 call3:
     {
-        s32 *hookSlot = &gMainObjTimerCallbacks;
-        sub_080C31E4(self + 0x18, self + 0x22, *hookSlot);
+        s32 *timerSlot = &gMainObjTimerCallbacks;
+        sub_080C31E4(self + 0x18, self + 0x22, *timerSlot);
     }
     return;
 call4:
     slot = *(s16 *)(self + 0x22);
     *(u8 *)(self + slot * 2 + 0x19) = 0;
     {
-        s32 *hookSlot = &gScriptStepCallbacks;
-        sub_080C31E8(self + 0x18, self + 0x22, 2, (void *)*hookSlot);
+        s32 *stepSlot = &gScriptStepCallbacks;
+        sub_080C31E8(self + 0x18, self + 0x22, 2, (void *)*stepSlot);
     }
 }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795920539.128144,
- "revision": 75017,
+ "saved_at": 1795920810.4898655,
+ "revision": 75024,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1832,8 +1832,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "667252:134884980": {
    "vram": 134884980,
@@ -1844,8 +1843,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -2372,11 +2370,11 @@
   "local_source_8589937855": "common_local_source_8589937855.h",
   "local_source_8589937860": "common_local_source_8589937860.h",
   "local_source_8589938117": "common_local_source_8589938117.h",
+  "local_source_8589938191": "common_local_source_8589938191.h",
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "local_source_8589938191": "common_local_source_8589938191.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -11266,7 +11264,7 @@
   },
   "sub_0804D12C": {
    "vram": 134533420,
-   "best_score": 330,
+   "best_score": 270,
    "best_by": "opencode-hy4-flash-free-64"
   },
   "updateEntityActionScript": {
@@ -18801,7 +18799,7 @@
   },
   "sub_08097294": {
    "vram": 134836884,
-   "best_score": 5035,
+   "best_score": 1585,
    "best_by": "opencode-iceman-contributor-free-10"
   },
   "sub_08097438": {
@@ -21979,10 +21977,10 @@
    "matched_by": "opencode-hy4-flash-free-65",
    "readable": false
   },
-  "sub_080AF28C": {
+  "updateKind64EffectVariant1": {
    "vram": 134935180,
    "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "readable": true
   },
   "sub_080AF954": {
    "vram": 134936916,
@@ -22597,7 +22595,7 @@
   "selectActorAttack": {
    "vram": 134954208,
    "matched_by": "opencode-hy4-flash-free-96",
-   "readable": false
+   "readable": true
   },
   "sub_080B3DE4": {
    "vram": 134954468,
@@ -24799,6 +24797,7 @@
   "sub_08096F5C": "local_source_8589937855",
   "sub_08097234": "local_source_8589937860",
   "sub_080A041C": "local_source_8589938117",
+  "sub_080A2E74": "local_source_8589938191",
   "sub_080AC374": "local_source_8589939390",
   "sub_080BE99C": "local_source_8589938934"
  },
@@ -49608,7 +49607,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080AF28C",
+   "name": "updateKind64EffectVariant1",
    "vram": 134935180,
    "size": 260,
    "status": "open"
@@ -57572,6 +57571,12 @@
    "kind": "func"
   },
   {
+   "name": "updateKind64EffectVariant1",
+   "address": 134935180,
+   "size": 260,
+   "kind": "func"
+  },
+  {
    "name": "spawnTwoLayerEffect",
    "address": 134937588,
    "size": 284,
@@ -59012,6 +59017,12 @@
    "kind": "data"
   },
   {
+   "name": "gKind64PoseAttrs",
+   "address": 135275812,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gKind64EffectAnimIds",
    "address": 135275836,
    "size": 0,
@@ -59026,6 +59037,12 @@
   {
    "name": "gKind64EffectTemplateIds",
    "address": 135275852,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gKind64PoseAnimIds",
+   "address": 135275856,
    "size": 0,
    "kind": "data"
   },
@@ -60619,6 +60636,11 @@
    "source": "match"
   },
   {
+   "address": 135275812,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 135275836,
    "type": "struct AnimEntry[]",
    "source": "match"
@@ -60631,6 +60653,11 @@
   {
    "address": 135275852,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 135275856,
+   "type": "s16[][2]",
    "source": "match"
   },
   {
@@ -61150,7 +61177,7 @@
   },
   {
    "address": 140975056,
-   "type": "u32[]",
+   "type": "s32",
    "source": "match"
   },
   {

@@ -45,6 +45,7 @@ void sub_08097294(u8 *entity)
     u32 yAdj;
     s32 diffY;
     s32 slot_1;
+    s32 zero;
     s32 command;
     u8 *stepStream;
 
@@ -76,6 +77,7 @@ void sub_08097294(u8 *entity)
         u16 flags = *(u16 *)sprite | *(u16 *)flagPtr;
         *(u16 *)sprite = flags;
     }
+    zero = 0;
     *((u32 *) (sprite + 0x1C)) = 0x8000000C;
     coordTable = gCameraState;
     offset -= 0x1A;
@@ -109,23 +111,20 @@ void sub_08097294(u8 *entity)
     {
         u8 *obj = (u8 *)effectResult;
         ((struct TrackerFields2 *)obj)->f1 = 7;
-        ((struct TrackerFields2 *)obj)->f2 = 0;
-        {
-            s16 *p = *((s16 **) (src + 4));
-            ((struct TrackerFields2 *)obj)->f4 = (u16)p[0];
-            ((struct TrackerFields2 *)obj)->f6 = (u16)(p[1] + 1);
-        }
-        ((struct TrackerFields2 *)obj)->f8 = 8;
-        ((struct TrackerFields2 *)obj)->fA = 0x30;
-        ((struct TrackerFields2 *)obj)->fC = (u32)entity;
+        ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->f2 = (u16)zero;
+        ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->f4 = (u16)((s16 **)(src + 4))[0][0];
+        ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->f6 = (u16)(((s16 **)(src + 4))[0][1] - 0x1F);
+        ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->f8 = 8;
+        ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->fA = 0x28;
+        ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->fC = (u32)entity;
     }
-    *((u16 *) (state + 0x14)) = 0;
-    *((u16 *) (state + 0x16)) = 0;
-    *((u16 *) (state + 0x18)) = 0;
+    *((u16 *) (state + 0x14)) = (u16)zero;
+    *((u16 *) (state + 0x16)) = (u16)zero;
+    *((u16 *) (state + 0x18)) = (u16)zero;
     *((u32 *) (entity + 0x9C)) = ((u32) sub_080979C4) + 1;
     *((u16 *) (entity + 2)) |= 0x1000;
     slot_1 = *((s16 *) (entity + 0x22));
-    *((u8 *) ((entity + 0x19) + (slot_1 * 2))) = 0;
+    *((u8 *) ((entity + 0x19) + (slot_1 * 2))) = (u8)zero;
     sub_080C31E4(entity + 0x18, entity + 0x22, *((s32 *) 0x08671BB0));
     slot_1 = *((s16 *) (entity + 0x22));
     *((u8 *) ((entity + 0x19) + (slot_1 * 2))) += 1;

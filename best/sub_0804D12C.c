@@ -118,8 +118,7 @@ body:
         *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) += 1;
         {
             u8 *scriptPtr = scriptBase + *(s16 *)((u8 *)entity + 0x22) * 2;
-            s32 *callbackTable = *(s32 **)((u8 *)entity + 0x14);
-            sub_080C31E0((u8 *)entity, callbackTable[*scriptPtr]);
+            sub_080C31E0((u8 *)entity, (*(s32 **)((u8 *)entity + 0x14))[*scriptPtr]);
         }
     }
 }
