@@ -2040,6 +2040,17 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
+  },
+  "44556:134262284": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "function": "handleMenuSelection",
+   "vram": 134262284
   }
  },
  "instructions": "",
@@ -2636,7 +2647,8 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h"
+  "local_source_8589939390": "common_local_source_8589939390.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_08000468": {
@@ -4002,7 +4014,7 @@
   "handleMenuSelection": {
    "vram": 134262284,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": true
+   "readable": false
   },
   "updateSaveCopyMenu": {
    "vram": 134262540,

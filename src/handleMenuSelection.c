@@ -3,7 +3,7 @@ extern void *gMenuScriptCallback;
 struct S_02021E90 { u8 _0[0x146C]; u16 f146C; };
 extern struct S_02021E90 gCameraState;
 extern void sub_08005E80(s32);
-extern void playSoundAndLoadTiles(s32, s32, s32);
+extern void sub_0800B824(s32, s32, s32);
 extern s32 sub_0800B8C4(void *, s32);
 extern void sub_0800B9A8(s32, s32, void *);
 extern s32 sub_080103F0(u8);
@@ -13,7 +13,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
 /* Handles a menu-style selection for an entity: updates the highlighted entry,
  * confirms it when available (playing feedback sound/effects and advancing the
  * AI script), or clears the selection state when the owning entity is idle. */
-/* Handles a menu-style selection for an entity: confirms the highlighted save slot with sound and effects, or clears the selection state when the owning menu is idle. */ void handleMenuSelection(u8 *self) {
+void sub_0800AE0C(u8 *self) {
     u8 *parent;
     s32 parentState;
     s32 selectionChanged;
@@ -37,7 +37,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
                         self[0x54] = 1;
                     }
                     sub_0800B9A8((s8)self[0x54], 2, parent);
-                    playSoundAndLoadTiles(0x81D7, 0x270, 0x600);
+                    sub_0800B824(0x81D7, 0x270, 0x600);
                     scriptIndex = *(s16 *)(self + 0x22);
                     *(self + scriptIndex * 2 + 0x19) = 0;
                     {
