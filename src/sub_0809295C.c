@@ -1,4 +1,4 @@
-volatile unsigned char sub_0809295C(void)
+s32 sub_0809295C(void)
 {
   if ((*((s16 *) 0x020279E8)) == 0xE)
   {
