@@ -30,7 +30,7 @@ return_one:
 main:
     *(u16 *)(q + 8) = *(u16 *)(q + 8) + 0x400;
     v = divideInt(*(s32 *)(arg1 + 0xC) << 4, *(volatile s32 *)(arg1 + 8)) << 4;
-    v = (u32)v > 0x10000 ? 0x10000 : v;
+    if ((u32)v > 0x10000) v = 0xFFFF;
     *(u16 *)(q + 4) = v;
     *(u16 *)(q + 6) = v;
 
