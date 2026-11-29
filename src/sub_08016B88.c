@@ -3,20 +3,20 @@ extern u32 gMainObjTimerCallbacks;
 void sub_080C31E4(void *, void *, u32);
 
 void sub_080171A4(void *arg0)
-{
-    u8 *p = arg0;
-    u8 *r2 = *(u8 **)(p + 0x3C);
-    u8 *r1 = r2 + 0x48;
+;
+                 
+                                
+                       
 
-    *(u16 *)(r1 + 0x1A) = *(u16 *)(r1 + 0x1A) - 1;
-    if ((s16)*(u16 *)(r1 + 0x1A) < 0)
-    {
-        *(u32 *)(r2 + 0x10) = 0;
-        *(u16 *)(r1 + 0x16) = 0x1E;
-        *(u8 *)(p + *(s16 *)(p + 0x22) * 2 + 0x19) = 0;
-        sub_080C31E4(p + 0x18, p + 0x22, gMainObjTimerCallbacks);
-    }
-}
+                                                  
+                                     
+     
+                                
+                                   
+                                                       
+                                                                 
+     
+ 
 
 void sub_08016B88(void)
 {
