@@ -362551,15 +362551,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d27155bb63c98443978544c05bdf9177b1694dc17594e3d87a8c71c9746fb9d1:d0139d33f977de79b1e7539a7253f1ec86d6dec1d68da682e0a8c66f467dddb2"
  },
  {
-  "function": "sub_08058E78",
-  "text": "Best 2505 (91.8%), ~40 diff rows. Structure solved: twin scriptCmdSpawnReferencedSprite with switch 0x163->0x53/0x164->0x7B, slot 0x6C, callback sub_080592F0. Post-pool tail: sub_080121F8(work,anim+0x18) check, anim+0x14=0x4000/0xFFFFC000 by flags&1, work->f4|=0x100, setAnimationFrame, registerScriptObject, thread->flags|=0x1000, state increment, callback 0x08671BB0. Tried: s16 refType 2535 (correct ldrsh), u16 2505, def local 3355 worse, zero variable worse, findKindIndex prototype equal. Remaining: callee-saved allocation ties (spriteDef r0/r1, state=1 sl copy, zero r4, thread->flags) and pool offsets +4. Linker diagnostics are known false positives.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795853140.9383664,
-  "score_before": 10405,
-  "score_after": 2505,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d27155bb63c98443978544c05bdf9177b1694dc17594e3d87a8c71c9746fb9d1:ac75084177ec33431d4a3f1ed8ec9fa2f69ac851224860e171ceae595fe345d1"
- },
- {
   "function": "sub_0803AA4C",
   "text": "Saved best 1755 at revision b455bc4324685c721dd4 (was 1885 from previous agents). CONFIRMED improvement: reading the offset table value as the RIGHT operand (`entity->x - *(D_080CF1D8 + idx*8)` and `entity->x + ...`) in both flip arms took 1885 -> 1755; keep it. CONFIRMED real constant bug still in saved best: target's flag OR is `movs r3,#0x80; lsls r3,#5; adds r1,r3,#0; orrs r0,r1` = 0x1000, and all matched twins use `owner->flags |= 0x1000`; saved best's `|= 0x10` is wrong. Changing it alone scored 2260 because the 3-instruction constant encoding adds 2 instructions and shifts every later pc-relative pool offset; 0x10 was compensating for dead do-while(0) blocks that emit extra `movs r0,r0`. FAILED/WORSE: declaring a local `u8 *offsets = D_080CF1D8` inside each branch (2820) changes allocator badly \u2014 do not repeat. Flags O1/O2/O3/Os and -fno-strength-reduce variants all give the same 1755; local repairs (callee widths, address association) all equal or worse. Remaining genuine diffs: base literal `ldr r2,[pc]` loaded early in target (right after `strh r0,[r7,#2]`) but late in ours (after `lsls`); target y uses `adds r0,r2,#4` then `adds r1,r1,r0`, ours `adds r0,#4` then `adds r1,r0,r2`; r0/r1 swaps around X block; r2/r3/r8 swaps in findKindIndex/graphics block; one extra `ldr r0,[r6,#0x28]` after `rsb.w r8,r0,#0xc`; extra `movs r0,r0` near epilogue. Many 'you call X where original calls something else' rows are false positives from shifted bl displacement. Untested high-value combo: apply the correct 0x1000 constant AND delete both `do { do { ... } while (0); } while (0);` wrappers (the dead one after `goto cont;` and the one around the final sub_080C31E0) at the same time, to keep length at 278 and realign pool literals.",
   "by": "opencode-hy4-flash-free-65",
@@ -366737,15 +366728,6 @@
   "score_before": 6720,
   "score_after": 2250,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7fc0b6ad580a52439be1c5d4fcdf53826a61f4f103bb128573b8c54a415c1275:51ac062319792d4767b7c1612ce1ffece66adaef47a945057e74defdb3accbf0"
- },
- {
-  "function": "sub_08058E78",
-  "text": "Hard wall, 11+ attempts, best 2505 (u16 refType, 44 rows); s16 gives 38 rows but 2535. Tested: prototype alignment (all neutral 2505), twin's u32 zero local (2535, worse). All linker pointer/callee diagnostics are false positives from literal-pool drift (pool word 0x080592F1 = sub_080592F0+1). Matched twin scriptCmdSpawnReferencedSprite (65% similar) is the structural reference. First real rows: ldr r0,[pc,#0x18] vs #0x14; target movs r2,#4 + ldrsh [r0,r2] vs ldrh [r0,#4]; extra adds r1,r0,#0 after allocEffectPart.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795877990.2007763,
-  "score_before": 2505,
-  "score_after": 2505,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7fc0b6ad580a52439be1c5d4fcdf53826a61f4f103bb128573b8c54a415c1275:ac75084177ec33431d4a3f1ed8ec9fa2f69ac851224860e171ceae595fe345d1"
  },
  {
   "function": "sub_08054028",
@@ -373888,15 +373870,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:dd4c9d624a5de897ab86f1c43d8512b49a95236dc599608d9cadc009aeb37bb5"
  },
  {
-  "function": "sub_08058E78",
-  "text": "Hard wall, 15+ attempts, 312 insns, score 2505 (91.9%). Candidate is close in instruction count but ~44 rows differ; literal-pool drift shifts every later bl displacement, making all callee diagnostics false positives. s16 refType gives the target's ldrsh but scores worse alone (2535) \u2014 needs a combined edit. Matched twin scriptCmdSpawnReferencedSprite is 65% similar; its u32 zero local and prototype spelling were tried and did not help.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795910381.6137352,
-  "score_before": 2505,
-  "score_after": 2505,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:ac75084177ec33431d4a3f1ed8ec9fa2f69ac851224860e171ceae595fe345d1"
- },
- {
   "function": "sub_0801EF2C",
   "text": "sub_0801EF2C \u2014 frameless-leaf wall (agbcc -mthumb-interwork -O2 -fno-strength-reduce).\nTarget (15 insns): ldr r0,[r0,#0x3c]; adds r1,r0,#0; adds r1,#0x48; ldrh r0,[r1]; subs r0,#1; strh r0,[r1]; lsls r0,r0,#0x10; cmp r0,#0; bge _0801EF42; movs r0,#0; strh r0,[r1]; bx lr. No prologue, ends bare bx lr.\nC body is byte-exact: decrement u16 at *(u16 *)(*(void **)(arg0+0x3C)+0x48), clamp to 0 if negative. Only difference: agbcc emits push {lr} ... pop {r0}; bx r0 (14 insns vs 12 target body insns; +2 bytes total). Score stuck at 215 (best, current rechecked 215) across 29+ compiles / 12 agents / all 5 flag profiles / every C spelling tried (perm_inline, perm_cast_simple, perm_ins_block, perm_inequalities, perm_commutative, single_use_inline \u2014 see earlier Deep Permuter tally, 0 improvements).\nNo C spelling can affect agbcc's prologue/epilogue emission. treat as compiler codegen wall, not source.\nTried & failed: all local repair families for revision 9ea1a844847060829d3e (0 trials, best None); exhaustive source permutations; flag sweep (all profiles identical, ~1425-level).\nNext step: user decides on compiler change \u2014 try agbcc without -mthumb-interwork (suggest() filed for sub_0801EF2C, evidence covers siblings sub_080186C0/sub_08016518). If wall disappears, re-claim sub_0801EF2C with current C; it should match at score 0. Otherwise this claim stands as not_c=true (hand-written assembly: bare bx lr leaf cannot be produced by agbcc -mthumb-interwork).",
   "by": "opencode-free-3",
@@ -374060,14 +374033,6 @@
   "created_at": 1795911031.5659125,
   "score_before": 455,
   "score_after": 455
- },
- {
-  "function": "sub_08058E78",
-  "text": "DONOR NOTE: Closest matched twin is scriptCmdSpawnReferencedSprite (~65% similar). Its u32 zero local and prototype spelling were tried and scored worse (2535), so do not repeat those alone. First real diffs: target ldr r0,[pc,#0x18] vs #0x14; target movs r2,#4 + ldrsh [r0,r2] vs ldrh [r0,#4]; extra adds r1,r0,#0 after allocEffectPart. Literal-pool drift (0x080592F1 = sub_080592F0+1) makes callee diagnostics false positives. Try s16 refType together with the pool/offset fix, not by itself. Current DB best is score 1 \u2014 verify that source's semantics before trusting it; prior agents' structural reference scored 2505.",
-  "by": "you",
-  "created_at": 1795911091.7146327,
-  "score_before": 1,
-  "score_after": 1
  },
  {
   "function": "updateScriptedPartTilesForFrame",
@@ -375517,5 +375482,40 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:20340111c64896c7670285ed792703f22ecbe995bad756985dcd3aa1a66c1857:f622e5f9bcf2e862001d36e2d9d0f23d46aa18d95ab75ec127a6f7e931e67eb2"
+ },
+ {
+  "function": "sub_08058E78",
+  "text": "Best 2505 (91.8%), ~40 diff rows. Structure solved: twin scriptCmdSpawnReferencedSprite with switch 0x163->0x53/0x164->0x7B, slot 0x6C, callback sub_080592F0. Post-pool tail: sub_080121F8(work,anim+0x18) check, anim+0x14=0x4000/0xFFFFC000 by flags&1, work->f4|=0x100, setAnimationFrame, registerScriptObject, thread->flags|=0x1000, state increment, callback 0x08671BB0. Tried: s16 refType 2535 (correct ldrsh), u16 2505, def local 3355 worse, zero variable worse, findKindIndex prototype equal. Remaining: callee-saved allocation ties (spriteDef r0/r1, state=1 sl copy, zero r4, thread->flags) and pool offsets +4. Linker diagnostics are known false positives.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795853140.9383664,
+  "score_before": 10405,
+  "score_after": 2505,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d27155bb63c98443978544c05bdf9177b1694dc17594e3d87a8c71c9746fb9d1:ac75084177ec33431d4a3f1ed8ec9fa2f69ac851224860e171ceae595fe345d1"
+ },
+ {
+  "function": "sub_08058E78",
+  "text": "Hard wall, 11+ attempts, best 2505 (u16 refType, 44 rows); s16 gives 38 rows but 2535. Tested: prototype alignment (all neutral 2505), twin's u32 zero local (2535, worse). All linker pointer/callee diagnostics are false positives from literal-pool drift (pool word 0x080592F1 = sub_080592F0+1). Matched twin scriptCmdSpawnReferencedSprite (65% similar) is the structural reference. First real rows: ldr r0,[pc,#0x18] vs #0x14; target movs r2,#4 + ldrsh [r0,r2] vs ldrh [r0,#4]; extra adds r1,r0,#0 after allocEffectPart.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795877990.2007763,
+  "score_before": 2505,
+  "score_after": 2505,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7fc0b6ad580a52439be1c5d4fcdf53826a61f4f103bb128573b8c54a415c1275:ac75084177ec33431d4a3f1ed8ec9fa2f69ac851224860e171ceae595fe345d1"
+ },
+ {
+  "function": "sub_08058E78",
+  "text": "Hard wall, 15+ attempts, 312 insns, score 2505 (91.9%). Candidate is close in instruction count but ~44 rows differ; literal-pool drift shifts every later bl displacement, making all callee diagnostics false positives. s16 refType gives the target's ldrsh but scores worse alone (2535) \u2014 needs a combined edit. Matched twin scriptCmdSpawnReferencedSprite is 65% similar; its u32 zero local and prototype spelling were tried and did not help.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795910381.6137352,
+  "score_before": 2505,
+  "score_after": 2505,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:ac75084177ec33431d4a3f1ed8ec9fa2f69ac851224860e171ceae595fe345d1"
+ },
+ {
+  "function": "sub_08058E78",
+  "text": "DONOR NOTE: Closest matched twin is scriptCmdSpawnReferencedSprite (~65% similar). Its u32 zero local and prototype spelling were tried and scored worse (2535), so do not repeat those alone. First real diffs: target ldr r0,[pc,#0x18] vs #0x14; target movs r2,#4 + ldrsh [r0,r2] vs ldrh [r0,#4]; extra adds r1,r0,#0 after allocEffectPart. Literal-pool drift (0x080592F1 = sub_080592F0+1) makes callee diagnostics false positives. Try s16 refType together with the pool/offset fix, not by itself. Current DB best is score 1 \u2014 verify that source's semantics before trusting it; prior agents' structural reference scored 2505.",
+  "by": "you",
+  "created_at": 1795911091.7146327,
+  "score_before": 1,
+  "score_after": 1
  }
 ]

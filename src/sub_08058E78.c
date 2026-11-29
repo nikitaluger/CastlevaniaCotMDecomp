@@ -12,7 +12,8 @@ extern s32 sub_080121F8(u8 *, u8 *);
 extern s32 _call_via_r1(u8 *, s32);
 extern s32 _call_via_r2(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
-extern u16 gSpriteAffineParams[];
+extern u16 D_080CFD78[];
+#define gSpriteAffineParams D_080CFD78
 
 struct SpriteDef {
     u8 unused;
