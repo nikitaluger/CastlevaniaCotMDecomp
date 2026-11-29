@@ -3,13 +3,15 @@ void sub_080BB898(void **arg0)
     u32 i;
     void **p;
     void *obj;
+    u8 one;
 
-    p = arg0;
     i = 0;
+    one = 1;
+    p = arg0;
     do {
         obj = *p;
         p++;
-        *(u8 *)((u8 *)obj + 1) = 1;
+        *(u8 *)((u8 *)obj + 1) = one;
         i++;
     } while (i <= 4);
 }
