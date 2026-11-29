@@ -80,7 +80,7 @@ void sub_080943D4(u8 *a)
             *(u16 *)sprite = flags;
         }
     }
-    *(u32 *)(sprite + 0x1C) = 0x0800000C;
+    *(u32 *)(sprite + 0x1C) = 0x8000000C;
     {
         u8 *animIndexPtr;
         u8 *coordTable;
