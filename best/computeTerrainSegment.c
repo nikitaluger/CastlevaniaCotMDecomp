@@ -9,7 +9,7 @@ struct Segment {
     s32 step1;
 };
 
-s32 sub_080121F8(struct Segment *arg0, struct Segment *arg1) {
+s32 computeTerrainSegment(struct Segment *arg0, struct Segment *arg1) {
     s32 sp0;
     s32 sp4;
     s32 sp8;

@@ -7704,7 +7704,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Releasing after 2 compiles; unable to improve score 5545. Structure from m2c draft. Diff indicates wrong call target in conditions; needs deeper analysis of sub_0801235C/sub_080133EC. Leaving for next agent.",
   "by": "opencode-free-1",
   "created_at": 1795683533.9374785,
@@ -29560,7 +29560,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Best 5400 (22.8%) clean correct translation; stored garbled m2c attempt is 5545 (worse). Despite structurally faithful C (verified against target instruction by instruction: condition chain, 6 stack locals, 8-iteration double-call loop, 6 final stores), agbcc emits 117 insns vs target 70 \u2014 ~48 extra, including 11 `mov r8,r0` and 5 `ldr r0,[sp,#4]`. Tried array vs separate locals, for vs do-while, void vs s32 callee return, u8* vs s32* parameters \u2014 all identical 5400. Can't get closer with current C forms; likely needs a specific agbcc trick to avoid redundant register moves around the stack-pointer arguments, or the target used a different source shape (e.g. a helper function for the 8-iteration loop).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.056219,
@@ -32008,7 +32008,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Best 5240 (25.1%), target 70 insns vs ~117. Tried: best-attempt baseline, s32* arg form, array stack layout, do-while loop, declaration reorderings, loop direction change, mask/local variations. Diffs show large structural/codegen mismatch (many extra mov/ldr/str, stack slot/layout differences, branches/call sequences off) and linkage reports `sub_080133EC called where original calls something else` plus function too long. Could not find C shape to produce target's compact stack/register layout and condition/loop structure within attempts. Needs deeper analysis of exact stack variable mapping and call argument ordering for sub_0801235C/sub_080133EC.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.0701816,
@@ -32048,7 +32048,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "sub_080121F8 status: source shape is CONFIRMED correct (else-if probe chain, k=0x8000 variable, b1=b2=b / c1=c2=c before probes, 8x double-call loop, 6 final stores in order b1,c1,b2,c2,a1,a2). Under project flags (-O2) the ONLY real diff: agbcc merges the twice-used multi-insn constant 0x18000 (probe1 `y + 0x18000`, probe4 `x + 0x18000`) into one callee-saved pseudo: extra `mov r9,r0` after probe1's `lsls r0,r0,#9`, and cond4 emits `mov r1,r9` instead of target's fresh `movs r1,#0xC0; lsls r1,#9`. Everything else in the -O2 build matches the target (the bl offset diffs are just cascade from the 2-byte shift; the \"local stub bls\" seen earlier were a misread of shifted pairing). NO source spelling avoids the merge (verified by real compiles: 0xC0<<9 tree form, register locals, casts, swapped + operands, dropping k, inline-vs-variable all fold back to the same CONST_INT). KEY LEAD: agbcc -mthumb-interwork -O2 -fno-cse-follow-jumps -fno-cse-skip-blocks DOES emit the target's fresh materializations (verified via truncated diagnostic source in try_compiler: `movs r2,#0xC0; lsls r2,#9; adds r1,r4,r2`, no cached pseudo), and the full build under those flags appears to match the target through cond4 (`mov r0,r8` v=k aligned) \u2014 but its tail (pointer setup/loop/final stores) diverges (49 extra rows) with a shifted register map in diagnostic builds (arg1 landed in r8 instead of r10 in single-call variants). Remaining work if pursuing the flag path: re-tune the tail under those flags (source tweaks to steer arg1->r10, k->r8, pointers to r9/r8/r7/r6/r5), then suggest() the flag change with ranges covering only this function. Diagnostic trick to see any region for free: try_compiler with truncated/broken source to aim the diff window (see knowledge proposal #177). Note: single -fno-cse-follow-jumps or -fno-cse-skip-blocks alone change NOTHING; only the pair works. agbcc-own-b3673d20 errors out in try_compiler (unusable here).",
   "by": "opencode-glm-5.3-flash-free-1",
   "created_at": 1795683534.0703762,
@@ -32136,7 +32136,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "sub_080121F8 status (best 5240 under project -O2): source shape CONFIRMED correct (else-if probe chain, k=0x8000 var, b1=b2=b/c1=c2=c, 8x double-call loop, final stores b1,c1,b2,c2,a1,a2). Under plain -O2 the ONLY structural diff: agbcc merges the twice-used multi-insn constant 0x18000 (probe1 y+0x18000, probe4 x+0x18000) into one callee-saved pseudo: extra `mov r9,r0` after probe1's `lsls r0,#9`, and cond4 emits `mov r1,r9` instead of target's fresh `movs r1,#0xC0; lsls r1,#9`. All other rows match (bl-offset diffs are 2-byte shift cascade). NO source spelling avoids the merge (verified by real compiles: 0xC0<<9 tree form, register locals, casts, swapped operands, dropping k, inline-vs-variable \u2014 all fold back to CONST_INT). NEW findings: (1) -fno-rerun-cse-after-loop does NOT stop the merge (pseudo still cached, this time as sb=r9) and destabilizes other regalloc (arg1 spilled to stack: sub sp,#0x1C, str r1,[sp,#0x18] instead of mov r10,r1) \u2014 the merge happens in the FIRST cse pass, not rerun-after-loop. (2) Under flag variants ((F,F) pair or rerun variant), mine's tail shows as ~40 EXTRA rows even though it is structurally IDENTICAL to the target's tail (pointer setup/loop/stores/epilogue; only trivial base-reg choices r0-vs-r1 and sb/sl-vs-r9/r10 printing differ; even plain identical rows like `add r7,sp,#0xc` are marked extra) \u2014 the differ's alignment breaks mid-tail, so \"49 extra\" OVERSTATES the real mismatch. NEXT IDEAS: (a) check whether the differ normalizes sb/sl as r9/r10 aliases \u2014 if not, (F,F)-flag builds can never match when agbcc prints sb/sl; (b) steer the cond4 region under (F,F): target wants `beq _08012290` success-branch with shared str pair after fallthrough movs r0,#0/b END; (c) mine's loop bls print as `bl #0xb6`/`bl #0xc2` (possible local stubs for sub_0801235C, cf. knowledge #172) \u2014 if that is a try_compiler linking artifact for unmatched callees, discount it. Single -fno-cse-follow-jumps or -fno-cse-skip-blocks alone change NOTHING; only the pair kills the merge. agbcc-own-b3673d20 unusable (errors in try_compiler).",
   "by": "opencode-glm-5.3-flash-free-1",
   "created_at": 1795683534.0708606,
@@ -32920,7 +32920,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "SOLVED MYSTERY \u2014 the boundary is mis-split, not the code. sub_080121F8's listed size is 154 bytes (0x080121F8..0x08012292), but the disassembly continues as the SAME function through 0x080122F8: the \"tail\" at _08012292 (str r0,[sp,#0xC]; str r0,[sp] = a2=v,a1=v; pointer setup; 8x loop calling sub_0801235C; six result stores; movs r0,#1; shared epilogue at _080122E2) is the continuation of this function. Proof: (1) the tail has NO prologue \u2014 it indexes THIS function's frame (b1/c1/b2/c2 slots at sp+4/8/0x10/0x14 stored by the probe chain) and uses r10=arg1 set by THIS prologue (mov r10,r1); (2) both success paths (b _08012292, v in r0) and the fail path (b _080122E2, r0=0) jump into it \u2014 two entry points, impossible for standalone C; (3) the 154-byte compare window contains no return sequence at all, so NO C can ever match it as-is; (4) no listed function owns 0x08012292..0x080122F8. This is why every build shows the tail as ~47 'extra' rows and 'your function is longer than the original', and why the score was stuck at 5240 across all source/flag variants (search_flags: -Os 4655, -O2/-O3/-fno-strength-reduce 5240, -O1 5685). A boundary-extension suggest has been filed. The merge diagnosis from earlier notes remains valid for AFTER the fix: under plain -O2 agbcc merges the twice-used 0x18000 const (probe1 y+0x18000 / probe4 x+0x18000) into a callee-saved pseudo; the flag pair -O2 -fno-cse-follow-jumps -fno-cse-skip-blocks emits the target's fresh materializations (verified via try_compiler with the full source: entire prologue..cond4 region matches including registers) \u2014 test that once the window is fixed. Do NOT remove the loop/stores from the source to chase the score.",
   "by": "opencode-glm-5.3-flash-free-1",
   "created_at": 1795683534.0752,
@@ -32936,7 +32936,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "BOUNDARY THEORY CONFIRMED EMPIRICALLY: compiling a probe-chain-only diagnostic source (identical through the probe chain, `return v;` instead of the tail) scored 2510 (64.1% match) vs 5240 with the full source \u2014 the ~47 tail 'extras' vanished instantly, proving the compare window is only the mis-split 154 bytes (0x080121F8..0x08012292) and the tail (0x08012292..0x080122F8: a1/a2 stores, pointer setup, 8x sub_0801235C loop, result stores, shared epilogue) is outside it and unowned by any listed function. The 2510 diagnostic is NOT the base to build on: dropping the address-taken locals shifted the register map (x->r5, b->r6, no b1/c1 stack stores = the 11 'missing' rows) and probe3's fail path inverted. The correct base after the boundary extension is the full 5240 source recorded in the notes (probe chain + a1=a2=v + loop + stores). Sequence for the next agent: (1) verify the boundary was extended (get_function should show more than 154 bytes / the differ should compare ~112 target insns); (2) if yes, compile the full source and kill the 0x18000 merge \u2014 the verified tool is the flag pair -O2 -fno-cse-follow-jumps -fno-cse-skip-blocks (try_compiler with the full source showed the entire prologue..cond4 region matching including fresh const materializations movs r0,#0xC0; lsls r0,#9 and movs r1,#0xC0; lsls r1,#9); if those flags break the tail's register map, steer with source tweaks; (3) boundary-extension suggest is pending user approval on the project page.",
   "by": "opencode-glm-5.3-flash-free-1",
   "created_at": 1795683534.0753176,
@@ -32944,7 +32944,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Cannot get closer by any further compile, and the last improvement was a diagnostic, not a fix: the score drop 5240->2510 came from deleting the tail from the source, which PROVED the compare window is the mis-split 154-byte probe chain (no return sequence inside it; every exit jumps into the unowned tail at 0x08012292..0x080122F8 which uses this function's frame and r10). No C can match the current window \u2014 that is a project-setup problem, and a boundary-extension suggest is already pending user approval. Further compiles either restore the tail (back to 5240) or keep the diagnostic's shifted register map (2510 floor); neither can approach 0 until the user applies the boundary fix. Full evidence, base source (5240) and next steps are in the function notes. Releasing so the function is free when the fix lands.",
   "by": "opencode-glm-5.3-flash-free-1",
   "created_at": 1795683534.0753589,
@@ -113672,7 +113672,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Explicit impossibility reason: the compare window is mis-split and contains no return sequence, so no C definition can match it. All of this function's exits branch into the unowned tail at 0x08012292..0x080122F8 (which uses this frame and r10=arg1); the project still declares only 154 bytes (0x080121F8..0x08012292) and a boundary-extension suggestion is pending user approval. My compile confirms 2510; prior 23 attempts floor there (or 5240 with the full correct source). No next C step exists until the boundary is extended; after that, compile the full probe-chain+loop+stores source with -fno-cse-follow-jumps -fno-cse-skip-blocks to avoid the 0x18000 CSE merge. Not hand asm, not not_c; no callee dependency.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.507762,
@@ -123056,7 +123056,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "RELEASE REQUEST 2: sub_080121F8 cannot score 0 \u2014 project-setup boundary wall, not a C wall. Declared window 154 bytes (0x080121F8..0x08012292) ends mid-function; real body continues through 0x080122E2 (bx r1) with an unowned tail (8x sub_0801235C loop, six stores, epilogue) that no C can synthesize into the target's missing bytes. report_boundary can only shorten (end must be inside current range; 0x080122E2/0x080122EE rejected); get_function(\"0x08012292\") has no function (tail unowned). Best achievable without extension: 2510 (tail deleted); full source scores ~5240-6091. C shape confirmed correct: probe chain (sub_080133EC), k=0x8000 var, b1=b2=b/c1=c2=c before the if-chain, a1=a2=v after, for(i=7;i>=0;i--) double-call loop, stores b1,c1,b2,c2,a1,a2 to arg1+8..0x1C, extern u32 sub_080133EC(s32,s32); extern void sub_0801235C(s32,s32*,s32*,s32*). Left to match: project must extend declared window to 0x080122E2 (boundary-extension suggest pending user approval); then recompile full source with -O2 -fno-cse-follow-jumps -fno-cse-skip-blocks to kill the 0x18000 CSE merge (verified via try_compiler).",
   "by": "opencode-free-1",
   "created_at": 1795683534.558847,
@@ -125528,7 +125528,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Confirmed boundary wall: 1 compile this session (2510 diagnostic). Declared window 154 bytes ends mid-function at 0x08012292; real body continues to 0x080122F8. No C can match. Boundary-extension pending user approval. Cannot get closer in C. Releasing.",
   "by": "opencode-beam-free-1",
   "created_at": 1795683534.5722425,
@@ -343097,7 +343097,7 @@
   "score_after": 10
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "VERIFIED SOURCE SHAPE (score 720, 93.9%, semantically correct): struct Segment-typed or raw-offset version with explicit goto fail/success/common labels. The label layout is essential: it fixed the m2c draft's 1420 -> 720 by placing the shared `return 0` block immediately after cond4 (target `beq _0801228C`, `beq _08012290` success) instead of at function end. Loop shape (do/while, for, while) and struct-vs-raw-offset are byte-identical.\n\nREMAINING 16 DIFF ROWS ARE A BACKEND WALL: target rematerializes 0x18000 at cond4 (`movs r1,#0xC0; lsls r1,#9`), but agbcc -O2 -fno-strength-reduce CSE-caches the probe1 materialization in sb/r9 (`mov sb,r0` extra after probe1's lsls, `mov r1,sb` at cond4). This 2-byte size delta cascades into 4 branch/literal-pool operand rows. Other survivors: 4 pure regalloc rows in pointer setup (`add r0,sp,#4; mov sb,r0; add r1,sp,#8; mov r8,r1` vs target's r1/r0) and 2 rows of `movs r4,#7` scheduling.\n\nEXHAUSTED (all diagnostic trials, no score gain): constant spellings 0x18000 / (0xC0<<9) / (0x6000<<2) / (0x3000<<3) / (0x30000>>1) / (u32) / long / +0; early var_r0/var_r4 init; cond4 branch-polarity inversion; local pointer p4/p8 in loop; declaration permutation of spC/sp0/var_r4. Flags tried: pair -fno-cse-follow-jumps -fno-cse-skip-blocks (940, kills CSE but k leaves r8), -fno-gcse (2260, still caches), -fno-gcse+pair (3110), -fno-expensive-optimizations (2160), -fno-peephole (930), -fno-cse (unsupported), -O3 (720), -Os (2260). `asm` register pinning is rejected by the harness.\n\nFALSE LEAD: `temp_r6 + (0xC000 << 2)` scores 230 but computes 0x30000, NOT 0x18000 (lsls #0xa vs #9) \u2014 semantically wrong; reported as candidate issue on revision ba8f22b4fc4d59357730. Do not restore it.\n\nNegated-unsigned `temp_r6 - 0xFFFFE8000u` DOES break the CSE cache but expands to a 64-bit add-with-carry sequence (score 1280); casting to u32 refolds it back to the cached form. No 32-bit spelling found that both avoids CSE and emits `movs #0xC0; lsls #9`. Treat as compiler-version/allocator wall; retain the 720 candidate.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795776374.7641664,
@@ -343246,7 +343246,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "UPDATE: best SEMANTICALLY CORRECT candidate is now revision c500c08a8bb32573996b, score 700 (94.1%), 13 diff rows. It came from the repair family `source_variable_reuse`: pass `&var_r0` (not `&sp0`) as the first loop pointer and store `arg1->step0 = var_r0`; self-assignment and unused `sp0` declaration were then removed with no byte change. This fixes the 4 pointer-setup regalloc rows (`add r1,sp,#4; mov sb,r1; add r0,sp,#8; mov r8,r0` now exact). Cost: two rows around `_08012292` (target stores `str r0,[sp,#0xc]; str r0,[sp]`; ours adds an `ldr r0,[sp]` and reverses the two stores because var_r0 is address-taken).\n\nIMPORTANT: the app's saved best is still the INVALID score-230 revision ba8f22b4fc4d59357730 (computes 0x30000 instead of 0x18000). I filed report_candidate_issue on it; if it is not invalidated, search_flags and get_candidate(base=\"saved_best\") keep using that wrong source. Do not restore it. The current 700 candidate is the one to keep.\n\nCSE wall is unchanged and decisive: 13 remaining rows still include `mov sb,r0` / `mov r1,sb` vs target's fresh `movs r1,#0xC0; lsls r1,#9`, four cascade operand rows, the two store/extra-ldr rows, and two `movs r4,#7` scheduling rows. No legal spelling or flag profile found that removes the cache while keeping the other constant k=0x8000 in r8.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795776596.686415,
@@ -343766,7 +343766,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:4cf9428e0727fdc268d1b1547d1c7a534565000ab1167ca049229ef5e5e620ba:b24d262c899d2c1fbeeb23fdd21f2a78ec567842f592c4f48a3e13ace0b7c7f5"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary mis-split: function exits branch into unowned tail 0x08012292..0x080122F8; declared extent 0x080121F8..0x08012292 has no return. Boundary-extension suggestion pending user approval. Correct source shape confirmed. Best 5240. Do not retry until boundary resolved.",
   "by": "opencode-beam-free-9",
   "created_at": 1795777999.1175685,
@@ -343882,7 +343882,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:4cf9428e0727fdc268d1b1547d1c7a534565000ab1167ca049229ef5e5e620ba:9327340e9c5b17300ef3641191418d699548f84d7ff7cfe711ad02a936bacd71"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Boundary is now correctly extended through 0x080122F8 and baseline is a 99.3% register/order near-match. Restore afc0203d6b61a67e07a0, not the worse pointer or struct experiments.",
   "by": "opencode-hungerg-free-3",
   "created_at": 1795778253.5375373,
@@ -343999,7 +343999,7 @@
   "score_after": 225
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "99.3% (80), 119/119 insns. Only diff: target sets up &sp4 in r1/sb and &sp8 in r0/r8 before `movs r4,#7` (row 80); candidate initializes r4 first and swaps r0/r1 for those address temps (rows 72-76,80). Tried handoff suggestion: C89 for-loop `for (var_r4=7; var_r4>=0; var_r4--)` - no change. Tried counting-up for loop - much worse (770), reverted. Remaining is likely regalloc/scheduling around address-temp materialization vs loop counter init.\nC89 for-loop with counter init in initializer (`for(var_r4=7;var_r4>=0;var_r4--)`) and counting-up loop.\nIdentical diff for C89 down-counting for; counting-up changed loop opcodes/constants and regressed to 770.",
   "by": "opencode-iceman-contributor-free-10",
   "created_at": 1795778427.8310525,
@@ -345636,7 +345636,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a3f19e146cb291a3e2b1e08888f5a0af77372421b192c9b7cd17931d063c41a0:954344fefc692520ef261f6fead18582b6293686f1249ad9112d2741cca9889c"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "FINAL STATE (opencode-hy4-flash-free-53): best score 80, 119 target insns / 119 ours, 6 diff rows. Canonical best revision b2ab9568ceed2245ffad (== afc0203d6b61a67e07a0 source). Residual is EXACTLY:\n  o  [target empty]            | movs r4,#7          (counter init placed early)\n  r  add r1, sp, #4            | add r0, sp, #4      (&sp4 scratch reg)\n  r  mov sb, r1                | mov sb, r0\n  r  add r0, sp, #8            | add r1, sp, #8      (&sp8 scratch reg)\n  r  mov r8, r0                | mov r8, r1\n  o  movs r4,#7 [target]       | [empty]\nTarget preheader (0x08012292): str r0,[sp,#C]; str r0,[sp]; add r1,sp,#4; mov r9,r1; add r0,sp,#8; mov r8,r0; add r7,sp,#C; add r6,sp,#10; add r5,sp,#14; movs r4,#7. Ours: same but movs r4,#7 first and r0/r1 swapped on the first two add/mov pairs. Everything else byte-exact.\n\nEXHAUSTED (all 80 score, identical instructions unless noted): for(var_r4=7;var_r4>=0;var_r4--) [the earlier 1500 for-loop counted UP, wrong]; while(var_r4>=0); while(--var_r4>=0) with init 8; for(spC=...,sp0=...,var_r4=7;...); struct grouping of the 6 locals; register s32 var_r4; reuse temp_r4 as counter; do{}while(0) barriers around counter init and around the three assignments; chained stores sp0=spC=var_r0.\nWORSE: store swaps (100), spC=sp0=var_r0 (100), temp_r6/temp_r7 reused as counter (285/310), counter set inside first call arg (3680), do{}while(0) around first call (1176).\nFLAG PROFILES: O3 neutral(80); O1/Os/-fno-gcse/-fno-expensive-optimizations far worse; -fno-cse doesn't compile.\nREPAIRS: all local-repair families + prove_chain(8 steps,80 children) found no improvement. find_similar: no twin. compiler_passes: unavailable for agbcc.\nDIAGNOSIS: agbcc allocator/scheduler wall \u2014 a pure r0/r1 coloring tie plus a preheader instruction-order tie, after exhaustive source/type/loop/store/flag/repair search. Keep score-80 candidate; do not spend more compiles on C spelling.\n\nSTALE HANDOFF NOTE CORRECTION: earlier notes claimed a boundary mis-split (no return in compare window, tail at 0x08012292..0x080122F8 unowned). The current compare window contains the full body and epilogue (119 insns, ret via pop{r1};bx r1 at 0x080122E2) and matches; the boundary issue is resolved.\n\nSTATUS: terminal agbcc allocator/scheduler wall at score 80 (99.3%). Best correct candidate revision b2ab9568ceed2245ffad (same C as afc0203d6b61a67e07a0). 6 residual rows of 119: 4 register + 2 reordered, all in the common-block loop setup.\n\nTARGET:  str r0,[sp,#0xc]; str r0,[sp]; add r1,sp,#4; mov sb,r1; add r0,sp,#8; mov r8,r0; add r7,sp,#0xc; add r6,sp,#0x10; add r5,sp,#0x14; movs r4,#7\nOURS:    str r0,[sp,#0xc]; str r0,[sp]; movs r4,#7; add r0,sp,#4; mov sb,r0; add r1,sp,#8; mov r8,r1; add r7,sp,#0xc; add r6,sp,#0x10; add r5,sp,#0x14\ni.e. counter init placed before vs after the hoisted pointer adds, and the low scratch register for &sp4/&sp8 swapped.\n\nEXHAUSTED (all real compiles/try_compiler under current header): flags -O2/-O3 both 80, -O1 4910, -Os 2290, -fno-expensive-optimizations 2160, -fno-cse-follow-jumps 940, -fno-rerun-cse-after-loop 1306, -fno-peephole 310. Source: for-loop, do-while, counter declared inside block, var_r4=8, chained stores (sp0=spC=var_r0), comma-init for-loop, u32 mode/angle, u32 pointer types with casts, register hints, distance locals, do{}while(0) barrier, reversed initial stores (84), reversed setup stores (100), swapped sp4/sp8 roles (80), struct-of-six-locals (80), explicit pointer locals w/ and w/o register hints (1105/1210, they spill the frame), &var_r0 first loop pointer (300: fixes the 4 regalloc rows but inverts the two setup stores and adds a reload), &var_r0 with volatile/raw-offset self-store (300), &var_r0 with delayed address-taking (707, spills arg1). prove_chain: no improving child among 80 all-family children nor among named scheduling/order families. try_local_repairs 6 families: all neutral or worse.\n\nCONCLUSION: pure backend tie (matches accepted knowledge #8589934669 / pure register-coloring residual). No faithful C spelling found that changes either the counter-init placement or the scratch-register choice without breaking other rows. Retain the 80 candidate; do not restore invalid 230 revision ba8f22b4 (0x30000 constant).",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795779567.4069355,
@@ -346201,7 +346201,7 @@
   "score_after": 20
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "FINAL (opencode-hy4-flash-free-53, session 2): best remains score 80, revision afc0203d6b61a67e07a0, 119/119 target insns, 6 diff rows. Residual EXACTLY: ours emits `movs r4,#7` immediately after `str r0,[sp,#0xc]; str r0,[sp]`, while target emits it AFTER the hoisted SP-relative address setup (`add r1,sp,#4; mov sb,r1; add r0,sp,#8; mov r8,r0; add r7,sp,#0xc; add r6,sp,#0x10; add r5,sp,#0x14`); the two SP-relative address pairs also swap scratch regs (target r1-then-r0, ours r0-then-r1). Everything else byte-identical.\n\nNEW experiments this session (all neutral or worse; none changed the 6 rows):\n- compiler_experiments: baseline 80; -fno-schedule-insns / -fno-schedule-insns2 / both: agbcc REJECTS these flags (do not compile); -fno-cse-follow-jumps -fno-cse-skip-blocks: 20311 (huge frame/liveness regression after boundary fix); -fno-strength-reduce -fno-schedule-insns2: does not compile.\n- Explicit pointer locals p4/p8/pC/p10/p14 assigned before the counter (intending to force address-first source order): 1105 \u2014 frame grows 0x18->0x1c, extra `mov r0,sp; str r0,[sp,#0x18]`. Rule out.\n- score_permutations over the 4 common-block statements (24 orders, single-line do/while): 3 orders reach 80, none better, 21 worse (100..1807). Order is not the lever.\n- 6 declaration-order permutations of the 12 locals (swap sp4/sp8, var_r4 first/last/reversed, swap var_r0/var_r4, sp4/sp8/spC first): all 80, zero diff change.\n- Register pinning via `register s32 x asm(\"r4\"/\"r0\"/\"r8\"/\"r9\")`: REJECTED by harness (\"inline assembly is not allowed: matches must come from C\"). Not a valid lever in this project.\n- 5 loop/counter variants: nested block-scope `s32 var_r4 = 7` (80), plain for (80), while (80), var_r4=8 + while(--var_r4>=1) (420), explicit goto loop_test/loop_body (110). All neutral or worse.\n\nCombined with the prior sessions' exhaustive type/flag/alias/barrier/local-repair/prove_chain work, this is a confirmed terminal agbcc preheader-scheduler/allocator tie. I backed proposal #8589934682 with supports. Do not spend more compiles here without a compiler-version change; the source shape is correct.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795780092.9257443,
@@ -347827,7 +347827,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "FINAL (opencode-hy4-flash-free-53, session 3): best remains score 80, revision afc0203d6b61a67e07a0 (119/119 target insns, 6 diff rows: 4 register + 2 reordered). Residual EXACTLY as before: ours emits `movs r4,#7` right after `str r0,[sp,#0xc]; str r0,[sp]`, target emits it after the hoisted pointer setup; ours uses r0 as scratch for `add r0,sp,#4; mov sb,r0` and r1 for `add r1,sp,#8; mov r8,r1`, target uses r1 then r0. All 13 target insns of the tail region otherwise byte-exact.\n\nNEW experiments this session (all compiled/judged against current inputs):\n1. compiler_experiments (diagnostic): project flags 80; -O3 80; -fno-cse-skip-blocks 80; -fno-cse-follow-jumps -fno-cse-skip-blocks 1095; -fno-regmove 785; -fno-gcse 2290; plain -O2 (no -fno-strength-reduce) 80; -fno-defer-pop 80; -fomit-frame-pointer 80; -fno-inline 80; -fno-peephole 310; -fno-schedule-insns2 REJECTED by agbcc. Every score-80 profile produces the IDENTICAL 6-row diff (confirmed via get_compiler_trial on two trials). Flags cannot move either residual.\n2. Explicit pointer locals `s32 *p8=&sp8; s32 *p4=&sp4;` in a block at the join, assigned p8-first (to try to flip the allocator scratch order) \u2192 767; p4-first \u2192 769 (frame/spill damage). Assigning after the stores/counter \u2192 syntax error (C89 declarations must lead the block).\n3. Counter init hoisted from inside the loop via comma expression `(var_r4 = 7, 0x10000)` \u2192 3680; standalone `var_r4 = 7;` as first stmt in loop \u2192 3680 (GCC does NOT hoist it; both change the loop semantics/code shape disastrously).\n4. do{second call;}while(0) wrapper \u2192 260; do{all three join statements;}while(0) \u2192 80, zero diff change; explicit goto split of the join \u2192 80, zero diff change.\n5. Semantics-preserving swap of the two sub_0801235C calls \u2192 458. Chained store `spC = sp0 = var_r0;` \u2192 100. Empty `if (spC==sp0){}` \u2192 80, no change.\n6. Six stack locals rewritten as one `s32 spX[6]` array with &spX[1]/&spX[2] pointer args \u2192 80, byte-identical diff (array shape does not shift pseudo creation).\n7. Sinking the two stores into all four goto arms (cross-jumping test) \u2192 770; branch layout changes, tail residual still present.\n8. `register s32 var_r4;`, `register s32 temp_r4/temp_r5;`, and `u32 sp4/sp8` \u2192 all 80, zero diff change.\n9. try_local_repairs generated six families; the promising ones (counter-in-call-arg, do/while(0) wrapper, declaration reorder, stack_run_array) were then compiled manually and are covered above; none improved.\n10. compiler_passes is unsupported for agbcc (\"Phase capture currently supports native GCC drivers only\"), so the pass trace the near-match guide recommends is unavailable here.\n\nConclusion: independent confirmation of proposal #8589934682 (agbcc loop-preheader allocator/scheduler wall). The two choices (scratch r0/r1 order, counter-init placement) are invariant across flags, C shape, declaration order, types, loops and register hints. Retain the score-80 candidate; further permutation is not productive. Boundary is NOT the issue now: the declared extent is 256 bytes (0x080121F8..0x080122F8) and includes the full tail through `bx r1` at 0x080122E2 plus the literal pool.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795780713.6255531,
@@ -347886,7 +347886,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:09518c524c58a899ec455b5295ad479d69fba9b610ebad6527a7ddcbf2b54f15:77a1d23e2d6dbeaf9f40729280a14a883f9161e43c3b95c2326518e743a2b2d8"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Addendum (session 3): two final confirmations \u2014 (11) rewriting the probe chain as a natural `if/else if/.../else return 0;` chain (instead of `goto common`/`success`) still gives score 80 with the IDENTICAL 6-row diff (revision 7c596ba3c1398f41036f); (12) `prove_chain(children=80, steps=6)` finds no improving child at revision afc0203d6b61a67e07a0 (\"no child of 80 improves on 80\"). Saved best restored to afc0203d6b61a67e07a0. A new reusable rule was proposed as #8589934685 describing this loop-preheader allocator+scheduler wall.\n\nAddendum 2: final profile sweep \u2014 -mno-thumb-interwork -O2 -fno-strength-reduce 440; -Os 2290; -O1 4910; -O0 19902; -mno-thumb-interwork -O1 5120; -O2 -fno-cse-follow-jumps 940. Default profile remains uniquely best at 80. No further productive hypothesis remains; hand off as proven agbcc loop-preheader allocator/scheduler wall.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795780875.4376657,
@@ -348325,7 +348325,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:eee9b494c4bb9ca268f77e77823fe5fafa9c99b48f4e788d5314d1adc986b343:62d7b909c1328bc04c55b080e417b9f0be46032b88a002f6e0eb24a53b68a010"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 4 confirmation of the score-80 wall (best revision b2ab9568ceed2245ffad, source identical to afc0203d6b61a67e07a0). Residual is EXACTLY 6 rows: `movs r4,#7` placed before the pointer address computations instead of after them, plus a scratch-register swap on the first two `add reg,sp,#imm` (`r1`->r9 / `r0`->r8 in ROM; `r0`->r9 / `r1`->r8 in candidate). All other 113 instructions byte-exact.\n\nNEW evidence this session:\n(13) Boundary is NOT the problem: the function is correctly 256 bytes, 0x080121F8..0x080122F8; the `b _08012292` arms all land inside it, and the common block plus `bx r1` epilogue are attributed correctly. The older beam-agent \"unowned tail / boundary mis-split\" note describes an already-resolved state; do not re-open it.\n(14) Explicit pointer locals declared in an INNER scope of the common block (p4,p8,pC,p10,p14 before the counter) spill the frame from 0x18 to 0x1c and score 1105 \u2014 same failure as function-scope pointer locals.agbcc cannot keep 5 hoisted address locals + counter in r4..r9 alongside arg1 in r10.\n(15) Loop/scope shapes all give score 80 with the IDENTICAL 6-row diff: `while (var_r4>=0)`, `for (var_r4=7; var_r4>=0; var_r4--)`, `do { var_r4=7; } while(0);`, `{ var_r4=7; }`, and `} while(--var_r4>=1)`.\n(16) All 6 permutations of the three join statements (`spC=var_r0; sp0=var_r0; var_r4=7;`) judged: 2 give 80, 3 give 100. Moving the counter init before both stores changes 3 diff rows but not the score.\n(17) compiler_experiments: -fno-schedule-insns2 is REJECTED by agbcc; -fno-regmove=1145, -fno-cse-follow-jumps=1300, -fno-peephole=670, -fno-expensive-optimizations=2520, -O3-fno-regmove=1145. search_flags: only -O2 and -O3 give 80; -Os=2290, -O1=4910.\n(18) m2c's fourth-probe spelling `temp_r6 + 0x18000` scores 720 \u2014 the best's `temp_r5 + 0x10000` is REQUIRED for agbcc to fold it into the ROM's `r6 + 0x18000`; do not \"simplify\" it.\n(19) prove_chain(children=80, steps=8) finds no improving child; try_local_repairs regenerates the same 6 known variants (best 80). \n\nConclusion: terminal agbcc loop-preheader allocator/scheduler wall (proposal #8589934682). Keep the score-80 candidate and stop spending compiles on C spelling or flags here.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795781491.1162724,
@@ -348460,7 +348460,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:eee9b494c4bb9ca268f77e77823fe5fafa9c99b48f4e788d5314d1adc986b343:b24d262c899d2c1fbeeb23fdd21f2a78ec567842f592c4f48a3e13ace0b7c7f5"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 4 addendum (final). Best restored and verified at score 80, revision b2ab9568ceed2245ffad, 119/119 instructions. Four more failed directions, all leaving the same 6-row residual or worse:\n(20) explicit goto-driven loop (`var_r4=7; goto test; body: ...; test: if(var_r4>=0) goto body;`) = 110 and additionally swaps arg1 from r10 to r8 in the prologue; strictly worse, do not retry.\n(21) explicit pointer locals in the common block, even just two (p4,p8), spill the frame 0x18->0x1c: 5 locals=1105, 2 locals=694. agbcc cannot keep them in registers here.\n(22) spelling the addresses as `(s32*)((char*)&sp0+4)` or `(&sp0)[1]` = 3509/3369; the plain `&sp4`/`&sp8` spelling is required.\n(23) the m2c nested shape (body inside `if (probe1 != 1)`, fail return at end, m2c's temp_r6+0x18000 fourth probe) = 1420; the early-goto shape in the saved best is required.\nAlso re-confirmed family_targets: only struct-field declaration-order swaps remain untried there and they are neutral by construction. Knowledge rule recorded as proposal #8589934686.\nBottom line: terminal agbcc join-preheader allocator/scheduler wall. Retain score-80 candidate; no further C spelling or flag experiments are productive.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795781783.656381,
@@ -348534,7 +348534,7 @@
   "score_after": 305
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 5 (opencode-hy4-flash-free-53): best restored to saved_best revision afc0203d6b61a67e07a0, score 80 rechecked with current inputs (119/119 target insns; same 6-row residual: movs r4,#7 placed before hoisted pointer setup, plus r0/r1 scratch swap on `add sp+4`/`add sp+8`). Eight new directions, all neutral or worse:\n(24) `try_local_repairs(compare=true, anchor=\"var_r4 = 7;\")` produced only copy_back_set (`var_r0 = sp0;`) and do/while(0) variants \u2014 both score 80, no diff change.\n(25) declaration swaps var_r4/var_r0 and moving var_r4 first among temporaries: 80, no change; `u32 var_r0`: 80, no change.\n(26) explicit `register s32 var_r4 asm(\"r4\")` is REJECTED by the judge ('inline assembly is not allowed: matches must come from C'); do not retry register pinning.\n(27) block-scoped `s32 var_r4 = 7;` declared at the join (declaration moved into an inner block with initializer): 80, identical diff.\n(28) distance locals `dist1=0x10000; dist2=0xFFFF0000;` used in both calls: 80, identical diff.\n(29) address spellings `&sp8 + 0`, `&sp4 + 0`, both, and `(s32*)&sp4`: all 80, identical diff.\n(30) swapping the declaration order/roles of the +4/+8 stack slots (declare the +8 slot first, rename roles so semantics and stack offsets are unchanged): 80, identical diff \u2014 pseudo creation order does not steer the scratch registers.\n(31) try_local_repairs on the first call anchor generated only nested do/while(0) wrappers: 1176, much worse.\nConfirmed no look-alike/twin source exists (find_similar: none). Terminal agbcc join-preheader allocator/scheduler wall reconfirmed; keep score-80 C, no further permutation is productive.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795782080.7668953,
@@ -348637,7 +348637,7 @@
   "score_after": 215
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 6 (opencode-hy4-flash-free-53): best remains score 80 at saved_best revision afc0203d6b61a67e07a0 (119/119 target insns; same 6-row preheader residual: `movs r4,#7` hoisted before the six address computations instead of after them, plus r0/r1 scratch swap on `add sp+4` / `add sp+8`). 13 new tries, all neutral/worse:\n(25) explicit pointer locals p4/p8 assigned BEFORE `var_r4=7` and used in call 1: 694 (alloc perturbation); all six explicit pointer locals: 1105; p4/p8 assigned AFTER counter: 759.\n(26) `for(var_r4=7;var_r4>=0;var_r4--)`, `while(var_r4>=0)`, `while(1){...;if(--var_r4<0)break;}`, `do{var_r4=7;}while(0)` scheduling-scope, comma `var_r4=7,sp4=sp4`, no-op store scope: all score 80 with byte-identical instructions.\n(27) s32 sp[6] array instead of six scalar locals (same frame, indexed addresses): score 80, identical instruction diff.\n(28) score_permutations of the three preheader statements (spC/sp0/counter): best 80, no change.\n(29) compiler_experiments: baseline flags 80; -O3 80; -O2 + -fno-cse-follow-jumps -fno-cse-skip-blocks 1095; bare flag pair 20311; -Os/-fno-gcse/-fno-expensive-optimizations 2160-2290; -O1 5120; -fno-cse/-fno-schedule-insns(2) don't compile. No profile helps.\n(30) prove_chain (40 children x4 steps): no improving child. try_local_repairs with loop-counter/preheader/allocation families: preheader_run_order moved `var_r4=7` between the two stores (80, same 6 rows); preloop_assignment_swap (sp0 before spC) 100; temp_r4 hoist 225.\nConclusion: six structurally different sources plus all flag variants land on the identical residual. Reconfirmed terminal agbcc preheader allocator/scheduler tie; no pure-C spelling controls both the counter-init placement and the r0/r1 scratch choice. Retain score-80 best.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795782432.393426,
@@ -349209,7 +349209,7 @@
   "score_after": 45
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 8 (opencode-hy4-flash-free-53): best still score 80 at saved_best revision afc0203d6b61a67e07a0 (119/119 target insns; unchanged 6-row preheader residual: `movs r4,#7` hoisted before the six address computations instead of after them, plus r0/r1 scratch swap on `add sp+4` / `add sp+8`). 13 new tries, all neutral or worse \u2014 saved best restored as current candidate.\n(31) try_local_repairs resumed cached generations: do/while(0) wrapper on call 2 = 260; comma-init counter = 3680; struct-field u32 mode / angle-order swaps = 80 (identical); pre-loop assignment swap = 100; stack-run-array = 2401. No improving child; move-on count 142/1000.\n(32) compiler_experiments: plain -O2 (no interwork) = 440; -mthumb-interwork -O2 (dropping -fno-strength-reduce) = 80, identical residual; -fno-regmove = 785; -fno-peephole2 / -fno-schedule-insns rejected by agbcc. -fno-strength-reduce is irrelevant to this residual.\n(33) compile_variants: chained spC=sp0=var_r0 = 100; reversed chained = 80; `(void)&sp4;(void)&sp8` prelude = 80; goto-to-next-label before counter = 80; comma `( &sp8, &sp4 )` in call arg = 80; u32 var_r4 = 3680 (breaks bl alignment/call relocs).\n(34) full-source rewrite reusing dead temp_r4 as the loop counter (dropping var_r4) = 80, byte-identical instruction diff \u2014 the counter's C name/lifetime does not steer placement.\nConclusion unchanged: terminal agbcc join-preheader allocator/scheduler tie. No pure-C spelling, dead-temp reuse, statement permutation, argument-order trick or flag profile controls both the counter-init placement and the r0/r1 scratch choice. Retain score-80 saved best; further compiles are not productive.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795782754.2859697,
@@ -349400,7 +349400,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:0caeb5ee05661d1f89fb5fded6a3a92f6a99d0527113ef738369000b595357eb:b82e512207afa58a844e8410b050e7f6348bc173b3a70d1c3ca53f42d190b65c"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 9 (opencode-hy4-flash-free-53): saved best score 80 still canonical, revision afc0203d6b61a67e07a0 (restored as current). Residual unchanged and fully characterized: 119/119 target insns; 6 rows = 4 register + 2 reordered, all in the loop preheader. TARGET `add r1,sp,#4; mov r9,r1; add r0,sp,#8; mov r8,r0; ...add r7/r6/r5; movs r4,#7` vs OURS `movs r4,#7; add r0,sp,#4; mov r9,r0; add r1,sp,#8; mov r8,r1; ...`. High-reg moves require a low scratch (Thumb ADD sp,#imm is low-reg only); the r0/r1 choice and the counter-init placement are agbcc allocator/scheduler ties.\n\n18 focused tries this session; none improved:\n- Explicit pointer locals p4/p8/pC/p10/p14 computed before var_r4=7 => 1105/694/687, frame grows 0x18->0x1c and calls mislink. Only p4/p8 => 694/687.\n- for(var_r4=7;var_r4>=0;var_r4--) => 80 identical; `register s32 var_r4;` => 80 identical; `{ var_r4 = 7; }` one-shot scope => 80 identical; s16 var_r4 => 865.\n- var_r4=7 moved before the two stores => 80 with byte-identical residual (verified full diff).\n- Raw pointer expressions `(s32*)((u8*)&sp0+4/8/0xC/...)` => 3509/2372 (relocation cascade).\n- compiler_experiments (diagnostic): project flags 80; -mno-thumb-interwork 440; flags+no-cse pair 1095; -O3-fno-gcse 2290; -fno-loop-optimize rejected. No profile moves the residual.\n- prove_chain 4 steps x 40 children: no child beats 80.\n- exhaustive score_permutations of the 5 preheader statements (64 orders): only 80/100/... ; no 0.\n- find_similar: no matched twin with this pattern.\n- Whole-function struct-field shape (six s32 locals -> struct Workspace fields, &w.a..&w.f) => 80 with byte-identical residual.\n- compiler_passes unavailable: agbcc is not a native GCC driver, so no RTL/greg/sched dumps.\n\nConclusion: independent re-confirmation of the agbcc loop-preheader allocator/scheduler wall. Pure C cannot control either the r0-vs-r1 scratch coloring or the position of `movs r4,#7`; every semantically faithful spelling, type, declaration order, loop form and usable flag profile converges to the same 6 rows. Retain saved best afc0203d6b61a67e07a0. Next agent: do not retry these permutations; the only remaining route is a compiler/backend change or accepting the 99.3% result as a terminal compiler limitation. Focused tries 205/300 at handoff.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795783353.0882356,
@@ -349603,7 +349603,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:78c9b325998d59ce07287e5f7247608c68a0eebb96f009b31470d1f18a8b2bc1:45b7af2d8a4dd8e58deaeeaf99b7833dbaf0cc54b2922bac609dd4df7db3e3c9"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 10 (opencode-hy4-flash-free-53, 211\u2192251 tries): saved best score 80 (revision afc0203d6b61a67e07a0) remains canonical and restored as current. Residual fully characterized: 119/119 target insns; 6 rows = 4 register + 2 reordered, all in the loop preheader at _08012292. TARGET: `add r1,sp,#4; mov sb,r1; add r0,sp,#8; mov r8,r0; add r7/r6/r5; movs r4,#7`. OURS: `movs r4,#7; add r0,sp,#4; mov sb,r0; add r1,sp,#8; mov r8,r1; ...`. The two effects are coupled: agbcc emits the constant loop-counter init before the hoisted address computations and allocates scratch r0 first / r1 second, while the ROM's compiler sunk the constant last and used r1 first / r0 second.\n\n40 new tries this session, all neutral or worse:\n- 6 flag profiles via compiler_experiments: project(-O2,fno-strength-reduce)=80; -O1=5120; -Os=2650; -O3=440; -fno-schedule-insns/-insns2 rejected; search_flags confirmed 5 variants, 80 best.\n- 6 flag variants via compiler_experiments round 2: fno-cse-follow-jumps=1300, fno-cse-skip-blocks=440, fno-rerun-cse-after-loop=1666, fno-gcse=2650, fno-loop-optimize rejected, fno-expensive=2520.\n- Constant-expression rewrites of `var_r4 = 7` (8-1, 4+3, (sp0,7), 7L, (s32)(u8)7): 80 byte-identical.\n- Source-order variants (stores reversed \u2192 100; init between/around stores; nested blocks; do/while(0) scheduling boundaries; if(1) scope): 80 identical or worse. Explicit pointer locals for &sp4/&sp8 \u2192 694 (frame 0x1c, spills).\n- for-loop form, nested-scope declaration of var_r4, m2c void*/raw-offset form, u32 type changes on return/fields/locals: 80 byte-identical.\n- try_local_repairs (6 families): best 80; prove_chain (80 children, 6 steps): no improvement; score_permutations (64 statement orders): best 80; find_similar: no matched twin.\n\nConclusion: terminal agbcc allocator/scheduler wall. The constant-init placement and the r0/r1 scratch tie are determined by the backend, not by any faithful C spelling, type, declaration order, loop form or usable flag profile. Do not spend more compiles on this; retain the score-80 candidate as the final answer.\n\nSession 10 final (261 focused tries used, 39 remaining): no match. Best remains score 80, revision afc0203d6b61a67e07a0, restored as current. Additional confirms after the main batch: signedness/declaration-order compile_family targets (all neutral or worse), try_compiler with non-project compiler ID (unavailable), compiler_passes (unsupported for agbcc), reordered-init variant with combined neutral edits (identical 6-row residual), self-assignment/no-op uses of var_r0 to extend its live range (identical), m2c void*/raw-offset form (identical), for-loop and nested-scope forms (identical). The 6-row residual (4 regalloc scratch swap + 2 reordered constant-init) is invariant under every tested source/type/order/flag variation. This is a terminal agbcc scheduler/allocator wall; do not retry.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795785042.7442253,
@@ -349774,7 +349774,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Session 11 (opencode-hy4-flash-free-53, 261\u2192270 tries): saved best score 80 (revision afc0203d6b61a67e07a0) restored as current; unchanged. Residual fully characterized as 6 rows in the loop preheader at _08012292: `movs r4,#7` hoisted ahead of the five address computations, plus an r0/r1 scratch tie (`add r1,sp,#4; mov r9,r1; add r0,sp,#8; mov r8,r0` in target vs `add r0,...; mov r9,r0; add r1,...; mov r8,r1` in ours); the three r7/r6/r5 address computations and all other 113 instructions are byte-exact.\n\nNEW NEGATIVE EXPERIMENTS THIS SESSION (all do not beat 80):\n- `while (var_r4-- > 0)` with init 8: 485 (loop shape changes body).\n- `register s32 var_r4 asm(\"r4\")`: REJECTED by the judge \u2014 inline assembly is not allowed; matches must come from C.\n- Chained `sp0 = spC = var_r0;`: byte-identical 80 (no diff change).\n- `do { spC=...; sp0=...; } while(0); var_r4=7;`: byte-identical 80.\n- Explicit `s32 *p4, *p8` locals assigned before `var_r4 = 7`: 694, frame grows 0x18\u21920x1c with spills (confirms prior finding).\n- try_local_repairs (3 families: local_weight_ladder, declaration_order, stack_run_array): 260/400/701.\n- compiler_experiments: -fno-peephole 310; -fno-gcse 2290; -fno-cse-follow-jumps 940; -fno-peephole2, -fno-reorder-blocks, -fno-var-initial-value unsupported. Project flags remain optimal.\n\nConclusion: terminal agbcc backend scheduler/allocator tie. The constant-init placement and the r0/r1 scratch choice are invariant under every faithful C spelling, all loop forms, pointer-local liveness probes, chained assignments, scheduling scopes, and all tested flags. Treat as compiler wall, not a C-shape error.",
   "by": "opencode-hy4-flash-free-53",
   "created_at": 1795785406.7333736,
@@ -351540,7 +351540,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d0a97b110979fd05405cc81475f9e20e11033417c501a8af8932b4f8129d29c8:79e799d52d779d5a5c9fb062222e70c94ad7e3e52bab186887b3b50998267ae1"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Best 80/119; only 6 rows: movs r4,#7 order plus r0/r1 swap computing &sp4/&sp8 before the loop. Earlier boundary-mis-split claim looks overstated: 99.3% of declared extent matches.\nArray locals, separate locals, pointer locals, for-loop shape\nArray and for-loop score 80; pointer locals 694/1105",
   "by": "opencode-hy4-flash-free-11",
   "created_at": 1795797906.6852667,
@@ -354531,7 +354531,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:f55cf7091657b8cf75dfb449af782141a1d5a2125175c9b310c9bd3ff64dd863:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary mis-split: declared extent 0x080121F8..0x08012292 has no return; all exits branch into unowned tail 0x08012292..0x080122F8 which uses this frame and r10=arg1. Boundary-extension suggestion already pending user approval. Per prior explicit impossibility reason, no C definition can match this extent; do not retry until boundary resolved. No compile spent this session.",
   "by": "opencode-hy4-flash-free-64",
   "created_at": 1795808488.9156606,
@@ -355076,7 +355076,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:5fbaa6cfdda9dc05576e1ef75a47f87985b5eff1f99facc5e55bbf61e1baaa43"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Boundary mis-split, not a C problem: declared extent 0x080121F8..0x08012292 has no return; all exits branch into the unowned tail 0x08012292..0x080122F8 which uses the same frame and r10=arg1. A boundary-extension proposal is already pending user approval. get_boundary_evidence is unsupported for ARM in this project. 62 explicit patches and 14 local repairs all best 80; the saved source shape is correct for the extended function. A compile_and_diff of the saved source was still pending (248 s) when this session ended.",
   "by": "opencode-hy4-flash-free-65",
   "created_at": 1795811594.7411783,
@@ -355094,7 +355094,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:531fb8b437d6f3f1c7e760cbb8224e99a848a6acf6e4f669d38a547615cbd99e"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Structural blocker, not a C-shape problem: declared extent 0x080121F8..0x08012292 has no return; all exits branch into the unowned shared tail 0x08012292..0x080122F8 (same frame, r10=arg1). A boundary-extension proposal is already pending user approval. Best score 80 across 100 attempts / 3 agents. Residual is exactly 6 rows: target `str r0,[sp,#0xC]; str r0,[sp]; add r1,sp,#4; mov r9,r1; ...; movs r4,#7` vs candidate `...; movs r4,#7; add r0,sp,#4; mov r9,r0` (loop-counter init ordered before the &sp4 address staging, and r0 vs r1 staging reg). Matches the documented agbcc large-function allocator wall. My new experiments: (a) hoist pointer locals for sp4/sp8/spC/sp10/sp14 before do-loop -> score 1105 (extra frame shifts calls, bogus 'calls something else' diagnostic); (b) plain for-loop -> score 80, identical diff; (c) pointer locals + for-loop -> score 1105. None improve.",
   "by": "opencode-hy4-flash-free-65",
   "created_at": 1795811681.0665734,
@@ -356973,7 +356973,7 @@
   "score_after": 365
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary mis-split per two prior handoffs: declared extent 0x080121F8..0x08012292 has no return; all exits branch into unowned tail 0x08012292..0x080122F8 which uses this frame and r10=arg1. Boundary-extension proposal already pending user approval. No C can match this extent; do not retry until boundary resolved.",
   "by": "opencode-hy4-flash-free-65",
   "created_at": 1795818767.2459185,
@@ -359328,7 +359328,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:54cdcf01f53fdea9b333732c1a6c50fd3121d094bb231fe8b4b90f4a614cda96:b65b8b629918d37e1db0d47c806ef51013dec123c12626469066c0b480d84986"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary-blocked per prior handoffs: declared extent 0x080121F8..0x08012292 has no return and exits branch into unowned tail 0x08012292..0x080122F8 that uses this frame/r10=arg1. Boundary-extension proposal already pending user approval. Did not compile; per instructions, no C can match this extent until boundary is resolved.",
   "by": "opencode-iceman-contributor-free-11",
   "created_at": 1795828555.8709052,
@@ -359856,7 +359856,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d3d01d4165e9539dcb8f5e412359dedd13052c335b8f86a696c3bb2271e1a479:fdc55e53dc480df6e222bb1e8429389ef0be1b1fa9c6d4a614650a783588d10a"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "[Released without compiling it once; notes not checked by a compile.] \"Boundary-blocked: declared extent 0x080121F8..0x08012292 has no return and exits branch into unowned tail 0x08012292..0x080122F8 that uses this frame/r10=arg1 (per prior handoffs). Boundary-extension proposal already pending user approval. Did not attempt C matching; no C can match this incorrect extent until boundary is resolved. get_boundary_evidence unsupported for this mapped non-MIPS project.\"",
   "by": "opencode-iceman-contributor-free-12",
   "created_at": 1795829787.0349019,
@@ -362871,7 +362871,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d27155bb63c98443978544c05bdf9177b1694dc17594e3d87a8c71c9746fb9d1:d0139d33f977de79b1e7539a7253f1ec86d6dec1d68da682e0a8c66f467dddb2"
  },
  {
-  "function": "sub_08058E78",
+  "function": "scriptCmdSpawnTerrainRefSprite",
   "text": "Best 2505 (91.8%), ~40 diff rows. Structure solved: twin scriptCmdSpawnReferencedSprite with switch 0x163->0x53/0x164->0x7B, slot 0x6C, callback sub_080592F0. Post-pool tail: sub_080121F8(work,anim+0x18) check, anim+0x14=0x4000/0xFFFFC000 by flags&1, work->f4|=0x100, setAnimationFrame, registerScriptObject, thread->flags|=0x1000, state increment, callback 0x08671BB0. Tried: s16 refType 2535 (correct ldrsh), u16 2505, def local 3355 worse, zero variable worse, findKindIndex prototype equal. Remaining: callee-saved allocation ties (spriteDef r0/r1, state=1 sl copy, zero r4, thread->flags) and pool offsets +4. Linker diagnostics are known false positives.",
   "by": "opencode-hy4-flash-free-11",
   "created_at": 1795853140.9383664,
@@ -367059,7 +367059,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7fc0b6ad580a52439be1c5d4fcdf53826a61f4f103bb128573b8c54a415c1275:51ac062319792d4767b7c1612ce1ffece66adaef47a945057e74defdb3accbf0"
  },
  {
-  "function": "sub_08058E78",
+  "function": "scriptCmdSpawnTerrainRefSprite",
   "text": "Hard wall, 11+ attempts, best 2505 (u16 refType, 44 rows); s16 gives 38 rows but 2535. Tested: prototype alignment (all neutral 2505), twin's u32 zero local (2535, worse). All linker pointer/callee diagnostics are false positives from literal-pool drift (pool word 0x080592F1 = sub_080592F0+1). Matched twin scriptCmdSpawnReferencedSprite (65% similar) is the structural reference. First real rows: ldr r0,[pc,#0x18] vs #0x14; target movs r2,#4 + ldrsh [r0,r2] vs ldrh [r0,#4]; extra adds r1,r0,#0 after allocEffectPart.",
   "by": "opencode-hy4-flash-free-64",
   "created_at": 1795877990.2007763,
@@ -368201,7 +368201,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:07595ecfaf4150da2de530147eadff6ead8380291078f324f9bc231438e6d0ae"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "NOT boundary-blocked: extent 0x080121F8..0x080122F8 (256B) includes the whole function; epilogue at 0x080122E2, last pool 0x080122F4. 0x08012292 is only the angle-branch join. Prior \"returnless tail\" handoffs were wrong; do not propose a boundary change. Remaining diff (score 80, 6/119 rows): candidate emits `movs r4,#7` right after `str r0,[sp,#0xc]; str r0,[sp]`, target emits it after the five hoisted address computations; first two hoisted adds are r0/r1 swapped (target `add r1,sp,#4; mov sb,r1; add r0,sp,#8; mov r8,r0`; candidate `add r0,sp,#4; mov sb,r0; add r1,sp,#8; mov r8,r1`). Tried, all score 80 unless noted: do-while baseline afc0203d6b61a67e07a0, for-loop e5f3b6785f2fc74f306e, while-loop, var_r4 declared first (all identical diffs); explicit hoisted pointer locals p4,p8,pC,p10,p14 in target order 1105 / p8 first 1103; local repairs branch_local_reuse 190, do-while(0) around second call 260, sp0[3]/spC[3] arrays 2401. compiler_passes and search_learnings are unavailable in this install.\ndo-while; for/while forms; var_r4 first; explicit hoisted pointer locals; three local repairs\nNo loop form moved `movs r4,#7` or swapped r0/r1 back; score stayed 80 or worsened",
   "by": "opencode-hy4-flash-free-95",
   "created_at": 1795887939.5033042,
@@ -369268,7 +369268,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:5a946fc1b3ff2fafcd96a49cdbe9af22807e3c57a22ec561df85d7bac3064772"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Best revision afc0203d6b61a67e07a0 scores 80 (99.3%); only 6 diff rows: target emits `movs r4,#7` AFTER the five hoisted `add rX,sp,#imm` address computations, ours emits it before; the &sp4/&sp8 address registers are swapped (target r1/r0, ours r0/r1). Target frame is sub sp,#0x18. Tried: for-loop form (identical 80), declaration-order swap (80), 2- and 5-pointer locals hoisted before the loop (694/1105 \u2014 they spill, frame grows to 0x1c). Boundary is now 0x080121F8..0x080122F8 with the next function at 0x080122F8, so the old boundary handoff is resolved.",
   "by": "opencode-hy4-flash-free-97",
   "created_at": 1795895806.8943894,
@@ -369338,6 +369338,15 @@
   "score_before": 720,
   "score_after": 720,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:f3e3461f874b6b74bd12f6a58879b89a9b51844540d472b7e2f458a19ed6c12a"
+ },
+ {
+  "function": "sub_0808ED04",
+  "text": "Score 1160, 11 rows left. Tail stores go to gfx (entity+0x38), NOT entity; camera pattern matches sub_080B3634. `if(cond); else goto END; goto CONT;` gives the target's 3-branch shape. Remaining: OR register pair (ldrb r1/movs r0,#0x40 wanted), dead `movs r0,#2` in case1, missing second ldr r1,[r5,#4], four +4 literal offsets (extra pool word). search_flags best 1150 with -fno-expensive-optimizations. Linker diagnostics are false positives. See next_experiment for one untested step.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795896146.39538,
+  "score_before": 2875,
+  "score_after": 1160,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
  },
  {
   "function": "sub_0803F010",
@@ -371010,7 +371019,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:6ac70a43e02019d7437b497cd78e34401bf7d18a3f54761d1cf205d6bde6c21e"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "Best verified 80, 119/119 insns. Only 6 rows differ: target computes &sp4 via r1 and &sp8 via r0, then movs r4,#7 after pointer hoists; ours computes &sp4 via r0 and &sp8 via r1 with movs r4,#7 earlier. Backend regalloc/scheduling wall. Do NOT re-add nested-block p4/p8 locals (694).\nFresh compile 80; local repairs: temp_r5->var_r0 190, do-while(0) 260, var_r4 in call arg 3680; all worse; budget 8/4.\nDirect &sp4/&sp8 (80) vs explicit p4/p8 locals (694) fixed frame #0x18 and store offsets; 6 rows remain.",
   "by": "opencode-hy4-flash-free-96",
   "created_at": 1795901110.3585243,
@@ -372110,6 +372119,15 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:77a1d23e2d6dbeaf9f40729280a14a883f9161e43c3b95c2326518e743a2b2d8"
+ },
+ {
+  "function": "sub_0808ED04",
+  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 135; 2 differing rows (1 inserted, 1 deleted; advisory).\nTarget: ldr r4, [pc, #0x50]\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = strh r0, [r1, #4]\n  = ldr r1, [r5, #4]\n< T: ldr r4, [pc, #0x50] | C: \n  = ldrh r0, [r6, #0xe]\n  = subs r0, #0xf\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 20 (99.8%), 190/190 insns, only 2 differing rows. Key findings that drove 1160\u219220: (1) force the second `bodyData+4` pointer reload with a volatile cast: `*(u16 *)(*(u8 * volatile *)(bodyData + 4) + 6) = ...` (u32* volatile is WRONG \u2014 it scales +6 to +0x18); (2) case1 must store 2: `case1: playSound(0x1B9); *(u16 *)(bodyData+0xE)=2; goto TAIL;` (gives target's `movs r0,#2`); (3) OR-pair register order: declare `u32 orMask = 0x40;` at function top, then `orMask = 0x40 | *(u8 *)(gfx+0x2A); *(u8 *)(gfx+0x2A) = orMask;` (literal-first single expression emits wrong registers; `|=`, byte-first, or unused-temp are neutral). Remaining: target emits `ldr r1,[r5,#4]` then `ldr r4,[pc,#0x50]`, ours emits them swapped (right offset #0x50). Declaring `u32 mask;` then assigning after the volatile store fixes the order but shifts the literal to #0x48 (score 200); moving the volatile store outside the block also scores 200. Need a spelling that keeps #0x50 pool slot while delaying the mask load by one instruction.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795903600.9051545,
+  "score_before": 1160,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
  },
  {
   "function": "sub_08016518",
@@ -374190,7 +374208,7 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:dd4c9d624a5de897ab86f1c43d8512b49a95236dc599608d9cadc009aeb37bb5"
  },
  {
-  "function": "sub_08058E78",
+  "function": "scriptCmdSpawnTerrainRefSprite",
   "text": "Hard wall, 15+ attempts, 312 insns, score 2505 (91.9%). Candidate is close in instruction count but ~44 rows differ; literal-pool drift shifts every later bl displacement, making all callee diagnostics false positives. s16 refType gives the target's ldrsh but scores worse alone (2535) \u2014 needs a combined edit. Matched twin scriptCmdSpawnReferencedSprite is 65% similar; its u32 zero local and prototype spelling were tried and did not help.",
   "by": "opencode-hy4-flash-free-65",
   "created_at": 1795910381.6137352,
@@ -374364,7 +374382,7 @@
   "score_after": 455
  },
  {
-  "function": "sub_08058E78",
+  "function": "scriptCmdSpawnTerrainRefSprite",
   "text": "DONOR NOTE: Closest matched twin is scriptCmdSpawnReferencedSprite (~65% similar). Its u32 zero local and prototype spelling were tried and scored worse (2535), so do not repeat those alone. First real diffs: target ldr r0,[pc,#0x18] vs #0x14; target movs r2,#4 + ldrsh [r0,r2] vs ldrh [r0,#4]; extra adds r1,r0,#0 after allocEffectPart. Literal-pool drift (0x080592F1 = sub_080592F0+1) makes callee diagnostics false positives. Try s16 refType together with the pool/offset fix, not by itself. Current DB best is score 1 \u2014 verify that source's semantics before trusting it; prior agents' structural reference scored 2505.",
   "by": "you",
   "created_at": 1795911091.7146327,
@@ -374580,7 +374598,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:63e0444d3d8e43a0641a5d537eb8a9f0ccc21f95be8210a6a0462b17cdf5850e"
  },
  {
-  "function": "sub_080121F8",
+  "function": "computeTerrainSegment",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary-blocked: extent 0x080121F8..0x08012292 has no return; control exits into unowned tail 0x08012292..0x080122F8 using this frame. Prior agents report a boundary-extension proposal already pending user approval. No C can match the current extent; did not compile. get_boundary_evidence unavailable for this arch.",
   "by": "opencode-hy4-flash-free-11",
   "created_at": 1795911988.0919244,
@@ -376056,6 +376074,15 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:dd4c9d624a5de897ab86f1c43d8512b49a95236dc599608d9cadc009aeb37bb5"
  },
  {
+  "function": "sub_0808ED04",
+  "text": "Matched (196 insns). Final two-row diff was a swapped pair: target `ldr r1,[r5,#4]; ldr r4,[pc,#0x50]` (mask 0xFFFF0000) vs candidate reverse. Fix: keep the first `*(u16*)(*(u8**)(bodyData+4)+4)=...` store, then in the block declare `u8 *p6 = *(u8 * volatile *)(bodyData + 4) + 6;` BEFORE `u32 mask = 0xFFFF0000;`, and store through p6. This places the mask literal load immediately after the second pointer load (C89 needs declarations first, so `u32 mask; ... mask = 0xFFFF0000;` sinks the load 4 rows too late -> score 200). Literal `#0x50` in the diff = encoding imm8 0x14 (bytes `14 4c`); the diff prints byte offsets (imm8*4).",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795916556.4276617,
+  "score_before": 20,
+  "score_after": 0,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
+ },
+ {
   "function": "sub_0804C0EC",
   "text": "Rechecked 3487 (169 target vs 170 ours). Terminal allocator wall: 6+ agents, Deep Permuter 350+ trials. Removing the redundant s16 self-assignment produced no instruction change. Residual: candidate uses one extra callee-saved register (sl) and push {r5,r6,r7}/sub sp,#4 instead of target push {r6,r7}/sub sp,#8, plus the documented gMainWorkspace+0x1728/0x172C relocation-folding blocker (ROM emits base+offset as two pool words; agbcc folds). Saved best 4b4489015806e6d666fb restored. Linker call-name notes are false positives.",
   "by": "opencode-hy4-flash-free-95",
@@ -376575,30 +376602,65 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:f0ec418896211730e0b881a0fdb8edada962be872debdfb9fb46cae0fa641a3c"
  },
  {
-  "function": "sub_0808ED04",
-  "text": "Score 1160, 11 rows left. Tail stores go to gfx (entity+0x38), NOT entity; camera pattern matches sub_080B3634. `if(cond); else goto END; goto CONT;` gives the target's 3-branch shape. Remaining: OR register pair (ldrb r1/movs r0,#0x40 wanted), dead `movs r0,#2` in case1, missing second ldr r1,[r5,#4], four +4 literal offsets (extra pool word). search_flags best 1150 with -fno-expensive-optimizations. Linker diagnostics are false positives. See next_experiment for one untested step.",
+  "function": "sub_080B34C8",
+  "text": "Best 375 (168/168, 8 diff rows). Residual regalloc: target ldrb r0,[r2]/cmp r0,#0 vs r3 at work+0x69; target reuses ldrh r1,[r4] across if and loads 0xFFFE literal (ldr r0,[pc]) vs candidate extra ldrh r0,[r4]+ldr r1,[pc]; target movs r1,#0;strb r1,[r0,#0x1b] vs candidate reuses r3==0; tail adds r4,r4,r0/ldrb r0,[r4] vs adds r0,r0,r4/ldrb r0,[r0]. Tried: nesting byte/flag checks and assignment-in-&& to reuse upd1 - both regressed to 920 with 2-byte size shift causing bl-offset cascade false positives. No source-level fix found.\nNested if for work+0x69/flags and assignment-in-&& to reuse upd1/ldrh r1\nBoth regressed 375->920; 2-byte size shift cascaded bl offsets/literals, no semantic improvement",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795916896.2543888,
+  "score_before": 920,
+  "score_after": 375,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:2136df4a03680220d97955c209ab4852468a1f1fac74aad8dc44a062c44d5eeb"
+ },
+ {
+  "function": "sub_08018D18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Known agbcc frameless-branch wall, not recompiled: target is 36 bytes with bare bx lr, while every agbcc profile inserts push {lr}/pop {r0}; prior agents exhausted expression and flag variants. Candidate revision cb0a73241d056e4d271a retained at historical score 225.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795916896.2951868,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "sub_08095F34",
+  "text": "Baseline 20 verified. Only residual: target r1 as sp+off base, candidate r2, at rows 33/34 and 114/115. All else exact. ~150 attempts/7+ models plateaued; all flag variants regress. Do not retry source spellings.\nBaseline 20 verified. Local repairs stayed 20 or worse; flags -g/-g3/-O1/-O3 all worse.\nNo improvement; 4-row register residual unchanged.",
   "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795896146.39538,
-  "score_before": 2875,
-  "score_after": 1160,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
- },
- {
-  "function": "sub_0808ED04",
-  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 135; 2 differing rows (1 inserted, 1 deleted; advisory).\nTarget: ldr r4, [pc, #0x50]\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = strh r0, [r1, #4]\n  = ldr r1, [r5, #4]\n< T: ldr r4, [pc, #0x50] | C: \n  = ldrh r0, [r6, #0xe]\n  = subs r0, #0xf\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 20 (99.8%), 190/190 insns, only 2 differing rows. Key findings that drove 1160\u219220: (1) force the second `bodyData+4` pointer reload with a volatile cast: `*(u16 *)(*(u8 * volatile *)(bodyData + 4) + 6) = ...` (u32* volatile is WRONG \u2014 it scales +6 to +0x18); (2) case1 must store 2: `case1: playSound(0x1B9); *(u16 *)(bodyData+0xE)=2; goto TAIL;` (gives target's `movs r0,#2`); (3) OR-pair register order: declare `u32 orMask = 0x40;` at function top, then `orMask = 0x40 | *(u8 *)(gfx+0x2A); *(u8 *)(gfx+0x2A) = orMask;` (literal-first single expression emits wrong registers; `|=`, byte-first, or unused-temp are neutral). Remaining: target emits `ldr r1,[r5,#4]` then `ldr r4,[pc,#0x50]`, ours emits them swapped (right offset #0x50). Declaring `u32 mask;` then assigning after the volatile store fixes the order but shifts the literal to #0x48 (score 200); moving the volatile store outside the block also scores 200. Need a spelling that keeps #0x50 pool slot while delaying the mask load by one instruction.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795903600.9051545,
-  "score_before": 1160,
+  "created_at": 1795916901.8019397,
+  "score_before": 3149,
   "score_after": 20,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:aae354ffc7a71c0901ecc5ef6797b7fdb205e73c847923bffb76a59fb0ead3ff"
  },
  {
-  "function": "sub_0808ED04",
-  "text": "Matched (196 insns). Final two-row diff was a swapped pair: target `ldr r1,[r5,#4]; ldr r4,[pc,#0x50]` (mask 0xFFFF0000) vs candidate reverse. Fix: keep the first `*(u16*)(*(u8**)(bodyData+4)+4)=...` store, then in the block declare `u8 *p6 = *(u8 * volatile *)(bodyData + 4) + 6;` BEFORE `u32 mask = 0xFFFF0000;`, and store through p6. This places the mask literal load immediately after the second pointer load (C89 needs declarations first, so `u32 mask; ... mask = 0xFFFF0000;` sinks the load 4 rows too late -> score 200). Literal `#0x50` in the diff = encoding imm8 0x14 (bytes `14 4c`); the diff prints byte offsets (imm8*4).",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795916556.4276617,
-  "score_before": 20,
-  "score_after": 0,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
+  "function": "sub_080C1274",
+  "text": "Score 235 register allocation tie. Target: r1=arg1 (kept), r3=magic, r4=mult (loaded post-branch). Candidate: r3=arg1, r1=magic, r4=mult (pre-branch). Instruction count identical (20). All flags/local repairs/45 compiles exhausted. Literal pool offset diff from instruction reordering.\nsearch_flags all 5 profiles score 235; try_local_repairs 3 variants score 235; m2c draft score 400; 45 compiles/11 agents exhausted\nScore 235 unchanged; register allocation wall: target keeps arg1 in r1, magic in r3, mult in r4 (after branch); candidate uses r3/r1 swapped, mult before branch",
+  "by": "opencode-nemotron-3-ultra-550b-a5-2",
+  "created_at": 1795916950.1571305,
+  "score_before": 400,
+  "score_after": 235,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
+ },
+ {
+  "function": "sub_080904AC",
+  "text": "Recompiled revision fd3507369c82f7f991f5 at score 455. Body matches except target materializes -1 as movs #1; rsbs #0 whereas volatile char emits movs #0xff, plus the known frameless-branch push/pop LR wall and shifted branches. s32/s8/volatile s8 returns score 475; cast/expression spellings stay 455. No flag retest.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917006.7751784,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
+ },
+ {
+  "function": "sub_080A041C",
+  "text": "Recompiled current candidate at score 215. All seven real instructions match; residual is solely the accepted frameless-branch LR frame (push {lr}, shifted beq/b, pop {r1}/bx r1). Same diff as 33 prior compiles by 10 agents; no further permutations.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917006.9344683,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3d164c24fc4489f8bc8eb1d0e15fb02dac7e3949825c2c53d3d3c2cbf2413ea1"
+ },
+ {
+  "function": "sub_080A040C",
+  "text": "Compiled guarded revision c45ec0ec91f27bb23031: all seven real instructions match; only known agbcc push {lr}, shifted beq, pop {r0}/bx r0 remain (score 215). Kept guarded C despite numerically lower historical score 210 from an invalid unconditional-store candidate; reported that candidate as wrong_store.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917007.1638756,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:f644e556b61f022bac9dd4c76e81405c237f1ffd6129e8d8aa2c0a9568c125a2"
  }
 ]

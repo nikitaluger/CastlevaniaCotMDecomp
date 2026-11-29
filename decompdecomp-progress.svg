@@ -1475,7 +1475,7 @@
 <g><title>executeMoveCommand: {&#x27;aside&#x27;: 1}</title>
 <rect x="70.000" y="220" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_080121F8: {&#x27;attempt&#x27;: 1}</title>
+<g><title>computeTerrainSegment: {&#x27;attempt&#x27;: 1}</title>
 <rect x="80.000" y="220" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>sub_080122F8: {&#x27;matched&#x27;: 1}</title>
@@ -6551,7 +6551,7 @@
 <g><title>sub_08058E30: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08058E78: {&#x27;matched&#x27;: 1}</title>
+<g><title>scriptCmdSpawnTerrainRefSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08059238: {&#x27;matched&#x27;: 1}</title>
@@ -6560,7 +6560,7 @@
 <g><title>sub_0805923C: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080592F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSpawnedRefSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08059320: {&#x27;matched&#x27;: 1}</title>

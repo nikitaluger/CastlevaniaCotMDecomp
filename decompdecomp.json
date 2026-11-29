@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795916867.3828578,
- "revision": 74877,
+ "saved_at": 1795917483.6652894,
+ "revision": 74885,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1747,17 +1747,6 @@
     "-O1",
     "-fno-strength-reduce"
    ]
-  },
-  "584964:134802692": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_0808ED04",
-   "vram": 134802692
   }
  },
  "instructions": "",
@@ -2192,8 +2181,7 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -4336,7 +4324,7 @@
    "matched_by": "opencode-hy4-flash-free-64",
    "readable": false
   },
-  "sub_080121F8": {
+  "computeTerrainSegment": {
    "vram": 134291960,
    "best_score": 80,
    "best_by": "opencode-hy4-flash-free-53"
@@ -11933,8 +11921,8 @@
   },
   "sub_080545D0": {
    "vram": 134563280,
-   "best_score": 890,
-   "best_by": "opencode-iceman-contributor-free-10"
+   "best_score": 885,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_0805469C": {
    "vram": 134563484,
@@ -12481,7 +12469,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08058E78": {
+  "scriptCmdSpawnTerrainRefSprite": {
    "vram": 134581880,
    "matched_by": "opencode-hy4-flash-free-11",
    "readable": false
@@ -12496,7 +12484,7 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_080592F0": {
+  "updateSpawnedRefSprite": {
    "vram": 134583024,
    "matched_by": "autopilot",
    "readable": false
@@ -21968,8 +21956,8 @@
   },
   "sub_080B09C4": {
    "vram": 134941124,
-   "best_score": 1200,
-   "best_by": "permuter-8589939398"
+   "best_score": 410,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "stepSceneEntityScript": {
    "vram": 134941684,
@@ -24388,7 +24376,7 @@
   },
   "sub_080C1C58": {
    "vram": 135011416,
-   "best_score": 25836,
+   "best_score": 25263,
    "best_by": "opencode-hy4-flash-free-107"
   },
   "sub_080C2088": {
@@ -27530,7 +27518,7 @@
    "status": "asm"
   },
   {
-   "name": "sub_080121F8",
+   "name": "computeTerrainSegment",
    "vram": 134291960,
    "size": 256,
    "status": "open"
@@ -37682,7 +37670,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08058E78",
+   "name": "scriptCmdSpawnTerrainRefSprite",
    "vram": 134581880,
    "size": 648,
    "status": "open"
@@ -37700,7 +37688,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080592F0",
+   "name": "updateSpawnedRefSprite",
    "vram": 134583024,
    "size": 46,
    "status": "open"
@@ -53908,6 +53896,12 @@
    "kind": "func"
   },
   {
+   "name": "computeTerrainSegment",
+   "address": 134291960,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "resolveTilemapCollision",
    "address": 134293252,
    "size": 364,
@@ -55741,6 +55735,18 @@
    "name": "updateScriptedObjectAndCleanup",
    "address": 134581568,
    "size": 30,
+   "kind": "func"
+  },
+  {
+   "name": "scriptCmdSpawnTerrainRefSprite",
+   "address": 134581880,
+   "size": 648,
+   "kind": "func"
+  },
+  {
+   "name": "updateSpawnedRefSprite",
+   "address": 134583024,
+   "size": 46,
    "kind": "func"
   },
   {

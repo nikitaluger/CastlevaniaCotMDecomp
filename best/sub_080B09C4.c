@@ -48,7 +48,12 @@ void sub_080B09C4(u8 *actor) {
     if (*(u32 *)(actor + 0x3C) == 0) goto fail;
     allocWorkSlot(actor, 0, 0x38, 1);
     if (*(u32 *)(actor + 0x4C) == 0) goto fail;
-    *(u8 *)(sprite + 0x2A) &= 0xBF;
+    {
+        u8 flags = *(u8 *)(sprite + 0x2A);
+        flags &= 0xBF;
+        zero = 0;
+        *(u8 *)(sprite + 0x2A) = flags;
+    }
     work = (struct Work *)*(u32 *)(actor + 0x3C);
     kindPtr = (u8 *)*(u32 *)(actor + 0x4C);
     installUpdateHandler(actor, (void *)work, sub_080B1920);

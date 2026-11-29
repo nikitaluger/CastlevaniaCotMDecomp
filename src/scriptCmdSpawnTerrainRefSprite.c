@@ -6,9 +6,9 @@ extern void initSpriteGraphics(u8 *, u8 *, void *);
 extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void registerScriptObject(u8 *, s32);
-extern void sub_080592F0(void);
+extern void updateSpawnedRefSprite(void);
 extern void sub_080C31E0(void *, u32);
-extern s32 sub_080121F8(u8 *, u8 *);
+extern s32 computeTerrainSegment(u8 *, u8 *);
 extern s32 _call_via_r1(u8 *, s32);
 extern s32 _call_via_r2(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
@@ -87,7 +87,7 @@ typedef struct { s16 v; } Field_s16;
 typedef struct { u16 v; } Field_u16;
 typedef struct { u32 v; } Field_u32;
 typedef struct { u8 * v; } Field_u8;
-void sub_08058E78(struct ScriptThread *thread)
+void scriptCmdSpawnTerrainRefSprite(struct ScriptThread *thread)
 {
     Rec_sub_08058E78_sprite *sprite;
     struct SpawnedObject *work;
@@ -108,7 +108,7 @@ void sub_08058E78(struct ScriptThread *thread)
     slot = 0;
     if ((sprite == NULL) ||
         (thread->sprite = sprite, allocWorkSlot((u8 *)thread, 0, 0x6C, 0), newWork = thread->state, newWork == NULL) ||
-        (work = newWork, anim = (u8 *)work + 0x34, work->updateFn = (((Field_u32 *) ((u8 *)thread + 0x24))->v), (((Field_u32 *) ((u8 *)thread + 0x24))->v) = (u32)sub_080592F0,
+        (work = newWork, anim = (u8 *)work + 0x34, work->updateFn = (((Field_u32 *) ((u8 *)thread + 0x24))->v), (((Field_u32 *) ((u8 *)thread + 0x24))->v) = (u32)updateSpawnedRefSprite,
          refType = refHolder->ref->type,
          ({ u16 spriteKind; switch (refType) { case 0x163: spriteKind = 0x53; break; case 0x164: spriteKind = 0x7B; break; default: goto _skip_kind; } work->kind = spriteKind; _skip_kind: 0; }),
          kindTable = (u8 *)gSpriteKindTable,
@@ -140,7 +140,7 @@ void sub_08058E78(struct ScriptThread *thread)
     { u32 scrollOffset = 0x1278; sprite->m14 = work->x - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.mapIndex + 1) << 6)) + 0x8000) & 0xFFFF0000); }
     { u32 scrollOffset = 0x127C; sprite->m18 = work->y - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.mapIndex + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
     anim14 = anim + 0x14;
-    if (sub_080121F8((u8 *)work, anim + 0x18) == 0) {
+    if (computeTerrainSegment((u8 *)work, anim + 0x18) == 0) {
         sub_080C31E0((u8 *)thread, (((Field_u32 *) ((u8 *)thread + 0x24))->v));
         return;
     }

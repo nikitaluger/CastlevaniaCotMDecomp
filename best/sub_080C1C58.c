@@ -92,13 +92,17 @@ void sub_080C1C58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u64 p3;
     u64 p4;
     u64 s;
+    u32 *base;
+    u32 *res;
 
+    base = &sp0;
+    res = &sp28;
     sp3C = arg0;
     sp40 = arg1;
     sp44 = arg2;
     sp48 = arg3;
-    _080C18AC(&sp3C, &sp0);
-    _080C18AC(&sp44, &sp14);
+    sub_080C18AC(&sp3C, base);
+    sub_080C18AC(&sp44, &sp14);
     var_r0 = 0;
     if (sp0 <= 1U) {
         var_r0 = 1;
