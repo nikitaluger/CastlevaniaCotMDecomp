@@ -9,21 +9,21 @@ void sub_0806E054(u8 *arg0)
 {
     u8 *subObj = *(u8 **)(arg0 + 0x6C);
     u8 *obj = subObj + 4;
-    void *callback = *(void **)(arg0 + 0x24);
     u8 *ctx = *(u8 **)(arg0 + 0x38);
+    u8 *pos = obj;
     u8 *config;
     u32 idx;
     u16 a;
     u16 b;
 
-    if (checkGlobalStateChange(arg0, ctx, obj) != 0)
+    if (checkGlobalStateChange(arg0, ctx, pos) != 0)
         return;
     idx = *(u32 *)(arg0 + 0x7C) & 0xFFFF;
     config = D_080E01A0 + (idx << 5);
     idx = *(u32 *)(config + 8);
     switch (idx) {
     case 0:
-        setSpriteScreenPosition(ctx, obj);
+        setSpriteScreenPosition(ctx, pos);
         break;
     case 1: {
         u8 *p = *(u8 **)(arg0 + 0x28);
@@ -46,10 +46,10 @@ void sub_0806E054(u8 *arg0)
     *(u16 *)(ctx + 6) = a + b;
     if (*(s32 *)(config + 0x14) < 0) {
         if (stepDelayTimer(obj + 0x20, ctx) == 0)
-            sub_080C31E0(arg0, callback);
+            sub_080C31E0(arg0, *(void **)(arg0 + 0x24));
     } else {
         stepDelayTimer(obj + 0x20, ctx);
-        if (--*(s32 *)(obj + 0x10) == 0)
-            sub_080C31E0(arg0, callback);
+        if (--*(s32 *)(pos + 0x10) == 0)
+            sub_080C31E0(arg0, *(void **)(arg0 + 0x24));
     }
 }

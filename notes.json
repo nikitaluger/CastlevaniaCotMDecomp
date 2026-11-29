@@ -380386,14 +380386,6 @@
   "score_after": 1620
  },
  {
-  "function": "sub_0806E054",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No C was inherited or generated: m2c fails deterministically at sub_0806E054.s line 17 (`bne #0x806e108`) because the tool assembler only recognizes the first 29 lines of this 95-instruction Thumb function. get_boundary_evidence also rejects ARM/Thumb ROM projects (requires a MIPS extent adapter), so the missing extent cannot be repaired with the available boundary tooling. Address resolution confirms the full function runs 0x0806E054..0x0806E114 and spawnKind2CEntity begins at 0x0806E114. Pivoted to the next function rather than spending compiles on an unavailable source.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795960151.412452,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080C1C58",
   "text": "RUN 2026-11-29 (worker opencode-hy4-flash-free-107, tries 219-232). NEW BEST: revision ad9bc2ef4f8333478097 = 13467 (was 13471), from moving `sp60 = (u32)(p1 >> 32);` BEFORE `var_r6 = sp5C;` in the arithmetic block \u2014 2 diff rows changed, -4 score. Saved as best. NEGATIVES (do not repeat): (1) top-level `if` inversion (if var_r0==0 {big} else {block25}) and goto-based block_25 placement both score 14457; (2) fully flattened goto chain (dispatch / block20 / signA / signB / math / tail) = 19161; (3) compiler_experiments -fno-gcse/-fno-cse-follow-jumps/-fno-regmove = 124007; -fno-schedule-insns/-fno-schedule-insns2/-fno-optimize-sibling-calls don't compile; (4) arithmetic variants: sp60+low(s) operand swap, condition respelling as var_r7<sp60, s=p3+p2, dropping casts on hi \u2014 all exactly 13471 on old base; (5) on new best: swapping sp68/sp64 order = 13607; swapping var_r6/var_r7 order = 13956; sp70/sp6C swap neutral. Target layout confirmed: dispatch (0x1C8E-0x1CEE) -> signA block25 at 0x1CF2 -> a==2 check -> signB at 0x1D14 -> math at 0x1D24 -> tail at 0x1EDE; target has ~23 `adds rX,rY,#0` copies agbcc does not emit.",
   "by": "opencode-hy4-flash-free-107",
@@ -381099,15 +381091,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:4cdecf037d40cc8d8783697d248d58ed1ec85ca75282ad3b1cbf367cc0258800"
  },
  {
-  "function": "sub_0806E054",
-  "text": "Best 4370/89 insns (50.8%). Main gaps: target saves r8 (prologue `mov r7,r8; push{r7}`, epilogue `pop{r3}; mov r8,r3`) and keeps obj in r8; candidate uses r5-r7 only. gMainWorkspace+0x18C2: target loads as two pool literals (base+0x18C2) while agbcc folds to one relocation; volatile access same score, `ws+off` local split regressed to 4630. Branch layout for config[+8] idx is beq/beq/b in target vs bne chain in candidate. Linker \"wrong callee/symbol\" diagnostics appear offset artifacts from missing r8 prologue/insn shift. Tried: moved config calc after early return, fixed >=0 branch to decrement obj+0x10 (improved 5550->4370), volatile gMainWorkspace load (no change), plain register hint (no change), ws+off split (worse).",
-  "by": "opencode-iceman-contributor-free-10",
-  "created_at": 1795972563.0339448,
-  "score_before": 5550,
-  "score_after": 4370,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
- },
- {
   "function": "sub_0804FFEC",
   "text": "[Released without compiling it once; notes not checked by a compile.] TERMINAL agbcc relocation-folding wall (matches accepted project knowledge). Score 2950; 21 attempts / 5 agents / 38+ proposals, no better score. agbcc folds gCameraState base + constant offset 0x1278/0x127C into one relocation, while the ROM keeps base and offset as two literal-pool words added at runtime. The volatile-offset workaround forces a stack frame and is mutually exclusive with the desired code shape. Not hand asm, clean extent, no callee dependency, not_c=false. Saved best revision e379059a594ab28d2879 (2950). Needs a reusable technique to keep the offset runtime-dependent without a stack frame, or a compiler/version change.",
   "by": "opencode-hy4-flash-free-95",
@@ -381166,14 +381149,6 @@
   "created_at": 1795972643.985136,
   "score_before": 24205,
   "score_after": 24205
- },
- {
-  "function": "sub_0806E054",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified candidate structure against raw ROM bytes 0x0806E054..0x0806E110: it is essentially correct (early checkGlobalStateChange(arg0,ctx,obj) return; config = D_080E01A0 + ((arg0->7C & 0xFFFF)<<5); config+8 switch 0/1/other; halfword adds at ctx+4/+6; config+0x14 sign branch selecting the decrement-vs-return-check timer paths). Remaining score 4370 is dominated by (a) r8 allocation: target prologue `mov r7,r8; push{r7}` keeps obj in r8 and copies to r7; candidate uses r7 only; (b) gMainWorkspace+0x18C2 read as TWO pool literals (base 0x02025FF0 + 0x18C2 added at runtime) that agbcc folds to one relocation; (c) beq/beq/b switch layout vs bne chain shifting all pc-relative offsets. Prior r8 asm-register attempts gave compile error or unchanged 4370. Treat as documented agbcc coloring/relocation wall.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795973178.0776303,
-  "score_before": 4370,
-  "score_after": 4370
  },
  {
   "function": "sub_0805F590",
@@ -381418,15 +381393,6 @@
   "score_before": 475,
   "score_after": 475,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:453aab19d4b2a5c6c3cb14c495bd91e7986f7a67d85b33de3c11bb7821d7834a"
- },
- {
-  "function": "sub_0806E054",
-  "text": "Near-match 1025 (88.4%), instruction count exact (89/89). Key discovery: hoisting `void *callback = *(void **)(arg0 + 0x24);` into a local declared at the top (used in both sub_080C31E0 calls) forces agbcc to allocate r8, cutting score 1790 -> 1025. Also needed: switch(idx) for beq/beq/b, `< 0` inverted sign branch, two named u16 temporaries for the halfword adds, and an anti-fold offset `u32 off = 0x18C2; if (off == 0) off = 0;` for gMainWorkspace (1790). Remaining 10 rows: agbcc assigns the hoisted callback to r8 and obj to r7, while the ROM keeps obj in r8 and RELOADS callback with `ldr r1,[r5,#0x24]` in each sub_080C31E0 call. Next step: test declaration-order permutations of subObj/obj/ctx/callback (e.g. callback declared FIRST, or obj declared after callback) to try to swap r8 onto obj; if that fails, try a different hoisted 5th live value (e.g. `u8 *timerArg = obj + 0x20;`) that still forces r8 but lets callback be reloaded at its uses. Inline asm/__asm__ register bindings are rejected by the tool.\n\nUpdate: best 1025 restored. Failed follow-ups on revision 64901a2: (a) declaration-order permutations of subObj/obj/ctx/callback: 1220/1215/1025 (no gain); (b) u32-typed or plain-register callback: identical 1025; (c) `u8 *callbackAddr = arg0+0x24; *(void**)callbackAddr` at calls: 2015 (adds 3 insns, loses r8); (d) hoisting `timerObj = obj+0x20` instead of callback: 1205 (obj still r7, callback reloaded but two-literal pool shifts). The remaining 10 rows are purely which value agbcc gives r8: hoisted callback gets r8 and obj gets r7, whereas the ROM keeps obj in r8 and reloads callback with `ldr r1,[r5,#0x24]` in each branch. Likely agbcc coloring wall; no pure-C spelling tried changes it.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795973985.8638785,
-  "score_before": 4370,
-  "score_after": 1025,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
  },
  {
   "function": "sub_0800022C",
@@ -381711,15 +381677,6 @@
   "created_at": 1795981021.032059,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "sub_0806E054",
-  "text": "Best rev 66294cde3c953313ca15 = 1010; instruction count exact 89/89. Residual: target `adds r0,#4` with obj built in r0 and late `mov r7,r8` for callback; ours builds obj in r7 and loads callback twice. Tried collapsing `subObj` into `obj += 4` (rev 6184796a23b1d03f05e4): 1285, arg0 moved r0->r6, 25 rows. Saved best restored. 371 prior ladder trials plus 11 neutral variants; register pivot looks terminal for agbcc.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795981038.0010984,
-  "score_before": 1010,
-  "score_after": 1010,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
  },
  {
   "function": "sub_08015BA8",
@@ -382121,15 +382078,6 @@
   "score_before": 7260,
   "score_after": 7260,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:0fe99c40aa667f9428bf25e23f38543075055bb15ace33094fbc415431012549"
- },
- {
-  "function": "sub_0806E054",
-  "text": "Full manual Thumb decode of the ROM bytes (read_data 0x0806E054, 190 bytes) settles the residual: prologue is `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}; adds r5,r0,#0; ldr r0,[r5,#0x6c]; adds r0,#4; mov r8,r0; ldr r4,[r5,#0x38]; mov r7,r8`. So r8 = obj = *(arg0+0x6C)+4 AND r7 is a duplicate copy of obj. The callback is NOT hoisted in the original: it is loaded fresh at the two call sites `0x0806E0D8: ldr r1,[r5,#0x24]` and `0x0806E100: ldr r1,[r5,#0x24]`, each followed by `adds r0,r5,#0; bl sub_080C31E0`. r8 is consumed at `0x0CA/0x0EC: mov r0,r8; adds r0,#0x20; bl stepDelayTimer`; r7 at `0x0F6: ldr r0,[r7,#0x10]; subs; str`. Our saved best has the mirror image: r8=callback (hoisted), r7=obj, with an extra `ldr r0,[r5,#0x24]` in the prologue. Removing the hoist (rev 92c7dd810d9c24fc56b5) gives 1790 with no r8 at all. ~371 ladder + 53 scope + 30 hoist + 24 chain + 18 block + 11 allocation trials found no C spelling; treat as an agbcc register-coloring wall requiring a per-function compiler/version change.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795982558.713063,
-  "score_before": 1010,
-  "score_after": 1010,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
  },
  {
   "function": "sub_0802B840",
@@ -383554,5 +383502,57 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:cc55653394ca7e51c18463b981fa48e7b126655d0ce2c04e155ecd775fb902d1"
+ },
+ {
+  "function": "sub_0806E054",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No C was inherited or generated: m2c fails deterministically at sub_0806E054.s line 17 (`bne #0x806e108`) because the tool assembler only recognizes the first 29 lines of this 95-instruction Thumb function. get_boundary_evidence also rejects ARM/Thumb ROM projects (requires a MIPS extent adapter), so the missing extent cannot be repaired with the available boundary tooling. Address resolution confirms the full function runs 0x0806E054..0x0806E114 and spawnKind2CEntity begins at 0x0806E114. Pivoted to the next function rather than spending compiles on an unavailable source.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795960151.412452,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0806E054",
+  "text": "Best 4370/89 insns (50.8%). Main gaps: target saves r8 (prologue `mov r7,r8; push{r7}`, epilogue `pop{r3}; mov r8,r3`) and keeps obj in r8; candidate uses r5-r7 only. gMainWorkspace+0x18C2: target loads as two pool literals (base+0x18C2) while agbcc folds to one relocation; volatile access same score, `ws+off` local split regressed to 4630. Branch layout for config[+8] idx is beq/beq/b in target vs bne chain in candidate. Linker \"wrong callee/symbol\" diagnostics appear offset artifacts from missing r8 prologue/insn shift. Tried: moved config calc after early return, fixed >=0 branch to decrement obj+0x10 (improved 5550->4370), volatile gMainWorkspace load (no change), plain register hint (no change), ws+off split (worse).",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795972563.0339448,
+  "score_before": 5550,
+  "score_after": 4370,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
+ },
+ {
+  "function": "sub_0806E054",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified candidate structure against raw ROM bytes 0x0806E054..0x0806E110: it is essentially correct (early checkGlobalStateChange(arg0,ctx,obj) return; config = D_080E01A0 + ((arg0->7C & 0xFFFF)<<5); config+8 switch 0/1/other; halfword adds at ctx+4/+6; config+0x14 sign branch selecting the decrement-vs-return-check timer paths). Remaining score 4370 is dominated by (a) r8 allocation: target prologue `mov r7,r8; push{r7}` keeps obj in r8 and copies to r7; candidate uses r7 only; (b) gMainWorkspace+0x18C2 read as TWO pool literals (base 0x02025FF0 + 0x18C2 added at runtime) that agbcc folds to one relocation; (c) beq/beq/b switch layout vs bne chain shifting all pc-relative offsets. Prior r8 asm-register attempts gave compile error or unchanged 4370. Treat as documented agbcc coloring/relocation wall.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795973178.0776303,
+  "score_before": 4370,
+  "score_after": 4370
+ },
+ {
+  "function": "sub_0806E054",
+  "text": "Near-match 1025 (88.4%), instruction count exact (89/89). Key discovery: hoisting `void *callback = *(void **)(arg0 + 0x24);` into a local declared at the top (used in both sub_080C31E0 calls) forces agbcc to allocate r8, cutting score 1790 -> 1025. Also needed: switch(idx) for beq/beq/b, `< 0` inverted sign branch, two named u16 temporaries for the halfword adds, and an anti-fold offset `u32 off = 0x18C2; if (off == 0) off = 0;` for gMainWorkspace (1790). Remaining 10 rows: agbcc assigns the hoisted callback to r8 and obj to r7, while the ROM keeps obj in r8 and RELOADS callback with `ldr r1,[r5,#0x24]` in each sub_080C31E0 call. Next step: test declaration-order permutations of subObj/obj/ctx/callback (e.g. callback declared FIRST, or obj declared after callback) to try to swap r8 onto obj; if that fails, try a different hoisted 5th live value (e.g. `u8 *timerArg = obj + 0x20;`) that still forces r8 but lets callback be reloaded at its uses. Inline asm/__asm__ register bindings are rejected by the tool.\n\nUpdate: best 1025 restored. Failed follow-ups on revision 64901a2: (a) declaration-order permutations of subObj/obj/ctx/callback: 1220/1215/1025 (no gain); (b) u32-typed or plain-register callback: identical 1025; (c) `u8 *callbackAddr = arg0+0x24; *(void**)callbackAddr` at calls: 2015 (adds 3 insns, loses r8); (d) hoisting `timerObj = obj+0x20` instead of callback: 1205 (obj still r7, callback reloaded but two-literal pool shifts). The remaining 10 rows are purely which value agbcc gives r8: hoisted callback gets r8 and obj gets r7, whereas the ROM keeps obj in r8 and reloads callback with `ldr r1,[r5,#0x24]` in each branch. Likely agbcc coloring wall; no pure-C spelling tried changes it.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795973985.8638785,
+  "score_before": 4370,
+  "score_after": 1025,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
+ },
+ {
+  "function": "sub_0806E054",
+  "text": "Best rev 66294cde3c953313ca15 = 1010; instruction count exact 89/89. Residual: target `adds r0,#4` with obj built in r0 and late `mov r7,r8` for callback; ours builds obj in r7 and loads callback twice. Tried collapsing `subObj` into `obj += 4` (rev 6184796a23b1d03f05e4): 1285, arg0 moved r0->r6, 25 rows. Saved best restored. 371 prior ladder trials plus 11 neutral variants; register pivot looks terminal for agbcc.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795981038.0010984,
+  "score_before": 1010,
+  "score_after": 1010,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
+ },
+ {
+  "function": "sub_0806E054",
+  "text": "Full manual Thumb decode of the ROM bytes (read_data 0x0806E054, 190 bytes) settles the residual: prologue is `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}; adds r5,r0,#0; ldr r0,[r5,#0x6c]; adds r0,#4; mov r8,r0; ldr r4,[r5,#0x38]; mov r7,r8`. So r8 = obj = *(arg0+0x6C)+4 AND r7 is a duplicate copy of obj. The callback is NOT hoisted in the original: it is loaded fresh at the two call sites `0x0806E0D8: ldr r1,[r5,#0x24]` and `0x0806E100: ldr r1,[r5,#0x24]`, each followed by `adds r0,r5,#0; bl sub_080C31E0`. r8 is consumed at `0x0CA/0x0EC: mov r0,r8; adds r0,#0x20; bl stepDelayTimer`; r7 at `0x0F6: ldr r0,[r7,#0x10]; subs; str`. Our saved best has the mirror image: r8=callback (hoisted), r7=obj, with an extra `ldr r0,[r5,#0x24]` in the prologue. Removing the hoist (rev 92c7dd810d9c24fc56b5) gives 1790 with no r8 at all. ~371 ladder + 53 scope + 30 hoist + 24 chain + 18 block + 11 allocation trials found no C spelling; treat as an agbcc register-coloring wall requiring a per-function compiler/version change.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795982558.713063,
+  "score_before": 1010,
+  "score_after": 1010,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3016e21d91ed8d622ab22cc9f82da19ed847d2b13401447a1df27cdaad6b826a"
  }
 ]
