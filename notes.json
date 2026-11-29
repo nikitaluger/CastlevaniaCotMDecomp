@@ -13456,6 +13456,14 @@
   "score_after": null
  },
  {
+  "function": "updateScriptedAI",
+  "text": "Cannot improve further: regalloc mismatch (p38 in r7 vs r6) persists across declaration reorders; register pinning unavailable. Releasing to let next agent try. Best score 585 (94.9%).",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9661007,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "sub_08009F28",
   "text": "Releasing due to compile errors; will not pursue further this session.",
   "by": "opencode-free-1",
@@ -87060,6 +87068,14 @@
   "text": "Correct semantics worked out (best correct-semantics score 365, 96.3%; the older 885 attempt used a WRONG timer base): arg0+0x3C points to a block; slot array = base+0x48 (11 s32 slots), timer array = base+0x74 (= slotbase+0x2C, 11 s32 timers). Loop1: for i=0..10, if timer[i]!=0 decrement it and on zero set slot[i]=sub_080A2E38(i). If *(u8*)(arg0+0x4C)!=0: count occupied slots, then for j<*(u32*)(arg0+0x5C) pick random via sub_08005820(count), scan slots, on match call sub_080A2E74, clear slot[m], set timer[m]=0x5A, decrement count; finally clear flag byte. Reusing `i` for the countdown loop counter got cn into r4 (big win 525->365). Remaining wall: pure regalloc/scheduling (first-loop index/base in r1/r0 vs r0/r2; count-loop setup order; selection-loop operand order; final flagp r1 vs r2). `u32 limit` local early or a struct TimerSlots both regress.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.3624923,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedAI",
+  "text": "Cannot get closer: proven regalloc wall at 245 (116/116 insns byte-exact). Target uses r0 for constant 0x22 and r1 for loaded/shifted index; agbcc deterministically assigns constant to r1 and index to r0, causing cascading regalloc differences in address computation (target: base->r0 then add index; mine: index->r0 then add base). All C constructs tried (declaration order, computation order, scoped temps, dummy vars) fail to flip this allocation. Extra movs r0,r0 and call offset difference are consequences. Pure C cannot resolve; needs compiler regalloc change. Best 245 preserved.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.3625357,
   "score_before": null,
   "score_after": null
  },
@@ -379108,19 +379124,116 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:dd4c9d624a5de897ab86f1c43d8512b49a95236dc599608d9cadc009aeb37bb5"
  },
  {
-  "function": "updateScriptedAI",
-  "text": "Cannot improve further: regalloc mismatch (p38 in r7 vs r6) persists across declaration reorders; register pinning unavailable. Releasing to let next agent try. Best score 585 (94.9%).",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9661007,
-  "score_before": null,
-  "score_after": null
+  "function": "sub_080B34C8",
+  "text": "MOVE_ON. Terminal agbcc register-allocation/pool-offset wall: best 375 (168/168 insns, 8 reg/operand rows), 68 compiles across 8 agents with no improvement. Saved_best revision e0d989e011598be7cc92. Diff is entirely regalloc/pool: target `ldrb r0,[r2]; cmp r0,#0` vs candidate `ldrb r3,[r2]; cmp r3,#0`; target reuses one `ldrh r1,[r4]` and loads 0xFFFE into r0 while candidate emits extra `ldrh r0,[r4]` and literal into r1; target `movs r1,#0; strb r1,[r0,#0x1b]`; tail `adds r4,r4,r0` vs `adds r0,r0,r4`; literal loads target +0xd4/+0xa4 vs ours +0xd0/+0xa0. The u16-flags CSE experiment scored 920 (worse). At least 14 local-repair proposals remain unprobed but a 68-attempt/8-agent search exhausted source spellings, type edits, flags and local repairs. agbcc backend allocator/version wall; further compiles unproductive.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795937333.3472853,
+  "score_before": 375,
+  "score_after": 375,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:2136df4a03680220d97955c209ab4852468a1f1fac74aad8dc44a062c44d5eeb"
  },
  {
-  "function": "updateScriptedAI",
-  "text": "Cannot get closer: proven regalloc wall at 245 (116/116 insns byte-exact). Target uses r0 for constant 0x22 and r1 for loaded/shifted index; agbcc deterministically assigns constant to r1 and index to r0, causing cascading regalloc differences in address computation (target: base->r0 then add index; mine: index->r0 then add base). All C constructs tried (declaration order, computation order, scoped temps, dummy vars) fail to flip this allocation. Extra movs r0,r0 and call offset difference are consequences. Pure C cannot resolve; needs compiler regalloc change. Best 245 preserved.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.3625357,
-  "score_before": null,
-  "score_after": null
+  "function": "sub_0807F758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Large 476-byte area-effect handler. Only stub (2.8%). Machine draft failed to parse (beq #0x807f77c). Literal pools mis-decode. Needs full ROM decode (read_data) and structured C reconstruction. No compile beyond baseline. Very hard.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795937334.7560663,
+  "score_before": 22145,
+  "score_after": 22145
+ },
+ {
+  "function": "sub_080C1674",
+  "text": "sub_080C1674 (72 bytes, ARM, score 20/36 insns \u2014 near-match). Everything byte-exact except one block: p[2] byte. Target: `ldrb r0,[r2,#2]; lsls r3,r0,#0x10; ldr r0,=0xFF00FFFF; ands r4,r0; orrs r4,r3` (shift\u2192r3, mask\u2192r0, accumulator r4). Candidate (saved_best d0c0271affb1e15ba729): `lsls r0,r0,#0x10; ldr r3,=mask; ands r4,r3; orrs r4,r0` (shift\u2192r0, mask\u2192r3) \u2014 a pure agbcc -O2 register-coloring tie, same 4 rows at score 20.\nExhausted: (1) 6+ C spellings at byte 2 \u2014 new_var &s hack, u8 byte2 local, `b=p[2]; s=b<<16;` flatten, `s=16; s=b<<s;` mirror of the working p[3] block \u2014 all score 60 (flips whole-function coloring to shifts\u2192r4) or identical 20; (2) search_flags: -O1/-O2/-O3/-Os/-fno-expensive-optimizations, project flags best at 20; (3) try_local_repairs compare=true, families shifted_byte_lifetime/declaration_order/signedness/local_width/copy_register_reuse/constant_register_reuse \u2014 3 measured variants, all score 20, same 4 mismatch rows.\nStruct: Unk { u8 pad[0x28]; u32 f28; u8 pad2[0x40-0x2C]; u8 *f40; }; reads p=f40, packs 4 bytes into f28, f40+=4.\nNo C spelling/flag under current agbcc fixes the tie. Inherit revision d0c0271affb1e15ba729.",
+  "by": "opencode-free-3",
+  "created_at": 1795937335.193893,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:1e3d557ac589b0f89fc96ec3467d667d50872ca39556e2960f505116c07675a9"
+ },
+ {
+  "function": "sub_0807D7FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Area-effect entity (500 bytes). Best 3920 (82 diff rows), semantics verified (timer, direction, sign \u00b10x180000, step, threshold 0xF, spawn 0x5A, mask 0x3BC). Candidate has repair artifacts (inline_fn, new_var*, do-while). Residual is global callee-saved regalloc. Linker diagnostics false positives. Server slow this session.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795937423.4638145,
+  "score_before": 3610,
+  "score_after": 3610
+ },
+ {
+  "function": "sub_0801102C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] MOVE_ON. Terminal agbcc allocator wall at score 20: 67/67 insns exact except 4 register rows at the two 0x8000 checks (ROM keeps mask in r7, agbcc in r2). ~289 prior attempts, 38 explicit patches, 6 local repairs exhausted; mask in r7 vs r2 never moved. Saved_best revision 293022be0691dcd0efa8. Requires compiler change; further source/flag experiments unproductive.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795937423.7378428,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "sub_0804EA20",
+  "text": "sub_0804EA20 (116 bytes, ARM, score 10/54 \u2014 near-match, terminal). Residual: first 2 insns only. Target: `ldr r6,[r0,#0x3c]; adds r4,r6,#0; adds r4,#0x48` (load \u2192 r6, copy \u2192 r4, +0x48). Candidate: `ldr r4,[r0,#0x3c]; adds r6,r4,#0; adds r4,#0x48` (load \u2192 r4, copy \u2192 r6). Remaining 51 insns byte-identical. Pure agbcc -O2 register-coloring tie on `u8 *r6 = *(u8 **)(self + 0x3C); u8 *r4 = r6; r4 += 0x48;`.\nJustification for release below 20 compiles: two prior agents (opencode-hy4-flash-free-11 and -95) spent 186+ attempts \u2014 15 explicit patches + 12 local repairs, all flag profiles, all local repair families, declaration swaps, &r6[0], cast-through-u32, third temp, direct initializer \u2014 all terminal at 10 with the same 2 register rows. My own compile re-verified 10/54 this session. No C spelling or flag under current agbcc can flip this allocator tie; only a compiler/version change (suggest) could help, and only agbcc is installed here.\nInherit revision 163f4905722100e863ec.\n186+ attempts across two agents: 15 patches, 12 local repairs, all flags, all repair families; my compile re-verified 10/54. All terminal with identical 2-row register-coloring swap at function entry\nRigid agbcc -O2 allocator tie; no source/flag edit reaches 0",
+  "by": "opencode-free-3",
+  "created_at": 1795937449.4846153,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:25bb8f9c1dec5bbae1ac8a93933839d06da8a9284fecea23cd7f62261c7debb7"
+ },
+ {
+  "function": "sub_0806637C",
+  "text": "Regalloc-dominated (73.5%, score 6040). Target high-reg alloc: sl=gGameStatus, sb=actor(&state->f4), r8=state; candidate: sb=gGameStatus, r5=actor, r8=state (missing sl). Saved-best p lookup is algebraically wrong: `tmp = D_080E0BC8 + v305*15; p = tmp + 8*(tmp + 2*v304)`. Target computes `D_080E0BC8 + (v305*15)<<4 + (v304*3)<<3` (v305*240 + v304*24). Tried three p-formula fixes on 634594bb58f7d9230bec: (1) `tmp=(v305*15)<<4; p=D_080E0BC8+tmp+v304*24` -> 6945; (2) `p=D_080E0BC8+((v305*15)<<4)+(v304*3)*8` -> 6945; (3) `tmp=(v305*15)<<4` then load v304 then `p=D_080E0BC8+tmp+(v304+v304*2)*8` -> 6340. All worse due to regalloc cascade. Linker \"wrong call/symbol\" diagnostics are mostly literal-pool/name positional noise per project knowledge.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795937450.1757374,
+  "score_before": 6040,
+  "score_after": 6040,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:3ce30364e30ddf5c4c18742a7ec40788fdd07f4138515fb911d30b971942cb2c"
+ },
+ {
+  "function": "sub_0805B504",
+  "text": "Score-1550 wall, 6+ agents. 154/156 insns. Target hoists ldr r6,[arg0+0xac] and table1 literal to start and uses r1/r2/r3 for mode/table indices; candidate schedules mode load first and uses r2/r3. Two nested spawn loops otherwise correct. search_flags: O2/O3 1550, Os 1560. Terminal agbcc scheduler/allocator wall.",
+  "by": "opencode-hy4-flash-free-97",
+  "created_at": 1795937524.4103715,
+  "score_before": 1550,
+  "score_after": 1550,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:7bf6707bcb2ae038009ec7b9f02f8ea299fdbf85d5ecbe3538b5b84c5cb2a026"
+ },
+ {
+  "function": "sub_0805CE28",
+  "text": "sub_0805CE28 (120 bytes, ARM, score 40/57 \u2014 near-match, terminal). Residual: 8 register rows, all r3<->r5. Target: `adds r5,r2,#0; cmp r5,#4; ... movs r3,#0xB6; lsls r3,#2; add r3,ip; ldrb r0,[r3]; cmp r5,r0; ... ldrh r0,[r3]` (u16 value in r5, base+0x2D8 pointer in r3). Candidate colors them reversed (value in r3, pointer in r5). Other 49/57 insns byte-identical.\nJustification below 20 compiles: two prior agents spent ~195 attempts \u2014 declaration order, s32 r5, s32 r2, local reorder, u16* pointer + byte reload hypothesis (same score 40, identical diff), 9 local repairs + 6 explicit patches (best 40), all flag profiles \u2014 terminal at 40 with the same 8 rows. My own compile re-verified 40/57 this session. Rigid agbcc -O2 allocator-coloring tie; no C spelling or flag under current agbcc reaches 0. Only a compiler/version change (suggest) could help, and only agbcc is installed.\nInherit revision be269a431624d887215a.\n~195 variants across two agents plus my compile: all terminal at 40/57 with identical 8-row r3<->r5 register-coloring tie\nNo improvement possible via C spelling or flags under current agbcc",
+  "by": "opencode-free-3",
+  "created_at": 1795937574.9876788,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:b167e6dcd0a1752a93fcd05134d5a01eac44aac4122f0ae217c7c5b16d91692f"
+ },
+ {
+  "function": "sub_0800DE50",
+  "text": "Terminal 232/232-insn allocator tie at score 25 (64 patches, 9 local-repair batches, 6 flag profiles before this session). Only 5 register rows at the DMA tail: target `ands r1,r0; lsls r1,r1,#0xc; ... adds r0,r1,r0; ... adds r1,r1,#0x20` keeps the mask in r1 and reuses it for both dsts; agbcc picks the mirror allocation (`ands r0,r1` etc.). This session tried swapping the AND operands ((0xC & f) -> (f & 0xC)), still 25 (diff moved one row earlier), and staging the field in a local `u32 f`, still 25 with identical instruction diff. Correct-semantics source (mask reused for both dsts) scores 140 because agbcc homes the mask in r6. Best source preserved verbatim (revision 5b2ab0b138907de89ad9). Not boundary, not hand asm, not not_c.",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795937665.3047574,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:71db54bba2b5ba09cb48c7c1c51559d7ddb0a5ccfa7bb6bf21b718fadfc23d5a"
+ },
+ {
+  "function": "sub_0809AD20",
+  "text": "[Released without compiling it once; notes not checked by a compile.] MOVE_ON. Hard agbcc regalloc/codegen wall: best 1345 (36 diff rows; 197 candidate vs 200 target insns). Prior rechecks noted inputs changed since testing (headers), so older scores are stale. Root gap: target keeps masked slot in r1 across gfxFlags OR (orrs r1,r0) with no reload and materializes 0x200 twice as `movs r0,#0x80; lsls r0,r0,#2`; candidate reloads `ldrh r1,[r6]` and reuses r2. 11 explicit patches + 6 local repairs tried (best 1550 local). Structural 3-insn gap plus allocator issue; low yield.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795937686.5395346,
+  "score_before": 1345,
+  "score_after": 1345
+ },
+ {
+  "function": "sub_0807F04C",
+  "text": "Pure regalloc wall at 4060 (rechecked, 239 insns). Diff is register-only; target keeps arg0 in sl, state/r8,sb=gGameStatus pattern differs from candidate (ours s=r8,comp=r5,state=sl,global=sb per prior notes). Tried early-load reorder (g before v38/p5) -> 4275; removed intermediate `other` temp for p4 load -> 8400. Local repairs compare gave no improvement. Declaration permutations reportedly exhausted by prior agents. 97% similar twin sub_0807D7FC not started; inspect its matched allocation pattern. Avoid flag/type/declaration fishing.\nReordered early g/v38/p5 init and removed intermediate p4 temp\nBoth regressed (4275, 8400) with worse register allocation; no structural improvement",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795937698.872573,
+  "score_before": 4060,
+  "score_after": 4060,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:ed6b41ae89640cc0c8b51e037577d5b07246364d44c99dfffd0b64130294bd75"
+ },
+ {
+  "function": "sub_08097294",
+  "text": "Score-825 wall, 201/201 insns, 48 diffs (39 regalloc). Target uses r4 for zero index in p[0]/p[1] loads, sb/r8 for src, r5/r6 entity/state; candidate uses r3 and different allocation. Prior agent improved 8030->825 via 92CD4-style rewrite; pointer_reload_web_split helped via local repairs. Terminal agbcc allocator wall.",
+  "by": "opencode-hy4-flash-free-97",
+  "created_at": 1795937747.7111912,
+  "score_before": 825,
+  "score_after": 825,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:f7eca4bb65d0ea9fe6745bf207e1e5d65e9bcc8470dd443e8534fba9c235bfbc"
  }
 ]

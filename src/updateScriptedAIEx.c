@@ -14,7 +14,7 @@ void sub_080C31E4(void *, void *, u32);
 /* Runs one tick of a scripted AI behaviour: refreshes contact with the enemy's
  * target, then either runs an effect routine or dispatches the next behaviour
  * through the function table the entity holds at +0x14. */
-void sub_080349E4(void *arg0) {
+void updateScriptedAIEx(void *arg0) {
     u8 *self = (u8 *)arg0;
     u8 *parent;        /* entity +0x38 */
     u8 *enemy;         /* entity +0x3C */

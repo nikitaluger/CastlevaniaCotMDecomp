@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795937487.8908103,
- "revision": 75192,
+ "saved_at": 1795937813.3140788,
+ "revision": 75204,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2040,28 +2040,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "47140:134264868": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "playSoundAndLoadTiles",
-   "vram": 134264868
-  },
-  "211916:134429644": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateScriptedAI",
-   "vram": 134429644
   }
  },
  "instructions": "",
@@ -2658,8 +2636,7 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -8722,10 +8699,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": true
   },
-  "sub_080349E4": {
+  "updateScriptedAIEx": {
    "vram": 134433252,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08034AE8": {
    "vram": 134433512,
@@ -8897,10 +8874,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_08036078": {
+  "updateScriptedAIEx2": {
    "vram": 134439032,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0803617C": {
    "vram": 134439292,
@@ -8987,7 +8964,7 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": true
   },
-  "sub_08036D5C": {
+  "updateScriptedAIEx3": {
    "vram": 134442332,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -32966,7 +32943,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080349E4",
+   "name": "updateScriptedAIEx",
    "vram": 134433252,
    "size": 258,
    "status": "open"
@@ -33176,7 +33153,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08036078",
+   "name": "updateScriptedAIEx2",
    "vram": 134439032,
    "size": 258,
    "status": "open"
@@ -33284,7 +33261,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08036D5C",
+   "name": "updateScriptedAIEx3",
    "vram": 134442332,
    "size": 258,
    "status": "open"
@@ -55612,6 +55589,12 @@
    "kind": "func"
   },
   {
+   "name": "updateScriptedAIEx",
+   "address": 134433252,
+   "size": 258,
+   "kind": "func"
+  },
+  {
    "name": "releaseScriptedEntityGraphics",
    "address": 134434220,
    "size": 54,
@@ -55654,6 +55637,12 @@
    "kind": "func"
   },
   {
+   "name": "updateScriptedAIEx2",
+   "address": 134439032,
+   "size": 258,
+   "kind": "func"
+  },
+  {
    "name": "releaseKind26ScriptEntityGraphics",
    "address": 134440164,
    "size": 80,
@@ -55675,6 +55664,12 @@
    "name": "spawnTriplePartProjectile",
    "address": 134441948,
    "size": 384,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedAIEx3",
+   "address": 134442332,
+   "size": 258,
    "kind": "func"
   },
   {
@@ -60084,7 +60079,7 @@
   },
   {
    "address": 33693328,
-   "type": "u16[]",
+   "type": "struct CameraState",
    "source": "match"
   },
   {
@@ -61504,7 +61499,7 @@
   },
   {
    "address": 140975056,
-   "type": "s32",
+   "type": "u32[]",
    "source": "match"
   },
   {

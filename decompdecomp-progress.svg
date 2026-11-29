@@ -3947,7 +3947,7 @@
 <g><title>spawnFixedSpeedScriptSpriteKind24: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080349E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedAIEx: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08034AE8: {&#x27;matched&#x27;: 1}</title>
@@ -4052,7 +4052,7 @@
 <g><title>spawnFixedSpeedScriptSpriteKind26: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08036078: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedAIEx2: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0803617C: {&#x27;matched&#x27;: 1}</title>
@@ -4106,7 +4106,7 @@
 <g><title>spawnTriplePartProjectile: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08036D5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedAIEx3: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08036E60: {&#x27;matched&#x27;: 1}</title>

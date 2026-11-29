@@ -6,7 +6,7 @@ extern u16 gCameraState[];
 /* Play sound `soundId`, then DMA-copy `byteCount` bytes of tile data into the
  * background character area: from tile row (tileRow + 0x100) to tile row
  * `tileRow`, within the current VRAM character block. */
-void sub_0800B824(u16 soundId, u16 tileRow, s32 byteCount) {
+void playSoundAndLoadTiles(u16 soundId, u16 tileRow, s32 byteCount) {
     u16 srcRow;
     s32 vramBase;
     srcRow = tileRow;
