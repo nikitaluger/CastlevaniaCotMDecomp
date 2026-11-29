@@ -365175,15 +365175,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:2a40350f2f4302ad144137b8dac85848ea5265a9cb7a198d2bfeeeaff98b4f94:7854d4124db0a8bbb7474a1c1ba15322190c8de34cea5baea352e3e05340af86"
  },
  {
-  "function": "sub_08095B48",
-  "text": "Best 2790 (79.3%), 139 target vs 141-145 candidate insns. Structure is recovered: switch on variant&0xF (9 cases), case constants 0x3C7..0x3CE, playSound(0x1B4), D_08100A7E table lookup vs 0xFFFF, then sub_080C31E0 or the script-advance tail. Remaining blocker is register allocation/layout: target push {r4,r5,r6} with entity=r5, gGameStatus=r4, variantSrc=r6 and case constants loaded into r0; ours pushes r4-r7 with entity=r4, status=r7, variantSrc=r5/r6 and constants in r2/r5, plus b #0xaa vs target b #0x96 and an extra `adds r0,rN,#0` copy before playSound. Removing `sound = 0x1B4` from default improved 3135 -> 2790; making case 8 also set status->flag was 2870 (worse). Tried with no gain: sound u16/u32/s32, sound initializers, command inline, slot type, declaration swaps, `-fno-expensive-optimizations` (5 points better only on the older 3135 source), local repair families (all worse). Jump table/literal pool bytes decoded at 0x8095B78 (gGameStatus base + 9 case addresses B80,BA4,BAC,BB2,BBC,BC4,BE4,BCC,BD2).\nsound type/init, case-8/default assignment permutations, declaration order, 5 agbcc flag profiles, three local-repair families\nbest stays 2790; 4th callee-saved register r7 persists and case constants still land in r2/r5 instead of r0",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795863975.2386005,
-  "score_before": 4920,
-  "score_after": 2790,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:2a40350f2f4302ad144137b8dac85848ea5265a9cb7a198d2bfeeeaff98b4f94:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
- },
- {
   "function": "sub_08091954",
   "text": "[Released without compiling it once; notes not checked by a compile.] Untouched this session (context exhausted); 178 insns, no matched look-alike. Partial decode from target assembly (get_assembly focus=page gives only the first contiguous block, 92 lines; the rest is at branches 0x80919E6 / 0x8091A14 / 0x8091AA0 and must be read with read_data): prologue `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}`; r5=entity; `sprite = allocSpriteObject()` (0x0800355C, matched) -> r7; if sprite==0 goto 0x80919E6; `*(entity+0x38)=sprite`; `allocWorkSlot(entity,0,0x50,0)` (0x0800168C, matched); r6=*(entity+0x3C); if 0 goto 0x80919E6; r8 = work+0x34 (anim pointer); `*(work+8)=*(entity+0x4C)`; `*(work+0xC)=*(entity+0x5C)`; `*(u16*)sprite |= *(u16*)(base+offset)` where base/offset come from two literal-pool words; `*(u32*)(sprite+0x1C)=literal`; two tilemap-page lookups indexed by `(ldrb byte +1)<<6` into tables reached via `ldr r2/r3,[pc]`, each `ldr r1,[table]; ldr r0,[pc]; adds r1,r0; ands r1,r4(mask)` then `*(s32*)(sprite+0x14) = *(work+8) - maskval` and `*(s32*)(sprite+0x18) = *(work+0xC) - maskval`; r4=work+0x48; `r0 = sub_08091B68(work+0x48)` (0x08091B68 unmatched); `*(work+0x48)=r0`; if r0<0 call `sub_080C31E0(entity, *(s32*)(entity+0x24))` and branch to 0x8091AA0. Literal words seen: 0x05F40000, 0x06000810, 0x1BB00810. Equal-context matched neighbours: sub_0809190C (script dispatcher, just before) and sub_08091AB8 (camera/scroll state, just after) show this file's conventions.\nassembly page + callee resolution only; no C drafted\nno compiles performed",
   "by": "opencode-hy4-flash-free-65",
@@ -365570,15 +365561,6 @@
   "created_at": 1795867691.3985405,
   "score_before": 8045,
   "score_after": 8045
- },
- {
-  "function": "sub_08095B48",
-  "text": "Corrected the switch mapping from the raw jump table at 0x8095B80 (9 thumb case addresses: BA4,BAC,BB2,BBC,BC4,BE4,BCC,BD2,BDC). Real mapping is 0->3C7, 1->3C8, 2->3C9, 3->3CA, 4->3CB, 5->1B4, 6->3CC, 7->3CD, case 8 falls into default which sets gGameStatus.flag (offset 0x3CE) then plays 0x1B4. The previous agent's table (5->3CC,6->3CD,7->3CE,8->1B4,default=flag only) was wrong; fixing it improved 2790 -> 1465. 0x3CE is the flag struct offset, NOT a sound constant. Remaining blocker is pure register allocation: target entity=r5, gGameStatus base=r4, variantSrc=r6, case constants in r0; ours entity=r4, status=r6, variantSrc=r5, constants in r5. Tried with no gain: declaration swap, u8* status, u32 variant, explicit _call_via_r1 thunk, flags split into local, goto-join switch forms, per-case playSound, local repair families. 'you call X where original calls something else' notes are false positives from the 2-insn length difference.\n\nBest 1465 (89.4%), up from inherited 2790, by correcting the switch mapping from the raw jump table at 0x8095B80: 0->3C7,1->3C8,2->3C9,3->3CA,4->3CB,5->1B4,6->3CC,7->3CD, case 8 falls into default (flag=1 then 1B4); 0x3CE is the flag offset, not a sound. Remaining ~43 rows are register allocation: target entity=r5, gGameStatus=r4, variantSrc=r6, constants in r0; ours entity=r4, status=r6, variantSrc=r5, constants in r5. No gain from declaration swap, u8* status, u32 variant, explicit thunk, flags local, goto switch, per-case playSound, or local repairs.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795867712.5291915,
-  "score_before": 2790,
-  "score_after": 1465,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:175aa3a922a52a300e95e1361243bc05bbf27f02a9f6e1eb07075e4127475ccc:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
  },
  {
   "function": "sub_0809689C",
@@ -366482,15 +366464,6 @@
   "score_before": 2640,
   "score_after": 2640,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5ff6a37438cace6a0b6392f1c24fd2e69e2738a8c4dba50f216b2d2ddf8cc88d:4f08735c845c86afb4ec2641ed6498eda4399552a5de2b30ac8db6606f9e954b"
- },
- {
-  "function": "sub_08095B48",
-  "text": "Saved best 970, revision c96d63bc575dcb392b32. Good structure: switch 0..8 with case 8/default flag store; block-scoped `u8 *table = D_08100A7E;` right after playSound gives target's early `ldr r2,[pc,#0x20]`; in-else `u32 **cbSlot = (u32 **)&gMainObjTimerCallbacks; ... (s32)*cbSlot` gives the target's single-deref callback arg. Failed: hoisting all three globals to function scope (4220, extra r8 frame/pool); cbSlot outside the else block (2135); swapping status/variantSrc declarations (1320); `u8 *ent = entity` local (1165); all u16/s32/u8 type variants neutral; -fno-expensive-optimizations only 965. Remaining: 3-pointer register rotation (target entity r5/status r4/variantSrc r6 vs candidate entity r4/status r6/variantSrc r5), 9 branch-offset rows (`b #0x96` vs `#0xa0` x7, `bhi #0x9c` vs `#0x94`), callback literal loaded late (`ldr r2,[pc,#0x44]` vs target early `ldr r0,[pc,#0x3c]`) causing target's extra `adds r0,r4,#0` and stepStream in r4. Bl-name diagnostics are shifted-offset false positives.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795874347.8274539,
-  "score_before": 1465,
-  "score_after": 970,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5ff6a37438cace6a0b6392f1c24fd2e69e2738a8c4dba50f216b2d2ddf8cc88d:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
  },
  {
   "function": "sub_0803D310",
@@ -368649,15 +368622,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:caff088c0927a191ae73d593d2e6ee0c7d2a0a20623730fff0be8daacd24cca1"
  },
  {
-  "function": "sub_08095B48",
-  "text": "Big progress this session: 915 \u2192 125. Saved best revision 5aa40e476a66f514e3e8 (score 125, 139/139 insns). Three confirmed fixes, in order: (1) introduce `u8 *r4b;` at function scope, assign `r4b = (u8 *)((char *)entity + 0x18);` in the else block, use it as sub_080C31E4 arg1 AND as the base for `command = *(u8 *)(r4b + slot * 2);` \u2014 this alone took 915 \u2192 340 by matching target's `adds r4,r4,r0; ldrb r0,[r4]` region and removing the recomputed `entity+slot*2+0x18`. (2) split `case 8:` from `default:` (`case 8: status->flag=1; sound=0x1B4; break; default: sound=0x1B4; break;`) \u2014 340 \u2192 330, fixed the `bhi` mismatch. (3) declare `u32 **cbSlot;` at function top and ASSIGN it after the `p[0x19]=0` store, immediately before `r4b`/the call \u2014 330 \u2192 125; this reproduces target's late `ldr r0,[pc,#0x3c]; ldr r2,[r0]` staging. Do not put cbSlot's initializer in the else-block declaration (that emits `ldr r2,[pc,#0x48]` too early).\nRemaining 18 rows at score 125: 8 prologue regalloc rows \u2014 target `ldr r4,[pc,#0x28]` (gGameStatus) / `ldr r6,[r0]` (variantSrc), candidate has them swapped (r6/r4), plus `ldrh r1,[r6]` vs `ldrh r0,[r4]`, `movs r0,#4` vs `movs r1,#4` and the matching `adds r1,r4,r0` vs `adds r1,r6,r0` in case 8; 7 branch-target rows \u2014 case blocks branch to 0x96 in target but 0xa0 in candidate (10-byte shift of the playSound join); 2 rows `adds r4,r4,r0; ldrb r0,[r4]` vs candidate `adds r0,r0,r4; ldrb r0,[r0]`.\nFailed this session: swapping status/variantSrc declaration order (475, much worse); removing `status` and using `gGameStatus.flag = 1;` directly (2295 \u2014 drops r6 from push and breaks the switch); `command = r4b[slot*2]` and `*(slot*2+r4b)` spellings (neutral at 340); cbSlot assigned before the zero store (early literal load, 330). Do not repeat.\nr4b reuse, case8/default split, cbSlot staging point, declaration-order swap, direct gGameStatus.flag, command spellings\nScore 915 -> 125; remaining rows are prologue r4/r6 allocation, 7 case-branch displacements (join 0x96 vs 0xa0), and the final command-load register",
-  "by": "opencode-hy4-flash-free-95",
-  "created_at": 1795888385.6253507,
-  "score_before": 915,
-  "score_after": 125,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
- },
- {
   "function": "sub_0809552C",
   "text": "New evidence from raw bytes at fn+0x9a: cleanup `ldr r1,[r6,#0x24]; adds r0,r6; bl sub_080C31E0; b 0x108` is one tail shared by motion==0 (first beq) and by fall-through from the 3rd sub_0800479C; only flagset-false goes to 0xb8 epilogue. Baseline omits cleanup on motion==0, hence beq #b8. Every else/goto/early-return adding it yields extra `adds r2,r0,#0; cmp r2,#0` after bl sub_08007EA8 plus pool shift (1470-1600). Coupled regalloc/control-flow wall. Do not retry listed shapes. Saved best revision 1c417a67aa2ee7771992 restored.",
   "by": "opencode-hy4-flash-free-97",
@@ -369714,15 +369678,6 @@
   "score_before": 1040,
   "score_after": 1040,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:7854d4124db0a8bbb7474a1c1ba15322190c8de34cea5baea352e3e05340af86"
- },
- {
-  "function": "sub_08095B48",
-  "text": "Score 125, 139/139 insns. Only 18 advisory rows: register swap r4/r6 at top (target ldr r4,[pc,#0x28]=gGameStatus, ldr r6,[r0]=variantSrc; candidate reverse) plus the OR #4 operand registers (target ldrh r1;movs r0,#4; candidate ldrh r0;movs r1,#4) and 7 branch-target rows b#0x96 vs b#0xa0 that are data/jump-table placement fallout. Tried this lease: swapping declaration order of status and variantSrc => 475; rewriting `|= 4` as explicit 4 | load or load | 4 => identical 125; removing the `status` local and using gGameStatus.flag directly => 2295 (loses the hoisted early literal load entirely, so keep the local). The early `ldr r4,[pc,#0x28]` is driven by the `struct GameState *status = &gGameStatus;` local; getting it into r4 instead of r6 is the key unsolved step.",
-  "by": "opencode-hy4-flash-free-96",
-  "created_at": 1795895954.5120142,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
  },
  {
   "function": "sub_08080ADC",
@@ -372455,15 +372410,6 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:a67a64556e83c81975b3b50f4fbb1ac94f99a5e8f0dcf78bec8290ca67d7e7b1"
- },
- {
-  "function": "sub_08095B48",
-  "text": "Score 125->120 this session by typing variantSrc as struct VS {u16 flags; u16 pad; u8 *sub;} and using ->flags/->sub; this fixed the OR #4 operand order row. Remaining 17 rows are the cyclic r4/r6 allocation tie (target status=r4, variantSrc=r6) and 7 case-stub join branches (target +0x96, candidate +0xa0). Prior 85 attempts plus register/volatile/declaration/type probes this session: no further gain. Keep revision 5d4637a67ef94ff614ec.",
-  "by": "opencode-hy4-flash-free-97",
-  "created_at": 1795903259.1882167,
-  "score_before": 125,
-  "score_after": 120,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
  },
  {
   "function": "sub_080BEF60",
@@ -375517,5 +375463,59 @@
   "score_before": 1595,
   "score_after": 1595,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:ab8eb8ff03b4a2d3bb2f52ae0d9c1066b6d6449c35aa6f264bf6b24993a14e24"
+ },
+ {
+  "function": "sub_08095B48",
+  "text": "Best 2790 (79.3%), 139 target vs 141-145 candidate insns. Structure is recovered: switch on variant&0xF (9 cases), case constants 0x3C7..0x3CE, playSound(0x1B4), D_08100A7E table lookup vs 0xFFFF, then sub_080C31E0 or the script-advance tail. Remaining blocker is register allocation/layout: target push {r4,r5,r6} with entity=r5, gGameStatus=r4, variantSrc=r6 and case constants loaded into r0; ours pushes r4-r7 with entity=r4, status=r7, variantSrc=r5/r6 and constants in r2/r5, plus b #0xaa vs target b #0x96 and an extra `adds r0,rN,#0` copy before playSound. Removing `sound = 0x1B4` from default improved 3135 -> 2790; making case 8 also set status->flag was 2870 (worse). Tried with no gain: sound u16/u32/s32, sound initializers, command inline, slot type, declaration swaps, `-fno-expensive-optimizations` (5 points better only on the older 3135 source), local repair families (all worse). Jump table/literal pool bytes decoded at 0x8095B78 (gGameStatus base + 9 case addresses B80,BA4,BAC,BB2,BBC,BC4,BE4,BCC,BD2).\nsound type/init, case-8/default assignment permutations, declaration order, 5 agbcc flag profiles, three local-repair families\nbest stays 2790; 4th callee-saved register r7 persists and case constants still land in r2/r5 instead of r0",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795863975.2386005,
+  "score_before": 4920,
+  "score_after": 2790,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:2a40350f2f4302ad144137b8dac85848ea5265a9cb7a198d2bfeeeaff98b4f94:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
+ },
+ {
+  "function": "sub_08095B48",
+  "text": "Corrected the switch mapping from the raw jump table at 0x8095B80 (9 thumb case addresses: BA4,BAC,BB2,BBC,BC4,BE4,BCC,BD2,BDC). Real mapping is 0->3C7, 1->3C8, 2->3C9, 3->3CA, 4->3CB, 5->1B4, 6->3CC, 7->3CD, case 8 falls into default which sets gGameStatus.flag (offset 0x3CE) then plays 0x1B4. The previous agent's table (5->3CC,6->3CD,7->3CE,8->1B4,default=flag only) was wrong; fixing it improved 2790 -> 1465. 0x3CE is the flag struct offset, NOT a sound constant. Remaining blocker is pure register allocation: target entity=r5, gGameStatus base=r4, variantSrc=r6, case constants in r0; ours entity=r4, status=r6, variantSrc=r5, constants in r5. Tried with no gain: declaration swap, u8* status, u32 variant, explicit _call_via_r1 thunk, flags split into local, goto-join switch forms, per-case playSound, local repair families. 'you call X where original calls something else' notes are false positives from the 2-insn length difference.\n\nBest 1465 (89.4%), up from inherited 2790, by correcting the switch mapping from the raw jump table at 0x8095B80: 0->3C7,1->3C8,2->3C9,3->3CA,4->3CB,5->1B4,6->3CC,7->3CD, case 8 falls into default (flag=1 then 1B4); 0x3CE is the flag offset, not a sound. Remaining ~43 rows are register allocation: target entity=r5, gGameStatus=r4, variantSrc=r6, constants in r0; ours entity=r4, status=r6, variantSrc=r5, constants in r5. No gain from declaration swap, u8* status, u32 variant, explicit thunk, flags local, goto switch, per-case playSound, or local repairs.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795867712.5291915,
+  "score_before": 2790,
+  "score_after": 1465,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:175aa3a922a52a300e95e1361243bc05bbf27f02a9f6e1eb07075e4127475ccc:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
+ },
+ {
+  "function": "sub_08095B48",
+  "text": "Saved best 970, revision c96d63bc575dcb392b32. Good structure: switch 0..8 with case 8/default flag store; block-scoped `u8 *table = D_08100A7E;` right after playSound gives target's early `ldr r2,[pc,#0x20]`; in-else `u32 **cbSlot = (u32 **)&gMainObjTimerCallbacks; ... (s32)*cbSlot` gives the target's single-deref callback arg. Failed: hoisting all three globals to function scope (4220, extra r8 frame/pool); cbSlot outside the else block (2135); swapping status/variantSrc declarations (1320); `u8 *ent = entity` local (1165); all u16/s32/u8 type variants neutral; -fno-expensive-optimizations only 965. Remaining: 3-pointer register rotation (target entity r5/status r4/variantSrc r6 vs candidate entity r4/status r6/variantSrc r5), 9 branch-offset rows (`b #0x96` vs `#0xa0` x7, `bhi #0x9c` vs `#0x94`), callback literal loaded late (`ldr r2,[pc,#0x44]` vs target early `ldr r0,[pc,#0x3c]`) causing target's extra `adds r0,r4,#0` and stepStream in r4. Bl-name diagnostics are shifted-offset false positives.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795874347.8274539,
+  "score_before": 1465,
+  "score_after": 970,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5ff6a37438cace6a0b6392f1c24fd2e69e2738a8c4dba50f216b2d2ddf8cc88d:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
+ },
+ {
+  "function": "sub_08095B48",
+  "text": "Big progress this session: 915 \u2192 125. Saved best revision 5aa40e476a66f514e3e8 (score 125, 139/139 insns). Three confirmed fixes, in order: (1) introduce `u8 *r4b;` at function scope, assign `r4b = (u8 *)((char *)entity + 0x18);` in the else block, use it as sub_080C31E4 arg1 AND as the base for `command = *(u8 *)(r4b + slot * 2);` \u2014 this alone took 915 \u2192 340 by matching target's `adds r4,r4,r0; ldrb r0,[r4]` region and removing the recomputed `entity+slot*2+0x18`. (2) split `case 8:` from `default:` (`case 8: status->flag=1; sound=0x1B4; break; default: sound=0x1B4; break;`) \u2014 340 \u2192 330, fixed the `bhi` mismatch. (3) declare `u32 **cbSlot;` at function top and ASSIGN it after the `p[0x19]=0` store, immediately before `r4b`/the call \u2014 330 \u2192 125; this reproduces target's late `ldr r0,[pc,#0x3c]; ldr r2,[r0]` staging. Do not put cbSlot's initializer in the else-block declaration (that emits `ldr r2,[pc,#0x48]` too early).\nRemaining 18 rows at score 125: 8 prologue regalloc rows \u2014 target `ldr r4,[pc,#0x28]` (gGameStatus) / `ldr r6,[r0]` (variantSrc), candidate has them swapped (r6/r4), plus `ldrh r1,[r6]` vs `ldrh r0,[r4]`, `movs r0,#4` vs `movs r1,#4` and the matching `adds r1,r4,r0` vs `adds r1,r6,r0` in case 8; 7 branch-target rows \u2014 case blocks branch to 0x96 in target but 0xa0 in candidate (10-byte shift of the playSound join); 2 rows `adds r4,r4,r0; ldrb r0,[r4]` vs candidate `adds r0,r0,r4; ldrb r0,[r0]`.\nFailed this session: swapping status/variantSrc declaration order (475, much worse); removing `status` and using `gGameStatus.flag = 1;` directly (2295 \u2014 drops r6 from push and breaks the switch); `command = r4b[slot*2]` and `*(slot*2+r4b)` spellings (neutral at 340); cbSlot assigned before the zero store (early literal load, 330). Do not repeat.\nr4b reuse, case8/default split, cbSlot staging point, declaration-order swap, direct gGameStatus.flag, command spellings\nScore 915 -> 125; remaining rows are prologue r4/r6 allocation, 7 case-branch displacements (join 0x96 vs 0xa0), and the final command-load register",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795888385.6253507,
+  "score_before": 915,
+  "score_after": 125,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
+ },
+ {
+  "function": "sub_08095B48",
+  "text": "Score 125, 139/139 insns. Only 18 advisory rows: register swap r4/r6 at top (target ldr r4,[pc,#0x28]=gGameStatus, ldr r6,[r0]=variantSrc; candidate reverse) plus the OR #4 operand registers (target ldrh r1;movs r0,#4; candidate ldrh r0;movs r1,#4) and 7 branch-target rows b#0x96 vs b#0xa0 that are data/jump-table placement fallout. Tried this lease: swapping declaration order of status and variantSrc => 475; rewriting `|= 4` as explicit 4 | load or load | 4 => identical 125; removing the `status` local and using gGameStatus.flag directly => 2295 (loses the hoisted early literal load entirely, so keep the local). The early `ldr r4,[pc,#0x28]` is driven by the `struct GameState *status = &gGameStatus;` local; getting it into r4 instead of r6 is the key unsolved step.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795895954.5120142,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
+ },
+ {
+  "function": "sub_08095B48",
+  "text": "Score 125->120 this session by typing variantSrc as struct VS {u16 flags; u16 pad; u8 *sub;} and using ->flags/->sub; this fixed the OR #4 operand order row. Remaining 17 rows are the cyclic r4/r6 allocation tie (target status=r4, variantSrc=r6) and 7 case-stub join branches (target +0x96, candidate +0xa0). Prior 85 attempts plus register/volatile/declaration/type probes this session: no further gain. Keep revision 5d4637a67ef94ff614ec.",
+  "by": "opencode-hy4-flash-free-97",
+  "created_at": 1795903259.1882167,
+  "score_before": 125,
+  "score_after": 120,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:78b9e2d3c48ad04ed892f843d12e66d54ab8ab8f8293997972c23c86e2fa1e88"
  }
 ]
