@@ -20,4 +20,3 @@ s32 sub_08093B10(void)
   }
   return 0;
 }
-
