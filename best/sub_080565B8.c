@@ -25,7 +25,7 @@ struct SpawnSpriteDef { u8 _pad[4]; u16 gfxId; u16 gfxId2; u8 _08[0x20]; };
 
 extern struct SpawnSprite *allocSpriteObject(void);
 extern void sub_080C31E0(void *a, u32 b);
-extern void installUpdateHandler(void *a, struct SpawnLogic *b);
+extern void installUpdateHandler(void *a, struct SpawnLogic *b, void (*c)(void));
 extern void initWorkStateForKind(void *a, struct SpawnSprite *b, struct SpawnLogic *c, u32 d, u32 e);
 extern void initSpriteGraphics(struct SpawnSprite *a, u8 *b, u8 *desc);
 extern void setAnimationFrame(s32 obj, void *anim, s16 frame, u8 mode);
@@ -42,6 +42,7 @@ extern u32 gMainObjTimerCallbacks;
 extern u16 D_080CFBF8[];
 
 void sub_080565B8(void *owner) {
+    u8 *__base_gSpriteAnimDataTable;
     struct SpawnLogic *logic;
     struct SpawnSprite *sprite;
     u32 savedAC; s32 zero;
@@ -61,19 +62,23 @@ void sub_080565B8(void *owner) {
         return;
     }
     U32(owner, 0x38) = (u32)sprite;
-    gfxTable = D_080CFBF8;
+    gfxTable = (u8 *)D_080CFBF8;
     { struct SpawnSpriteDef *def = (struct SpawnSpriteDef *)(gfxTable + ((s32)U8(entityRef, 9)) * 0x24); sprite->typeId = *(u32 *)def; }
-    installUpdateHandler(owner, logic);
+    installUpdateHandler(owner, logic, updateScriptedEffectObject);
     initWorkStateForKind(owner, sprite, logic, savedAC, 0xF);
     {
         s32 idx = ((s32)U8(entityRef, 9)) * 0x24;
         temp = gfxTable + 4;
         savedAC = *(u32 *)(temp + idx); logic->moveX = U32(owner, 0x4C) + savedAC;
+    }
+    {
+        s32 idx = ((s32)U8(entityRef, 9)) * 0x24;
         temp2 = gfxTable + 8;
         logic->moveY = U32(owner, 0x5C) + *(u32 *)(temp2 + idx);
     }
-    initSpriteGraphics(sprite, animData, gSpriteAnimDataTable + ((s32)logic->cfgIndex) * 12);
-    { s16 frame = *(s16 *)(gfxTable + ((s32)U8(entityRef, 9)) * 0x24 + 0xC); setAnimationFrame(sprite, animData, frame, 1); }
+    __base_gSpriteAnimDataTable = gSpriteAnimDataTable;
+    initSpriteGraphics(sprite, animData, __base_gSpriteAnimDataTable + ((s32)logic->cfgIndex) * 12);
+    { s16 frame = *(s16 *)(gfxTable + ((s32)U8(entityRef, 9)) * 0x24 + 0xC); setAnimationFrame((s32)sprite, animData, frame, 1); }
     logic->entity = allocEffectPart();
     if (logic->entity == NULL) {
         sub_080C31E0(owner, U32(owner, 0x24));
@@ -82,7 +87,8 @@ void sub_080565B8(void *owner) {
     zero = 0;
     logic->entity->active = 5; logic->entity->kind = 8; logic->entity->variant = 1;
     attrTable = D_080CFBF8;
-    { u8 *defBytes = (u8 *)logic->entity; spriteTable = D_080CFBF8; ((struct SpawnEntity *)defBytes)->gfxId = ((struct SpawnSpriteDef *)(spriteTable + ((s32)logic->cfgIndex) * 40))->gfxId; }
+    spriteTable = gEffectGfxTable;
+    logic->entity->gfxId = ((struct SpawnSpriteDef *)(spriteTable + ((s32)logic->cfgIndex) * 40))->gfxId;
     logic->entity->extra0 = attrTable[0];
     logic->entity->extra1 = attrTable[1];
     logic->entity->extra2 = attrTable[2];

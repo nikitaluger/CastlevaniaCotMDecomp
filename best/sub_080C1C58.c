@@ -52,6 +52,7 @@ void sub_080C1C58(s32 wordA0, s32 wordA1, s32 wordB0, s32 wordB1) {
     s32 var_r12_2;
     s32 var_r1;
     s32 var_r1_2;
+    s32 var_r1_2_1;
     s32 var_r2;
     s32 var_r2_2;
     s32 var_r2_3;
@@ -168,9 +169,12 @@ block_30:
                 p4 = sub_080C37B4(sp54, sp58, sp4C, sp50);
                 sp64 = (u32) p4;
                 sp68 = (u32) (p4 >> 32);
-                s = p2 + p3;
-                sp70 = (s < p2) ? 1 : 0;
+                sp70 = 0;
                 sp6C = 0;
+                s = p2 + p3;
+                if (s < p2) {
+                    sp70 = 1;
+                }
                 var_r6 = sp5C;
                 sp60 = (u32) (p1 >> 32);
                 var_r7 = (u32) s + sp60;
@@ -198,7 +202,7 @@ block_30:
                             var_r7 = 0x80000000 | (var_r7 >> 1);
                             var_r6 = temp_r0_3;
                         }
-                        sp5C = (var_r5 << 0x1F); temp_r0_4 = sp5C | (var_r4 >> 1);
+                        temp_r0_4 = (var_r5 << 0x1F) | (var_r4 >> 1);
                         var_r5 = var_r5 >> 1;
                         var_r4 = temp_r0_4;
                     }
@@ -212,7 +216,7 @@ block_30:
                     var_r12_2 = ((u32 *)result)[2];
                     do {
                         var_r12_2 -= 1;
-                        var_r1_2 = (var_r4 >> 0x1F); var_r5 = var_r1_2 | (var_r5 * 2);
+                        var_r1_2_1 = (var_r4 >> 0x1F); var_r5 = var_r1_2_1 | (var_r5 * 2);
                         var_r4 *= 2;
                         do { if (0x80000000 & var_r7) {
                             var_r4 |= 1;

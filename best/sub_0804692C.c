@@ -43,8 +43,8 @@ void sub_0804692C(u8 *entity) {
             break;
         }
         p5++;
-        p++;
-        keys++;
+        do { p++;
+        keys++; } while (0);
     }
 
     copyPoseAttrs(*(void **)(state + 0x28), D_080CF5F8 + index * 8);

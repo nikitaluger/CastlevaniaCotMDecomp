@@ -1,12 +1,12 @@
 extern void stepAnimationTrack(void *, void *);
 extern void moveObjectHorizontally(void *, s32, s32);
 extern s32 updateObjectDisplayState(void *, void *);
-extern void sub_0804BB7C(void *, void *);
+extern void updateScriptedObjectHitbox(void *, void *);
 extern s32 isOutsideCameraBounds(s32, s32);
 extern void sub_080C31E0(void *, void *);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern u8 D_0866E47C[];
+extern u8 gScriptedObject04StepHandlers[];
 
 struct ActorStatus { u8 unk0; u8 flags; };
 
@@ -43,7 +43,7 @@ void sub_0804B988(u8 *entity)
   {
     goto common;
   }
-  *((u32 *) (entity + 0x14)) = (u32) D_0866E47C;
+  *((u32 *) (entity + 0x14)) = (u32) gScriptedObject04StepHandlers;
   *((u16 *) (entity + 0x22)) = (*((u16 *) (entity + 0x22))) + 1;
   stepPtr = (u8 *) ((((u32) (*((s16 *) (entity + 0x22)))) * 2) + ((u32) entity));
   *((u8 *) (stepPtr + 0x19)) = (*((u8 *) (stepPtr + 0x19))) + 1;
@@ -60,7 +60,7 @@ void sub_0804B988(u8 *entity)
   stepAnimationTrack(parent, scriptPlayer);
   moveObjectHorizontally(component, 0x80000, 0x80000);
   common:
-  sub_0804BB7C(entity, parent);
+  updateScriptedObjectHitbox(entity, parent);
 
   tableBase = gCameraState;
   scrollIndexPtr = gMainWorkspace;

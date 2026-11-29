@@ -5,7 +5,7 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_0804BB5C(void);
-extern void sub_0804BB7C(u8 *, u8 *);
+extern void updateScriptedObjectHitbox(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, s32);
 extern void sub_080C31E4(u8 *, u8 *, s32);
 
@@ -116,7 +116,7 @@ void sub_0804B760(struct MainObj *arg0) {
     } else {
         owner->f10 = 0xFFFFA000;
     }
-    sub_0804BB7C((u8 *)arg0, effect);
+    updateScriptedObjectHitbox((u8 *)arg0, effect);
     arg0->flags |= 0x1000;
     *(u8 *)((u8 *)arg0 + 2 * arg0->index + 0x19) = zero;
     audioCmd = (u32 *)0x08671BB0;

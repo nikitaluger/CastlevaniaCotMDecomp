@@ -24,4 +24,4 @@ int drawComparisonNumber(unsigned int value, unsigned int limit, int dest)
 
 void sub_0800F370(unsigned char arg0) { }
 void sub_0800F3C8(unsigned char arg0, int arg1) { }
-void sub_0804BB7C(void *arg0, void *arg1) { }
+void updateScriptedObjectHitbox(void *arg0, void *arg1) { }

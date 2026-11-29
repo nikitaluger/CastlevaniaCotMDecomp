@@ -62,8 +62,7 @@ struct Obj
 void sub_0807B1C4(struct Obj *arg0)
 {
   int r4;
-int __repair_phase_r4;
-    
+  int __repair_phase_r4;
   struct Obj *r6;
   struct S *r7;
   u8 *r8;
@@ -71,34 +70,27 @@ int __repair_phase_r4;
   void *r9;
   struct S *r10;
   struct Sprite **arr;
+  void *fx;
   r6 = arg0;
   r7 = (struct S *) (((u8 *) r6->ptr6C) + 4);
-  arr = &r7->sprite0;
-  r8 = gGameStatus;
-  r10 = r7;
-  r4 = 0;
   r9 = r6->ptr38;
+  r10 = r7;
+  r8 = gGameStatus;
+  r4 = 0;
   for (;;)
   {
-    arr[r4] = allocEffectPart();
-    if (arr[r4] == 0)
+    fx = allocEffectPart();
+    arr = &r7->sprite0;
+    arr[r4] = fx;
+    if (fx == 0)
     {
-      if (r7->sprite0 != 0)
-      {
-        unlinkAndFreeObject(r7->sprite0);
-      }
-      if (r7->sprite1 != 0)
-      {
-        unlinkAndFreeObject(r7->sprite1);
-      }
+      if (r7->sprite0 != 0) unlinkAndFreeObject(r7->sprite0);
+      if (r7->sprite1 != 0) unlinkAndFreeObject(r7->sprite1);
       cleanupFailedEffectSpawn(r6);
       return;
     }
     r4++;
-    if (r4 > 1)
-    {
-      break;
-    }
+    if (r4 > 1) break;
   }
 
   r7->sprite0->f1 = 0;
@@ -145,4 +137,3 @@ int __repair_phase_r4;
   __repair_phase_r4 = r6->idx;
   sub_080C31E0(r6, *((u32 *) (r6->table + (((u32) (*((((u8 *) r6) + 0x18) + (__repair_phase_r4 * 2)))) * 4))));
 }
-
