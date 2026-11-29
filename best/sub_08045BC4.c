@@ -36,7 +36,7 @@ void sub_08045BC4(void *owner) {
     struct EffectLogic *logic; struct SpawnSprite *sprite;
     u32 savedAC; s32 zero;
     u8 *animData; struct ExtraRef *extraRef; s16 animId; u32 layer;
-    u16 *attrTable; u32 *cmdTable; u8 *entries;
+    u16 *attrTable; u32 *cmdTable; 
 
     savedAC = U32(owner, 0xAC);
     sprite = allocSpriteObject();
@@ -46,14 +46,14 @@ void sub_08045BC4(void *owner) {
     if (U32(owner, 0x3C) == 0) { sub_080C31E0(owner, U32(owner, 0x24)); return; }
     sprite->typeId = 0x8000000A;
     logic = (struct EffectLogic *)U32(owner, 0x3C);
-    animData = (u8 *)logic + 0x34;
     extraRef = (struct ExtraRef *)((u8 *)logic + 0x48);
+    animData = (u8 *)logic + 0x34;
     installUpdateHandler(owner, logic, sub_0804647C);
     animId = gEffectKindBySelector[U8(owner, 0x4C)].animId;
     initWorkStateForKind(owner, sprite, logic, savedAC, (u32)animId);
     logic->kind = 8;
     initSpriteGraphics(sprite, animData, (u8 *)gSpriteAnimDataTable + logic->cfgIndex * 12);
-    setAnimationFrame(sprite, animData, D_080CF858[U8(owner, 0x4C)], 1);
+    do { do { setAnimationFrame(sprite, animData, D_080CF858[U8(owner, 0x4C)], 1); } while (0); } while (0);
     setSpriteFacingToTarget(sprite, logic->moveX);
     layer = (sprite->flags0 & 0x10) ? 0x3000 : 0xFFFFD000;
     logic->layer = layer;
@@ -61,7 +61,7 @@ void sub_08045BC4(void *owner) {
     extraRef->byte = 0x18;
     attrTable = gSpriteKindTable;
     logic->effect1 = allocEffectPart();
-    if (logic->effect1 == NULL) { sub_080C31E0(owner, U32(owner, 0x24)); return; }
+    if (logic->effect1 == NULL) { do { do { sub_080C31E0(owner, U32(owner, 0x24)); } while (0); } while (0); return; }
     logic->effect1->active = 5;
     logic->effect1->kind = 8;
     logic->effect1->variant = 1;
@@ -73,7 +73,7 @@ void sub_08045BC4(void *owner) {
     logic->effect1->gfxId2 = D_080CF5D8[logic->cfgIndex].gfxId2;
     logic->effect1->sprite = (u32)sprite;
     extraRef->effect2 = allocEffectPart();
-    if (extraRef->effect2 == NULL) { sub_080C31E0(owner, U32(owner, 0x24)); return; }
+    if (extraRef->effect2 == NULL) { do { do { sub_080C31E0(owner, U32(owner, 0x24)); } while (0); } while (0); return; }
     extraRef->effect2->active = zero;
     extraRef->effect2->kind = (u8)(u32)sprite;
     extraRef->effect2->variant = (u8)(u32)sprite;
@@ -88,19 +88,19 @@ void sub_08045BC4(void *owner) {
       u8 *pt = gCameraState;
       u8 *sceneState = gMainWorkspace;
       u8 *base1; u8 *base2c; u32 coordIndex;
-      sceneState += 0x18A8;
       coordIndex = ((u32)*sceneState + 1) * 0x40;
+      sceneState += 0x18A8;
+      savedAC = ((u32)*sceneState + 1); coordIndex = savedAC * 0x40;
       base1 = pt + 0x1278;
       sprite->worldX = logic->moveX - ((*(u32 *)(base1 + coordIndex) + 0x8000) & 0xFFFF0000);
-      coordIndex = ((u32)*sceneState + 1) * 0x40;
       base2c = pt + 0x127C;
       sprite->worldY = logic->moveY - ((*(u32 *)(base2c + coordIndex) + 0xFFFF8000) & 0xFFFF0000);
     }
-    registerScriptObject(owner, 0);
-    U16(owner, 0x02) = 0x1000 | U16(owner, 0x02);
+    do { do { registerScriptObject(owner, 0); } while (0); } while (0);
+    do { do { U16(owner, 0x02) = 0x1000 | U16(owner, 0x02); } while (0); } while (0);
     U8(owner, 0x19 + (s16)U16(owner, 0x22) * 2) = zero;
-    cmdTable = &gMainObjTimerCallbacks; entries = (u8 *)owner + 0x18;
-    sub_080C31E4(entries, (s16 *)((u8 *)owner + 0x22), *cmdTable);
+    cmdTable = &gMainObjTimerCallbacks; animData = (u8 *)owner + 0x18;
+    do { do { sub_080C31E4(animData, (s16 *)((u8 *)owner + 0x22), *cmdTable); } while (0); } while (0);
     { s16 slot = *((s16 *)((u8 *)owner + 0x22)); u8 *counterPtr = (u8 *)((((s32)slot)*2)+(u32)owner); counterPtr[0x19] = (u8)(counterPtr[0x19]+1); }
-    { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = entries + (((s32)slot2)*2); sub_080C31E0(owner, *(u32 *)((((u32)(*entry))*4)+U32(owner,0x14))); }
+    { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = animData + (((s32)slot2)*2); do { do { sub_080C31E0(owner, *(u32 *)((((u32)(*entry))*4)+U32(owner,0x14))); } while (0); } while (0); }
 }

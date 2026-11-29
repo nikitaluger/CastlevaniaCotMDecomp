@@ -52,16 +52,12 @@ void sub_08080ADC(u8 *arg0) {
     struct R5 *r5;
     struct R4 *r4;
     u8 *base68;
-    u8 *__base_D_080E596C;
     u8 *p18;
 
-    __base_D_080E596C = D_080E596C;
-
-    do {
     r9 = *(u8 **)(arg0 + 0x6C);
     r7 = (struct R7 *)(r9 + 4);
     r5 = (struct R5 *)(*(u8 **)(arg0 + 0x38));
-    } while (0);
+    base68 = (u8 *)&gGameStatus;
     r7->f2C = allocEffectPart(r9);
     if (r7->f2C == NULL) {
         cleanupFailedEffectSpawn(arg0);
@@ -71,9 +67,9 @@ void sub_08080ADC(u8 *arg0) {
     r7->f34 = 0;
     r7->f38 = 0;
     r7->f3C = 0;
-    base68 = (u8 *)&gGameStatus;
     {
-        u8 idx = *(u8 *)(__base_D_080E596C + *(u32 *)(arg0 + 0x9C));
+        u8 *base596C = D_080E596C;
+        u8 idx = *(u8 *)(base596C + *(u32 *)(arg0 + 0x9C));
         r4 = (struct R4 *)(D_080E598C + idx * 28);
     }
     ((struct R3 *)r7->f2C)->f01 = gMainWorkspace.f1510 & 1;

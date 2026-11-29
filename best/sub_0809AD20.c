@@ -14,6 +14,8 @@ extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E4(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
+struct EffectGfxEntry44 { u8 _0[8]; u16 gfxIndex; u16 palette; u8 _C[0x1C]; };
+
 void sub_0809AD20(struct Kind59EffectActor *actor) {
     s32 sprite;
     struct FixedEffectState *state;
@@ -68,12 +70,12 @@ ok:
     state->spriteLayer->active = zero;
     state->spriteLayer->param2 = 8;
     state->spriteLayer->param3 = 1;
-    state->spriteLayer->gfxIndex = gEffectGfxTable[state->kind].gfxIndex;
+    state->spriteLayer->gfxIndex = ((struct EffectGfxEntry44 *)gEffectGfxTable)[state->kind].gfxIndex;
     state->spriteLayer->anim0 = defaultParams[0];
     state->spriteLayer->anim1 = defaultParams[1];
     state->spriteLayer->anim2 = defaultParams[2];
     state->spriteLayer->anim3 = defaultParams[3];
-    state->spriteLayer->palette = gEffectGfxTable[state->kind].palette;
+    state->spriteLayer->palette = ((struct EffectGfxEntry44 *)gEffectGfxTable)[state->kind].palette;
     state->spriteLayer->object = (void *)sprite;
     actor->flags |= 0x1000;
     {

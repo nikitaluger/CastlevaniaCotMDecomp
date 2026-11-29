@@ -6,7 +6,7 @@ void sub_0807D278(void *self)
   u8 *ctx = comp + 4;
   s32 stateObj = *((s32 *) (((u8 *) self) + 0x38));
   volatile unsigned short action = applyAreaEffectBehavior(self);
-  if (action == ((float) 0))
+  if (((unsigned char) action) == ((float) 0))
   {
     return;
   }

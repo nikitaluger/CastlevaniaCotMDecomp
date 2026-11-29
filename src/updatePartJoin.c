@@ -1,7 +1,7 @@
 extern s32 divideInt(s32, s32);
 extern void *gTrigFuncTable[6];
 
-s32 sub_080AD174(u8 *arg0, u8 *arg1) {
+s32 updatePartJoin(u8 *arg0, u8 *arg1) {
     u8 *q = *(u8 **)(*(u8 **)arg1 + 0x38);
     u8 *s = *(u8 **)(*(u8 **)arg1 + 0x3C);
     s32 d1, d2;

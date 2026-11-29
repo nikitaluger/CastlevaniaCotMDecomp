@@ -1,5 +1,3 @@
-/* Draft from identical target sub_0801B120, retargeted and judged independently. */
-/* Draft from identical target sub_0801797C, retargeted and judged independently. */
 void setAnimationFrame(void *, void *, s32, s32);
 s32 getSpriteFacingSign(void *);
 s32 divInt32(s32, s32);

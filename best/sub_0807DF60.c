@@ -1,4 +1,4 @@
-s32 applyAreaEffectBehavior(void *, s32, void *);
+s32 applyAreaEffectBehavior(void *);
 
 struct S_02025FF0 {
     u8 pad0[0x1728];
@@ -14,7 +14,7 @@ void sub_0807DF60(void *self) {
     u8 *comp = *(u8 **)(s + 0x6C);
     u8 *ctx = comp + 4;
     s32 stateObj = *(s32 *)(s + 0x38);
-    s32 action = applyAreaEffectBehavior(self, stateObj, ctx);
+    s32 action = applyAreaEffectBehavior(self);
     if (action != 0) return;
     *(s32 *)(ctx + 0x10) = *(s32 *)(ctx + 0x10) + 1;
     if (*(s32 *)(ctx + 0x4c) != 0) {

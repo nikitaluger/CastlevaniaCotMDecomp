@@ -23,6 +23,8 @@ struct TrackerFields2 {
 
 void sub_08097294(u8 *entity)
 {
+int __repair_literal;
+
     u8 *src;
     u8 *sprite;
     u8 *state;
@@ -68,9 +70,9 @@ void sub_08097294(u8 *entity)
     {
         u8 *flagPtr = workspace + offset;
         u16 flags = *(u16 *)sprite | *(u16 *)flagPtr;
+        zero = 0;
         *(u16 *)sprite = flags;
     }
-    zero = 0;
     *((u32 *) (sprite + 0x1C)) = 0x8000000C;
     coordTable = gCameraState;
     offset -= 0x1A;
@@ -79,8 +81,8 @@ void sub_08097294(u8 *entity)
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         {
             u8 *coordXPtr = coordTable + 0x1278;
-            u32 scrollX = *(u32 *)(coordXPtr + coordIdx);
-            *((u32 *) (sprite + 0x14)) = *((u32 *) (state + 0xC)) - ((scrollX + 0x8000) & 0xFFFF0000);
+            offset = *(u32 *)(coordXPtr + coordIdx);
+            *((u32 *) (sprite + 0x14)) = *((u32 *) (state + 0xC)) - ((offset + 0x8000) & 0xFFFF0000);
         }
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordTable += 0x127C;
@@ -94,7 +96,7 @@ void sub_08097294(u8 *entity)
         sub_080C31E0(entity, *((u32 *) (entity + 0x24)));
         return;
     }
-    initSpriteGraphics((s32)sprite, (s32)animTrack, ((s32)0x08100B80) + (result * 12));
+    { initSpriteGraphics((s32)sprite, (s32)animTrack, ((s32)0x08100B80) + (result * 12)); }
     effectResult = allocMotionTracker();
     *((u32 *) (state + 4)) = effectResult;
     if (effectResult == 0) {
@@ -123,6 +125,8 @@ void sub_08097294(u8 *entity)
     entry_b1 = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
     *((u8 *)(entry_b1 + 0x19)) = *((u8 *)(entry_b1 + 0x19)) + 1;
     stepStream = entity + 0x18;
-    command = *(u8 *)((u32)stepStream + (u32)(*(s16 *)(entity + 0x22) * 2));
+__repair_literal = 2;
+
+    command = *(u8 *)((u32)stepStream + (u32)(*(s16 *)(entity + 0x22) * __repair_literal));
     sub_080C31E0(entity, *((u32 *) ((*((u32 *) (entity + 0x14))) + (command * 4))));
 }

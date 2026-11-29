@@ -146,7 +146,7 @@ void sub_08067B10(struct Arg0 *arg0)
     }
     else
     {
-      startEffectTimer(r9, 0, D_084A6814);
+      startEffectTimer(r9, 0, (void *)0x084A6814);
       *((u8 *) (((((u32) arg0->f22) * 2) + ((u32) arg0)) + 0x19)) = 0;
       {
         void *fn;

@@ -12,8 +12,8 @@ void sub_0808B688(void *arg)
 {
   u8 *obj = (u8 *) arg;
   u8 *ws = (u8 *) 0x02025FF0;
-  u8 *gs = (u8 *) 0x02025368;
   u8 *cam = (u8 *) 0x02021E90;
+  u8 *gs = (u8 *) 0x02025368;
   u32 *tbl = (u32 *) 0x0866F840;
   u8 *hw = (u8 *) 0x040000D4;
   u32 *hdr = (u32 *) 0x080E7364;
@@ -23,6 +23,7 @@ void sub_0808B688(void *arg)
   u8 temp;
   u8 *temp2;
   u8 temp3;
+  u8 *temp4;
   temp = ws[0x50];
   ws[0x52] = temp;
   temp3 = ws[0x51];
@@ -41,7 +42,8 @@ void sub_0808B688(void *arg)
   *((vu16 *) 0x03000830) &= 0xF0FF;
   temp2 = cam + 0x12A0;
   copyBytes((void *) temp2, (void *) (temp2 + ((*((u32 *) (st + 0x30))) << 6)), 0x40);
-  copyBytes((void *) (cam + 0x12E0), (void *) ((cam + 0x12E0) + ((*((u32 *) (st + 0x40))) << 6)), 0x40);
+  temp4 = cam + 0x12E0;
+  copyBytes((void *) temp4, (void *) (temp4 + ((*((u32 *) (st + 0x40))) << 6)), 0x40);
   *((u16 *) (cam + 0x1320)) = 0;
   *((u16 *) (cam + 0x1260)) = 0;
   if (*((u32 *) (st + 8)))
@@ -78,10 +80,10 @@ void sub_0808B688(void *arg)
   *((vu16 *) (hw + 0x18C2)) = *((u16 *) (st + 0x58));
   sub_08061F38(*((u32 *) (hw + 0x171C)), *((u32 *) (hw + 0x1720)));
   sub_0806A884(*((u32 *) (hw + 0x171C)), *((u32 *) (hw + 0x1720)));
-  *((vu16 *) (hw + 0x171C)) = *((u16 *) (st + 0x5A));
   *((vu16 *) (hw + 0x176C)) = 0x808;
-  *((vu32 *) (hw + 0x170A)) = 0;
+  *((vu16 *) (hw + 0x171C)) = *((u16 *) (st + 0x5A));
   *((vu32 *) (hw + 0x175A)) = 0;
+  *((vu32 *) (hw + 0x170A)) = 0;
   *((vu32 *) (hw + 0x1712)) = 0;
   *((vu32 *) (hw + 0x1762)) = 0;
   *((vu8 *) (hw + 0x1460)) = 0;
@@ -114,7 +116,7 @@ void sub_0808B688(void *arg)
   do { sub_0808BBE0(arg, 0); } while (0);
   sub_080014D0(*((s32 *) (ws + 0x186C)), 0x85);
   *((u32 *) (ws + 0x1890)) += 1;
-  *((u32 *) (ws + 0x1844)) &= ~0x400000;
+  { s32 andMask = ~0x400000; andMask &= *((u32 *) (ws + 0x1844)); *((u32 *) (ws + 0x1844)) = andMask; }
   *((u8 *) ((((u8 *) arg) + ((*((u32 *) (((u8 *) arg) + 0x68))) << 1)) + 0x19)) = 0;
   _call_via_r2((void *) (obj + 0x18), (void *) (((u8 *) arg) + 0x22));
 }

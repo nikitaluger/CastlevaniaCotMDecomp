@@ -67,18 +67,18 @@ s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
     {
       do
       {
+        d = d << sh;
         p1 = (p1 << sh) | (alo >> (32 - sh));
         alo = alo << sh;
-        d = d << sh;
       }
       while (0);
     }
     rem1 = sub_080C389C(p1, d);
     x = sub_080C3824(p1, d);
-    y = (rem1 << 16) | (alo >> 16);
+    do { y = (rem1 << 16) | (alo >> 16);
     low16 = d & 0xFFFF;
     __repair_x_low16 = x * low16;
-    rem1 = blo * low16;
+    rem1 = blo * low16; } while (0);
     if (y < __repair_x_low16)
     {
       y += low16;

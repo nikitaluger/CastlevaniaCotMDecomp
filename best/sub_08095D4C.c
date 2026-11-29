@@ -9,23 +9,26 @@ extern u8 gMainObjTimerCallbacks[];
 extern u8 D_08100AC8[];
 
 void sub_08095D4C(void *entity) {
-    u8 *self = (u8 *)entity;
-    u16 *flags = *(u16 **)(self + 0xAC);
+    u8 *self;
+    u16 *flags;
     u8 *motion;
     s16 slot;
     u8 command;
     s32 *msgPtr;
     u8 *script;
+    do { self = (u8 *)entity; } while (0);
+    do { do { do { flags = *(u16 **)(self + 0xAC); } while (0); } while (0); } while (0);
 
-    allocWorkSlot(self, 0, 0xC, 0);
-    motion = *(u8 **)(self + 0x3C);
+    do { do { do { allocWorkSlot(self, 0, 0xC, 0); } while (0); } while (0); } while (0);
+    do { do { do { motion = *(u8 **)(self + 0x3C); } while (0); } while (0); } while (0);
 
     if (motion == 0) {
         goto callAndReturn;
     }
 
     {
-        u8 *sprite = *(u8 **)((u8 *)flags + 4);
+        u8 *sprite;
+        sprite = *(u8 **)((u8 *)flags + 4);
 
         *(s32 *)(motion + 0) = (s32)*(s16 *)sprite << 16;
         *(s32 *)(motion + 4) = (s32)*(s16 *)(sprite + 2) << 16;
@@ -48,14 +51,15 @@ callAndReturn:
     }
 
     {
-        s32 zero = 0;
+        s32 zero;
+        zero = 0;
         *(u16 *)(self + 2) |= 0x1000;
         slot = *(s16 *)(self + 0x22);
         *(u8 *)(self + slot * 2 + 0x19) = zero;
     }
     msgPtr = (s32 *)gMainObjTimerCallbacks;
-    script = self + 0x18;
-    sub_080C31E4(script, self + 0x22, *msgPtr);
+    do { do { do { script = self + 0x18; } while (0); } while (0); } while (0);
+    do { do { do { sub_080C31E4(script, self + 0x22, *msgPtr); } while (0); } while (0); } while (0);
 
     slot = *(s16 *)(self + 0x22);
     *(u8 *)(self + slot * 2 + 0x19) += 1;

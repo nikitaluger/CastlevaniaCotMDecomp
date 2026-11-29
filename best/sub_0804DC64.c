@@ -112,7 +112,6 @@ void sub_0804DC64(struct E5B *entity)
   u8 *camera;
   u8 *ws;
   u32 facing;
-  u8 *stepPtr;
   u32 temp;
   u8 *temp2;
   u8 *__base_D_080CF9DC;
@@ -169,12 +168,12 @@ void sub_0804DC64(struct E5B *entity)
   *((u16 *) sprite) = (u16) attr;
   sprite->gfxId = 0x8000000A;
   *((u16 *) sprite) = (u16) (attr | (*((u16 *) (gMainWorkspace + 0x18C2))));
+  camera = gCameraState;
   ws = gMainWorkspace + 0x18A8;
   scrollIdx = (((u32) (*ws)) + 1) * 0x40;
-  camera = gCameraState;
-  sprite->sx = state->x - (((*((u32 *) ((camera + 0x1278) + scrollIdx))) + 0x8000) & 0xFFFF0000);
-  i = (((u32) (*ws)) + 1) * 0x40;
-  sprite->sy = state->y - (((*((u32 *) ((camera + 0x127C) + i))) + 0xFFFF8000) & 0xFFFF0000);
+  sprite->sx = state->x - (((*((u32 *) ((gCameraState + 0x1278) + scrollIdx))) + 0x8000) & 0xFFFF0000);
+  facing = (((u32) (*ws)) + 1) * 0x40;
+  sprite->sy = state->y - (((*((u32 *) ((camera + 0x127C) + facing))) + 0xFFFF8000) & 0xFFFF0000);
   ext = ((u8 *) state) + 0x48;
   *((u16 *) ext) = 0;
   *((u16 *) (ext + 2)) = 0x5A;
@@ -233,16 +232,16 @@ void sub_0804DC64(struct E5B *entity)
   sub_0804E470(ext, (u8 *) sprite);
   sub_08013C8C(ext, 0);
   entity->flags |= 0x1000;
-  stepPtr = (u8 *) (((u32) entity) + (((u32) entity->step) * 2));
-  stepPtr[0x19] = 0;
+  ext = (u8 *) (((u32) entity) + (((u32) entity->step) * 2));
+  ext[0x19] = 0;
   sub_080C31E4(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, gMainObjTimerCallbacks[0]);
-  stepPtr[0x19] = (u8) (stepPtr[0x19] + 1);
-  stepPtr = (((u8 *) entity) + 0x18) + (((u32) entity->step) * 2);
+  ext[0x19] = (u8) (ext[0x19] + 1);
+  ext = (((u8 *) entity) + (((u32) entity->step) * 2)) + 0x18;
   do
   {
     do
     {
-      sub_080C31E0(entity, *((u32 *) (entity->dispatch + (((u32) (*stepPtr)) * 4))));
+      sub_080C31E0(entity, *((u32 *) (entity->dispatch + (((u32) (*ext)) * 4))));
     }
     while (0);
   }

@@ -65,18 +65,20 @@ void sub_0808F0C0(u8 *entity)
     ws = gMainWorkspace;
     off1 = 0x18C2;
     {
-        u16 flags = *(u16 *)sprite_entry | *(u16 *)(ws + off1);
+        u16 flags;
+        flags = *(u16 *)sprite_entry | *(u16 *)(ws + off1);
         zero1 = 0;
         do { zero2 = 0;
         zero1 += zero2; } while (0);
         *(u16 *)sprite = flags;
     }
     *(u32 *)(sprite + 0x1C) = 0x0800000C;
-    coordTable = gCameraState;
+    do { coordTable = gCameraState; } while (0);
     off2 = 0x18A8;
     roomIndex = ws + off2;
     {
-        u8 idx = *(u8 *)roomIndex;
+        u8 idx;
+        idx = *(u8 *)roomIndex;
         tableIdx = ((u32)idx + 1) * 0x40;
         xoff = 0x1278;
         coordXPtr = coordTable + xoff;
@@ -84,11 +86,12 @@ void sub_0808F0C0(u8 *entity)
     }
     *(u32 *)(sprite + 0x14) = *(u32 *)(work + 8) - ((xAdj + 0x8000) & 0xFFFF0000);
     {
-        u8 idx = *(u8 *)roomIndex;
-        tableIdx = ((u32)idx + 1) * 0x40;
+        u8 idx;
+        idx = *(u8 *)roomIndex;
+        checkVal = ((u32)idx + 1) * 0x40;
         yoff = 0x127C;
-        coordTable += yoff;
-        yAdj = *(u32 *)(coordTable + tableIdx);
+        do { do { coordTable += yoff; } while (0); } while (0);
+        do { do { yAdj = *(u32 *)(coordTable + checkVal); } while (0); } while (0);
     }
     *(u32 *)(sprite + 0x18) = *(u32 *)(work + 0xC) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
     stateTail = work + 0x34;
@@ -131,12 +134,14 @@ main:
     *(u32 *)(stateTail + 0xC) = (u32)zero2;
     *(u16 *)(work + 4) = 0x10;
     {
-        u8 *tableA = D_0866F900;
+        u8 *tableA;
+        tableA = D_0866F900;
         checkVal = (u32)*(s32 *)(work + 0x34);
         *(u32 *)(sprite + 0x24) = *(u32 *)(tableA + checkVal * 4);
     }
     {
-        u8 *tableB = D_08100338;
+        u8 *tableB;
+        tableB = D_08100338;
         *(u16 *)(sprite + 0x28) = *(u16 *)(tableB + checkVal * 2);
     }
     *(u32 *)(entity + 0x9C) = (u32)sub_0808F5BC;

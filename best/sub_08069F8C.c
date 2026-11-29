@@ -26,10 +26,9 @@ void sub_08069F8C(void *arg0)
   {
     goto end;
   }
-  __repair_rows: {
+  {
     resetActionResultState((s32) r5, (s32) sl, (void *) r8, (void *) r8);
   }
-if (0) goto __repair_rows;
   {
     s32 val = *((s32 *) (r4 + 0x110));
     s32 cur = *((s32 *) (r8 + 4));

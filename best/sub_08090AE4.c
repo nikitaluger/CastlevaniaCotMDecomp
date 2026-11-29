@@ -45,7 +45,7 @@ void sub_08090AE4(void *arg)
   {
     do { v1 = *((u32 *) tbl); } while (0);
     __repair_rows: {
-      *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - ((v1 + 0x8000) & 0xFFFF0000); { tbl = ((u8 *) (__base_gCameraState + 0x127C)) - (-(((*((u8 *) (__base_gMainWorkspace + 0x18A8))) + 1) * 64)); } do { do { do { v2 = *((u32 *) tbl); } while (0); } while (0); } while (0);
+      *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - ((v1 + 0x8000) & 0xFFFF0000); { tbl = ((u8 *) (gCameraState + 0x127C)) - (-(((*((u8 *) (__base_gMainWorkspace + 0x18A8))) + 1) * 64)); } do { do { do { v2 = *((u32 *) tbl); } while (0); } while (0); } while (0);
       *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - ((v2 + 0xFFFF8000) & 0xFFFF0000); ret = sub_08090F70(a);
     }
 if (0) goto __repair_rows;
