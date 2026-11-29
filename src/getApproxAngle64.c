@@ -4,7 +4,7 @@ extern u8 D_0866EE18[];
 /* Approximate the 64-step angle of the vector from (x0,y0) to (x1,y1): fold the
  * deltas into a 4-bit direction index, look up the 16x16 octant table, mirror
  * it for the left half-plane, and add the quadrant base. */
-u8 getApproxAngle64(s32 x0, s32 y0, s32 x1, s32 y1) {
+u8 sub_08072280(s32 x0, s32 y0, s32 x1, s32 y1) {
   s32 dx;
   s32 dy;
   u8 quad;

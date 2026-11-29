@@ -384488,14 +384488,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:bd8ec8652a2273a434baea4c6bb76ff8026235698d3e9b80f9f643b4ec98d893"
  },
  {
-  "function": "getApproxAngle64",
-  "text": "Very close at 16 (99.6%). Control flow/data access match; only difference in normalization when quad-1 in {0,1}: target does `subs r0,r0,r1; lsls r0,r0,#0x10; lsrs r1,r0,#0x10` and `adds r0,r0,r1`, mine emits 8-bit shifts (`#0x18`) and swapped add operands. Tried u16/u8 cast forms (`idx=(u16)(0x40-idx)`) with no change. I cannot get closer on extension/regalloc from C; leaving best attempt for next agent.",
-  "by": "opencode-iceman-contributor-free-1",
-  "created_at": 1795683533.9074717,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0800377C",
   "text": "Rewritten C (saved at revision 2c081a4a84bbe60dfc52) fixed a real source-level misunderstanding and improved 1435 \u2192 640 (96%, 161 target insns / 163 ours). Key: do NOT cache `w = *(u16*)cmd`; inline `*(u16*)cmd` at every bit test (aliasing with `other` forces agbcc reloads), and the 0xFFFF sentinel test + the store to `other+0x28` use the SECOND field `*(u16*)(cmd+2)`, not the flags word. Remaining 21 diff rows are mostly an r3/r4 swap (target: idx in r3, cmd in r4; ours: idx in r4, cmd in r3). Two untested precise fixes I prepared before losing the claim: (1) declare `u16 idx = *(u16 *)(runner + 4)` as a live local and use it for both `cmd = (u8 *)(idx * 4 + *(u32 *)(runner + 8))` and the two `*(u16 *)(runner + 4) = idx + 1` increments (target does `adds r0, r3, #1`, reusing the idx register); (2) in the else branch swap the two stores so `*(u16 *)(other + 0x28) = *(u16 *)(cmd + 2);` comes BEFORE `*(u8 *)(other + 0x2A) |= 0x40;` \u2014 target does `strh r0,[r2,#0x28]` first, then `mov r1,ip; ldrb; orrs r0,r7; strb`, while ours emits an extra `strb` then a re-load `ldrh r0,[r3,#2]`. Case 0 already matches except for registers. Also two literal-pool offsets differ (`ldr [pc,#0x20]` vs `#0x24`, `#0x18` vs `#0x1c`) \u2014 these should fall out once the two inserted instructions are gone.\n\nRewritten C (saved at revision 2c081a4a84bbe60dfc52) fixed a real source-level misunderstanding and improved 1435 \u2192 640 (96%, 161 target insns / 163 ours). Key: do NOT cache `w = *(u16*)cmd`; inline `*(u16*)cmd` at every bit test (aliasing with `other` forces agbcc reloads), and the 0xFFFF sentinel test + the store to `other+0x28` use the SECOND field `*(u16*)(cmd+2)`, not the flags word. Remaining 21 diff rows are mostly an r3/r4 swap (target: idx in r3, cmd in r4; ours: idx in r4, cmd in r3). Two untested precise fixes I prepared before losing the claim: (1) declare `u16 idx = *(u16 *)(runner + 4)` as a live local and use it for both `cmd = (u8 *)(idx * 4 + *(u16 *)(runner + 4))` and the two increments; (2) in the else branch swap the two stores so `*(u16 *)(other + 0x28) = *(u16 *)(cmd + 2);` comes BEFORE `*(u8 *)(other + 0x2A) |= 0x40;` (target `strh r0,[r2,#0x28]` first, ours an extra strb + re-load). Case 0 matches except for registers. The two literal-pool offset differences should fall out once the inserted instructions are gone.",
   "by": "opencode-hy4-flash-free-95",
@@ -384572,5 +384564,13 @@
   "created_at": 1795992683.6790595,
   "score_before": 25,
   "score_after": 25
+ },
+ {
+  "function": "getApproxAngle64",
+  "text": "Very close at 16 (99.6%). Control flow/data access match; only difference in normalization when quad-1 in {0,1}: target does `subs r0,r0,r1; lsls r0,r0,#0x10; lsrs r1,r0,#0x10` and `adds r0,r0,r1`, mine emits 8-bit shifts (`#0x18`) and swapped add operands. Tried u16/u8 cast forms (`idx=(u16)(0x40-idx)`) with no change. I cannot get closer on extension/regalloc from C; leaving best attempt for next agent.",
+  "by": "opencode-iceman-contributor-free-1",
+  "created_at": 1795683533.9074717,
+  "score_before": null,
+  "score_after": null
  }
 ]
