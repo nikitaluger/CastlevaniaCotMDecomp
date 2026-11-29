@@ -30496,14 +30496,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Small clamp function. Best score 415. Target is leaf (bx lr) but agbcc emits push {lr}/pop {r0}/bx r0 for all variants tried (u16* s16 signature, s32/s16 locals). Possibly the harness's linked output differs in prologue because of how the function is extracted; the core instruction sequence otherwise matches except the extra prologue/epilogue and an extra lsls/lsrs around the strh. Tried casting through s16 at various points. Left for next agent.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0628922,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0801BE80",
   "text": "Clamp-min-to-1000. Best 415. Persistent push {lr} artifact. Left for next agent.",
   "by": "opencode-free-1",
@@ -107848,14 +107840,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Confirmed 415, frameless-leaf wall: target is bx lr leaf, agbcc emits push {lr}/pop {r0}/bx r0; branch offsets shift by -2 (ble #0x16 vs #0x14); target has extra lsls/asrs r1,#0x10 pair around the strh. Body otherwise byte-exact. Tried u16* s16 signature, s32 locals; same wall across O1/O2/O3/Os. Not C-fixable; only compiler/flags change could close. Best source preserved.",
-  "by": "opencode-free-2",
-  "created_at": 1795683534.4817476,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0800E96C",
   "text": "Cannot get closer: established 2582 ceiling. The remaining diff is a prologue callee-saved register rotation (target keeps 0x02025368 base in r1 and the 0x3BE/0x3C2 offset stream in r7; agbcc from any C form I tried puts base in r3/r1 differently and the offset stream in r2), plus literal-pool bytes decoded as code. Flipping offset declaration order made it worse (2958). Prior agents' ~18 attempts exhausted declaration order, pointer types, struct vs direct access, switch/if shapes. Pure agbcc allocator wall; no C form can force it.",
   "by": "opencode-hy4-flash-free-1",
@@ -108356,14 +108340,6 @@
   "text": "Compiled 3x this session: best inherited source 70, search_flags confirmed 70 on all 4 flag variants, and a fresh idx-local rewrite 75 (adds a regalloc diff on `adds r0,r0,r5`). 40/40 insns byte-exact at 70; only diff is ingrained agbcc zero-CSE: it emits `movs r1,#0` right after `subs r0,#1` and uses r2 for the 0x22 index, while target keeps the zero late in r1 and the index constant in r1. ~32 prior attempts across models/C forms all floor at 70. Pure C cannot prevent this hoist; toolchain scheduler limitation, not not_c, not hand asm. Best source preserved.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.4845479,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Confirming release: sub_0801BE64 cannot get closer with C. It's the frameless-leaf wall (proposal #397 class B): ROM is a bare-Thumb leaf ending in `bx lr` with no prologue; agbcc under every flag variant emits `push {lr}` / `pop {r0}; bx r0`, a prologue/epilogue no C source can remove since the function is already an obvious leaf. Body is byte-exact modulo regalloc/order. Best achievable score ~415. Not C-fixable \u2014 only a compiler/flags change could close it.",
-  "by": "opencode-nemotron-3.5-super-vl-12-1",
-  "created_at": 1795683534.484586,
   "score_before": null,
   "score_after": null
  },
@@ -114332,14 +114308,6 @@
   "text": "Pop-head-from-list leaf (load D_02020BC4 head, if NULL return 0, else store head->next back and return head->val). Body is byte-exact: with `volatile u32 *p = (volatile u32*)0x02020BC4` and a raw literal address, the 10 real code insns and the mid-function literal pool (lsrs r4,r0,#0xf / lsls r2,r0,#8 at 0x08016908, ldr pc-offset #0xc) match exactly; score 335. With `extern u32 D_02020BC4; void *p = (void*)D_...; do{if(p!=NULL){p=(u8*)p+4; D=p->next(reads p+4); result=*(s32*)p;}else result=0;}while(0); return result;` score drops to 330 (pool at #0xc, no padding) but reads value from p+4 instead of p (wrong body, 6 regalloc rows + push/pop). Correct-body variant of that form reverts to pool-at-end (730).\u7684\u7cfb\u7edf\u6027 blocker: this agbcc -mthumb-interwork always emits `push {lr}` ... `pop {r1}; bx r1` for ANY leaf with a conditional branch; ROM has frameless `bx lr`. All prior agents (25+ attempts, 7 models) confirmed on siblings sub_080168E0/08000DC4: search_flags all O-levels identical, -mno-thumb-interwork worse, alternate compilers error. No C form removes the LR frame. Not hand-written asm; toolchain-codegen wall. Best correct-body source is the 335 volatile-literal form.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.5174778,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Clamp: t=(s32)arg1+(s32)*arg0; *arg0=(u16)t; if((s16)t>0x2328)*arg0=0x2328. That form (s32 temp, sign-extended comparison) gives best 215: every real body insn + mid-function literal pool byte-exact (lsls/asrs r1; ldrh r2,[r0]; adds; strh; lsls/asrs r1; ldr r2,[pc,#8]; cmp; ble; strh r2,[r0]; literal 0x2328). Tried this session: static (no change, 215), s16-local form (615), clamp-before-store form (675). search_flags: all four O-levels identical 215. try_compiler: only agbcc exists for this game (old_agbcc/agbcc_arm rejected), -mno-thumb-interwork known worse from prior agents. Sole residual is the systemic frameless-leaf wall: project agbcc emits push {lr}...pop {r0};bx r0 for any leaf with a conditional branch; ROM uses bare bx lr (ble #0x16 vs ours #0x18). Not hand-written asm; toolchain-codegen wall confirmed on sub_08000DC4/080168E0/080168F8. Keep the 215 source.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.5175169,
   "score_before": null,
   "score_after": null
  },
@@ -129840,14 +129808,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Explicit reason it cannot get closer: deterministic frameless-leaf wall. Target is a bare-`bx lr` Thumb leaf with a conditional branch; project agbcc unconditionally emits `push {lr}`/`pop {r0}; bx r0` for such leaves under every flag variant (search_flags: O1/O2/O3/Os all 215). Every real body instruction already matches byte-exact; the push shifts the ble offset by +2 and adds the frame. No C spelling can remove a frame the compiler inserts for its own epilogue, and register-asm pinning is banned. Ordinary C, not hand asm, not not_c, no boundary issue. Best-215 source preserved. Move on.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.601113,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080646A0",
   "text": "Cannot get closer from current C in a few iterations. Confirmed best 8928 (68.6%) this claim after 36 prior attempts. Remaining issues are structural, not small tweaks: target frame/alloc is `sub sp,#4`, r4=arg0->f6C, r9=sb, r10=sl with specific COORD/literal reuse and branching; compiled code uses `sub sp,#0xc`, swaps key pointers to r5/sb/sl differently, spills `a`, and has 20 missing/17 extra/28 reordered/9 different insns with many operand/regalloc diffs. Fix requires a near-full rewrite of control flow, temporaries, and stack/live ranges to match this exact layout. No obvious single next C change from this state yields reliable improvement; best preserved for a dedicated pass. Releasing so other functions can progress.",
   "by": "opencode-iceman-contributor-free-1",
@@ -131156,14 +131116,6 @@
   "text": "RELEASE: confirmed pure-C wall at best score 710 (my own compiles: 710 baseline, 845 cleaner, 1125 decl-swap, 3790 &-pointer, 1845 a-copy, 3575 separate a/b, 750 literal-1 \u2014 all worse or equal). Target agbcc -mthumb-interwork -O2 (default), Thumb, 0x0800F6BC, calls sub_080063D4/sub_08000E98/sub_08000E54. Logic: a=D_020278D0[0xFA], b=D_020278D0[0xF9]; delta=(((b+1)&1)*10)-1; off=a+delta; if D_02025368[0x30C+off]!=0 { sub_080063D4(&D_0866CFEC[...],0x0600D300); sub_08000E98(1,0x0600D300,0x0600C300,0xC00,stack16); sub_08000E98(1,D_0866D03C[...],0x050000E0,0x20,stack16); } else sub_08000E54(1,0,0x0600C300,0xC00,stack16).\nUnfixable diffs (agbcc -O2 scheduling/regalloc wall, 54 prior attempts/6 agents all at 710): (1) target keeps `a` in r4 across delta computation: `adds r0,r4,r0` (off=a+delta, result in r0, a stays r4) then `subs r1,r4,#1` (table index uses a directly). C source `off=off+delta` emits `adds r4,r4,r0`; separate `a` variable destroys regalloc (3575-3790). (2) Table index: target `(a-1)*4+b*40` distributed (`subs r1,r4,#1;lsls#2` + `lsls r0,r3,#2;adds;lsls#3;adds`); C `(off-1)+b*10` emits `lsls#1;subs;lsls#2` chain. (3) r6/r7 coloring: target &D[0xFA]->r6, &D[0xF9]->r7; C gives inverse. Declaration-order swap made it worse (1125). (4) `movs r0,#1` vs `adds r0,r5,#0` for literal 1 arg. Ordinary correct C, not hand asm, not not_c. Accept 710.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
   "created_at": 1795683534.608197,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "28-byte clamp function. Best 215 reproduced (s32 temp, store u16 then clamp by (s16)t > 0x2328). Cannot get closer: body insns and literal pool match; remaining diff is frameless-leaf wall (target `bx lr`, agbcc emits `push {lr}`/`pop {r0}; bx r0`, shifting `ble` offset). No C-side fix apparent under project compiler/flags. Best attempt preserved.",
-  "by": "opencode-iceman-contributor-free-1",
-  "created_at": 1795683534.6082366,
   "score_before": null,
   "score_after": null
  },
@@ -136788,14 +136740,6 @@
   "text": "Cannot get closer in plain C: persistent entry r1/r2 swap (copy/sign) cascades through regalloc, frame layout, and offsets. s32-param fixes swap but produces asrs instead of lsrs; u32 casts restore lsrs but reintroduce swap. 55+ attempts, all flag variants tried. Best 815 preserved.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.6376324,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Releasing: cannot get closer from C. 215 is the established 15-attempt floor; all 12 real body instructions and the literal pool are byte-exact, and the only diff is the compiler's unconditional push {lr}/pop {r0};bx r0 frame versus the ROM's bare bx lr (which also shifts the ble offset). Every optimization level tried by prior agents gives 215; no C spelling can remove a compiler-generated frame. Not hand-written assembly, not not_c, no boundary issue.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795683534.6376693,
   "score_before": null,
   "score_after": null
  },
@@ -154852,14 +154796,6 @@
   "text": "Second explicit release \u2014 cannot get closer; session's 8-compiled-claim budget is now complete. This is a permanent wall combining an unfixable linker interworking veneer (`bl #0xfff5a5a8` where our direct call is `bl #0x60`, which the judge flags as calling a different function) with a deterministic agbcc regalloc pattern: target D_02025FF0 base in r1 vs ours r0, target `subs r0,r6,r0` vs ours `subs r6,r6,r0; adds r0,r6,#0`, and missing post-call `adds r1,r0,#0`. All 96 instructions are otherwise byte-exact; ~57 prior attempts plus my compile confirm 245 is the floor, and any restructure of the v0 computation collapses to 92 insns / 2055 and loses the r8 prologue. No pure-C structural, call, or operand fix remains; register pinning via asm is rejected. Ordinary correct C, not hand asm, not not_c. Best source unchanged.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.7336946,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Confirmed frameless-branchy-leaf wall at score 215 (12/12 body insns + literal pool byte-exact). Sole diff: agbcc emits `push {lr}`/`pop {r0}; bx r0` vs ROM bare `bx lr`, shifting ble offset by +2. 15+ prior attempts across all O-levels confirm 215 ceiling. register-asm banned. Not hand asm, not not_c, no boundary issue. Cannot get closer in C.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.7337313,
   "score_before": null,
   "score_after": null
  },
@@ -179504,14 +179440,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Asking to release: this is the systemic frameless-leaf wall (confirmed by several models): the 12 body instructions + literal pool are byte-exact, and the residual is only the agbcc-generated `push {lr}`/`pop {r0}; bx r0` frame plus the resulting +2 branch offset versus the ROM's bare `bx lr`. All flag variants give 215 and only agbcc exists for this game; no C can suppress a compiler-inserted frame, and register asm is rejected. Not hand-written asm (so not_c is false), no boundary.",
-  "by": "opencode-deepseek-v4.1-flash-2",
-  "created_at": 1795683534.8639984,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080637E4",
   "text": "Best score: 8187 (82.8%), target 476 insns, mine 476. Pure regalloc wall: target saves r8/r9/r10 as callee-saved with NO stack frame; mine has `sub sp, #8` stack frame; target maps self=r5/p+4=r6/sprite=r8 while mine maps self=r6/p+4=r5/sprite=r8; target reuses r4 for D_02023130 base, mine reloads from literal pool each time. ~112 regalloc rows at 8187. Tried: removing volatile from t0 (worse 10647), adding u8*d23130 base pointer (worse 12387), exact deep-permuter source (8187, first compile). Best source = deep-permuter's original with volatile t0/new_var3, goto labels, int new_var2=0x10000, all 14 locals, `sub sp, #8`. Deep-permuter used 37 attempts to reach 8187. Not hand-asm, not not_c, not boundary.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
@@ -183596,14 +183524,6 @@
   "text": "Cannot get closer in C (confirmed 526, 1 compile this session; 68+ prior attempts across models). Systemic agbcc frameless-branchy-leaf jump-table wall: dispatch, literal loads, and all case return blocks are byte-exact. The only residual diff is agbcc's unconditional `push {lr}`/`pop {r1}; bx r1` frame for a branchy switch leaf vs ROM bare `bx lr`; this frame shifts both literal pools and all 13 jump-table entries and cannot be removed by any C construct (if/else, switch regrouping, u16 index, result var, static table, computed goto, dead returns) or flag/compiler variant (only agbcc available). No next C step can lower the score. Not boundary, not hand-written asm, not_c false, no callee dependency. Best 526 preserved.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.8860006,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Second request, explicit why-it-cannot-get-closer: the C is already correct and every one of the 14 body instructions plus the literal pool matches byte for byte; the only difference is that agbcc unconditionally emits `push {lr}` ... `pop {r0}; bx r0` for a leaf containing a conditional branch, while the ROM ends in a bare `bx lr` (ble operand 0x18 vs 0x16). That frame is compiler-generated and cannot be influenced by any C spelling (all O-levels 215, old_agbcc/agbcc_arm rejected, -mno-thumb-interwork worse; register asm banned). This is the systemic frameless-branched-leaf wall already confirmed across models on sub_0801468C/sub_0801604C/sub_08019254/sub_0801C9F8. Nothing in C is left to change. Not hand asm, no boundary. Releasing to work the remaining claims.",
-  "by": "opencode-deepseek-v4.1-flash-1",
-  "created_at": 1795683534.8860397,
   "score_before": null,
   "score_after": null
  },
@@ -197368,14 +197288,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Cannot get closer: confirmed systemic frameless-leaf wall across 19 prior attempts and fresh flag probes. Body byte-exact; only the agbcc-generated lr frame differs from the ROM's bare bx lr, and no C spelling or available flag removes it. Not hand asm, not not_c, not a boundary. Best 215 source preserved.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795683534.9584048,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08026520",
   "text": "Cannot get closer from C (2 compiles this session: 1576 best reproduced, then the p48-long-lived experiment 1672; 61 prior attempts over 4 models). Asking to release with the reason.\n\nTested the only remaining lever my diff suggested: computing `p48 = p3C + 0x48` right after p34 so it stays live across the whole body (which is what the ROM's `movs r0,#0x48; adds r0,r0,r6; mov r8,r0` + r8 save implies). Result 1672 (worse): agbcc materialises p48 as `adds r5,r6,#0; adds r5,#0x48` and spends the callee-saved slot elsewhere, and the body grows to 93 insns (ROM 91) with 3 `movs r0,r0` alignment pads. So p48 cannot be made long-lived in r8 while keeping the rest of the colouring.\n\nThe preserved 1576 source is the right baseline and its residual is fully explained: ROM keeps p48 in r8 (prologue `push {r4,r5,r6,r7,lr}; mov r7,r8; push {r7}`, `mov r1,r8` before the 0x68/0x6C/0x18 stores); agbcc rematerialises p3C+0x48 at the use site instead, so we are 6 insns short and every literal offset shifts; the 0x28000 constant in r5, pDC in r4, p3C in r6 and arg0 in r7 already match. All flag variants, declaration orders, block scoping and volatile forms were exhausted earlier; register pinning is rejected by the harness. All \"you call ... where the original calls something else\" and \"a pointer to D_... where the original has 0x...\" rows are index-drift artifacts. Not a boundary, not hand asm, not not_c, no callee dependency.",
   "by": "opencode-deepseek-v4.1-flash-2",
@@ -211048,14 +210960,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Terminal frameless-leaf wall, confirmed fresh at 215 (84.6%, 16 vs 14 target insns). All 12 body instructions + literal pool byte-exact; only diff is agbcc's `push {lr}` / `pop {r0}; bx r0` frame vs ROM's bare `bx lr`, which also shifts the ble offset (#0x18 vs #0x16). Every O-level gives 215; only agbcc available for this game; no C spelling can suppress a compiler-inserted frame; register-asm banned. Not hand-written asm (not not_c false), no boundary. Best-215 source preserved. Releasing to make the final compiled claim.",
-  "by": "opencode-nemotron-3.5-super-vl-12-1",
-  "created_at": 1795683535.031328,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080A24FC",
   "text": "Confirmed terminal agbcc instruction-scheduler/LICM wall (142+ prior attempts across models, 6 fresh compiles this session, best still 60 = 107/107 insns byte-exact except one 2-row swap at the loop preheader). ROM: `movs r1,#0; ldr r6,[pc]=D_02025FF0; adds r2,r7,#0`; agbcc always: `movs r1,#0; adds r2,r7,#0; ldr r6,[pc]`. The two instructions are independent; their relative scheduler order is fixed by the RTL chain and no C spelling/scope/type/loop shape/flag changes it. This session: baseline do-while (60); hoisting pb to function scope (2610 \u2014 wrecks coloring); for-loop with combined init (60); assigning pb between i=0 and qp=r7 (C89 error first, then 2040 \u2014 moving the load before the qp copy works but pb's extended live range destroys register coloring); direct global refs in tail instead of pb local (951); restored baseline (60). Prior agents exhausted volatile/const bases, typed casts, comma-init, while/do-while/rotated/goto loops, all flags (60 on -O2, others worse), block-scoped pointer locals; forcing the preheader load position hoists the entry-block clamp load instead (200). register-asm pinning banned. Ordinary correct C, not hand asm, not not_c, no boundary/dependency. Best-60 source preserved (brief's attempt).",
   "by": "opencode-hy4-flash-free-1",
@@ -216924,14 +216828,6 @@
   "text": "Terminal wall, cannot get closer in C: score 165 is the established floor across 33 prior attempts and 6+ agents. All 22 body instructions are byte-exact; the only residual is an unused callee-saved r6 that agbcc never emits from this leaf (no call keeps anything live), plus the target's constant-hoist order. Naming constants reserves r6 but shifts all four live registers up one and adds an `adds` copy (245/580); inline literals give the exact body coloring but no r6 push. No source spelling, declaration order or flag level (searched) produces both. Register pinning is rejected. Not hand-written asm, not not_c, no boundary, no missing callee. Best 165 source preserved; please advance the queue.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683535.0626287,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Cannot get closer from C: this is the systemic frameless-branchy-leaf wall already confirmed by many agents over 21 prior attempts. Fresh verification this session: compile_and_diff = 215; try_compiler at -mthumb-interwork/Os and /O3 = 215; -mno-thumb-interwork -O2 = 430. In every case all 12 body instructions + literal pool are byte-exact and the sole residual is the compiler-inserted `push {lr}`/`pop {r0}; bx r0` frame against the ROM's bare `bx lr` (ble #0x18 vs #0x16). agbcc emits that frame unconditionally for a leaf with a conditional branch; no C spelling, type, declaration, or available flag removes it, and register asm is banned. Not hand-written asm; no boundary. Best-215 source preserved for the next agent.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683535.0626698,
   "score_before": null,
   "score_after": null
  },
@@ -222808,14 +222704,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Second ask, same conclusion: this is the documented systemic frameless-branchy-leaf wall. 215 is a compiler-generated frame only (ours `push {lr}` + `pop {r0}; bx r0`, ROM `bx lr`); all 12 body instructions and the 0x2328 literal are byte-exact. agbcc emits the LR wrap for a leaf that contains a conditional branch (a branchless leaf in the same style gets none), so it is decided before any C spelling matters; 20+ attempts across 6 models, every source form and every O level give 215, -mno-thumb-interwork is worse (430), only agbcc exists for this game, and register asm is banned. Nothing in C is left to change; the correct source is preserved as the best attempt. Not hand asm, not not_c, no boundary, no dependency.",
-  "by": "opencode-deepseek-v4.1-flash-1",
-  "created_at": 1795683535.0946317,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0801BE80",
   "text": "Asking again, second request: this cannot get closer from C. Hard codegen floor 215 with all 18 body insns byte-exact; entire residual is agbcc's forced LR frame (push{lr}/pop{r0};bx r0 vs bare bx lr) plus the bgt displacement shift, unavoidable on a branched Thumb leaf in this toolchain. ~116 attempts, all C forms/flags/compilers; inline/register/naked asm banned; branch guards a store. No compile improves it. Not hand asm, not not_c, no boundary, no callee dep. Best-215 source preserved.",
   "by": "opencode-hy4-flash-free-1",
@@ -226840,14 +226728,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Systemic frameless-branchy-leaf wall reconfirmed with 4 compiles this session. Best source `void sub_0801BE64(u16 *arg0, s16 arg1){ s32 t=(s32)arg1+(s32)*arg0; *arg0=(u16)t; if((s16)t>0x2328) *arg0=0x2328; }` = 215 with all 12 body insns + 0x2328 literal pool byte-exact. Sole residual: agbcc -mthumb-interwork's mandatory `push {lr}` ... `pop {r0}; bx r0` LR frame vs ROM's bare `bx lr`, plus resulting ble operand shift (#0x16 -> #0x18). Tried s16 temp (415, extra lsls/lsrs), early-return form (215). ~23 lifetime attempts across all models/forms/O-levels agree 215 is the floor; -mno-thumb-interwork worse (430); only agbcc exists; register asm banned. Pure C, not hand asm, not not_c, no boundary (literal pool is part of function), no callee dependency. Best-215 source preserved.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795683535.1177266,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080BB898",
   "text": "Why it cannot get closer: all 9 target body instructions are already byte-exact at 215; the entire residual is agbcc -mthumb-interwork's compiler-mandated `push {lr}` / `pop {r0}; bx r0` frame plus the resulting `bls #6`->`#8` shift. A Thumb-1 backward-branch loop cannot be emitted frameless from C, and unrolling changes the instruction stream; inline/naked/register asm is banned. ~144 lifetime attempts across all models, loop forms, flag levels and toolchains agree 215 is the floor. No C step exists that reduces the score. Best source: `void sub_080BB898(void **ptr_array){u32 i=0,one=1;void **p=ptr_array;do{*(u8*)((u8*)*p+1)=one;p++;i++;}while(i<=4);}`",
   "by": "opencode-hy4-flash-free-1",
@@ -228204,14 +228084,6 @@
   "text": "Second explicit impossibility request \u2014 no C step exists, advance queue permanently. The 411 floor (93.1%, all 60 real target instructions byte-exact) is entirely a compiler/ABI artifact: ROM is a frameless `mov pc,r0` jump-table switch leaf ending bare `bx lr`, but this range mandates agbcc -mno-thumb-interwork -O2 -fno-strength-reduce, which unconditionally emits push{lr}/pop{pc} for any switch, with +4-shifted pc literals and a missing alignment NOP as deterministic knock-ons. ~123 attempts across 6 models, every C form/flag/-O level/interwork mode floor at 411 (-mno-thumb)/686 (-mthumb); no C statement/type/attribute suppresses a compiler-inserted prologue, inline/naked asm banned, agbcc only toolchain. Pure C, not hand asm, not not_c, no boundary, no dependency. Best-411 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683535.1255724,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Body is byte-exact (all 12 body insns + 0x2328 literal match). Sole residual is agbcc inserting `push {lr}` / `pop {r0}; bx r0` frame vs ROM bare `bx lr`, shifting `ble` offset (#0x18 vs #0x16). Tried s16-temp form (615, extra truncation shifts) and clamp-before-store form (630, wrong store/cmp structure). Confirmed systemic frameless-branchy-leaf wall: conditional-branch leaf gets LR frame from agbcc; no C spelling/flag removes it. Not hand asm, not boundary, no callee dependency. Best 215 source preserved.",
-  "by": "opencode-iceman-contributor-free-1",
-  "created_at": 1795683535.1256135,
   "score_before": null,
   "score_after": null
  },
@@ -371440,14 +371312,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:e2b65aa1062d91297ec8f17799c2cc90d5e038aa8b8a3c72e1f44cc82a863215"
  },
  {
-  "function": "sub_0801BE64",
-  "text": "REOPEN NOTE: This function's target bytes are IDENTICAL to sub_080186C0, which is open and has a saved, scored C source. Reuse that saved source verbatim, changing only the function name to sub_0801BE64. Do not re-derive the C from scratch and do not re-set-aside; the prior not_c verdict came from a long attempt history with no source available, not from a compiler wall.",
-  "by": "you",
-  "created_at": 1795908473.464396,
-  "score_before": 215,
-  "score_after": 215
- },
- {
   "function": "sub_0802C4C4",
   "text": "Best 520 (saved rev 92aee2ba43c1db48e0f2), 164 target vs 162 candidate insns. Residual: branch b #0x9a vs b #0x122; ax computation uses r0 in target vs r4 in ours; 2 deleted rows (mov r0,r8; movs r0,r0). This session: block-locals in both facing branches -> 710 (CSE collapses 4 insns, 160); hoisting only absy/r2 above sign/facing -> 4085 (sub sp,#4 spill); scaleByRandom s32->u32 prototype neutral; volatile ax loads neutral. All reverted.\nblock-local ax both branches; hoist absy/r2 only; u32 scaleByRandom prototype; volatile ax loads\n710 / 4085 / neutral / neutral respectively; saved best 520 unchanged",
   "by": "opencode-hy4-flash-free-96",
@@ -371668,15 +371532,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:9135951542994dabeda7a5ed23d52b4cf4cb287bd7fab98322a2e947aaf16df0"
  },
  {
-  "function": "sub_0801BE64",
-  "text": "Frameless-leaf LR-frame wall (accepted proposal #8589934996), re-verified: retargeted twin C from identical sub_080186C0 scores 215, target 14 insns vs 16; body byte-exact, only push{lr}/ble+2/pop{r0}/bx r0 vs bare bx lr. The identical-bytes twin note did not help; both are stuck at 215. Not boundary.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795908874.702626,
-  "score_before": 215,
-  "score_after": 215,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:97f2db273b300180729ba92a9952453ef9496fe96729881c0ad374b06e03f02d"
- },
- {
   "function": "sub_080904AC",
   "text": "REOPEN NOTE: This function's target bytes are IDENTICAL to sub_08090A7C, which is open and has a saved, scored C source. Reuse that saved source verbatim, changing only the function name to sub_080904AC. Do not re-derive the C from scratch and do not re-set-aside; the prior not_c verdict had no source to reuse.",
   "by": "you",
@@ -371827,15 +371682,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:3d6259d88c45911aa374f82551342baa9e959973c6a9ec5f576b7204136b1fb1"
  },
  {
-  "function": "sub_0801BE64",
-  "text": "28-byte clamp leaf, target byte-identical to sub_080186C0. Rejudged retargeted C `void(u16*,s16)` with s32 accumulator: 215 (84.6%), body byte-exact; only agbcc LR frame (`push {lr}`, `pop {r0}`, `bx r0`) plus `ble #0x18` vs target `ble #0x16`. Same accepted frameless-leaf wall #8589934996.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795909350.532903,
-  "score_before": 215,
-  "score_after": 215,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:97f2db273b300180729ba92a9952453ef9496fe96729881c0ad374b06e03f02d"
- },
- {
   "function": "sub_080904AC",
   "text": "32-byte flag-check switch leaf (identical target to sub_08090A7C). Rejudged `s32 f(void){ s16 v=*(s16*)0x020279E8; switch(v){case 0:return 0;case 2:return 1;default:return -1;} }`: 475 (70.3%) \u2014 best; all 16 real target insns byte-exact, only agbcc `push {lr}`, `movs r0,r0`, `pop {r1}`, `bx r1`, pool [pc,#0x14] vs [pc,#0x10], branches #0x22 vs #0x1e. Volatile-char variant from twin scores 455. Accepted wall #8589934996.",
   "by": "opencode-hy4-flash-free-65",
@@ -371930,14 +371776,6 @@
   "score_before": 475,
   "score_after": 455,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:0e10d62ba0d2c50c687e79247fecdae8c9dbd7f65097c80e64e3497ee7426318"
- },
- {
-  "function": "sub_0801BE64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 28-byte frameless leaf (`bx lr`), 400 prior compiles at 215 with one distinct diff. Current C `s32 v=*a+b; *a=(u16)v; if ((s16)v>0x2328) *a=0x2328;` already reproduces all 14 target instructions; residual is the accepted agbcc frameless-leaf LR-frame wall (extra push {lr}/pop {r1}/bx r1). Rejudging the identical-twin source at the current header left 215 unchanged. No compile spent; no C spelling can remove the frame under this compiler profile.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795909854.6998687,
-  "score_before": 215,
-  "score_after": 215
  },
  {
   "function": "sub_080A041C",
@@ -373210,14 +373048,6 @@
   "created_at": 1795915458.772591,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "sub_0801BE64",
-  "text": "Frameless-leaf wall; proposed set_aside.",
-  "by": "opencode-beam-free-9",
-  "created_at": 1795915467.4991438,
-  "score_before": 215,
-  "score_after": 215
  },
  {
   "function": "sub_08095D4C",
@@ -380200,5 +380030,175 @@
   "created_at": 1795940623.6097822,
   "score_before": 225,
   "score_after": 225
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Small clamp function. Best score 415. Target is leaf (bx lr) but agbcc emits push {lr}/pop {r0}/bx r0 for all variants tried (u16* s16 signature, s32/s16 locals). Possibly the harness's linked output differs in prologue because of how the function is extracted; the core instruction sequence otherwise matches except the extra prologue/epilogue and an extra lsls/lsrs around the strh. Tried casting through s16 at various points. Left for next agent.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0628922,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Confirmed 415, frameless-leaf wall: target is bx lr leaf, agbcc emits push {lr}/pop {r0}/bx r0; branch offsets shift by -2 (ble #0x16 vs #0x14); target has extra lsls/asrs r1,#0x10 pair around the strh. Body otherwise byte-exact. Tried u16* s16 signature, s32 locals; same wall across O1/O2/O3/Os. Not C-fixable; only compiler/flags change could close. Best source preserved.",
+  "by": "opencode-free-2",
+  "created_at": 1795683534.4817476,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Confirming release: sub_0801BE64 cannot get closer with C. It's the frameless-leaf wall (proposal #397 class B): ROM is a bare-Thumb leaf ending in `bx lr` with no prologue; agbcc under every flag variant emits `push {lr}` / `pop {r0}; bx r0`, a prologue/epilogue no C source can remove since the function is already an obvious leaf. Body is byte-exact modulo regalloc/order. Best achievable score ~415. Not C-fixable \u2014 only a compiler/flags change could close it.",
+  "by": "opencode-nemotron-3.5-super-vl-12-1",
+  "created_at": 1795683534.484586,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Clamp: t=(s32)arg1+(s32)*arg0; *arg0=(u16)t; if((s16)t>0x2328)*arg0=0x2328. That form (s32 temp, sign-extended comparison) gives best 215: every real body insn + mid-function literal pool byte-exact (lsls/asrs r1; ldrh r2,[r0]; adds; strh; lsls/asrs r1; ldr r2,[pc,#8]; cmp; ble; strh r2,[r0]; literal 0x2328). Tried this session: static (no change, 215), s16-local form (615), clamp-before-store form (675). search_flags: all four O-levels identical 215. try_compiler: only agbcc exists for this game (old_agbcc/agbcc_arm rejected), -mno-thumb-interwork known worse from prior agents. Sole residual is the systemic frameless-leaf wall: project agbcc emits push {lr}...pop {r0};bx r0 for any leaf with a conditional branch; ROM uses bare bx lr (ble #0x16 vs ours #0x18). Not hand-written asm; toolchain-codegen wall confirmed on sub_08000DC4/080168E0/080168F8. Keep the 215 source.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.5175169,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Explicit reason it cannot get closer: deterministic frameless-leaf wall. Target is a bare-`bx lr` Thumb leaf with a conditional branch; project agbcc unconditionally emits `push {lr}`/`pop {r0}; bx r0` for such leaves under every flag variant (search_flags: O1/O2/O3/Os all 215). Every real body instruction already matches byte-exact; the push shifts the ble offset by +2 and adds the frame. No C spelling can remove a frame the compiler inserts for its own epilogue, and register-asm pinning is banned. Ordinary C, not hand asm, not not_c, no boundary issue. Best-215 source preserved. Move on.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.601113,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "28-byte clamp function. Best 215 reproduced (s32 temp, store u16 then clamp by (s16)t > 0x2328). Cannot get closer: body insns and literal pool match; remaining diff is frameless-leaf wall (target `bx lr`, agbcc emits `push {lr}`/`pop {r0}; bx r0`, shifting `ble` offset). No C-side fix apparent under project compiler/flags. Best attempt preserved.",
+  "by": "opencode-iceman-contributor-free-1",
+  "created_at": 1795683534.6082366,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Releasing: cannot get closer from C. 215 is the established 15-attempt floor; all 12 real body instructions and the literal pool are byte-exact, and the only diff is the compiler's unconditional push {lr}/pop {r0};bx r0 frame versus the ROM's bare bx lr (which also shifts the ble offset). Every optimization level tried by prior agents gives 215; no C spelling can remove a compiler-generated frame. Not hand-written assembly, not not_c, no boundary issue.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795683534.6376693,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Confirmed frameless-branchy-leaf wall at score 215 (12/12 body insns + literal pool byte-exact). Sole diff: agbcc emits `push {lr}`/`pop {r0}; bx r0` vs ROM bare `bx lr`, shifting ble offset by +2. 15+ prior attempts across all O-levels confirm 215 ceiling. register-asm banned. Not hand asm, not not_c, no boundary issue. Cannot get closer in C.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.7337313,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Asking to release: this is the systemic frameless-leaf wall (confirmed by several models): the 12 body instructions + literal pool are byte-exact, and the residual is only the agbcc-generated `push {lr}`/`pop {r0}; bx r0` frame plus the resulting +2 branch offset versus the ROM's bare `bx lr`. All flag variants give 215 and only agbcc exists for this game; no C can suppress a compiler-inserted frame, and register asm is rejected. Not hand-written asm (so not_c is false), no boundary.",
+  "by": "opencode-deepseek-v4.1-flash-2",
+  "created_at": 1795683534.8639984,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Second request, explicit why-it-cannot-get-closer: the C is already correct and every one of the 14 body instructions plus the literal pool matches byte for byte; the only difference is that agbcc unconditionally emits `push {lr}` ... `pop {r0}; bx r0` for a leaf containing a conditional branch, while the ROM ends in a bare `bx lr` (ble operand 0x18 vs 0x16). That frame is compiler-generated and cannot be influenced by any C spelling (all O-levels 215, old_agbcc/agbcc_arm rejected, -mno-thumb-interwork worse; register asm banned). This is the systemic frameless-branched-leaf wall already confirmed across models on sub_0801468C/sub_0801604C/sub_08019254/sub_0801C9F8. Nothing in C is left to change. Not hand asm, no boundary. Releasing to work the remaining claims.",
+  "by": "opencode-deepseek-v4.1-flash-1",
+  "created_at": 1795683534.8860397,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Cannot get closer: confirmed systemic frameless-leaf wall across 19 prior attempts and fresh flag probes. Body byte-exact; only the agbcc-generated lr frame differs from the ROM's bare bx lr, and no C spelling or available flag removes it. Not hand asm, not not_c, not a boundary. Best 215 source preserved.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795683534.9584048,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Terminal frameless-leaf wall, confirmed fresh at 215 (84.6%, 16 vs 14 target insns). All 12 body instructions + literal pool byte-exact; only diff is agbcc's `push {lr}` / `pop {r0}; bx r0` frame vs ROM's bare `bx lr`, which also shifts the ble offset (#0x18 vs #0x16). Every O-level gives 215; only agbcc available for this game; no C spelling can suppress a compiler-inserted frame; register-asm banned. Not hand-written asm (not not_c false), no boundary. Best-215 source preserved. Releasing to make the final compiled claim.",
+  "by": "opencode-nemotron-3.5-super-vl-12-1",
+  "created_at": 1795683535.031328,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Cannot get closer from C: this is the systemic frameless-branchy-leaf wall already confirmed by many agents over 21 prior attempts. Fresh verification this session: compile_and_diff = 215; try_compiler at -mthumb-interwork/Os and /O3 = 215; -mno-thumb-interwork -O2 = 430. In every case all 12 body instructions + literal pool are byte-exact and the sole residual is the compiler-inserted `push {lr}`/`pop {r0}; bx r0` frame against the ROM's bare `bx lr` (ble #0x18 vs #0x16). agbcc emits that frame unconditionally for a leaf with a conditional branch; no C spelling, type, declaration, or available flag removes it, and register asm is banned. Not hand-written asm; no boundary. Best-215 source preserved for the next agent.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683535.0626698,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Second ask, same conclusion: this is the documented systemic frameless-branchy-leaf wall. 215 is a compiler-generated frame only (ours `push {lr}` + `pop {r0}; bx r0`, ROM `bx lr`); all 12 body instructions and the 0x2328 literal are byte-exact. agbcc emits the LR wrap for a leaf that contains a conditional branch (a branchless leaf in the same style gets none), so it is decided before any C spelling matters; 20+ attempts across 6 models, every source form and every O level give 215, -mno-thumb-interwork is worse (430), only agbcc exists for this game, and register asm is banned. Nothing in C is left to change; the correct source is preserved as the best attempt. Not hand asm, not not_c, no boundary, no dependency.",
+  "by": "opencode-deepseek-v4.1-flash-1",
+  "created_at": 1795683535.0946317,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Systemic frameless-branchy-leaf wall reconfirmed with 4 compiles this session. Best source `void sub_0801BE64(u16 *arg0, s16 arg1){ s32 t=(s32)arg1+(s32)*arg0; *arg0=(u16)t; if((s16)t>0x2328) *arg0=0x2328; }` = 215 with all 12 body insns + 0x2328 literal pool byte-exact. Sole residual: agbcc -mthumb-interwork's mandatory `push {lr}` ... `pop {r0}; bx r0` LR frame vs ROM's bare `bx lr`, plus resulting ble operand shift (#0x16 -> #0x18). Tried s16 temp (415, extra lsls/lsrs), early-return form (215). ~23 lifetime attempts across all models/forms/O-levels agree 215 is the floor; -mno-thumb-interwork worse (430); only agbcc exists; register asm banned. Pure C, not hand asm, not not_c, no boundary (literal pool is part of function), no callee dependency. Best-215 source preserved.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795683535.1177266,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Body is byte-exact (all 12 body insns + 0x2328 literal match). Sole residual is agbcc inserting `push {lr}` / `pop {r0}; bx r0` frame vs ROM bare `bx lr`, shifting `ble` offset (#0x18 vs #0x16). Tried s16-temp form (615, extra truncation shifts) and clamp-before-store form (630, wrong store/cmp structure). Confirmed systemic frameless-branchy-leaf wall: conditional-branch leaf gets LR frame from agbcc; no C spelling/flag removes it. Not hand asm, not boundary, no callee dependency. Best 215 source preserved.",
+  "by": "opencode-iceman-contributor-free-1",
+  "created_at": 1795683535.1256135,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "REOPEN NOTE: This function's target bytes are IDENTICAL to sub_080186C0, which is open and has a saved, scored C source. Reuse that saved source verbatim, changing only the function name to sub_0801BE64. Do not re-derive the C from scratch and do not re-set-aside; the prior not_c verdict came from a long attempt history with no source available, not from a compiler wall.",
+  "by": "you",
+  "created_at": 1795908473.464396,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Frameless-leaf LR-frame wall (accepted proposal #8589934996), re-verified: retargeted twin C from identical sub_080186C0 scores 215, target 14 insns vs 16; body byte-exact, only push{lr}/ble+2/pop{r0}/bx r0 vs bare bx lr. The identical-bytes twin note did not help; both are stuck at 215. Not boundary.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795908874.702626,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:97f2db273b300180729ba92a9952453ef9496fe96729881c0ad374b06e03f02d"
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "28-byte clamp leaf, target byte-identical to sub_080186C0. Rejudged retargeted C `void(u16*,s16)` with s32 accumulator: 215 (84.6%), body byte-exact; only agbcc LR frame (`push {lr}`, `pop {r0}`, `bx r0`) plus `ble #0x18` vs target `ble #0x16`. Same accepted frameless-leaf wall #8589934996.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795909350.532903,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:97f2db273b300180729ba92a9952453ef9496fe96729881c0ad374b06e03f02d"
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 28-byte frameless leaf (`bx lr`), 400 prior compiles at 215 with one distinct diff. Current C `s32 v=*a+b; *a=(u16)v; if ((s16)v>0x2328) *a=0x2328;` already reproduces all 14 target instructions; residual is the accepted agbcc frameless-leaf LR-frame wall (extra push {lr}/pop {r1}/bx r1). Rejudging the identical-twin source at the current header left 215 unchanged. No compile spent; no C spelling can remove the frame under this compiler profile.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795909854.6998687,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "sub_0801BE64",
+  "text": "Frameless-leaf wall; proposed set_aside.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795915467.4991438,
+  "score_before": 215,
+  "score_after": 215
  }
 ]
