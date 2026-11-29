@@ -1,7 +1,6 @@
 extern u8 gGameStatus[];
 u8 sub_0808CB58(void)
 {
-  volatile unsigned int pad;
   u8 r2;
   s32 r1;
   s32 r0;
