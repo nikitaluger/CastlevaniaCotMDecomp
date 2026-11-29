@@ -24,13 +24,9 @@ void sub_080A73FC(void *arg0) {
     acc = *(s32 *)(entity + 0xFC);
     accPtr = (s32 *)(entity + 0xFC);
     if (acc > 0)
-        delta = -0x10000;
+        *accPtr = acc - 0x10000;
     else if (acc < 0)
-        delta = 0x10000;
-    else
-        goto skip_store;
-    *accPtr = acc + delta;
-skip_store:
+        *accPtr = acc + 0x10000;
 
     slot = ((s16 *)accPtr)[1];
     trig = (TrigFn *)&gTrigFuncTable[0];

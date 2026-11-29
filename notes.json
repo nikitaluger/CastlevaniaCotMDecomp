@@ -363023,15 +363023,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:b2bc78cac2338110a4c8f24fbf929de35c041966c74a436fbbb241673bf95604:0d7467935e1ceb9ac9195bf1b8abb4b166939b487effdd68a5c28ece0f181d4e"
  },
  {
-  "function": "sub_080A73FC",
-  "text": "Partial candidate aligns with the visible target prefix but is 23 of 97 target instructions (score 8395). Key obstacle: get_assembly shows only 40 target instructions and stops at the literal pool at 0x080A7448; the real body continues to 0x080A74C4 and is not exposed by any focus/page. read_data raw bytes for the hidden region show four indirect calls (bl) via _call_via_r2, a pop {r4-r7}/pop {r0}/bx r0 epilogue, and a tail literal pool 0x08671BFC/0x08671BD8; some raw words decode differently from the tool's displayed target, so do not trust raw decoding for registers. Diff summary of the hidden half: `mov r1, r8` x6, `ldr r1, [r4]` x4, `bl #0x1bde4` x4, `str r0, [r7]` x3, `adds r0, r6, #0` x3, `ldr r0, [r0]` x6. Also note `(u8 *)field + 0xee` folded to `movs r0,#0x95` in my candidate \u2014 the target keeps r1 as the base and does `adds r1,#0xee` twice.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795884669.7695627,
-  "score_before": 8395,
-  "score_after": 8395,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:b2bc78cac2338110a4c8f24fbf929de35c041966c74a436fbbb241673bf95604:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
- },
- {
   "function": "sub_0807F04C",
   "text": "Near-match 4370 (81.7%), 239/239 insns, body semantically correct. Pure allocator/relocation wall: target holds s(arg0)=sl, comp= r4, state=r8, global=sb; ours s=r8, comp=r5, state=sl, global=sb. Prologue itself matches. Tried: 3 declaration-order permutations by prior agent + all 5 remaining permutations via score_permutations (all 4370), search_flags (all five agbcc profiles: 4370/4370/4455/5300/8910), try_local_repairs call_arity (5150), address_association (4725), signedness (4370). No improvement. Linker diagnostics about spawnEntity/cameraState/D_084E25D4 literals follow from the 8 inserted/deleted rows, not a real symbol error.",
   "by": "opencode-hy4-flash-free-65",
@@ -365167,15 +365158,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:38f76738a214c13bdf8551d6208c0b9f6b85c2999ec3003b567f776f343f7b6f"
  },
  {
-  "function": "sub_080A73FC",
-  "text": "Handoff from decoding the hidden body via read_data (get_assembly stops at 42 lines at the literal pool). Target 102 insns, 0x80A73FC..0x80A74C8; raw bytes at 0x80A7440..0x80A74BE are readable and decode fine. Verified from judge diff: all four BLs in this function target `bl #0x1bde4` = 0x080C31E0 (_call_via_r1), i.e. indirect calls through r1; target contains `asrs r0,r0,#8` twice (NOT lsls), `mov r1,r8` then `adds r1,#0xb4`/`#0xb8` before those stores, and `mov r0,sb` before the second call. The two literal-pool words at 0x80A74C0/0x74C4 are 0x08671BFC (gTrigFuncTable) and 0x08671BD8 (gMenuScriptCallback); the judge diagnostic confirms the original references gMenuScriptCallback where my source used gTrigFuncTable at one site. Body sequence (raw decode): cmd byte at self+slot*2+0x19 == 8 -> store 1 to work+0x136, ==0x10 -> store 0; r8=(void*)(work+0x48); sb = *(u32*)(work+0x108) - 0x4800; if *(s32*)(work+0x144)>0 subtract 0x10000 else add 0x10000; slot=*(s16*)(work+0x146); two indirect calls through r1 with fixed-point store `*(s32*)(work+0xFC or +0x100)=(slot*result)>>8`; then if *(s32*)(work+0x144)==0 clear cmd byte and call a script helper with self+0x18,self+0x22,0,*gMenuScriptCallback. My compiled reconstruction (revision fb88d29c0a490220094f) scored only 8390 (101 insns) \u2014 call/callee and argument producers are still wrong; guessed sub_080C3100/sub_080C3210 are not the real callees. Left the 8395 stub as saved best because the reconstruction did not materially improve.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795899074.6530468,
-  "score_before": 8390,
-  "score_after": 8390,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
- },
- {
   "function": "sub_080A0274",
   "text": "Frameless-leaf predicate wall (8th instance). Target: 10 insns (cmp/beq/adds/ldrb/cmp/beq/movs/b/movs/bx lr), no stack frame. Valid C (&& predicate) emits push{lr}/pop{r1}/bx r1 (12 insns, score 215). Body matches exactly. 33 attempts/9 agents, best 215 unchanged.",
   "by": "opencode-nemotron-3-ultra-550b-a5-2",
@@ -366799,15 +366781,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:949377948269ddcd793a3a1bfcc9daa95c9905d3dd8a09ea2366d3e17060f2bc"
- },
- {
-  "function": "sub_080A73FC",
-  "text": "8390 -> 415 (95.7%, revision a8315efb3b64757d0a26, 97 insns = target). Decoded the hidden body past get_assembly's literal-pool stop using read_data: flag byte at work+0xEE; entity = work+0x48; angle = *(entity+0xC0)-0x4800 in sb; acc wrap at entity+0xFC; slot = *(s16*)(acc+2) must be s32 destination for ldrsh; two trig calls via gTrigFuncTable[0]/_call_via_r1 with (slot*result)>>8 stored to entity+0xB4/+0xB8; refreshMotionTrail(self,entity); final callback via gMenuScriptCallback[0]/_call_via_r3 and byte clear at self+slot*2+0x17. Remaining 15 diff rows are all in the acc-wrap block: target has `mov r0,r8; adds r0,#0xfc; ldr r1,[r0]; adds r7,r0,#0` (address in r0 copied to r7, acc in r1) and one merged `adds r0,r1,r2; str r0,[r7]`, while candidate has address directly in r7, acc in r0, and two separate adds; downstream branch/literal encodings shift by 2 bytes. Tried and rejected: delta-local with common store (2005), declaration-order swaps (no change), split address temp (no change), try_local_repairs 3 variants (3360/3390/685). Linker \"call X where original calls something else\" messages are false positives from the shifted pool.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795902881.061637,
-  "score_before": 8390,
-  "score_after": 415,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
  },
  {
   "function": "sub_080147D4",
@@ -370080,15 +370053,6 @@
   "created_at": 1795915445.2541156,
   "score_before": 215,
   "score_after": 215
- },
- {
-  "function": "sub_080A73FC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 36; 6 differing rows (6 register; advisory).\nTarget: ldr r2, [pc, #4]\nCandidate: ldr r0, [pc, #4]\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = cmp r1, #0\n  = ble #0x54\nr T: ldr r2, [pc, #4] | C: ldr r0, [pc, #4]\n  = b #0x5c\n  = .byte 0x00, 0xb8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 30 (99.6%), 6 register-only rows. Early allocation fixed by reading acc via inline direct access before assigning accPtr. Remaining: agbcc puts delta in r0 + slot offset in r2; target uses delta in r2 + slot offset in r0. Tried types/casts/literals/declaration-order/flag profiles/local repairs/prove_chain \u2014 all unchanged. Next: try named narrow temporary or hoisted-constant expression for delta to force r2.",
-  "by": "opencode-hy4-flash-free-97",
-  "created_at": 1795915446.9102764,
-  "score_before": 2265,
-  "score_after": 30,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
  },
  {
   "function": "sub_080B34C8",
@@ -376705,5 +376669,58 @@
   "created_at": 1795918851.6702304,
   "score_before": 305,
   "score_after": 305
+ },
+ {
+  "function": "sub_080A73FC",
+  "text": "Partial candidate aligns with the visible target prefix but is 23 of 97 target instructions (score 8395). Key obstacle: get_assembly shows only 40 target instructions and stops at the literal pool at 0x080A7448; the real body continues to 0x080A74C4 and is not exposed by any focus/page. read_data raw bytes for the hidden region show four indirect calls (bl) via _call_via_r2, a pop {r4-r7}/pop {r0}/bx r0 epilogue, and a tail literal pool 0x08671BFC/0x08671BD8; some raw words decode differently from the tool's displayed target, so do not trust raw decoding for registers. Diff summary of the hidden half: `mov r1, r8` x6, `ldr r1, [r4]` x4, `bl #0x1bde4` x4, `str r0, [r7]` x3, `adds r0, r6, #0` x3, `ldr r0, [r0]` x6. Also note `(u8 *)field + 0xee` folded to `movs r0,#0x95` in my candidate \u2014 the target keeps r1 as the base and does `adds r1,#0xee` twice.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795884669.7695627,
+  "score_before": 8395,
+  "score_after": 8395,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:b2bc78cac2338110a4c8f24fbf929de35c041966c74a436fbbb241673bf95604:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
+ },
+ {
+  "function": "sub_080A73FC",
+  "text": "Handoff from decoding the hidden body via read_data (get_assembly stops at 42 lines at the literal pool). Target 102 insns, 0x80A73FC..0x80A74C8; raw bytes at 0x80A7440..0x80A74BE are readable and decode fine. Verified from judge diff: all four BLs in this function target `bl #0x1bde4` = 0x080C31E0 (_call_via_r1), i.e. indirect calls through r1; target contains `asrs r0,r0,#8` twice (NOT lsls), `mov r1,r8` then `adds r1,#0xb4`/`#0xb8` before those stores, and `mov r0,sb` before the second call. The two literal-pool words at 0x80A74C0/0x74C4 are 0x08671BFC (gTrigFuncTable) and 0x08671BD8 (gMenuScriptCallback); the judge diagnostic confirms the original references gMenuScriptCallback where my source used gTrigFuncTable at one site. Body sequence (raw decode): cmd byte at self+slot*2+0x19 == 8 -> store 1 to work+0x136, ==0x10 -> store 0; r8=(void*)(work+0x48); sb = *(u32*)(work+0x108) - 0x4800; if *(s32*)(work+0x144)>0 subtract 0x10000 else add 0x10000; slot=*(s16*)(work+0x146); two indirect calls through r1 with fixed-point store `*(s32*)(work+0xFC or +0x100)=(slot*result)>>8`; then if *(s32*)(work+0x144)==0 clear cmd byte and call a script helper with self+0x18,self+0x22,0,*gMenuScriptCallback. My compiled reconstruction (revision fb88d29c0a490220094f) scored only 8390 (101 insns) \u2014 call/callee and argument producers are still wrong; guessed sub_080C3100/sub_080C3210 are not the real callees. Left the 8395 stub as saved best because the reconstruction did not materially improve.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795899074.6530468,
+  "score_before": 8390,
+  "score_after": 8390,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
+ },
+ {
+  "function": "sub_080A73FC",
+  "text": "8390 -> 415 (95.7%, revision a8315efb3b64757d0a26, 97 insns = target). Decoded the hidden body past get_assembly's literal-pool stop using read_data: flag byte at work+0xEE; entity = work+0x48; angle = *(entity+0xC0)-0x4800 in sb; acc wrap at entity+0xFC; slot = *(s16*)(acc+2) must be s32 destination for ldrsh; two trig calls via gTrigFuncTable[0]/_call_via_r1 with (slot*result)>>8 stored to entity+0xB4/+0xB8; refreshMotionTrail(self,entity); final callback via gMenuScriptCallback[0]/_call_via_r3 and byte clear at self+slot*2+0x17. Remaining 15 diff rows are all in the acc-wrap block: target has `mov r0,r8; adds r0,#0xfc; ldr r1,[r0]; adds r7,r0,#0` (address in r0 copied to r7, acc in r1) and one merged `adds r0,r1,r2; str r0,[r7]`, while candidate has address directly in r7, acc in r0, and two separate adds; downstream branch/literal encodings shift by 2 bytes. Tried and rejected: delta-local with common store (2005), declaration-order swaps (no change), split address temp (no change), try_local_repairs 3 variants (3360/3390/685). Linker \"call X where original calls something else\" messages are false positives from the shifted pool.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795902881.061637,
+  "score_before": 8390,
+  "score_after": 415,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
+ },
+ {
+  "function": "sub_080A73FC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 36; 6 differing rows (6 register; advisory).\nTarget: ldr r2, [pc, #4]\nCandidate: ldr r0, [pc, #4]\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = cmp r1, #0\n  = ble #0x54\nr T: ldr r2, [pc, #4] | C: ldr r0, [pc, #4]\n  = b #0x5c\n  = .byte 0x00, 0xb8\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 30 (99.6%), 6 register-only rows. Early allocation fixed by reading acc via inline direct access before assigning accPtr. Remaining: agbcc puts delta in r0 + slot offset in r2; target uses delta in r2 + slot offset in r0. Tried types/casts/literals/declaration-order/flag profiles/local repairs/prove_chain \u2014 all unchanged. Next: try named narrow temporary or hoisted-constant expression for delta to force r2.",
+  "by": "opencode-hy4-flash-free-97",
+  "created_at": 1795915446.9102764,
+  "score_before": 2265,
+  "score_after": 30,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
+ },
+ {
+  "function": "sub_080A73FC",
+  "text": "Existing candidate and automated repair budget resumed. Do not repeat the already extensive constant/cast and operand-order permutations; see history.\nInherited best candidate has score 30 after 683 automated trials, including temporary/register and constant-sign reshapings; first mismatch is target ldr r2 versus candidate ldr r0 at row 36.\nNo new compile performed in this lease; historical best remains score 30.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917619.56576,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "sub_080A73FC",
+  "text": "Score 30 (99.6%), 97/97 insns correct except 6 pure register rows: target keeps `delta` (-0x10000 / +0x10000) in r2 and the slot-offset constant 2 in r0 (`ldr r2,[pc,#4]`, `movs r2,#0x80; lsls r2,#9; adds r0,r1,r2`, `movs r0,#2; ldrsh r5,[r7,r0]`); candidate reverses r0/r2. Tried with no diff change: alternate slot spellings (`*((s16*)((u8*)accPtr+2))`), declaration-order swaps, u32 delta, late_constant_local/allocation_schedule_bridge/spill_declaration_order local repairs. Rewriting the goto chain as a ternary/nested if regressed to 1945 and broke all later calls (global allocation coupling). s16 slot was a compile error. compiler_experiments: O3/Os/O2-noexp all 30; O1 1625. Terminal agbcc allocation wall.\n\nScore 30, only 6 register rows differ (delta constant in r2 target vs r0 candidate). ~683 prior trials plus these confirm terminal allocation wall. Preserve revision f98972820217c0f325e1.\nslot spellings, declaration order, u32 delta, 3 local-repair families, ternary rewrite, compiler_experiments O1/O3/Os/O2-noexp\nAll source/flag variants either identical score 30 with the same 6 r0/r2 rows, or regressed (ternary 1945, s16 slot compile error).",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795918920.5848763,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:838c7b67b77141f6150cf3816ef6c2bae052e8d3ae07bab76bd2a50ed52e1e0a"
  }
 ]
