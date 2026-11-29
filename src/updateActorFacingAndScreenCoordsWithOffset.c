@@ -3,11 +3,13 @@ extern void forceAnimationFrame(void *a, void *b, s32 c, s32 d);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 
-void sub_0809BCD4(void *arg0) {
+/* Updates an actor's facing and direction-displaced world position from its
+ * state byte, then converts that position into camera-relative screen coords. */
+void updateActorFacingAndScreenCoordsWithOffset(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *parent = *(void **)(self + 0x38);
     u8 *component = (u8 *)*(void **)(self + 0x3C);
-    u8 *component34 = component + 0x34;
+    u8 *gfxDesc = component + 0x34;
     u16 flipFlags;
     s8 state;
 
@@ -21,8 +23,8 @@ void sub_0809BCD4(void *arg0) {
       *(u16 *)((u8 *)parent + 0x08) = flipFlags_1;
     } else {
       u16 flipFlags_2;
-        s32 x = *(s32 *)(self + 0x6C);
-        *(s32 *)(component + 0x08) = *(s32 *)(self + 0x4C) - (((x << 3) - x) << 18);
+        s32 dir = *(s32 *)(self + 0x6C);
+        *(s32 *)(component + 0x08) = *(s32 *)(self + 0x4C) - (((dir << 3) - dir) << 18);
         *(s32 *)(component + 0x0C) = *(s32 *)(self + 0x5C) + (s32)0xFFDC0000;
         flipFlags_2 = 0xFC00;
       *(u16 *)((u8 *)parent + 0x08) = flipFlags_2;
@@ -41,25 +43,25 @@ void sub_0809BCD4(void *arg0) {
         if (state < 0) goto COORD;
         if (state > 2) goto COORD;
         *(u8 *)((u8 *)parent + 0x2A) |= 0x40;
-        forceAnimationFrame(parent, component34, 0x24, 0);
+        forceAnimationFrame(parent, gfxDesc, 0x24, 0);
     }
 
 COORD:
     {
-        u8 *pt = gCameraState;
-        u8 *pb = gMainWorkspace;
-        u8 *base1;
-        u8 *base2;
-        u32 idx;
+        u8 *camera = gCameraState;
+        u8 *workspace = gMainWorkspace;
+        u8 *camX;
+        u8 *camY;
+        u32 camOffset;
 
-        pb += 0x18A8;
+        workspace += 0x18A8;
 
-        idx = ((u32)*pb + 1) * 0x40;
-        base1 = pt + 0x1278;
-        *(u32 *)((u8 *)parent + 0x14) = *(u32 *)((u8 *)component + 0x08) - ((*(u32 *)(base1 + idx) + 0x8000) & 0xFFFF0000);
+        camOffset = ((u32)*workspace + 1) * 0x40;
+        camX = camera + 0x1278;
+        *(u32 *)((u8 *)parent + 0x14) = *(u32 *)((u8 *)component + 0x08) - ((*(u32 *)(camX + camOffset) + 0x8000) & 0xFFFF0000);
 
-        idx = ((u32)*pb + 1) * 0x40;
-        base2 = pt + 0x127C;
-        *(u32 *)((u8 *)parent + 0x18) = *(u32 *)((u8 *)component + 0x0C) - ((*(u32 *)(base2 + idx) + 0xFFFF8000) & 0xFFFF0000);
+        camOffset = ((u32)*workspace + 1) * 0x40;
+        camY = camera + 0x127C;
+        *(u32 *)((u8 *)parent + 0x18) = *(u32 *)((u8 *)component + 0x0C) - ((*(u32 *)(camY + camOffset) + 0xFFFF8000) & 0xFFFF0000);
     }
 }

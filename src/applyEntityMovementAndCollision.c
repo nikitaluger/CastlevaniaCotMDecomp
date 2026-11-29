@@ -16,7 +16,7 @@ extern u8 gMainWorkspace[];
 extern u8 gTilemapPages[];
 extern s16 gTileTerrainFlags[];
 
-void sub_080119B4(struct Movement119B4 *entity, s32 accel, s32 height, s32 halfWidth, s32 width) {
+void applyEntityMovementAndCollision(struct Movement119B4 *entity, s32 accel, s32 height, s32 halfWidth, s32 width) {
     s32 probe[5];
     s32 probeHit_1;
     s32 probeHit_2;

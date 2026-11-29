@@ -90,8 +90,8 @@ void sub_080C1C58(s32 wordA0, s32 wordA1, s32 wordB0, s32 wordB1) {
     if (var_r0 != 0) {
 block_25:
         temp_r0_5 = ((u32 *)packedB)[1] ^ pa[1];
-        pa[1] = (u32) ((0 - temp_r0_5) | temp_r0_5) >> 0x1F;
-        var_r0_4 = pa;
+        ((u32 *)packedA)[1] = (u32) ((0 - temp_r0_5) | temp_r0_5) >> 0x1F;
+        var_r0_4 = ((u32 *)packedA);
     } else {
         var_r2 = 0;
         if (((u32 *)packedB)[0] <= 1U) {
@@ -226,7 +226,7 @@ block_30:
                 pr[3] = (s32) var_r4;
                 pr[4] = var_r5;
                 pr[0] = 3;
-                var_r0_4 = pr;
+                var_r0_4 = ((u32 *)result);
             }
         }
     }
