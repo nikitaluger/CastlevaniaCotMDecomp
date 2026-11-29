@@ -1,5 +1,5 @@
 extern s32 isSaveSlotValid(u8);
-extern void sub_0800B824(u16, u16, s32);
+extern void playSoundAndLoadTiles(u16, u16, s32);
 extern void sub_0800BDBC(const void *, void *, s32);
 extern void drawDecimal(s32, s32, s16 *);
 extern void drawPaddedDecimal(s32, s32, s32, s16 *);
@@ -94,7 +94,7 @@ void sub_0800B9A8(u8 arg0, u8 arg1, void *arg2)
     do { sub_0800BDBC(D_080CAB14, ((u8 *)arg2) + (sp10 * 0x300), (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)t) << 5)); } while (0);
     new_var = 0x10;
     if (sign >= 0)
-      sub_0800B824((((u8 *)arg2)[0x635] == 1) ? 0x81DF : 0x81DE, *((u16 *)((D_080CAAC6 + off) + 2)), 0x300);
+      playSoundAndLoadTiles((((u8 *)arg2)[0x635] == 1) ? 0x81DF : 0x81DE, *((u16 *)((D_080CAAC6 + off) + 2)), 0x300);
     else
       postVramFill(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 2)))) << 5), 0x300, new_var);
     postVramFill(1, 0, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 4)))) << 5), 0x1A0, new_var);
@@ -102,7 +102,7 @@ void sub_0800B9A8(u8 arg0, u8 arg1, void *arg2)
   }
   else
   {
-    sub_0800B824(D_080CAAF6[*((u8 *)(((u8 *)spC) + 0x94))], *((u16 *)((D_080CAAC6 + off) + 2)), 0x300);
+    playSoundAndLoadTiles(D_080CAAF6[*((u8 *)(((u8 *)spC) + 0x94))], *((u16 *)((D_080CAAC6 + off) + 2)), 0x300);
     postDisplaySprite(1, D_0866CC04[*((s16 *)(((u8 *)spC) + 0x8C))], (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 4)))) << 5), 0x1A0, 0x10);
     postDisplaySprite(1, (const void *)D_0863C084, (vramBase + ((D_02023132 & 0xC) << 12)) + (((u32)(*((u16 *)((D_080CAAC6 + off) + 6)))) << 5), 0x120, 0x10);
     drawDecimal(*((s16 *)(((u8 *)spC) + 0x2FC)), 0x5157, ((((D_02023132 & 0x1F00) << 3) + vramBase) + a) + (b * 2));

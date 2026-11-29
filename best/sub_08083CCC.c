@@ -18,11 +18,12 @@ void sub_08083CCC(void *entity)
     void *part;
     u8 *gs = gGameStatus;
     void **temp;
+    void **temp_b1;
     int temp2;
 
     part = allocEffectPart();
     temp = (void **)(body + 0x2C);
-    *temp = part;
+    *temp_b1 = part;
     if (part == 0)
     {
         cleanupFailedEffectSpawn(entity);

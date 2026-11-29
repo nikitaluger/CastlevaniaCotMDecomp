@@ -1,6 +1,6 @@
 extern s32 isResourceLoaded(s32);
 extern void sub_08005E80(u16);
-extern void sub_0800B824(u16, u16, s32);
+extern void playSoundAndLoadTiles(u16, u16, s32);
 extern void _call_via_r3(void *, void *, s32, void *);
 extern u8 gCameraState[];
 extern s32 gScriptStepCallbacks[];
@@ -36,7 +36,7 @@ void sub_0800B424(u8 *menu)
   if (state != 0)
   {
     sub_08005E80(0x157);
-    sub_0800B824(0x81DA, 0x9C << 2, 0xC0 << 3);
+    playSoundAndLoadTiles(0x81DA, 0x9C << 2, 0xC0 << 3);
     slot = (scratch = *((s16 *) (menu + 0x22)));
     *((u8 *) ((menu + (slot * 2)) + 0x19)) = result;
     {

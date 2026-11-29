@@ -9,7 +9,12 @@ extern s32 gMainObjTimerCallbacks;
 void sub_0806FB2C(void *arg0)
 {
   u8 *self = arg0;
-  u8 *base;
+  s32 off_173A = 0x173A;
+  s32 off_1744 = 0x1744;
+  s32 off_1728 = 0x1728;
+  s32 off_1748 = 0x1748;
+  s32 off_172C = 0x172C;
+  s32 off_1510 = 0x1510;
   u8 *object = (*((u8 **) (self + 0x6C))) + 4;
   u8 *parent = *((u8 **) (self + 0x38));
   s32 v;
@@ -25,7 +30,7 @@ void sub_0806FB2C(void *arg0)
   {
     return;
   }
-  if (((u8) ((*((u8 *) (base + 0x173A))) - 0x10)) > 1)
+  if (((u8) (*((u8 *) (gMainWorkspace + off_173A)) - 0x10)) > 1)
   {
     sub_080C31E0(self, *((void **) (self + 0x24)));
     return;
@@ -35,19 +40,19 @@ void sub_0806FB2C(void *arg0)
   mode = *modePtr;
   if (mode == 2)
   {
-    *((s32 *) (objectData + 0)) = *((s32 *) (base + 0x1744));
+    *((s32 *) (objectData + 0)) = *((s32 *) (gMainWorkspace + off_1744));
   }
   else
   {
-    *((s32 *) (objectData + 0)) = *((s32 *) (base + 0x1728));
+    *((s32 *) (objectData + 0)) = *((s32 *) (gMainWorkspace + off_1728));
   }
   if (mode == 2)
   {
-    v = *((s32 *) (base + 0x1748));
+    v = *((s32 *) (gMainWorkspace + off_1748));
   }
   else
   {
-    v = *((s32 *) (base + 0x172C));
+    v = *((s32 *) (gMainWorkspace + off_172C));
   }
   *((s32 *) (object + 4)) = v + ((s32) 0xFFEC0000);
   setSpriteScreenPosition(parent, object);
@@ -65,6 +70,6 @@ void sub_0806FB2C(void *arg0)
     }
   }
   dst = *((u8 **) (object + 0x3C));
-  dst[1] = (*((u8 *) (base + 0x1510))) & 5;
- do { if (mode == 1) { int temp; temp = (*((u16 *) (parent + 2))) & 0x10; v = (s32) 0xFFFD0000; if (temp != 0) { v = 0x30000; } } else { int temp2; v = 0x30000; base = (void *) (*((u16 *) (parent + 2))); temp2 = ((u32) base) & 0x10; if (temp2 != 0) { v = (s32) 0xFFFD0000; } } *((s32 *) (object + 8)) = v; *((s32 *) (object + 0x48)) = -(v / 64); *((s32 *) (object + 0x10)) = 0x20; *((s32 *) (object + 0x14)) = 1; { u8 *p = self + (((*((s16 *) (self + 0x22))) * 2) + 0x22); *((u8 *) (p + 0x19)) = 0; } { const s32 *gMainObjTimerCallbacks_ptr = &gMainObjTimerCallbacks; sub_080C31E4(self + 0x18, self + 0x22, *gMainObjTimerCallbacks_ptr); } } while (0);
+  dst[1] = (*((u8 *) (gMainWorkspace + off_1510))) & 5;
+  if (mode == 1) { int temp; temp = (*((u16 *) (parent + 2))) & 0x10; v = (s32) 0xFFFD0000; if (temp != 0) { v = 0x30000; } } else { int temp2; v = 0x30000; temp2 = ((u32) (*((u16 *) (parent + 2)))) & 0x10; if (temp2 != 0) { v = (s32) 0xFFFD0000; } } *((s32 *) (object + 8)) = v; *((s32 *) (object + 0x48)) = -(v / 64); *((s32 *) (object + 0x10)) = 0x20; *((s32 *) (object + 0x14)) = 1; { u8 *p = self + (((*((s16 *) (self + 0x22))) * 2) + 0x22); *((u8 *) (p + 0x19)) = 0; } { const s32 *gMainObjTimerCallbacks_ptr = &gMainObjTimerCallbacks; sub_080C31E4(self + 0x18, self + 0x22, *gMainObjTimerCallbacks_ptr); }
 }

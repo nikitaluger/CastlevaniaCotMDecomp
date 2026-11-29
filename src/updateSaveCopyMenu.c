@@ -1,6 +1,6 @@
 extern void sub_08005E80(s32);
-extern void sub_0800B824(s32, s32, s32);
-extern void sub_0800B888(void *, s32);
+extern void playSoundAndLoadTiles(s32, s32, s32);
+extern void scanSaveSlotFlags(void *, s32);
 extern void sub_0800B9A8(s8, s32, s32);
 extern void sub_080103A0(u8, u8);
 extern s32 sub_080103F0(u8);
@@ -85,7 +85,7 @@ void updateSaveCopyMenu(struct SaveCopyMenuEntity *menu)
         sub_08005E80(0x159);
         menu->destSlot = -1;
         sub_0800B9A8(menu->destSlot, 2, dataPtr);
-        sub_0800B824(0x81D6, 0x270, 0x600);
+        playSoundAndLoadTiles(0x81D6, 0x270, 0x600);
         *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = 0;
         {
             u32 *tbl = &gPoseScriptCallbacks;
@@ -101,7 +101,7 @@ void updateSaveCopyMenu(struct SaveCopyMenuEntity *menu)
         if (saveStatus != 0)
         {
             sub_08005E80(0x157);
-            sub_0800B824(0x81D8, 0x270, 0x600);
+            playSoundAndLoadTiles(0x81D8, 0x270, 0x600);
             *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = cancelPressed;
             {
                 u32 *tbl = &gMainObjTimerCallbacks;
@@ -112,8 +112,8 @@ void updateSaveCopyMenu(struct SaveCopyMenuEntity *menu)
         sub_08005E80(0x15B);
         sub_080103A0(*(u8 *)((u8 *)menu + 0x50), (u8)menu->destSlot);
         sub_0800B9A8(menu->destSlot, 2, dataPtr);
-        sub_0800B888(menu, dataPtr);
-        sub_0800B824(0x81D9, 0x270, 0x600);
+        scanSaveSlotFlags(menu, dataPtr);
+        playSoundAndLoadTiles(0x81D9, 0x270, 0x600);
         *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = saveStatus;
         {
             u32 *tbl = &gScriptStepCallbacks;

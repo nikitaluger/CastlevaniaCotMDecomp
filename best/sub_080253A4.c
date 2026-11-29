@@ -53,11 +53,9 @@ void sub_080253A4(void *arg0)
                     do { _call_via_r2(entity + 0x18, entity + 0x22, *callbacks); } while (0);
                 }
             }
+            return;
         }
-    }
-    else
-    {
-        sub_08014B1C((s32)entity, (s32)(entity + 0x18), targetX, targetY);
-        do { do { do { setSpriteFlip((s32)sprite, *(s32 *)(steer + 0x1C)); } while (0); } while (0); } while (0);
     } } while (0);
+    sub_08014B1C((s32)motion, (s32)(steer + 0x18), targetX, targetY);
+    do { do { do { setSpriteFlip((s32)sprite, *(s32 *)(steer + 0x1C)); } while (0); } while (0); } while (0);
 }

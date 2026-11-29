@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795934849.812387,
- "revision": 75168,
+ "saved_at": 1795937299.7380931,
+ "revision": 75188,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1845,29 +1845,6 @@
     "-fprologue-bugfix"
    ]
   },
-  "717452:134935180": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateKind64EffectVariant1",
-   "vram": 134935180
-  },
-  "91416:134309144": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce",
-    "-fprologue-bugfix"
-   ],
-   "timeout": 20,
-   "function": "sub_08016518",
-   "vram": 134309144
-  },
   "126764:134344492": {
    "vram": 134344492,
    "function": "sub_0801EF2C",
@@ -1877,8 +1854,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "83560:134301288": {
    "vram": 134301288,
@@ -1889,8 +1865,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "83876:134301604": {
    "vram": 134301604,
@@ -1901,20 +1876,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
-  },
-  "83160:134300888": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce",
-    "-fprologue-bugfix"
-   ],
-   "timeout": 20,
-   "function": "sub_080144D8",
-   "vram": 134300888
+   ]
   },
   "604944:134822672": {
    "vram": 134822672,
@@ -1925,8 +1887,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "570456:134788184": {
    "vram": 134788184,
@@ -1937,8 +1898,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "83596:134301324": {
    "vram": 134301324,
@@ -1949,8 +1909,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "587292:134805020": {
    "vram": 134805020,
@@ -1961,19 +1920,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
-  },
-  "521848:134739576": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_0807F678",
-   "vram": 134739576
+   ]
   },
   "83924:134301652": {
    "vram": 134301652,
@@ -1984,8 +1931,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "789920:135007648": {
    "vram": 135007648,
@@ -1996,8 +1942,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "579216:134796944": {
    "vram": 134796944,
@@ -2008,8 +1953,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "624468:134842196": {
    "vram": 134842196,
@@ -2020,8 +1964,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "656396:134874124": {
    "vram": 134874124,
@@ -2032,8 +1975,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "768388:134986116": {
    "vram": 134986116,
@@ -2044,20 +1986,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
-  },
-  "768152:134985880": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce",
-    "-fprologue-bugfix"
-   ],
-   "timeout": 20,
-   "function": "sub_080BB898",
-   "vram": 134985880
+   ]
   },
   "690596:134908324": {
    "vram": 134908324,
@@ -2068,8 +1997,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
   "65244:134282972": {
    "vram": 134282972,
@@ -2080,32 +2008,27 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   },
-  "592508:134810236": {
+  "591020:134808748": {
+   "vram": 134808748,
+   "function": "sub_080904AC",
+   "toolchain": "agbcc",
+   "flags": [
+    "-O2",
+    "-fprologue-bugfix"
+   ]
+  },
+  "91416:134309144": {
+   "vram": 134309144,
+   "function": "sub_08016518",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20,
-   "function": "sub_08090A7C",
-   "vram": 134810236
-  },
-  "100060:134317788": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce",
-    "-fprologue-bugfix"
-   ],
-   "timeout": 20,
-   "function": "sub_080186DC",
-   "vram": 134317788
+   ]
   },
   "114304:134332032": {
    "vram": 134332032,
@@ -2116,8 +2039,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -2164,7 +2086,8 @@
   "DRACULA AGB1 / agbcc field-store register allocation: `actor->field = v` and `*((s32 *)((u8 *)actor + OFF)) = v` compile to byte-identical code. Source spelling, declaration order, the `register` keyword, and if/ternary/compound-assignment reshapings cannot change which register agbcc assigns to a just-returned call result versus the computed field address. When the target keeps the result in r0 and computes the address in r1, but agbcc copies the result to r1 and uses r0 for the address (one extra instruction), treat it as an agbcc backend allocation wall rather than spending more compiles on",
   "DRACULA AGB1 / agbcc conditional-tail scope: when the target's false branch skips a guarded call plus subsequent stores/calls, put the entire tail inside that conditional, not only the first call. An unconditional tail produces a different branch destination and literal-pool layout; correct scoping can also free a dead pointer register for reuse as a zero constant in later arguments/stores.",
   "agbcc Thumb frameless-leaf trigger is the BRANCH, not leafness. agbcc emits a bare `bx lr` epilogue only for straight-line (single basic block) no-call functions. Adding any branch \u2014 `if (p) p[0x54]=1;`, `if (a) a=1; return a;`, or a `while` loop \u2014 makes agbcc save LR (`push {lr}` ... `pop {rX}; bx rX`), while the identical branchless store leaf compiles frameless and byte-exact. Consequence: ROM functions that end in bare `bx lr` but contain a branch (e.g. `cmp r0,#0; beq L; ...; bx lr`) cannot be produced by agbcc at -O1/-O2/-O3/-Os; no C spelling or declaration permutation removes the frame",
-  "DRACULA AGB1 / agbcc: synthetic `do { ... } while (0);` scopes can be load-bearing for register allocation in an otherwise near-matching function. Before flattening them as cosmetic artifacts, compare the emitted code: a scoped near-match can keep an `mov ip,r0` self copy and later pointer rematerializations, while flattening the same scopes changes the opening copy to `adds r2,r0,#0`, drops those rematerializations, and regresses both score and instruction count. Adding a separate field-pointer local without changing the scopes can leave the regressed output unchanged, isolating scope shape a"
+  "DRACULA AGB1 / agbcc: synthetic `do { ... } while (0);` scopes can be load-bearing for register allocation in an otherwise near-matching function. Before flattening them as cosmetic artifacts, compare the emitted code: a scoped near-match can keep an `mov ip,r0` self copy and later pointer rematerializations, while flattening the same scopes changes the opening copy to `adds r2,r0,#0`, drops those rematerializations, and regresses both score and instruction count. Adding a separate field-pointer local without changing the scopes can leave the regressed output unchanged, isolating scope shape a",
+  "DRACULA AGB1 / agbcc \"frameless leaf wall\" is the agbcc prologue bug, not a source problem: thumb_function_prologue() in thumb.c pushes lr when far_jump_used_p(), which returns 1 whenever the sticky global current_function_has_far_jump is set (or any insn's far_jump attr is YES). Under the default profile every small function containing a conditional branch picks up an extra push {lr} / pop {r1} / bx r1. Compiling the SAME plain C with -fprologue-bugfix (compiler_experiments, diagnostic) reproduces the frameless `ldr/movs r1,#0/ldsh/cmp/beq/.../bx lr` target byte-for-byte. So when a tiny leaf "
  ],
  "knowledge_evidence": {
   "DRACULA AGB1 near-match triage: when a function's residual is only `r` (register) rows and several structurally different legal C spellings give the same score (or merely rotate which register holds a value), it is an agbcc -O2 allocator-coloring tie, not a source problem. Check before spending a budget: try_local_repairs with compare=true, then a small compile_variants grid of type/declaration/expression changes, then compiler_experiments flag profiles. If non-project flags are all much worse and C variants keep the same score/diff, release with an explicit compiler-change handoff rather than": {
@@ -2602,6 +2525,54 @@
      "value": "sub_080BB13C (DRACULA AGB1): best 110 at revision 9cf1021ce06e6a9943b4 relies on `do { do { do { sub_08098684(target, 6, 0); } while (0); } while (0); } while (0);`. A local-repair variant flattening those scopes to plain `{ { { ... } } }` scored 145 (26 mismatch rows vs 19); two other scope variants tying at 110 left the diff unchanged. This isolates scope shape as load-bearing for register allocation."
     }
    ]
+  },
+  "DRACULA AGB1 / agbcc \"frameless leaf wall\" is the agbcc prologue bug, not a source problem: thumb_function_prologue() in thumb.c pushes lr when far_jump_used_p(), which returns 1 whenever the sticky global current_function_has_far_jump is set (or any insn's far_jump attr is YES). Under the default profile every small function containing a conditional branch picks up an extra push {lr} / pop {r1} / bx r1. Compiling the SAME plain C with -fprologue-bugfix (compiler_experiments, diagnostic) reproduces the frameless `ldr/movs r1,#0/ldsh/cmp/beq/.../bx lr` target byte-for-byte. So when a tiny leaf ": {
+   "model": [
+    {
+     "by": "opencode-deepseek-v4.1-flash-free-4",
+     "value": "deepseek-v4.1-flash-free"
+    },
+    {
+     "by": "opencode-hy4-flash-free-96",
+     "value": "hy4-flash-free"
+    }
+   ],
+   "text": [
+    {
+     "by": "opencode-deepseek-v4.1-flash-free-4",
+     "value": "sub_0809295C (trial 4bf74af495e00d514413) and sub_08094374 (trial e1a577441b1e5dff637e): plain s32 C scored 455-465 under the default profile with 3 extra rows (push {lr}, movs r0,r0, pop {r1}/bx r1); the identical C under agbcc -mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix scored 0 (EXACT). Both accepted as function-specific profiles. Before this, 15/14 agents and 2000+ automatic repair trials failed on the same two functions."
+    },
+    {
+     "by": "opencode-hy4-flash-free-96",
+     "value": "Verified on sub_08016518 (candidate rev 4ca8bdf79203d9d8450e): default profile -mthumb-interwork -O2 -fno-strength-reduce scores 365 (push {lr} ... pop {r0} / bx r0 vs target bare bx lr). compiler_experiments trial 2e8a80d664bea942daf6 with the identical flags plus -fprologue-bugfix is EXACT (diagnostic). sub_0801EF2C shows the identical wall at score 215."
+    }
+   ],
+   "trials": [
+    {
+     "id": "2e8a80d664bea942daf6",
+     "function": "sub_08016518",
+     "compiler": "agbcc",
+     "flags": "-mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix",
+     "score": 0,
+     "exact": true
+    },
+    {
+     "id": "4bf74af495e00d514413",
+     "function": "sub_0809295C",
+     "compiler": "agbcc",
+     "flags": "-mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix",
+     "score": 0,
+     "exact": true
+    },
+    {
+     "id": "e1a577441b1e5dff637e",
+     "function": "sub_08094374",
+     "compiler": "agbcc",
+     "flags": "-mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix",
+     "score": 0,
+     "exact": true
+    }
+   ]
   }
  },
  "claim_order": "",
@@ -2612,7 +2583,6 @@
   "sub_0809E860",
   "sub_08078C6C",
   "sub_08052370",
-  "sub_080904AC",
   "sub_08018D18",
   "sub_0801BE64",
   "sub_080C1C58",
@@ -2633,44 +2603,40 @@
  "project_folder": false,
  "headers": {
   "": "common.h",
+  "local_source_8589934997": "common_local_source_8589934997.h",
+  "local_source_8589935117": "common_local_source_8589935117.h",
+  "local_source_8589935118": "common_local_source_8589935118.h",
+  "local_source_8589935122": "common_local_source_8589935122.h",
+  "local_source_8589935123": "common_local_source_8589935123.h",
   "local_source_8589935146": "common_local_source_8589935146.h",
+  "local_source_8589935166": "common_local_source_8589935166.h",
+  "local_source_8589935325": "common_local_source_8589935325.h",
+  "local_source_8589935399": "common_local_source_8589935399.h",
   "local_source_8589937090": "common_local_source_8589937090.h",
   "local_source_8589937398": "common_local_source_8589937398.h",
+  "local_source_8589937587": "common_local_source_8589937587.h",
+  "local_source_8589937631": "common_local_source_8589937631.h",
   "local_source_8589937664": "common_local_source_8589937664.h",
+  "local_source_8589937677": "common_local_source_8589937677.h",
+  "local_source_8589937696": "common_local_source_8589937696.h",
   "local_source_8589937749": "common_local_source_8589937749.h",
+  "local_source_8589937775": "common_local_source_8589937775.h",
   "local_source_8589937788": "common_local_source_8589937788.h",
   "local_source_8589937815": "common_local_source_8589937815.h",
   "local_source_8589937841": "common_local_source_8589937841.h",
   "local_source_8589937855": "common_local_source_8589937855.h",
   "local_source_8589937860": "common_local_source_8589937860.h",
-  "local_source_8589938117": "common_local_source_8589938117.h",
-  "local_source_8589938191": "common_local_source_8589938191.h",
-  "local_source_8589938934": "common_local_source_8589938934.h",
-  "local_source_8589939150": "common_local_source_8589939150.h",
-  "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h",
-  "local_source_8589935166": "common_local_source_8589935166.h",
-  "local_source_8589935399": "common_local_source_8589935399.h",
-  "local_source_8589935117": "common_local_source_8589935117.h",
-  "local_source_8589935122": "common_local_source_8589935122.h",
-  "local_source_8589935111": "common_local_source_8589935111.h",
-  "local_source_8589937775": "common_local_source_8589937775.h",
-  "local_source_8589937587": "common_local_source_8589937587.h",
-  "local_source_8589935118": "common_local_source_8589935118.h",
-  "local_source_8589937677": "common_local_source_8589937677.h",
-  "local_source_8589935123": "common_local_source_8589935123.h",
-  "local_source_8589939021": "common_local_source_8589939021.h",
-  "local_source_8589937631": "common_local_source_8589937631.h",
   "local_source_8589937906": "common_local_source_8589937906.h",
   "local_source_8589938116": "common_local_source_8589938116.h",
-  "local_source_8589938850": "common_local_source_8589938850.h",
-  "local_source_8589938845": "common_local_source_8589938845.h",
+  "local_source_8589938117": "common_local_source_8589938117.h",
+  "local_source_8589938191": "common_local_source_8589938191.h",
   "local_source_8589938329": "common_local_source_8589938329.h",
-  "local_source_8589934997": "common_local_source_8589934997.h",
-  "local_source_8589937706": "common_local_source_8589937706.h",
-  "local_source_8589935233": "common_local_source_8589935233.h",
-  "local_source_8589935325": "common_local_source_8589935325.h"
+  "local_source_8589938850": "common_local_source_8589938850.h",
+  "local_source_8589938934": "common_local_source_8589938934.h",
+  "local_source_8589939021": "common_local_source_8589939021.h",
+  "local_source_8589939150": "common_local_source_8589939150.h",
+  "local_source_8589939263": "common_local_source_8589939263.h",
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -3943,10 +3909,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0800A164": {
+  "updateSaveMenuActor": {
    "vram": 134259044,
    "matched_by": "opencode-hy4-flash-free-106",
-   "readable": false
+   "readable": true
   },
   "sub_0800A358": {
    "vram": 134259544,
@@ -4073,7 +4039,7 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "sub_0800B824": {
+  "playSoundAndLoadTiles": {
    "vram": 134264868,
    "matched_by": "opencode-free-1",
    "readable": false
@@ -4990,8 +4956,8 @@
   },
   "sub_080144D8": {
    "vram": 134300888,
-   "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "best_score": 355,
+   "best_by": "opencode-hy4-flash-free-65"
   },
   "sub_080144FC": {
    "vram": 134300924,
@@ -5195,7 +5161,7 @@
   },
   "sub_08016518": {
    "vram": 134309144,
-   "matched_by": "opencode-hy4-flash-free-96",
+   "matched_by": "opencode-hy4-flash-free-65",
    "readable": false
   },
   "sub_08016530": {
@@ -5525,8 +5491,8 @@
   },
   "sub_080186DC": {
    "vram": 134317788,
-   "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "best_score": 215,
+   "best_by": "opencode-hy4-flash-free-65"
   },
   "initFixedEffectSprite": {
    "vram": 134317824,
@@ -7065,8 +7031,8 @@
   },
   "sub_080253A4": {
    "vram": 134370212,
-   "best_score": 30,
-   "best_by": "permuter-8589939178"
+   "best_score": 10,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_08025494": {
    "vram": 134370452,
@@ -8648,7 +8614,7 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": true
   },
-  "sub_08033BCC": {
+  "updateScriptedAI": {
    "vram": 134429644,
    "matched_by": "opencode-tidepool-alpha-free-1",
    "readable": false
@@ -12410,8 +12376,8 @@
   },
   "sub_080545D0": {
    "vram": 134563280,
-   "best_score": 385,
-   "best_by": "opencode-hungerg-free-3"
+   "best_score": 160,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "sub_0805469C": {
    "vram": 134563484,
@@ -14880,8 +14846,8 @@
   },
   "sub_0806FB2C": {
    "vram": 134675244,
-   "best_score": 4015,
-   "best_by": "permuter-8589939310"
+   "best_score": 2930,
+   "best_by": "opencode-beam-free-9"
   },
   "updateBoundedObject": {
    "vram": 134675624,
@@ -16080,8 +16046,8 @@
   },
   "sub_0807DF60": {
    "vram": 134733664,
-   "best_score": 29950,
-   "best_by": "opencode-iceman-contributor-free-12"
+   "best_score": 28590,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_0807E1D8": {
    "vram": 134734296,
@@ -16655,8 +16621,8 @@
   },
   "sub_08083CCC": {
    "vram": 134757580,
-   "best_score": 13215,
-   "best_by": "permuter-8589939328"
+   "best_score": 12730,
+   "best_by": "opencode-beam-free-9"
   },
   "sub_08083EBC": {
    "vram": 134758076,
@@ -18230,7 +18196,7 @@
   },
   "sub_080904AC": {
    "vram": 134808748,
-   "matched_by": "opencode-deepseek-v4.1-flash-free-4",
+   "matched_by": "opencode-hy4-flash-free-64",
    "readable": false
   },
   "sub_080904CC": {
@@ -18280,8 +18246,8 @@
   },
   "sub_08090A7C": {
    "vram": 134810236,
-   "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "best_score": 475,
+   "best_by": "opencode-hy4-flash-free-65"
   },
   "sub_08090A9C": {
    "vram": 134810268,
@@ -19095,7 +19061,7 @@
   },
   "sub_08097294": {
    "vram": 134836884,
-   "best_score": 1585,
+   "best_score": 825,
    "best_by": "opencode-iceman-contributor-free-10"
   },
   "sub_08097438": {
@@ -20710,13 +20676,13 @@
   },
   "sub_080A2990": {
    "vram": 134883728,
-   "best_score": 490,
-   "best_by": "permuter-8589939148"
+   "best_score": 340,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "sub_080A2A28": {
    "vram": 134883880,
-   "best_score": 435,
-   "best_by": "opencode-hy4-flash-free-97"
+   "best_score": 225,
+   "best_by": "opencode-hy4-flash-free-11"
   },
   "sub_080A2B00": {
    "vram": 134884096,
@@ -22276,7 +22242,7 @@
   "updateKind64EffectVariant1": {
    "vram": 134935180,
    "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "readable": true
   },
   "sub_080AF954": {
    "vram": 134936916,
@@ -24075,8 +24041,8 @@
   },
   "sub_080BB898": {
    "vram": 134985880,
-   "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "best_score": 205,
+   "best_by": "opencode-hy4-flash-free-65"
   },
   "sub_080BB8C0": {
    "vram": 134985920,
@@ -24865,7 +24831,7 @@
   },
   "sub_080C1C58": {
    "vram": 135011416,
-   "best_score": 17297,
+   "best_score": 14765,
    "best_by": "opencode-hy4-flash-free-107"
   },
   "sub_080C2088": {
@@ -25080,22 +25046,40 @@
   }
  },
  "function_headers": {
+  "sub_0800FEDC": "local_source_8589934997",
+  "setSpriteFlipForDirection": "local_source_8589935117",
+  "setSpriteFlip": "local_source_8589935118",
+  "sub_080147A4": "local_source_8589935122",
+  "sub_080147D4": "local_source_8589935123",
   "sub_0801565C": "local_source_8589935146",
+  "sub_08016518": "local_source_8589935166",
+  "sub_0801BE80": "local_source_8589935325",
+  "sub_0801EF2C": "local_source_8589935399",
   "sub_0804A968": "local_source_8589939263",
   "updateScaledMainObjectEffect": "local_source_8589937090",
   "runActionStepResponse": "local_source_8589937398",
+  "sub_0808B458": "local_source_8589937587",
+  "sub_0808D690": "local_source_8589937631",
   "sub_0808EA30": "local_source_8589937664",
+  "sub_0808F61C": "local_source_8589937677",
   "updateFlaggedAiStep": "local_source_8589939150",
+  "sub_080904AC": "local_source_8589937696",
   "sub_0809295C": "local_source_8589937749",
+  "sub_08093B10": "local_source_8589937775",
   "sub_08094374": "local_source_8589937788",
   "getSpawnBehaviorIndex": "local_source_8589937815",
   "sub_0809683C": "local_source_8589937841",
   "sub_08096F5C": "local_source_8589937855",
   "sub_08097234": "local_source_8589937860",
+  "sub_08098754": "local_source_8589937906",
+  "sub_080A040C": "local_source_8589938116",
   "sub_080A041C": "local_source_8589938117",
   "sub_080A2E74": "local_source_8589938191",
+  "sub_080A89A4": "local_source_8589938329",
   "sub_080AC374": "local_source_8589939390",
-  "sub_080BE99C": "local_source_8589938934"
+  "sub_080BB984": "local_source_8589938850",
+  "sub_080BE99C": "local_source_8589938934",
+  "sub_080C0DA0": "local_source_8589939021"
  },
  "layout": [
   {
@@ -26863,7 +26847,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800A164",
+   "name": "updateSaveMenuActor",
    "vram": 134259044,
    "size": 500,
    "status": "open"
@@ -27037,13 +27021,13 @@
    "status": "asm"
   },
   {
-   "name": "sub_0800B824",
+   "name": "playSoundAndLoadTiles",
    "vram": 134264868,
    "size": 100,
    "status": "open"
   },
   {
-   "name": "sub_0800B888",
+   "name": "scanSaveSlotFlags",
    "vram": 134264968,
    "size": 58,
    "status": "asm"
@@ -32857,7 +32841,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08033BCC",
+   "name": "updateScriptedAI",
    "vram": 134429644,
    "size": 258,
    "status": "open"
@@ -54201,6 +54185,12 @@
    "kind": "func"
   },
   {
+   "name": "updateSaveMenuActor",
+   "address": 134259044,
+   "size": 500,
+   "kind": "func"
+  },
+  {
    "name": "handleScriptedMenuDirectionInput",
    "address": 134260328,
    "size": 412,
@@ -54210,6 +54200,18 @@
    "name": "updateSaveCopyMenu",
    "address": 134262540,
    "size": 504,
+   "kind": "func"
+  },
+  {
+   "name": "playSoundAndLoadTiles",
+   "address": 134264868,
+   "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "scanSaveSlotFlags",
+   "address": 134264968,
+   "size": 58,
    "kind": "func"
   },
   {
@@ -55566,6 +55568,12 @@
    "name": "spawnLargeAttackEntity",
    "address": 134429168,
    "size": 476,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedAI",
+   "address": 134429644,
+   "size": 258,
    "kind": "func"
   },
   {
@@ -60053,7 +60061,7 @@
   },
   {
    "address": 33693328,
-   "type": "u8[]",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -62700,7 +62708,7 @@
    "asm_code": "3 agents (opencode-beam-free, opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Why it cannot get closer: 1 fresh compile this session confirmed the 13782 floor (66.2%); ~67 prior attempts across 6+ models over many sessions all floor here. Every remaining row is agbcc GCC-2.95 whole-function callee-saved register coloring (target arg0=r6, work=r7, base=r8 with late copy, old=s"
   },
   {
-   "name": "sub_0800B888",
+   "name": "scanSaveSlotFlags",
    "vram": 134264968,
    "not_c": {
     "opencode-hy4-flash-free-1": {

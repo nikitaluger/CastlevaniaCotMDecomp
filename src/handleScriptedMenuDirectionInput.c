@@ -1,6 +1,6 @@
 struct InputState { u8 _0[0x146C]; u16 pressedButtons; u8 _146E[2]; u16 heldButtons; };
 extern void playSound(s32);
-extern void sub_0800B824(u16, s32, s32);
+extern void playSoundAndLoadTiles(u16, s32, s32);
 extern void _call_via_r3(void *, void *, s32, void *);
 extern s32 gMenuState;
 extern u8 gMenuValueTable[];
@@ -69,7 +69,7 @@ void handleScriptedMenuDirectionInput(u8 *script)
     if (selection != *(u8 *)selectionPtr) {
         playSound(SCRIPT_MENU_MOVE_SFX);
         soundTable = gMenuSoundTable;
-        sub_0800B824(soundTable[*(u8 *)selectionPtr], 0x9C << 2, 0xC0 << 3);
+        playSoundAndLoadTiles(soundTable[*(u8 *)selectionPtr], 0x9C << 2, 0xC0 << 3);
     }
     pressButtons = gCameraState.pressedButtons;
     cancelBit = pressButtons & MENU_INPUT_CANCEL;

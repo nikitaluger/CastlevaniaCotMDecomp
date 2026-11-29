@@ -23,18 +23,18 @@ void sub_080C1C58(s32 wordA0, s32 wordA1, s32 wordB0, s32 wordB1) {
     u8 packedA[0x14];
     u8 packedB[0x14];
     u8 result[0x14];
-    s32 a0 = wordA0, a1 = wordA1, b0 = wordB0, b1 = wordB1;
+    volatile s32 a0 = wordA0, a1 = wordA1, b0 = wordB0, b1 = wordB1;
     u32 *pr;
     u32 *pa;
     volatile s32 sp4C;
     volatile s32 sp50;
     volatile s32 sp54;
     volatile s32 sp58;
-    u32 sp5C;
+    volatile u32 sp5C;
     u32 sp60;
     u32 sp64;
     s32 sp68;
-    s32 sp6C;
+    volatile s32 sp6C;
     volatile s32 sp70;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -68,8 +68,8 @@ void sub_080C1C58(s32 wordA0, s32 wordA1, s32 wordB0, s32 wordB1) {
     u32 var_r5;
     u32 var_r6;
     u32 var_r7;
-    u8 temp_r0_4;
-    u8 var_r4;
+    u32 temp_r0_4;
+    u32 var_r4;
     u32 c1;
     u32 old1;
     u32 old2;
@@ -110,10 +110,10 @@ block_25:
             if (((u32 *)packedB)[0] == 2) {
                 var_r1 = 1;
             }
-            if (var_r1 == 0) {
-                goto block_25;
+            if (var_r1 != 0) {
+                goto block_20;
             }
-            goto block_20;
+            goto block_25;
         }
         var_r2_3 = 0;
         if (((u32 *)packedB)[0] == 4) {
@@ -216,11 +216,11 @@ block_30:
                     } while (var_r5 <= 0x0FFFFFFFU);
                     pr[2] = var_r12_2;
                 }
-                if ((var_r4 == 0x80) && (0 == 0) && ((var_r4 & 0x100) || ((var_r7 | var_r6) != 0))) {
-                    old2 = var_r4;
-                    var_r4 += 0x80;
-                    if ((u32) var_r4 < old2) {
-                        var_r5++;
+                if (((var_r4 & 0xFF) == 0x80) && (0 == 0) && ((var_r4 & 0x100) || ((var_r7 | var_r6) != 0))) {
+                    {
+                        u64 rounded = (u64) var_r4 + 0x80;
+                        var_r4 = (u32) rounded;
+                        var_r5 += (u32) (rounded >> 32);
                     }
                 }
                 pr[3] = (s32) var_r4;

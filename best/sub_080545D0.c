@@ -16,7 +16,7 @@ void sub_080545D0(u8 *actor) {
 
     if ((dirX < 0 && delta > (s32)0xFFF00000) ||
         (dirX > 0 && delta <= 0x000FFFFF) ||
-        (absXFromFocus(*(s32 *)(work + 8)) > 0x00700000) ||
+        (absXFromFocus(*(volatile s32 *)(work + 8)) > 0x00700000) ||
         (absYFromFocus(*(s32 *)(work + 0xc)) > 0x00600000)) {
         motion[1] = motion[0] < 0 ? 0x100 : -0x100;
         *(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) = 0;

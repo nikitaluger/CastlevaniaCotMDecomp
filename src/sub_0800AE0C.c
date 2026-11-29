@@ -3,7 +3,7 @@ extern void *gMenuScriptCallback;
 struct S_02021E90 { u8 _0[0x146C]; u16 f146C; };
 extern struct S_02021E90 gCameraState;
 extern void sub_08005E80(s32);
-extern void sub_0800B824(s32, s32, s32);
+extern void playSoundAndLoadTiles(s32, s32, s32);
 extern s32 sub_0800B8C4(void *, s32);
 extern void sub_0800B9A8(s32, s32, void *);
 extern s32 sub_080103F0(u8);
@@ -37,7 +37,7 @@ void sub_0800AE0C(u8 *self) {
                         self[0x54] = 1;
                     }
                     sub_0800B9A8((s8)self[0x54], 2, parent);
-                    sub_0800B824(0x81D7, 0x270, 0x600);
+                    playSoundAndLoadTiles(0x81D7, 0x270, 0x600);
                     scriptIndex = *(s16 *)(self + 0x22);
                     *(self + scriptIndex * 2 + 0x19) = 0;
                     {

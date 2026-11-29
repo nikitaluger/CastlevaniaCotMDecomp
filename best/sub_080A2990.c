@@ -19,7 +19,7 @@ void sub_080A2990(void *obj) {
     c = (v & 0xFFF); k = 0xFFFFC000; v = c | k;
     temp = (u8 *)obj + 0x19;
     *sprite = v;
-    if (2 & *(u8 *)(temp + *(s16 *)((u8 *)obj + 0x22) * 2)) goto minus;
+    if (2 & *(u8 *)(temp + 0x19 + *(s16 *)((u8 *)obj + 0x22) * 2)) goto minus;
 plus:
     k = (0x80 << 9);
     *(s32 *)(work + 8) = (*(s32 *)(work + 8) + k);

@@ -1,6 +1,6 @@
 extern void sub_08005E80(s32);
-extern void sub_0800B824(s32, s32, s32);
-extern void sub_0800B888(void *, void *);
+extern void playSoundAndLoadTiles(s32, s32, s32);
+extern void scanSaveSlotFlags(void *, void *);
 extern void sub_0800B9A8(s32, s32, void *);
 extern void sub_080103BC(u8);
 extern void sub_080C31E4(void *, void *, void *);
@@ -22,7 +22,7 @@ void sub_0800B360(u8 *entity)
   if (gCameraState.f146C & 2)
   {
     sub_08005E80(0x159);
-    sub_0800B824(0x81DA, 0x270, 0x600);
+    playSoundAndLoadTiles(0x81DA, 0x270, 0x600);
     *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) = 0;
     {
       void **fnaddr = &gPoseScriptCallbacks;
@@ -35,8 +35,8 @@ void sub_0800B360(u8 *entity)
     valuePtr = entity + 0x50;
     sub_080103BC(*valuePtr);
     sub_0800B9A8((s8) (*valuePtr), 0, dataPtr);
-    sub_0800B888(entity, dataPtr);
-    sub_0800B824(0x81DC, 0x270, 0x600);
+    scanSaveSlotFlags(entity, dataPtr);
+    playSoundAndLoadTiles(0x81DC, 0x270, 0x600);
     *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) = zero;
     {
       void **fnaddr = &gMainObjTimerCallbacks;

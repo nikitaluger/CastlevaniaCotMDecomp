@@ -21,15 +21,6 @@ struct TrackerFields2 {
     u32 fC;
 };
 
-struct __rows_stepStream_2
-{
-  struct 
-  {
-    u8 m0;
-    char p1[0x1];
-  } e[1];
-};
-
 void sub_08097294(u8 *entity)
 {
     u8 *src;
@@ -44,10 +35,12 @@ void sub_08097294(u8 *entity)
     u32 coordIdx;
     u32 yAdj;
     s32 diffY;
-    s32 slot_1;
     s32 zero;
     s32 command;
     u8 *stepStream;
+    u8 *entry;
+    u8 *entry_b1;
+    u8 *callbacks;
 
     src = *((u8 **) (entity + 0xAC));
     sprite = allocSpriteObject();
@@ -123,12 +116,13 @@ void sub_08097294(u8 *entity)
     *((u16 *) (state + 0x18)) = (u16)zero;
     *((u32 *) (entity + 0x9C)) = ((u32) sub_080979C4) + 1;
     *((u16 *) (entity + 2)) |= 0x1000;
-    slot_1 = *((s16 *) (entity + 0x22));
-    *((u8 *) ((entity + 0x19) + (slot_1 * 2))) = (u8)zero;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *((s32 *) 0x08671BB0));
-    slot_1 = *((s16 *) (entity + 0x22));
-    *((u8 *) ((entity + 0x19) + (slot_1 * 2))) += 1;
+    entry = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
+    *((u8 *)(entry + 0x19)) = (u8)zero;
+    callbacks = (u8 *)0x08671BB0;
+    sub_080C31E4(entity + 0x18, entity + 0x22, *(s32 *)callbacks);
+    entry_b1 = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
+    *((u8 *)(entry_b1 + 0x19)) = *((u8 *)(entry_b1 + 0x19)) + 1;
     stepStream = entity + 0x18;
-    command = ((struct __rows_stepStream_2 *)stepStream)->e[slot_1].m0;
+    command = *(u8 *)((u32)stepStream + (u32)(*(s16 *)(entity + 0x22) * 2));
     sub_080C31E0(entity, *((u32 *) ((*((u32 *) (entity + 0x14))) + (command * 4))));
 }
