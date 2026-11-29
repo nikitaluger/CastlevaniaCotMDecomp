@@ -1939,6 +1939,18 @@
     "-fprologue-bugfix"
    ],
    "timeout": 20
+  },
+  "83596:134301324": {
+   "vram": 134301324,
+   "function": "setSpriteFlip",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -2477,7 +2489,8 @@
   "local_source_8589935122": "common_local_source_8589935122.h",
   "local_source_8589935111": "common_local_source_8589935111.h",
   "local_source_8589937775": "common_local_source_8589937775.h",
-  "local_source_8589937587": "common_local_source_8589937587.h"
+  "local_source_8589937587": "common_local_source_8589937587.h",
+  "local_source_8589935118": "common_local_source_8589935118.h"
  },
  "functions": {
   "sub_08000468": {
@@ -4832,8 +4845,8 @@
   },
   "setSpriteFlip": {
    "vram": 134301324,
-   "best_score": 325,
-   "best_by": "opencode-hy4-flash-free-8"
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": false
   },
   "setPolarOffset": {
    "vram": 134301392,
