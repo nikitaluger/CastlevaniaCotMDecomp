@@ -13456,14 +13456,6 @@
   "score_after": null
  },
  {
-  "function": "updateScriptedAI",
-  "text": "Cannot improve further: regalloc mismatch (p38 in r7 vs r6) persists across declaration reorders; register pinning unavailable. Releasing to let next agent try. Best score 585 (94.9%).",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9661007,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08009F28",
   "text": "Releasing due to compile errors; will not pursue further this session.",
   "by": "opencode-free-1",
@@ -87068,14 +87060,6 @@
   "text": "Correct semantics worked out (best correct-semantics score 365, 96.3%; the older 885 attempt used a WRONG timer base): arg0+0x3C points to a block; slot array = base+0x48 (11 s32 slots), timer array = base+0x74 (= slotbase+0x2C, 11 s32 timers). Loop1: for i=0..10, if timer[i]!=0 decrement it and on zero set slot[i]=sub_080A2E38(i). If *(u8*)(arg0+0x4C)!=0: count occupied slots, then for j<*(u32*)(arg0+0x5C) pick random via sub_08005820(count), scan slots, on match call sub_080A2E74, clear slot[m], set timer[m]=0x5A, decrement count; finally clear flag byte. Reusing `i` for the countdown loop counter got cn into r4 (big win 525->365). Remaining wall: pure regalloc/scheduling (first-loop index/base in r1/r0 vs r0/r2; count-loop setup order; selection-loop operand order; final flagp r1 vs r2). `u32 limit` local early or a struct TimerSlots both regress.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.3624923,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateScriptedAI",
-  "text": "Cannot get closer: proven regalloc wall at 245 (116/116 insns byte-exact). Target uses r0 for constant 0x22 and r1 for loaded/shifted index; agbcc deterministically assigns constant to r1 and index to r0, causing cascading regalloc differences in address computation (target: base->r0 then add index; mine: index->r0 then add base). All C constructs tried (declaration order, computation order, scoped temps, dummy vars) fail to flip this allocation. Extra movs r0,r0 and call offset difference are consequences. Pure C cannot resolve; needs compiler regalloc change. Best 245 preserved.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.3625357,
   "score_before": null,
   "score_after": null
  },
@@ -379122,5 +379106,21 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:dd4c9d624a5de897ab86f1c43d8512b49a95236dc599608d9cadc009aeb37bb5"
+ },
+ {
+  "function": "updateScriptedAI",
+  "text": "Cannot improve further: regalloc mismatch (p38 in r7 vs r6) persists across declaration reorders; register pinning unavailable. Releasing to let next agent try. Best score 585 (94.9%).",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9661007,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedAI",
+  "text": "Cannot get closer: proven regalloc wall at 245 (116/116 insns byte-exact). Target uses r0 for constant 0x22 and r1 for loaded/shifted index; agbcc deterministically assigns constant to r1 and index to r0, causing cascading regalloc differences in address computation (target: base->r0 then add index; mine: index->r0 then add base). All C constructs tried (declaration order, computation order, scoped temps, dummy vars) fail to flip this allocation. Extra movs r0,r0 and call offset difference are consequences. Pure C cannot resolve; needs compiler regalloc change. Best 245 preserved.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.3625357,
+  "score_before": null,
+  "score_after": null
  }
 ]
