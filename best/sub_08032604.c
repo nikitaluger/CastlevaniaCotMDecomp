@@ -50,8 +50,7 @@ void sub_08032604(void *arg0)
   ws_2 = gMainWorkspace;
   ws_1 = gMainWorkspace;
   ws_1 += 0x1750;
-  ws_2 = work + 0xC;
-  dx = (*((s32 *) ws_1)) - (*((s32 *) ws_2));
+  dx = (*((s32 *) ws_1)) - (*((s32 *) (work + 0xC)));
   ws_2 += 0x174C;
    dy = (*((s32 *) ws_2)) - (*((s32 *) (work + 8))); 
   angle = getAngleFromDelta(dx, dy);
@@ -98,7 +97,7 @@ void sub_08032604(void *arg0)
       {
         *((s32 *) (work + 0x10)) = 0xC0 << 6;
       }
-      *((s32 *) stepState) = *((s32 *) (stepState + 0x10));
+      *((s32 *) stepState) = *((s32 *) (work + 0x10));
     {
       setSpriteFlipForDirection((s32) sprite, __repair_phase_angle);
     }
@@ -110,10 +109,8 @@ void sub_08032604(void *arg0)
   }
 
   setObjectAnimationFrame((s32) sprite, animTrack, 0, 1);
-  *((u8 *) ((arg0 + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
-  {
-    sub_0803B7E4(self + 0x18, self + 0x22);
-  }
+  *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
+  sub_0803B7E4(self + 0x18, self + 0x22);
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
   stepIndex = *((s16 *) (self + 0x22));
   stepOffset = stepIndex * 2;

@@ -28,7 +28,7 @@ u64 sub_080C1764(const SoftFloatWork *work)
   u32 r7;
   u32 r6;
   u32 r2;
-  s32 r0;
+  u32 r0;
   u32 r1;
   u32 r3;
   r4 = work->mantissa.part.lo;
@@ -43,6 +43,7 @@ u64 sub_080C1764(const SoftFloatWork *work)
   r0 = work->type;
   if (r0 > 1)
   {
+    r7 <<= 31;
     goto loc_80C179C;
   }
   r6 = 0x7FF;
@@ -166,4 +167,3 @@ u64 sub_080C1764(const SoftFloatWork *work)
   r1 |= r7;
   return inline_fn((u64) r1) | r0;
 }
-

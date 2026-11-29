@@ -60,11 +60,16 @@ s32 __repair_phase_zero;
     *(u32 *)(work + 4) = (u32)((s32)params[0] << 16);
     *(u32 *)(work + 8) = (u32)((s32)params[1] << 16);
     {
-        u16 flags;
+        u8 *flagPtr;
         wsPtr = &gMainWorkspace;
-        flags = *(u16 *)sprite | wsPtr->flags;
-        zero = 0;
-        *(u16 *)sprite = flags;
+        flagPtr = (u8 *)wsPtr;
+        flagPtr += 0x18C2;
+        {
+            u16 flags = *(u16 *)sprite;
+            flags |= *(u16 *)flagPtr;
+            zero = 0;
+            *(u16 *)sprite = flags;
+        }
     }
     *(u32 *)(sprite + 0x1C) = 0x8000000C;
     camPtr = &gCameraState;

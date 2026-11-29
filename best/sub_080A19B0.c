@@ -72,8 +72,8 @@ fail:
   return;
 ok:
   p->f28->f1 = one;
-  p->f28->f2 = 8;
   p->f28->f3 = one;
+  p->f28->f2 = 8;
   p->f28->f4 = gEffectGfxTable[p->f1C].f8;
   p->f28->f6 = *((u16 *)tbl);
   p->f28->f8 = *((u16 *)(tbl + 2));

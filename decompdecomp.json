@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795992727.8787532,
- "revision": 75827,
+ "saved_at": 1795994881.3990912,
+ "revision": 75876,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2245,17 +2245,6 @@
     "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
-  },
-  "467584:134685312": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "getApproxAngle64",
-   "vram": 134685312
   }
  },
  "instructions": "",
@@ -2816,7 +2805,6 @@
  },
  "claim_order": "",
  "priority": [
-  "sub_08085440",
   "sub_0800022C",
   "sub_0805F7BC",
   "sub_0805F590",
@@ -2885,14 +2873,13 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
    "vram": 134218284,
-   "best_score": 26510,
-   "best_by": "permuter-8589939426"
+   "best_score": 9045,
+   "best_by": "opencode-hy4-flash-free-111"
   },
   "sub_08000468": {
    "vram": 134218856,
@@ -3514,10 +3501,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_0800377C": {
+  "runAnimationScript": {
    "vram": 134231932,
    "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "readable": true
   },
   "sub_080038C0": {
    "vram": 134232256,
@@ -8716,8 +8703,8 @@
   },
   "sub_08032604": {
    "vram": 134424068,
-   "best_score": 2560,
-   "best_by": "permuter-8589939203"
+   "best_score": 1650,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_08032768": {
    "vram": 134424424,
@@ -18691,8 +18678,8 @@
   },
   "sub_08091EE0": {
    "vram": 134815456,
-   "best_score": 15,
-   "best_by": "permuter-8589939346"
+   "matched_by": "opencode-hy4-flash-free-65",
+   "readable": false
   },
   "stepPositionedTaskScript": {
    "vram": 134815900,
@@ -20861,8 +20848,8 @@
   },
   "sub_080A19B0": {
    "vram": 134879664,
-   "best_score": 230,
-   "best_by": "opencode-deepseek-v4.1-flash-2"
+   "best_score": 100,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "sub_080A1B38": {
    "vram": 134880056,
@@ -25106,8 +25093,8 @@
   },
   "sub_080C1764": {
    "vram": 135010148,
-   "best_score": 12130,
-   "best_by": "permuter-8589939413"
+   "best_score": 11810,
+   "best_by": "opencode-hy4-flash-free-96"
   },
   "sub_080C18AC": {
    "vram": 135010476,
@@ -26287,7 +26274,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800377C",
+   "name": "runAnimationScript",
    "vram": 134231932,
    "size": 322,
    "status": "open"
@@ -54393,6 +54380,12 @@
    "kind": "func"
   },
   {
+   "name": "runAnimationScript",
+   "address": 134231932,
+   "size": 322,
+   "kind": "func"
+  },
+  {
    "name": "startEffectTimer",
    "address": 134232684,
    "size": 24,
@@ -60575,7 +60568,7 @@
   },
   {
    "address": 33693328,
-   "type": "u8[]",
+   "type": "struct CS_1278",
    "source": "match"
   },
   {
@@ -60645,7 +60638,7 @@
   },
   {
    "address": 33710064,
-   "type": "u8[]",
+   "type": "struct WS_FIELDS",
    "source": "match"
   },
   {
@@ -61990,7 +61983,7 @@
   },
   {
    "address": 140975024,
-   "type": "u32[]",
+   "type": "s32",
    "source": "match"
   },
   {
