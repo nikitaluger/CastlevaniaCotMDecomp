@@ -7,7 +7,7 @@ extern u8 D_0866F8FC[];
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 
-void sub_0808ED04(u8 *entity) {
+void updateRoomAnchoredScriptedAttackWithSound(u8 *entity) {
     u8 *gfx = *(u8 **)(entity + 0x38);
     u8 *body = *(u8 **)(entity + 0x3C);
     u8 *bodyData = body + 0x34;

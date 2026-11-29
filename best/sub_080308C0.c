@@ -61,21 +61,19 @@ skip_kind:
     *(s16 *)(work + 0x22) = (s16)slot;
     if ((slot << 16) < 0) goto fail;
     initSpriteGraphics(sprite, anim, (s32)gSpriteAnimDataTable + kind * 0xC);
-    layer = allocEffectPart();
-    *(u8 **)(work + 0x28) = layer;
-    if (layer == 0) goto fail;
-    layer[1] = 0;
-    layer[2] = 8;
-    layer[3] = 1;
-    *(u16 *)(layer + 4) = ((struct KindEnt20 *)(kindTable + kind * 0x14))->f0;
+    if ((*(u8 **)(work + 0x28) = allocEffectPart()) == 0) goto fail;
+    *(u8 *)(*(u8 **)(work + 0x28) + 1) = 0;
+    *(u8 *)(*(u8 **)(work + 0x28) + 2) = 8;
+    *(u8 *)(*(u8 **)(work + 0x28) + 3) = 1;
+    *(u16 *)(*(u8 **)(work + 0x28) + 4) = *(u16 *)(kindTable + *(s16 *)(work + 0x1C) * 0x14);
     affine = gSpriteAffineParams;
-    *(u16 *)(layer + 6) = *(u16 *)(affine + 0);
-    *(u16 *)(layer + 8) = *(u16 *)(affine + 2);
-    *(u16 *)(layer + 0xA) = *(u16 *)(affine + 4);
-    *(u16 *)(layer + 0xC) = *(u16 *)(affine + 6);
-    *(u16 *)(layer + 0xE) = ((struct KindEnt20 *)(kindTable + kind * 0x14))->f4;
-    *(u32 *)(layer + 0x10) = (u32)sprite;
-    *(u16 *)(layer + 0x14) = (u16)zero;
+    *(u16 *)(*(u8 **)(work + 0x28) + 6) = *(u16 *)(affine + 0);
+    *(u16 *)(*(u8 **)(work + 0x28) + 8) = *(u16 *)(affine + 2);
+    *(u16 *)(*(u8 **)(work + 0x28) + 0xA) = *(u16 *)(affine + 4);
+    *(u16 *)(*(u8 **)(work + 0x28) + 0xC) = *(u16 *)(affine + 6);
+    *(u16 *)(*(u8 **)(work + 0x28) + 0xE) = *(u16 *)(kindTable + *(s16 *)(work + 0x1C) * 0x14 + 4);
+    *(u32 *)(*(u8 **)(work + 0x28) + 0x10) = (u32)sprite;
+    *(u16 *)(*(u8 **)(work + 0x28) + 0x14) = (u16)zero;
     attrs = (*(u16 *)sprite & 0xC00) |
           (((*(s16 *)(work + 0x22) << 6) + 0x200) |
            ((*(u16 *)(work + 0x22) + 8) << 12));
@@ -99,21 +97,18 @@ skip_kind:
     *(u16 *)(animPos + 4) = (u16)(scaleByRandom(0x3D) + 0x78);
     *(u32 *)(animPos + 0xC) = *(u32 *)(work + 8);
     *(u32 *)(animPos + 0x10) = *(u32 *)(work + 0xC);
-    layer = allocEffectPart();
-    *(u8 **)(animPos + 0x14) = layer;
-    if (layer == 0) goto fail;
-
-    layer[1] = 0;
-    layer[2] = 8;
-    layer[3] = 1;
-    *(u16 *)(layer + 4) = ((struct KindEnt20 *)((u8 *)0x080CBDD0 + kind * 0x14))->f0;
-    *(u16 *)(layer + 6) = *(u16 *)(affine + 8);
-    *(u16 *)(layer + 8) = *(u16 *)(affine + 0xA);
-    *(u16 *)(layer + 0xA) = *(u16 *)(affine + 0xC);
-    *(u16 *)(layer + 0xC) = *(u16 *)(affine + 0xE);
-    *(u16 *)(layer + 0xE) = ((struct KindEnt20 *)((u8 *)0x080CBDD0 + kind * 0x14))->f4;
-    *(u32 *)(layer + 0x10) = (u32)sprite;
-    *(u16 *)(layer + 0x14) = zero;
+    if ((*(u8 **)(animPos + 0x14) = allocEffectPart()) == 0) goto fail;
+    *(u8 *)(*(u8 **)(animPos + 0x14) + 1) = 0;
+    *(u8 *)(*(u8 **)(animPos + 0x14) + 2) = 8;
+    *(u8 *)(*(u8 **)(animPos + 0x14) + 3) = 1;
+    *(u16 *)(*(u8 **)(animPos + 0x14) + 4) = *(u16 *)((u8 *)0x080CBDD0 + *(s16 *)(work + 0x1C) * 0x14);
+    *(u16 *)(*(u8 **)(animPos + 0x14) + 6) = *(u16 *)(affine + 8);
+    *(u16 *)(*(u8 **)(animPos + 0x14) + 8) = *(u16 *)(affine + 0xA);
+    *(u16 *)(*(u8 **)(animPos + 0x14) + 0xA) = *(u16 *)(affine + 0xC);
+    *(u16 *)(*(u8 **)(animPos + 0x14) + 0xC) = *(u16 *)(affine + 0xE);
+    *(u16 *)(*(u8 **)(animPos + 0x14) + 0xE) = *(u16 *)((u8 *)0x080CBDD0 + *(s16 *)(work + 0x1C) * 0x14 + 4);
+    *(u32 *)(*(u8 **)(animPos + 0x14) + 0x10) = (u32)sprite;
+    *(u16 *)(*(u8 **)(animPos + 0x14) + 0x14) = zero;
 
     *(u16 *)(thread + 2) |= 0x1000;
     *(u16 *)(work + 4) = 8;

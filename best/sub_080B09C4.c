@@ -49,8 +49,7 @@ void sub_080B09C4(u8 *actor) {
     allocWorkSlot(actor, 0, 0x38, 1);
     if (*(u32 *)(actor + 0x4C) == 0) goto fail;
     {
-        u8 flags = *(u8 *)(sprite + 0x2A);
-        flags &= 0xBF;
+        u8 flags = *(u8 *)(sprite + 0x2A) & 0xBF;
         zero = 0;
         *(u8 *)(sprite + 0x2A) = flags;
     }

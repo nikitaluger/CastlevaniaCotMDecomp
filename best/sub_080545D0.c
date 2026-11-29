@@ -11,28 +11,19 @@ typedef void (*Callback)(void *, void *);
 void sub_080545D0(u8 *actor) {
     u8 *work = *(u8 **)(actor + 0x3c);
     s16 *motion = (s16 *)(work + 0x48);
-    s32 delta;
-    s16 dirX;
-    s16 temp;
-    u8 *temp2;
+    s32 delta = ((struct MainWorkspace1728 *)gMainWorkspace)->delta - *(s32 *)(work + 8);
+    s16 dirX = motion[0];
 
-    delta = ((struct MainWorkspace1728 *)gMainWorkspace)->delta - *(s32 *)(work + 8);
-    temp = motion[0];
-    dirX = temp;
     if ((dirX < 0 && delta > (s32)0xFFF00000) ||
         (dirX > 0 && delta <= 0x000FFFFF) ||
         (absXFromFocus(*(s32 *)(work + 8)) > 0x00700000) ||
         (absYFromFocus(*(s32 *)(work + 0xc)) > 0x00600000)) {
-        do {
-            s32 r2 = -0x100;
-            Callback **slot;
-            if (motion[0] < 0) r2 = 0x100;
-            temp2 = actor + 0x19;
-            motion[1] = r2;
-            *(u8 *)(temp2 + (*(s16 *)(actor + 0x22)) * 2) = 0;
-            slot = (Callback **)0x08671BD0;
+        motion[1] = motion[0] < 0 ? 0x100 : -0x100;
+        *(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) = 0;
+        {
+            Callback **slot = (Callback **)0x08671BD0;
             _call_via_r2(actor + 0x18, actor + 0x22, *slot);
-        } while (0);
+        }
         return;
     }
     if (--motion[2] > 0) return;

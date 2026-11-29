@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="780" viewBox="0 0 840 780" role="img" aria-labelledby="title desc">
-<title id="title">4,077 / 4,472 functions matched (91.2%)</title>
+<title id="title">4,086 / 4,469 functions matched (91.4%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="780" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">4,077 / 4,472 functions matched (91.2%)</text>
+<text x="20" y="59" font-size="16">4,086 / 4,469 functions matched (91.4%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="729.338" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="731.439" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 4,077</text>
+<text x="36" y="118" font-size="13">Matched: 4,086</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 395</text>
+<text x="236" y="118" font-size="13">Attempt: 383</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
-<text x="636" y="118" font-size="13">Aside: 314</text>
+<text x="636" y="118" font-size="13">Aside: 317</text>
 <text x="20" y="144" font-size="12">Function map: up to 1 function(s) per tile</text>
 <g><title>sub_08000468: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -1469,7 +1469,7 @@
 <g><title>moveEntityWithCollision: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080119B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyEntityMovementAndCollision: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>executeMoveCommand: {&#x27;aside&#x27;: 1}</title>
@@ -9761,7 +9761,7 @@
 <g><title>sub_0808EB08: {&#x27;attempt&#x27;: 1}</title>
 <rect x="490.000" y="560" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0808ED04: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRoomAnchoredScriptedAttackWithSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0808EE8C: {&#x27;matched&#x27;: 1}</title>
@@ -9869,8 +9869,8 @@
 <g><title>sub_08090484: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080904AC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="60.000" y="570" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_080904AC: {&#x27;matched&#x27;: 1}</title>
+<rect x="60.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080904CC: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="570" width="8.000" height="8" fill="#238636"/>
@@ -10049,8 +10049,8 @@
 <g><title>sub_0809291C: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0809295C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="660.000" y="570" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_0809295C: {&#x27;matched&#x27;: 1}</title>
+<rect x="660.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08092974: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="570" width="8.000" height="8" fill="#238636"/>
@@ -10181,8 +10181,8 @@
 <g><title>sub_08094344: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08094374: {&#x27;attempt&#x27;: 1}</title>
-<rect x="300.000" y="580" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_08094374: {&#x27;matched&#x27;: 1}</title>
+<rect x="300.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0809438C: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="580" width="8.000" height="8" fill="#238636"/>
@@ -10265,8 +10265,8 @@
 <g><title>updateAimAtTrackedTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>getSpawnBehaviorIndex: {&#x27;attempt&#x27;: 1}</title>
-<rect x="580.000" y="580" width="8.000" height="8" fill="#bf8700"/>
+<g><title>getSpawnBehaviorIndex: {&#x27;matched&#x27;: 1}</title>
+<rect x="580.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getMotionData: {&#x27;aside&#x27;: 1}</title>
 <rect x="590.000" y="580" width="8.000" height="8" fill="#b54747"/>
@@ -10352,8 +10352,8 @@
 <g><title>sub_080967BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0809683C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="70.000" y="590" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_0809683C: {&#x27;matched&#x27;: 1}</title>
+<rect x="70.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08096854: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="590" width="8.000" height="8" fill="#238636"/>
@@ -10397,8 +10397,8 @@
 <g><title>sub_08096F00: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08096F5C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="220.000" y="590" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_08096F5C: {&#x27;matched&#x27;: 1}</title>
+<rect x="220.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08096F74: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="590" width="8.000" height="8" fill="#238636"/>
@@ -10412,8 +10412,8 @@
 <g><title>sub_08097228: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08097234: {&#x27;attempt&#x27;: 1}</title>
-<rect x="270.000" y="590" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_08097234: {&#x27;matched&#x27;: 1}</title>
+<rect x="270.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0809724C: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="590" width="8.000" height="8" fill="#238636"/>
@@ -10514,8 +10514,8 @@
 <g><title>sub_080983E8: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08098400: {&#x27;attempt&#x27;: 1}</title>
-<rect x="610.000" y="590" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_08098400: {&#x27;aside&#x27;: 1}</title>
+<rect x="610.000" y="590" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>sub_08098428: {&#x27;attempt&#x27;: 1}</title>
 <rect x="620.000" y="590" width="8.000" height="8" fill="#bf8700"/>
@@ -10631,8 +10631,8 @@
 <g><title>sub_08099B68: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="600" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08099BF8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="200.000" y="600" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_08099BF8: {&#x27;matched&#x27;: 1}</title>
+<rect x="200.000" y="600" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08099C88: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="600" width="8.000" height="8" fill="#238636"/>
@@ -11822,8 +11822,8 @@
 <g><title>sub_080A73D0: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="650" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080A73FC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="170.000" y="650" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_080A73FC: {&#x27;matched&#x27;: 1}</title>
+<rect x="170.000" y="650" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080A74C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="650" width="8.000" height="8" fill="#238636"/>
@@ -12743,8 +12743,8 @@
 <g><title>sub_080B317C: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="690" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080B318C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="40.000" y="690" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_080B318C: {&#x27;aside&#x27;: 1}</title>
+<rect x="40.000" y="690" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>sub_080B31AC: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="690" width="8.000" height="8" fill="#238636"/>
@@ -13322,8 +13322,8 @@
 <g><title>sub_080B9818: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="710" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080B9824: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="710" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_080B9824: {&#x27;aside&#x27;: 1}</title>
+<rect x="370.000" y="710" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>sub_080B9834: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="710" width="8.000" height="8" fill="#238636"/>

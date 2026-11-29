@@ -29,10 +29,10 @@ void sub_080A2A28(u8 *actor)
     if (*(u16 *)(work + 2) != 0) {
         *(u32 *)(work + 0x14) = D_08101ACC[*(u8 *)(actor + 0x50)];
         *(u32 *)(work + 0x10) = randomSignedOffset(0x10000);
-    }
-    *(u8 *)(actor + (*(s16 *)(actor + 0x22) * 2) + 0x19) = 0;
-    {
-        u32 *cmdTable = gMainObjTimerCallbacks;
-        sub_080C31E4(actor + 0x18, actor + 0x22, *cmdTable);
+        *(u8 *)(actor + (*(s16 *)(actor + 0x22) * 2) + 0x19) = 0;
+        {
+            u32 *cmdTable = gMainObjTimerCallbacks;
+            sub_080C31E4(actor + 0x18, actor + 0x22, *cmdTable);
+        }
     }
 }

@@ -5,7 +5,7 @@ s32 isOutsideCameraBounds(s32 a, s32 b);
 void playSound(u16 arg0);
 void _call_via_r1(void *a, u32 b);
 void _call_via_r3(void *a, void *b, s32 c, u32 d);
-void sub_080119B4(void *a, s32 b, s32 c, s32 d, s32 e);
+void applyEntityMovementAndCollision(void *a, s32 b, s32 c, s32 d, s32 e);
 
 static inline u8 andBF(u8 b)
 {
@@ -103,7 +103,7 @@ void sub_0808F2C0(void *arg0)
         if (!(tmp & 0x8000)) {
             do { do { do { tmp = *(u16*)(v6 + 0x02); } while (0); } while (0); } while (0);
             if (!(tmp & 4)) {
-                sub_080119B4(v6, 0x16C1, 0x001F0000, 0x00100000, 0x000F0000);
+                applyEntityMovementAndCollision(v6, 0x16C1, 0x001F0000, 0x00100000, 0x000F0000);
             }
             do { q = *(u8**)(v7 + 4); } while (0);
             tmp_web = *(u16*)(v6 + 0x0A);

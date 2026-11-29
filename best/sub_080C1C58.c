@@ -16,36 +16,26 @@ extern f32 m2c_fbits;
 #endif
 
 extern void sub_080C1764(u32 *);
-extern void sub_080C18AC(s32 *, u32 *);
+extern void sub_080C18AC(void *, void *);
 extern s64 sub_080C37B4(u32, u32, u32, u32);
 
-void sub_080C1C58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
-    u32 sp0;
-    u32 sp4;
-    u32 sp14;
-    u32 sp18;
-    u32 sp28;
-    u32 sp2C;
-    s32 sp30;
-    s32 sp34;
-    u32 sp38;
-    s32 sp3C;
-    s32 sp40;
-    s32 sp44;
-    s32 sp48;
-    s32 sp4C;
-    s32 sp50;
-    s32 sp54;
-    s32 sp58;
+void sub_080C1C58(s32 wordA0, s32 wordA1, s32 wordB0, s32 wordB1) {
+    u8 packedA[0x14];
+    u8 packedB[0x14];
+    u8 result[0x14];
+    s32 a0 = wordA0, a1 = wordA1, b0 = wordB0, b1 = wordB1;
+    u32 *pr;
+    u32 *pa;
+    volatile s32 sp4C;
+    volatile s32 sp50;
+    volatile s32 sp54;
+    volatile s32 sp58;
     u32 sp5C;
     u32 sp60;
     u32 sp64;
     s32 sp68;
-    s32 sp6C;
-    s32 sp70;
+    volatile s32 sp6C;
+    volatile s32 sp70;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_5;
@@ -74,10 +64,6 @@ void sub_080C1C58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 temp_r4;
     u32 temp_r6;
     u32 temp_r7;
-    s64 temp_ret;
-    s64 temp_ret_2;
-    s64 temp_ret_3;
-    s64 temp_ret_4;
     u32 var_r0_2;
     u32 var_r5;
     u32 var_r6;
@@ -92,37 +78,36 @@ void sub_080C1C58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u64 p3;
     u64 p4;
     u64 s;
-    u32 *base;
-    u32 *res;
 
-    base = &sp0;
-    res = &sp28;
-    sp3C = arg0;
-    sp40 = arg1;
-    sp44 = arg2;
-    sp48 = arg3;
-    sub_080C18AC(&sp3C, base);
-    sub_080C18AC(&sp44, &sp14);
+    sub_080C18AC((void *)&a0, packedA);
+    sub_080C18AC((void *)&b0, packedB);
+    pa = (u32 *)packedA;
+    pr = (u32 *)result;
     var_r0 = 0;
-    if (sp0 <= 1U) {
+    if (pa[0] <= 1U) {
         var_r0 = 1;
     }
-    if (var_r0 == 0) {
+    if (var_r0 != 0) {
+block_25:
+        temp_r0_5 = ((u32 *)packedB)[1] ^ pa[1];
+        pa[1] = (u32) ((0 - temp_r0_5) | temp_r0_5) >> 0x1F;
+        var_r0_4 = pa;
+    } else {
         var_r2 = 0;
-        if (sp14 <= 1U) {
+        if (((u32 *)packedB)[0] <= 1U) {
             var_r2 = 1;
         }
         if (var_r2 != 0) {
-            var_r0_2 = sp4;
+            var_r0_2 = pa[1];
             goto block_30;
         }
         var_r2_2 = 0;
-        if (sp0 == 4) {
+        if (pa[0] == 4) {
             var_r2_2 = 1;
         }
         if (var_r2_2 != 0) {
             var_r1 = 0;
-            if (sp14 == 2) {
+            if (((u32 *)packedB)[0] == 2) {
                 var_r1 = 1;
             }
             if (var_r1 == 0) {
@@ -131,97 +116,105 @@ void sub_080C1C58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             goto block_20;
         }
         var_r2_3 = 0;
-        if (sp14 == 4) {
+        if (((u32 *)packedB)[0] == 4) {
             var_r2_3 = 1;
         }
         if (var_r2_3 != 0) {
             var_r0_3 = 0;
-            if (sp0 == 2) {
+            if (pa[0] == 2) {
                 var_r0_3 = 1;
             }
             if (var_r0_3 != 0) {
 block_20:
                 var_r0_4 = (u32 *)0x02021E50;
             } else {
-                var_r0_2 = M2C_FIELD(&sp0, u32 *, 4);
+                var_r0_2 = pa[1];
                 goto block_30;
             }
         } else {
             var_r2_4 = 0;
-            if (sp0 == 2) {
+            if (pa[0] == 2) {
                 var_r2_4 = 1;
             }
             if (var_r2_4 != 0) {
                 goto block_25;
             }
             var_r1_2 = 0;
-            if (sp14 == 2) {
+            if (((u32 *)packedB)[0] == 2) {
                 var_r1_2 = 1;
             }
             if (var_r1_2 != 0) {
-                var_r0_2 = M2C_FIELD(&sp0, u32 *, 4);
+                var_r0_2 = pa[1];
 block_30:
-                temp_r0 = var_r0_2 ^ sp18;
-                sp18 = (u32) ((0 - temp_r0) | temp_r0) >> 0x1F;
-                var_r0_4 = &sp14;
+                temp_r0 = var_r0_2 ^ ((u32 *)packedB)[1];
+                ((u32 *)packedB)[1] = (u32) ((0 - temp_r0) | temp_r0) >> 0x1F;
+                var_r0_4 = (u32 *)packedB;
             } else {
-                temp_r0_2 = M2C_FIELD(&sp0, s32 *, 0xC);
-                sp4C = M2C_FIELD(&sp0, s32 *, 0x10);
+                temp_r0_2 = ((s32 *)pa)[3];
+                sp4C = ((s32 *)pa)[4];
                 sp50 = 0;
-                sp54 = sp24;
+                sp54 = ((s32 *)packedB)[4];
                 sp58 = 0;
-                p1 = sub_080C37B4(sp20, 0, temp_r0_2, 0);
-                p2 = sub_080C37B4(sp54, sp58, temp_r0_2, 0);
-                p3 = sub_080C37B4(sp20, 0, sp4C, sp50);
+                p1 = sub_080C37B4(((u32 *)packedB)[3], 0, (u32)temp_r0_2, 0);
+                sp5C = (u32) p1;
+                p2 = sub_080C37B4(sp54, sp58, (u32)temp_r0_2, 0);
+                p3 = sub_080C37B4(((u32 *)packedB)[3], 0, sp4C, sp50);
                 p4 = sub_080C37B4(sp54, sp58, sp4C, sp50);
+                sp64 = (u32) p4;
+                sp68 = (u32) (p4 >> 32);
                 s = p2 + p3;
                 sp70 = (s < p2) ? 1 : 0;
                 sp6C = 0;
-                var_r6 = (u32) p1;
+                var_r6 = sp5C;
                 sp60 = (u32) (p1 >> 32);
                 var_r7 = (u32) s + sp60;
-                if (var_r7 < sp60) {
+                if ((sp60 > var_r7) || ((sp60 == var_r7) && (sp5C > var_r6))) {
                     sp6C = 1;
                 }
                 {
-                    u64 hi = ((u64) (u32) (s >> 32)) + p4 + (((u64) (u32) sp70) << 32) + (u32) sp6C;
+                    u64 hi = ((u64) (u32) (s >> 32)) + (((u64) sp68 << 32) | sp64) + (((u64) (u32) sp70) << 32) + (u32) sp6C;
                     var_r4 = (u32) hi;
                     var_r5 = (u32) (hi >> 32);
                 }
-                temp_r2_2 = M2C_FIELD(&sp0, s32 *, 8) + sp1C;
-                sp30 = temp_r2_2;
-                temp_r1_3 = M2C_FIELD(&sp0, u32 *, 4) ^ sp18;
-                sp2C = (u32) ((0 - temp_r1_3) | temp_r1_3) >> 0x1F;
+                temp_r2_2 = ((s32 *)pa)[2] + ((s32 *)packedB)[2];
+                ((u32 *)result)[2] = temp_r2_2;
+                temp_r1_3 = pa[1] ^ ((u32 *)packedB)[1];
+                ((u32 *)result)[1] = (u32) ((0 - temp_r1_3) | temp_r1_3) >> 0x1F;
                 temp_r2_3 = temp_r2_2 + 4;
-                sp30 = temp_r2_3;
+                ((u32 *)result)[2] = temp_r2_3;
                 if (var_r5 > 0x1FFFFFFFU) {
                     var_r12 = temp_r2_3;
-                    do {
+                    loop_goto_1:
+                    {
                         var_r12 += 1;
                         if (1 & var_r4) {
                             temp_r0_3 = (var_r7 << 0x1F) | (var_r6 >> 1);
                             var_r7 = 0x80000000 | (var_r7 >> 1);
                             var_r6 = temp_r0_3;
                         }
-                        temp_r0_4 = (var_r5 << 0x1F) | (var_r4 >> 1);
+                        sp5C = (var_r5 << 0x1F); temp_r0_4 = sp5C | (var_r4 >> 1);
                         var_r5 = var_r5 >> 1;
                         var_r4 = temp_r0_4;
-                    } while (var_r5 > 0x1FFFFFFFU);
-                    sp30 = var_r12;
+                    }
+                    if (var_r5 > 0x1FFFFFFFU)
+                    {
+                        goto loop_goto_1;
+                    }
+                    ((u32 *)result)[2] = var_r12;
                 }
                 if (var_r5 <= 0x0FFFFFFFU) {
-                    var_r12_2 = sp30;
+                    var_r12_2 = ((u32 *)result)[2];
                     do {
                         var_r12_2 -= 1;
                         var_r5 = (var_r4 >> 0x1F) | (var_r5 * 2);
                         var_r4 *= 2;
-                        if (0x80000000 & var_r7) {
+                        do { if (0x80000000 & var_r7) {
                             var_r4 |= 1;
-                        }
+                        } } while (0);
                         var_r7 = (var_r6 >> 0x1F) | (var_r7 * 2);
                         var_r6 *= 2;
                     } while (var_r5 <= 0x0FFFFFFFU);
-                    sp30 = var_r12_2;
+                    pr[2] = var_r12_2;
                 }
                 if ((var_r4 == 0x80) && (0 == 0) && ((var_r4 & 0x100) || ((var_r7 | var_r6) != 0))) {
                     old2 = var_r4;
@@ -230,17 +223,12 @@ block_30:
                         var_r5++;
                     }
                 }
-                sp34 = (s32) var_r4;
-                sp38 = var_r5;
-                sp28 = 3;
-                var_r0_4 = &sp28;
+                pr[3] = (s32) var_r4;
+                pr[4] = var_r5;
+                pr[0] = 3;
+                var_r0_4 = pr;
             }
         }
-    } else {
-block_25:
-        temp_r0_5 = sp4 ^ sp18;
-        sp4 = (u32) ((0 - temp_r0_5) | temp_r0_5) >> 0x1F;
-        var_r0_4 = &sp0;
     }
-    _080C1764(var_r0_4);
+    sub_080C1764(var_r0_4);
 }

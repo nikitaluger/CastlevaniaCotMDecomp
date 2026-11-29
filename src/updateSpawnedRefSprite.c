@@ -17,7 +17,7 @@ struct ActorSub {
 
 /* Per-frame actor update: free the sub-object's auxiliary objects when flagged,
  * update its animation, then run the sub-object's update handler. */
-void sub_080592F0(struct Actor *actor) {
+void updateSpawnedRefSprite(struct Actor *actor) {
     struct ActorSub *sub = (struct ActorSub *)actor->sub;
     if (sub->attachedA != 0) {
         unlinkAndFreeObject((void *)sub->attachedA);
