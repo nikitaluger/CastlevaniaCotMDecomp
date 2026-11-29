@@ -80,8 +80,9 @@ TAIL:
     *(u16 *)(bodyData + 0xC) = 0;
     *(u16 *)(*(u8 **)(bodyData + 4) + 4) = *(u16 *)(body + 0xA);
     {
+        u8 *p6 = *(u8 * volatile *)(bodyData + 4) + 6;
         u32 mask = 0xFFFF0000;
-        *(u16 *)(*(u8 * volatile *)(bodyData + 4) + 6) = *(u16 *)(body + 0xE) - 0xF;
+        *(u16 *)p6 = *(u16 *)(body + 0xE) - 0xF;
         layerTable = gCameraState;
         activeLayerOffset = 0x18A8;
         activeLayer = gMainWorkspace + activeLayerOffset;

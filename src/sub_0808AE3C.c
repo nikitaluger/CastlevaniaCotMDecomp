@@ -1,6 +1,6 @@
 extern void stepDelayTimer(void *timer, void *gfx);
 extern void sub_08005E80(s32 resourceId);
-extern void sub_08007E24(s32 flag);
+extern void setGameStatusBit(s32 flag);
 extern void sub_0806D588(void *gfx, void *state);
 extern void sub_080C31E4(void *scriptData, void *scriptIndex, s32 handler);
 extern s32 divInt32(s32 dividend, u8 divisor);
@@ -31,7 +31,7 @@ void sub_0808AE3C(u8 *actor) {
         *phase = 0x10;
         sub_08005E80(0x1C0);
         gMainWorkspace.globalEffect = 0x80;
-        sub_08007E24(0x34);
+        setGameStatusBit(0x34);
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
         {
             s32 *handler = (s32 *)0x08671BB0;

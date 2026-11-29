@@ -1,4 +1,4 @@
-extern void sub_08007E24(u16);
+extern void setGameStatusBit(u16);
 extern void sub_08005E80(s32);
 extern void sub_080C31E4(void *, void *, s32);
 
@@ -16,7 +16,7 @@ void sub_080901D4(void *arg0) {
     triggerFlag = work;
     triggerFlag += 0x20;
     if (*triggerFlag & 2) {
-        sub_08007E24(*(u16 *)(*(u8 **)(work + 0x1C) + 2));
+        setGameStatusBit(*(u16 *)(*(u8 **)(work + 0x1C) + 2));
         *(u16 *)(work + 0x14) = 0;
         gMainWorkspace.v |= 0x4D7E0000;
         *(u16 *)(work + 0x18) = *(u16 *)*(u8 **)(work + 0x1C);

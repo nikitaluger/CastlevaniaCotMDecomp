@@ -1,6 +1,6 @@
 extern void setAnimationFrame(u32, u32, s32, s32);
 extern s32 isGameStatusFlagSet(s32);
-extern void sub_08007E24(s32);
+extern void setGameStatusBit(s32);
 extern void sub_080C31E8(u8 *, u8 *, s32, u32);
 extern void sub_080C31E0(u8 *, u32);
 extern void setObjectAnimationFrame(u32, u32, s32, s32);
@@ -34,7 +34,7 @@ void sub_08096BF8(u8 *arg0) {
         if (val == 1) {
             *(s16 *)(a3C + 0x14) = f;
             if (isGameStatusFlagSet(0x32) == 0) {
-                sub_08007E24(0x32);
+                setGameStatusBit(0x32);
                 z = 0;
                 *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = z;
                 gBD0 = (u32 *)0x08671BD0;

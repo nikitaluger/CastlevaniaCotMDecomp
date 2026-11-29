@@ -1,5 +1,5 @@
 extern s32 isGameStatusFlagSet(s32);
-extern void sub_08007E24(s32);
+extern void setGameStatusBit(s32);
 extern void sub_0805F0C8(u16);
 extern void sub_0805F104(u16, s32);
 extern void sub_080C31E0(void *, s32);
@@ -21,7 +21,7 @@ void sub_0805EB30(u8 *arg0)
     *(u8 *)(*(u8 **)(body + 0x28) + 1) = zero;
     if (isGameStatusFlagSet(0xB1) == 0) {
         sub_0805F104(D_080D00BC[*(u16 *)(entry + 8)], 0x821D);
-        sub_08007E24(0xB1);
+        setGameStatusBit(0xB1);
     } else {
         sub_0805F0C8(D_080D00BC[*(u16 *)(entry + 8)]);
     }

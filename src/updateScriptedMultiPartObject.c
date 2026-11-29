@@ -5,7 +5,7 @@
 void sub_08097F88(s32, void *, void *, void *); /* configure one render part */
 void uploadPendingSpriteGraphic(void *, void *);
 void updateActorWorldPosition(void *);
-s32 sub_08007E24(s32); /* queue a sound effect */
+s32 setGameStatusBit(s32); /* queue a sound effect */
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
@@ -39,7 +39,7 @@ void updateScriptedMultiPartObject(u8 *entity) {
         u8 stateId;
         s32 stepOffset;
         updateActorWorldPosition(entity);
-        sub_08007E24(0xB5);
+        setGameStatusBit(0xB5);
         *(u8 *)(*(u8 **)((u8 *)work + 0x28) + 1) = zero;
         *(u8 *)(*(u8 **)((u8 *)work + 0x48) + 1) = zero;
         {

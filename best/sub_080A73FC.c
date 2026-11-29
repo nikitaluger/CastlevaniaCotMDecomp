@@ -13,6 +13,7 @@ void sub_080A73FC(void *arg0) {
     s32 acc;
     s32 *accPtr;
     s32 slot;
+    s32 delta;
 
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 8)
         *(u8 *)(work + 0xEE) = 1;
@@ -20,12 +21,16 @@ void sub_080A73FC(void *arg0) {
         *(u8 *)(work + 0xEE) = 0;
 
     angle = *(s32 *)(entity + 0xC0) - 0x4800;
+    acc = *(s32 *)(entity + 0xFC);
     accPtr = (s32 *)(entity + 0xFC);
-    acc = *accPtr;
     if (acc > 0)
-        *accPtr = acc - 0x10000;
+        delta = -0x10000;
     else if (acc < 0)
-        *accPtr = acc + 0x10000;
+        delta = 0x10000;
+    else
+        goto skip_store;
+    *accPtr = acc + delta;
+skip_store:
 
     slot = ((s16 *)accPtr)[1];
     trig = (TrigFn *)&gTrigFuncTable[0];

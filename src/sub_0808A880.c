@@ -1,6 +1,6 @@
 extern void stepDelayTimer(void *, void *);
 extern void sub_08005E80(s32);
-extern void sub_08007E24(s32);
+extern void setGameStatusBit(s32);
 extern void sub_0806D588(void *, void *);
 extern void sub_080C31E0(void *, s32);
 struct SFF0 { u8 _0[0x1C]; u32 f1C; u8 _20[0x14B8]; u16 f14D8; u16 f14DA; u8 _14DC[0x278]; s32 f1754; };
@@ -22,7 +22,7 @@ void sub_0808A880(void *arg0) {
     s32 remaining = *(s32 *)(motion + 0x10) - 1;
     *(s32 *)(motion + 0x10) = remaining;
     if (remaining == 0) {
-        sub_08007E24(0x31);
+        setGameStatusBit(0x31);
         base = &gMainWorkspace;
         if (base->f1754 <= 4) base->f1754 = 5;
         base->f1C = 0x20;

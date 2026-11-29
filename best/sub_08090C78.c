@@ -6,7 +6,7 @@ extern u8 gCameraState[];
 extern s32 isOutsideCameraBounds(s32, s32);
 extern s32 hitTestEntities(void *);
 extern void sub_0800479C(void *, s32, s32, u16);
-extern void sub_08007E24(u16);
+extern void setGameStatusBit(u16);
 extern void playSound(s32);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
@@ -51,7 +51,7 @@ void sub_08090C78(u8 *arg0)
         zero = 0;
         *w = (t | 4) | zero;
         sub_0800479C(gTilemapPages + (((u32) (*(pb + 0x18A8))) << 6), (*((s32 *) (p + 8))) >> 21, (*((s32 *) (p + 0xC))) >> 21, *((u16 *) ((*((u8 **) (p + 0x14))) + 2)));
-        sub_08007E24(*((u16 *) ((*((u8 **) (p + 0x14))) + 4)));
+        setGameStatusBit(*((u16 *) ((*((u8 **) (p + 0x14))) + 4)));
         e = (u32 *) ((base + 0xB0) + (((u32) ((*((u16 *) (*((u8 **) (p + 0x14))))) >> 5)) << 2));
         *e |= (u32) (v << ((*((u16 *) (*((u8 **) (p + 0x14))))) & 0x1F));
         playSound(0x70);

@@ -9,7 +9,7 @@ void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
 void sub_080C31E4(void *, void *, u32);
 void sub_08097F88(s32, void *, void *, void *);
-void sub_08007E24(s32);
+void setGameStatusBit(s32);
 void sub_08098338(s32, void *);
 
 extern u32 gMainObjTimerCallbacks;
@@ -43,7 +43,7 @@ extern u32 gEntityScriptHandlers;
         u8 scriptByte;
         s32 scriptOffset;
         updateActorWorldPosition(obj);
-        sub_08007E24(0xBB);
+        setGameStatusBit(0xBB);
         *(u8 *)((u8 *)*(u32 **)((u8 *)state + 0x28) + 1) = zero;
         *(u8 *)((u8 *)*(u32 **)((u8 *)stateField48 + 4) + 1) = zero;
         {

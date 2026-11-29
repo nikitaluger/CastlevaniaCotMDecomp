@@ -6,10 +6,10 @@ struct GameState
   u16 mode;
 };
 extern struct GameState gGameStatus;
-extern u8 D_08100A7E[];
+extern u8 gVariantOutcomeTable[];
 
 // Script step: clear a sprite flag and a work byte, spawn the effect whose
-// graphics id is looked up from D_08100A7E by game mode and animation variant,
+// graphics id is looked up from gVariantOutcomeTable by game mode and animation variant,
 // then dispatch the entity's next script state.
 void sub_08095C68(u8 *entity)
 {
@@ -29,22 +29,22 @@ void sub_08095C68(u8 *entity)
   {
     case 1:
       tableOffset = 0;
-      effectTable = D_08100A7E;
+      effectTable = gVariantOutcomeTable;
       break;
 
     case 2:
       tableOffset = 1;
-      effectTable = D_08100A7E;
+      effectTable = gVariantOutcomeTable;
       break;
 
     case 0x200:
       tableOffset = 2;
-      effectTable = D_08100A7E;
+      effectTable = gVariantOutcomeTable;
       break;
 
     default:
       tableOffset = 3;
-      effectTable = D_08100A7E;
+      effectTable = gVariantOutcomeTable;
       break;
 
   }

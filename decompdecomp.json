@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795916548.564147,
- "revision": 74867,
+ "saved_at": 1795916867.3828578,
+ "revision": 74877,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -1747,39 +1747,6 @@
     "-O1",
     "-fno-strength-reduce"
    ]
-  },
-  "613192:134830920": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_08095B48",
-   "vram": 134830920
-  },
-  "396404:134614132": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "decode2bppTiles",
-   "vram": 134614132
-  },
-  "364152:134581880": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_08058E78",
-   "vram": 134581880
   }
  },
  "instructions": "",
@@ -2186,12 +2153,10 @@
   "sub_0809E860",
   "sub_08078C6C",
   "sub_08052370",
-  "sub_08058E78",
   "sub_080904AC",
   "sub_08018D18",
   "sub_0801BE64",
   "sub_080C1C58",
-  "sub_0800A164",
   "sub_0801B120",
   "sub_0801797C",
   "sub_0803C874",
@@ -2216,8 +2181,7 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -3492,8 +3456,8 @@
   },
   "sub_0800A164": {
    "vram": 134259044,
-   "best_score": 440,
-   "best_by": "opencode-hy4-flash-free-106"
+   "matched_by": "opencode-hy4-flash-free-106",
+   "readable": false
   },
   "sub_0800A358": {
    "vram": 134259544,
@@ -6687,8 +6651,8 @@
   },
   "sub_08025C24": {
    "vram": 134372388,
-   "best_score": 19080,
-   "best_by": "permuter-8589939179"
+   "best_score": 17310,
+   "best_by": "opencode-hy4-flash-free-65"
   },
   "sub_08025F38": {
    "vram": 134373176,
@@ -7897,8 +7861,8 @@
   },
   "sub_0803157C": {
    "vram": 134419836,
-   "best_score": 1715,
-   "best_by": "permuter-8589939200"
+   "best_score": 1565,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "sub_080316BC": {
    "vram": 134420156,
@@ -8768,7 +8732,7 @@
   "scriptCmdSpawnKind8Effect": {
    "vram": 134450316,
    "matched_by": "opencode-hy4-flash-free-97",
-   "readable": false
+   "readable": true
   },
   "updateAttachedEffect": {
    "vram": 134450724,
@@ -11957,8 +11921,8 @@
   },
   "sub_080545D0": {
    "vram": 134563280,
-   "best_score": 1240,
-   "best_by": "permuter-8589939302"
+   "best_score": 890,
+   "best_by": "opencode-iceman-contributor-free-10"
   },
   "sub_0805469C": {
    "vram": 134563484,
@@ -17602,8 +17566,8 @@
   },
   "sub_0808ED04": {
    "vram": 134802692,
-   "best_score": 20,
-   "best_by": "opencode-hy4-flash-free-65"
+   "matched_by": "opencode-hy4-flash-free-64",
+   "readable": false
   },
   "sub_0808EE8C": {
    "vram": 134803084,
@@ -18445,10 +18409,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08095B48": {
+  "onVariantDefeat": {
    "vram": 134830920,
    "matched_by": "opencode-hy4-flash-free-11",
-   "readable": false
+   "readable": true
   },
   "sub_08095C68": {
    "vram": 134831208,
@@ -20882,8 +20846,8 @@
   },
   "sub_080A73FC": {
    "vram": 134902780,
-   "best_score": 415,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 30,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "sub_080A74C8": {
    "vram": 134902984,
@@ -24387,8 +24351,8 @@
   },
   "sub_080C1764": {
    "vram": 135010148,
-   "best_score": 14065,
-   "best_by": "opencode-nemotron-3-ultra-550b-a5-2"
+   "best_score": 13845,
+   "best_by": "opencode-hy4-flash-free-64"
   },
   "sub_080C18AC": {
    "vram": 135010476,
@@ -24409,6 +24373,11 @@
    "vram": 135011360,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_080C1C58": {
+   "vram": 135011416,
+   "best_score": 25836,
+   "best_by": "opencode-hy4-flash-free-107"
   },
   "sub_080C2088": {
    "vram": 135012488,
@@ -26013,7 +25982,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08007E24",
+   "name": "setGameStatusBit",
    "vram": 134250020,
    "size": 44,
    "status": "asm"
@@ -45195,7 +45164,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08095B48",
+   "name": "onVariantDefeat",
    "vram": 134830920,
    "size": 288,
    "status": "open"
@@ -47016,7 +46985,7 @@
    "name": "sub_080A0274",
    "vram": 134873716,
    "size": 20,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080A0288",
@@ -53681,6 +53650,12 @@
    "kind": "func"
   },
   {
+   "name": "setGameStatusBit",
+   "address": 134250020,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "isGameStatusFlagSet",
    "address": 134250152,
    "size": 40,
@@ -56897,6 +56872,12 @@
    "kind": "func"
   },
   {
+   "name": "onVariantDefeat",
+   "address": 134830920,
+   "size": 288,
+   "kind": "func"
+  },
+  {
    "name": "dispatchSavedSpriteHandler",
    "address": 134831332,
    "size": 30,
@@ -58595,6 +58576,12 @@
    "kind": "data"
   },
   {
+   "name": "gVariantOutcomeTable",
+   "address": 135268990,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gJitteredParticleOffsetsB",
    "address": 135269156,
    "size": 0,
@@ -59497,7 +59484,7 @@
   },
   {
    "address": 33693328,
-   "type": "u8[]",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -59657,7 +59644,7 @@
   },
   {
    "address": 135049912,
-   "type": "struct KindTable[]",
+   "type": "struct CC_KindTable[]",
    "source": "match"
   },
   {
@@ -59833,6 +59820,11 @@
   {
    "address": 135065724,
    "type": "struct PoseResultEntry[]",
+   "source": "match"
+  },
+  {
+   "address": 135065788,
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -60218,6 +60210,11 @@
   {
    "address": 135268972,
    "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 135268990,
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -61888,7 +61885,7 @@
    "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer in pure C \u2014 releasing. This is a terminal agbcc register-allocation wall: all 51 target instructions are structurally byte-exact at score 540; the entire residual is a deterministic callee-saved binding rotation (target args\u2192r6/r7, count\u2192r4, i\u2192r5, p\u2192r3, zero\u2192ip via `mov ip,r0`; agb"
   },
   {
-   "name": "sub_08007E24",
+   "name": "setGameStatusBit",
    "vram": 134250020,
    "not_c": {
     "opencode-hy4-flash-free-1": {
@@ -66086,6 +66083,28 @@
     }
    },
    "asm_code": "7 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free, opencode-iceman-contributor-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: \"Attempted multiple compile_and_diff runs with best-known forms (no-null-check form scoring 200 historically, and null-check form), but every compile returned `COMPILE ERROR (context v3): func.c:1: syntax error before ''` with no source-location detail, blocking evaluation in this session. Prior not"
+  },
+  {
+   "name": "sub_080A0274",
+   "vram": 134873716,
+   "not_c": {
+    "opencode-beam-free-9": {
+     "model": "opencode-beam-free",
+     "why": "Frameless Thumb leaf ABI wall. Semantics: if arg0 && arg0[0x6C] return 1 else 0. Bare bx lr, agbcc emits push/pop.",
+     "t": 1795781026.8825123
+    },
+    "opencode-free-3": {
+     "model": "opencode-free",
+     "why": "Frameless-leaf compiler wall. Target 12 bytes ending `bx lr`: `cmp r0,#0; beq; adds r0,#0x6C; ldrb r0,[r0]; cmp #0; beq; movs #1; b; movs #0; bx lr` = `return arg0 && *(u8*)(arg0+0x6C) ? 1 : 0;`. agbcc emits `push {lr}`/`pop {pc}` instead of bare `bx lr`; invariant across all flag profiles (accepted knowledge); saved best 215. Body matches except prologue/epilogue. Inherited candidate = saved best (use get_candidate to recover).",
+     "t": 1795912506.4037948
+    },
+    "opencode-deepseek-v4.1-flash-free-4": {
+     "model": "opencode-deepseek-v4.1-flash-free",
+     "why": "Same agbcc branch-triggered frame wall. `s32 sub_080A0274(u8 *arg0){ if (arg0 && arg0[0x6C]) return 1; return 0; }` reproduces all 10 target insns byte-exactly (cmp/beq/ldrb/cmp/beq/movs/b/movs); only push {lr} / pop {r1} / bx r1 vs bare bx lr and the resulting branch offsets remain. 24 prior compiles at this exact diff. Not necessarily hand-written asm \u2014 likely C from a compiler that does not frame branchy leaves.",
+     "t": 1795916233.302372
+    }
+   },
+   "asm_code": "3 agents (opencode-beam-free, opencode-deepseek-v4.1-flash-free, opencode-free) found no C makes it: Same agbcc branch-triggered frame wall. `s32 sub_080A0274(u8 *arg0){ if (arg0 && arg0[0x6C]) return 1; return 0; }` reproduces all 10 target insns byte-exactly (cmp/beq/ldrb/cmp/beq/movs/b/movs); only push {lr} / pop {r1} / bx r1 vs bare bx lr and the resulting branch offsets remain. 24 prior compiles at this exact diff. Not necessarily hand-written asm \u2014 likely C from a compiler that does not frame branchy leaves."
   },
   {
    "name": "sub_080A1654",

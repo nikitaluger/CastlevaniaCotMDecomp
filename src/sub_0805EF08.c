@@ -7,7 +7,7 @@ struct Entity {
     struct Controller *controller;
 };
 
-extern void sub_08007E24(u16);
+extern void setGameStatusBit(u16);
 extern void sub_08062394(s32, s32);
 extern void sub_08005E80(s32);
 extern void sub_080C31E0(void *, void *);
@@ -27,7 +27,7 @@ void sub_0805EF08(struct Entity *entity)
     state = (u8 *)0x02025368;
     ctrl = entity->controller;
     ctrl->flags |= 4;
-    sub_08007E24(ctrl->info->flagId);
+    setGameStatusBit(ctrl->info->flagId);
 
     counter = state + 0x38F;
     origCount = *counter;

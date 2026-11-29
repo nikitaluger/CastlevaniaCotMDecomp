@@ -29,7 +29,7 @@ void sub_080545D0(u8 *actor) {
     do { if (absYFromFocus(*(s32 *)(work + 0xc)) > 0x00600000) {
         s32 r2 = -0x100;
         Callback **slot;
-        if (motion[0] < 0) r2 += 0x100;
+        if (motion[0] < 0) r2 = 0x100;
         temp2 = actor + 0x19;
         motion[1] = r2;
         *(u8 *)(temp2 + (*(s16 *)(actor + 0x22)) * 2) = 0;

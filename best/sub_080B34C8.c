@@ -2,7 +2,7 @@ void sub_080B4D58(void *, void *);
 void sub_08097F88(s32, void *, void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
 void updateActorWorldPosition(void *);
-s32 sub_08007E24(s32);
+s32 setGameStatusBit(s32);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
@@ -50,7 +50,7 @@ void sub_080B34C8(u8 *entity) {
         u32 *timerCallback;
         u8 *stepStream;
         updateActorWorldPosition(entity);
-        sub_08007E24(0xBA);
+        setGameStatusBit(0xBA);
         *(u8 *)(*(u8 **)((u8 *)work + 0x28) + 1) = 0;
         *(u8 *)(*(u8 **)stateField48 + 1) = 0;
         {

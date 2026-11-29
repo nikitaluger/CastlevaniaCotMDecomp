@@ -1,5 +1,5 @@
 extern void playSound(u16);
-extern void sub_08007E24(s32);
+extern void setGameStatusBit(s32);
 extern void sub_080C31E0(void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
@@ -26,7 +26,7 @@ void sub_08088C40(void *arg0) {
     }
     if (*(s32 *)(mover + 4) < (s32)0xFFF00000) {
         gMainWorkspace.state1C = 2;
-        sub_08007E24(0xBD);
+        setGameStatusBit(0xBD);
         gMainWorkspace.off14D8 = 0xFFF4;
         gMainWorkspace.timer14DA = 0xA;
         sub_080C31E0(self, *(void **)(self + 0x24));

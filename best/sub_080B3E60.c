@@ -1,4 +1,4 @@
-void setObjectAnimation(s32, void *, s32, s32);
+void setObjectAnimation(s32,  void *);
 s32 advanceAnimTrack(s32, void *);
 void executeMoveCommand(void *, s32, s32);
 void playSound(u32);
@@ -25,7 +25,7 @@ void sub_080B3E60(u8 *arg0)
     s32 x;
     s16 slot;
 
-    setObjectAnimation(sprite, animator, 0x2d, 0);
+    setObjectAnimation(sprite,  animator);
     advanceAnimTrack(sprite, animator);
     executeMoveCommand(work, 0x4000, 0);
     if (0x201 & *(u16 *)(work + 2))

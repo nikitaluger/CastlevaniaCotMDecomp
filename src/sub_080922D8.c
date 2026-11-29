@@ -1,4 +1,4 @@
-s32 sub_08007E24(u16);
+s32 setGameStatusBit(u16);
 s32 sub_080C31E4(void *, void *, s32);
 
 /* Advance an actor's animation-driven state: bump a work value on the
@@ -18,7 +18,7 @@ void sub_080922D8(void *arg0)
         *(s32 *)((u8 *)work + 0x10) = *(s32 *)((u8 *)work + 0x10) + 0x20000;
     }
     if (2 & *(u8 *)((u8 *)anim + 0)) {
-        sub_08007E24(**(u16 **)((u8 *)work + 0x20));
+        setGameStatusBit(**(u16 **)((u8 *)work + 0x20));
         *(s8 *)((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2) + 0x19) = 0;
         {
             s32 *commandIdPtr = (s32 *)0x08671BB0;

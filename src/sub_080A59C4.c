@@ -1,5 +1,5 @@
 extern s32 scaleByRandom(s32 a);
-extern void sub_08007E24(s32 a);
+extern void setGameStatusBit(s32 a);
 extern void initCrossfadeGfxState(void);
 extern void sub_080AAB74(u8 a);
 extern void sub_080C31E4(void *a, void *b, void *c);
@@ -31,7 +31,7 @@ void sub_080A59C4(void *arg0) {
         *(u8 *)state = (*(vu8 *)state + 1) & 1; }
       if (*(u8 *)(self + 0x4C) != 0 && *(u8 *)flagBPtr != 0) {
         u8 *world;
-        sub_08007E24(0xB7);
+        setGameStatusBit(0xB7);
         world = gMainWorkspace;
         { s32 zero = 0;
           *(u16 *)(world + 0x3C) = 2;

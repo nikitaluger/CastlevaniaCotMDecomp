@@ -4,7 +4,7 @@
 extern void sub_08097F88(s32, void *, void *, void *); /* update one render part */
 extern void uploadPendingSpriteGraphic(void *, void *);              /* upload part graphics */
 extern void updateActorWorldPosition(void *);                      /* final actor position/score update */
-extern void sub_08007E24(s32);                         /* play sound */
+extern void setGameStatusBit(s32);                         /* play sound */
 extern s32 updateObjectDisplayState(void *, void *);   /* apply part display state */
 extern void sub_0809C618(s32, void *, void *);         /* register part collision */
 extern void sub_0809C318(void *, void *, void *, void *, s32); /* collision query */
@@ -51,7 +51,7 @@ void updateCompositeEnemy(u8 *entity)
     u8 stateId;
     u8 *subObjectWork;
     updateActorWorldPosition(entity);
-    sub_08007E24(0xB3);
+    setGameStatusBit(0xB3);
     *((u8 *) ((*((u8 **) (work + 0x28))) + 1)) = zero32;
     *((u8 *) ((*((u8 **) (work + 0x48))) + 1)) = zero32;
     *((u8 *) ((*((u8 **) (parts + 4))) + 1)) = zero32;

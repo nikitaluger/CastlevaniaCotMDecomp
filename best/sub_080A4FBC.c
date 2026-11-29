@@ -5,7 +5,10 @@ void sub_080A4FBC(void *arg0)
 {
     u8 *self = arg0;
     void *work = *(void **)(self + 0x3C);
-    s32 acc, sum, dir;
+    s32 acc;
+    s32 sum;
+    s32 dir;
+s32 __repair_phase_dir;
     u16 *temp;
     u16 val;
 
@@ -31,8 +34,8 @@ void sub_080A4FBC(void *arg0)
     do { setPolarOffset(work, *temp, *(s32 *)(self + 0x6C));
     advanceMotion(work, 0); } while (0);
 
-    dir = *(s16 *)(self + 0x84); } while (0);
-    if (dir < 0) {
+    __repair_phase_dir = *(s16 *)(self + 0x84); } while (0);
+    if (__repair_phase_dir < 0) {
         if ((u32)((0xFFFFBFFF + *temp) << 16) <= 0x9FFE0000) {
             *(u16 *)work |= 1;
             return;

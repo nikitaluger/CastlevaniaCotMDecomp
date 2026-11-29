@@ -18,21 +18,26 @@ void sub_0800A164(void *arg0) {
     *(u8 *)(self + 0x54) = 0xFF;
     value = *(u8 *)(source + 0x635);
     switch (value) {
-    case 0:
-        sub_0800B824(gMenuSoundTable[*(u8 *)(source + 0x636)], 0x9C << 2, 0x600);
+    case 0: {
+        u16 *tbl = gMenuSoundTable;
+        u32 off = 0x636;
+        sub_0800B824(tbl[*(u8 *)(source + off)], 0x9C << 2, off - 0x36);
         *(u8 *)(self + 0x50) = 0;
         break;
+    }
     case 1:
         sub_0800B824(0x81D4, 0x9C << 2, 0x600);
         sub_0800B9A8(*(s8 *)(self + 0x50), 0, source);
         break;
-    case 3:
-        if (*(u8 *)(source + 0x638) != 0)
-            sub_0800B824(0x81D5, 0x9C << 2, 0x600);
+    case 3: {
+        u32 off = 0x638;
+        if (*(u8 *)(source + off) != 0)
+            sub_0800B824(0x81D5, 0x9C << 2, off - 0x38);
         else
-            sub_0800B824(0x81DD, 0x9C << 2, 0x600);
+            sub_0800B824(0x81DD, 0x9C << 2, off - 0x38);
         sub_0800B9A8(*(s8 *)(self + 0x50), 0, source);
         break;
+    }
     case 2:
     case 4:
         sub_0800BDBC(source + 0x600, source, 0x06004A20 + ((gCameraState[0x951] & 0xC) << 12));

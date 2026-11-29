@@ -84,7 +84,7 @@ void sub_0803157C(u8 *self)
   }
   else
   {
-    *((u16 *) state) = 1;
+    *((u16 *) (state + 6)) = 1;
   }
   __repair_phase_slot = (u8 *) ((((u32) (*((s16 *) (self + 0x22)))) * 2) + ((u32) self));
   *((u8 *) (__repair_phase_slot + 0x19)) = 0;

@@ -39,7 +39,7 @@ void sub_08092420(u8 *a)
     u8 *coordTable;
     u8 *coordXPtr;
     u32 coordIdx;
-    u32 xAdj;
+    
     u32 yAdj;
     s32 diffY;
     u8 command;
@@ -85,8 +85,8 @@ void sub_08092420(u8 *a)
         u8 *roomIndex = workspace + offset;
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordXPtr = coordTable + 0x1278;
-        xAdj = *(u32 *)(coordXPtr + coordIdx);
-        *(u32 *)(sprite + 0x14) = *(u32 *)(state + 4) - ((xAdj + 0x8000) & 0xFFFF0000);
+        offset = *(u32 *)(coordXPtr + coordIdx);
+        *(u32 *)(sprite + 0x14) = *(u32 *)(state + 4) - ((offset + 0x8000) & 0xFFFF0000);
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordTable += 0x127C;
         yAdj = *(u32 *)(coordTable + coordIdx);
@@ -117,7 +117,7 @@ void sub_08092420(u8 *a)
     *(u16 *)(state + 0x10) = zero;
     *(u32 *)(state + 0x14) = *(u32 *)(state + 8);
     *(u32 *)(state + 0x18) = *(u32 *)(state + 8);
-    initSpriteGraphics((s32)sprite, (s32)animTrack, (s32)(D_08100630 + (*(u32 *)state) * 12));
+    do { initSpriteGraphics((s32)sprite, (s32)animTrack, (s32)(D_08100630 + (*(u32 *)state) * 12)); } while (0);
     {
         u8 *frameTable = D_0810063C;
         setAnimationFrame((s32)sprite, (s32)animTrack, *(s16 *)(frameTable + (*(u32 *)state) * 4), 0);

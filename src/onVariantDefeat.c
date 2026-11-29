@@ -1,14 +1,14 @@
-extern void sub_08007E24(u16);
+extern void setGameStatusBit(u16);
 extern void playSound(u16);
 extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern u8 gGameStatus[];
-extern u8 D_08100A7E[];
+extern u8 gVariantOutcomeTable[];
 extern u8 gMainObjTimerCallbacks[];
 
 struct VS { u16 flags; u16 pad; u8 *sub; };
 
-void sub_08095B48(u8 *entity) {
+void onVariantDefeat(u8 *entity) {
     u8 *status = gGameStatus;
     struct VS *variantSrc = *(struct VS **)(entity + 0xAC);
     u16 variant;
@@ -19,7 +19,7 @@ void sub_08095B48(u8 *entity) {
     u32 **cbSlot;
 
     variantSrc->flags |= 4;
-    do { { sub_08007E24(*(u16 *)(variantSrc->sub + 8)); } } while (0);
+    do { { setGameStatusBit(*(u16 *)(variantSrc->sub + 8)); } } while (0);
     variant = *(u16 *)(variantSrc->sub + 6) & 0xF;
     switch (variant) {
     case 0: status[0x3C7] = 1; break;
@@ -35,7 +35,7 @@ void sub_08095B48(u8 *entity) {
     }
     { playSound(0x1B4); }
     {
-        u8 *table = D_08100A7E;
+        u8 *table = gVariantOutcomeTable;
         effect = *(u16 *)(table + ((*(u16 *)(variantSrc->sub + 6) & 0xF) << 3));
     }
     if (effect == 0xFFFF) {

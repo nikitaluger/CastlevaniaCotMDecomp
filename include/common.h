@@ -3395,3 +3395,10 @@ struct ScriptedPartTileAttrs {
     u16 tile2; /* 0x0A */
     u16 tile3; /* 0x0C */
 };
+
+/* Special-variant data stored on an entity at +0xAC. */
+struct EntityVariant {
+    u16 flags;  /* bit 2 (0x4): this variant has been resolved */
+    u16 pad;
+    u8 *def;    /* variant definition: +6 = variant index, +8 = status flag id */
+};
