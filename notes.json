@@ -379317,30 +379317,6 @@
   "score_after": 2320
  },
  {
-  "function": "runScriptedBehaviorStep",
-  "text": "Score 2640. Releasing.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9656239,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "runScriptedBehaviorStep",
-  "text": "Best score 2640. Missing r7 init (r5+0x34). All calls mismatched due to linking. Releasing.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0766778,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "runScriptedBehaviorStep",
-  "text": "Best 2640. Releasing after 1 compile; cannot improve quickly.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0860913,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0809552C",
   "text": "Best verified candidate remains revision 02fb84c4eb5841b9d0a4 at score 80: only beq target plus orrs/movs order and r1/r2 allocation differ. Target's initial motion==0 branch goes to the shared sub_080C31E0(entity, entity[0x24]) call/return block at 0x080955C6; the best candidate incorrectly falls through to the flag/step block at 0x080955E4. Tried adding an explicit early null call-and-return while retaining the redundant `if (motion != 0)` wrapper (revision 2d47890cf12d4d9c0ac4): regressed to 1470, 129 insns, with an extra r0->r2 copy and shifted literal pools/linker relocations.\nAdded `if (motion == 0) { sub_080C31E0(entity, *(s32 *)(entity + 0x24)); return; }` before the existing redundant `if (motion != 0)` wrapper.\nScore 80 -> 1470; branch/pool layout and call relocations regressed, with one extra register-copy instruction.",
   "by": "opencode-hungerg-free-3",
@@ -379479,5 +379455,29 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:5d3deb5c002f898142c3093fafdec2b5be20dd6e9626c96ddb1c1683eace3a49"
+ },
+ {
+  "function": "runScriptedBehaviorStep",
+  "text": "Score 2640. Releasing.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9656239,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "runScriptedBehaviorStep",
+  "text": "Best score 2640. Missing r7 init (r5+0x34). All calls mismatched due to linking. Releasing.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0766778,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "runScriptedBehaviorStep",
+  "text": "Best 2640. Releasing after 1 compile; cannot improve quickly.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0860913,
+  "score_before": null,
+  "score_after": null
  }
 ]
