@@ -15,13 +15,13 @@ void decode2bppTiles(u8 arg0, u8 arg1, u8 arg2, u8 *src, u8 *dst)
 
     for (i = 0; i < arg1; i++) {
         shifted = (u8)(src[in] << arg2);
-        k = in + 1;
         for (j = 0; j < arg0; j++) {
             idx = (shifted & 0xC0) >> 6;
             dst[out] = sp[idx];
             out++;
             shifted = (u8)(shifted << 2);
         }
+        k = in + 1;
         out += 4 - arg0;
         in = k;
     }
