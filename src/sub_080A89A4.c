@@ -6,7 +6,7 @@ s32 sub_080A89A4(void *arg0)
   if ((*((u8 *) (((u8 *) arg0) + 0x4C))) == 0)
   {
     u8 *base = gMainWorkspace;
-    volatile unsigned int off;
+    register unsigned int off = 0x174C;
     v = *((s32 *) (base - (-off)));
     if (v <= 0x0087FFFF)
     {
@@ -36,4 +36,3 @@ s32 sub_080A89A4(void *arg0)
     return 1;
   }
 }
-
