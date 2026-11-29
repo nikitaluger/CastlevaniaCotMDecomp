@@ -13,7 +13,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
 /* Handles a menu-style selection for an entity: updates the highlighted entry,
  * confirms it when available (playing feedback sound/effects and advancing the
  * AI script), or clears the selection state when the owning entity is idle. */
-void sub_0800AE0C(u8 *self) {
+/* Handles a menu-style selection for an entity: confirms the highlighted save slot with sound and effects, or clears the selection state when the owning menu is idle. */ void handleMenuSelection(u8 *self) {
     u8 *parent;
     s32 parentState;
     s32 selectionChanged;

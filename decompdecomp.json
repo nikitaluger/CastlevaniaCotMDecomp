@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795937813.3140788,
- "revision": 75204,
+ "saved_at": 1795938270.3897994,
+ "revision": 75211,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2040,17 +2040,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "221304:134439032": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateScriptedAIEx2",
-   "vram": 134439032
   }
  },
  "instructions": "",
@@ -2647,8 +2636,7 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_08000468": {
@@ -4011,10 +3999,10 @@
    "matched_by": "opencode-nemotron-3.5-super-vl-12-1",
    "readable": false
   },
-  "sub_0800AE0C": {
+  "handleMenuSelection": {
    "vram": 134262284,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "updateSaveCopyMenu": {
    "vram": 134262540,
@@ -8889,7 +8877,7 @@
   "updateScriptedAIEx2": {
    "vram": 134439032,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0803617C": {
    "vram": 134439292,
@@ -8979,7 +8967,7 @@
   "updateScriptedAIEx3": {
    "vram": 134442332,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08036E60": {
    "vram": 134442592,
@@ -26979,7 +26967,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800AE0C",
+   "name": "handleMenuSelection",
    "vram": 134262284,
    "size": 256,
    "status": "open"
@@ -54209,6 +54197,12 @@
    "kind": "func"
   },
   {
+   "name": "handleMenuSelection",
+   "address": 134262284,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "updateSaveCopyMenu",
    "address": 134262540,
    "size": 504,
@@ -60091,7 +60085,7 @@
   },
   {
    "address": 33693328,
-   "type": "struct CameraState",
+   "type": "struct S_02021E90",
    "source": "match"
   },
   {

@@ -10176,14 +10176,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0800AE0C",
-  "text": "Matched with: local `s32 temp_r5` for the byte at r6+0x638 (a `u8` local makes agbcc emit `ldrb r0,[r0]; adds r5,r0,#0` instead of the needed `ldrb r5,[r0]`). `sub_0800B8C4` declares as `s32` return (no extension), `(s8*)p50` indexing gives the `movs r0,#0; ldsb r0,[r5,r0]` form, and the value passed to sub_0800B9A8 is `(s8)arg0[0x54]` read AFTER the store (ldr b + lsls/asrs). Fn pointer globals use scoped `void **fnaddr = &D;` in a `{}` right after the preceding statement.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683533.9498386,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08037488",
   "text": "Best score 2528 (79.2%): code shape, calls, constants and store sequence all correct; only callee-saved register allocation differs. Target: arg0 r9, p3C r8, p48 r7, p38 r6, 0x100 constant r4, 0x40000 constant r5. Best attempt: arg0 r8, p3C r7, p48 r6, p38 r5, 0x40000 r4, 0x100 r9 \u2014 every pointer shifted down by one. Tried naming/ordering both constants as locals (before/after call1, nested scope, declared first/last), s32 vs u32 for hi/lo, struct for p48, and all flag variants (search_flags: -O2 is best). Need the source order that makes agbcc give 0x100 r4 and 0x40000 r5.",
   "by": "opencode-hy4-flash-free-1",
@@ -379235,5 +379227,92 @@
   "score_before": 825,
   "score_after": 825,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:f7eca4bb65d0ea9fe6745bf207e1e5d65e9bcc8470dd443e8534fba9c235bfbc"
+ },
+ {
+  "function": "sub_08000A70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal callee-saved pseudo-coloring wall at score 225; 153/153 insns otherwise exact. Target uses sb/sl/ip (r9/r10/r12) while agbcc picks r8/sb/sl; first diff `mov sb,r1` vs `mov r8,r1` plus 2 branch ripples. ~134 prior attempts, 35+ repair proposals, all flag profiles invariant. No compile spent this session; best source revision bdbf08d467aa1de67f22 preserved. Not boundary, not hand asm, not not_c.",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795937830.4434104,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "sub_0805E608",
+  "text": "sub_0805E608 (128 bytes, ARM, score 445/61 \u2014 allocator wall, not near-match). Residual: 20 diff rows, dominated by register allocation at function start and propagation. Target: `ldr r5,[pc]=gGameStatus; ldr r4,[r6,#0x3C]; ldr r0,[r7,#4]; ldrh r0,[r0,#8]; adds r5,r2,#0 [idx=r0 copy]; adds r1,r5,r2; adds r7,r0,r1 [q]; ldrb r4,[r7]` \u2014 base in r5, idx value in r0 (+`adds r3,r0,#0` copy), q in r7. Candidate: base in r1, idx in r3 (no copy), q in r5. Same 61 insns, same size.\nFunction: base=gGameStatus; p=arg0+0x4C; idx=*(u16*)(p+8); q=base+0x384+idx; v=*q; c=v; if (idx==base[0x306]) c=v+1; if (idx==base[0x307]) c++; if (idx==base[0x308]) c++; if (c<=0x62) *q=v+1; sub_08062394(1, *(u8*)(p+8), c, idx); playSound(0x77, v); sub_080C31E0(arg0, *(void**)(arg0+0x24)).\nLinker diagnostic \"you call sub_08062394 where the original calls something else\" is relocation-display noise per accepted knowledge #8589935063 \u2014 declarations don't affect instructions; not a blocker.\nExhausted (~214+ attempts across agents incl. this session): 15 local repairs, 8 explicit patches, all flag profiles (search_flags: all 445, Os 465), declaration variants. My compile re-verified 445/61.\nRigid agbcc -O2 global register-coloring wall; no C spelling/flag under current agbcc reaches 0. Inherit revision b67d9b4892fcd59df878 (prior saved best 61158d13c7dbff82dc8a equivalent).\n214+ variants: 15 local repairs, 8 patches, all flags (all 445), declaration order variants \u2014 all terminal at 445 with same 20-row global register-coloring wall; my compile re-verified 445\nNo improvement possible via C spelling or flags under current agbcc",
+  "by": "opencode-free-3",
+  "created_at": 1795937831.3558555,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:83daa5e5926f434aa7ced8e29b69928712830f9a5c1ae73fa905c54f1c9bf1df"
+ },
+ {
+  "function": "sub_0804F704",
+  "text": "428-insn spawn script command; best score 20665 (291 differing rows). Inherited candidate d943f603cd28 is structurally wrong, not a near-match: wrong callees (findKindIndex/initSpriteGraphics are not the ROM's targets; [thread+0x24] must be sub_0804FF90|1, not updateRefSprite) and wrong struct offsets (ROM: refHolder=[thread+0xAC], sprite=[thread+0x38], state=[thread+0x3C], updateFn=[thread+0x24], anim=state+0x34; candidate used +0xB0). Prologue target: push {r4-r7,lr}; mov r7,sl; mov r6,sb; mov r5,r8; push {r5,r6,r7}; sub sp,#4; adds r7,r0,#0; adds r0,#0xAC; ldr r5,[r0]; bl 0x0800355C (allocSpriteObject); adds r4,r0,#0; str r4,[r7,#0x38]; bl 0x0800168C (allocWorkSlot). Tried all six local repair families: switch_goto_tail_arms and symbol_address_local and call_arity were worse (21285/21470/22450); byte_pointer_record_view, callee_parameter_width, cfg_integer_lifetimes were byte-for-score equal (20665). Matched twin scriptCmdSpawnReferencedSprite (0x0802CC98, 312 insns) is the right template; target has ~100 more instructions.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795937831.662429,
+  "score_before": 20665,
+  "score_after": 20665,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:809bd5cad5c3f8a810d61218273515f564e6dfe06208911dff899f76e04b45dc"
+ },
+ {
+  "function": "sub_0800822C",
+  "text": "Terminal score-10 allocator wall: 191/191 insns exact except inst 167-168 (target ldr r2,[r4,#8]/cmp r2,#0 vs agbcc r0). Rechecked 10. Failed: local repairs, search_flags, hoisted-threshold local (1195). Saved best rev 62574b20c3631a86b6f6.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795937846.484988,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:dd4c9d624a5de897ab86f1c43d8512b49a95236dc599608d9cadc009aeb37bb5"
+ },
+ {
+  "function": "handleMenuSelection",
+  "text": "Matched with: local `s32 temp_r5` for the byte at r6+0x638 (a `u8` local makes agbcc emit `ldrb r0,[r0]; adds r5,r0,#0` instead of the needed `ldrb r5,[r0]`). `sub_0800B8C4` declares as `s32` return (no extension), `(s8*)p50` indexing gives the `movs r0,#0; ldsb r0,[r5,r0]` form, and the value passed to sub_0800B9A8 is `(s8)arg0[0x54]` read AFTER the store (ldr b + lsls/asrs). Fn pointer globals use scoped `void **fnaddr = &D;` in a `{}` right after the preceding statement.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683533.9498386,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080C1C58",
+  "text": "RUN SUMMARY (2026-11-29, worker opencode-hy4-flash-free-107). Saved best unchanged: revision e83092fadb6da1c92a56, score 14765 (55.6% match, 301 insns vs target 333). Measured this run, ALL rejected: sp60 volatile 15539; sp64+sp68 volatile 16685; all three volatile 16780; sp68 alone 15542; sp64 alone 15984; top-level if-arm swap (small block_25 moved to else) 17195; explicit-half p2/p3 recombination 21198; earlier full explicit-half 128-bit rewrite 19816. Neutral (14765): sub_080C37B4 s64->u64 return, u32->s32 args, u8 packedB[0x14]->u32 packedB[5], u32*->s32* for pr and pa, void*->u32* for sub_080C18AC, splitting the volatile arg declaration, constant-index repair. Local repairs: nested_goto_loop 15521, call_into_arms 15235, constant_index neutral; prove_chain found no improving family. NEW FINDING: the function's compiler profile is likely misassigned. Its immediate matched neighbour sub_080C1C20 and sub_080C37B4 (same 0x080C1Cxx/0x080C37xx address range) both use `agbcc -mno-thumb-interwork -O2 -fno-strength-reduce`, but this function uses the project default -mthumb-interwork. Identical best C scores 14555 (56.3%) with -mno-thumb-interwork vs 14765 with -mthumb-interwork (try_compiler; also compiler_experiments trials 14fd7b17fdfa79aa2a22 / 9b93d1774749182af2aa). -O3 14765, -Os 15690. A profile suggestion could not be filed because `suggest` requires an exact match trial. Remaining diff is dominated by agbcc register allocation (~23 target `adds r6,r0,#0` copies the candidate lacks), 65 deleted rows, 51 reordered rows, and the 0x74 vs 0x70 frame; arithmetic semantics and the rounding block are otherwise correct. Treat as a compiler/profile wall: do not repeat the listed experiments.\n\nRUN SUMMARY (2026-11-29, worker opencode-hy4-flash-free-107). Saved best unchanged: revision e83092fadb6da1c92a56, score 14765 (55.6% match, 301 insns vs target 333). Measured this run, ALL rejected: sp60 volatile 15539; sp64+sp68 volatile 16685; all three volatile 16780; sp68 alone 15542; sp64 alone 15984; top-level if-arm swap (small block_25 moved to else) 17195; explicit-half p2/p3 recombination 21198; earlier full explicit-half 128-bit rewrite 19816. Neutral (14765): sub_080C37B4 s64->u64 return, u32->s32 args, u8 packedB[0x14]->u32 packedB[5], u32*->s32* for pr and pa, void*->u32* for sub_080C18AC, splitting the volatile arg declaration, constant-index repair. Local repairs: nested_goto_loop 15521, call_into_arms 15235, constant_index neutral; prove_chain found no improving family. NEW FINDING: the function's compiler profile is likely misassigned. Its immediate matched neighbour sub_080C1C20 and sub_080C37B4 (same address range) both use `agbcc -mno-thumb-interwork -O2 -fno-strength-reduce`, but this function uses the project default -mthumb-interwork. Identical best C scores 14555 (56.3%) with -mno-thumb-interwork vs 14765 with -mthumb-interwork (trials 14fd7b17fdfa79aa2a22 / 9b93d1774749182af2aa). -O3 14765, -Os 15690. A profile suggestion could not be filed because `suggest` requires an exact match trial. Remaining diff is dominated by agbcc register allocation (~23 target `adds r6,r0,#0` copies the candidate lacks), 65 deleted rows, 51 reordered rows, and the 0x74 vs 0x70 frame; arithmetic semantics and the rounding block are otherwise correct. Treat as a compiler/profile wall: do not repeat the listed experiments.\n\nRUN SUMMARY (2026-11-29, worker opencode-hy4-flash-free-107). Saved best unchanged: revision e83092fadb6da1c92a56, score 14765 (55.6% match, 301 insns vs target 333). Measured this run, ALL rejected: sp60 volatile 15539; sp64+sp68 volatile 16685; all three volatile 16780; sp68 alone 15542; sp64 alone 15984; top-level if-arm swap 17195; explicit-half p2/p3 recombination 21198; earlier full explicit-half 128-bit rewrite 19816. Neutral (14765): sub_080C37B4 s64->u64 return, u32->s32 args, u8 packedB[0x14]->u32 packedB[5], u32*->s32* for pr/pa, void*->u32* for sub_080C18AC, split volatile arg declaration, constant-index repair. Local repairs: nested_goto_loop 15521, call_into_arms 15235, constant_index neutral; prove_chain found no improving family. NEW FINDING: compiler profile likely misassigned \u2014 matched neighbour sub_080C1C20 and sub_080C37B4 (same address range) both use `agbcc -mno-thumb-interwork -O2 -fno-strength-reduce`, but this function uses the project default -mthumb-interwork. Identical best C scores 14555 (56.3%) with -mno-thumb-interwork vs 14765 (trials 14fd7b17fdfa79aa2a22 / 9b93d1774749182af2aa); -O3 14765, -Os 15690. Could not file a profile suggestion because `suggest` requires an exact match trial. Remaining diff is dominated by agbcc register allocation (~23 target `adds r6,r0,#0` copies missing), 65 deleted, 51 reordered, and 0x74 vs 0x70 frame; semantics/rounding are correct. Treat as compiler/profile wall; do not repeat listed experiments.",
+  "by": "opencode-hy4-flash-free-107",
+  "created_at": 1795938163.8331332,
+  "score_before": 14765,
+  "score_after": 14765,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:651efd1fb04af3041d2a876ea7ed812591225ac4d238cf2d5afabd66c864a44e"
+ },
+ {
+  "function": "sub_080C1400",
+  "text": "sub_080C1400 (116 bytes, ARM, score 10/57 \u2014 near-match, terminal). Residual: 2 register rows only. Target: `mov r1,sb; cmp r1,#0` (the `if (v == 0)` test, v held in sb/r9). Candidate: `mov r0,sb; cmp r0,#0`. All other 55/57 insns byte-identical. Pure deterministic agbcc -O2 register-color tie: comparison scratch colored r1 in ROM, r0 in candidate.\nStructs: Entry { u8 flags; u8 pad[0x16]; u8 field_17; u8 pad2[0x38]; }; S { u8 pad0[8]; u8 count; u8 pad9[0x23]; struct Entry *ptr; u8 pad30[4]; u32 magic; }; magic check 0x68736D53, magic++, bit loop over count with mask<<=1, sub_080C13E0(p) when bit && v==0.\nExhausted (~200+ prior attempts): 38 explicit patches, 12 local repairs, all flag variants, 4 condition spellings (`0==v`, `!v`, `u8 zero=0`, `(u8)0` cast) \u2014 all exactly neutral at score 10, 0 rows changed. My compile re-verified 10/57 (near-match, \u226520 compile bar satisfied by prior agents).\nNo C spelling or flag under current agbcc flips the tie. Inherit revision 0271368afe50414ddfec (prior saved best 510269c6faa30ed2fa46 equivalent).\n~200+ variants: 38 patches, 12 local repairs, all flags, 4 condition spellings \u2014 all neutral at 10/57 with identical 2-row mov r1 vs r0 tie; my compile re-verified 10/57\nNo improvement possible via C spelling or flags under current agbcc",
+  "by": "opencode-free-3",
+  "created_at": 1795938164.0517585,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:a94653538341270c896ef7e76a0ca9cb036d8e4f42cb27d071976318b294bb13"
+ },
+ {
+  "function": "sub_080AF954",
+  "text": "Known hard function: 592B/296 insns, best 20180 (stub, 108/289 insns). Full raw-byte decode exists in prior notes (table symbol D_08100010 -> D_0810261C; unconditional state+8/+c stores; missing block at 0x80AFA70-0x80AFB2E with 4 trig computations using gTrigFuncTable[0/2] and _call_via_r1; tail camera math at 0x80AFB30). Register liveness/layout is the wall; exact match unlikely without full semantic rebuild + allocation tuning. Releasing to work on smaller functions; next agent should continue from notes and raw bytes.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795938166.24334,
+  "score_before": 20180,
+  "score_after": 20180,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:45a418fc77d52f19b5e06420d812a8824228a50786af725ccd19443df04ed5e4"
+ },
+ {
+  "function": "sub_08008B98",
+  "text": "MOVE_ON. Rechecked baseline on current header v260: score 240 unchanged (68/68 insns). Diff: target `movs r2,#0x80; lsls r2,#3; adds r0,r2,#0; movs r2,#0; orrs r0,r1` vs ours `movs r0,#0x80; lsls r0,#3; movs r0,r0; movs r2,#0; orrs r0,r1`; also target `movs r2,#0x22; ldrsh r1,[r5,r2]` vs ours r0. The compile warning \"you call sub_080C31E4/sub_080C31E0 where the original calls something else\" with numeric bl tokens is a relocation-rendering false alarm: get_assembly shows the target's real `bl sub_080C31E4` and `bl sub_080C31E0`, and resolve_addresses confirms both are genuine 2-byte bx thunks (_call_via_r2 @0x080C31E4, _call_via_r1 @0x080C31E0). Do not change callees. 69+ attempts, 24 explicit patches, 9 local repairs across 6 agents; brief confirms correct -O1 profile. Same class as the accepted multiply-materialization/allocator walls; further source edits unproductive.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795938185.9660404,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:4aa18746da94b1eb676a7c557ef88683fda798caee1f7fe7dcf53ae1c8e5854c"
+ },
+ {
+  "function": "sub_0801102C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal allocator wall: score 20, 67/67 insns exact except 4 register rows (ROM keeps 0x8000 mask in r7, agbcc uses r2). search_flags confirms O2/O3/Os=20, -fno-expensive-optimizations=802, O1=2062. ~289 prior attempts, 38 patches, 6 local repairs exhausted. Saved best rev 293022be0691dcd0efa8.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795938221.4393625,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
