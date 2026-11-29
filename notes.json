@@ -369340,15 +369340,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:f3e3461f874b6b74bd12f6a58879b89a9b51844540d472b7e2f458a19ed6c12a"
  },
  {
-  "function": "sub_0808ED04",
-  "text": "Score 1160, 11 rows left. Tail stores go to gfx (entity+0x38), NOT entity; camera pattern matches sub_080B3634. `if(cond); else goto END; goto CONT;` gives the target's 3-branch shape. Remaining: OR register pair (ldrb r1/movs r0,#0x40 wanted), dead `movs r0,#2` in case1, missing second ldr r1,[r5,#4], four +4 literal offsets (extra pool word). search_flags best 1150 with -fno-expensive-optimizations. Linker diagnostics are false positives. See next_experiment for one untested step.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795896146.39538,
-  "score_before": 2875,
-  "score_after": 1160,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
- },
- {
   "function": "sub_0803F010",
   "text": "Terminal agbcc -O2 CSE wall at score 200, confirmed by fresh compile (128/128 insns, single differing row: target `movs r0,#0` at row 90 vs ours `mov r0,sb`). sb holds provably-live zero across sub_08016830/sub_080C31E4; all literal/typed/volatile/block-scoped/derived spellings previously tested without success. Not hand asm, no boundary, no callee dep. Saved best unchanged.",
   "by": "opencode-hy4-flash-free-95",
@@ -372119,15 +372110,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:77a1d23e2d6dbeaf9f40729280a14a883f9161e43c3b95c2326518e743a2b2d8"
- },
- {
-  "function": "sub_0808ED04",
-  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 135; 2 differing rows (1 inserted, 1 deleted; advisory).\nTarget: ldr r4, [pc, #0x50]\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = strh r0, [r1, #4]\n  = ldr r1, [r5, #4]\n< T: ldr r4, [pc, #0x50] | C: \n  = ldrh r0, [r6, #0xe]\n  = subs r0, #0xf\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 20 (99.8%), 190/190 insns, only 2 differing rows. Key findings that drove 1160\u219220: (1) force the second `bodyData+4` pointer reload with a volatile cast: `*(u16 *)(*(u8 * volatile *)(bodyData + 4) + 6) = ...` (u32* volatile is WRONG \u2014 it scales +6 to +0x18); (2) case1 must store 2: `case1: playSound(0x1B9); *(u16 *)(bodyData+0xE)=2; goto TAIL;` (gives target's `movs r0,#2`); (3) OR-pair register order: declare `u32 orMask = 0x40;` at function top, then `orMask = 0x40 | *(u8 *)(gfx+0x2A); *(u8 *)(gfx+0x2A) = orMask;` (literal-first single expression emits wrong registers; `|=`, byte-first, or unused-temp are neutral). Remaining: target emits `ldr r1,[r5,#4]` then `ldr r4,[pc,#0x50]`, ours emits them swapped (right offset #0x50). Declaring `u32 mask;` then assigning after the volatile store fixes the order but shifts the literal to #0x48 (score 200); moving the volatile store outside the block also scores 200. Need a spelling that keeps #0x50 pool slot while delaying the mask load by one instruction.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795903600.9051545,
-  "score_before": 1160,
-  "score_after": 20,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
  },
  {
   "function": "sub_08016518",
@@ -376074,15 +376056,6 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:dd4c9d624a5de897ab86f1c43d8512b49a95236dc599608d9cadc009aeb37bb5"
  },
  {
-  "function": "sub_0808ED04",
-  "text": "Matched (196 insns). Final two-row diff was a swapped pair: target `ldr r1,[r5,#4]; ldr r4,[pc,#0x50]` (mask 0xFFFF0000) vs candidate reverse. Fix: keep the first `*(u16*)(*(u8**)(bodyData+4)+4)=...` store, then in the block declare `u8 *p6 = *(u8 * volatile *)(bodyData + 4) + 6;` BEFORE `u32 mask = 0xFFFF0000;`, and store through p6. This places the mask literal load immediately after the second pointer load (C89 needs declarations first, so `u32 mask; ... mask = 0xFFFF0000;` sinks the load 4 rows too late -> score 200). Literal `#0x50` in the diff = encoding imm8 0x14 (bytes `14 4c`); the diff prints byte offsets (imm8*4).",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795916556.4276617,
-  "score_before": 20,
-  "score_after": 0,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
- },
- {
   "function": "sub_0804C0EC",
   "text": "Rechecked 3487 (169 target vs 170 ours). Terminal allocator wall: 6+ agents, Deep Permuter 350+ trials. Removing the redundant s16 self-assignment produced no instruction change. Residual: candidate uses one extra callee-saved register (sl) and push {r5,r6,r7}/sub sp,#4 instead of target push {r6,r7}/sub sp,#8, plus the documented gMainWorkspace+0x1728/0x172C relocation-folding blocker (ROM emits base+offset as two pool words; agbcc folds). Saved best 4b4489015806e6d666fb restored. Linker call-name notes are false positives.",
   "by": "opencode-hy4-flash-free-95",
@@ -376600,5 +376573,32 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:f0ec418896211730e0b881a0fdb8edada962be872debdfb9fb46cae0fa641a3c"
+ },
+ {
+  "function": "sub_0808ED04",
+  "text": "Score 1160, 11 rows left. Tail stores go to gfx (entity+0x38), NOT entity; camera pattern matches sub_080B3634. `if(cond); else goto END; goto CONT;` gives the target's 3-branch shape. Remaining: OR register pair (ldrb r1/movs r0,#0x40 wanted), dead `movs r0,#2` in case1, missing second ldr r1,[r5,#4], four +4 literal offsets (extra pool word). search_flags best 1150 with -fno-expensive-optimizations. Linker diagnostics are false positives. See next_experiment for one untested step.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795896146.39538,
+  "score_before": 2875,
+  "score_after": 1160,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
+ },
+ {
+  "function": "sub_0808ED04",
+  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 135; 2 differing rows (1 inserted, 1 deleted; advisory).\nTarget: ldr r4, [pc, #0x50]\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = strh r0, [r1, #4]\n  = ldr r1, [r5, #4]\n< T: ldr r4, [pc, #0x50] | C: \n  = ldrh r0, [r6, #0xe]\n  = subs r0, #0xf\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: best score 20 (99.8%), 190/190 insns, only 2 differing rows. Key findings that drove 1160\u219220: (1) force the second `bodyData+4` pointer reload with a volatile cast: `*(u16 *)(*(u8 * volatile *)(bodyData + 4) + 6) = ...` (u32* volatile is WRONG \u2014 it scales +6 to +0x18); (2) case1 must store 2: `case1: playSound(0x1B9); *(u16 *)(bodyData+0xE)=2; goto TAIL;` (gives target's `movs r0,#2`); (3) OR-pair register order: declare `u32 orMask = 0x40;` at function top, then `orMask = 0x40 | *(u8 *)(gfx+0x2A); *(u8 *)(gfx+0x2A) = orMask;` (literal-first single expression emits wrong registers; `|=`, byte-first, or unused-temp are neutral). Remaining: target emits `ldr r1,[r5,#4]` then `ldr r4,[pc,#0x50]`, ours emits them swapped (right offset #0x50). Declaring `u32 mask;` then assigning after the volatile store fixes the order but shifts the literal to #0x48 (score 200); moving the volatile store outside the block also scores 200. Need a spelling that keeps #0x50 pool slot while delaying the mask load by one instruction.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795903600.9051545,
+  "score_before": 1160,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
+ },
+ {
+  "function": "sub_0808ED04",
+  "text": "Matched (196 insns). Final two-row diff was a swapped pair: target `ldr r1,[r5,#4]; ldr r4,[pc,#0x50]` (mask 0xFFFF0000) vs candidate reverse. Fix: keep the first `*(u16*)(*(u8**)(bodyData+4)+4)=...` store, then in the block declare `u8 *p6 = *(u8 * volatile *)(bodyData + 4) + 6;` BEFORE `u32 mask = 0xFFFF0000;`, and store through p6. This places the mask literal load immediately after the second pointer load (C89 needs declarations first, so `u32 mask; ... mask = 0xFFFF0000;` sinks the load 4 rows too late -> score 200). Literal `#0x50` in the diff = encoding imm8 0x14 (bytes `14 4c`); the diff prints byte offsets (imm8*4).",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795916556.4276617,
+  "score_before": 20,
+  "score_after": 0,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:560cb4b570013f120fbe313884ab4a931c6076ae345876f57c73328076082054"
  }
 ]
