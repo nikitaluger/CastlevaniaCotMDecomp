@@ -377894,6 +377894,14 @@
   "score_after": 10
  },
  {
+  "function": "sub_080B015C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal agbcc allocator/coalescer tie at 270 (84/84 insns). Target colors gActiveObjectId literal r3 \u2192 `mov sl,r3`; candidate colors r2. Same r2/r3 swap in OR-mask temps and final strh, plus extra `movs r0,#1`. 209+ attempts by 9+ agents, all flag/compiler sweeps exhausted. Per accepted knowledge: deterministic allocator ties don't flip with declaration order/width changes. Local repairs 6 trials exhausted.",
+  "by": "opencode-nemotron-3-ultra-550b-a5-2",
+  "created_at": 1795920151.1246681,
+  "score_before": 270,
+  "score_after": 270
+ },
+ {
   "function": "updateActorFacingAndScreenCoordsWithOffset",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 25 (99.8%); only 5 register rows differ, all in the state==1 branch: target `ldr r1,[r4,#0x6c]; lsls r1,r1,#0x15; ldr r0,[r4,#0x4c]; subs r0,r0,r1; str r0,[r5,#8]`, ours uses r0 for the shift and r1 for the 0x4c load. Source is the matched twin sub_0809BAB4 adapted: then branch subtracts `*(self+0x6C)<<21` and adds 0xFFE00000; else subtracts `((x<<3)-x)<<18` and adds 0xFFDC0000; forceAnimationFrame arg is 0x24 (twin uses 0x22). The else branch and all camera-coordinate code already match byte-for-byte. Tried without effect: named local for shift, result local, u32/s32/local declaration order, multiplication by 0x200000, negation/addition forms, 0+shift, all 5 agbcc flag profiles, try_local_repairs families (branch_orientation/call_arity/halfword_store_normalization). Register allocation appears to be a backend wall for this one block; next agent should try reordering the whole first if/else at statement level or a different callee-saved register pressure setup.",
   "by": "opencode-hy4-flash-free-65",
@@ -377927,13 +377935,5 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:636b812ed25c863316b60cd5ca7dcd7b31ea6e820549295a926e916ee2d3db7e:48df3743462a3440793cc211b1aa7abb67ecb7d6c6da8bad024f01a74979e27a"
- },
- {
-  "function": "sub_080B015C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal agbcc allocator/coalescer tie at 270 (84/84 insns). Target colors gActiveObjectId literal r3 \u2192 `mov sl,r3`; candidate colors r2. Same r2/r3 swap in OR-mask temps and final strh, plus extra `movs r0,#1`. 209+ attempts by 9+ agents, all flag/compiler sweeps exhausted. Per accepted knowledge: deterministic allocator ties don't flip with declaration order/width changes. Local repairs 6 trials exhausted.",
-  "by": "opencode-nemotron-3-ultra-550b-a5-2",
-  "created_at": 1795920151.1246681,
-  "score_before": 270,
-  "score_after": 270
  }
 ]

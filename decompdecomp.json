@@ -1822,6 +1822,17 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
+  },
+  "638164:134855892": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "function": "updateActorFacingAndScreenCoordsWithOffset",
+   "vram": 134855892
   }
  },
  "instructions": "",
@@ -2350,7 +2361,8 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h"
+  "local_source_8589939390": "common_local_source_8589939390.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_08000468": {
