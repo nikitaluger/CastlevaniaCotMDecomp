@@ -2195,7 +2195,8 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ]
+   ],
+   "timeout": 20
   },
   "350608:134568336": {
    "vram": 134568336,
