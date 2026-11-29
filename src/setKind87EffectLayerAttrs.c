@@ -13,8 +13,8 @@ void setKind87EffectLayerAttrs(u8 *arg0, u8 *arg1)
     struct S_1C9F8 *r2;
     s32 idx;
 
-    r3 = gKind87EffectLayerAttrs;
     r2 = *(struct S_1C9F8 **)(arg0 + 0x3C);
+    r3 = gKind87EffectLayerAttrs;
     idx = *(u16 *)(arg1 + 0x28) - 0x32;
 
     switch (idx) {
@@ -22,14 +22,12 @@ void setKind87EffectLayerAttrs(u8 *arg0, u8 *arg1)
     case 1:
         r2->field28[1] = 0;
         break;
-    case 2:
-    case 4:
-        r3 = D_080CE698;
-        break;
     case 9:
         r3 = D_080CE690;
         break;
-    default:
+    case 2:
+    case 4:
+        r3 = D_080CE698;
         break;
     }
 
