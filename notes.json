@@ -385939,38 +385939,6 @@
   "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:af1ac6273ceedaae62f74795dae5b1880e684dbcc4f7653dae5cf84b22609e62"
  },
  {
-  "function": "updateAimedActorMotion",
-  "text": "m2c-based rewrite scored 440 (96%). Register allocation differs. Next agent can try local declaration order to fix regalloc.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9534361,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateAimedActorMotion",
-  "text": "Releasing after 3 compiles; remaining copy instruction in regalloc. Need deeper work later; best attempt kept at 360.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.1017337,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateAimedActorMotion",
-  "text": "Proven wall at 360 (96.9%). 3 compiles floor at 360/3220/5215. 117/117 insns match. Sole structural issue: 256 computation allocates to r2 then copies to r1 (`movs r2,#0x80; lsls r2,#1; adds r1,r2,#0; subs r1,r1,r0; lsls r1,#8`) vs target `movs r1,#0x80; lsls r1,#1; subs r1,r1,r0; lsls r1,#8`. No C expression forces constant into r1 directly (tried local u32 v=256; (v - fn())<<8 etc.). Branch offsets differ by 2 due to literal pool position. Ordinary correct C, not hand asm, not not_c. Only compiler regalloc change fixes.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.3619187,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateAimedActorMotion",
-  "text": "MATCHED (126 insns). The prior best (360) had 117/117 insns but an extra `adds r1,r2,#0` copy in `(256 - sub_08072280(...)) << 8`. Fix: split into `s32 v = sub_08072280(a,b,c,d); s32 w = 0x100 - v; *(s16*)(p38+8) = (s16)(w << 8);` \u2014 two statements with a SEPARATE result variable. First attempt `v = 0x100; v -= call()` regressed to 2705 (global regalloc rotation); `v = call(); v = 0x100 - v` got to 15 (constant in r1 but `subs r0,r1,r0` dest r0); the separate `w` flips dest to r1 and matches. Parameter stays `void *arg0` with void* locals; do NOT use a typed `u8 *self` parameter (regressed to 745).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.369319,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080A6F3C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Fresh current-input baseline rechecked at score 35. This is the known terminal agbcc coloring wall: 143/143 instructions match; only seven register rows differ. Target wants timer (work+0xf8-1) in r4 and work+0xf4 pointer in r5, while stock agbcc coalesces timer with scale in r6 and places the pointer in r4. No source or boundary change is justified. A per-function alternate compiler/allocator suggestion was submitted.",
   "by": "opencode-hungerg-free-3",
@@ -386021,5 +385989,37 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:49936fb1f46584b517f2154220e69afc6cd401cb7ff783bb208e19fbc3c7cca9"
+ },
+ {
+  "function": "updateAimedActorMotion",
+  "text": "m2c-based rewrite scored 440 (96%). Register allocation differs. Next agent can try local declaration order to fix regalloc.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9534361,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateAimedActorMotion",
+  "text": "Releasing after 3 compiles; remaining copy instruction in regalloc. Need deeper work later; best attempt kept at 360.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.1017337,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateAimedActorMotion",
+  "text": "Proven wall at 360 (96.9%). 3 compiles floor at 360/3220/5215. 117/117 insns match. Sole structural issue: 256 computation allocates to r2 then copies to r1 (`movs r2,#0x80; lsls r2,#1; adds r1,r2,#0; subs r1,r1,r0; lsls r1,#8`) vs target `movs r1,#0x80; lsls r1,#1; subs r1,r1,r0; lsls r1,#8`. No C expression forces constant into r1 directly (tried local u32 v=256; (v - fn())<<8 etc.). Branch offsets differ by 2 due to literal pool position. Ordinary correct C, not hand asm, not not_c. Only compiler regalloc change fixes.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.3619187,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateAimedActorMotion",
+  "text": "MATCHED (126 insns). The prior best (360) had 117/117 insns but an extra `adds r1,r2,#0` copy in `(256 - sub_08072280(...)) << 8`. Fix: split into `s32 v = sub_08072280(a,b,c,d); s32 w = 0x100 - v; *(s16*)(p38+8) = (s16)(w << 8);` \u2014 two statements with a SEPARATE result variable. First attempt `v = 0x100; v -= call()` regressed to 2705 (global regalloc rotation); `v = call(); v = 0x100 - v` got to 15 (constant in r1 but `subs r0,r1,r0` dest r0); the separate `w` flips dest to r1 and matches. Parameter stays `void *arg0` with void* locals; do NOT use a typed `u8 *self` parameter (regressed to 745).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.369319,
+  "score_before": null,
+  "score_after": null
  }
 ]

@@ -2266,6 +2266,17 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
+  },
+  "540348:134758076": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "function": "updateAimedActorMotion",
+   "vram": 134758076
   }
  },
  "instructions": "",
@@ -2918,7 +2929,8 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h"
+  "local_source_8589939390": "common_local_source_8589939390.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_0800022C": {
