@@ -2,15 +2,15 @@ void sub_08000520(void);
 void sub_08000D6C(void);
 void sub_080C03A4(void);
 void sub_08003AA0(void);
-void sub_0806268(void);
-void sub_08036CC(void);
+void sub_08006268(void);
+void sub_080036CC(void);
 void sub_08010158(void);
 void sub_08057C8(u32);
 void sub_08002B80(u32);
 void sub_080007D8(void);
 void sub_080C2F34(u32);
 void sub_08016F8(u32);
-void sub_08057D4(void);
+void sub_080057D4(void);
 void sub_08006C8(void);
 void sub_0802EA8(void);
 void sub_080349C(void);
@@ -100,8 +100,8 @@ void sub_0800022C(void)
             }
 
             sub_08003AA0();
-            sub_0806268();
-            sub_08036CC();
+            sub_08006268();
+            sub_080036CC();
             sub_08010158();
             sub_08057C8(0x146C);
             sub_08002B80(0);
@@ -123,7 +123,7 @@ void sub_0800022C(void)
                         (s32)((u32)*(volatile u16 *)(cam - 0x146C + 0x10) << 16)) {
                         *(volatile u16 *)(cam + 0x12) = 0xFFFF;
                         if ((s32)((u32)*(volatile u16 *)(cam + 0x12) << 16) < 0) {
-                            sub_08057D4();
+                            sub_080057D4();
                             if ((s32)((u32)*(volatile u16 *)(cam + 0x12) << 16) >= 0) {
                                 *(volatile u16 *)(cam + 0x12) = 0;
                                 *(volatile u32 *)(cam + 8) += 1;

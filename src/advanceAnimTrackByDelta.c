@@ -1,4 +1,4 @@
-extern s32 sub_080110B4(s32, void *, s32, s32, s32, s32, s32);
+extern s32 advanceAnimationByDelta(s32, void *, s32, s32, s32, s32, s32);
 
 struct TrackTable {
     s32 base;
@@ -17,10 +17,10 @@ struct TrackState {
 };
 
 /* Advance a movement track one step: pass the current direction-table entry
- * and the track's state on to the step routine sub_080110B4. */
+ * and the track's state on to the step routine advanceAnimationByDelta. */
 void advanceAnimTrackByDelta(s32 entity, struct TrackState *track, s32 delta) {
     struct TrackTable *table;
 
     table = track->table;
-    sub_080110B4(entity, track, table->base + track->index * 4, table->field4, table->field8, track->field10, delta);
+    advanceAnimationByDelta(entity, track, table->base + track->index * 4, table->field4, table->field8, track->field10, delta);
 }

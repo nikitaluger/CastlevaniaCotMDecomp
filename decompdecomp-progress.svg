@@ -1406,7 +1406,7 @@
 <g><title>sub_0801102C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="640.000" y="210" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080110B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceAnimationByDelta: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080111B0: {&#x27;matched&#x27;: 1}</title>

@@ -14,7 +14,7 @@ extern s32 sub_080111D0(void *, s32, s32, s32);
 
 /* Advance an animation by delta ticks, looping or stopping at the end marker
  * and submitting each new frame's data through the entity's graphic callback. */
-void sub_080110B4(void *entity, struct AnimState *anim, struct AnimFrame *frameTable, s32 frameData, s32 tableA, s32 tableB, s32 delta) {
+void advanceAnimationByDelta(void *entity, struct AnimState *anim, struct AnimFrame *frameTable, s32 frameData, s32 tableA, s32 tableB, s32 delta) {
     struct AnimFrame *frame;
     if (anim->flags & 2)
         return;
