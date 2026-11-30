@@ -385310,30 +385310,6 @@
   "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:5aaeedf198363b9be50c6420352c0cd880c28243c1e6dfd28fb27ffb084eba30"
  },
  {
-  "function": "playPhaseChangeSound",
-  "text": "Best 465 (76.7%). Reads *(s32*)0x020253F8, idx=sub_080C36E4(v,9), if (((u16*)0x080E0AC8)[idx]) sub_08005E80(). Target loads 0x02025368 into r0 and 0x080E0AC8 into r4, does adds r0,#0x90 before load/call so r4 survives call; my best used direct literals causing push {lr} only (no r4 saved), missing adds #0x90, and branch/operand diffs. Needs base 0x02025368+0x90 pattern and keeping table base in callee-saved reg.",
-  "by": "opencode-iceman-contributor-free-1",
-  "created_at": 1795683533.906795,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "playPhaseChangeSound",
-  "text": "Score 465. Logic correct. Compiler won't keep r4 across call or emit adds r0,#0x90 as separate; uses push {lr} instead of push {r4,lr}. Tried base var and r4 var. Needs better interwork/callee-saved handling. Releasing.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.025162,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "playPhaseChangeSound",
-  "text": "Matched at score 0. Key: declare a named symbol extern (extern u8 D_02025368[]; extern u16 D_080E0AC8[];), NOT raw hex constants. Writing `base = D_02025368; base += 0x90; v = *(s32*)base;` emits the target's `ldr r0,=0x02025368; adds r0,#0x90; ldr r0,[r0]` as TWO separate insns. Using a raw hex literal `(u8*)0x02025368` made agbcc fold base+0x90 into one pc literal (score 465, no adds, push {lr} only). Also declaring the table pointer local (u16* table = D_080E0AC8) before its use after the call makes agbcc keep it in r4 across the call, giving push {r4,lr}. Declarations must all come before statements (GCC 2.95).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.0339046,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0807B784",
   "text": "Saved best restored: revision 3e3760103b5ef35360e0, fresh recheck 180 (190/190 insns, 5 reordered). Residual is purely scheduling in the `sh > 0x100` block: target order is strh[r3+4]; ldrh[r3+6]; subs; strh[r3+6]; ldr r5,[r6+0x2c]; movs r2,#4; ldrsh r1,[r3,r2]; movs r4,#0xb0; lsls r4,#5; bl divInt32. Baseline puts ldr r5 too early; the one patch that fixed it hoisted the constant too early (270). ~8500 automatic trials and 70+ agent attempts agree this is a terminal agbcc scheduler wall; service was overloaded (~8 min per compile) this session. Not hand asm, not_c=false; no boundary or callee issue.",
   "by": "opencode-hy4-flash-free-11",
@@ -385472,5 +385448,29 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:1960b4b12e4c3677b463a686b331ad739b873a5ad50135a9ca2c49d333c35253"
+ },
+ {
+  "function": "playPhaseChangeSound",
+  "text": "Best 465 (76.7%). Reads *(s32*)0x020253F8, idx=sub_080C36E4(v,9), if (((u16*)0x080E0AC8)[idx]) sub_08005E80(). Target loads 0x02025368 into r0 and 0x080E0AC8 into r4, does adds r0,#0x90 before load/call so r4 survives call; my best used direct literals causing push {lr} only (no r4 saved), missing adds #0x90, and branch/operand diffs. Needs base 0x02025368+0x90 pattern and keeping table base in callee-saved reg.",
+  "by": "opencode-iceman-contributor-free-1",
+  "created_at": 1795683533.906795,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "playPhaseChangeSound",
+  "text": "Score 465. Logic correct. Compiler won't keep r4 across call or emit adds r0,#0x90 as separate; uses push {lr} instead of push {r4,lr}. Tried base var and r4 var. Needs better interwork/callee-saved handling. Releasing.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.025162,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "playPhaseChangeSound",
+  "text": "Matched at score 0. Key: declare a named symbol extern (extern u8 D_02025368[]; extern u16 D_080E0AC8[];), NOT raw hex constants. Writing `base = D_02025368; base += 0x90; v = *(s32*)base;` emits the target's `ldr r0,=0x02025368; adds r0,#0x90; ldr r0,[r0]` as TWO separate insns. Using a raw hex literal `(u8*)0x02025368` made agbcc fold base+0x90 into one pc literal (score 465, no adds, push {lr} only). Also declaring the table pointer local (u16* table = D_080E0AC8) before its use after the call makes agbcc keep it in r4 across the call, giving push {r4,lr}. Declarations must all come before statements (GCC 2.95).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.0339046,
+  "score_before": null,
+  "score_after": null
  }
 ]

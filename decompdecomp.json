@@ -2245,6 +2245,17 @@
     "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
+  },
+  "450060:134667788": {
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ],
+   "timeout": 20,
+   "function": "playPhaseChangeSound",
+   "vram": 134667788
   }
  },
  "instructions": "",
@@ -2873,7 +2884,8 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h"
+  "local_source_8589939390": "common_local_source_8589939390.h",
+  "rom": "common_rom.h"
  },
  "functions": {
   "sub_0800022C": {

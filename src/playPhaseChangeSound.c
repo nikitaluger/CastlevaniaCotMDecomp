@@ -6,7 +6,7 @@ extern void sub_08005E80(void);
 /* Play one of nine alternate sound IDs from D_080E0AC8, selected by the counter
  * at state+0x90 modulo 9; a zero ID means "play nothing". The selected ID is
  * still in r0 when sub_08005E80 is called, so it becomes that function's songId. */
-void playPhaseChangeSound(void) {
+void sub_0806DE0C(void) {
     u8 *state;
     u16 *soundIds;
     s32 counter;
