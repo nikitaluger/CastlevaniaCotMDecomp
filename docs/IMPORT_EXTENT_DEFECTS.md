@@ -7,7 +7,7 @@ App versions: started on 1.0.11-rr.1 (branch build), upgraded to 1.0.13-rr.1, th
 
 | Metric | Baseline (`c0108aa`) | Now | Delta |
 |---|---:|---:|---:|
-| Matched functions | 3,894 | 4,131 | **+237** |
+| Matched functions | 3,894 | 4,137 | **+243** |
 | Set aside (`asm`) | 368 | 317 | −51 (phantom deletions, recovered functions matched) |
 | Layout entries | 4,551 | 4,797 | +246 (282 functions added, 36 phantoms deleted) |
 
@@ -284,6 +284,25 @@ The unused app cleanup tools cannot fix this: `reuse_trials` is not pruned by so
 A stale cached sync error was also observed blocking claim dispatch: `claim_ahead.py:115 → claim_state.brief →
 agent_tokens.candidate → core._function → progress.sync → _StillFailing("you hold another claim: sub_080008A0")`
 long after that claim was gone. Removing stale priority names and restarting restored dispatch.
+
+**Follow-up diagnosis (2026-11-30).** The 489-second freeze was traced to a **cross-process writer-lock
+convoy**, not just file verification: a project-lock hold in phase "Comparing saved files" had the owner stack
+`project_lock → progress.py:_sync:2845 → saves.py:_remember_revision:529 → store.py:tx → writer_gate.py:hold`.
+`writer_gate` is an `flock` on `2.sqlite3.writer.lock` shared by the app, `tool_reader_worker`,
+`permuter_worker` and `render_worker_child`, all of which hold the DB open; the writer waited ~490 s for that
+gate while every UI and agent request queued behind the project lock. Separately, `/api/map` and `/api/stats`
+repeatedly spent 8–11 s in `history_summary.py:40/86`: `summary()` falls back to a full scan of 1.29M attempts
+whenever `history_rewrites` records a correction (the batched edits above create many), and `recency()` has no
+incremental path at all — its cache is invalidated by `history_revisions` on nearly every attempt. With 31 GiB
+RAM but 7.3 GiB swapped and the app at ~9 GB RSS, every random read of the 6.9 GiB DB was amplified.
+
+Four leaked `judge.py` children (1h47–3h old, sleeping in futex) were removed. The live settings at that point
+were `worker_threads = 0` (automatic 14) with `reuse_auto = true` at 128 attempts / 120 s; the earlier
+`worker_threads = 4` and `maintenance_cpu_percent = 50` were no longer in effect. They are now
+`worker_threads = 2`, `iterative_threads = 2`, `reuse_attempts = 32`, `reuse_seconds = 300`, with autopilot
+still enabled. Afterwards `/api/stats` answered in 0.08 s (was 10.9 s under load), instantaneous CPU fell to
+~12% and no new project-lock warning appeared. RSS and swap did not drop (that needs a restart or DB
+compaction), and the writer-gate and history-summary hot paths remain: this is a mitigation, not a fix.
 
 More fundamentally, every repair in this document was made **outside the app's supported write path**: GBA has no
 extent adapter (`propose_change` trim/split is MIPS-only), no supported boundary review, no "find missed functions"
