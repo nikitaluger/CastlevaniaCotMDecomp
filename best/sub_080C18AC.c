@@ -44,9 +44,9 @@ void sub_080C18AC(void *src, void *dst) {
             d[4] = mant;
         }
     } else {
-        d[3] = lo << 8;
         d[2] = exp - 1023;
         d[0] = 3;
+        d[3] = lo << 8;
         d[4] = 0x10000000 | lo >> 24 | mant << 8;
     }
 }

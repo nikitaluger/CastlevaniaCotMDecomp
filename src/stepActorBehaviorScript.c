@@ -13,7 +13,7 @@ struct ActorStatus { u8 unk0; u8 flags; };
 /* Advance one step of an entity's behaviour script: bounds-check its component,
  * run the selected action, then write the parent's world position from the
  * camera-relative scroll tables for this frame. */
-void sub_0804C930(u8 *entity)
+void stepActorBehaviorScript(u8 *entity)
 {
     u8 *parent;
     u8 *component;

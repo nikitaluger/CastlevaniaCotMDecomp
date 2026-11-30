@@ -4,20 +4,33 @@ extern u8 D_02027850[];
 extern u8 D_02027858[];
 extern u8 D_02027870[];
 extern void *gMainObjTimerCallbacks[];
-extern u8 gCameraState[];
-extern u8 gMainWorkspace[];
 extern void *gActiveObjectId[];
 extern void *sub_0805FB88(void);
 extern void *sub_0805FB5C(void);
 extern void *sub_080070B4(void *, s32);
 extern void *sub_08007624(void *, s32);
-typedef void (*TimerCallback)(s32, s32, s32, s32, s32, s32);
+extern void sub_080C31E4(s32, s32, s32);
 
-void sub_0805F590(u8 *obj)
+struct EntityState { u8 *item; u16 count; u8 _pad[0x38]; };
+struct Entity {
+    u8 _0[0x18];
+    u8 f18;
+    u8 f19;
+    u8 _1a[8];
+    u16 f22;
+    u8 _24[0x18];
+    struct EntityState *state;
+};
+struct GlobalA { u8 _0[0x18a8]; u8 cameraIndex; u8 _pad[0x157]; };
+struct GlobalB { u8 _0[0x1278]; u32 x; u32 y; };
+extern struct GlobalA gMainWorkspace;
+extern struct GlobalB gCameraState;
+
+void sub_0805F590(struct Entity *obj)
 {
-    u8 *state = *(u8 **)(obj + 0x3c);
+    struct EntityState *state = obj->state;
     s32 count = 0;
-    u8 *item = *(u8 **)state;
+    u8 *item = state->item;
     u8 *buf = gSpawnRecs;
     s32 bounds[6];
     u32 i;
@@ -46,17 +59,17 @@ void sub_0805F590(u8 *obj)
         }
         item += 0xc;
     }
-    *(u16 *)(state + 4) = count;
+    state->count = count;
 
     {
-        u32 k = *(u8 *)(gMainWorkspace + 0x18a8) + 1;
+        u32 k = gMainWorkspace.cameraIndex + 1;
         u32 off = k << 6;
-        s32 vy = *(s32 *)(gCameraState + 0x1278 + off);
+        s32 vy = *(s32 *)((u8 *)&gCameraState + 0x1278 + off);
         s32 y, vx, x;
         if (vy < 0)
             vy += 0xffff;
         y = vy >> 16;
-        vx = *(s32 *)(gCameraState + 0x127c + off);
+        vx = *(s32 *)((u8 *)&gCameraState + 0x127c + off);
         if (vx < 0)
             vx += 0xffff;
         x = vx >> 16;
@@ -64,12 +77,12 @@ void sub_0805F590(u8 *obj)
         bounds[1] = y + 0x130;
         bounds[2] = x - 0x40;
         bounds[3] = x + 0x120;
-        bounds[4] = (s32)(obj + 0x18);
-        bounds[5] = (s32)(obj + 0x22);
+        bounds[4] = (s32)((u8 *)obj + 0x18);
+        bounds[5] = (s32)((u8 *)obj + 0x22);
     }
 
     defCb = sub_0805FB88;
-    for (i = 0; i < (u16)(*(u16 *)(state + 4)); i++)
+    for (i = 0; i < state->count; i++)
     {
         u16 kind;
         entBuf = gSpawnRecs + i * 8;
@@ -112,15 +125,11 @@ void sub_0805F590(u8 *obj)
         if (ent != 0)
         {
             *(u8 **)(ent + 0xac) = entBuf;
-            *(void **)(ent + 0x24) = defCb;
+            *(void **)(ent + 0x24) = sub_0805FB88;
             *(u16 *)entBuf &= ~1;
         }
     }
 
-    {
-        u8 *p = obj;
-        s16 idx = *(s16 *)(p + 0x22);
-        *(u8 *)(obj + 0x19) = 0;
-        ((TimerCallback) *(void **)gMainObjTimerCallbacks)(bounds[4], bounds[5], 0, 0, 0, 0);
-    }
+    *(u8 *)((u8 *)obj + *(s16 *)((u8 *)obj + 0x22) * 2 + 0x19) = 0;
+    sub_080C31E4(bounds[4], bounds[5], *(s32 *)gMainObjTimerCallbacks);
 }

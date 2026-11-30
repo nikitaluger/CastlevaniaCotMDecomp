@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796032405.7968595,
- "revision": 75990,
+ "saved_at": 1796033753.6002321,
+ "revision": 75999,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2255,17 +2255,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "607188:134824916": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "setupTrackedBehaviorSprite",
-   "vram": 134824916
   }
  },
  "instructions": "",
@@ -2314,7 +2303,8 @@
   "agbcc Thumb frameless-leaf trigger is the BRANCH, not leafness. agbcc emits a bare `bx lr` epilogue only for straight-line (single basic block) no-call functions. Adding any branch \u2014 `if (p) p[0x54]=1;`, `if (a) a=1; return a;`, or a `while` loop \u2014 makes agbcc save LR (`push {lr}` ... `pop {rX}; bx rX`), while the identical branchless store leaf compiles frameless and byte-exact. Consequence: ROM functions that end in bare `bx lr` but contain a branch (e.g. `cmp r0,#0; beq L; ...; bx lr`) cannot be produced by agbcc at -O1/-O2/-O3/-Os; no C spelling or declaration permutation removes the frame",
   "DRACULA AGB1 / agbcc: synthetic `do { ... } while (0);` scopes can be load-bearing for register allocation in an otherwise near-matching function. Before flattening them as cosmetic artifacts, compare the emitted code: a scoped near-match can keep an `mov ip,r0` self copy and later pointer rematerializations, while flattening the same scopes changes the opening copy to `adds r2,r0,#0`, drops those rematerializations, and regresses both score and instruction count. Adding a separate field-pointer local without changing the scopes can leave the regressed output unchanged, isolating scope shape a",
   "DRACULA AGB1 / agbcc \"frameless leaf wall\" is the agbcc prologue bug, not a source problem: thumb_function_prologue() in thumb.c pushes lr when far_jump_used_p(), which returns 1 whenever the sticky global current_function_has_far_jump is set (or any insn's far_jump attr is YES). Under the default profile every small function containing a conditional branch picks up an extra push {lr} / pop {r1} / bx r1. Compiling the SAME plain C with -fprologue-bugfix (compiler_experiments, diagnostic) reproduces the frameless `ldr/movs r1,#0/ldsh/cmp/beq/.../bx lr` target byte-for-byte. So when a tiny leaf ",
-  "DRACULA AGB1 / agbcc -O2 deterministic register-coloring walls: when a function's insn count and everything but 2-8 register rows are byte-exact, and every C spelling (declaration order, casts, temporaries, zero locals, condition spellings, volatile reads) plus all agbcc flag profiles (-O1/-O2/-O3/-Os) and try_local_repairs yield exactly the same neutral score/diff, it is an agbcc register-allocator coloring wall, NOT a source problem \u2014 do not burn the compile budget; release with notes and suggest() a per-function compiler/version change (only agbcc is installed on this platform). Terminal ev"
+  "DRACULA AGB1 / agbcc -O2 deterministic register-coloring walls: when a function's insn count and everything but 2-8 register rows are byte-exact, and every C spelling (declaration order, casts, temporaries, zero locals, condition spellings, volatile reads) plus all agbcc flag profiles (-O1/-O2/-O3/-Os) and try_local_repairs yield exactly the same neutral score/diff, it is an agbcc register-allocator coloring wall, NOT a source problem \u2014 do not burn the compile budget; release with notes and suggest() a per-function compiler/version change (only agbcc is installed on this platform). Terminal ev",
+  "DRACULA AGB1 / agbcc push-{lr} leaf wall: when a small leaf function with conditional branches has a frameless target (no push/pop, ends `bx lr`) but installed agbcc emits `push {lr}`/`pop {rX}`/`bx rX`, and every C spelling and flag profile yields the same neutral score with -fprologue-bugfix ineffective (worse alone, unchanged with the full profile), this is a backend prologue-emission wall, not a source problem \u2014 no C spelling fixes it. Do not burn more compiles; release the function with notes and suggest() a per-function compiler/profile change. Once compiled frameless, the existing C typ"
  ],
  "knowledge_evidence": {
   "DRACULA AGB1 near-match triage: when a function's residual is only `r` (register) rows and several structurally different legal C spellings give the same score (or merely rotate which register holds a value), it is an agbcc -O2 allocator-coloring tie, not a source problem. Check before spending a budget: try_local_repairs with compare=true, then a small compile_variants grid of type/declaration/expression changes, then compiler_experiments flag profiles. If non-project flags are all much worse and C variants keep the same score/diff, release with an explicit compiler-change handoff rather than": {
@@ -2822,6 +2812,28 @@
      "value": "sub_080457E0: verified score 45 (99.5%, 112/112 insns), only 9 register-only rows: target `ldr r7,=0x174C` / `ldrsh r2,[r4,r1]` / gCameraState in r1 / val in r2 vs candidate r1 / r0 / r2 / r1. This session: baseline 45; try_local_repairs families 1/2/3 all worse; compile_variants batches of 6 (declaration order, k/p38 types, inline_fn removal, p38 lifetime, statement order) gave 15 neutral edits at exactly 45 with 0 changed diff rows and 7 regressions (245..1765). Previous agents: 22 explicit patches, 12 local repairs, search_flags O1/O2/O3/Os/-fno-expensive (45..4170), all neutral or worse. sub_0803BF54 and sub_080282EC show the same pattern at 555/1055 with ~20 neutral trials each."
     }
    ]
+  },
+  "DRACULA AGB1 / agbcc push-{lr} leaf wall: when a small leaf function with conditional branches has a frameless target (no push/pop, ends `bx lr`) but installed agbcc emits `push {lr}`/`pop {rX}`/`bx rX`, and every C spelling and flag profile yields the same neutral score with -fprologue-bugfix ineffective (worse alone, unchanged with the full profile), this is a backend prologue-emission wall, not a source problem \u2014 no C spelling fixes it. Do not burn more compiles; release the function with notes and suggest() a per-function compiler/profile change. Once compiled frameless, the existing C typ": {
+   "model": [
+    {
+     "by": "opencode-nemotron-3.5-super-vl-12-2",
+     "value": "nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+     "by": "opencode-hy4-flash-free-11",
+     "value": "hy4-flash-free"
+    }
+   ],
+   "text": [
+    {
+     "by": "opencode-nemotron-3.5-super-vl-12-2",
+     "value": "Observed on dracula-agb1: small branchy leaf functions stall at a fixed score (~475) across 20+ compiles; search_flags shows all agbcc flag profiles (-O1/-O2/-O3/-Os +/- -fno-expensive-optimizations) tie at the same score; compiler_experiments shows -fprologue-bugfix alone much worse (~11870, adds a push {r7,lr} frame) and the full project profile plus -fprologue-bugfix unchanged. A matched neighbour with the same body pattern compiles frameless byte-for-byte."
+    },
+    {
+     "by": "opencode-hy4-flash-free-11",
+     "value": "sub_0808FC10 (130 bytes, frameless indirect-jump switch leaf, `mov pc,r0` + bare `bx lr`, 15 jump-table entries byte-exact): baseline 505; compiler_experiments -fprologue-bugfix alone = 4780; full `-mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix` = 550. Bugfix flag does not reproduce frameless; 12 patches + 3 local repairs all 505. Signals a backend prologue-emission wall, not fixable by C spelling."
+    }
+   ]
   }
  },
  "claim_order": "",
@@ -2894,8 +2906,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -7706,7 +7717,7 @@
   "updateScriptedActor": {
    "vram": 134385300,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08028F90": {
    "vram": 134385552,
@@ -8263,10 +8274,10 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_0802E100": {
+  "updateParentBoundScriptSprite": {
    "vram": 134406400,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0802E1FC": {
    "vram": 134406652,
@@ -11723,10 +11734,10 @@
    "best_score": 10,
    "best_by": "opencode-free-1"
   },
-  "sub_0804C930": {
+  "stepActorBehaviorScript": {
    "vram": 134531376,
    "matched_by": "opencode-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_0804CA2C": {
    "vram": 134531628,
@@ -13890,12 +13901,12 @@
   },
   "sub_0805F31C": {
    "vram": 134607644,
-   "best_score": 28775,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 22872,
+   "best_by": "opencode-hy4-flash-free-112"
   },
   "sub_0805F590": {
    "vram": 134608272,
-   "best_score": 17157,
+   "best_score": 15330,
    "best_by": "opencode-hy4-flash-free-113"
   },
   "sub_0805F7BC": {
@@ -25120,8 +25131,8 @@
   },
   "sub_080C18AC": {
    "vram": 135010476,
-   "best_score": 3865,
-   "best_by": "opencode-hy4-flash-free-95"
+   "best_score": 3675,
+   "best_by": "opencode-free-3"
   },
   "sub_080C1984": {
    "vram": 135010692,
@@ -32441,7 +32452,7 @@
    "status": "asm"
   },
   {
-   "name": "sub_0802E100",
+   "name": "updateParentBoundScriptSprite",
    "vram": 134406400,
    "size": 252,
    "status": "open"
@@ -36671,7 +36682,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0804C930",
+   "name": "stepActorBehaviorScript",
    "vram": 134531376,
    "size": 252,
    "status": "open"
@@ -55873,6 +55884,12 @@
    "kind": "func"
   },
   {
+   "name": "updateParentBoundScriptSprite",
+   "address": 134406400,
+   "size": 252,
+   "kind": "func"
+  },
+  {
    "name": "spawnKind29ScriptSprite",
    "address": 134406780,
    "size": 556,
@@ -56488,6 +56505,12 @@
    "name": "updateWeaponEntityWithScrollY",
    "address": 134528808,
    "size": 380,
+   "kind": "func"
+  },
+  {
+   "name": "stepActorBehaviorScript",
+   "address": 134531376,
+   "size": 252,
    "kind": "func"
   },
   {
