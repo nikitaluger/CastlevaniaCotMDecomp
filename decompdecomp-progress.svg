@@ -3179,7 +3179,7 @@
 <g><title>initKindZeroSpriteObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08028E94: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08028F90: {&#x27;matched&#x27;: 1}</title>
@@ -10217,7 +10217,7 @@
 <g><title>sub_0809438C: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080943D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupTrackedBehaviorSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08094580: {&#x27;matched&#x27;: 1}</title>

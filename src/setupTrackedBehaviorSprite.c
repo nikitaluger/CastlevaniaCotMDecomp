@@ -27,7 +27,7 @@ struct WorkState {
     u32 field8;
 };
 
-void sub_080943D4(u8 *a)
+void setupTrackedBehaviorSprite(u8 *a)
 {
     u8 *src;
     u8 *sprite;

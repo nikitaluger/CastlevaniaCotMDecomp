@@ -15,7 +15,7 @@ extern u8 gSpriteAnimDataTable[];
 
 struct RefSpawnLayer { u8 a; u8 kind; u8 subkind; u8 state; u16 gfxA; u16 af[4]; u16 pal; u32 sprite; u16 timer; };
 struct RefSpawnWork { u8 _0[8]; s32 x; s32 y; u32 velX; u32 f14; u32 frameIndex; s16 kind; u8 _1E[4]; s16 slot; u32 updateFn; struct RefSpawnLayer *spriteLayer; u8 _2C[8]; u8 anim[0x24]; };
-struct RefSpawnThread { u8 _0[2]; u16 flags; u8 _4[0x1E]; s16 stateIndex; u8 _24[0x14]; u8 *sprite; struct RefSpawnWork *state; u8 _40[0xC]; s16 f4C; u8 _4E[6]; s16 f54; u8 _56[0x58]; void *refHolder; };
+struct RefSpawnThread { u8 _0[2]; u16 flags; u8 _4[0x1E]; s16 stateIndex; u8 _24[0x14]; u8 *sprite; struct RefSpawnWork *state; u8 _40[0xC]; s16 f4C; u8 _4E[6]; s16 f54; u8 _56[0x56]; void *refHolder; };
 struct RefSpawnMainWorkspace { u8 _0[0x18A8]; u8 frameCounter; u8 _18A9[0x19]; u16 gfxFlag; };
 struct RefSpawnScrollState { u8 _0[0x1278]; u32 scrollX; u32 scrollY; };
 extern struct RefSpawnMainWorkspace gMainWorkspace;

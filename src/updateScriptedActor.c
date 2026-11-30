@@ -14,7 +14,7 @@ extern void *gScriptEventCallbacks;
 
 /* Runs one tick of a scripted entity: refreshes its owner/target state, does a
  * one-time action when flagged, then dispatches the current script step. */
-void sub_08028E94(u8 *self) {
+void updateScriptedActor(u8 *self) {
     s32 owner = *(s32 *)(self + 0x38);
     u8 *params = *(u8 **)(self + 0x3C);
     u8 *animState = params + 0x34;

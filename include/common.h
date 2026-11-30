@@ -3402,3 +3402,5 @@ struct EntityVariant {
     u16 pad;
     u8 *def;    /* variant definition: +6 = variant index, +8 = status flag id */
 };
+
+

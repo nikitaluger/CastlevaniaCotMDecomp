@@ -111,11 +111,11 @@ void sub_0800022C(void)
                 sub_080007D8();
                 {
                     volatile u32 *c = (volatile u32 *)(cam + 0x146C);
-                    u32 v = *c & 0x02025B80;
-                    if (v == 0x02025B80) v = 0xFF;
+                    u32 v = *c & 0x00070008;
+                    if (v == 0x00070008) v = 0xFF;
                     sub_080C2F34(v);
-                    sub_08016F8(*(volatile u32 *)0x04000006);
-                    *(volatile u16 *)(cam - 0x146C) = *(volatile u16 *)0x34BC;
+                    sub_08016F8(*(volatile u32 *)0x02025B80);
+                    *(volatile u16 *)(c - 0x146C) = *(volatile u16 *)0x34BC;
                 }
                 if ((s32)((u32)*(volatile u16 *)(cam + 0x12) << 16) >=
                     (s32)((u32)*(volatile u16 *)(cam + 0x10) << 16)) {
