@@ -33,12 +33,13 @@ s32 sub_0806005C(void)
   u8 buf[0x20];
   u32 temp;
   s = D_02025358;
-  if ((*(u8 *) ((eb = gCameraState) + 0x145C) & 1) == 0)
+  eb = gCameraState;
+  e = (struct E600 *) eb;
+  if ((*(u8 *) (eb + 0x145C) & 1) == 0)
   {
     *(u8 *) (eb + 0x145C) |= 1;
     return 2;
   }
-  e = (struct E600 *) eb;
   temp = e->f4 & 0x10;
   b6 = s[0x0C];
   if (temp)

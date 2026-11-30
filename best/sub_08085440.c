@@ -4,7 +4,7 @@ extern u8 D_080E47E8[];
 extern void setEntityForm(void *obj, void *work, s32 form);
 extern void spawnEntity(s32 a, s32 b, s32 c, s32 d);
 extern void recordSpawnEvent(void);
-extern void sub_0806DE0C(void);
+extern void playPhaseChangeSound(void);
 extern void sub_08005E80(s32 sound);
 
 #define FORMS(f0, f1, f2) \
@@ -26,7 +26,7 @@ extern void sub_08005E80(s32 sound);
     SUB_COST \
     recordSpawnEvent(); \
     sub_08005E80(snd); \
-    sub_0806DE0C(); \
+    playPhaseChangeSound(); \
     return;
 
 #define FULL_Z(f0, f1, f2, snd) \
@@ -36,7 +36,7 @@ extern void sub_08005E80(s32 sound);
     recordSpawnEvent(); \
     *(u32 *)((u8 *)a2 + 0x70) = 0; \
     sub_08005E80(snd); \
-    sub_0806DE0C(); \
+    playPhaseChangeSound(); \
     return;
 
 void sub_08085440(void *arg0, void *arg1, void *arg2, s32 arg3) {
@@ -67,22 +67,22 @@ void sub_08085440(void *arg0, void *arg1, void *arg2, s32 arg3) {
     case 48: FULL_Z(0x5B,0x5C,0x5D,0xDD)
     case 49: FULL_Z(0x5E,0x5F,0x60,0xDE)
     case 50: FULL_Z(0x61,0x62,0x63,0xDF)
-    case 51: FORMS(0x64,0x65,0x66) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; sub_0806DE0C(); return;
+    case 51: FORMS(0x64,0x65,0x66) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; playPhaseChangeSound(); return;
     case 52: FULL_Z(0x67,0x68,0x69,0xE1)
     case 53: FULL_Z(0x6A,0x6B,0x6C,0xE2)
     case 54: *(u32 *)(ws + 0x14F4) = 0; FORMS(0x70,0x71,0x72) return;
     case 55: *(u32 *)(ws + 0x14F4) = 5; FORMS(0x73,0x74,0x75) return;
-    case 56: FORMS(0x76,0x77,0x78) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; sub_08005E80(0xE5); sub_0806DE0C(); return;
+    case 56: FORMS(0x76,0x77,0x78) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; sub_08005E80(0xE5); playPhaseChangeSound(); return;
     case 57: *(u32 *)(ws + 0x14F4) = 0; FORMS(0x79,0x7A,0x7B) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); *(u32 *)((u8 *)a2+0x70)=0; return;
-    case 69: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0x6B); sub_0806DE0C(); FORMS(0x6D,0x6E,0x6F) return;
-    case 73: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0xF0); sub_0806DE0C(); FORMS(0x7C,0x7D,0x7E) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); return;
-    case 70: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0xED); sub_0806DE0C(); FORMS(0x11,0x12,0x13) return;
+    case 69: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0x6B); playPhaseChangeSound(); FORMS(0x6D,0x6E,0x6F) return;
+    case 73: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0xF0); playPhaseChangeSound(); FORMS(0x7C,0x7D,0x7E) spawnEntity((s32)a0,0x31,0x0A,0x12); SUB_COST recordSpawnEvent(); return;
+    case 70: *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0xED); playPhaseChangeSound(); FORMS(0x11,0x12,0x13) return;
     case 64:
     case 65:
     case 66:
     case 67:
     case 68:
-    case 72: recordSpawnEvent(); *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0x6B); sub_0806DE0C(); FORMS(0x11,0x12,0x13) return;
+    case 72: recordSpawnEvent(); *(u32 *)(ws + 0x14F4) = 0; sub_08005E80(0x6B); playPhaseChangeSound(); FORMS(0x11,0x12,0x13) return;
     case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
     case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25:
     case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 33:
@@ -90,6 +90,6 @@ void sub_08085440(void *arg0, void *arg1, void *arg2, s32 arg3) {
     case 42: case 43: case 44: case 45: case 46: case 47:
     case 58: case 59: case 60: case 61: case 71:
     default:
-def: sub_08005E80(0x6B); sub_0806DE0C(); FORMS(0x11,0x12,0x13) return;
+def: sub_08005E80(0x6B); playPhaseChangeSound(); FORMS(0x11,0x12,0x13) return;
     }
 }

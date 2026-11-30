@@ -40,7 +40,7 @@ void sub_0806DE38(void) {
 }
 
 /* Play the footstep sound for the current walk phase modulo 9. */
-void sub_0806DE0C(void) {
+void playPhaseChangeSound(void) {
     s32 v = *(s32*)(gGameStatus + 0x90);
     s32 idx = signedRemainder(v, 9);
     if (*(u16*)(0x080E0AC8 + idx * 2) != 0) {

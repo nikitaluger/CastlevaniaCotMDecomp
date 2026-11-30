@@ -3,7 +3,7 @@
  * its sound cue where applicable and run the shared music follow-up. */
 extern void playSound();
 extern void spawnEntity();
-extern void sub_0806DE0C();
+extern void playPhaseChangeSound();
 
 struct GameState {
     u8 _p0[0x14EE];
@@ -37,19 +37,19 @@ void handleCompanionCommand(void *actor, void *state)
                     spawnEntity(actor, 0x44, 0x0A, 0x12);
                     *(u32 *)flagBytePtr = 1;
                     playSound(0x141);
-                    sub_0806DE0C();
+                    playPhaseChangeSound();
                     break;
                 case 1:
                     spawnEntity(actor, 0x45, 0x0A, 0x12);
                     *(u32 *)flagBytePtr = 1;
                     playSound(0x143);
-                    sub_0806DE0C();
+                    playPhaseChangeSound();
                     break;
                 case 2:
                     spawnEntity(actor, 0x47, 0x0A, 0x12);
                     *(u32 *)flagBytePtr = 1;
                     playSound(0x141);
-                    sub_0806DE0C();
+                    playPhaseChangeSound();
                     break;
                 case 3:
                 case 4:
@@ -60,23 +60,23 @@ void handleCompanionCommand(void *actor, void *state)
                     *(u32 *)flagBytePtr = 1;
                     gMainWorkspace.commandCounter++;
                     playSound(0x148);
-                    sub_0806DE0C();
+                    playPhaseChangeSound();
                     break;
                 case 6:
                     spawnEntity(actor, 0x4B, 0x0A, 0x12);
                     *(u32 *)flagBytePtr = 1;
                     playSound(0x14A);
-                    sub_0806DE0C();
+                    playPhaseChangeSound();
                     break;
                 case 7:
                     spawnEntity(actor, 0x4D, 0x0A, 0x12);
                     *(u32 *)flagBytePtr = 1;
-                    sub_0806DE0C();
+                    playPhaseChangeSound();
                     break;
                 case 9:
                     spawnEntity(actor, 0x52, 0x0A, 0x12);
                     *(u32 *)flagBytePtr = 1;
-                    sub_0806DE0C();
+                    playPhaseChangeSound();
                     break;
                 }
             }

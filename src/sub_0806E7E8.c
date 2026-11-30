@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 M2C_UNK allocEffectPart();
 M2C_UNK cleanupFailedEffectSpawn(void *);
-M2C_UNK sub_0806DE0C();
+M2C_UNK playPhaseChangeSound();
 M2C_UNK sub_080C31E8(void *, void *, s32, s32);
 extern M2C_UNK releaseEffectGroup;
 extern M2C_UNK sub_0807192C;
@@ -44,7 +44,7 @@ void sub_0806E7E8(void *arg0)
     callback = &releaseEffectGroup;
   }
   *((M2C_UNK **) (((s8 *) arg0) + 0x24)) = callback;
-  sub_0806DE0C();
+  playPhaseChangeSound();
   *((s32 *) (((s8 *) child) + 0x10)) = 0xA;
   *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
   callback = (callbackSlot = (M2C_UNK *) 0x08671BD0);

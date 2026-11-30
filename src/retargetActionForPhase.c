@@ -11,7 +11,7 @@ typedef struct
 } ActorScriptState;
 extern void stepDelayTimer(void *, s32);
 extern void startEffectTimer(void *, s32, s32);
-extern void sub_0806DE0C(void);
+extern void playPhaseChangeSound(void);
 struct S_02025FF0
 {
   u8 _0[0x14EE];
@@ -22,7 +22,7 @@ struct S_02025FF0
   u32 flag;
 };
 extern struct S_02025FF0 gMainWorkspace;
-extern u32 D_0866F0DC[];
+extern u32 gActionEffectTimerTable[];
 inline u32 inline_fn()
 {
   return gMainWorkspace.subPhase;
@@ -31,7 +31,7 @@ inline u32 inline_fn()
 /* React to a global game-phase change by retargeting an actor's current action:
  * switch animations for phases 0x17/0x18, run the phase-0x47 sub-state branch
  * that picks character-specific data, then restart the actor's action. */
-void retargetActionForPhase(s32 entity, ActorScriptState *actor)
+/* React to a global game-phase change by retargeting the actor's current action: swap animation state for phases 0x17/0x18, run the phase-0x47 sub-state branch that selects character-specific effect timers, then restart the actor's action. */ void retargetActionForPhase(s32 entity, ActorScriptState *actor)
 {
   switch (gMainWorkspace.phase)
   {
@@ -57,7 +57,7 @@ void retargetActionForPhase(s32 entity, ActorScriptState *actor)
       if (((inline_fn() == 0) && (actor->active == 0)) && (actor->actionState > 3))
     {
       gMainWorkspace.flag = 1;
-      sub_0806DE0C();
+      playPhaseChangeSound();
       gMainWorkspace.subPhase = 4;
       if (((u16) (actor->actionState - 4)) <= 5)
       {
@@ -71,7 +71,7 @@ void retargetActionForPhase(s32 entity, ActorScriptState *actor)
       {
         gMainWorkspace.subPhase = 3;
       }
-      startEffectTimer(((void *) actor) + 0x28, 0, D_0866F0DC[(actor->variant * 5) + inline_fn()]);
+      startEffectTimer(((void *) actor) + 0x28, 0, gActionEffectTimerTable[(actor->variant * 5) + inline_fn()]);
     }
       if ((actor->actionState == 0x1C) && (actor->active != 0))
     {

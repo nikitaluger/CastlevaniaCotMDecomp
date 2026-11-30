@@ -9,7 +9,7 @@ extern void releaseActorEffectSubObject(void);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 f18C2; };
 extern struct S_02025FF0 gMainWorkspace;
 extern u32 gMainObjTimerCallbacks;
-extern u8 D_08102F0C[];
+extern u8 gActorEffectGfxTable[];
 struct Entity {
   u8 _0[2]; u16 flags; u8 _1[0x14 - 4]; u32 actionTable; u8 _2[0x22 - 0x18];
   s16 scriptPc; u32 onFailAction; u8 _3[0x38 - 0x28]; u32 spawnedObj; u32 component;
@@ -21,11 +21,11 @@ struct Component { u8 _0[0x1C]; u16 param; u8 _1[0x22 - 0x1E]; u16 kind; };
 /* Spawn and configure a new object for an entity's action, then dispatch the
  * script step's callback from the entity's handler table; if the spawn or
  * component setup fails, despawn instead. */
-void sub_080BC050(struct Entity *entity)
+/* Spawn and configure an actor action effect: allocate its sprite and work slot, install the cleanup handler and kind graphics, then advance the script step and dispatch its callback; despawn on allocation failure. */ void spawnActorActionEffect(struct Entity *entity)
 {
   struct SpawnObject *spawnedObj;
   struct Component *component;
-  u8 *scriptPlayer;
+  u8 *gfxSlot;
   s32 kind;
   u8 *stepPtr;
   u32 opcode;
@@ -41,7 +41,7 @@ void sub_080BC050(struct Entity *entity)
   spawnedObj->config = 0x80000009;
   spawnedObj->statusFlag &= 0xBF;
   component = (struct Component *)entity->component;
-  scriptPlayer = ((u8 *)component) + 0x34;
+  gfxSlot = ((u8 *)component) + 0x34;
   installUpdateHandler(entity, component, &releaseActorEffectSubObject);
   component->param = 0x68;
   kind = findKindIndex();
@@ -52,7 +52,7 @@ Lend:
   return;
 Lcont:
   spawnedObj->flags = spawnedObj->flags | gMainWorkspace.f18C2;
-  initSpriteGfx(spawnedObj, scriptPlayer, D_08102F0C[entity->dataIndex], 2);
+  initSpriteGfx(spawnedObj, gfxSlot, gActorEffectGfxTable[entity->dataIndex], 2);
   spawnedObj->flags2 = spawnedObj->flags2 | 0x400;
   entity->timer = 0;
   entity->flags = entity->flags | 0x1000;
@@ -60,9 +60,9 @@ Lcont:
   pcWords = (u16 *)entity;
   ((u8 *)(&pcWords[pcOffset]))[0x19] = 0;
   {
-    u32 *pbb0 = &gMainObjTimerCallbacks;
+    u32 *callbackTable = &gMainObjTimerCallbacks;
     stepPtr = ((u8 *)entity) + 0x18;
-    sub_080C31E4(stepPtr, ((u8 *)entity) + 0x22, *pbb0);
+    sub_080C31E4(stepPtr, ((u8 *)entity) + 0x22, *callbackTable);
   }
   pcOffset = entity->scriptPc;
   pcWords = (u16 *)entity;

@@ -4,7 +4,7 @@ extern void sub_080C31E4(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 
 extern s32 gMainObjTimerCallbacks;
-extern u8 D_081021CC[];
+extern u8 gCrossfadePoseAttrs[];
 
 struct S_03000830 {
     u8 _0[4];
@@ -16,7 +16,7 @@ extern struct S_03000830 gCrossfadeGfxState;
 /* Update a scripted entity's step: track the step-phase counter in the shared
  * registers, and when it reaches 0x10 clear the parent flag, install the
  * special-action data, flag the child nodes and dispatch the script action. */
-void sub_080ABD6C(void *entity)
+void updateCrossfadePoseStep(void *entity)
 {
     void *parent;
     void *component;
@@ -49,7 +49,7 @@ void sub_080ABD6C(void *entity)
         *(u16 *)((u8 *)parent + 2) = newFlags;
         initCrossfadeGfxState();
         *(u8 *)(*(u8 **)((u8 *)component + 0x28) + 1) = 5;
-        copyPoseAttrs(*(void **)((u8 *)component + 0x28), D_081021CC);
+        copyPoseAttrs(*(void **)((u8 *)component + 0x28), gCrossfadePoseAttrs);
 
         *(u8 *)(*(u8 **)((u8 *)extras + 0x50) + 0x4C) = 1;
         *(u8 *)(*(u8 **)((u8 *)extras + 0x54) + 0x50) = 1;

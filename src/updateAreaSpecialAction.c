@@ -19,7 +19,7 @@ struct S_02025FF0_830E0 {
 };
 extern struct S_02025FF0_830E0 gMainWorkspace;
 
-void sub_080830E0(void *arg0)
+void updateAreaSpecialAction(void *arg0)
 {
     u8 *r6 = (u8 *)arg0;
     u8 *r8 = *(u8 **)(r6 + 0x6C) + 4;

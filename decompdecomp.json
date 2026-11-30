@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795996930.0760336,
- "revision": 75914,
+ "saved_at": 1795999658.3444283,
+ "revision": 75926,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2245,17 +2245,6 @@
     "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
-  },
-  "598868:134816596": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "releaseTrackerAndDispatch",
-   "vram": 134816596
   }
  },
  "instructions": "",
@@ -2884,8 +2873,7 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -14000,8 +13988,8 @@
   },
   "sub_0806005C": {
    "vram": 134611036,
-   "best_score": 3185,
-   "best_by": "permuter-8589936782"
+   "best_score": 3175,
+   "best_by": "opencode-hy4-flash-free-95"
   },
   "sub_0806032C": {
    "vram": 134611756,
@@ -14953,7 +14941,7 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_0806DE0C": {
+  "playPhaseChangeSound": {
    "vram": 134667788,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -16818,10 +16806,10 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_080830E0": {
+  "updateAreaSpecialAction": {
    "vram": 134754528,
    "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "readable": true
   },
   "sub_080831DC": {
    "vram": 134754780,
@@ -17011,7 +16999,7 @@
   "retargetActionForPhase": {
    "vram": 134768200,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "sub_08086744": {
    "vram": 134768452,
@@ -18688,10 +18676,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_08091EE0": {
+  "spawnCameraRelativeTrackedSprite": {
    "vram": 134815456,
    "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "readable": true
   },
   "stepPositionedTaskScript": {
    "vram": 134815900,
@@ -22178,10 +22166,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": true
   },
-  "sub_080ABD6C": {
+  "updateCrossfadePoseStep": {
    "vram": 134921580,
    "matched_by": "opencode-iceman-contributor-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080ABE68": {
    "vram": 134921832,
@@ -24428,10 +24416,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080BC050": {
+  "spawnActorActionEffect": {
    "vram": 134987856,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080BC14C": {
    "vram": 134988108,
@@ -25270,8 +25258,8 @@
   },
   "sub_080C2E4C": {
    "vram": 135016012,
-   "matched_by": "autopilot",
-   "readable": false
+   "best_score": 215,
+   "best_by": "autopilot"
   },
   "copyBytes": {
    "vram": 135016040,
@@ -40752,7 +40740,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0806DE0C",
+   "name": "playPhaseChangeSound",
    "vram": 134667788,
    "size": 44,
    "status": "open"
@@ -43074,7 +43062,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080830E0",
+   "name": "updateAreaSpecialAction",
    "vram": 134754528,
    "size": 252,
    "status": "open"
@@ -45420,7 +45408,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08091EE0",
+   "name": "spawnCameraRelativeTrackedSprite",
    "vram": 134815456,
    "size": 444,
    "status": "open"
@@ -49818,7 +49806,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080ABD6C",
+   "name": "updateCrossfadePoseStep",
    "vram": 134921580,
    "size": 252,
    "status": "open"
@@ -52590,7 +52578,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080BC050",
+   "name": "spawnActorActionEffect",
    "vram": 134987856,
    "size": 252,
    "status": "open"
@@ -57266,6 +57254,12 @@
    "kind": "func"
   },
   {
+   "name": "playPhaseChangeSound",
+   "address": 134667788,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "spawnKind2CEntity",
    "address": 134668564,
    "size": 64,
@@ -57602,6 +57596,12 @@
    "kind": "func"
   },
   {
+   "name": "updateAreaSpecialAction",
+   "address": 134754528,
+   "size": 252,
+   "kind": "func"
+  },
+  {
    "name": "setupMovingAttackEffect",
    "address": 134756124,
    "size": 260,
@@ -57785,6 +57785,12 @@
    "name": "spawnType211Effect",
    "address": 134815292,
    "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "spawnCameraRelativeTrackedSprite",
+   "address": 134815456,
+   "size": 444,
    "kind": "func"
   },
   {
@@ -58334,6 +58340,12 @@
    "kind": "func"
   },
   {
+   "name": "updateCrossfadePoseStep",
+   "address": 134921580,
+   "size": 252,
+   "kind": "func"
+  },
+  {
    "name": "updateActorFacingStep",
    "address": 134921988,
    "size": 336,
@@ -58667,6 +58679,12 @@
    "name": "positionAttachedParts",
    "address": 134986316,
    "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "spawnActorActionEffect",
+   "address": 134987856,
+   "size": 252,
    "kind": "func"
   },
   {
@@ -59816,6 +59834,12 @@
    "kind": "data"
   },
   {
+   "name": "gCrossfadePoseAttrs",
+   "address": 135274956,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gCompositePartParams",
    "address": 135274996,
    "size": 0,
@@ -60016,6 +60040,12 @@
   {
    "name": "gKind67ChainedLayerAttrs",
    "address": 135278088,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gActorEffectGfxTable",
+   "address": 135278348,
    "size": 0,
    "kind": "data"
   },
@@ -60482,6 +60512,12 @@
    "kind": "data"
   },
   {
+   "name": "gActionEffectTimerTable",
+   "address": 140964060,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gScriptedAttackCmdTableSound",
    "address": 140966140,
    "size": 0,
@@ -60680,7 +60716,7 @@
   },
   {
    "address": 33710064,
-   "type": "struct WS_FIELDS",
+   "type": "struct S_02025FF0_830E0",
    "source": "match"
   },
   {
@@ -60705,7 +60741,7 @@
   },
   {
    "address": 50333744,
-   "type": "vu16",
+   "type": "struct S_03000830",
    "source": "match"
   },
   {
@@ -61319,6 +61355,16 @@
    "source": "match"
   },
   {
+   "address": 135267864,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 135267880,
+   "type": "u32[]",
+   "source": "match"
+  },
+  {
    "address": 135267972,
    "type": "s16[]",
    "source": "match"
@@ -61445,6 +61491,11 @@
   },
   {
    "address": 135274872,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 135274956,
    "type": "u8[]",
    "source": "match"
   },
@@ -61616,6 +61667,11 @@
   {
    "address": 135278088,
    "type": "u16[]",
+   "source": "match"
+  },
+  {
+   "address": 135278348,
+   "type": "u8[]",
    "source": "match"
   },
   {
