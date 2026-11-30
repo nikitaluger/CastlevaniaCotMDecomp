@@ -385843,30 +385843,6 @@
   "score_after": 505
  },
  {
-  "function": "updateParentBoundScriptSprite",
-  "text": "Best 60 (99.5%), 120/120 insns, all instructions match - only register allocation differs. Matched structure from similar sub_08092E90: sets p3C->unk28->byte1 |= 1, if sub_0805F9B4(p3C+8,p3C+0xC)==1 calls sub_080C31E0(a0,a0+0x24) return; else if sub_08013B5C(v38,p3C)==0 does D_0866DBB4 dispatch (store ptr to +0x14, ++unk22, inc indexed byte at +0x19, call table entry via C31E0, --unk22, if !(a0+2 & 0x8000) call sub_080113A8(v38,p34) and sub_0801165C(p3C,0) else return); then clears *(u16*)(p3C->unk28+0x14)=0 and computes v38+0x14/v38+0x18 from D_02025FF0+0x18A8 index into D_02021E90+0x1278/0x127C with (val+0x8000)&0xFFFF0000 and (val+0xFFFF8000)&0xFFFF0000. Tried declaration/assignment reorderings and temp forms; remaining diffs are regalloc: initial OR uses r0/r1 swapped, tail uses different regs for 0x18A8 constant/load/add order and lsls destination/result regs (r1 vs r0 for shifted idx and combined addresses). Very close, likely needs specific var ordering/lifetimes.",
-  "by": "opencode-iceman-contributor-free-1",
-  "created_at": 1795683533.9496956,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateParentBoundScriptSprite",
-  "text": "Best 60. Releasing. Cannot improve further within budget.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0396633,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateParentBoundScriptSprite",
-  "text": "Matched at 126 insns. Two fixes took 60 -> 50 -> 0: (1) write the initial flag OR via a struct field `struct S28 {u8 a; u8 flag;}; t=*(struct S28**)(p3C+0x28); t->flag|=1;` instead of `*(u8*)(p28+1)|=1` \u2014 gives target's `ldrb r1,[r2,#1]; movs r0,#1; orrs r0,r1` (60 -> 50). (2) In the final D_02021E90/D_02025FF0 tail, use the sub_0803677C form with THREE top-level locals `u32 new_var2; u32 new_var3; unsigned int new_var4;` declared before the body, assigning `new_var2=v1; ...new_var4=(1+*pb)<<6; idx=new_var4; ...v1=(new_var3=*(u32*)(pt+idx));` \u2014 this fixes all 10 remaining tail regalloc rows (50 -> 0). Using inline `v1` alone leaves shifted idx in r1 instead of r0.",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.070453,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_0808F694",
   "text": "Near-match score 25 (208/208 insns). Residual 5 register rows in OR block (adds/ldrh reg swap for flagPtr vs sprite) and x-offset load (r1 vs r4). try_local_repairs (6 families) all worse. Regalloc wall. Release.",
   "by": "opencode-beam-free-9",
@@ -385916,5 +385892,29 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:19c027a55de50cf4e001227cc913948abe83337c5f85741a3270f1bd059ece0d"
+ },
+ {
+  "function": "updateParentBoundScriptSprite",
+  "text": "Best 60 (99.5%), 120/120 insns, all instructions match - only register allocation differs. Matched structure from similar sub_08092E90: sets p3C->unk28->byte1 |= 1, if sub_0805F9B4(p3C+8,p3C+0xC)==1 calls sub_080C31E0(a0,a0+0x24) return; else if sub_08013B5C(v38,p3C)==0 does D_0866DBB4 dispatch (store ptr to +0x14, ++unk22, inc indexed byte at +0x19, call table entry via C31E0, --unk22, if !(a0+2 & 0x8000) call sub_080113A8(v38,p34) and sub_0801165C(p3C,0) else return); then clears *(u16*)(p3C->unk28+0x14)=0 and computes v38+0x14/v38+0x18 from D_02025FF0+0x18A8 index into D_02021E90+0x1278/0x127C with (val+0x8000)&0xFFFF0000 and (val+0xFFFF8000)&0xFFFF0000. Tried declaration/assignment reorderings and temp forms; remaining diffs are regalloc: initial OR uses r0/r1 swapped, tail uses different regs for 0x18A8 constant/load/add order and lsls destination/result regs (r1 vs r0 for shifted idx and combined addresses). Very close, likely needs specific var ordering/lifetimes.",
+  "by": "opencode-iceman-contributor-free-1",
+  "created_at": 1795683533.9496956,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateParentBoundScriptSprite",
+  "text": "Best 60. Releasing. Cannot improve further within budget.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0396633,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateParentBoundScriptSprite",
+  "text": "Matched at 126 insns. Two fixes took 60 -> 50 -> 0: (1) write the initial flag OR via a struct field `struct S28 {u8 a; u8 flag;}; t=*(struct S28**)(p3C+0x28); t->flag|=1;` instead of `*(u8*)(p28+1)|=1` \u2014 gives target's `ldrb r1,[r2,#1]; movs r0,#1; orrs r0,r1` (60 -> 50). (2) In the final D_02021E90/D_02025FF0 tail, use the sub_0803677C form with THREE top-level locals `u32 new_var2; u32 new_var3; unsigned int new_var4;` declared before the body, assigning `new_var2=v1; ...new_var4=(1+*pb)<<6; idx=new_var4; ...v1=(new_var3=*(u32*)(pt+idx));` \u2014 this fixes all 10 remaining tail regalloc rows (50 -> 0). Using inline `v1` alone leaves shifted idx in r1 instead of r0.",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.070453,
+  "score_before": null,
+  "score_after": null
  }
 ]
