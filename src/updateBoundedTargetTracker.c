@@ -3,7 +3,7 @@ void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
 void sub_080C31E4(void *, void *, s32);
 
-void sub_080A4CD4(u8 *self)
+void updateBoundedTargetTracker(u8 *self)
 {
     u8 *target = *(u8 **)(self + 0x38);
     u8 *owner = *(u8 **)(self + 0x3C);

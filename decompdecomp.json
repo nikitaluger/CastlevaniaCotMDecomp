@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795999658.3444283,
- "revision": 75926,
+ "saved_at": 1796000864.1683118,
+ "revision": 75934,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2246,16 +2246,15 @@
     "-fprologue-bugfix"
    ]
   },
-  "450060:134667788": {
+  "798284:135016012": {
+   "vram": 135016012,
+   "function": "sub_080C2E4C",
    "toolchain": "agbcc",
    "flags": [
-    "-mthumb-interwork",
     "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "playPhaseChangeSound",
-   "vram": 134667788
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
   }
  },
  "instructions": "",
@@ -2882,10 +2881,10 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589938947": "common_local_source_8589938947.h",
   "local_source_8589939021": "common_local_source_8589939021.h",
+  "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -21258,10 +21257,10 @@
    "best_score": 10,
    "best_by": "opencode-deepseek-v4.1-flash-2"
   },
-  "sub_080A4CD4": {
+  "updateBoundedTargetTracker": {
    "vram": 134892756,
    "matched_by": "opencode-hy4-flash-free-64",
-   "readable": false
+   "readable": true
   },
   "sub_080A4DD0": {
    "vram": 134893008,
@@ -24458,10 +24457,10 @@
    "best_score": 380,
    "best_by": "opencode-hungerg-free-3"
   },
-  "sub_080BC478": {
+  "updateHitTestTargetTracker": {
    "vram": 134988920,
    "matched_by": "opencode-hy4-flash-free-64",
-   "readable": false
+   "readable": true
   },
   "sub_080BC574": {
    "vram": 134989172,
@@ -25270,8 +25269,8 @@
   },
   "sub_080C2E4C": {
    "vram": 135016012,
-   "best_score": 215,
-   "best_by": "autopilot"
+   "matched_by": "opencode-hy4-flash-free-64",
+   "readable": false
   },
   "copyBytes": {
    "vram": 135016040,
@@ -25400,7 +25399,8 @@
   "sub_080BB984": "local_source_8589938850",
   "sub_080BE99C": "local_source_8589938934",
   "sub_080BEF60": "local_source_8589938947",
-  "sub_080C0DA0": "local_source_8589939021"
+  "sub_080C0DA0": "local_source_8589939021",
+  "sub_080C2E4C": "local_source_8589939072"
  },
  "layout": [
   {
@@ -48648,7 +48648,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080A4CD4",
+   "name": "updateBoundedTargetTracker",
    "vram": 134892756,
    "size": 252,
    "status": "open"
@@ -52626,7 +52626,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080BC478",
+   "name": "updateHitTestTargetTracker",
    "vram": 134988920,
    "size": 252,
    "status": "open"
@@ -58244,6 +58244,12 @@
    "kind": "func"
   },
   {
+   "name": "updateBoundedTargetTracker",
+   "address": 134892756,
+   "size": 252,
+   "kind": "func"
+  },
+  {
    "name": "initScriptedEffectEntitySprite",
    "address": 134893808,
    "size": 260,
@@ -58696,6 +58702,12 @@
   {
    "name": "spawnActorActionEffect",
    "address": 134987856,
+   "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "updateHitTestTargetTracker",
+   "address": 134988920,
    "size": 252,
    "kind": "func"
   },

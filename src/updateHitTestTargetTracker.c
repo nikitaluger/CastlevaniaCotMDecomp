@@ -4,7 +4,7 @@ void syncSpriteToWorldPosition(void *, void *);
 s32 sub_080C31E0(s32, s32);
 void sub_080C31E4(void *, void *, u32);
 
-void sub_080BC478(void *arg0) {
+void updateHitTestTargetTracker(void *arg0) {
     void *script;
     void *state;
     s32 callback;
