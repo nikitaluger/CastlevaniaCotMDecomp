@@ -14,7 +14,7 @@ struct SubObj {
 
 /* Dispatch this object's script handler, first unlinking a stale child object
  * recorded in its sub-object when one is present. */
-void releaseTrackerAndDispatch(struct MainObj *self) {
+void sub_08092354(struct MainObj *self) {
     struct SubObj *sub = self->sub;
     if (sub->child != 0) {
         freeMotionTracker();
