@@ -10043,13 +10043,13 @@
 <g><title>sub_08092350: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08092354: {&#x27;matched&#x27;: 1}</title>
+<g><title>releaseTrackerAndDispatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08092374: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTrackedSpriteTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080923C0: {&#x27;aside&#x27;: 1}</title>
+<g><title>getTrackedSpriteBehaviorIndex: {&#x27;aside&#x27;: 1}</title>
 <rect x="660.000" y="570" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>sub_080923D8: {&#x27;matched&#x27;: 1}</title>

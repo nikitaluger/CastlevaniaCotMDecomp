@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1795994881.3990912,
- "revision": 75876,
+ "saved_at": 1795996930.0760336,
+ "revision": 75914,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2245,17 +2245,6 @@
     "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
-  },
-  "597728:134815456": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "sub_08091EE0",
-   "vram": 134815456
   }
  },
  "instructions": "",
@@ -2884,13 +2873,12 @@
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
    "vram": 134218284,
-   "best_score": 9045,
+   "best_score": 8555,
    "best_by": "opencode-hy4-flash-free-111"
   },
   "sub_08000468": {
@@ -18315,8 +18303,8 @@
   },
   "sub_0808EB08": {
    "vram": 134802184,
-   "best_score": 8045,
-   "best_by": "permuter-8589939335"
+   "best_score": 4190,
+   "best_by": "opencode-hy4-flash-free-97"
   },
   "updateRoomAnchoredScriptedAttackWithSound": {
    "vram": 134802692,
@@ -18718,12 +18706,12 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08092354": {
+  "releaseTrackerAndDispatch": {
    "vram": 134816596,
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08092374": {
+  "updateTrackedSpriteTarget": {
    "vram": 134816628,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -45456,19 +45444,19 @@
    "status": "open"
   },
   {
-   "name": "sub_08092354",
+   "name": "releaseTrackerAndDispatch",
    "vram": 134816596,
    "size": 30,
    "status": "open"
   },
   {
-   "name": "sub_08092374",
+   "name": "updateTrackedSpriteTarget",
    "vram": 134816628,
    "size": 74,
    "status": "open"
   },
   {
-   "name": "sub_080923C0",
+   "name": "getTrackedSpriteBehaviorIndex",
    "vram": 134816704,
    "size": 24,
    "status": "asm"
@@ -57800,6 +57788,24 @@
    "kind": "func"
   },
   {
+   "name": "releaseTrackerAndDispatch",
+   "address": 134816596,
+   "size": 30,
+   "kind": "func"
+  },
+  {
+   "name": "updateTrackedSpriteTarget",
+   "address": 134816628,
+   "size": 74,
+   "kind": "func"
+  },
+  {
+   "name": "getTrackedSpriteBehaviorIndex",
+   "address": 134816704,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "stepPositionedEntityScript",
    "address": 134817256,
    "size": 284,
@@ -59614,6 +59620,18 @@
   {
    "name": "gAttackEffectFrameTable",
    "address": 135267776,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gTrackedSpriteInitTable",
+   "address": 135267864,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gTrackedSpriteMotionTable",
+   "address": 135267880,
    "size": 0,
    "kind": "data"
   },
@@ -66693,7 +66711,7 @@
    "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-tidepool-alpha-free) said in their notes that no C makes it: Why it cannot get closer: confirmed this session (1 compile, 355, 69 total attempts). All 15 real body instructions are byte-exact (s16 load of 0x020279E8 via [r0,r1] with r1=0, cmp 1 / cmp 3, movs/rsbs/b, returns 0/1/-1). The sole residual is agbcc's unconditional `push {lr}` ... `pop {r1}; bx r1` "
   },
   {
-   "name": "sub_080923C0",
+   "name": "getTrackedSpriteBehaviorIndex",
    "vram": 134816704,
    "not_c": {
     "opencode-free-1": {

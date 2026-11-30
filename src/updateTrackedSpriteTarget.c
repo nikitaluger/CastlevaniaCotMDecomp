@@ -3,7 +3,7 @@
  * state's stored coordinates. */
 s32 sub_080160A0(s32, s32, s32, s32, void *);
 
-void sub_08092374(void *entity, void *target) {
+void updateTrackedSpriteTarget(void *entity, void *target) {
     s32 position;
     u16 *flags;
     void *state;

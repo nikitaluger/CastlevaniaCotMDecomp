@@ -75,7 +75,7 @@ void sub_0800022C(void)
                 if (diff > 0) {
                     dma[0] = p[0];
                     dma[1] = dest;
-                    dma[2] = 0x84000000u | ((u32)diff >> 2);
+                    dma[2] = 0x84000000u | (u32)(diff >> 2);
                     (void)dma[2];
                 }
             }
@@ -107,19 +107,19 @@ void sub_0800022C(void)
             sub_08002B80(0);
             sub_080007D8();
 
-            {
-                volatile u32 *c = (volatile u32 *)(cam + 0x146C);
-                u32 v = *c & 0x02025B80;
-                if (v == 0x02025B80) v = 0xFF;
-                sub_080C2F34(v);
-                sub_08016F8(*(volatile u32 *)0x04000006);
-                *(volatile u16 *)(cam - 0x146C) = *(volatile u16 *)0x34BC;
-
+            for (;;) {
                 sub_080007D8();
-                for (;;) {
-                    if ((s32)((u32)*(volatile u16 *)(cam + 0x12) << 16) >=
-                        (s32)((u32)*(volatile u16 *)(cam + 0x10) << 16) &&
-                        (s32)((u32)*(volatile u16 *)(cam - 0x146C + 0x12) << 16) >=
+                {
+                    volatile u32 *c = (volatile u32 *)(cam + 0x146C);
+                    u32 v = *c & 0x02025B80;
+                    if (v == 0x02025B80) v = 0xFF;
+                    sub_080C2F34(v);
+                    sub_08016F8(*(volatile u32 *)0x04000006);
+                    *(volatile u16 *)(cam - 0x146C) = *(volatile u16 *)0x34BC;
+                }
+                if ((s32)((u32)*(volatile u16 *)(cam + 0x12) << 16) >=
+                    (s32)((u32)*(volatile u16 *)(cam + 0x10) << 16)) {
+                    if ((s32)((u32)*(volatile u16 *)(cam - 0x146C + 0x12) << 16) >=
                         (s32)((u32)*(volatile u16 *)(cam - 0x146C + 0x10) << 16)) {
                         *(volatile u16 *)(cam + 0x12) = 0xFFFF;
                         if ((s32)((u32)*(volatile u16 *)(cam + 0x12) << 16) < 0) {
@@ -135,7 +135,6 @@ void sub_0800022C(void)
                             }
                         }
                     }
-                    sub_080007D8();
                 }
             }
         }
