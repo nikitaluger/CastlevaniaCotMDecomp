@@ -385294,6 +385294,30 @@
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:c7dfa7135fc089db12b38db53d17721bc8a82097505055f45e021e103d40563f"
  },
  {
+  "function": "sub_080A6AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed agbcc register-allocator coloring wall (43 attempts / 8 agents, best 3860, revision c31c57f72860f4a876bb). Target prologue saves r8 and sb(r9) as callee-saved (`mov r7,sb; mov r6,r8; push {r6,r7}; mov r8,r0`) and keeps them live; installed agbcc never allocates those high registers, so every instruction touching them differs from any C spelling. Residual: target `< mov r7,sb` (draft missing), `mov r6,r8` (draft `mov r7,r8`), `push {r6,r7}` (draft `push {r7}`), `ldr r1,[r0,#0x3c]` (draft `ldr r0,...`). All flag profiles and 500+ deep-permuter trials are neutral. Do not rehash. A compiler version that allocates r8/r9 as callee-saved would be required; only agbcc installed here.",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1796001368.2580626,
+  "score_before": 3860,
+  "score_after": 3860
+ },
+ {
+  "function": "sub_080B104C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal agbcc -Os register-coloring wall, confirmed by prior agents (best 1355, ~186 attempts / 7+ agents, 116/116 target instructions present). Residual is only regalloc (target x in r3/base in r4 reused vs draft x in r2/base reloaded) plus a 2-byte branch offset; all spellings, types, scopes, flags and ~24 local repairs were neutral or worse. No new compile spent this session \u2014 notes from prior agents were explicit not to retry C spellings. Only lever left is a per-function compiler/profile override via suggest().",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1796001370.0673234,
+  "score_before": 1355,
+  "score_after": 1355
+ },
+ {
+  "function": "sub_0808D6C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Documented compiler-version/codegen wall, score 4950 floor, ~61 attempts. Target uses register-offset Thumb-1 `ldsh rX,[rY,r6]` with movs r6,#imm (6/0x0E/0x16/0x1E); installed agbcc -O2 constant-folds to immediate `ldrh` and peepholes ldsh->ldrh, and adds/coalesces the extra `adds r4,r0,#0`. Flags exonerated; no C spelling found that prevents it. No compile spent this session; handing back to queue.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1796001391.880579,
+  "score_before": 4950,
+  "score_after": 4950
+ },
+ {
   "function": "advanceAnimationByDelta",
   "text": "Stub only; cannot match in budget. Releasing.",
   "by": "opencode-free-1",
@@ -385508,29 +385532,5 @@
   "created_at": 1795683534.9405031,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "sub_080A6AB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed agbcc register-allocator coloring wall (43 attempts / 8 agents, best 3860, revision c31c57f72860f4a876bb). Target prologue saves r8 and sb(r9) as callee-saved (`mov r7,sb; mov r6,r8; push {r6,r7}; mov r8,r0`) and keeps them live; installed agbcc never allocates those high registers, so every instruction touching them differs from any C spelling. Residual: target `< mov r7,sb` (draft missing), `mov r6,r8` (draft `mov r7,r8`), `push {r6,r7}` (draft `push {r7}`), `ldr r1,[r0,#0x3c]` (draft `ldr r0,...`). All flag profiles and 500+ deep-permuter trials are neutral. Do not rehash. A compiler version that allocates r8/r9 as callee-saved would be required; only agbcc installed here.",
-  "by": "opencode-hy4-flash-free-95",
-  "created_at": 1796001368.2580626,
-  "score_before": 3860,
-  "score_after": 3860
- },
- {
-  "function": "sub_080B104C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal agbcc -Os register-coloring wall, confirmed by prior agents (best 1355, ~186 attempts / 7+ agents, 116/116 target instructions present). Residual is only regalloc (target x in r3/base in r4 reused vs draft x in r2/base reloaded) plus a 2-byte branch offset; all spellings, types, scopes, flags and ~24 local repairs were neutral or worse. No new compile spent this session \u2014 notes from prior agents were explicit not to retry C spellings. Only lever left is a per-function compiler/profile override via suggest().",
-  "by": "opencode-hy4-flash-free-96",
-  "created_at": 1796001370.0673234,
-  "score_before": 1355,
-  "score_after": 1355
- },
- {
-  "function": "sub_0808D6C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Documented compiler-version/codegen wall, score 4950 floor, ~61 attempts. Target uses register-offset Thumb-1 `ldsh rX,[rY,r6]` with movs r6,#imm (6/0x0E/0x16/0x1E); installed agbcc -O2 constant-folds to immediate `ldrh` and peepholes ldsh->ldrh, and adds/coalesces the extra `adds r4,r0,#0`. Flags exonerated; no C spelling found that prevents it. No compile spent this session; handing back to queue.",
-  "by": "opencode-hy4-flash-free-96",
-  "created_at": 1796001391.880579,
-  "score_before": 4950,
-  "score_after": 4950
  }
 ]
