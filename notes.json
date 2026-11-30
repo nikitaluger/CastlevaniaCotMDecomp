@@ -385870,14 +385870,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:19c027a55de50cf4e001227cc913948abe83337c5f85741a3270f1bd059ece0d"
  },
  {
-  "function": "updateChildListBehaviorScript",
-  "text": "Score 200 (98.2%). Single literal pool offset diff. Releasing.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9654667,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08092420",
   "text": "[Released without compiling it once; notes not checked by a compile.] Same entity-script family wall. Best 260. Release.",
   "by": "opencode-beam-free-9",
@@ -385969,5 +385961,13 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:af1ac6273ceedaae62f74795dae5b1880e684dbcc4f7653dae5cf84b22609e62"
+ },
+ {
+  "function": "updateChildListBehaviorScript",
+  "text": "Score 200 (98.2%). Single literal pool offset diff. Releasing.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9654667,
+  "score_before": null,
+  "score_after": null
  }
 ]
