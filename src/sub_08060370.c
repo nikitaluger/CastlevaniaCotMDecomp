@@ -10,7 +10,7 @@ struct S_02021E90_370 {
 };
 extern struct S_02021E90_370 gCameraState;
 
-void sub_08060370(void) {
+s32 sub_08060370(void) {
     u8 t;
     gCameraState.f1454 += 1;
     t = gCameraState.f145C | 4;
@@ -19,4 +19,5 @@ void sub_08060370(void) {
         gCameraState.f145C = t & 0xFD;
         gCameraState.f143C = gCameraState.f1444;
     }
+    return 0;
 }
