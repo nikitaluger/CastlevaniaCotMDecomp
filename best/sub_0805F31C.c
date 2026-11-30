@@ -2,8 +2,8 @@ extern void sub_080008A0(void *dst, u32 value, u32 len);
 extern s32 isGameStatusFlagSet(u32 flag);
 extern void sub_08000900(u8 *src, u8 *dst, u32 size);
 extern void decompressToVram(u32 *src, void *dst);
-extern void _call_via_r1(void);
-extern void _call_via_r2(void);
+extern void sub_080C31E0(void *, void *);
+extern void sub_080C31E4(void *, void *, void *);
 
 extern u16 D_020279F0[];
 extern u16 D_020226EC[];
@@ -41,8 +41,10 @@ void sub_0805F31C(u8 *arg, u32 len) {
     base = (u8 **)(arg + 0x3c);
     sub_080008A0(buf, 0x80, len);
     flag = 0;
-    if (*(u16 *)(*base + 0x14) != 0)
-        flag = isGameStatusFlagSet(0) != 0;
+    if (*(u16 *)(*base + 0x14) != 0) {
+        s32 res = isGameStatusFlagSet(0);
+        flag = (u32)(res | -res) >> 31;
+    }
     i = 0;
     *(u32 *)(buf + 0x80) = (u32)(arg + 0x18);
     *(u32 *)(buf + 0x84) = (u32)(arg + 0x22);
@@ -126,12 +128,11 @@ afterDma:
         decompressToVram((u32 *)D_06013800, (void *)D_0862ED5C);
 callbacks:
     i = *(s16 *)(arg + 0x22);
-    *(u8 *)(arg + i * 2 + 0x19) = (u8)(*(s16 *)(arg + 0x1c));
+    *(u8 *)(arg + i * 2 + 0x19) = 0;
+    sub_080C31E4(arg + 0x18, arg + 0x22, *(void **)D_06014000);
     *(u8 *)(arg + i * 2 + 0x19) = 1;
     {
-        u32 k = *(u8 *)(arg + 0x22);
-        _call_via_r2();
-        (void)k;
+        u32 b2 = *(u8 *)(arg + 0x18 + i * 2);
+        sub_080C31E0(arg, *(void **)(*(u32 *)(arg + 0x14) + b2 * 4));
     }
-    _call_via_r1();
 }

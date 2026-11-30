@@ -6341,7 +6341,7 @@
 <g><title>sub_08055D94: {&#x27;aside&#x27;: 1}</title>
 <rect x="290.000" y="420" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_08055FAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateChildListBehaviorScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080560A8: {&#x27;matched&#x27;: 1}</title>
@@ -8081,7 +8081,7 @@
 <g><title>spawnActorSubObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0807599C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActiveActorMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08075A98: {&#x27;matched&#x27;: 1}</title>

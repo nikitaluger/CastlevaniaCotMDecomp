@@ -8,7 +8,7 @@ s16 divInt32(s32, s32);
 /* Advance one entity's motion while it is active: clamp and propagate a large
  * coordinate to its child nodes, integrate position from the physics body's
  * velocity, and despawn when the velocity expires or global state ends it. */
-void sub_0807599C(u8 *entity)
+void updateActiveActorMotion(u8 *entity)
 {
   u8 *owner;
   u8 *body;

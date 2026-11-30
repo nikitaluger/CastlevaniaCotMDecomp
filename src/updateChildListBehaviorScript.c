@@ -14,7 +14,7 @@ void sub_08056BF0(void *, void *);
 /* Advance one step of an entity's behaviour script. First propagate the
  * component's position and active state to its linked list of child entities,
  * then run the script action selected by the current step. */
-void sub_08055FAC(void *entity)
+void updateChildListBehaviorScript(void *entity)
 {
   int argAddr;
   void *parent;
