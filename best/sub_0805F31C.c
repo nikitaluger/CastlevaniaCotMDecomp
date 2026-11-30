@@ -38,7 +38,7 @@ void sub_0805F31C(u8 *arg, u32 len) {
     u16 a, b;
     u32 t;
 
-    base = (u8 **)(arg + 0x3c);
+    base = *(u8 ***)(arg + 0x3c);
     sub_080008A0(buf, 0x80, len);
     flag = 0;
     if (*(u16 *)(*base + 0x14) != 0) {

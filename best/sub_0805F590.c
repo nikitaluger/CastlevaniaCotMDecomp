@@ -62,9 +62,10 @@ void sub_0805F590(struct Entity *obj)
     state->count = count;
 
     {
+        u8 *cam = (u8 *)&gCameraState;
         u32 k = gMainWorkspace.cameraIndex + 1;
         u32 off = k << 6;
-        s32 vy = *(s32 *)((u8 *)&gCameraState + 0x1278 + off);
+        s32 vy = *(s32 *)(cam + 0x1278 + off);
         s32 y, vx, x;
         if (vy < 0)
             vy += 0xffff;

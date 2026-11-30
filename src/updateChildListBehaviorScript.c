@@ -1,11 +1,11 @@
 void applySpritePaletteVariant(void *, void *);
 s32 checkActorViewBounds(void *, void *);
-s32 detectActorHit(void *, void *, void *);
+s32 sub_08013558(void *, void *, void *);
 void spawnContactEffectOnHit(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
 void updateActorWorldPosition(void *);
 s32 updateObjectDisplayState(void *, void *);
-void syncSpriteToWorldPosition(void *, void *);
+void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
 void sub_080C31E4(void *, void *, u32);
 void sub_08056BD8(void *, void *);
@@ -29,7 +29,7 @@ void updateChildListBehaviorScript(void *entity)
   {
     return;
   }
-  if (detectActorHit(parent, component, *((void **) (((u8 *) component) + 0x28))) != 0)
+  if (sub_08013558(parent, component, *((void **) (((u8 *) component) + 0x28))) != 0)
   {
     spawnContactEffectOnHit(self, *((void **) (((u8 *) component) + 0x28)));
   }
@@ -80,5 +80,5 @@ void updateChildListBehaviorScript(void *entity)
     sub_080C31E0((s32) entity, *((s32 *) (((u32) (opcode * 4)) + (*((u32 *) (((u8 *) entity) + 0x14))))));
     *((u16 *) (((u8 *) entity) + 0x22)) = (*((u16 *) (((u8 *) entity) + 0x22))) - 1;
   }
-  syncSpriteToWorldPosition(entity, parent);
+  sub_08013C8C(entity, parent);
 }

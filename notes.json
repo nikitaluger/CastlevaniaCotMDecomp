@@ -10880,14 +10880,6 @@
   "score_after": null
  },
  {
-  "function": "sub_08083EBC",
-  "text": "m2c-based rewrite scored 440 (96%). Register allocation differs. Next agent can try local declaration order to fix regalloc.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9534361,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080C02CC",
   "text": "Best score 15 (97%): 4 of 5 instructions match; the only difference is target computes the pointer increment and returned byte in r3 (`adds r3,r2,#1; str r3,[r1,#0x40]; ldrb r3,[r2]`) while any C form I write uses r0. Caller sub_080C02EC also reads the result from r3. Tried u8/s32/void returns, volatile pointer, result local, struct field access \u2014 always r0. This looks like hand-written assembly or a custom return convention not expressible in C under the no-inline-asm rule.",
   "by": "opencode-hy4-flash-free-1",
@@ -37796,14 +37788,6 @@
   "text": "Body is byte-identical at score 235 (all 14 target insns: ldr r0,=0x020279D0; ldr r1,[r0,#4]; cmp; beq; movs r2,#0; loop ldr r0,[r1]; str r2,[r0,#8]; ldr r1,[r1,#4]; cmp; bne; bx lr; pool correct). Only difference: agbcc emits push {lr}/pop {r0}/bx r0 for this branched leaf (16 insns) instead of bare bx lr (14), shifting pool/branch offsets by 2. Tried 3 equivalent loop structures (if+do-while, while, for+early return) \u2014 all 235; extern u32 D_020279D0[] with u32 indices regressed to 635 (wrong addressing). search_flags previously exhausted; agbcc-own-b3673d20 errors. Same systemic branchy-leaf frame problem as sub_08014900/1491C \u2014 needs a compiler that omits lr save for branchy leaves, not a C change.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.1016943,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_08083EBC",
-  "text": "Releasing after 3 compiles; remaining copy instruction in regalloc. Need deeper work later; best attempt kept at 360.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.1017337,
   "score_before": null,
   "score_after": null
  },
@@ -86712,14 +86696,6 @@
   "score_after": null
  },
  {
-  "function": "sub_08083EBC",
-  "text": "Proven wall at 360 (96.9%). 3 compiles floor at 360/3220/5215. 117/117 insns match. Sole structural issue: 256 computation allocates to r2 then copies to r1 (`movs r2,#0x80; lsls r2,#1; adds r1,r2,#0; subs r1,r1,r0; lsls r1,#8`) vs target `movs r1,#0x80; lsls r1,#1; subs r1,r1,r0; lsls r1,#8`. No C expression forces constant into r1 directly (tried local u32 v=256; (v - fn())<<8 etc.). Branch offsets differ by 2 due to literal pool position. Ordinary correct C, not hand asm, not not_c. Only compiler regalloc change fixes.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.3619187,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080C03A4",
   "text": "Proven intractable: 2 compiles at 1951 (69.5%), previous best 2341. Target uses specific callee-saved register allocation (r8=base, r5=ptr, r7=offset, r6=counter) that C cannot reproduce - compiler assigns first local to r4, doesn't map named variables to physical r8-r6. Loop address calc: target `mov r0,r8; adds r0,#4; adds r0,r7` vs agbcc `adds r0,r7,r1` (r1=r8+4). Literal pool order for 5 initial calls differs. Do-while, for, while all tried - floor at 1951. Spurious thunk call warnings. 64 insns, register allocation wall.",
   "by": "opencode-free-1",
@@ -88084,14 +88060,6 @@
   "text": "Permanent agbcc -O1 regalloc coin-flip wall at score 10. All 45/45 instructions byte-exact except single commutative add where target emits `adds r0,r0,r1` and agbcc emits `adds r1,r1,r0`, both operands dying at the add \u2014 no C spelling flips operand order. ~550+ prior attempts floor at 10; search_flags confirms -O1 optimal. Ordinary correct C, not asm, not not_c. Only a compiler/regalloc change fixes it.",
   "by": "opencode-free-1",
   "created_at": 1795683534.3692775,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_08083EBC",
-  "text": "MATCHED (126 insns). The prior best (360) had 117/117 insns but an extra `adds r1,r2,#0` copy in `(256 - sub_08072280(...)) << 8`. Fix: split into `s32 v = sub_08072280(a,b,c,d); s32 w = 0x100 - v; *(s16*)(p38+8) = (s16)(w << 8);` \u2014 two statements with a SEPARATE result variable. First attempt `v = 0x100; v -= call()` regressed to 2705 (global regalloc rotation); `v = call(); v = 0x100 - v` got to 15 (constant in r1 but `subs r0,r1,r0` dest r0); the separate `w` flips dest to r1 and matches. Parameter stays `void *arg0` with void* locals; do NOT use a typed `u8 *self` parameter (regressed to 745).",
-  "by": "opencode-hy4-flash-free-1",
-  "created_at": 1795683534.369319,
   "score_before": null,
   "score_after": null
  },
@@ -385870,6 +385838,14 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:19c027a55de50cf4e001227cc913948abe83337c5f85741a3270f1bd059ece0d"
  },
  {
+  "function": "updateChildListBehaviorScript",
+  "text": "Score 200 (98.2%). Single literal pool offset diff. Releasing.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9654667,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "sub_08092420",
   "text": "[Released without compiling it once; notes not checked by a compile.] Same entity-script family wall. Best 260. Release.",
   "by": "opencode-beam-free-9",
@@ -385963,11 +385939,87 @@
   "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:af1ac6273ceedaae62f74795dae5b1880e684dbcc4f7653dae5cf84b22609e62"
  },
  {
-  "function": "updateChildListBehaviorScript",
-  "text": "Score 200 (98.2%). Single literal pool offset diff. Releasing.",
+  "function": "updateAimedActorMotion",
+  "text": "m2c-based rewrite scored 440 (96%). Register allocation differs. Next agent can try local declaration order to fix regalloc.",
   "by": "opencode-free-1",
-  "created_at": 1795683533.9654667,
+  "created_at": 1795683533.9534361,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "updateAimedActorMotion",
+  "text": "Releasing after 3 compiles; remaining copy instruction in regalloc. Need deeper work later; best attempt kept at 360.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.1017337,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateAimedActorMotion",
+  "text": "Proven wall at 360 (96.9%). 3 compiles floor at 360/3220/5215. 117/117 insns match. Sole structural issue: 256 computation allocates to r2 then copies to r1 (`movs r2,#0x80; lsls r2,#1; adds r1,r2,#0; subs r1,r1,r0; lsls r1,#8`) vs target `movs r1,#0x80; lsls r1,#1; subs r1,r1,r0; lsls r1,#8`. No C expression forces constant into r1 directly (tried local u32 v=256; (v - fn())<<8 etc.). Branch offsets differ by 2 due to literal pool position. Ordinary correct C, not hand asm, not not_c. Only compiler regalloc change fixes.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.3619187,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateAimedActorMotion",
+  "text": "MATCHED (126 insns). The prior best (360) had 117/117 insns but an extra `adds r1,r2,#0` copy in `(256 - sub_08072280(...)) << 8`. Fix: split into `s32 v = sub_08072280(a,b,c,d); s32 w = 0x100 - v; *(s16*)(p38+8) = (s16)(w << 8);` \u2014 two statements with a SEPARATE result variable. First attempt `v = 0x100; v -= call()` regressed to 2705 (global regalloc rotation); `v = call(); v = 0x100 - v` got to 15 (constant in r1 but `subs r0,r1,r0` dest r0); the separate `w` flips dest to r1 and matches. Parameter stays `void *arg0` with void* locals; do NOT use a typed `u8 *self` parameter (regressed to 745).",
+  "by": "opencode-hy4-flash-free-1",
+  "created_at": 1795683534.369319,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080A6F3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Fresh current-input baseline rechecked at score 35. This is the known terminal agbcc coloring wall: 143/143 instructions match; only seven register rows differ. Target wants timer (work+0xf8-1) in r4 and work+0xf4 pointer in r5, while stock agbcc coalesces timer with scale in r6 and places the pointer in r4. No source or boundary change is justified. A per-function alternate compiler/allocator suggestion was submitted.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1796035429.7949226,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "sub_0807CD70",
+  "text": "Relocation wall: target single literal 0x02027718 vs candidate two-literal base+offset. Struct field approach 900 (register swap). Best 755 (two-literal). Release.",
+  "by": "opencode-beam-free-9",
+  "created_at": 1796035450.6386728,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:fc9da7619e3de76d7686142d35c3c0921610ea22dd7f8b53e61a16e6cbda1f44"
+ },
+ {
+  "function": "sub_08095D4C",
+  "text": "Score 355 (96.9%, 117/116 insns), 13 diff rows, all regalloc/reorder/literal-pool-decode artifacts. Pervasive r2<->r3 coloring swap and fallback zero-reg differences (target keeps zero in r2 at row 77; candidate omits and uses r3 for 0x1000 mask / r0-r1 for flags). Handoffs report terminal agbcc callee-saved/coloring wall (target self=r6/motion=r7 vs agbcc self=r7/motion=r6); flags/profile experiments previously reported no improvement. No source-level fix found in this pass.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1796035450.9687836,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:01a8c39ba7380027a2840ce6412fd49da2a0b8b361064792a0a89e3c1ed65dd8"
+ },
+ {
+  "function": "sub_080A2990",
+  "text": "Terminal agbcc callee-saved r6 coloring wall at score 340 (74/74 real insns; only 19 rows differ). Target pushes r4,r5,r6 and stages constants 0xFFFFC000 / 0x80<<9 in r6 with an `adds r1,r6,#0` copy before `orrs`; candidate keeps them in call-clobbered r1 and omits r6, shifting pc-relative pool offsets. 287 attempts / multiple agents; best 340 throughout; 35 local repairs and 27 explicit patches all best 340. This session recompiled saved best: 340 confirmed. Same wall family as sub_080C1274/sub_0805CE28/sub_080C1674. Needs compiler/version change.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1796035451.2851734,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:f661ddac9311e1b16b94ffc072f175661dd050f06bfa9f61f2444b9e28de8efe"
+ },
+ {
+  "function": "sub_08098428",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal agbcc allocator wall at score 275 (78/78 target insns; 17 diff rows all register-color). Target keeps VRAM base literal 0x020213E0 in r3 and computes pB via `adds r1,r3,#0; adds r1,#0x80`; candidate keeps literal in r1 and computes in r3, cascading into r8/sb swap, inner-loop temp rotations and one lsls reorder. ~285 variants / 18 explicit patches / 12 local repairs all best 275. Same register-color wall family. Needs compiler/version change.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1796035487.8873382,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "sub_0805A5F4",
+  "text": "Score 445 (96.3%, 123/123 insns). 20 diff rows: pervasive regalloc/operand swaps (r0/r1 on chase+0xA ldrsh/cmp and zero/0xA constants, r3/r1 elsewhere), one branch-target byte (53e0 vs 54e0), one inserted movs r0,r0 literal-pool artifact, one deleted movs. Matches prior handoffs: terminal agbcc -O2 allocation wall; 35+ prior identical-source judgments. _call_via_r2 linker name diagnostic present but source is historically best.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1796035501.0954366,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7e7a913dafcd0724c8f123155dd35d489d9215348e008afd1a1eaa6189032cae:49936fb1f46584b517f2154220e69afc6cd401cb7ff783bb208e19fbc3c7cca9"
  }
 ]
