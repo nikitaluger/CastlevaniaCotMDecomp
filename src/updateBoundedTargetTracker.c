@@ -3,7 +3,7 @@ void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
 void sub_080C31E4(void *, void *, s32);
 
-void updateBoundedTargetTracker(u8 *self)
+/* Update a bounded target-tracking scripted object: validate its world coordinates, advance the script step (including the mover-takeover branch), refresh the object's display state and sync the sprite to the target. */ void updateBoundedTargetTracker(u8 *self)
 {
     u8 *target = *(u8 **)(self + 0x38);
     u8 *owner = *(u8 **)(self + 0x3C);
