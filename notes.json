@@ -350085,14 +350085,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:be0b790dbe7a8f08ff86db17d0af577eb473463e1f9fc87e9f26292e40d84595:f3e3461f874b6b74bd12f6a58879b89a9b51844540d472b7e2f458a19ed6c12a"
  },
  {
-  "function": "sub_080248C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited candidate was empty (revision e3b0c44298fc1c149afb = empty tree), so no prior near-match C was recoverable. Function is 146 instructions / 292 bytes with a corrupted get_assembly view (only 57 lines rendered; machine draft fails at `bne #0x8024994##`). Decoded raw bytes manually: prologue push {r4-r7,lr}/mov r7,sl/mov r6,sb/mov r5,r8/push {r5,r6,r7}/sub sp,#4; mov r8,r0; r4=[self+0x38]; r5=[self+0x3c]; setAnimationFrame(r4, r5+0x34, 5, 0); level=*(s16*)(r5+0x48); sub_080C36E4(level,10) low-16 test -> branch +0xD4; getSpriteFacingSign(r4); if >=0 branch +0x7C else divInt32(level,10)<<16>>4 with -25600 constant then trig table 0x08671BFC via _call_via_r1; common join at +0xA4 adds 0x140000 and scripts dispatch like matched neighbour sub_080249E4. Known walls from prior sessions: stable allocator swap plus constant-address folding wall. Next step: rebuild C from raw decode and test whether the trig-table call sequence still triggers the folding wall before investing further.\nManual decode of raw ROM bytes and inspection of match history/notes (no compile: no candidate C existed to compile).\nConfirmed empty candidate and corrupted get_assembly; identified literal pools at 0x24930 and 0x249D8 and the three in-function branch targets; no score measured.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795801488.453521,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080C0DA0",
   "text": "Rechecked baseline once: score 265 (93.3%), 40 target insns vs 42 ours. Only difference is the documented frameless-leaf LR-frame wall: agbcc emits push {lr}, movs r0,r0, pop {r0}, bx r0 where ROM has bare bx lr plus a trailing movs r0,r0; all switch-body stores, MMIO addresses and control flow otherwise match. 10 prior compiles by 4 agents reached the same single diff. No legal C spelling or flag profile removes the frame (accepted shared knowledge). Nothing further to try.",
   "by": "opencode-hy4-flash-free-64",
@@ -350777,14 +350769,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:94f11c70ffed4d4b465d09f6ba916600f7ebd4e136c0ddaea1d53dabff9b0504:ee9466259247a53577c7cf35dfdb21e3ecb567c555acff6b75cdc4ef0e5b2068"
  },
  {
-  "function": "sub_080248C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-acquired this claim this session; inherited candidate is still empty (revision e3b0c44298fc1c149afb). The tool's get_assembly stops after 57 lines (branch into a mid-function literal pool at 0x24930) and m2c fails on `bne #0x8024994`; re-decoded raw bytes from 0x080248C0-0x080249E4 manually and confirmed the literal pools at 0x24930 (0xFFFF9C00, 0x08671BFC, 0x00000867, 0x0000FFEC) and 0x249D8 (0x08671BFC, 0x08671BD8), the bne/bge/b branch targets 0x24994/0x2493C/0x24964, callees sub_08011368, sub_080C36E4, sub_08014990, sub_080C364C, _call_via_r1 (0x080C31E0 via both trig tables), 0x08024E4A, 0x080C31E0/0x080C31E8, and the script-dispatch tail shared with matched neighbour sub_080249E4. Prior sessions report a stable allocator swap plus constant-address folding wall on the trig-table sequence. No compile spent: with no candidate and a corrupted view, this is not a productive first claim. Full raw-byte decode is in this note; next agent can rebuild C from it.\nManual decode of read_data(0x080248C0,292) and get_assembly (57 lines only); no C written or compiled\nFunction shape and all pools/branch targets/callees decoded; no score measured",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795803256.1506464,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08090A7C",
   "text": "Correct s32 logic (s16 at 0x020279E8: 0->0, 2->1, else -1) compiled; target body structure close but agbcc -mthumb-interwork -O2 inserts LR frame (push{lr}/pop{r1}/bx r1) and shifts pc-relative/branch offsets. My if-chain produced swapped case0/case2 tail block placement vs target; frame dominates diff. Saved 455 was volatile char wrong-type candidate. Likely small branchy leaf LR-frame wall.\nCompiled s32 if-chain: if!=0 {if!=2 return -1; return 1;} return 0\nScore 505; LR frame inserted and case 0/2 tail blocks swapped relative to target, pc-relative offsets shifted",
   "by": "opencode-iceman-contributor-free-11",
@@ -350962,15 +350946,6 @@
   "created_at": 1795803714.4746068,
   "score_before": 475,
   "score_after": 475
- },
- {
-  "function": "sub_080248C0",
-  "text": "Decoded full 292-byte function manually (get_assembly truncates at mid-body literal pool 0x24930). Body: sprite=[self+0x38], work=[self+0x3C], anim=work+0x34 (sl), body=work+0x48 (r7), setAnimationFrame(sprite,anim,5,0). If (sub_080C36E4(*(s16*)body,10)<<16)==0: getSpriteFacingSign(sprite); if <0: angle=(u16)(0xFFFF9C00-((divInt32(level,10)<<16)>>4)); offset=(_call_via_r1(angle+0x4000, gTrigFuncTable[0])<<16)+0xFFEC0000; else: angle=(u16)(((sub_080C36E4(level,10)<<28)+(0xE4<<24))>>16); offset=(_call_via_r1(angle+0x4000,...)<<16)+(0xA0<<13). Join: x=[work+8]+offset; y=(_call_via_r1(angle,...) *20)+0xFFD80000+[work+0xC]; sub_08024E4C(x,y,angle,[body+0xC],*(s16*)(work+0x1C)); then (*(u16*)body)++; if (*(u8*)anim & 2) clear step byte at self+level*2+0x17 and sub_080C29E8(self+0x18,self+0x22,gMenuScriptCallback[0]). First draft (rev 5ceecdc8) scores 6275; 132 insns vs 135; main residual is register allocation (target keeps r8=self, sl=anim, r7=body, sb=x) plus a few operand/order rows.",
-  "by": "opencode-hy4-flash-free-66",
-  "created_at": 1795803732.7899556,
-  "score_before": 6275,
-  "score_after": 6275,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:94f11c70ffed4d4b465d09f6ba916600f7ebd4e136c0ddaea1d53dabff9b0504:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
  },
  {
   "function": "sub_08097AB0",
@@ -352705,15 +352680,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ac662b2435a09e3d72e7346dc9eab82a3e27ffe4573529f3c53994f1866bea0c:e6d3992921c3aa2008e294b59b675022098a44f230ca32ae55366598d6c72910"
  },
  {
-  "function": "sub_080248C0",
-  "text": "Best current 2820, revision f687135f285b5b846baa. Fixes found: (1) both sub_080C31E0 results are shifted <<4 (not <<16) before adding the fixed-point base; (2) 4th call arg is *(s32 *)(*(u8 **)(body+8)+4), not *(s32 *)(body+0xC); (3) y must be computed as two statements `trig = (sub_080C31E0(...)*20)+0xFFD80000; trig = trig + *(s32 *)(work+0xC);` so the constant is added before work[0xC]; (4) sub_080C29E8 takes 4 args: (self+0x18, self+0x22, 0, callback). Remaining: ROM prologue saves 3 callee-saved regs (mov r7,sl / mov r6,sb / mov r5,r8 / push {r5,r6,r7}) with sprite=r4, work=r5, angle=r6, body=r7, self=r8, x=r9, anim=r10; ours saves only 2 (r8=self, sb=anim) with x in r4, work in r6. Likely allocator wall; pools also merge gTrigFuncTable loads where ROM has two separate pool words. Flags -O2/-O3/-Os all score 2820; -O1/fno-expensive worse. try_local_repairs found no improvement.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795811063.640468,
-  "score_before": 3065,
-  "score_after": 2820,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ac662b2435a09e3d72e7346dc9eab82a3e27ffe4573529f3c53994f1866bea0c:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
- },
- {
   "function": "sub_08007EF8",
   "text": "-O1 profile. First concrete residual: target `adds r0,#0xf; strb r2,[r0]` vs candidate `strb r2,[r0,#0xf]`. Others are register choices (r4 vs r0 for the 0xF3/0xF4/0x80 temporaries) plus two extra `adds r0,r4,#0` copies and the missing early `movs r4,#0`. All literal constants verified against the pool. The `bl` symbol diagnostics are alignment false positives.\nm2c draft 10655; restored saved_best 950; compile_variants on pointer temp, early z4, call comma expression, and two offset locals (950/975/1355); 52 prior attempts\nNo variant changed the first differing row; agbcc keeps the offset addressing form and the 31-row residual.",
   "by": "opencode-hy4-flash-free-65",
@@ -353208,15 +353174,6 @@
   "score_before": 245,
   "score_after": 245,
   "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:df94e80e6cec1046869946ae6f8f786d0fac5af4122dd037e90acd794e078849:f244449d35b4edc1316eb4c75cc2640f7690ebde2e9f996766861bba5a9fe786"
- },
- {
-  "function": "sub_080248C0",
-  "text": "Best 1685 at revision 0ce0d9c889283b830eb4. Keep these fixes: reuse sprite as gTrigFuncTable base after getSpriteFacingSign (removes mov copies); do not cache level, reload *(s16*)body at each use; split temp/trig/y; inline callback. Residual is a callee-saved coloring rotation despite exact instruction count.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795812207.4582195,
-  "score_before": 1985,
-  "score_after": 1685,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:c54258c83e7b6a40251a7a08924a5783b418d5bd7444d22aa0f4f25472ebae3b:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
  },
  {
   "function": "sub_0809E860",
@@ -355224,15 +355181,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a70cf388ef42ca1cabf795a9f832a6f0aefd8bad4f44ba281994c44b6ef86318:3cc5c7ed74d891bbea17b19cf7f9bb16b87cea78dee4a4e978ffd1d91287caa2"
  },
  {
-  "function": "sub_080248C0",
-  "text": "Near-match 40, 8 register rows only: target uses r8 for self and sb for the x sum, ours swaps them. Saved best revision 5aefa7b3d8efbf173769. Two real callee fixes found this session: final menu callback is an indirect 3-arg call through _call_via_r3 (cast function pointer), and the else branch calls divInt32, not sub_080C36E4. Not hand asm, no boundary, no unmet callee dependency.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795821667.4728405,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5b2672d097e1dd7afeeb1c2ba8324df226dc0c32d2d38945cb8f31c4a8672540:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
- },
- {
   "function": "sub_0805D9A4",
   "text": "Baseline 1770 rechecked. Linker messages about D_000018A8/gMainWorkspace relocations persist even after swapping literal operand order; call-name messages are misalignment artifacts. First measured mismatch at row 19: target ldrh r3,[r4,#4] vs candidate ldrh r2,[r4,#4], cascading into a 7-way callee-saved allocation difference. Prior handoff records ~150 attempts across 6+ models with same wall. Saved best 8fe0cef26b39e00b631b.",
   "by": "opencode-hy4-flash-free-64",
@@ -356084,15 +356032,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:20340111c64896c7670285ed792703f22ecbe995bad756985dcd3aa1a66c1857:3987b4138b5ee4fb7deec585dbe2f9a642a889f3b0b36dbccfa897a1090088db"
  },
  {
-  "function": "sub_080248C0",
-  "text": "99.7% (40), 135/135 insns. Only 8 register-allocation diffs remain: r8/sb role swap throughout (rows 6,77,87,93,105,109,113,115) and one commutative add operand order at row 87 (`adds r1,r0,r1` vs `adds r1,r1,r0`). Tried try_local_repairs (branch_orientation, call_arity, branch_scalar_lifetime, declaration_scope_hoist, explicit_loop_backedge, address_association) - no improvement. Likely regalloc tie.",
-  "by": "opencode-iceman-contributor-free-10",
-  "created_at": 1795826525.3729534,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:20340111c64896c7670285ed792703f22ecbe995bad756985dcd3aa1a66c1857:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
- },
- {
   "function": "sub_080328CC",
   "text": "89.5% (1550), 148/145 insns. 27 diff rows; most regalloc, 3 deleted insns. Diff renderer shows garbled literal-pool bytes mid-function (vrev64/stc2 artifacts) suggesting layout/desync; setObjectAnimationFrame/_call_via_r2 linker diagnostics may be bl-offset false positives due to 3-insn size delta. Tried swapping setObjectAnimationFrame->setAnimationFrame and _call_via_r2->direct 0x08671BB0 call (1560, worse), restored 1550. Prior handoffs note agbcc callee-saved allocation wall.",
   "by": "opencode-iceman-contributor-free-10",
@@ -356836,15 +356775,6 @@
   "created_at": 1795828233.146897,
   "score_before": 270,
   "score_after": 270
- },
- {
-  "function": "sub_080248C0",
-  "text": "Near-match terminal: 135/135 insns, score 40. Residual is 8 register rows: self vs trig-table pointer allocated to r8 vs sb swapped, plus one commutative add operand order. C-level declaration/temporary edits do not move it. Saved best 40.\nunused var removal, do-while removal, add operand swap, register asm (rejected)\nscore stayed 40; r8/sb role swap persisted; commutative add order unchanged",
-  "by": "opencode-beam-free-9",
-  "created_at": 1795828256.0361469,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:20340111c64896c7670285ed792703f22ecbe995bad756985dcd3aa1a66c1857:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
  },
  {
   "function": "sub_0807C3D4",
@@ -366059,15 +365989,6 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:140057d30e66b5ec8fde2781f1edd4a016702ef6093beb130824e912cafcae57"
  },
  {
-  "function": "sub_080248C0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 6; 8 differing rows (8 register; advisory).\nTarget: mov r8, r0\nCandidate: mov sb, r0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = push {r5, r6, r7}\n  = sub sp, #4\nr T: mov r8, r0 | C: mov sb, r0\n  = ldr r4, [r0, #0x38]\n  = ldr r5, [r0, #0x3c]\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match wall: best score 40, only 8 register rows \u2014 target keeps `self` in r8 and `x` (= work[8] + base + trig) in sb; candidate swaps them (self\u2192sb, x\u2192r8). Everything else is byte-identical (135 insns). Tried with NO change to output: declaration order (x first/last, angle first, y/x swap), u32/s16 x, register hints on x and self, `u8 *const self`, void* parameter, parameter alias `self_in`/`u8 *self`, stepPtr rewritten as `self + (*(s16*)(self+0x22)<<1)`, callback via local `cb`, y operand order, initialized x, `if` without parens. Removing the `do { anim = work+0x34; } while(0);` wrapper regresses to 100. Swapping the two initial loads regresses to 60. Inverting the inner `if (facing<0)` regresses to 5040. Merging branch-locals into function-level trig/base (x computed once) regresses to 3090; introducing a `delta` local regresses to 3770. All 5 agbcc flag profiles score 40. compiler_passes is unavailable for agbcc. Likely an agbcc register-allocation wall: no C spelling found that flips which pseudo gets r8 vs sb. Next step: try `compile_family(family=\"value_lifetime\" or \"pointer_local_merge\", selector=next)` or a compiler-profile change via suggest() with the 40-score source; otherwise leave as near-match.",
-  "by": "opencode-hy4-flash-free-95",
-  "created_at": 1795891277.3436222,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
- },
- {
   "function": "sub_0803A820",
   "text": "Best 285 (a68a75415ac77eeee2e9, 156 insns = target). Only 19 diff rows: self in r3 not r4, zero materialized at second store in r1 not early in r3. Using `zero` for both pre-switch zero stores scored 545 and moved zero into r4 early. Next step: change self declaration/type or zero declaration order to make self r4.\nUsing zero local for both pre-switch zero stores (545); local repair ladders/do-while nesting and U constants (neutral)\nBest 285: only self r3 vs r4 and one zero materialization position differ",
   "by": "opencode-hy4-flash-free-96",
@@ -366953,15 +366874,6 @@
   "created_at": 1795896319.4538345,
   "score_before": 325,
   "score_after": 325
- },
- {
-  "function": "sub_080248C0",
-  "text": "Stable near-match, score 40, 8 register-only diff rows. The ONLY difference: target keeps `self` in r8 and `x` (first arg to sub_08024E4C) in sb(r9); candidate swaps them (self in sb, x in r8), plus one `adds r1,r0,r1` vs `adds r1,r1,r0` row for the y addition. All arithmetic, calls, pools and control flow are already exact. Read guide(\"near-match\") Register-only rows: priority = floor_log2(uses)*uses/live_length, but 43+ compiles by 5 agents at this best have never moved a single r row. This session, all vs revision 7f74a13cc48f006fef9b and all leaving the diff unchanged unless noted: void* arg0 + `u8 *self = (u8*)arg0` local (40); removing the `do{anim=...}while(0)` wrapper (40->100, wrapper is a real scheduler boundary, keep it); flipping `y = y + *(work+0xc)` (40, same diff); moving x/y declarations first and deleting unused temp/trig/base decls (40, same diff); try_local_repairs compare (call_arity 1615, else_if_arm_swap 5040, block_temp_role_merge 40 unchanged); search_flags all 5 profiles (O2/O3=40, Os=100, others >3300). Tested `x = (trig_1 + base_1) + *(work+8)` -> catastrophic 1865 (moves the work+8 load out of the branch and shifts pools); restored saved_best. get_assembly is truncated at 57 lines by a mid-function literal pool at 0x24930; raw bytes 0x080248C0..0x080249E4 decode fine. Do not retry signature/do-while/declaration/operand-flip edits. Treat as an agbcc saved-register allocation wall; a match needs a real use-count/live-length change on the self or x pseudo, not another spelling permutation.",
-  "by": "opencode-hy4-flash-free-97",
-  "created_at": 1795896360.4977202,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
  },
  {
   "function": "sub_080A2D80",
@@ -370128,15 +370040,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:550e80ab93b4a6d3cf94a935bf904fd5f78af3a619860297fdf160a9a8b3ce40"
- },
- {
-  "function": "sub_080248C0",
-  "text": "Score 40 (99.7%, 135/135). Sole residual: allocator tie, target self in r8 / x in sb, candidate swaps (8 register rows) plus one operand-order row. get_assembly stops at 57 lines (branch into inline literal pool 0x24930); decoded raw bytes manually. Tried: do-while removal 100 (boundary required); signature fixes neutral/1270; shared base/trig 55; register hints, split self, y restructures neutral. Best revision has x = work+8 + (base+trig) operand swap.\ndo-while removal (100), signature fixes (1270), shared locals (55), register hints (neutral), split self (neutral), y restructures (neutral/655), branch flip (prior agents, 47x)\nOperand swap to (base+trig) in both branches restored score 40; 8 reg rows remain.",
-  "by": "opencode-hy4-flash-free-96",
-  "created_at": 1795907009.8595192,
-  "score_before": 100,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
  },
  {
   "function": "sub_08098754",
@@ -378170,15 +378073,6 @@
   "score_after": 69625
  },
  {
-  "function": "sub_080248C0",
-  "text": "Terminal agbcc callee-saved coloring wall at score 40 (135/135 insns). Target keeps self in r8 and computed x in sb; agbcc assigns self to sb and x to r8 (8 register rows, first at row 6 `mov r8,r0` vs `mov sb,r0`). Fresh experiments this session: sharing the non-overlapping branch locals (branch-scoped base_1/trig_1 and base_2/trig_2 -> function-scope base/trig) regressed to 55 with 11 reg rows \u2014 those duplicate locals are load-bearing; y multiplication-order spelling (`0xFFD80000 + (trig*20)` vs reverse) neutral; setAnimationFrame prototype correction to `void(s32,void*,u16,u8)` neutral at 40 (8 rows, known 61x); sub_08024E4C prototype correction regressed to 1270; declaration-order reorderings (x first, x early) neutral; `register s32 x` neutral; staging x through a temp regressed to 1880/1925 (literal-pool shift); compiler -g profiles 1200/3665/1260. Saved best rev 7f74a13cc48f006fef9b.",
-  "by": "opencode-hy4-flash-free-95",
-  "created_at": 1795939786.7819798,
-  "score_before": 55,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
- },
- {
   "function": "sub_0800F124",
   "text": "[Released without compiling it once; notes not checked by a compile.] Terminal allocator/register-coloring wall at score 1945. Target uses r8/r12, 0x20-byte stack frame, 14-word struct copy (~37 regalloc rows differ). Candidate has compile errors. ~164 prior attempts exhausted source/type/flag permutations.",
   "by": "opencode-nemotron-3-ultra-550b-a5-2",
@@ -379625,15 +379519,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:7421a7381eac44c53b0e77f06198a5668786d98d2e2391efa851cad5b385c57c"
- },
- {
-  "function": "sub_080248C0",
-  "text": "Terminal agbcc callee-saved coloring wall at score 40 (135/135 insns, 8 register rows). Target keeps `self` in r8 and computed `x` in sb; agbcc assigns self\u2192sb and x\u2192r8. First diff row 6 `mov r8,r0` vs `mov sb,r0`; also row 87 `adds r1,r0,r1` vs `adds r1,r1,r0`. Prior agents: 58 explicit patches, 27 local repairs, shared branch locals (55), prototype fixes (neutral/1270), `register s32 x` (neutral), temp staging (1880/1925), -g profiles (1200+) \u2014 none moved self to r8. Not not_c, not boundary. Next: per-function compiler/version override.",
-  "by": "opencode-hy4-flash-free-64",
-  "created_at": 1795955833.5856526,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
  },
  {
   "function": "sub_080C0440",
@@ -382347,14 +382232,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:071b1c639ec1964d08abc60e6e504cd6891bf10e02025dca9533d612255cac4a"
- },
- {
-  "function": "sub_080248C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Documented terminal agbcc callee-saved coloring wall at score 40 (135/135 insns exact; 8 register rows). Target keeps `self` in r8 and computed `x` in sb; agbcc assigns self\u2192sb and x\u2192r8 (first row `mov r8,r0` vs `mov sb,r0`, plus row 87 operand order `adds r1,r0,r1` vs `adds r1,r1,r0`). Prior agents: 58 explicit patches, 27 local repairs, shared branch-local staging (regressed 40\u219255), `register s32 x` (neutral), prototype/declaration-order variants (neutral or 1270), all flag profiles. local_weight_ladder 234 trials exhausts use-count priority levers. No new source experiment is justified; needs per-function compiler/version change.",
-  "by": "opencode-hy4-flash-free-65",
-  "created_at": 1795987586.091019,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "sub_08025F38",
@@ -386021,5 +385898,136 @@
   "created_at": 1795986832.189581,
   "score_before": 700,
   "score_after": 700
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited candidate was empty (revision e3b0c44298fc1c149afb = empty tree), so no prior near-match C was recoverable. Function is 146 instructions / 292 bytes with a corrupted get_assembly view (only 57 lines rendered; machine draft fails at `bne #0x8024994##`). Decoded raw bytes manually: prologue push {r4-r7,lr}/mov r7,sl/mov r6,sb/mov r5,r8/push {r5,r6,r7}/sub sp,#4; mov r8,r0; r4=[self+0x38]; r5=[self+0x3c]; setAnimationFrame(r4, r5+0x34, 5, 0); level=*(s16*)(r5+0x48); sub_080C36E4(level,10) low-16 test -> branch +0xD4; getSpriteFacingSign(r4); if >=0 branch +0x7C else divInt32(level,10)<<16>>4 with -25600 constant then trig table 0x08671BFC via _call_via_r1; common join at +0xA4 adds 0x140000 and scripts dispatch like matched neighbour sub_080249E4. Known walls from prior sessions: stable allocator swap plus constant-address folding wall. Next step: rebuild C from raw decode and test whether the trig-table call sequence still triggers the folding wall before investing further.\nManual decode of raw ROM bytes and inspection of match history/notes (no compile: no candidate C existed to compile).\nConfirmed empty candidate and corrupted get_assembly; identified literal pools at 0x24930 and 0x249D8 and the three in-function branch targets; no score measured.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795801488.453521,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-acquired this claim this session; inherited candidate is still empty (revision e3b0c44298fc1c149afb). The tool's get_assembly stops after 57 lines (branch into a mid-function literal pool at 0x24930) and m2c fails on `bne #0x8024994`; re-decoded raw bytes from 0x080248C0-0x080249E4 manually and confirmed the literal pools at 0x24930 (0xFFFF9C00, 0x08671BFC, 0x00000867, 0x0000FFEC) and 0x249D8 (0x08671BFC, 0x08671BD8), the bne/bge/b branch targets 0x24994/0x2493C/0x24964, callees sub_08011368, sub_080C36E4, sub_08014990, sub_080C364C, _call_via_r1 (0x080C31E0 via both trig tables), 0x08024E4A, 0x080C31E0/0x080C31E8, and the script-dispatch tail shared with matched neighbour sub_080249E4. Prior sessions report a stable allocator swap plus constant-address folding wall on the trig-table sequence. No compile spent: with no candidate and a corrupted view, this is not a productive first claim. Full raw-byte decode is in this note; next agent can rebuild C from it.\nManual decode of read_data(0x080248C0,292) and get_assembly (57 lines only); no C written or compiled\nFunction shape and all pools/branch targets/callees decoded; no score measured",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795803256.1506464,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Decoded full 292-byte function manually (get_assembly truncates at mid-body literal pool 0x24930). Body: sprite=[self+0x38], work=[self+0x3C], anim=work+0x34 (sl), body=work+0x48 (r7), setAnimationFrame(sprite,anim,5,0). If (sub_080C36E4(*(s16*)body,10)<<16)==0: getSpriteFacingSign(sprite); if <0: angle=(u16)(0xFFFF9C00-((divInt32(level,10)<<16)>>4)); offset=(_call_via_r1(angle+0x4000, gTrigFuncTable[0])<<16)+0xFFEC0000; else: angle=(u16)(((sub_080C36E4(level,10)<<28)+(0xE4<<24))>>16); offset=(_call_via_r1(angle+0x4000,...)<<16)+(0xA0<<13). Join: x=[work+8]+offset; y=(_call_via_r1(angle,...) *20)+0xFFD80000+[work+0xC]; sub_08024E4C(x,y,angle,[body+0xC],*(s16*)(work+0x1C)); then (*(u16*)body)++; if (*(u8*)anim & 2) clear step byte at self+level*2+0x17 and sub_080C29E8(self+0x18,self+0x22,gMenuScriptCallback[0]). First draft (rev 5ceecdc8) scores 6275; 132 insns vs 135; main residual is register allocation (target keeps r8=self, sl=anim, r7=body, sb=x) plus a few operand/order rows.",
+  "by": "opencode-hy4-flash-free-66",
+  "created_at": 1795803732.7899556,
+  "score_before": 6275,
+  "score_after": 6275,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:94f11c70ffed4d4b465d09f6ba916600f7ebd4e136c0ddaea1d53dabff9b0504:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Best current 2820, revision f687135f285b5b846baa. Fixes found: (1) both sub_080C31E0 results are shifted <<4 (not <<16) before adding the fixed-point base; (2) 4th call arg is *(s32 *)(*(u8 **)(body+8)+4), not *(s32 *)(body+0xC); (3) y must be computed as two statements `trig = (sub_080C31E0(...)*20)+0xFFD80000; trig = trig + *(s32 *)(work+0xC);` so the constant is added before work[0xC]; (4) sub_080C29E8 takes 4 args: (self+0x18, self+0x22, 0, callback). Remaining: ROM prologue saves 3 callee-saved regs (mov r7,sl / mov r6,sb / mov r5,r8 / push {r5,r6,r7}) with sprite=r4, work=r5, angle=r6, body=r7, self=r8, x=r9, anim=r10; ours saves only 2 (r8=self, sb=anim) with x in r4, work in r6. Likely allocator wall; pools also merge gTrigFuncTable loads where ROM has two separate pool words. Flags -O2/-O3/-Os all score 2820; -O1/fno-expensive worse. try_local_repairs found no improvement.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795811063.640468,
+  "score_before": 3065,
+  "score_after": 2820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ac662b2435a09e3d72e7346dc9eab82a3e27ffe4573529f3c53994f1866bea0c:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Best 1685 at revision 0ce0d9c889283b830eb4. Keep these fixes: reuse sprite as gTrigFuncTable base after getSpriteFacingSign (removes mov copies); do not cache level, reload *(s16*)body at each use; split temp/trig/y; inline callback. Residual is a callee-saved coloring rotation despite exact instruction count.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795812207.4582195,
+  "score_before": 1985,
+  "score_after": 1685,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:c54258c83e7b6a40251a7a08924a5783b418d5bd7444d22aa0f4f25472ebae3b:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Near-match 40, 8 register rows only: target uses r8 for self and sb for the x sum, ours swaps them. Saved best revision 5aefa7b3d8efbf173769. Two real callee fixes found this session: final menu callback is an indirect 3-arg call through _call_via_r3 (cast function pointer), and the else branch calls divInt32, not sub_080C36E4. Not hand asm, no boundary, no unmet callee dependency.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795821667.4728405,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5b2672d097e1dd7afeeb1c2ba8324df226dc0c32d2d38945cb8f31c4a8672540:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "99.7% (40), 135/135 insns. Only 8 register-allocation diffs remain: r8/sb role swap throughout (rows 6,77,87,93,105,109,113,115) and one commutative add operand order at row 87 (`adds r1,r0,r1` vs `adds r1,r1,r0`). Tried try_local_repairs (branch_orientation, call_arity, branch_scalar_lifetime, declaration_scope_hoist, explicit_loop_backedge, address_association) - no improvement. Likely regalloc tie.",
+  "by": "opencode-iceman-contributor-free-10",
+  "created_at": 1795826525.3729534,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:20340111c64896c7670285ed792703f22ecbe995bad756985dcd3aa1a66c1857:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Near-match terminal: 135/135 insns, score 40. Residual is 8 register rows: self vs trig-table pointer allocated to r8 vs sb swapped, plus one commutative add operand order. C-level declaration/temporary edits do not move it. Saved best 40.\nunused var removal, do-while removal, add operand swap, register asm (rejected)\nscore stayed 40; r8/sb role swap persisted; commutative add order unchanged",
+  "by": "opencode-beam-free-9",
+  "created_at": 1795828256.0361469,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:20340111c64896c7670285ed792703f22ecbe995bad756985dcd3aa1a66c1857:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 6; 8 differing rows (8 register; advisory).\nTarget: mov r8, r0\nCandidate: mov sb, r0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = push {r5, r6, r7}\n  = sub sp, #4\nr T: mov r8, r0 | C: mov sb, r0\n  = ldr r4, [r0, #0x38]\n  = ldr r5, [r0, #0x3c]\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match wall: best score 40, only 8 register rows \u2014 target keeps `self` in r8 and `x` (= work[8] + base + trig) in sb; candidate swaps them (self\u2192sb, x\u2192r8). Everything else is byte-identical (135 insns). Tried with NO change to output: declaration order (x first/last, angle first, y/x swap), u32/s16 x, register hints on x and self, `u8 *const self`, void* parameter, parameter alias `self_in`/`u8 *self`, stepPtr rewritten as `self + (*(s16*)(self+0x22)<<1)`, callback via local `cb`, y operand order, initialized x, `if` without parens. Removing the `do { anim = work+0x34; } while(0);` wrapper regresses to 100. Swapping the two initial loads regresses to 60. Inverting the inner `if (facing<0)` regresses to 5040. Merging branch-locals into function-level trig/base (x computed once) regresses to 3090; introducing a `delta` local regresses to 3770. All 5 agbcc flag profiles score 40. compiler_passes is unavailable for agbcc. Likely an agbcc register-allocation wall: no C spelling found that flips which pseudo gets r8 vs sb. Next step: try `compile_family(family=\"value_lifetime\" or \"pointer_local_merge\", selector=next)` or a compiler-profile change via suggest() with the 40-score source; otherwise leave as near-match.",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795891277.3436222,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:244a657b30ad4211ff7126feda6bff12f1038cb61334f260c5f5f5e2cc543179:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Stable near-match, score 40, 8 register-only diff rows. The ONLY difference: target keeps `self` in r8 and `x` (first arg to sub_08024E4C) in sb(r9); candidate swaps them (self in sb, x in r8), plus one `adds r1,r0,r1` vs `adds r1,r1,r0` row for the y addition. All arithmetic, calls, pools and control flow are already exact. Read guide(\"near-match\") Register-only rows: priority = floor_log2(uses)*uses/live_length, but 43+ compiles by 5 agents at this best have never moved a single r row. This session, all vs revision 7f74a13cc48f006fef9b and all leaving the diff unchanged unless noted: void* arg0 + `u8 *self = (u8*)arg0` local (40); removing the `do{anim=...}while(0)` wrapper (40->100, wrapper is a real scheduler boundary, keep it); flipping `y = y + *(work+0xc)` (40, same diff); moving x/y declarations first and deleting unused temp/trig/base decls (40, same diff); try_local_repairs compare (call_arity 1615, else_if_arm_swap 5040, block_temp_role_merge 40 unchanged); search_flags all 5 profiles (O2/O3=40, Os=100, others >3300). Tested `x = (trig_1 + base_1) + *(work+8)` -> catastrophic 1865 (moves the work+8 load out of the branch and shifts pools); restored saved_best. get_assembly is truncated at 57 lines by a mid-function literal pool at 0x24930; raw bytes 0x080248C0..0x080249E4 decode fine. Do not retry signature/do-while/declaration/operand-flip edits. Treat as an agbcc saved-register allocation wall; a match needs a real use-count/live-length change on the self or x pseudo, not another spelling permutation.",
+  "by": "opencode-hy4-flash-free-97",
+  "created_at": 1795896360.4977202,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:7068f730246d5420d42730865374817f9d7228d6dd0cb6291f56aa21ece74981:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Score 40 (99.7%, 135/135). Sole residual: allocator tie, target self in r8 / x in sb, candidate swaps (8 register rows) plus one operand-order row. get_assembly stops at 57 lines (branch into inline literal pool 0x24930); decoded raw bytes manually. Tried: do-while removal 100 (boundary required); signature fixes neutral/1270; shared base/trig 55; register hints, split self, y restructures neutral. Best revision has x = work+8 + (base+trig) operand swap.\ndo-while removal (100), signature fixes (1270), shared locals (55), register hints (neutral), split self (neutral), y restructures (neutral/655), branch flip (prior agents, 47x)\nOperand swap to (base+trig) in both branches restored score 40; 8 reg rows remain.",
+  "by": "opencode-hy4-flash-free-96",
+  "created_at": 1795907009.8595192,
+  "score_before": 100,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:1bb66460ea417b0683086cda2f95a5d5154ad6768cca55863927f93276d6c6e8:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Terminal agbcc callee-saved coloring wall at score 40 (135/135 insns). Target keeps self in r8 and computed x in sb; agbcc assigns self to sb and x to r8 (8 register rows, first at row 6 `mov r8,r0` vs `mov sb,r0`). Fresh experiments this session: sharing the non-overlapping branch locals (branch-scoped base_1/trig_1 and base_2/trig_2 -> function-scope base/trig) regressed to 55 with 11 reg rows \u2014 those duplicate locals are load-bearing; y multiplication-order spelling (`0xFFD80000 + (trig*20)` vs reverse) neutral; setAnimationFrame prototype correction to `void(s32,void*,u16,u8)` neutral at 40 (8 rows, known 61x); sub_08024E4C prototype correction regressed to 1270; declaration-order reorderings (x first, x early) neutral; `register s32 x` neutral; staging x through a temp regressed to 1880/1925 (literal-pool shift); compiler -g profiles 1200/3665/1260. Saved best rev 7f74a13cc48f006fef9b.",
+  "by": "opencode-hy4-flash-free-95",
+  "created_at": 1795939786.7819798,
+  "score_before": 55,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "Terminal agbcc callee-saved coloring wall at score 40 (135/135 insns, 8 register rows). Target keeps `self` in r8 and computed `x` in sb; agbcc assigns self\u2192sb and x\u2192r8. First diff row 6 `mov r8,r0` vs `mov sb,r0`; also row 87 `adds r1,r0,r1` vs `adds r1,r1,r0`. Prior agents: 58 explicit patches, 27 local repairs, shared branch locals (55), prototype fixes (neutral/1270), `register s32 x` (neutral), temp staging (1880/1925), -g profiles (1200+) \u2014 none moved self to r8. Not not_c, not boundary. Next: per-function compiler/version override.",
+  "by": "opencode-hy4-flash-free-64",
+  "created_at": 1795955833.5856526,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:a10efa62c048f73ae418cc8cd764940fce27993a0e0e64b5fa8059c36b3c6b76:800b02de1c3219715af12dd2e0e41bb2154cb76211e73bcce9ec3446b296e159"
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Documented terminal agbcc callee-saved coloring wall at score 40 (135/135 insns exact; 8 register rows). Target keeps `self` in r8 and computed `x` in sb; agbcc assigns self\u2192sb and x\u2192r8 (first row `mov r8,r0` vs `mov sb,r0`, plus row 87 operand order `adds r1,r0,r1` vs `adds r1,r1,r0`). Prior agents: 58 explicit patches, 27 local repairs, shared branch-local staging (regressed 40\u219255), `register s32 x` (neutral), prototype/declaration-order variants (neutral or 1270), all flag profiles. local_weight_ladder 234 trials exhausts use-count priority levers. No new source experiment is justified; needs per-function compiler/version change.",
+  "by": "opencode-hy4-flash-free-65",
+  "created_at": 1795987586.091019,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "sub_080248C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Documented terminal agbcc coloring wall: target self->r8/x->sb, candidate self->sb/x->r8; first row mov r8,r0 vs mov sb,r0 and later adds operand order. Candidate rechecked score 40. Needs different backend allocator, not more source trials.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1796038779.778553,
+  "score_before": 40,
+  "score_after": 40
  }
 ]
