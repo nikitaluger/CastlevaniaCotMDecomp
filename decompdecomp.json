@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796105656.2653024,
- "revision": 77685,
+ "saved_at": 1796106563.5006607,
+ "revision": 77690,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2287,6 +2287,18 @@
    "timeout": 20,
    "function": "updateEntityAttackAnimStep",
    "vram": 134525948
+  },
+  "2208:134219936": {
+   "vram": 134219936,
+   "function": "sub_080008A0",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -2983,7 +2995,8 @@
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
   "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "rom": "common_rom.h",
+  "local_source_8589934598": "common_local_source_8589934598.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -25445,6 +25458,11 @@
    "vram": 134525948,
    "matched_by": "opencode-hy4-flash-free-11",
    "readable": false
+  },
+  "sub_080008A0": {
+   "vram": 134219936,
+   "matched_by": "you",
+   "readable": false
   }
  },
  "function_headers": {
@@ -25543,7 +25561,7 @@
    "name": "sub_080008A0",
    "vram": 134219936,
    "size": 96,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08000900",
@@ -56688,6 +56706,12 @@
    "kind": "func"
   },
   {
+   "name": "updateEntityAttackAnimStep",
+   "address": 134525948,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "attackProjectileAnimHandler",
    "address": 134526356,
    "size": 244,
@@ -61216,12 +61240,6 @@
    "address": 140975100,
    "size": 4,
    "kind": "data"
-  },
-  {
-   "name": "updateEntityAttackAnimStep",
-   "address": 134525948,
-   "size": 240,
-   "kind": "func"
   }
  ],
  "global_types": [
