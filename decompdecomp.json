@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796088714.472313,
- "revision": 77312,
+ "saved_at": 1796089161.5904968,
+ "revision": 77319,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -13924,7 +13924,7 @@
   "updateScriptedActorAnimation": {
    "vram": 134606348,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0805EF04": {
    "vram": 134606596,
@@ -60756,6 +60756,12 @@
    "kind": "data"
   },
   {
+   "name": "gScriptedActorAnimStepTable",
+   "address": 140962240,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gMapTileRows",
    "address": 140962568,
    "size": 0,
@@ -60876,7 +60882,7 @@
    "kind": "data"
   },
   {
-   "name": "gScriptEventCallbacks",
+   "name": "gScriptEventCallbackTable",
    "address": 140975068,
    "size": 4,
    "kind": "data"
