@@ -59,6 +59,7 @@ void sub_08005258(void)
   s32 ey;
   s32 ep2;
   s32 f0;
+    s32 __repair_f0_1;
   s32 f1;
   s32 f2;
   s32 g0;
@@ -74,6 +75,8 @@ void sub_08005258(void)
   s32 temp5;
   s32 temp6;
   s32 temp7;
+  s32 temp8;
+  s32 temp9;
   v0 = (*pf)((*((u16 *) 0x0300269C)) + 0x4000);
   v1 = (*pf)((*((u16 *) 0x030026A8)) + 0x4000);
   v2 = (*pf)(*((u16 *) 0x03002914));
@@ -84,11 +87,9 @@ void sub_08005258(void)
   p0 = temp;
   if (p0 < 0)
   {
-    do
     {
       p0 += 0xFFFF;
     }
-    while (0);
   }
   v1 = v2;
   if (v1 < 0)
@@ -128,7 +129,8 @@ void sub_08005258(void)
     while (0);
   }
   f0 = (p0 >>= 0x10);
-  *((s32 *) 0x02025B90) = f0 - (p2 >> 0x10);
+  a0 = (p2 >> 0x10); temp8 = f0 - a0;
+  *((s32 *) 0x02025B90) = temp8;
   a0 = (*pf)((*((u16 *) 0x03002914)) + 0x4000);
   a1 = (*pf)(*((u16 *) 0x030026A8));
   if (a0 < 0)
@@ -362,17 +364,17 @@ void sub_08005258(void)
     while (0);
   }
   *((s32 *) 0x02025FD0) = inline_fn(ep0, ep2);
-  f0 = (*pf)((*((u16 *) 0x03002914)) + 0x4000);
+  __repair_f0_1 = (*pf)((*((u16 *) 0x03002914)) + 0x4000);
   f1 = (*pf)(*((u16 *) 0x0300269C));
-  if (f0 < 0)
+  if (__repair_f0_1 < 0)
   {
     do
     {
-      f0 += 0xFF;
+      __repair_f0_1 += 0xFF;
     }
     while (0);
   }
-  f2 = inline_fn2(f0) * f1;
+  f2 = inline_fn2(__repair_f0_1) * f1;
   if (f2 < 0)
   {
     do
@@ -412,6 +414,7 @@ void sub_08005258(void)
     }
     while (0);
   }
-  *((s32 *) 0x02025FD4) = h2 >> 0x10;
+  temp9 = h2 >> 0x10;
+  *((s32 *) 0x02025FD4) = temp9;
 }
 

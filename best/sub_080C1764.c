@@ -39,18 +39,18 @@ u64 sub_080C1764(const SoftFloatWork *work)
     r7 = work->sign;
   }
   {
-    r6 = 0;
+    do { r6 = 0; } while (0);
   }
   r2 = 0;
-  do { r0 = work->type; } while (0);
+  do { do { r0 = work->type; } while (0); } while (0);
   if (r0 > 1)
   {
     r7 <<= 31;
     goto loc_80C179C;
   }
-  r6 = 0x7FF;
-  r2 = 0;
+  do { r6 = 0x7FF; } while (0);
   r0 = r4;
+  r2 = 0;
   r3 = 0x80000;
   r1 = r5;
   r1 |= r3;
@@ -83,15 +83,15 @@ u64 sub_080C1764(const SoftFloatWork *work)
     r4 = 0;
     goto loc_80C184A;
   }
-  r1 = r5;
+  r7 = r5;
   r5_1 = r4;
   {
-    volatile u64 staging = (((u64) r1) << 32) | r5_1;
+    volatile u64 staging = (((u64) r7) << 32) | r5_1;
     u64 mantissa = sub_080C395C(staging, r2);
     r5_1 = (u32) (mantissa >> 32);
     r4 = (u32) mantissa;
   }
-  r6 = 0;
+  do { r6 = 0; } while (0);
   r2 = 0;
   goto loc_80C184A;
   loc_80C17E6:
@@ -103,7 +103,7 @@ u64 sub_080C1764(const SoftFloatWork *work)
   }
   r4 = 0;
   r5 = 0;
-  r6 = 0x7FF;
+  do { r6 = 0x7FF; } while (0);
   r2 = 0;
   goto loc_80C1852;
   loc_80C17FC:
@@ -125,7 +125,7 @@ u64 sub_080C1764(const SoftFloatWork *work)
   r5 = 0;
 
   temp = r5 & 0x200000;
-  r6 = 0;
+  do { r6 = 0; } while (0);
   r4 = 0;
   r2 = 0;
   loc_80C184A:
@@ -149,11 +149,11 @@ u64 sub_080C1764(const SoftFloatWork *work)
     r5 >>= 1;
     r5 |= (r4 & 1) << 31;
     r4 >>= 1;
-    r6 += 1;
+    do { r6 += 1; } while (0);
   }
 
-  r5 = r5 & 0xFFFFF;
   r0 = r4;
+  r5 = r5 & 0xFFFFF;
   r5 |= r6 << 20;
   {
     {

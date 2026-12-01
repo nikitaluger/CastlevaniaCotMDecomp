@@ -20,20 +20,40 @@ extern void sub_080BDC20(s32, s32, s32);
 
 void sub_0807D278(void *arg0)
 {
+    u8 *__base_D_080E4FD4;
     u8 *__base_gMainWorkspace;
 unsigned char * __repair_loop_constant;
 
     u8 *__base_gCameraState;
-    u8 *s, *p4, *p8, *p5, *v38, *g, *tbl, *r6;
-    s32 timer, x, y, d, diff, accel, speed, v, decel;
-    u32 off1728, off1738, off172C, off18C2, off14ED;
+    u8 *s;
+    u8 *p4;
+    u8 *p8;
+    u8 *p5;
+    u8 *v38;
+    u8 *g;
+    u8 *tbl;
+    s32 timer;
+    s32 x;
+    s32 y;
+    s32 d;
+    s32 diff;
+    s32 accel;
+    s32 speed;
+    s32 v;
+s32 __repair_phase_v;
+    s32 decel;
+    u32 off1728;
+    u32 off1738;
+    u32 off172C;
+    u32 off18C2;
+    u32 off14ED;
     u32 *score;
     void *other;
     void *other_w1;
     void *other_w2;
 
     s = (u8 *)arg0;
-    p5 = *(u8 **)(s + 0x6C) + 4;
+    __base_gMainWorkspace = (void *) *(u8 **)(s + 0x6C); p5 = (u32) __base_gMainWorkspace + 4;
     do { v38 = *(u8 **)(s + 0x38); } while (0);
     g = gGameStatus;
     if (applyAreaEffectBehavior(s, v38, p5) != 0) return;
@@ -42,8 +62,9 @@ unsigned char * __repair_loop_constant;
     off1728 = 0x1728;
     if (off1728 == 0) off1728 = 0;
     __base_gMainWorkspace = gMainWorkspace;
+    __base_D_080E4FD4 = D_080E4FD4;
     x = *(s32 *)(__base_gMainWorkspace + off1728);
-    tbl = (u8 *)D_080E4FD4 + ((timer >> 7) & 0xf) * 8;
+    tbl = (u8 *)__base_D_080E4FD4 + ((timer >> 7) & 0xf) * 8;
     __base_gCameraState = (void *) *(s32 *)tbl; __repair_loop_constant = __base_gMainWorkspace;
     off1738 = 0x1738;
     if (off1738 == 0) off1738 = 0;
@@ -58,7 +79,7 @@ do { if (*(u16 *)(__repair_loop_constant + off1738) & 0x10)
     if (d < 0) d = x - *(s32 *)p5;
     accel = *(s32 *)(p5 + 0x40);
     speed = accel << 5; } while (0);
-    diff = *(s32 *)(p5 + 4) - y;
+    __base_D_080E4FD4 = (void *) *(s32 *)(p5 + 4); diff = (u32) __base_D_080E4FD4 - y;
     decel = 0;
     if (diff >= 0) {
         if (speed >= d + diff) decel = 1;
@@ -78,9 +99,9 @@ do { if (*(u16 *)(__repair_loop_constant + off1738) & 0x10)
     v = (accel >> 8) * *(s32 *)(p5 + 8);
     if (v < 0) v += 0xff;
     *(s32 *)p5 += v >> 8;
-    do { v = (accel >> 8) * *(s32 *)(p5 + 0xc);
-    if (v < 0) v += 0xff;
-    *(s32 *)(p5 + 4) += v >> 8; } while (0);
+    { __repair_phase_v = (accel >> 8) * *(s32 *)(p5 + 0xc);
+    if (__repair_phase_v < 0) __repair_phase_v += 0xff;
+    *(s32 *)(p5 + 4) += __repair_phase_v >> 8; }
 
     *(u16 *)v38 = *(u16 *)(__base_gMainWorkspace + 0x18C2);
     if (*(s32 *)p5 > *(s32 *)(__base_gMainWorkspace + off1728)) {
@@ -91,48 +112,48 @@ do { if (*(u16 *)(__repair_loop_constant + off1738) & 0x10)
 
     if (1) {
         if (1) {
-            r6 = p5 + 0x1C;
+            tbl = p5 + 0x1C;
         } else {
-            r6 = p5 + 0x1C;
+            tbl = p5 + 0x1C;
             if (*(u32 *)(p5 + 0x54) != 0) { timer = *(u32 *)(p5 + 0x54) - 1; *(u32 *)(p5 + 0x54) = timer;
             if (timer == 0x18) {
                 other = spawnEntity(*(u32 *)(s + 0x28), 0x5D, 0x0A, 0x12);
                 if (other != 0) {
                     u8 *o = (u8 *)other;
                     s32 a1;
-                    *(u32 *)(o + 0x7C) = *(u32 *)p5;
                     *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
+                    *(u32 *)(o + 0x7C) = *(u32 *)p5;
                     a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
                     score = (u32 *)(g + 0x2CC);
                     *score -= *(u32 *)(D_080E47E8 + 4 + a1);
                 }
             }
             goto skip; }
-            startEffectTimer(r6, 0, D_084E57C8);
+            startEffectTimer(tbl, 0, D_084E57C8);
             *(u32 *)(p5 + 0x54) = 0x20;
         }
     } else {
         u8 *__base_gCameraState_a1;
         __base_gCameraState_a1 = gCameraState;
         if (!(*(u16 *)(__base_gCameraState_a1 + 0x146E) & *(u16 *)(g + 0x3BC))) {
-            r6 = p5 + 0x1C;
+            tbl = p5 + 0x1C;
         } else {
-            r6 = p5 + 0x1C;
+            tbl = p5 + 0x1C;
             if (*(u32 *)(p5 + 0x54) != 0) { timer = *(u32 *)(p5 + 0x54) - 1; *(u32 *)(p5 + 0x54) = timer;
             if (timer == 0x18) {
                 other_w1 = spawnEntity(*(u32 *)(s + 0x28), 0x5D, 0x0A, 0x12);
                 if (other_w1 != 0) {
                     u8 *o = (u8 *)other_w1;
                     s32 a1;
-                    *(u32 *)(o + 0x7C) = *(u32 *)p5;
                     *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
+                    *(u32 *)(o + 0x7C) = *(u32 *)p5;
                     a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
                     score = (u32 *)(g + 0x2CC);
                     *score -= *(u32 *)(D_080E47E8 + 4 + a1);
                 }
             }
             goto skip; }
-            startEffectTimer(r6, 0, D_084E57C8);
+            startEffectTimer(tbl, 0, D_084E57C8);
             *(u32 *)(p5 + 0x54) = 0x20;
         }
     }
@@ -144,15 +165,15 @@ do { if (*(u16 *)(__repair_loop_constant + off1738) & 0x10)
         if (other_w2 != 0) {
             u8 *o = (u8 *)other_w2;
             s32 a1;
-            *(u32 *)(o + 0x7C) = *(u32 *)p5;
             *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
-            a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
+            *(u32 *)(o + 0x7C) = *(u32 *)p5;
             score = (u32 *)(g + 0x2CC);
+            a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
             *score -= *(u32 *)(D_080E47E8 + 4 + a1);
         }
     }
 skip:
-    if (stepDelayTimer(r6, v38) != 0) startEffectTimer(r6, 0, D_084E57C8);
+    if (stepDelayTimer(tbl, v38) != 0) startEffectTimer(tbl, 0, D_084E57C8);
     setSpriteScreenPosition(v38);
     if (*(u8 *)(__base_gMainWorkspace + 0x14ED) == 0x84) return;
     spawnVariant2Effect(*(s32 *)p5, *(s32 *)(p5 + 4), 0);

@@ -15,6 +15,7 @@ void sub_0806AB04(void *arg0, void *arg1, void *arg2, void *arg3)
   s32 copyA[5];
   s32 copyB[5];
   s32 r_1;
+s32 __repair_result_r_1;
   s32 r_2;
   s32 r_3;
   s32 r_4;
@@ -29,16 +30,16 @@ void sub_0806AB04(void *arg0, void *arg1, void *arg2, void *arg3)
   __repair_flags = (void *) flags;
   do
   {
-    r_1 = probeEntityCollision((*((s32 *) st)) + (*((s32 *) (w + 0x38))), (*((s32 *) (st + 4))) - (2 * (*((s32 *) (w + 0x3c)))), vx, vy, 0x1100 | ((s32) __repair_flags), probe);
+    __repair_result_r_1 = probeEntityCollision((*((s32 *) st)) + (*((s32 *) (w + 0x38))), (*((s32 *) (st + 4))) - (2 * (*((s32 *) (w + 0x3c)))), vx, vy, 0x1100 | ((s32) __repair_flags), probe);
   }
   while (0);
-  if (r_1 == 1)
+  if (__repair_result_r_1 == 1)
   {
     vx += probe[1];
     vy += probe[2];
     if ((*((u16 *) probe)) & 8)
     {
-      *((s32 *) (((u8 *) arg2) + 0x88)) = r_1;
+      *((s32 *) (((u8 *) arg2) + 0x88)) = __repair_result_r_1;
       *((s32 *) (st + 0xc)) = 0;
  do { *((u16 *) (w + 0xce)) = *((u16 *) probe); } while (0);
     }
@@ -51,10 +52,12 @@ void sub_0806AB04(void *arg0, void *arg1, void *arg2, void *arg3)
     __repair_vy = (void *) (((s32) __repair_vy) + probe[2]);
     if ((*((u16 *) probe)) & 8)
     {
+do {
       *((s32 *) (((u8 *) arg2) + 0x88)) = r_2;
       *((s32 *) (st + 0xc)) = 0;
       r_1 = *((u16 *) probe); *((u16 *) (w + 0xce)) |= r_1;
-    }
+} while (0);
+}
   }
   if (__repair_vx != 0)
   {
@@ -74,9 +77,9 @@ void sub_0806AB04(void *arg0, void *arg1, void *arg2, void *arg3)
     r_4 = probeEntityCollision((*((s32 *) st)) + (*((s32 *) (w + 0x38))), (*((s32 *) (st + 4))) - (*((s32 *) (w + 0x3c))), (s32) __repair_vx, (s32) __repair_vy, 0x1000 | ((s32) __repair_flags), probe);
     if (r_4 == 1)
     {
-      __repair_vx = (void *) (((s32) __repair_vx) + probe[1]);
       __repair_vy = (void *) (((s32) __repair_vy) + probe[2]);
-      copyA[0] = probe[0]; copyA[1] = probe[1]; copyA[2] = probe[2];
+      copyA[0] = probe[0];
+      __repair_vx = (void *) (((s32) __repair_vx) + probe[1]); copyA[1] = probe[1]; copyA[2] = probe[2];
       copyA[3] = probe[3]; copyA[4] = probe[4];
       *((u16 *) (w + 0xce)) |= *((u16 *) probe);
     }
@@ -87,14 +90,14 @@ void sub_0806AB04(void *arg0, void *arg1, void *arg2, void *arg3)
       __repair_vy = (void *) (((s32) __repair_vy) + probe[2]);
       copyB[0] = probe[0]; copyB[1] = probe[1]; copyB[2] = probe[2];
       copyB[3] = probe[3]; copyB[4] = probe[4];
-      *((u16 *) (w + 0xce)) |= *((u16 *) probe);
+      r_5 = *((u16 *) probe); *((u16 *) (w + 0xce)) |= r_5;
     }
     __repair_web_r = probeEntityCollision(*((s32 *) st), *((s32 *) (st + 4)), (s32) __repair_vx, (s32) __repair_vy, 0x1000 | ((s32) __repair_flags), probe);
     if (__repair_web_r == 1)
     {
       __repair_vx = (void *) (((s32) __repair_vx) + probe[1]);
       __repair_vy = (void *) (((s32) __repair_vy) + probe[2]);
-      *((u16 *) (w + 0xce)) |= *((u16 *) probe);
+      __repair_flags = (void *) *((u16 *) probe); *((u16 *) (w + 0xce)) |= (u32) __repair_flags;
     }
   }
   r_5 = (s32) __repair_vx;

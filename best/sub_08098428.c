@@ -3,9 +3,7 @@ void sub_08098428(s32 arg0, s32 arg1)
   u16 *pA;
   u16 *pB;
   u32 bit;
-  __repair_rows: { pA = (u16 *) 0x020213E0; }
-if (0) goto __repair_rows;
-  pB = pA + 0x40;
+ pA = (u16 *) 0x020213E0;   pB = pA + 0x40;
   bit = 1;
   do
   {
@@ -52,4 +50,3 @@ if (0) goto __repair_rows;
   }
   while (bit <= 0xFF);
 }
-

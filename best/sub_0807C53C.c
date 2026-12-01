@@ -18,6 +18,7 @@ void sub_0807C53C(void *self)
     u32 arg2 = 0;
     u32 base = 0;
     u8 *p;
+    u8 *p_entry;
     s32 r3v = 0;
 
     if (applyAreaEffectBehavior(self, stateObj, ctx) != 0)
@@ -25,9 +26,9 @@ void sub_0807C53C(void *self)
 
     *(u32 *)(ctx + 0x10) += 1;
 
-    p = *(u8 **)(ctx + 0x4C);
-    if (p != 0) {
-        if (p[1] != comp[0x54]) {
+    p_entry = *(u8 **)(ctx + 0x4C);
+    if (p_entry != 0) {
+        if (p_entry[1] != comp[0x54]) {
             *(u32 *)(ctx + 0x4C) = 0;
         }
     }
@@ -37,7 +38,7 @@ void sub_0807C53C(void *self)
 
     *(u32 *)(ctx + 0x24) = 0x084E3AF8;
 
-    {
+    do { {
         u32 global = *(u32 *)(0x02025FF0 + 0x00001728);
         u16 flags = *(u16 *)(0x02025FF0 + 0x00001738);
         u32 table = 0x080E4ED4;
@@ -50,7 +51,7 @@ void sub_0807C53C(void *self)
             arg1 = global + *(u32 *)(table + idx * 8);
         }
         base = arg1;
-    }
+    } } while (0);
 
     goto L610;
 
@@ -104,8 +105,10 @@ L674:
         s32 a = (s32)(*(u32 *)(ctx + 0x40) >> 8);
         s32 prod = (s32)(*(u32 *)(ctx + 0x08)) * a;
         if (prod < 0) {
-            prod = (prod + 0xFF) >> 8;
-            *(s32 *)ctx += prod;
+s32 __repair_branch_prod_0 = prod;
+
+            __repair_branch_prod_0 = (__repair_branch_prod_0 + 0xFF) >> 8;
+            *(s32 *)ctx += __repair_branch_prod_0;
         }
 
         prod = (s32)(*(u32 *)(ctx + 0x0C)) * a;

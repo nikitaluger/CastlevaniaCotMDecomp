@@ -63,9 +63,9 @@ void sub_0808D88C(u8 *obj)
     {
       u8 *counter = (u8 *) 0x02027898;
       s32 k = ((*counter) + 1) << 6;
-      u32 temp;
-      temp = *((u32 *) ((((u8 *) tabA) + 0x1278) + k));
-      v = temp;
+      u8 *temp2;
+      temp2 = ((u8 *) tabA) + 0x1278;
+      v = (*((u32 *) (temp2 + k)));
       *((u32 *) (((u8 *) fx_copy) + 0x14)) = (*((u32 *) (obj + 0x4c))) - ((v + 0x800000) & 0xFFFF0000);
  do { __repair_phase_v_2 = *((u32 *) ((((u8 *) tabA) + 0x127C) + (((*counter) + 1) << 6))); } while (0);
       *((u32 *) (((u8 *) fx_copy) + 0x18)) = (*((u32 *) (obj + 0x5c))) - ((__repair_phase_v_2 - 0x8000) & 0xFFFF0000);

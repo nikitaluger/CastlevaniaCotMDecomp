@@ -47,10 +47,6 @@ void sub_0802A974(void *entity)
   kind = *((s16 *) ((*((u8 **) inline_fn(source, 4))) + 4));
   switch (kind)
   {
-    default:
-      r8 = 0;
-      break;
-
     case 0xBE:
       r8 = 0xBB;
       break;
@@ -63,7 +59,11 @@ void sub_0802A974(void *entity)
       r8 = 0xBD;
       break;
 
-  }
+  default:
+      r8 = 0;
+      break;
+
+    }
 
   if (sub_08016830((s16) r8) > 6)
   {

@@ -20,7 +20,7 @@ void sub_08092704(void *arg0) {
     }
 }
 
-s32 sub_080923C0(void) {
+s32 getTrackedSpriteBehaviorIndex(void) {
     if (*(s16 *)0x020279E8 == 1) {
         return 0;
     }

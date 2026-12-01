@@ -27,7 +27,7 @@ void sub_0805DB1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, struct Res *
     if (ret != 0)
     {
       s32 t;
-      u16 t_b1;
+      s32 t_b1;
       s32 v;
       u8 *table;
       v = getTileTerrainB(0x02023130 + (gMainWorkspace.v * 0x40), spC[0], spC[1] + 0x10000);

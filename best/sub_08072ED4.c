@@ -64,30 +64,30 @@ void sub_08072ED4(void *arg)
     switch (sw - 0x11) {
     case 0:
     {
-        u8 b = *(u8 *)(mw + 0x173A);
-        if (b == 9) {
+        sw = *(u8 *)(mw + 0x173A);
+        if (sw == 9) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479430;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 0, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 1, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 2, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
-        } else if (b < 9) { return; }
-        else if (b == 10) {
+        } else if (sw < 9) { return; }
+        else if (sw == 10) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 5, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
-        } else if (b == 11) {
+        } else if (sw == 11) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479464;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 6, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 7, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 8, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
-        } else if (b == 12) {
+        } else if (sw == 12) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
@@ -98,30 +98,30 @@ void sub_08072ED4(void *arg)
     }
     case 1:
     {
-        u8 b = *(u8 *)(mw + 0x173A);
-        if (b == 9) {
+        sw = *(u8 *)(mw + 0x173A);
+        if (sw == 9) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479430;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 0, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 1, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 2, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
-        } else if (b < 9) { return; }
-        else if (b == 10) {
+        } else if (sw < 9) { return; }
+        else if (sw == 10) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 5, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
-        } else if (b == 11) {
+        } else if (sw == 11) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479464;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 6, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 7, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 8, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
-        } else if (b == 12) {
+        } else if (sw == 12) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
@@ -132,27 +132,27 @@ void sub_08072ED4(void *arg)
     }
     case 2:
     {
-        u8 b = *(u8 *)(mw + 0x173A);
-        if (b == 9) {
+        sw = *(u8 *)(mw + 0x173A);
+        if (sw == 9) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BED4;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 9, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 10, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 8) return;
             return;
-        } else if (b < 9) { return; }
-        else if (b == 10) {
+        } else if (sw < 9) { return; }
+        else if (sw == 10) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BF24;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 11, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 12, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 8) return;
             return;
-        } else if (b == 11) {
+        } else if (sw == 11) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BEFC;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 13, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 14, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 8) return;
             return;
-        } else if (b == 12) {
+        } else if (sw == 12) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BF24;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 11, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 12, 0);

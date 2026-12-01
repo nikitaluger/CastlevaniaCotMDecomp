@@ -13,12 +13,17 @@ inline static s32 inline_fn(u8 *arg0, s32 arg1)
 
 void sub_0809E980(u8 *entity)
 {
-  u8 *__base_gCrossfadeGfxState;
+  u8 *__base_gCrossfadeGfxState_1;
+  u8 *__base_gCrossfadeGfxState_2;
   u8 *gfx = *((u8 **) (entity + 0x38));
   u8 *body = *((u8 **) (entity + 0x3C));
   u8 *bodyData = body + 0x34;
-  s32 b;
-  s32 v;
+  s32 b_1;
+  s32 b_2;
+  s32 v_1;
+  s32 v_2;
+  s32 v_3;
+  s32 v_4;
   s32 moff = 0x18A8;
   *((s32 *) (body + 8)) = inline_fn(entity, 0x4C);
   *((s32 *) (body + 0xC)) = *((s32 *) (entity + 0x5C));
@@ -32,16 +37,12 @@ void sub_0809E980(u8 *entity)
       *((u16 *) (gfx + 4)) = h;
       *((u16 *) (gfx + 6)) = h - 0x40;
     }
-    b = *((s8 *) (entity + 0x7C));
-    switch (b)
+    b_1 = *((s8 *) (entity + 0x7C));
+    switch (b_1)
     {
       case 0:
         *((u8 *) (gfx + 0x2A)) &= 0xBF;
-        do
-      {
         break;
-      }
-      while (0);
 
       case 1:
         *((u8 *) (gfx + 0x2A)) |= 0x40;
@@ -58,24 +59,24 @@ void sub_0809E980(u8 *entity)
   }
   if ((*((s8 *) (entity + 0x7C))) != 0)
   {
-    __base_gCrossfadeGfxState = gCrossfadeGfxState;
-    *((u16 *) (__base_gCrossfadeGfxState + 4)) = 0xFD << 6;
-    *((u16 *) (__base_gCrossfadeGfxState + 6)) = 0x808;
+    __base_gCrossfadeGfxState_1 = gCrossfadeGfxState;
+    *((u16 *) (__base_gCrossfadeGfxState_1 + 4)) = 0xFD << 6;
+    *((u16 *) (__base_gCrossfadeGfxState_1 + 6)) = 0x808;
   }
-  v = *((u8 *) (gCameraState + moff));
+  v_1 = *((u8 *) (gCameraState + moff));
   {
-    s32 off = 0x1278 + ((v + 1) * 64);
-    v = inline_fn(gCameraState, off);
+    s32 off = 0x1278 + ((v_1 + 1) * 64);
+    v_1 = inline_fn(gCameraState, off);
   }
-  b = v; b += 0x8000; v = b & 0xFFFF0000;
-  __base_gCrossfadeGfxState = (void *) (*((s32 *) (body + 8))); *((s32 *) (gfx + 0x14)) = (u32) __base_gCrossfadeGfxState - v;
-  v = *((u8 *) (gCameraState + moff));
+  b_2 = v_1; b_2 += 0x8000; v_2 = b_2 & 0xFFFF0000;
+  __base_gCrossfadeGfxState_2 = (void *) (*((s32 *) (body + 8))); *((s32 *) (gfx + 0x14)) = (u32) __base_gCrossfadeGfxState_2 - v_2;
+  v_3 = *((u8 *) (gCameraState + moff));
   {
-    s32 off2 = 0x127C + ((v + 1) * 64);
-    v = inline_fn(gCameraState, off2);
+    s32 off2 = 0x127C + ((v_3 + 1) * 64);
+    v_3 = inline_fn(gCameraState, off2);
   }
-  v = (v + 0xFFFF8000) & 0xFFFF0000;
-  *((s32 *) (gfx + 0x18)) = (*((s32 *) (body + 0xC))) - v;
+  v_4 = (v_3 + 0xFFFF8000) & 0xFFFF0000;
+  *((s32 *) (gfx + 0x18)) = (*((s32 *) (body + 0xC))) - v_4;
   if (updateObjectDisplayState(gfx, body) == 0)
   {
     if (1)

@@ -76,15 +76,12 @@ void sub_080450E8(u8 *entity)
   {
     u8 *base;
     u32 level;
-    u32 *table;
     u32 value;
     base = gMainWorkspace + 0x18a8;
     level = (u32)(*(u8 *)base + 1) << 6;
-    table = (u32 *)(gCameraState + 0x1278 + level);
-    value = (*table + 0x8000) & 0xffff0000;
+    value = (*((u32 *)(gCameraState + 0x1278 + level)) + 0x8000) & 0xffff0000;
     *(u32 *)(sprite + 0x14) = *(u32 *)(state + 8) - value;
-    table = (u32 *)(gCameraState + 0x127c + level);
-    value = (*table - 0x8000) & 0xffff0000;
+    value = (*((u32 *)(gCameraState + 0x127c + level)) - 0x8000) & 0xffff0000;
     *(u32 *)(sprite + 0x18) = *(u32 *)(state + 0xc) - value;
   }
   fxState = state + 0x48; } while (0);

@@ -13,7 +13,6 @@ static inline s32 *inline_fn2(int arg0)
 
 void sub_080B020C(void *arg0)
 {
-    u8 __repair_narrow_0;
   volatile int sp0;
   s32 sp8;
   int new_var5;
@@ -62,8 +61,7 @@ void sub_080B020C(void *arg0)
   {
     new_var3 = var_r9;
     var_r9 = new_var3;
-    __repair_narrow_0 = (u8) new_var3;
-    (*var_r1)[0x58] = __repair_narrow_0;
+    (*var_r1)[0x58] = (u8) new_var3;
     temp_r0_2 = *var_r1;
     var_r1 = var_r1 + 1;
     ((u8 *) temp_r0_2)[0x54] = (u8) (1 & (*((u8 *) spC)));
@@ -73,6 +71,7 @@ void sub_080B020C(void *arg0)
   temp_r4 = (sp8 = *((s32 *) (arg0 + 0x5C)));
   sp0 = temp_r4;
   new_var2 = (arg0 = (u8 *) spC);
+  temp_r4 = sp0;
   {
     s32 t2 = (*((s32 *) (new_var2 + 8))) + (new_var9 = 1 * (*inline_fn2(0x08670240 + ((*((s32 *) (((u8 *) new_var) + 0x4C))) * 8))));
     *((s32 *) (((u8 *) temp_r7) + 8)) = t2;

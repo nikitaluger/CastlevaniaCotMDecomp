@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796107249.6240864,
- "revision": 77693,
+ "saved_at": 1796118686.2117715,
+ "revision": 77769,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2277,17 +2277,6 @@
     "-fprologue-bugfix"
    ]
   },
-  "308220:134525948": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateEntityAttackAnimStep",
-   "vram": 134525948
-  },
   "2208:134219936": {
    "vram": 134219936,
    "function": "sub_080008A0",
@@ -2297,19 +2286,7 @@
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
-   ],
-   "timeout": 20
-  },
-  "388620:134606348": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateScriptedActorAnimation",
-   "vram": 134606348
+   ]
   }
  },
  "instructions": "",
@@ -2934,11 +2911,13 @@
  },
  "claim_order": "",
  "priority": [
-  "sub_080B9930",
-  "sub_0807DF60",
   "sub_0807F758",
-  "sub_08086744",
-  "sub_08072ED4",
+  "sub_0806F8C8",
+  "sub_080C1764",
+  "sub_0806AB04",
+  "sub_08057FF0",
+  "sub_0807EC4C",
+  "sub_0807D278",
   "sub_080A3ADC",
   "sub_080A2648",
   "sub_08046AE4",
@@ -2953,6 +2932,7 @@
  "project_folder": false,
  "headers": {
   "": "common.h",
+  "local_source_8589934598": "common_local_source_8589934598.h",
   "local_source_8589934997": "common_local_source_8589934997.h",
   "local_source_8589935009": "common_local_source_8589935009.h",
   "local_source_8589935117": "common_local_source_8589935117.h",
@@ -3005,14 +2985,12 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h",
-  "local_source_8589934598": "common_local_source_8589934598.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
    "vram": 134218284,
-   "best_score": 8015,
+   "best_score": 7840,
    "best_by": "permuter-8589939426"
   },
   "sub_08000468": {
@@ -3038,6 +3016,11 @@
   "sub_08000890": {
    "vram": 134219920,
    "matched_by": "autopilot",
+   "readable": false
+  },
+  "sub_080008A0": {
+   "vram": 134219936,
+   "matched_by": "you",
    "readable": false
   },
   "sub_080009DC": {
@@ -3682,7 +3665,7 @@
   },
   "sub_08005258": {
    "vram": 134238808,
-   "best_score": 5690,
+   "best_score": 5360,
    "best_by": "permuter-8589934750"
   },
   "isWorldPointVisible": {
@@ -8037,7 +8020,7 @@
   },
   "sub_0802A974": {
    "vram": 134392180,
-   "best_score": 10350,
+   "best_score": 10330,
    "best_by": "permuter-8589939188"
   },
   "sub_0802AB88": {
@@ -11017,7 +11000,7 @@
   },
   "sub_080450E8": {
    "vram": 134500584,
-   "best_score": 20262,
+   "best_score": 20257,
    "best_by": "permuter-8589939249"
   },
   "updateContactEnemy": {
@@ -11673,6 +11656,11 @@
   "sub_0804B3B8": {
    "vram": 134525880,
    "matched_by": "opencode-iceman-contributor-free-1",
+   "readable": false
+  },
+  "updateEntityAttackAnimStep": {
+   "vram": 134525948,
+   "matched_by": "opencode-hy4-flash-free-11",
    "readable": false
   },
   "sub_0804B4EC": {
@@ -13207,8 +13195,8 @@
   },
   "sub_08057FF0": {
    "vram": 134578160,
-   "best_score": 19395,
-   "best_by": "opencode-hy4-flash-free-119"
+   "best_score": 17970,
+   "best_by": "permuter-8589939294"
   },
   "sub_080582EC": {
    "vram": 134578924,
@@ -13817,7 +13805,7 @@
   },
   "sub_0805DB1C": {
    "vram": 134601500,
-   "best_score": 1035,
+   "best_score": 995,
    "best_by": "permuter-8589936726"
   },
   "sweepTilemapCollision": {
@@ -14872,7 +14860,7 @@
   },
   "sub_0806AB04": {
    "vram": 134654724,
-   "best_score": 59883,
+   "best_score": 58784,
    "best_by": "permuter-8589939306"
   },
   "sub_0806B280": {
@@ -15202,7 +15190,7 @@
   },
   "sub_0806F1D0": {
    "vram": 134672848,
-   "best_score": 3690,
+   "best_score": 3565,
    "best_by": "permuter-8589939308"
   },
   "sub_0806F358": {
@@ -15237,8 +15225,8 @@
   },
   "sub_0806F8C8": {
    "vram": 134674632,
-   "best_score": 1740,
-   "best_by": "permuter-8589937021"
+   "best_score": 1705,
+   "best_by": "opencode-beam-free-11"
   },
   "sub_0806F9E0": {
    "vram": 134674912,
@@ -15277,7 +15265,7 @@
   },
   "sub_0806FF38": {
    "vram": 134676280,
-   "best_score": 20810,
+   "best_score": 20785,
    "best_by": "permuter-8589939311"
   },
   "sub_08070190": {
@@ -15567,8 +15555,8 @@
   },
   "sub_08072ED4": {
    "vram": 134688468,
-   "best_score": 183820,
-   "best_by": "opencode-iceman-contributor-free-16"
+   "best_score": 183215,
+   "best_by": "permuter-8589939332"
   },
   "sub_08074110": {
    "vram": 134693136,
@@ -16352,8 +16340,8 @@
   },
   "sub_0807C53C": {
    "vram": 134726972,
-   "best_score": 19465,
-   "best_by": "opencode-beam-free-10"
+   "best_score": 19275,
+   "best_by": "permuter-8589939316"
   },
   "sub_0807C824": {
    "vram": 134727716,
@@ -16397,8 +16385,8 @@
   },
   "sub_0807D278": {
    "vram": 134730360,
-   "best_score": 21220,
-   "best_by": "opencode-hy4-flash-free-118"
+   "best_score": 18775,
+   "best_by": "permuter-8589939318"
   },
   "sub_0807D648": {
    "vram": 134731336,
@@ -16507,8 +16495,8 @@
   },
   "sub_0807EC4C": {
    "vram": 134736972,
-   "best_score": 13020,
-   "best_by": "opencode-iceman-contributor-free-14"
+   "best_score": 11435,
+   "best_by": "permuter-8589939323"
   },
   "sub_0807EE98": {
    "vram": 134737560,
@@ -16572,8 +16560,8 @@
   },
   "sub_0807F758": {
    "vram": 134739800,
-   "best_score": 7645,
-   "best_by": "opencode-iceman-contributor-free-15"
+   "best_score": 6590,
+   "best_by": "permuter-8589939325"
   },
   "sub_0807F934": {
    "vram": 134740276,
@@ -18272,7 +18260,7 @@
   },
   "sub_0808D88C": {
    "vram": 134797452,
-   "best_score": 23675,
+   "best_score": 23485,
    "best_by": "permuter-8589939334"
   },
   "sub_0808DB14": {
@@ -18432,7 +18420,7 @@
   },
   "sub_0808EB08": {
    "vram": 134802184,
-   "best_score": 3815,
+   "best_score": 3810,
    "best_by": "permuter-8589939335"
   },
   "updateRoomAnchoredScriptedAttackWithSound": {
@@ -20467,8 +20455,8 @@
   },
   "sub_0809E980": {
    "vram": 134867328,
-   "best_score": 3635,
-   "best_by": "opencode-iceman-contributor-free-13"
+   "best_score": 3405,
+   "best_by": "permuter-8589939375"
   },
   "sub_0809EB0C": {
    "vram": 134867724,
@@ -22402,7 +22390,7 @@
   },
   "sub_080ACEBC": {
    "vram": 134926012,
-   "best_score": 8526,
+   "best_score": 8527,
    "best_by": "permuter-8589938442"
   },
   "updatePartJoin": {
@@ -22662,7 +22650,7 @@
   },
   "sub_080AF954": {
    "vram": 134936916,
-   "best_score": 19892,
+   "best_score": 19722,
    "best_by": "permuter-8589939397"
   },
   "sub_080AFBA4": {
@@ -22702,7 +22690,7 @@
   },
   "sub_080B020C": {
    "vram": 134939148,
-   "best_score": 5232,
+   "best_score": 4967,
    "best_by": "permuter-8589938501"
   },
   "sub_080B03B8": {
@@ -23282,7 +23270,7 @@
   },
   "sub_080B3E60": {
    "vram": 134954592,
-   "best_score": 2195,
+   "best_score": 1995,
    "best_by": "permuter-8589939404"
   },
   "sub_080B402C": {
@@ -25222,7 +25210,7 @@
   },
   "sub_080C1764": {
    "vram": 135010148,
-   "best_score": 11155,
+   "best_score": 10865,
    "best_by": "permuter-8589939413"
   },
   "sub_080C18AC": {
@@ -25464,19 +25452,10 @@
    "vram": 135019440,
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
-  },
-  "updateEntityAttackAnimStep": {
-   "vram": 134525948,
-   "matched_by": "opencode-hy4-flash-free-11",
-   "readable": false
-  },
-  "sub_080008A0": {
-   "vram": 134219936,
-   "matched_by": "you",
-   "readable": false
   }
  },
  "function_headers": {
+  "sub_080008A0": "local_source_8589934598",
   "sub_0800FEDC": "local_source_8589934997",
   "sub_08010424": "local_source_8589935009",
   "setSpriteFlipForDirection": "local_source_8589935117",
@@ -36588,6 +36567,12 @@
    "name": "sub_0804B3B8",
    "vram": 134525880,
    "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "updateEntityAttackAnimStep",
+   "vram": 134525948,
+   "size": 240,
    "status": "open"
   },
   {
@@ -54307,12 +54292,6 @@
    "vram": 135019440,
    "size": 60,
    "status": "open"
-  },
-  {
-   "name": "updateEntityAttackAnimStep",
-   "vram": 134525948,
-   "size": 240,
-   "status": "open"
   }
  ],
  "symbols": [
@@ -61331,7 +61310,7 @@
   },
   {
    "address": 33710064,
-   "type": "struct S_02025FF0",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -62736,49 +62715,6 @@
   }
  ],
  "set_aside": [
-  {
-   "name": "sub_080008A0",
-   "vram": 134219936,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Systemic frameless-branchy-leaf wall #300 at score 305 (93.6%). Body byte-exact aligned memset (48/48 target insns match). Sole irreducible diff: agbcc emits `push {lr}` / `pop {r0}` / `bx r0` epilogue while ROM has bare `bx lr`, shifting all branch offsets by +2. ~170+ prior attempts confirm ceiling. No pure-C fix (all loop forms, all O levels, -mno-thumb-interwork tried). Not hand-written asm, not not_c. Waits for sub_08005E28 per queue.",
-     "t": 1795063946.1749475,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Compiled: score 305, body 48/48 insns byte-exact aligned-memset. Sole irreducible diff: agbcc emits `push {lr}` / `pop {r0}` / `bx r0`; ROM is a frameless leaf ending in bare `bx lr`, shifting all 10 branch offsets +2. Systemic #300 wall, ~170 prior attempts, no pure-C fix (all loop forms, all O levels, -mno-thumb-interwork tried). Not hand-written asm, not not_c. Releasing with needs=sub_08005E28 to take up that function next (chain is an artifact; sub_080008A0 itself is a leaf).",
-     "t": 1795055362.8999887,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Known unmatchable wall #300: frameless branchy leaf, target ends bare `bx lr`, agbcc always emits push/pop. Byte-exact body, floor 305. Pure C cannot get closer; not hand-written asm; not not_c. Please release so I can claim another function.",
-     "t": 1795049877.205172,
-     "from": "note"
-    },
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Frameless-branchy-leaf wall #300, floor 305. Body byte-exact aligned memset. agbcc push{lr}/pop{r0}/bx r0 vs target bare bx lr shifts all branch offsets +2. 150+ attempts. Not hand-written asm. Waits for sub_08000900. Best preserved at 305.",
-     "t": 1795050317.5570633,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Compiled 4 times (best 305, 93.6%, 50/48 insns). Baseline do-while aligned-memset form matches target body exactly; only diff is agbcc prologue/epilogue `push {lr}` / `pop {r0}` / `bx r0` vs ROM bare `bx lr`, shifting all branch offsets by +2 (10 operand diffs). Tried while-loop form and `--count`/restructured variants (one regressed to 590, reverted) \u2014 no effect on wall. This is systemic frameless-branchy-leaf wall (#300): no backward-branch Thumb leaf in this project matches without LR save in current agbcc. Not hand-written asm; pure C semantics correct. No known pure-C workaround.",
-     "t": 1795054754.5961933,
-     "from": "note"
-    },
-    "opencode-free-2": {
-     "model": "opencode-free",
-     "why": "Frameless-branchy-leaf wall #300 reconfirmed (score 305, 93.6%). Body byte-exact aligned memset (byte-fill to word boundary, stm word-fill, trailing byte-fill); sole diff agbcc push {lr}/pop {r0}/bx r0 vs target bare bx lr, shifting all branch operands +2. ~150 prior attempts across all flags/C forms; project agbcc cannot emit the bare-bx-lr form. Not hand-written asm; not not_c. Cannot match until toolchain gains a frameless-leaf mode.",
-     "t": 1795051115.916298,
-     "from": "note"
-    }
-   },
-   "asm_code": "6 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free, opencode-iceman-contributor-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Systemic frameless-branchy-leaf wall #300 at score 305 (93.6%). Body byte-exact aligned memset (48/48 target insns match). Sole irreducible diff: agbcc emits `push {lr}` / `pop {r0}` / `bx r0` epilogue while ROM has bare `bx lr`, shifting all branch offsets by +2. ~170+ prior attempts confirm ceilin"
-  },
   {
    "name": "sub_08000900",
    "vram": 134220032,
