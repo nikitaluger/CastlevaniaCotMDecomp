@@ -1,5 +1,5 @@
 extern u32 nextRandomWord(void);
-extern void sub_0809C5F4(void *);
+extern void setPartsOneShotSignalFlag(void *);
 extern void setSpriteFacingToTarget(void *, s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern s32 objectWithinFocusRadius(void *, s32);
@@ -24,7 +24,7 @@ void sub_080993FC(u8 *scriptThread)
     work = *(u8 **)(scriptThread + 0x3C);
     do { stepState = work + 0x48; } while (0);
     if ((nextRandomWord() & 0xFF) == 0)
-        sub_0809C5F4(*(void **)(stepState + 0x14));
+        setPartsOneShotSignalFlag(*(void **)(stepState + 0x14));
     setSpriteFacingToTarget(sprite, *(s32 *)(work + 8));
     savedKind = stepState[0x1C];
     if (savedKind != 0)

@@ -4,7 +4,7 @@ extern void forceAnimationFrame(s32, u8 *, s32, s32);
 extern void setObjectAnimation(s32, u8 *, s32, s32);
 extern void advanceAnimTrack(s32, u8 *);
 extern void setSpriteFacingToTarget(s32, s32);
-extern void sub_0809A610(void *);
+extern void updateEnemyScriptMotion(void *);
 extern void setEffectBehavior(s32, s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
@@ -37,7 +37,7 @@ void enemyScriptStepCycleAnimation(void *scriptThread)
     work = *((u8 **) (((u8 *) scriptThread) + 0x3C));
  do { animTrack = work + 0x34; } while (0);
     stepState = work + 0x48;
-    sub_0809A610(scriptThread);
+    updateEnemyScriptMotion(scriptThread);
     advanceAnimTrack(sprite, animTrack);
     if ((*animTrack) & 2)
     {

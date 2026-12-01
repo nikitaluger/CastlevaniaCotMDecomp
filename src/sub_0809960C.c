@@ -1,5 +1,5 @@
 extern s32 nextRandomWord(void);
-extern void sub_0809C5E4(s32);
+extern void setPartsPeriodicSignalFlag(s32);
 extern void setSpriteFacingToTarget(void *, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void sub_080C31E4(void *, void *, s32);
@@ -24,7 +24,7 @@ void sub_0809960C(void *scriptThread)
         }
     }
     if ((nextRandomWord() & 0x3F) == 0) {
-        sub_0809C5E4(*((s32 *) (((u8 *) stepState) + 8)));
+        setPartsPeriodicSignalFlag(*((s32 *) (((u8 *) stepState) + 8)));
     }
     {
         s16 stepIndex = *((s16 *) (((u8 *) thread) + 0x22));

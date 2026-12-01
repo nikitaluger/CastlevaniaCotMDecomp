@@ -9,7 +9,7 @@ extern u8 D_0866FA58[];
 
 struct TargetFlags { u8 flag; };
 
-void sub_08093D24(u8 *entity) {
+void updateTrackerBoundsScriptStep(u8 *entity) {
     u8 *target;
     u8 *state;
     u8 *stateTail;

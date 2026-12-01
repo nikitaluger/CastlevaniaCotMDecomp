@@ -23,39 +23,39 @@ void sub_0806D588(void *, void *);
 void sub_080719EC(void *, void *, void *);
 void sub_080C31E0(void *, s32);
 
-/* Ticks an entity with an oscillating velocity pattern, moving it along a rotating direction and dispatching its callback when out of range or on global state triggers. */ void updateOscillatingMoveEntity(void *entity)
+void updateOscillatingMoveEntity(void *entity)
 {
-    void *workBase;
-    void *move;
-    void *target;
-    s32 timerVal;
-    s32 scaledStep;
+    void *state;
+    void *work;
+    void *other;
+    s32 timer;
+    s32 step;
 
-    workBase = *(void **)((s8 *)entity + 0x6C);
-    move = (s8 *)workBase + 4;
-    target = *(void **)((s8 *)entity + 0x38);
+    state = *(void **)((s8 *)entity + 0x6C);
+    work = (s8 *)state + 4;
+    other = *(void **)((s8 *)entity + 0x38);
 
-    if (applyAreaSpecialBehavior(entity, target, move) > 0) goto Lcall1;
-    timerVal = *(s32 *)((s8 *)move + 0x5C) - 1;
-    *(s32 *)((s8 *)move + 0x5C) = timerVal;
-    if (timerVal == 0) {
-        timerVal = *(s32 *)((s8 *)move + 0x60) + 1;
-        *(s32 *)((s8 *)move + 0x60) = timerVal;
-        *(s32 *)((s8 *)move + 0x5C) = (s32)D_080E00E8[timerVal].duration;
+    if (applyAreaSpecialBehavior(entity, other, work) > 0) goto Lcall1;
+    timer = *(s32 *)((s8 *)work + 0x5C) - 1;
+    *(s32 *)((s8 *)work + 0x5C) = timer;
+    if (timer == 0) {
+        timer = *(s32 *)((s8 *)work + 0x60) + 1;
+        *(s32 *)((s8 *)work + 0x60) = timer;
+        *(s32 *)((s8 *)work + 0x5C) = (s32)D_080E00E8[timer].duration;
     }
-    *(s32 *)((s8 *)move + 0x58) += (s32)D_080E00E8[*(s32 *)((s8 *)move + 0x60)].velocity;
-    if (*(s32 *)((s8 *)move + 0x58) > 0x01000000) goto Lcall1;
-    setDirectionVector(move, (u8)*(s32 *)((s8 *)move + 0x54));
-    scaledStep = *(s32 *)((s8 *)move + 0x08) * (*(s32 *)((s8 *)move + 0x58) >> 12);
-    if (scaledStep < 0) scaledStep += 15;
-    *(s32 *)((s8 *)workBase + 4) = *(s32 *)((s8 *)move + 0x4C) + (scaledStep >> 4);
-    scaledStep = *(s32 *)((s8 *)move + 0x0C) * (*(s32 *)((s8 *)move + 0x58) >> 12);
-    if (scaledStep < 0) scaledStep += 15;
-    *(s32 *)((s8 *)move + 4) = *(s32 *)((s8 *)move + 0x50) + (scaledStep >> 4);
-    *(s32 *)((s8 *)move + 0x54) = (*(s32 *)((s8 *)move + 0x54) + 4) & 0xFF;
-    stepDelayTimer((s8 *)workBase + 0x30, target);
-    sub_0806D588(target, move);
-    sub_080719EC(entity, move, move);
+    *(s32 *)((s8 *)work + 0x58) += (s32)D_080E00E8[*(s32 *)((s8 *)work + 0x60)].velocity;
+    if (*(s32 *)((s8 *)work + 0x58) > 0x01000000) goto Lcall1;
+    setDirectionVector(work, (u8)*(s32 *)((s8 *)work + 0x54));
+    step = *(s32 *)((s8 *)work + 0x08) * (*(s32 *)((s8 *)work + 0x58) >> 12);
+    if (step < 0) step += 15;
+    *(s32 *)((s8 *)state + 4) = *(s32 *)((s8 *)work + 0x4C) + (step >> 4);
+    step = *(s32 *)((s8 *)work + 0x0C) * (*(s32 *)((s8 *)work + 0x58) >> 12);
+    if (step < 0) step += 15;
+    *(s32 *)((s8 *)work + 4) = *(s32 *)((s8 *)work + 0x50) + (step >> 4);
+    *(s32 *)((s8 *)work + 0x54) = (*(s32 *)((s8 *)work + 0x54) + 4) & 0xFF;
+    stepDelayTimer((s8 *)state + 0x30, other);
+    sub_0806D588(other, work);
+    sub_080719EC(entity, work, work);
     if (gMainWorkspace.field14FC == 0) goto Lcheck;
 Lcall1:
     sub_080C31E0(entity, *(s32 *)((s8 *)entity + 0x24));

@@ -10139,7 +10139,7 @@
 <g><title>sub_080933B0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="150.000" y="580" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08093560: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleScriptedEntityCameraCheck: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08093658: {&#x27;matched&#x27;: 1}</title>
@@ -10178,7 +10178,7 @@
 <g><title>sub_08093B78: {&#x27;attempt&#x27;: 1}</title>
 <rect x="280.000" y="580" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08093D24: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTrackerBoundsScriptStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="580" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08093E1C: {&#x27;matched&#x27;: 1}</title>
@@ -10724,7 +10724,7 @@
 <g><title>sub_0809A588: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="600" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0809A610: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyScriptMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="600" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0809A708: {&#x27;matched&#x27;: 1}</title>
@@ -10877,13 +10877,13 @@
 <g><title>sub_0809C5C0: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="610" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0809C5E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPartsPeriodicSignalFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="610" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0809C5EC: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="610" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0809C5F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setPartsOneShotSignalFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="610" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0809C5FC: {&#x27;matched&#x27;: 1}</title>

@@ -1,6 +1,6 @@
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void sub_08005E80(s32);
-extern void sub_0809C5E4(s32);
+extern void setPartsPeriodicSignalFlag(s32);
 extern void *sub_0809C598(void *, s32, s32, s32);
 extern void sub_080C31E4(void *, void *, void *);
 extern void *gMainObjTimerCallbacks;
@@ -31,7 +31,7 @@ void sub_0809A14C(void *actor)
     *(s32 *)(work + 8) = base + delta;
     rnd = nextRandomWord();
     if ((rnd & 0x3f) == 0) {
-        sub_0809C5E4(*(s32 *)(state + 8));
+        setPartsPeriodicSignalFlag(*(s32 *)(state + 8));
     }
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) != 0x3C) return;
     a = sub_0809C598(self, *(s32 *)(work + 8), *(s32 *)(work + 0xC) - 0x200000, 1);

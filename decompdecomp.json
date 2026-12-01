@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796091234.7050598,
- "revision": 77373,
+ "saved_at": 1796092755.9890368,
+ "revision": 77407,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2276,17 +2276,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "461944:134679672": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateOscillatingMoveEntity",
-   "vram": 134679672
   }
  },
  "instructions": "",
@@ -2982,8 +2971,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -18966,10 +18954,10 @@
    "best_score": 860,
    "best_by": "permuter-8589939351"
   },
-  "sub_08093560": {
+  "handleScriptedEntityCameraCheck": {
    "vram": 134821216,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08093658": {
    "vram": 134821464,
@@ -19031,10 +19019,10 @@
    "best_score": 4010,
    "best_by": "permuter-8589939352"
   },
-  "sub_08093D24": {
+  "updateTrackerBoundsScriptStep": {
    "vram": 134823204,
    "matched_by": "opencode-iceman-contributor-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08093E1C": {
    "vram": 134823452,
@@ -19891,10 +19879,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0809A610": {
+  "updateEnemyScriptMotion": {
    "vram": 134850064,
    "matched_by": "opencode-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0809A708": {
    "vram": 134850312,
@@ -20146,7 +20134,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0809C5E4": {
+  "setPartsPeriodicSignalFlag": {
    "vram": 134858212,
    "matched_by": "autopilot",
    "readable": false
@@ -20156,7 +20144,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0809C5F4": {
+  "setPartsOneShotSignalFlag": {
    "vram": 134858228,
    "matched_by": "autopilot",
    "readable": false
@@ -45748,7 +45736,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08093560",
+   "name": "handleScriptedEntityCameraCheck",
    "vram": 134821216,
    "size": 248,
    "status": "open"
@@ -45826,7 +45814,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08093D24",
+   "name": "updateTrackerBoundsScriptStep",
    "vram": 134823204,
    "size": 248,
    "status": "open"
@@ -46918,7 +46906,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0809A610",
+   "name": "updateEnemyScriptMotion",
    "vram": 134850064,
    "size": 248,
    "status": "open"
@@ -47224,7 +47212,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0809C5E4",
+   "name": "setPartsPeriodicSignalFlag",
    "vram": 134858212,
    "size": 8,
    "status": "open"
@@ -47236,7 +47224,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0809C5F4",
+   "name": "setPartsOneShotSignalFlag",
    "vram": 134858228,
    "size": 8,
    "status": "open"
@@ -58080,9 +58068,21 @@
    "kind": "func"
   },
   {
+   "name": "handleScriptedEntityCameraCheck",
+   "address": 134821216,
+   "size": 248,
+   "kind": "func"
+  },
+  {
    "name": "updateJitteredParticleEmitterA",
    "address": 134822180,
    "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "updateTrackerBoundsScriptStep",
+   "address": 134823204,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -58272,6 +58272,12 @@
    "kind": "func"
   },
   {
+   "name": "updateEnemyScriptMotion",
+   "address": 134850064,
+   "size": 248,
+   "kind": "func"
+  },
+  {
    "name": "spawnEntitySprite",
    "address": 134853344,
    "size": 272,
@@ -58323,6 +58329,18 @@
    "name": "setEffectBehavior",
    "address": 134857952,
    "size": 6,
+   "kind": "func"
+  },
+  {
+   "name": "setPartsPeriodicSignalFlag",
+   "address": 134858212,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "setPartsOneShotSignalFlag",
+   "address": 134858228,
+   "size": 8,
    "kind": "func"
   },
   {
@@ -60996,7 +61014,7 @@
   },
   {
    "address": 33710064,
-   "type": "struct GameState_70C78",
+   "type": "u8[]",
    "source": "match"
   },
   {

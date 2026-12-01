@@ -10856,14 +10856,6 @@
   "score_after": null
  },
  {
-  "function": "sub_0809A610",
-  "text": "Releasing.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.953322,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080B5F80",
   "text": "Releasing: m2c draft best 1566. Could not improve in 2 compiles. Remaining: register allocation and switch shape. Next agent should try structuring switch with if-chain and local var types.",
   "by": "opencode-free-1",
@@ -37668,14 +37660,6 @@
   "text": "Releasing; cannot reach 6. Best 8605.",
   "by": "opencode-free-1",
   "created_at": 1795683534.1014385,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_0809A610",
-  "text": "Releasing; cannot reach 6. Best 796.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.101475,
   "score_before": null,
   "score_after": null
  },
@@ -391791,5 +391775,137 @@
   "score_before": 860,
   "score_after": 860,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:51ac062319792d4767b7c1612ce1ffece66adaef47a945057e74defdb3accbf0"
+ },
+ {
+  "function": "sub_0805CE28",
+  "text": "Rechecked baseline 40 (99.2%, 57/57 insns). Only 8 register-allocation diffs remain: target keeps value copy in r5 and gGameStatus+0x2D8 pointer in r3; candidate swaps r3/r5 across the if block. Matches prior handoffs reporting terminal agbcc -O2 register-coloring wall (~195 variants/local repairs neutral). No new trials run (budget 3/3).",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091257.0671952,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:b167e6dcd0a1752a93fcd05134d5a01eac44aac4122f0ae217c7c5b16d91692f"
+ },
+ {
+  "function": "sub_080962C8",
+  "text": "Rechecked baseline 200 (98.6%, 146/146 insns). Sole residual is placement of `ldr r4,=0xFFFF0000` (maskFFFF): target has it at row ~76, candidate at ~85 (after strh r2,[r6,#0x10]). Matches prior handoffs describing terminal coupled allocator/scheduler tie; moving earlier regressed badly in prior attempts. Budget 3/3, no new trials.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091301.6550822,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:caff088c0927a191ae73d593d2e6ee0c7d2a0a20623730fff0be8daacd24cca1"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Session 65+ tries: restored best 183830 (rev 3c01f04ff7eae3d100e6). Cases 0-3 implemented; 4-9,48-57,69,73 are stubs. Attempted to implement case 4 (b==9-11) and cases 48-50 - both regressed (186275, 189330) because handlers are more complex than guessed and switch layout shifts. Case 4 spans 0x73358-0x734C2 and has multiple sub-blocks (re-reads mw+0x173A at 0x73420). Cases 48-50 at 0x73920/0x7397C/0x739D4: simple b==9/10/11/12 -> set vec+0x24 constant, then ldrh vec+0x20/subs #K/b to common tail near 0x740AE. Case 52/53 share a slot-fill block at 0x73C44 (ldrh vec+0x20, if >5 val=0x1E else 0xF, store val to 5 halfwords at vec+0x42,0x46,0x4A,0x4E,0x52). get_assembly is garbled by literal pools in middle; use read_data for handler decode. sub_08073DFA and 0x80740F8 are internal labels (epilogue at 0x740F8: pop r3-r5/mov r8-r10/pop r4-r7/pop r0/bx r0). Next: decode handlers from raw bytes carefully, implement one at a time, verify score.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796091376.3247647,
+  "score_before": 183830,
+  "score_after": 183830,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_08097B70",
+  "text": "Rechecked baseline 245 (98.1%, 135/135 insns). Diffs: 3 regalloc (0x8000 mask in r3 vs r2, missing `adds r3,r2,#0`), 3 branch targets, 4 operand/bl immediates, 1 inserted/missing. Linker diagnostics reported \"calls something else\" for sub_0805FB24/allocWorkSlot/sub_080C31E0, but address check: allocWorkSlot=0x0800168C matches asm `bl sub_0800168C`; sub_0805FB24 matches; sub_080C31E0/sub_080C31E4 resolve to _call_via_r1/_call_via_r2 thunks (0x080C31E0/0x080C31E4) - likely name-alias diagnostics. Core residual looks like agbcc -O2 CSE/allocator wall per prior handoffs. Budget 3/3.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091481.4072134,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:f244449d35b4edc1316eb4c75cc2640f7690ebde2e9f996766861bba5a9fe786"
+ },
+ {
+  "function": "sub_080BEE6C",
+  "text": "Rechecked baseline 1645 (86.4%, 121/121 insns). Candidate uses uninitialized `base` (UB) - quality warning already flagged. Prior handoffs report initializing `base = gCameraState` regresses to 3590; current diff shows broad regalloc/literal/operand drift (39 rows). Budget 3/3, no new trials. Needs careful reconstruction of where `base` comes from without UB.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091532.0745077,
+  "score_before": 1645,
+  "score_after": 1645,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:59e6b8cff42ab8e2ea4d5ff89ddfbdeb8c9cfc95ba3190b31d509291153a41c7"
+ },
+ {
+  "function": "sub_08087018",
+  "text": "Rechecked baseline 85640 (26.9%, 397/1172 insns). Candidate is a partial stub with many missing switch cases. Also has invalid GBA C patterns: `double` comparison in case 4 pulls `__floatsidf/__eqdf2`, and `gMainWorkspace+0x1724` is referenced incorrectly (should be field inside gMainWorkspace, not pointer+offset to external symbol). Switch table/linker diagnostics show many missing case targets. Needs full reconstruction from asm. Budget 3/3.\nRechecked inherited stub candidate; confirmed 397/1172 insns and linker/runtime-lib diagnostics.\nScore unchanged/worse baseline context 85640 (26.9%); missing most control flow/cases, plus `double` compare and bad gMainWorkspace+0x1724 reference.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091624.139578,
+  "score_before": 85640,
+  "score_after": 85640,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:06219ed89644a2b2637dcc14469fedc5a40d62fa0f2dc5747e37db7ae43a95d1"
+ },
+ {
+  "function": "sub_080C0E58",
+  "text": "Rechecked baseline 13072 (74.9%, 522 vs 507 insns). Large structural/regalloc diff (263 rows) plus linker diagnostics: calls to sub_080C0DA0/sub_080C0DF0 reported as \"something else\", and hardware/data symbol refs for D_04000090/D_04000089/D_04000081/D_0810C9CE look mismatched. Handoffs indicate terminal allocator/frame wall; needs careful symbol/ABI verification and likely major reconstruction. Budget 3/3.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091732.6744578,
+  "score_before": 13072,
+  "score_after": 13072,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:0f92442ef615050dd395d8a811fff96b886b1ea8d4e7fc8b02755ca1ef883263"
+ },
+ {
+  "function": "sub_08061340",
+  "text": "Verified baseline 56476 (33.5%, 582/850 insns) from inherited draft (rev 9b51b00f776517ff3fba). Draft is structurally incomplete and has widespread symbol/linker mismatches: calls to sub_08061ED0/sub_08061CE8/sub_08061D9C/sub_080C31E4 do not match original targets, and data refs D_03000830/D_080D9AA0/D_080D9AB0/D_080D9AC0/D_080D9B3C/D_080DABDC all produce wrong literal-pool words per linker diagnostics. Prior handoffs report ~264-instruction missing pass. Function is large (856 asm lines, 0xB54 stack frame): initial 0x41x0x2B fill loop via sub_08061CE8, then nested tile-generation loops with sub_08061D9C checks and DMA to 0x040000D4 (0x80000010 words), final store and sub_080C31E4 tail call. Needs full asm-driven rewrite with correct symbol resolution from literal pool/resolve_addresses before structural tuning.\nCompiled inherited draft as-is to verify baseline.\nCompiled to 56476 (582/850 insns); no improvement. Linker diagnostics show wrong callees and wrong data/literal symbols throughout.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091917.3271508,
+  "score_before": 56476,
+  "score_after": 56476,
+  "handoff_inputs": "fd9f45f67e8e14748929d22155b2d0f48a5c2243cea7aaff409031a7f159a90f:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:f00d92e31ab502c8ed39c246999b305bf0c7db05ddb9a0916688439596ad0fcc"
+ },
+ {
+  "function": "sub_080185B4",
+  "text": "Verified baseline 40 (99.6%, 107/107 insns, 8 regalloc rows) on rev eb93632484eb3a020079. Diff is pure register allocation: target computes sign-extended r4[0x32] into r2/uses r4,r1 for adds chain, candidate uses r0/r2/r1 differently (rows 61-65,72,73,75). Prior agents exhausted 21 patches + 21 local repairs + flag profiles; all neutral. This matches the known DRACULA AGB1 agbcc deterministic register-coloring wall pattern. Not a source/structure issue.\nRecompiled inherited draft to verify baseline; no source changes.\nScore remained 40 with identical 8-row register diff (ldrsh/lsls/add chain around r4[0x32] sign-extend).",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796091962.9313216,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:e6d3992921c3aa2008e294b59b675022098a44f230ca32ae55366598d6c72910"
+ },
+ {
+  "function": "sub_080BF004",
+  "text": "Verified baseline 360 (98.2%, 209/209 insns) on rev d3b3f040d1e82f87726d. Diff is known agbcc -O1 VBlank wait-loop allocator tie: target keeps mask in r3 and copies to r0 (`adds r0,r3,#0`) before AND; candidate folds mask into r1 (`movs r1,#2; ldrb r0,[r2]; ands r1,r0`) with bne offset/pool displacement and trailing `movs r0,r0`. andBits preheader lever already present. Prior notes report 124+ attempts across models; terminal wall, not asm/boundary.\nRecompiled inherited candidate to verify baseline.\nScore remained 360; same 6-row diff at wait loop (mask register copy missing, status/mask swapped, pool/nop tail).",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796092108.514459,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:dc654efaa1ec8b49b0dc18c68bc1b86d93f94ca85edf5d2df6d357ae2e693829"
+ },
+ {
+  "function": "sub_0803DB08",
+  "text": "Verified baseline 10 (99.8%, 57/57 insns) on rev 24a6b3e63fcfe3377928. Sole residual: target `movs r1,#0x1c; ldrsh r0,[r5,r1]` vs candidate `movs r0,#0x1c; ldrsh r1,[r5,r0]`; loaded value is immediately clobbered by `movs r0,#0x80; lsls` before sub_08005820 call. Prior 69+ attempts/flag profiles neutral; terminal agbcc dead-load/register-coloring wall.\nRecompiled inherited candidate to verify baseline.\nScore remained 10 with identical 2-row register swap on dead load.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796092145.212722,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:949377948269ddcd793a3a1bfcc9daa95c9905d3dd8a09ea2366d3e17060f2bc"
+ },
+ {
+  "function": "updateEnemyScriptMotion",
+  "text": "Releasing.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.953322,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateEnemyScriptMotion",
+  "text": "Releasing; cannot reach 6. Best 796.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.101475,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "sub_080282EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Could not verify baseline in this session: compile_and_diff on inherited candidate hung (>280s) and returned no result after repeated identical retries. Prior handoffs report score ~992 (122/124 insns), stack 0x10 vs 0xc, 47 diff rows, linker diagnostics for sub_08028938/sub_080C31E4 resolving to wrong targets; candidate is decompiler-shaped (volatile/do-while/goto). Matched neighbor sub_080282BC noted as clean tail pattern reference. Needs fresh baseline verification, symbol/callee resolution, and structural cleanup.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796092691.379525,
+  "score_before": 992,
+  "score_after": 992
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Session 74 tries: restored saved best 183830 (rev 3c01f04ff7eae3d100e6). Confirmed cases 0-2 C matches actual handlers (case 0@0x730D0 uses 08479430 etc). **CASE 3 IN C IS WRONG**: C has 0847F554/0847F520/0847F588 with vec+0x20==6/7/0xC checks, but actual case 3 (jump table idx3->0x73420) uses 08482D0C/08482D50/08482CB0 with different structure ((u16)(vec+0x20-6)<=8 -> r1+=0x15 branch, cmp r0==0xF etc). Case 4 in C is stub but actual is at 0x73358 (b==9/10/11/12, 084863BC/0848643C/084863FC, vec+0x20==6/7/0xE checks - similar to case 0 pattern; second sub-block at 0x73420 is actually case 3 start). Jump table at 0x72FA8: 0->730D0,1->731C8,2->73290,3->73420,4->73358,5->73728,6->734C2,7->7359E,8->73678,9->73814,48->73920,49->7397C,50->739D4,51->73A2C,52->73BF4,53->73C4C,54->73CC8,55->73DEC,56->73E8C,57->73EF0,69->73F3C,73->74018,default->740F8. Claim objective \"changed call/arg producer\": setSpriteScreenPosition/stepDelayTimer/sub_08084428 declarations match matched callees; linker \"calls something else\" is cosmetic from stub layout (knowledge). sub_08073DFA is internal label at 0x73DFA (offset 3878 in function) - cannot be called as extern cleanly; current extern decl compiles with same score. _call_via_r1 is normal agbcc indirect call. Next agent: fix case 3 C to match 0x73420 handler, then implement case 4 correctly from 0x73358 bytes, then tackle remaining handlers. Use read_data for ground truth; get_assembly garbled in pool regions.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796092723.111545,
+  "score_before": 183830,
+  "score_after": 183830,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
  }
 ]
