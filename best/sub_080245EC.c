@@ -2,7 +2,7 @@ extern void sub_08011368(s32, void *, s32, s32);
 extern s32 signedRemainder(s16, s32);
 extern s32 sub_08014990(s32);
 extern s32 sub_080C364C(s16, s32);
-extern void *sub_08024E4C(s32, s32, s32, s32, s32);
+extern void *spawnKindA8Effect(s32, s32, s32, s32, s32);
 extern s32 (*gTrigFuncTable[])(s32);
 extern void sub_080C31E4(void *, void *, u32);
 inline static int inline_fn(s32 arg0)
@@ -55,7 +55,7 @@ void sub_080245EC(void *arg0)
       y = (gTrigFuncTable[0](angle) * 20) + 0xFFD80000;
     }
     sep_y = (*((s32 *) (state + 0xC))) + y; y = sep_y;
-    sub_08024E4C(x, y, angle, *((s32 *) ((*((u8 **) (state + 0x50))) + 4)), *((s16 *) (state + 0x1c)));
+    spawnKindA8Effect(x, y, angle, *((s32 *) ((*((u8 **) (state + 0x50))) + 4)), *((s16 *) (state + 0x1c)));
     y = (*((u16 *) control)); *((u16 *) control) = y + 1;
   }
   if ((*((u8 *) anim)) & 2)

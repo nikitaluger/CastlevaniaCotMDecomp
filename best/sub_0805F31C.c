@@ -28,6 +28,7 @@ void sub_0805F31C(u8 *arg, u32 len) {
     u8 **base;
     u8 *obj;
     u32 flag;
+    s32 sum;
     register s32 i;
     u32 off;
     s16 v;
@@ -46,20 +47,23 @@ void sub_0805F31C(u8 *arg, u32 len) {
         flag = (u32)(res | -res) >> 31;
     }
     i = 0;
-    *(u32 *)(buf + 0x80) = (u32)(arg + 0x18);
+    sum = buf + 0x80;
+    *(u32 *)sum = (u32)(arg + 0x18);
     *(u32 *)(buf + 0x84) = (u32)(arg + 0x22);
+    *(u32 *)(buf + 0x8c) = 0x06017C00;
     *(u32 *)(buf + 0x88) = (u32)D_06017C80;
-    *(u32 *)(buf + 0x8c) = (u32)D_06017C00;
+    while (1) {
+    sum = buf + 0x8c;
     off = flag << 3;
     obj = *base;
     p = obj + 4 + off;
     val = *(u16 *)p;
     v = *(s16 *)p;
-    if (v < 0) {
-        *(u16 *)(D_020279F0 + (i << 1)) = 0xFFFF;
+    do { do { if (v < 0) {
+        D_020279F0[i] = 0xFFFF;
         goto tail;
-    }
-    *(u16 *)(D_020226EC + (i << 1)) = val;
+    } } while (0); } while (0);
+    D_020279F0[i] = val;
     obj = *base;
     p = obj + 4 + off;
     v = *(s16 *)p;
@@ -94,11 +98,13 @@ skipCopy:
     *(u32 *)((u8 *)D_040000D4 + 8) = 0x80000040;
     (void)*(u32 *)((u8 *)D_040000D4 + 8);
 tail:
+    *(u32 *)sum = (u32)D_06017C00 + 0x100;
     *(u32 *)(buf + 0x88) = (u32)D_06017C80;
-    *(u32 *)(buf + 0x8c) = (u32)D_06017C00 + 0x100;
     off += 2;
     i++;
-    if (i > 3) goto afterDma;
+    if (i == 3) break;
+    }
+afterDma:
     *(u32 *)D_040000D4 = (u32)buf;
     *(u32 *)((u8 *)D_040000D4 + 4) = 0x05000300;
     *(u32 *)((u8 *)D_040000D4 + 8) = 0x80000040;
@@ -107,13 +113,13 @@ tail:
     *(u32 *)((u8 *)D_040000D4 + 4) = 0x05000240;
     *(u32 *)((u8 *)D_040000D4 + 8) = 0x80000010;
     (void)*(u32 *)((u8 *)D_040000D4 + 8);
-    v = *(s16 *)(obj + 0x16);
+    v = *(s16 *)(*base + 0x16);
     if (v < 0) {
         *(u16 *)D_020279E8 = 0xFFFF;
         goto callbacks;
     }
     *(u16 *)D_020279E8 = (u16)v;
-afterDma:
+afterDma2:
     t = (u32)v * 12;
     p = (u8 *)D_020279E8 + t;
     if (*(u32 *)p != 0) {

@@ -11,6 +11,7 @@ void sub_080A6F3C(void *arg0)
     u8 *work = state + 0x48;
     s32 angle = *(s32 *)(state + 0x13c);
     s32 scale;
+s32 __repair_phase_scale;
     s32 x;
     s32 x2;
     s32 v;
@@ -37,9 +38,9 @@ void sub_080A6F3C(void *arg0)
 
     refreshMotionTrail(self, work);
 
-    scale = *(s32 *)(work + 0xf8) - 1;
-    *(s32 *)(work + 0xf8) = scale;
-    if (*(s32 *)(work + 0xf4) <= 0xefff && scale == 0) {
+    scale = *(s32 *)(work + 0xf8); __repair_phase_scale = scale - 1;
+    *(s32 *)(work + 0xf8) = __repair_phase_scale;
+    if (*(s32 *)(work + 0xf4) <= 0xefff && __repair_phase_scale == 0) {
         *(s32 *)(work + 0xf8) = 0xc;
         playSound(0x176);
         sub_080A8A00(self, work);

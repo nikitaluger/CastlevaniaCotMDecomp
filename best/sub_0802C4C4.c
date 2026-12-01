@@ -91,7 +91,7 @@ if (effect != 0)
         y >>= 16;
         y += 0x0E;
         do { *((s16 *) ((u8 *) effect + 0x4C)) = (s16) y;
-        *((s32 *) ((u8 *) effect + 0x5C)) = -r8_b1;
+        *((s32 *) ((u8 *) effect + 0x5C)) = r8_b1;
         ay = *((s32 *) (actor + 0x0C));
         if (ay < 0)
         {

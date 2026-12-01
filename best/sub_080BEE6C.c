@@ -18,8 +18,7 @@ void sub_080BEE6C(void)
   u16 temp;
   u16 temp2;
   u16 temp3;
-  base = gCameraState;
-  if (base[0x13AE] <= 1)
+  if (gCameraState[0x13AE] <= 1)
   {
     return;
   }

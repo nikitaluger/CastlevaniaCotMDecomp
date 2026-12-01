@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="780" viewBox="0 0 840 780" role="img" aria-labelledby="title desc">
-<title id="title">4,137 / 4,480 functions matched (92.3%)</title>
+<title id="title">4,139 / 4,480 functions matched (92.4%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="780" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">gba</text>
-<text x="20" y="59" font-size="16">4,137 / 4,480 functions matched (92.3%)</text>
+<text x="20" y="59" font-size="16">4,139 / 4,480 functions matched (92.4%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="738.750" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="739.107" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 4,137</text>
+<text x="36" y="118" font-size="13">Matched: 4,139</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 343</text>
+<text x="236" y="118" font-size="13">Attempt: 341</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -1988,7 +1988,7 @@
 <g><title>spawnKind55SpriteOnlyEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018AE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateMainObjectScriptedEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08018BE0: {&#x27;matched&#x27;: 1}</title>
@@ -2009,7 +2009,7 @@
 <g><title>sub_08018D18: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08018D3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFollowPlacement: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08018D98: {&#x27;matched&#x27;: 1}</title>
@@ -2285,7 +2285,7 @@
 <g><title>spawnKind87SpriteOnlyEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801C28C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateKind87EffectScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801C384: {&#x27;matched&#x27;: 1}</title>
@@ -2306,7 +2306,7 @@
 <g><title>sub_0801C4BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801C4E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncFollowerToCarrier: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801C53C: {&#x27;matched&#x27;: 1}</title>
@@ -2885,8 +2885,8 @@
 <g><title>sub_08024768: {&#x27;attempt&#x27;: 1}</title>
 <rect x="770.000" y="270" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080248C0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="780.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateOrbitingProjectileSpawner: {&#x27;matched&#x27;: 1}</title>
+<rect x="780.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080249E4: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="270" width="8.000" height="8" fill="#238636"/>
@@ -2912,7 +2912,7 @@
 <g><title>sub_08024E2C: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08024E4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnKindA8Effect: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08024EC4: {&#x27;matched&#x27;: 1}</title>
@@ -4763,7 +4763,7 @@
 <g><title>spawnKind30ScriptEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0804024C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08040344: {&#x27;matched&#x27;: 1}</title>
@@ -5615,7 +5615,7 @@
 <g><title>sub_0804C2A8: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0804C2F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>fireSpreadProjectileBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0804C3F0: {&#x27;matched&#x27;: 1}</title>
@@ -5663,7 +5663,7 @@
 <g><title>sub_0804CB80: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0804CBA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnType138Effect: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0804CC18: {&#x27;aside&#x27;: 1}</title>
@@ -7067,8 +7067,8 @@
 <g><title>sub_0806032C: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08060370: {&#x27;attempt&#x27;: 1}</title>
-<rect x="320.000" y="450" width="8.000" height="8" fill="#bf8700"/>
+<g><title>sub_08060370: {&#x27;matched&#x27;: 1}</title>
+<rect x="320.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080603B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="450" width="8.000" height="8" fill="#238636"/>

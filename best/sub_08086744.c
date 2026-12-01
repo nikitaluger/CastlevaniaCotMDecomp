@@ -1,8 +1,10 @@
 extern u8 gMainWorkspace[];
 extern u8 gGameStatus[];
 extern void playSound(u32);
-
-
+inline static int inline_fn(int arg0)
+{
+  return (int) arg0;
+}
 
 void sub_08086744(u8 *a, u8 *b)
 {
@@ -29,11 +31,11 @@ void sub_08086744(u8 *a, u8 *b)
   unsigned int new_var8;
   volatile int *new_var11;
   new_var6 = 1;
-  new_var6 = (new_var6 = ((int) (0x46 + (new_var6))));
+  new_var6 = (new_var6 = inline_fn(0x46 + new_var6));
   new_var20 = &v;
   new_var2 = *new_var20;
   new_var5 = new_var2;
-  new_var6 = (new_var6 + 1) >= ((long long) (new_var6 - -1));
+  new_var6 = (new_var6 + 1) >= ((long long) (new_var6 - (-1)));
   new_var9 = 1;
   new_var14 = new_var5;
   if (new_var6)
@@ -60,9 +62,9 @@ void sub_08086744(u8 *a, u8 *b)
 
     case 1:
       new_var4 = (((new_var5 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu;
-      new_var19 = ((u8 *) ((new_var16)[(new_var9)]));
+      new_var19 = (u8 *) new_var16[new_var9];
       new_var14 = *(new_var11 = &new_var4);
-      new_var5 = ((int) ((new_var19) || (new_var14)));
+      new_var5 = (int) (new_var19 || new_var14);
       if (new_var5)
     {
       if (new_var5 || a)
@@ -94,7 +96,7 @@ void sub_08086744(u8 *a, u8 *b)
 
     case 2:
       playSound(2);
-      new_var17 = ((u8 *) ((new_var16)[(new_var9)]));
+      new_var17 = (u8 *) new_var16[new_var9];
       if (new_var6)
     {
       new_var8 = 3;
@@ -106,7 +108,7 @@ void sub_08086744(u8 *a, u8 *b)
         new_var_arm = (new_var4 = new_var6);
         playSound(new_var7);
         ;
-        new_var10 = ((u8 *) ((new_var16)[(new_var18)]));
+        new_var10 = (u8 *) new_var16[new_var18];
         (void) new_var10;
         new_var5 = new_var6;
         new_var7 = new_var5;
@@ -118,7 +120,7 @@ void sub_08086744(u8 *a, u8 *b)
         new_var_arm = (new_var4 = new_var6);
         playSound(new_var7);
         ;
-        new_var10 = ((u8 *) ((new_var16)[(new_var18)]));
+        new_var10 = (u8 *) new_var16[new_var18];
         (void) new_var10;
         if (1)
         {

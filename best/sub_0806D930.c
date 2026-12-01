@@ -24,7 +24,6 @@ void sub_0806D930(u8 *arg0)
   s32 r3v;
   s32 r2v;
   volatile int repair_scratch;
-  u8 *p2;
   *((s32 *) (arg0 + 0x04)) = ((*((s32 *) (t + 0x00))) + ((*((s32 *) (t + 0x04))) * ((s32) r4))) + (((s32) base[0x3C5]) * 0xA0000);
   *((s32 *) (arg0 + 0x0C)) = ((*((s32 *) (t + 0x08))) + ((*((s32 *) (t + 0x0C))) * ((s32) r4))) + (((s32) base[0x3C6]) * 0xA0000);
   *((s16 *) (arg0 + 0x12)) = (((*((s16 *) (t + 0x12))) * ((s32) r4)) + (*((u16 *) (t + 0x10)))) + (((s32) base[0x3C4]) * 6);
@@ -53,11 +52,10 @@ void sub_0806D930(u8 *arg0)
     *((s16 *) (arg0 + 0x32)) = r2v + (*((u16 *) (e + 6)));
   }
   repair_scratch = (int) (arg0 + 0x43);
-  p2 = arg0 + 0x44;
   if ((*((u8 *) repair_scratch)) != 0)
   {
     u8 *e;
-    if (((*((u8 *) repair_scratch)) == 0x17) && ((*p2) == 0x17))
+    if (((*((u8 *) repair_scratch)) == 0x17) && (arg0[0x44] == 0x17))
     {
       e = D_080E0AB8;
     }
@@ -70,16 +68,16 @@ void sub_0806D930(u8 *arg0)
     *((s16 *) (arg0 + 0x2A)) = (*((s16 *) (arg0 + 0x2A))) + (*((u16 *) (e + 4)));
     *((s16 *) (arg0 + 0x32)) = (*((s16 *) (arg0 + 0x32))) + (*((u16 *) (e + 6)));
   }
-  if ((*p2) != 0)
+  if (arg0[0x44] != 0)
   {
     u8 *e;
-    if ((*p2) == 0x18)
+    if (arg0[0x44] == 0x18)
     {
       e = D_080E0AC0;
     }
     else
     {
-      e = (void *) (((char *) D_080E0970) + ((s32) ((*p2) * 8)));
+      e = (void *) (((char *) D_080E0970) + ((s32) ((arg0[0x44]) * 8)));
     }
     *((s16 *) (arg0 + 0x1A)) = (*((s16 *) (arg0 + 0x1A))) + (*((u16 *) (e + 0)));
     *((s16 *) (arg0 + 0x22)) = (*((s16 *) (arg0 + 0x22))) + (*((u16 *) (e + 2)));
@@ -110,50 +108,39 @@ void sub_0806D930(u8 *arg0)
       case 0x22:
         *((s16 *) (arg0 + 0x24)) = ((*((s16 *) (arg0 + 0x24))) * 5) / 4;
         break;
-
       case 0x23:
         *((s16 *) (arg0 + 0x34)) = ((*((s16 *) (arg0 + 0x34))) * 5) / 4;
         break;
-
       case 0x24:
       {
         s32 x = sub_08061C78();
         *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) + sub_080C3824(x * 3, 10);
         break;
       }
-
       case 0x27:
         *((s16 *) (arg0 + 0x2C)) = ((*((s16 *) (arg0 + 0x2C))) * 5) / 4;
         break;
-
       case 0x28:
       {
         s32 x = sub_08061C78();
         *((s16 *) (arg0 + 0x1C)) = (*((s16 *) (arg0 + 0x1C))) + sub_080C3824(x * 3, 10);
         break;
       }
-
       case 0x29:
         *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) * 2;
         break;
-
       case 0x2A:
         *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) / 2;
         break;
-
       case 0xA5:
         *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) + divInt32(*((s32 *) (base + 0x90)), 0x5460);
         break;
-
       case 0xA8:
         *((s16 *) (arg0 + 0x1C)) = (*((s16 *) (arg0 + 0x1C))) + divInt32(*((s32 *) (base + 0x90)), 0x5460);
         break;
-
       default:
         break;
-
     }
-
     *((s16 *) (arg0 + 0x1E)) = sub_080C3824((*((s16 *) (arg0 + 0x1E))) * ((s32) (*((s16 *) (entry + 8)))), 100);
   }
   if ((*((s16 *) (arg0 + 0x18))) <= 0)
@@ -297,4 +284,3 @@ void sub_0806D930(u8 *arg0)
     *((s16 *) (arg0 + 0x36)) = 0x270F;
   }
 }
-

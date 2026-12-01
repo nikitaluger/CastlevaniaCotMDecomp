@@ -22,9 +22,9 @@ void sub_08025C24(u8 *entity)
   u32 key;
   u8 *__base_gMainWorkspace;
   u16 *__base_gSpriteKindTable;
-  u8 *params = *((u8 **) (entity + 0xAC));
+  u8 *params;
   u8 *coord;
-  u8 *sprite = sub_0800355C();
+  u8 *sprite;
   u8 *work;
   u8 *gfxInit;
   u8 *layer;
@@ -32,6 +32,8 @@ void sub_08025C24(u8 *entity)
   u32 attrs_2;
   s32 i;
   s16 rotation;
+  params = *((u8 **) (entity + 0xAC));
+  sprite = sub_0800355C();
   if (sprite == NULL)
   {
     sub_080C31E0(entity, *((u32 *) (entity + 0x24)));
@@ -45,7 +47,7 @@ void sub_08025C24(u8 *entity)
     sub_080C31E0(entity, *((u32 *) (entity + 0x24)));
     return;
   }
-  gfxInit = 0x34 + work;
+  gfxInit = (void *) ((0x34) + (s32) work);
   *((u32 *) (work + 0x24)) = *((u32 *) (entity + 0x24));
   *((u32 *) (entity + 0x24)) = (u32) sub_08026920;
   coord = *((u8 **) (params + 4));
@@ -101,33 +103,34 @@ void sub_08025C24(u8 *entity)
   *((u16 *) (((u8 *) (*((u8 **) (work + 0x28)))) + 0x14)) = 0;
   attrs_1 = ((*((u16 *) sprite)) & 0xC00) | ((((*((s16 *) (work + 0x22))) << 6) + 0x200) | (((*((u16 *) (work + 0x22))) + 8) << 12));
   *((u16 *) sprite) = attrs_1;
-  __base_gMainWorkspace = gMainWorkspace;
+  do { __base_gMainWorkspace = gMainWorkspace; } while (0);
   i = (*((u16 *) (__base_gMainWorkspace + 0x18C2))); *((u16 *) sprite) = attrs_1 | i;
   *((u32 *) (sprite + 0x1C)) = 0x8000000A;
-  attrs_2 = ((u32) ((*((u8 *) (__base_gMainWorkspace + 0x1870))) + 1)) << 6;
+  do { attrs_2 = ((u32) ((*((u8 *) (__base_gMainWorkspace + 0x1870))) + 1)) << 6; } while (0);
   *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - (((*((u32 *) ((gCameraState + 0x1278) + attrs_2))) + 0x8000) & 0xFFFF0000);
   *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - (((*((u32 *) ((gCameraState + 0x127C) + (((u32) ((*((u8 *) (__base_gMainWorkspace + 0x1870))) + 1)) << 6)))) + 0xFFFF8000) & 0xFFFF0000);
   *((u16 *) (gfxInit + 0x14)) = 0;
   *((u32 *) (gfxInit + 0x18)) = 0;
+*((u32 *) (gfxInit + 0x50)) = 0;
   *((u16 *) (gfxInit + 0x24)) = 0;
   *((u32 *) (gfxInit + 0x2C)) = 0;
   *((u16 *) (gfxInit + 0x32)) = 0;
   *((u32 *) (gfxInit + 0x48)) = 0;
   *((u32 *) (gfxInit + 0x4C)) = (((u32) sub_08014938(*((u32 *) (work + 8)))) >> 31) & 0x8000;
-  *((u32 *) (gfxInit + 0x50)) = 0;
+  
   *((u32 *) (gfxInit + 0x54)) = 0x14000;
   *((u32 *) (gfxInit + 0x58)) = 0x1800;
   *((u32 *) (gfxInit + 0x5C)) = 0x280;
   sub_0801468C(sprite);
   sub_08011368(sprite, gfxInit, 0, 1);
-  layer = sub_0805FB24(*((u32 *) (__base_gMainWorkspace + 0x1870)), 0xB1);
+  do { layer = sub_0805FB24(*((u32 *) (__base_gMainWorkspace + 0x1870)), 0xB1); } while (0);
   *((u32 *) (gfxInit + 0x34)) = (u32) layer;
   if (layer == NULL)
   {
     sub_080C31E0(entity, *((u32 *) (entity + 0x24)));
     return;
   }
-  key = (u32) (__base_gMainWorkspace + 0x1870);
+  do { key = (u32) (__base_gMainWorkspace + 0x1870); } while (0);
   do
   {
     for (i = 0; ((i + 1) - 1) < 4; i++)
@@ -142,22 +145,26 @@ void sub_08025C24(u8 *entity)
   }
   while (0);
   sub_08016664(entity, 0);
-  *((u16 *) (entity + 2)) = (*((u16 *) (entity + 2))) | 0x800;
+  gfxInit = (void *) (*((u16 *) (entity + 2))); *((u16 *) (entity + 2)) = (u32) gfxInit | 0x800;
   {
-    u8 *p = entity + ((*((s16 *) (entity + 0x22))) * 2);
+    u8 *p;
+    p = (void *) ((((*((s16 *) (entity + 0x22))) * 2)) + (s32) entity);
     *((u8 *) (p + 0x19)) = 0;
   }
   sub_080C31E4(entity + 0x18, entity + 0x22, gMainObjTimerCallbacks[0]);
   {
-    u8 *p = entity + ((*((s16 *) (entity + 0x22))) * 2);
+    u8 *p;
+    do { p = (void *) ((((*((s16 *) (entity + 0x22))) * 2)) + (s32) entity);
     if (1)
     {
       *((u8 *) (p + 0x19)) = (*((u8 *) (p + 0x19))) + 1;
-    }
+    } } while (0);
   }
   {
-    u8 *p = entity + (((*((s16 *) (entity + 0x22))) * 2) + 0x18);
-    u32 off = *((u8 *) p);
+    u8 *p;
+    u32 off;
+    p = (void *) (((((*((s16 *) (entity + 0x22))) * 2) + 0x18)) + (s32) entity);
+    off = *((u8 *) p);
     sub_080C31E0(entity, *((u32 *) ((work + 0x14) + (off * 4))));
   }
   return;

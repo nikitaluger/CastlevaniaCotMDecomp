@@ -8,6 +8,7 @@ extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 void sub_08090AE4(void *arg)
 {
+  u8 *__repair_entry_ret;
   u8 *__base_gCameraState;
   u8 *__base_gMainWorkspace;
   u8 *a;
@@ -36,26 +37,66 @@ void sub_08090AE4(void *arg)
   }
   *((u32 *) (work + 4)) = (char) (*((u32 *) (a + 0x24)));
   *((u32 *) (a + 0x24)) = (u32) sub_08090F50;
-  *((u32 *) (work + 8)) = (u32) (((s32) (*((s16 *) (src + 0)))) << 16);
+  *((u32 *) (work + 8)) = (u32) (((unsigned char) ((s32) (*((s16 *) (src + 0))))) << 16);
   *((u32 *) (work + 0xC)) = (u32) (((s32) (*((s16 *) (src + 2)))) << 16);
   __base_gCameraState = gCameraState;
   __base_gMainWorkspace = gMainWorkspace;
   tbl = ((u8 *) (gCameraState + 0x1278)) + (((*((u8 *) (__base_gMainWorkspace + 0x18A8))) + 1) * 64);
   do
   {
-    do { v1 = *((u32 *) tbl); } while (0);
-    __repair_rows: {
-      *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - ((v1 + 0x8000) & 0xFFFF0000); { tbl = ((u8 *) (gCameraState + 0x127C)) - (-(((*((u8 *) (__base_gMainWorkspace + 0x18A8))) + 1) * 64)); } do { do { do { v2 = *((u32 *) tbl); } while (0); } while (0); } while (0);
+    __repair_entry_ret = ret;
+    do
+    {
+      v1 = *((u32 *) tbl);
+    }
+    while (0);
+    __repair_rows:
+    {
+      *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - ((v1 + 0x8000) & 0xFFFF0000);
+      do
+      {
+        tbl = ((u8 *) (gCameraState + 0x127C)) + (((*((u8 *) (__base_gMainWorkspace + 0x18A8))) + 1) * 64);
+      }
+      while (0);
+      do
+      {
+        do
+        {
+          do
+          {
+            v2 = *((u32 *) tbl);
+          }
+          while (0);
+        }
+        while (0);
+      }
+      while (0);
       *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - ((v2 + 0xFFFF8000) & 0xFFFF0000); ret = sub_08090F70(a);
     }
-if (0) goto __repair_rows;
+
+    if (0)
+    {
+      goto __repair_rows;
+    }
     *((u32 *) (work + 0x14)) = (u32) ret;
     do
     {
-      if (isGameStatusFlagSet(*((u16 *) (ret + 4))) != 0)
+      if (isGameStatusFlagSet(*((u16 *) (__repair_entry_ret + 4))) != 0)
       {
         tbl = ((u8 *) (__base_gCameraState + 0x12A0)) + ((*((u8 *) (__base_gMainWorkspace + 0x18A8))) * 64);
-        do { do { do { sub_0800479C(tbl, (*((s32 *) (work + 8))) >> 21, (*((s32 *) (work + 0xC))) >> 21, *((u16 *) (ret + 2))); } while (0); } while (0); } while (0);
+        do
+        {
+          do
+          {
+            do
+            {
+              sub_0800479C(tbl, (*((s32 *) (work + 8))) >> 21, (*((s32 *) (work + 0xC))) >> 21, *((u16 *) (__repair_entry_ret + 2)));
+            }
+            while (0);
+          }
+          while (0);
+        }
+        while (0);
         return;
       }
     }

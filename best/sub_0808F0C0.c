@@ -15,6 +15,7 @@ extern s32 gMainObjTimerCallbacks;
 
 void sub_0808F0C0(u8 *entity)
 {
+    u16 __repair_narrow_0;
     u8 *source;
     u8 *sprite;
     u8 *sprite_entry;
@@ -105,8 +106,9 @@ void sub_0808F0C0(u8 *entity)
         goto fail;
     *(u8 *)(*(u8 * volatile *)(stateTail + 4) + 1) = 7;
     *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 2) = (u16)zero2;
-    params = *(s16 **)(source + 4);
-    *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 4) = (u16)params[0];
+    do { do { params = *(s16 **)(source + 4); } while (0); } while (0);
+    __repair_narrow_0 = (u16) params[0];
+    *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 4) = __repair_narrow_0;
     *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 6) = (u16)(params[1] - 0xF);
     *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 8) = 0x10;
     *(u16 *)(*(u8 * volatile *)(stateTail + 4) + 0xA) = 0x10;

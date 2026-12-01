@@ -61,7 +61,7 @@ void sub_0806F4C0(u8 *entity) {
         *(u16 *)(sprite + 2) &= 0xFFEF;
     }
 
-    {
+    do { {
         u8 *dst;
         dst = *(u8 **)(state + 0x3C);
         dst[1] = *(u8 *)(gw + 0x1510) & 5;
@@ -79,7 +79,7 @@ void sub_0806F4C0(u8 *entity) {
     *(s32 *)(objectData + 8) = v;
     *(s32 *)(state + 0x48) = -(v / 64);
     *(s32 *)(objectData + 0x10) = 0x20;
-    *(s32 *)(objectData + 0x14) = 1;
+    *(s32 *)(objectData + 0x14) = 1; } while (0);
 
     {
         u8 *p;

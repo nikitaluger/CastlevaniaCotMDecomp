@@ -1,4 +1,4 @@
-extern void setAnimationFrame(s32,  void *);
+extern void setAnimationFrame(s32, void *);
 extern void sub_080C31E4(void *, void *, s32);
 extern void *spawnBudgetedEffect(s32, s32);
 extern s32 getSpriteFacingSign(s32);
@@ -37,7 +37,7 @@ typedef struct
 void sub_0801E160(void *arg0)
 {
   int flag;
-int __repair_phase_flag;
+  int __repair_phase_flag;
   s16 __repair_narrow_0;
   u32 *pgMainObjTimerCallbacks;
   u32 *__repair_probe;
@@ -47,13 +47,12 @@ int __repair_phase_flag;
   u8 *motion = *((u8 **) (script + 0x3C));
   u8 *anim = motion + 0x34;
   u8 *state = motion + 0x48;
-  setAnimationFrame(parent,  anim);
+  setAnimationFrame(parent, anim);
   do
   {
     if (((*((s16 *) (state + 0x28))) <= 0) && ((*((s16 *) (state + 8))) <= 0))
     {
-u32 *__branch_pgMainObjTimerCallbacks;
-
+      u32 *__branch_pgMainObjTimerCallbacks;
       void **slot = (void **) (motion + 0x58);
       s32 i;
       for (i = 5; i >= 0; i--)
@@ -86,7 +85,8 @@ u32 *__branch_pgMainObjTimerCallbacks;
     {
       *((s32 *) state) = 0x10000;
     }
-    __repair_phase_flag = (*((u16 *) (state + 8))); *((u16 *) (state + 8)) = __repair_phase_flag - 1;
+    __repair_phase_flag = *((u16 *) (state + 8));
+    *((u16 *) (state + 8)) = __repair_phase_flag - 1;
     if (((s16) (*((u16 *) (state + 8)))) >= 0)
     {
       return;
@@ -112,7 +112,7 @@ u32 *__branch_pgMainObjTimerCallbacks;
       if (sign < 0)
       {
         s32 x = *((s16 *) ((((u8 *) D_02025FF0) + 0x2C) + (r5 * 2)));
-        s32 y = ((struct __rows_D_02025FF0_2 *) D_02025FF0)->e[r5].m0;
+        s32 y = (&((struct __rows_D_02025FF0_2 *) D_02025FF0)->e[r5])->m0;
         s32 tmp = (x << 16) + 0x8000;
         s32 tmp2 = ((0xF0 - y) << 16) + 0x8000;
         flag = tmp < 0;
@@ -138,7 +138,7 @@ u32 *__branch_pgMainObjTimerCallbacks;
         {
           tmp += 0xFFFF;
         }
-        flag = (s16) (tmp >> 16);
+        flag = (s16) ((tmp >> 11) >> 5);
         ((__repair_record_obj *) obj)->field_4C = flag;
         if (tmp2 < 0)
         {
@@ -169,12 +169,20 @@ u32 *__branch_pgMainObjTimerCallbacks;
       s32 i;
       for (i = 5; i >= 0; i--)
       {
-        do { do { if ((*slot) != 0)
+        do
         {
-          u16 *p = (u16 *) (((u8 *) (*slot)) + 0x5C);
-          *p |= 1;
-          *slot = 0;
-        } } while (0); } while (0);
+          do
+          {
+            if ((*slot) != 0)
+            {
+              u16 *p = (u16 *) (((u8 *) (*slot)) + 0x5C);
+              *p |= 1;
+              *slot = 0;
+            }
+          }
+          while (0);
+        }
+        while (0);
         slot++;
       }
 

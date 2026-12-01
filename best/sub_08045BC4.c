@@ -66,10 +66,10 @@ void sub_08045BC4(void *owner) {
     logic->effect1->kind = 8;
     logic->effect1->variant = 1;
     logic->effect1->gfxId = D_080CF5D8[logic->cfgIndex].gfxId;
-    logic->effect1->extra0 = attrTable[0];
-    logic->effect1->extra1 = attrTable[1];
     logic->effect1->extra2 = attrTable[2];
+    logic->effect1->extra1 = attrTable[1];
     logic->effect1->extra3 = attrTable[3];
+    logic->effect1->extra0 = attrTable[0];
     logic->effect1->gfxId2 = D_080CF5D8[logic->cfgIndex].gfxId2;
     logic->effect1->sprite = (u32)sprite;
     extraRef->effect2 = allocEffectPart();
@@ -99,7 +99,7 @@ void sub_08045BC4(void *owner) {
     do { do { registerScriptObject(owner, 0); } while (0); } while (0);
     do { do { U16(owner, 0x02) = 0x1000 | U16(owner, 0x02); } while (0); } while (0);
     U8(owner, 0x19 + (s16)U16(owner, 0x22) * 2) = zero;
-    cmdTable = &gMainObjTimerCallbacks; animData = (u8 *)owner + 0x18;
+    animData = (u8 *)owner + 0x18; cmdTable = &gMainObjTimerCallbacks;
     do { do { sub_080C31E4(animData, (s16 *)((u8 *)owner + 0x22), *cmdTable); } while (0); } while (0);
     { s16 slot = *((s16 *)((u8 *)owner + 0x22)); u8 *counterPtr = (u8 *)((((s32)slot)*2)+(u32)owner); counterPtr[0x19] = (u8)(counterPtr[0x19]+1); }
     { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = animData + (((s32)slot2)*2); do { do { sub_080C31E0(owner, *(u32 *)((((u32)(*entry))*4)+U32(owner,0x14))); } while (0); } while (0); }

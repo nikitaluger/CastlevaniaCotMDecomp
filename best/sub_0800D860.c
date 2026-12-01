@@ -65,8 +65,8 @@ void sub_0800D860(u8 *a)
         copyBytes(g, (u8 *)&gGameStatus[0xB1], 0x48);
         sub_0806D930(g);
     }
-    temp = gCameraState.c1470;
-    r_1 = 0x200 & temp;
+    do { temp = gCameraState.c1470; } while (0);
+    do { r_1 = 0x200 & temp; } while (0);
     if (r_1 != 0) {
         s32 i_arm;
         *p6A = *p6A - 1;
@@ -75,7 +75,7 @@ void sub_0800D860(u8 *a)
         if (g->cF3[i_arm] == 0) *p6A = *p6A - 1;
         if ((s8)*p6A < 0) *p6A = 3;
     }
-    temp = gCameraState.c1470;
+    do { temp = gCameraState.c1470; } while (0);
     r_2 = 0x100 & temp;
     if (r_2 != 0) {
         *p6A = *p6A + 1;
@@ -101,8 +101,9 @@ void sub_0800D860(u8 *a)
 D9A4:
     {
         u32 r_arm;
-        u8 *q = &g->c6B[idx];
+        u8 *q;
         s32 saved;
+        q = &g->c6B[idx];
         saved = (s8)*q;
         r_arm = 0xC0 & gCameraState.c1470;
         do { if (r_arm != 0xC0) {
@@ -114,7 +115,8 @@ D9A4:
         r_arm = 0x80 & gCameraState.c1470;
         if (r_arm != 0) {
             s32 a1;
-            u8 lim = g->cF3[idx];
+            u8 lim;
+            lim = g->cF3[idx];
             a1 = (s8)*q + 2;
             if (a1 < lim) *q = *q + 2;
             else if (lim & 1) *q = lim - 1;
@@ -132,9 +134,10 @@ D9A4:
             loadMenuGfx(g->c73[(s8)*q + idx * 32]);
         }
         {
-            u8 *rp = &g->c6F[idx];
+            u8 *rp;
             s32 dir;
             u32 dv;
+            rp = &g->c6F[idx];
             dir = 0;
             dv = *rp;
             if ((s8)*q < (s8)*rp) {

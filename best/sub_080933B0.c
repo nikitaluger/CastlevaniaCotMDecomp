@@ -1,6 +1,6 @@
 extern u8 *allocSpriteObject(void);
 extern s32 allocWorkSlot(u8 *, s32, s32, s32);
-extern s32 sub_08093B10(s32);
+extern s32 sub_08093B10(void);
 extern u8 *allocMotionTracker(void);
 extern s32 _call_via_r1(s32, s32);
 extern s32 _call_via_r2(s32, s32, s32);
@@ -95,8 +95,8 @@ if (0) goto __repair_rows;
   yAdj = *((u32 *) (coordTable + tableIdx_copy));
   *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
   stateTail = work + 0x34;
-  check = sub_08093B10(*((s32 *) (sprite + 0x18)));
- { *((u32 *) (work + 0x34)) = (u32) check; if (check < 0) { goto fail; } checkVal = (u32) allocMotionTracker(); *((u32 *) (stateTail + 4)) = checkVal; if (checkVal == 0) { goto fail; } goto main; fail: _call_via_r1((s32) a, *((u32 *) (a + 0x24))); return; main: *((u8 *) ((*((volatile u32 *) (stateTail + 4))) + 1)) = 7; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 2)) = (u16) zero; do { do { params_1 = *((s16 **) (source + 4)); } while (0); } while (0); *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 4)) = (u16) params_1[0]; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 6)) = (u16) (params_1[1] + 1); *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 8)) = 0x10; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 0xA)) = 8; *((u32 *) ((*((volatile u32 *) (stateTail + 4))) + 0xC)) = (u32) a; *((u32 *) (stateTail + 8)) = 0; *((u16 *) (work + 4)) = 0x10; }
+  check = sub_08093B10();
+ { *((u32 *) (work + 0x34)) = (u32) check; if (check < 0) { goto fail; } obj = allocMotionTracker(); checkVal = (u32) obj; *((u32 *) (stateTail + 4)) = checkVal; if (obj == 0) { goto fail; } goto main; fail: _call_via_r1((s32) a, *((u32 *) (a + 0x24))); return; main: *((u8 *) ((*((volatile u32 *) (stateTail + 4))) + 1)) = 7; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 2)) = (u16) zero; do { do { params_1 = *((s16 **) (source + 4)); } while (0); } while (0); *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 4)) = (u16) params_1[0]; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 6)) = (u16) (params_1[1] + 1); *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 8)) = 0x10; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 0xA)) = 8; *((u32 *) ((*((volatile u32 *) (stateTail + 4))) + 0xC)) = (u32) a; *((u32 *) (stateTail + 8)) = 0; *((u16 *) (work + 4)) = 0x10; }
   {
     u8 *tableA;
     tableA = D_0866FA24;

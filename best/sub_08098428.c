@@ -3,7 +3,8 @@ void sub_08098428(s32 arg0, s32 arg1)
   u16 *pA;
   u16 *pB;
   u32 bit;
-  do { pA = (u16 *) 0x020213E0; } while (0);
+  __repair_rows: { pA = (u16 *) 0x020213E0; }
+if (0) goto __repair_rows;
   pB = pA + 0x40;
   bit = 1;
   do
@@ -22,7 +23,7 @@ void sub_08098428(s32 arg0, s32 arg1)
       i = 0;
       m = 0x1F;
       do { a = pA; } while (0);
-      do { b = pB; } while (0);
+      do { do { do { do { b = pB; } while (0); } while (0); } while (0); } while (0);
       do
       {
         u16 v;
@@ -46,7 +47,7 @@ void sub_08098428(s32 arg0, s32 arg1)
       while (i <= 0x0F);
     }
     do { pA = (u16 *) (((u8 *) pA) + 0x20); } while (0);
-    do { pB = (u16 *) (((u8 *) pB) + 0x20); } while (0);
+    do { do { do { pB = (u16 *) (((u8 *) pB) + 0x20); } while (0); } while (0); } while (0);
     bit <<= 1;
   }
   while (bit <= 0xFF);

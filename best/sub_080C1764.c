@@ -30,7 +30,9 @@ u64 sub_080C1764(const SoftFloatWork *work)
   u32 r2;
   u32 r0;
   u32 r1;
+  u32 r1_1;
   u32 r3;
+  u32 temp;
   r4 = work->mantissa.part.lo;
   r5 = work->mantissa.part.hi;
   {
@@ -40,7 +42,7 @@ u64 sub_080C1764(const SoftFloatWork *work)
     r6 = 0;
   }
   r2 = 0;
-  r0 = work->type;
+  do { r0 = work->type; } while (0);
   if (r0 > 1)
   {
     r7 <<= 31;
@@ -48,8 +50,8 @@ u64 sub_080C1764(const SoftFloatWork *work)
   }
   r6 = 0x7FF;
   r2 = 0;
-  r3 = 0x80000;
   r0 = r4;
+  r3 = 0x80000;
   r1 = r5;
   r1 |= r3;
   goto loc_80C1854;
@@ -65,17 +67,16 @@ u64 sub_080C1764(const SoftFloatWork *work)
     r5 = 0;
     goto loc_80C1858;
   }
-  r0 = r5 | r4;
-  if (r0 == 0)
+  if ((r0 = r5 | r4) == 0)
   {
     goto loc_80C1858;
   }
-  r0 = work->exp;
+  do { r0 = work->exp; } while (0);
   if (((s32) r0) >= (-1022))
   {
     goto loc_80C17E6;
   }
-  r2 = (-1022) - ((s32) r0);
+  do { r2 = (-1022) - ((s32) r0); } while (0);
   if (r2 > 56)
   {
     r5 = 0;
@@ -123,6 +124,7 @@ u64 sub_080C1764(const SoftFloatWork *work)
   loc_80C17F0:
   r5 = 0;
 
+  temp = r5 & 0x200000;
   r6 = 0;
   r4 = 0;
   r2 = 0;
@@ -142,7 +144,7 @@ u64 sub_080C1764(const SoftFloatWork *work)
   ;
   ;
   loc_80C1858:
-  if (r5 & 0x200000)
+  if (temp)
   {
     r5 >>= 1;
     r5 |= (r4 & 1) << 31;
@@ -150,9 +152,9 @@ u64 sub_080C1764(const SoftFloatWork *work)
     r6 += 1;
   }
 
-  r1 = r5 & 0xFFFFF;
-  r1 |= r6 << 20;
+  r5 = r5 & 0xFFFFF;
   r0 = r4;
+  r5 |= r6 << 20;
   {
     {
       do
@@ -164,6 +166,6 @@ u64 sub_080C1764(const SoftFloatWork *work)
       while (0);
     }
   }
-  r1 |= r7;
-  return inline_fn((u64) r1) | r0;
+  r5 |= r7;
+  return inline_fn((u64) r5) | r0;
 }

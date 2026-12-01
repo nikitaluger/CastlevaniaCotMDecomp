@@ -26,7 +26,11 @@ void sub_0809E6F4(struct ScriptedEffectEntity *actor)
     {
       do
       {
-        do { sprite = a->sprite; } while (0);
+        do
+        {
+          sprite = a->sprite;
+        }
+        while (0);
       }
       while (0);
     }
@@ -39,7 +43,7 @@ void sub_0809E6F4(struct ScriptedEffectEntity *actor)
     goto skip_palette;
   }
   step = a->scriptStep;
-  if ((2 & (command = *((u8 *) (((((u32) step) * 2) + ((u32) a)) + 0x19)))) != 0)
+  if (((command = *((u8 *) (((((u32) step) * 2) + ((u32) a)) + 0x19))) & 2) != 0)
   {
     sub_08097EF4(1, 0x083CEA8C, 2, 1);
   }
@@ -62,20 +66,23 @@ void sub_0809E6F4(struct ScriptedEffectEntity *actor)
   {
     case 0:
       work->state = 0x03000830;
-      work->updateCb = 0x02021E90;
-      work->radiusB = 0x00000808;
-      *((u32 *) (((u8 *) work) + 0x1C)) = 0x02025FF0;
-      break;
+ do { work->radiusB = 0x00000808; work->updateCb = 0x02021E90; *((u32 *) (((u8 *) work) + 0x1C)) = 0x02025FF0; break; } while (0);
 
     case 1:
       work->state = 0x000018A8;
- do { work->radiusB = 0x00001278; work->updateCb = 0xFFFF0000; *((u32 *) (((u8 *) work) + 0x1C)) = 0x0000127C; break; } while (0);
+      do
+    {
+      work->radiusB = 0x00001278; work->updateCb = 0xFFFF0000;
+      *((u32 *) (((u8 *) work) + 0x1C)) = 0x0000127C;
+      break;
+    }
+    while (0);
 
     default:
-      work->state = 0xFFFF8000;
-      work->updateCb = 0x00000808;
       work->radiusB = 0x03000830;
+      work->updateCb = 0x00000808;
       *((u32 *) (((u8 *) work) + 0x1C)) = 0x02021E90;
+      work->state = 0xFFFF8000;
       break;
 
   }

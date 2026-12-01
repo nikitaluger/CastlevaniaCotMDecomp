@@ -4,7 +4,7 @@ extern s32 sub_080C31E0(s32, s32);
 extern void sub_080C29E8(u8 *, u8 *, s32, s32);
 extern s32 signedRemainder(s16, s32);
 extern s32 divInt32(s32, s32);
-extern void *sub_08024E4C(s32, s32, s32, s32, s32);
+extern void *spawnKindA8Effect(s32, s32, s32, s32, s32);
 extern u32 gTrigFuncTable[];
 extern u32 gMenuScriptCallback[];
 inline static int inline_fn(int arg0, s32 arg1)
@@ -12,7 +12,7 @@ inline static int inline_fn(int arg0, s32 arg1)
   return arg0 + arg1;
 }
 
-void sub_080248C0(u8 *self)
+void updateOrbitingProjectileSpawner(u8 *self)
 {
   u8 *sprite;
   u8 *work;
@@ -66,7 +66,7 @@ void sub_080248C0(u8 *self)
     }
     while (0);
     y = inline_fn(*((s32 *) (work + 0x0C)), y);
-    sub_08024E4C(x, y, angle, *((s32 *) ((*((u8 **) (body + 8))) + 4)), *((s16 *) (work + 0x1C)));
+    spawnKindA8Effect(x, y, angle, *((s32 *) ((*((u8 **) (body + 8))) + 4)), *((s16 *) (work + 0x1C)));
   }
   *((u16 *) body) = inline_fn(*((u16 *) body), 1);
   if (((*((u8 *) anim)) & 2) != 0)

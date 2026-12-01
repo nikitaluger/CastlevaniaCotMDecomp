@@ -9,26 +9,34 @@ extern void *gScriptStepCallbacks;
 
 void sub_08042D58(u8 *mainObj)
 {
-  u8 *view = *(u8 **) (mainObj + 0x38);
-  void *sl = *((void **) (mainObj + 0xAC));
-  u8 *st = *(u8 **) (mainObj + 0x3C);
-  u8 *anim = st + 0x34;
-  u8 *frame = st + 0x48;
-  u8 *base = gMainWorkspace;
-  s32 *table = (s32 *) (base + (s32) 0x189C);
-  s32 sum = *((s32 *) (st + 8)) + *((s32 *) (st + 0xC));
+  u8 *view;
+  void *sl;
+  u8 *st;
+  u8 *anim;
+  u8 *frame;
+  u8 *base;
+  s32 *table;
+  s32 sum;
   s32 idx;
   s32 result;
   s32 chunk;
   u16 bits;
   s16 frameCount;
+  view = *(u8 **) (mainObj + 0x38);
+  sl = *((void **) (mainObj + 0xAC));
+  do { do { do { st = *(u8 **) (mainObj + 0x3C); } while (0); } while (0); } while (0);
+  do { anim = st + 0x34; } while (0);
+  frame = (void *) ((0x48) + (s32) st);
+  base = gMainWorkspace;
+  table = (s32 *) (base + (s32) 0x189C);
+  do { do { do { sum = *((s32 *) (st + 8)) + *((s32 *) (st + 0xC)); } while (0); } while (0); } while (0);
 
   if (sum < 0)
   {
     sum += 0xFFFF;
   }
   idx = sum >> 16;
-  result = signedRemainder(table[0] + idx, 0xB4);
+  do { result = signedRemainder(table[0] + idx, 0xB4); } while (0);
   setAnimationFrame((s32) view, anim, 0, 1);
   if ((result == 0) && ((*((u16 *) (*((void **) (sl + 4)) + 6))) & 3) == 0)
   {
@@ -45,7 +53,7 @@ void sub_08042D58(u8 *mainObj)
   }
   if (result == 10)
   {
-    chunk = sub_08014114(*((s32 *) (st + 8)), *((s32 *) (st + 0xC)) + (s32) 0xFFF00000, 0, 0, 0, 0);
+    do { do { do { chunk = sub_08014114(*((s32 *) (st + 8)), *((s32 *) (st + 0xC)) + (s32) 0xFFF00000, 0, 0, 0, 0); } while (0); } while (0); } while (0);
     if (chunk == 1)
     {
       *((u16 *) (frame + 2)) = chunk;
@@ -56,7 +64,8 @@ void sub_08042D58(u8 *mainObj)
   {
     if (((u32) (result - 10)) <= 0x13)
     {
-      u8 *step = (2 * *((s16 *) (mainObj + 0x22))) + mainObj;
+      u8 *step;
+      step = (void *) (((2 * *((s16 *) (mainObj + 0x22)))) + (s32) mainObj);
       if ((*((u8 *) (step + 0x19)) & frameCount) == 0)
       {
 do {
@@ -70,7 +79,8 @@ do {
     {
       *((u16 *) (frame + 2)) = 0;
       {
-        u8 *step = (2 * *((s16 *) (mainObj + 0x22))) + mainObj;
+        u8 *step;
+        step = (void *) (((2 * *((s16 *) (mainObj + 0x22)))) + (s32) mainObj);
         *((u8 *) (step + 0x19)) = 0;
       }
       sub_080C31E8(mainObj + 0x18, mainObj + 0x22, 1, *((s32 *) gScriptStepCallbacks));

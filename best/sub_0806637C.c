@@ -78,33 +78,36 @@ void sub_0806637C(void *entity)
     if (gs->b307 == result || (gs->b308 == 0x28 && (u8)computed == 0xAA)) {
         temp = (u32 *)D_080E1630;
         state->b12C = 1;
-        p = temp;
+        do { p = temp; } while (0);
     } else {
         state->b128 = 0;
         v305 = gs->b305;
         temp2 = (u32)D_080E0BC8 + v305 * 15;
         v304 = gs->b304;
         tmp = temp2;
-        p = (u32 *)(tmp + 8 * (tmp + 2 * v304));
+        do { do { do { p = (u32 *)(tmp + 8 * (tmp + 2 * v304)); } while (0); } while (0); } while (0);
     }
 
     {
-        u32 *dst = (u32 *)0x040000D4;
+        u32 *dst;
         u32 x;
   u32 x_web;
+        dst = (u32 *)0x040000D4;
         dst[0] = p[0];
         dst[1] = p[1];
-        x = p[2];
+        do { do { do { x = p[2]; } while (0); } while (0); } while (0);
         dst[2] = ((s32)(x + (x >> 31)) >> 1) | 0x80000000;
         dst[0] = p[3];
         dst[1] = p[4];
-        x_web = p[5];
+        do { do { do { x_web = p[5]; } while (0); } while (0); } while (0);
         dst[2] = ((s32)(x_web + (x_web >> 31)) >> 1) | 0x80000000;
     }
 
     {
-        u32 off = 0x14F4;
-        u8 *ws = (u8 *)&gMainWorkspace;
+        u32 off;
+        u8 *ws;
+        off = 0x14F4;
+        do { ws = (u8 *)&gMainWorkspace; } while (0);
         *(u32 *)(ws + off) = 0;
         off += 4;
         *(u32 *)(ws + off) = 0;
@@ -117,7 +120,8 @@ void sub_0806637C(void *entity)
     result = sub_08084D10(entity, sprite, actor);
     *(u32 *)(actor + 0xC4) = (u16)result;
     do { {
-        s32 slot = *(s16 *)((u8 *)entity + 0x22);
+        s32 slot;
+        slot = *(s16 *)((u8 *)entity + 0x22);
         *(u8 *)((u8 *)actor + 0xC4 + slot * 2 + 0x19) = 0;
         (*gScriptStepCallbacks)((u8 *)entity + 0x18, slot, slot);
     } } while (0);

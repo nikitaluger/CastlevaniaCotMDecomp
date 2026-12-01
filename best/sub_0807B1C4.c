@@ -59,6 +59,11 @@ struct Obj
   u8 pad6[0x9C - 0x90];
   u32 val9C;
 };
+inline static u8 *inline_fn(struct Obj *arg0)
+{
+  return ((u8 *) arg0) + 0x18;
+}
+
 void sub_0807B1C4(struct Obj *arg0)
 {
   int r4;
@@ -84,13 +89,22 @@ void sub_0807B1C4(struct Obj *arg0)
     arr[r4] = fx;
     if (fx == 0)
     {
-      if (r7->sprite0 != 0) unlinkAndFreeObject(r7->sprite0);
-      if (r7->sprite1 != 0) unlinkAndFreeObject(r7->sprite1);
+      if (r7->sprite0 != 0)
+      {
+        unlinkAndFreeObject(r7->sprite0);
+      }
+      if (r7->sprite1 != 0)
+      {
+        unlinkAndFreeObject(r7->sprite1);
+      }
       cleanupFailedEffectSpawn(r6);
       return;
     }
     r4++;
-    if (r4 > 1) break;
+    if (r4 > 1)
+    {
+      break;
+    }
   }
 
   r7->sprite0->f1 = 0;
@@ -105,35 +119,53 @@ void sub_0807B1C4(struct Obj *arg0)
   r7->sprite0->fE = scalePercentSaturate16(*((u16 *) r8), 0x64);
   r7->sprite0->f16 = 5;
   r7->sprite0->f18 = 0x5D;
-  do { r7->sprite0->f10 = (u32) r9;
-  r7->sprite1->f1 = 0;
-  r7->sprite1->f2 = 2;
-  r7->sprite1->f3 = 8;
-  r7->sprite1->f4 = *(r8 - 0x22);
-  r7->sprite1->f6 = 7;
-  r7->sprite1->f8 = 0x15;
-  r7->sprite1->fA = 3;
-  r7->sprite1->fC = 0xFFF2; } while (0);
+  do
+  {
+    r7->sprite0->f10 = (u32) r9;
+    r7->sprite1->f1 = 0;
+    r7->sprite1->f2 = 2;
+    r7->sprite1->f3 = 8;
+    r7->sprite1->f4 = *(r8 - 0x22);
+    r7->sprite1->f6 = 7;
+    r7->sprite1->f8 = 0x15;
+    r7->sprite1->fA = 3;
+    r7->sprite1->fC = 0xFFF2;
+  }
+  while (0);
   r7->sprite1->fE = scalePercentSaturate16(*((u16 *) r8), 0x47);
   r7->sprite1->f16 = 5;
   r7->sprite1->f18 = 0x5D;
-  { do { r7->sprite1->f10 = (u32) r9;
-  r7->f34 = 0;
-  r7->f38 = 0;
-  r7->f3C = 0;
-  r10->f18 = r6->callback;
-  r6->callback = (u32) releaseActorEffectParts; } while (0);
-  *((u32 *) (((u8 *) r9) + 0x24)) = 0x084DFEF8;
-  new_var = 0;
-  do { startEffectTimer(((u8 *) r7) + 0x1C, new_var, D_084DFF10); r10->f4 = r6->val8C; } while (0);
+  {
+    do
+    {
+      r7->sprite1->f10 = (u32) r9;
+      r7->f34 = 0;
+      r7->f38 = 0;
+      r7->f3C = 0;
+      r10->f18 = r6->callback;
+      r6->callback = (u32) releaseActorEffectParts;
+    }
+    while (0);
+    *((u32 *) (((u8 *) r9) + 0x24)) = 0x084DFEF8;
+    new_var = 0;
+    do
+    {
+      startEffectTimer(((u8 *) r7) + 0x1C, new_var, D_084DFF10);
+      r10->f4 = r6->val8C;
+    }
+    while (0);
   }
   r7->f0 = r6->val7C;
   r10->f10 = r6->val9C;
   ;
   *((((u8 *) r6) + (r6->idx * 2)) + 0x19) = 0;
-  { const u32 *D_08671BB0_ptr = &gMainObjTimerCallbacks; sub_080C31E4(((u8 *) r6) + 0x18, (void *) (&r6->idx), *D_08671BB0_ptr); }
+  {
+    const u32 *D_08671BB0_ptr = &gMainObjTimerCallbacks;
+    sub_080C31E4(inline_fn(r6), (void *) (&r6->idx), *D_08671BB0_ptr);
+  }
   new_var = r6->idx;
   *((((u8 *) r6) + (new_var * 2)) + 0x19) = (*((((u8 *) r6) + (new_var * 2)) + 0x19)) + 1;
   __repair_phase_r4 = r6->idx;
-  sub_080C31E0(r6, *((u32 *) (r6->table + (((u32) (*((((u8 *) r6) + 0x18) + (__repair_phase_r4 * 2)))) * 4))));
+  sub_080C31E0(r6, *((u32 *) (r6->table + (((u32) (*(inline_fn(r6) + ((__repair_phase_r4 *= 2))))) * 4))));
 }
+

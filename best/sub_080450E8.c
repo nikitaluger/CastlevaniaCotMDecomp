@@ -32,13 +32,13 @@ void sub_080450E8(u8 *entity)
   s32 kind;
   u8 *temp;
 
-  data = *(void **)(entity + 0xac);
+  do { data = *(void **)(entity + 0xac); } while (0);
   sprite = allocSpriteObject();
   if (sprite == 0)
     return;
   *(s32 *)(entity + 0x38) = sprite;
-  allocWorkSlot(entity, 0, 0x58, 0);
-  state = *(u8 **)(entity + 0x3c);
+  do { allocWorkSlot(entity, 0, 0x58, 0); } while (0);
+  do { state = *(u8 **)(entity + 0x3c); } while (0);
   if (state == 0)
     return;
   animState = state + 0x34;
@@ -74,10 +74,14 @@ void sub_080450E8(u8 *entity)
   *(u16 *)sprite |= *(u16 *)(gMainWorkspace + 0x18c2);
   *(u32 *)(sprite + 0x1c) = 0x8000000a;
   {
-    u8 *base = gMainWorkspace + 0x18a8;
-    u32 level = (u32)(*(u8 *)base + 1) << 6;
-    u32 *table = (u32 *)(gCameraState + 0x1278 + level);
-    u32 value = (*table + 0x8000) & 0xffff0000;
+    u8 *base;
+    u32 level;
+    u32 *table;
+    u32 value;
+    base = gMainWorkspace + 0x18a8;
+    level = (u32)(*(u8 *)base + 1) << 6;
+    table = (u32 *)(gCameraState + 0x1278 + level);
+    value = (*table + 0x8000) & 0xffff0000;
     *(u32 *)(sprite + 0x14) = *(u32 *)(state + 8) - value;
     table = (u32 *)(gCameraState + 0x127c + level);
     value = (*table - 0x8000) & 0xffff0000;
@@ -117,17 +121,17 @@ void sub_080450E8(u8 *entity)
   *(u32 *)(*(u8 **)(fxState + 0xc) + 0x10) = sprite;
   *(u16 *)(*(u8 **)(fxState + 0xc) + 0x14) = 0;
   updateFacingFlipTimer((void *)sprite, (void *)state, (u16 *)fxState, ((u32)gEffectGfxTable - 0x3c), 0x5a);
-  sub_08045970(entity, sprite);
+  do { sub_08045970(entity, sprite); } while (0);
   *(u16 *)(state + 4) = 8;
   setAnimationFrame(sprite, animState, 0, 1);
-  registerScriptObject(entity, 0);
+  do { registerScriptObject(entity, 0); } while (0);
   step = (u8 *)((u32)(s16)(*(u16 *)(entity + 0x22)) * 2 + (u32)entity);
   step[0x19] = 0;
-  do { sub_080C31E4(entity + 0x18, entity + 0x22, 0x08671BB0); } while (0);
-  handler = *(u32 *)(D_08671BB0 + (s32)(s16)(*(u16 *)(entity + 0x22)) * 2);
+  do { do { sub_080C31E4(entity + 0x18, entity + 0x22, 0x08671BB0); } while (0); } while (0);
+  do { handler = *(u32 *)(D_08671BB0 + (s32)(s16)(*(u16 *)(entity + 0x22)) * 2); } while (0);
   step[0x19] = step[0x19] + 1;
   step = (u8 *)((u32)(s16)(*(u16 *)(entity + 0x22)) * 2 + (u32)entity);
   *(u8 *)(step + 0x19) = 0x22;
   *(u8 *)(step + 0x1a) = 0x23;
-  do { sub_080C31E0((s32)entity, handler); } while (0);
+  do { do { sub_080C31E0((s32)entity, handler); } while (0); } while (0);
 }

@@ -146,8 +146,8 @@ void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
     }
     return out;
   }
-  __repair_phase_sa = (s32) a[1];
   sb = (s32) b[1];
+  __repair_phase_sa = (s32) a[1];
   if (ea > eb)
   {
     cnt = ea - eb;
@@ -203,8 +203,8 @@ void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
       out[1] = 1;
       out[2] = (u32) cnt;
       v = sub_080C3990((((s64) hi) << 32) | lo);
-      out[3] = (u32) v;
       out[4] = (u32) (v >> 32);
+      out[3] = (u32) v;
     }
   }
   else
@@ -219,7 +219,7 @@ void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
     out[4] = hi;
     if ((hi > 0x1FFFFFFF) || ((hi == 0x1FFFFFFF) && (lo > ((u32) (-2)))))
     {
-      lo = ((hi << 31) | (lb & 1)) | (lo >> 1);
+      lo = ((hi <<= 31) | (lb & 1)) | (lo >> 1);
       out[3] = lo;
       hi = hi >> 1;
       out[4] = hi;

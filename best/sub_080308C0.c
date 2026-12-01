@@ -33,11 +33,11 @@ void sub_080308C0(u8 *thread)
   s32 zero;
   u32 attrs;
   s16 kind;
-  s16 kind_2;
-  u32 addr;
+  volatile short kind_2;
+  
   u32 sep_addr;
   u32 addr_b1;
-  volatile long addr_b1_entry;
+  u32 addr_b1_entry;
   addr_b1_entry = thread + 0xAC;
   refHolder = *((u8 **) addr_b1_entry);
   sprite = allocSpriteObject();
@@ -86,7 +86,19 @@ void sub_080308C0(u8 *thread)
   }
   do
   {
-    do { do { do { initSpriteGraphics(sprite, anim, ((s32) gSpriteAnimDataTable) + (kind * 0xC)); } while (0); } while (0); } while (0);
+    do
+    {
+      do
+      {
+        do
+        {
+          initSpriteGraphics(sprite, anim, ((s32) gSpriteAnimDataTable) + (kind * 0xC));
+        }
+        while (0);
+      }
+      while (0);
+    }
+    while (0);
   }
   while (0);
   if ((*((u8 **) (work + 0x28)) = allocEffectPart()) == 0)
@@ -105,7 +117,7 @@ void sub_080308C0(u8 *thread)
   *((u16 *) ((*((u8 **) (work + 0x28))) + 0xE)) = *((u16 *) ((kindTable + ((*((s16 *) (work + 0x1C))) * 0x14)) + 4));
   *((u32 *) ((*((u8 **) (work + 0x28))) + 0x10)) = (u32) sprite;
   *((u16 *) ((*((u8 **) (work + 0x28))) + 0x14)) = (u16) zero;
-  addr = (*((u16 *) sprite)) & 0xC00; attrs = addr | ((((*((s16 *) (work + 0x22))) << 6) + 0x200) | (((*((u16 *) (work + 0x22))) + 8) << 12));
+  addr_b1_entry = (*((u16 *) sprite)) & 0xC00; attrs = addr_b1_entry | ((((*((s16 *) (work + 0x22))) << 6) + 0x200) | (((*((u16 *) (work + 0x22))) + 8) << 12));
   *((u16 *) sprite) = attrs;
   __base_gMainWorkspace = gMainWorkspace;
   *((u16 *) sprite) = attrs | (*((u16 *) (__base_gMainWorkspace + 0x18C2)));
@@ -115,14 +127,14 @@ void sub_080308C0(u8 *thread)
     camera = gCameraState;
   }
   while (0);
-  addr = (u32) camera; sep_addr = (0x1278 + ((((u32) (*((u8 *) (__base_gMainWorkspace + 0x18A8)))) + 4) * 0x40)) + addr; addr = sep_addr; sep_addr = 0;
-  *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - (((*((u32 *) addr)) + 0x8000) & 0xFFFF0000);
+  addr_b1_entry = (u32) camera; sep_addr = (0x1278 + ((((u32) (*((u8 *) (__base_gMainWorkspace + 0x18A8)))) + 4) * 0x40)) + addr_b1_entry; addr_b1_entry = sep_addr; sep_addr = 0;
+  *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - (((*((u32 *) addr_b1_entry)) + 0x8000) & 0xFFFF0000);
   addr_b1 = (0x127C + ((((u32) (*((u8 *) (__base_gMainWorkspace + 0x18A8)))) + 4) * 0x40)) + ((u32) camera);
   *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - (((*((u32 *) addr_b1)) + 0xFFFF8000) & 0xFFFF0000);
   animPos = anim + 0x14;
   {
-    layer = (void *) (*((s16 *) (work + 0x22))); addr = ((u32) layer) ^ 0xB;
-    *((u16 *) (anim + 0x14)) = (u16) ((addr | (-addr)) >> 31);
+    layer = (void *) (*((s16 *) (work + 0x22))); addr_b1_entry = ((u32) layer) ^ 0xB;
+    *((u16 *) (anim + 0x14)) = (u16) ((addr_b1_entry | (-addr_b1_entry)) >> 31);
   }
   *((u16 *) (animPos + 2)) = zero;
   *((u16 *) (animPos + 8)) = zero;

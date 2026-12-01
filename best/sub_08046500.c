@@ -55,13 +55,13 @@ void sub_08046500(u8 *entity)
   *(u32 *)(work + 8) = *(u32 *)(entity + 0x5C);
   *(u32 *)(work + 0xC) = *(u32 *)(entity + 0x6C);
   *(u32 *)(work + 0x10) = ((s32)((s8)entity[0x7C]) * 3) << 15;
-  slot = findKindIndex(*(s16 *)(work + 0x1C));
+  do { do { slot = findKindIndex(*(s16 *)(work + 0x1C)); } while (0); } while (0);
   *(u16 *)(work + 0x22) = slot;
   if ((slot << 16) < 0)
     goto fail;
-  spriteAttr = (u32)(((s32)*(s16 *)(work + 0x22)) << 6); spriteAttr += (0x80 << 2);
+  __base_gMainWorkspace = gMainWorkspace; spriteAttr = (u32)(((s32)*(s16 *)(work + 0x22)) << 6);
+  spriteAttr += (0x80 << 2);
   spriteAttr |= (slot + 8) << 12;
-  __base_gMainWorkspace = gMainWorkspace;
   spriteAttr |= *(u16 *)(__base_gMainWorkspace + 0x18C2);
   *(u16 *)sprite = (u16)spriteAttr;
   do { initSpriteGraphics(sprite, animState, (void *)(0x080CD400 + (*(s16 *)(work + 0x1C) * 12))); } while (0);
@@ -77,9 +77,9 @@ void sub_08046500(u8 *entity)
   {
     u8 *camera;
     camera = gCameraState;
+    camera = (void *) *(u32 *)(work + 8);
     __base_gMainWorkspace += 0x18A8;
-    spriteAttr = ((u32)*__base_gMainWorkspace + 1) * 0x40;
-    *(u32 *)(sprite + 0x14) = *(u32 *)(work + 8) - ((*(u32 *)(gCameraState + 0x1278 + spriteAttr) + 0x8000) & 0xFFFF0000);
+    spriteAttr = ((u32)*__base_gMainWorkspace + 1) * 0x40; *(u32 *)(sprite + 0x14) = (u32) camera - ((*(u32 *)(gCameraState + 0x1278 + spriteAttr) + 0x8000) & 0xFFFF0000);
     *(u32 *)(sprite + 0x18) = *(u32 *)(work + 0xC) - ((*(u32 *)(gCameraState + 0x127C + spriteAttr) + 0xFFFF8000) & 0xFFFF0000);
   }
   *(u16 *)(entity + 2) |= 0x1000;

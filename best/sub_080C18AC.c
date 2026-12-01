@@ -6,11 +6,14 @@ struct DoubleBits {
 };
 
 void sub_080C18AC(void *src, void *dst) {
+int __repair_constant_index;
     u32 *s = (u32 *)src;
     volatile u32 *d = (volatile u32 *)dst;
     struct DoubleBits x __attribute__((aligned(8)));
     u32 lo, mant, exp, mh, ml;
     u32 temp;
+    u32 temp2;
+    u32 temp3;
     x.lo = s[1];
     ((u32 *)&x)[1] = s[0];
     lo = x.lo;
@@ -39,14 +42,16 @@ void sub_080C18AC(void *src, void *dst) {
         if ((lo | mant) == 0) {
             d[0] = 4;
         } else {
-            if (mant & 0x80000) { d[0] = 1; } else { d[0] = 0; }
+            if (mant & 0x80000) { d[0] = 1; } else { {__repair_constant_index=0;d[__repair_constant_index] = 0;} }
             d[3] = lo;
             d[4] = mant;
         }
     } else {
         d[2] = exp - 1023;
-        d[0] = 3;
+        {__repair_constant_index=0;d[__repair_constant_index] = 3;}
+        do { temp3 = lo >> 24; } while (0);
         d[3] = lo << 8;
-        d[4] = 0x10000000 | lo >> 24 | mant << 8;
+        temp2 = 0x10000000 | temp3;
+        do { d[4] = temp2 | mant << 8; } while (0);
     }
 }

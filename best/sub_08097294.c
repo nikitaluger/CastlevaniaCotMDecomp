@@ -34,7 +34,7 @@ int __repair_literal;
     u32 offset;
     u8 *workspace;
     u8 *coordTable;
-    u32 coordIdx;
+   u32 coordIdx;
     u32 yAdj;
     s32 diffY;
     u8 zero;
@@ -62,8 +62,9 @@ int __repair_literal;
     *((u32 *) (entity + 0x24)) = ((u32) sub_080979A4) + 1;
     {
         s16 *p = *((s16 **) (src + 4));
-        *((u32 *) (state + 0xC)) = (u32)((s32)p[0] << 16);
-        *((u32 *) (state + 0x10)) = (u32)((s32)p[1] << 16);
+        s16 *q = p + 1;
+        *((u32 *) (state + 0xC)) = (u32)((s32)*p << 16);
+        *((u32 *) (state + 0x10)) = (u32)((s32)*q << 16);
     }
     workspace = gMainWorkspace;
     offset = 0x18C2;

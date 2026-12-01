@@ -6,8 +6,9 @@ extern void playSound(u16);
 extern void sub_08003AC8(void *, s32, void *);
 extern void setSpriteScreenPosition(void *);
 extern void stepDelayTimer(void *, void *);
-void sub_0806FF38(u8 *entity)
+void sub_0806FF38(u8 *entity_in)
 {
+  u8 * entity;
   u8 *work;
   u8 *vec;
   u8 *target;
@@ -15,9 +16,10 @@ void sub_0806FF38(u8 *entity)
   u32 tmp;
   s32 delta_1;
   s32 delta_2;
-  work = *((u8 **) (entity + 0x6C));
-  vec = (void *) work; vec = (void *) (((char *) vec) + ((s32) 4));
-  target = *((u8 **) (entity + 0x38));
+  work = *((u8 **) (entity_in + 0x6C));
+  entity = entity_in;
+  do { do { do { vec = (void *) work; } while (0); } while (0); } while (0); do { do { do { vec = (void *) (((char *) vec) + ((s32) 4)); } while (0); } while (0); } while (0);
+  do { target = *((u8 **) (entity + 0x38)); } while (0);
   if (applyAreaEffectBehavior(entity, target, vec) != 0)
   {
     return;
@@ -29,10 +31,10 @@ void sub_0806FF38(u8 *entity)
       *((u16 *) (target + 4)) -= 0x10;
       *((u16 *) (target + 6)) -= 0x10;
     }
-    delta_1 = *((u32 *) (vec + 0x10));
+    do { do { do { delta_1 = *((u32 *) (vec + 0x10)); } while (0); } while (0); } while (0);
     if ((delta_1 & 0x3F) == 0)
     {
-      sub_0808D7BC((*((s32 *) (work + 4))) - 0x10000, (((((((((((((*((s32 *) (vec + 4))) - 0xC0000) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF, (delta_1 >> 6) - 1, 2);
+      do { do { do { sub_0808D7BC((*((s32 *) (work + 4))) - 0x10000, (((((((((((((*((s32 *) (vec + 4))) - 0xC0000) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF, (delta_1 >> 6) - 1, 2); } while (0); } while (0); } while (0);
       if ((*((u32 *) (vec + 0x10))) & 0x40)
       {
         playSound(0x92);
@@ -48,7 +50,7 @@ void sub_0806FF38(u8 *entity)
     }
     if ((*((u32 *) (vec + 0x10))) == 0)
     {
-      sub_08003AC8(vec + 0x2C, 0, (void *) 0x08472A80);
+      do { { u8 *__fence_vec; do { __fence_vec = vec; } while (0); sub_08003AC8(__fence_vec + 0x2C, 0, (void *) 0x08472A80); } } while (0);
       delta_2 = (*((s16 *) (work + 0x22))) << 1;
       *((u16 *) (work + delta_2)) = 0x8080;
     }
@@ -56,9 +58,9 @@ void sub_0806FF38(u8 *entity)
   else
   {
     tmp = *((u32 *) (vec + 0x24));
-    stepDelayTimer(entity, vec);
+    do { do { do { stepDelayTimer(entity, vec); } while (0); } while (0); } while (0);
   }
   target_copy = target;
-  setSpriteScreenPosition(vec + 0x2C);
+  do { do { do { setSpriteScreenPosition(vec + 0x2C); } while (0); } while (0); } while (0);
 }
 

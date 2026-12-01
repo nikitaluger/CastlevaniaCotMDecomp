@@ -199,12 +199,12 @@ block_30:
                         var_r12 += 1;
                         if (1 & var_r4) {
                             temp_r0_3 = (var_r7 << 0x1F) | (var_r6 >> 1);
-                            var_r7 = 0x80000000 | (var_r7 >> 1);
                             var_r6 = temp_r0_3;
+                            var_r7 = 0x80000000 | (var_r7 >> 1);
                         }
                         var_r1 = (var_r5 << 0x1F); temp_r0_4 = var_r1 | (var_r4 >> 1);
-                        var_r5 = var_r5 >> 1;
                         var_r4 = temp_r0_4;
+                        var_r5 = var_r5 >> 1;
                     }
                     if (var_r5 > 0x1FFFFFFFU)
                     {

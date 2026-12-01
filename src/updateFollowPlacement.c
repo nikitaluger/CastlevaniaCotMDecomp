@@ -5,7 +5,7 @@
  */
 s32 getSpriteFacingSign(s32);
 
-void sub_0801C4E0(void *actor) {
+void updateFollowPlacement(void *actor) {
     u8 *carrier;
     u8 *carrierWork;
     u8 *carrierMove;

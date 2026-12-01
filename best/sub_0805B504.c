@@ -17,13 +17,14 @@ void sub_0805B504(void *arg0) {
     u32 cnt;
     u8 *gw;
     u8 *m3c;
-    u32 parent;
-    u32 t2b;
+    
+    
     
     u8 *o;
     u8 *d1;
     s32 *base1Ptr;
     s32 stored1;
+s32 __repair_phase_stored1;
     s32 base1;
     s32 r0;
     s32 r0_1;
@@ -61,18 +62,18 @@ void sub_0805B504(void *arg0) {
                 if (*m3c == 0) *m3c = 0x64;
 
                 gw = (u8 *)0x02025FF0;
-                parent = *(u32 *)(gw + 0x1870);
-                t2b = *(u32 *)(((u8 *)0x080CFDEC) + (*((u8 *)arg0 + 0x40)) * 4);
-                o = (u8 *)spawnBudgetedEffect((s32)parent, (s32)t2b);
+                t2 = *(u32 *)(gw + 0x1870);
+                cnt = *(u32 *)(((u8 *)0x080CFDEC) + (*((u8 *)arg0 + 0x40)) * 4);
+                o = (u8 *)spawnBudgetedEffect((s32)t2, (s32)cnt);
                 if (o != 0) {
                     d1 = (u8 *)0x02023108;
-                    base1Ptr = (s32 *)(gw + 0x174C);
+                    { u8 *__fence_gw; do { __fence_gw = gw; } while (0); base1Ptr = (s32 *)(__fence_gw + 0x174C); }
 
                     stored1 = 0;
                     goto loop1_body;
                     for (;;)
                     {
-                        if (stored1 <= *base1Ptr - 0x00300000) goto loop1_exit;
+                        if (__repair_phase_stored1 <= *base1Ptr - 0x00300000) goto loop1_exit;
                     loop1_body: 
                         r0_1 = (s32)scaleByRandom(0x00C00000);
                         frame = *(gw + 0x18A8);
@@ -81,8 +82,8 @@ void sub_0805B504(void *arg0) {
                         r0 = r0_1 + add;
                         r1 = r0 + 0x00188000;
                         *(s32 *)(o + 0x4c) = r1;
-                        stored1 = r1;
-                        if (stored1 < *base1Ptr + 0x00300000) continue;
+                        __repair_phase_stored1 = r1;
+                        if (__repair_phase_stored1 < *base1Ptr + 0x00300000) continue;
                     break;
                     }
                     loop1_exit: ;

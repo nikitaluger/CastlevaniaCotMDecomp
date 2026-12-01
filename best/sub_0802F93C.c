@@ -1,6 +1,233 @@
-void sub_0802F93C(u8 *arg)
+extern void *allocSpriteObject(void);
+extern s32 allocWorkSlot(u8 *, s32, s32, s32);
+extern s32 findKindIndex(s32);
+extern void initSpriteGraphics(u8 *, u8 *, s32);
+extern void *allocEffectPart(void);
+extern void registerScriptObject(u8 *, s32);
+extern void sub_080300B8(void *);
+extern void sub_080C31E0(u8 *, void *);
+extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern void updateFacingFlipTimer(void *, void *, u16 *, u16, s32);
+extern s32 sub_08014990(u8 *);
+struct SpriteDef
 {
-  volatile long pad2;
+  u8 _0;
+  u8 kind;
+  u8 subkind;
+  u8 state;
+  u16 tile;
+  u16 f6;
+  u16 f8;
+  u16 fA;
+  u16 fC;
+  u16 mode;
+  u32 sprite;
+  u16 zero;
+};
+struct SpawnedObject
+{
+  u8 _0[8];
+  s32 x;
+  s32 y;
+  u32 f10;
+  u32 f14;
+  u32 frameIndex;
+  s16 kind;
+  u8 _1E[4];
+  s16 kindIndex;
+  u32 callback;
+  struct SpriteDef *spriteDef;
+};
+struct ScriptRef
+{
+  s16 value0;
+  s16 value1;
+  s16 type;
+  s16 flags;
+};
+struct ScriptRefHolder
+{
+  u8 _0[4];
+  struct ScriptRef *ref;
+};
+struct ScriptThread
+{
+  u8 _0[2];
+  u16 flags;
+  u8 _4[0x22 - 4];
+  s16 stateIndex;
+  u8 _24[0x38 - 0x24];
+  u8 *sprite;
+  struct SpawnedObject *state;
+  u8 _40[0x4C - 0x40];
+  s16 f4C;
+  u8 _4E[6];
+  s16 f54;
+  u8 _56[0xAC - 0x56];
+  struct ScriptRefHolder *refHolder;
+};
+struct S_02025FF0
+{
+  u8 _0[0x18A8];
+  u8 mapIndex;
+  u8 _18A9[0x19];
+  u16 gfxFlag;
+};
+extern struct S_02025FF0 gMainWorkspace;
+struct S_02021E90
+{
+  u8 _0[0x1278];
+  u32 cameraX;
+  u32 cameraY;
+};
+extern struct S_02021E90 gCameraState;
+struct KindTable
+{
+  u16 tile;
+  s16 frame;
+  u16 mode;
+  u8 _6[0x14 - 6];
+};
+extern struct KindTable gSpriteKindTable[];
+extern u16 D_080CEB28[];
+extern u8 gSpriteAnimDataTable[];
+void sub_0802F93C(struct ScriptThread *thread)
+{
+  u8 *kindTable;
+  struct SpawnedObject *work;
+  u8 *sprite;
+  struct SpawnedObject *newWork;
+  u8 *anim;
+  u32 zero;
+  struct ScriptRefHolder *refHolder;
+  u8 *spriteDefPtr;
+  s32 kindIndex;
+  u32 attrs;
+  s32 *lit;
+  u8 *extra;
+  u8 *temp;
   volatile unsigned int pad;
+  u8 *__base_gSpriteAnimDataTable;
+  __base_gSpriteAnimDataTable = gSpriteAnimDataTable;
+  refHolder = thread->refHolder;
+  sprite = allocSpriteObject();
+  if (sprite == NULL)
+  {
+    goto fail;
+  }
+  thread->sprite = sprite;
+  allocWorkSlot((u8 *) thread, 0, 0x58, 0);
+  newWork = thread->state;
+  if (newWork == NULL)
+  {
+    goto fail;
+  }
+  work = newWork;
+  anim = ((u8 *) work) + 0x34;
+  work->callback = *((u32 *) (((u8 *) thread) + 0x24));
+  *((u32 *) (((u8 *) thread) + 0x24)) = (u32) sub_080300B8;
+  zero = 0;
+  work->kind = 0x0A;
+  temp = (u8 *) gSpriteKindTable;
+  kindTable = temp;
+  work->frameIndex = ((struct KindTable *) kindTable)[work->kind].frame;
+  work->x = ((s16) refHolder->ref->value0) << 16;
+  work->y = ((s16) refHolder->ref->value1) << 16;
+  kindIndex = findKindIndex(work->kind);
+  work->kindIndex = kindIndex;
+  if (((s32) (kindIndex << 16)) < 0)
+  {
+    goto fail;
+  }
+  initSpriteGraphics(sprite, anim, ((s32) __base_gSpriteAnimDataTable) + (work->kind * 0xC));
+  spriteDefPtr = allocEffectPart();
+  work->spriteDef = (struct SpriteDef *) spriteDefPtr;
+  if (spriteDefPtr == NULL)
+  {
+    goto fail;
+  }
+  work->spriteDef->kind = 0;
+  work->spriteDef->subkind = 8;
+  work->spriteDef->state = 1;
+  work->spriteDef->tile = ((struct KindTable *) kindTable)[work->kind].tile;
+  work->spriteDef->f6 = D_080CEB28[0];
+  work->spriteDef->f8 = D_080CEB28[1];
+  work->spriteDef->fA = D_080CEB28[2];
+  work->spriteDef->fC = D_080CEB28[3];
+  (*work).spriteDef->mode = ((struct KindTable *) kindTable)[work->kind].mode;
+  work->spriteDef->sprite = (u32) sprite;
+  work->spriteDef->zero = zero;
+  attrs = (((*((u16 *) sprite)) & 0xC00) | (((*((s16 *) (((u8 *) work) + 0x22))) << 6) + 0x200)) | (((*((u16 *) (((u8 *) work) + 0x22))) + 8) << 12);
+  *((u16 *) sprite) = attrs;
+  *((u16 *) sprite) = attrs | gMainWorkspace.gfxFlag;
+  *((u32 *) (sprite + 0x1C)) = 0x8000000A;
+  kindTable = (u8 *) (&gCameraState);
+  {
+    u32 coordOff = 0x1278;
+    *((u32 *) (sprite + 0x14)) = work->x - (((*((u32 *) ((kindTable + coordOff) + ((gMainWorkspace.mapIndex + 1) << 6)))) + 0x8000) & 0xFFFF0000);
+  }
+  do
+  {
+    {
+      u32 coordOff = 0x127C;
+      *((u32 *) (sprite + 0x18)) = work->y - (((*((u32 *) ((kindTable + coordOff) + ((gMainWorkspace.mapIndex + 1) << 6)))) + 0xFFFF8000) & 0xFFFF0000);
+    }
+  }
+  while (0);
+  extra = ((u8 *) work) + 0x48;
+  *((u16 *) (extra + 8)) = zero;
+*((u16 *) (extra + 0xC)) = zero;
+  *((u16 *) (extra + 0xA)) = zero;
+  
+  updateFacingFlipTimer((void *) sprite, (void *) work, (u16 *) (((u8 *) work) + 0x52), 0x3C, 0x5A);
+  {
+    u16 f = refHolder->ref->flags;
+    if ((f & 2) == 0)
+    {
+      work->f10 = 0;
+    }
+    if (refHolder->ref->flags & 1)
+    {
+      *((u16 *) (sprite + 2)) |= 0x10;
+    }
+    else
+    {
+      *((u16 *) (sprite + 2)) &= 0xFFEF;
+    }
+  }
+  attrs = ((((u16) refHolder->ref->flags) >> 8) & 0xF) << 21; work->x += attrs;
+  if (sub_08014990(sprite) > 0)
+  {
+    *((u16 *) (sprite + 2)) |= 0x6000;
+  }
+  registerScriptObject((u8 *) thread, 0);
+  thread->flags |= 0x1000;
+  *((u8 *) ((((u8 *) thread) + (2 * thread->stateIndex)) + 0x19)) = 0;
+  lit = (s32 *) 0x08671BB0;
+  _call_via_r2(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *lit);
+  {
+    u32 idx2 = 2 * ((u32) thread->stateIndex);
+    u8 *stateBytePtr;
+    idx2 += (u32) thread;
+    stateBytePtr = (u8 *) idx2;
+    *((u8 *) (stateBytePtr + 0x19)) = (*((u8 *) (stateBytePtr + 0x19))) + 1;
+  }
+  {
+    u8 *stateByte = ((u8 *) thread) + 0x18;
+    stateByte += thread->stateIndex * 2;
+    do
+    {
+      do
+      {
+        sub_080C31E0((u8 *) thread, (void *) (*((s32 *) ((*((u8 **) (((u8 *) thread) + 0x14))) + ((*stateByte) * 4)))));
+      }
+      while (0);
+    }
+    while (0);
+  }
+  return;
+  fail:
+  sub_080C31E0((u8 *) thread, *((s32 *) (((u8 *) thread) + 0x24)));
+
 }
 

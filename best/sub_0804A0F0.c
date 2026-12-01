@@ -87,13 +87,13 @@ void sub_0804A0F0(struct TargetEntity *entity)
   u8 *animAttrs3;
   u8 *kindAttrTable;
   u8 *kindTable;
-  u32 graphics;
+  u32 graphics_1;
+  u32 graphics_2;
   u32 sep_graphics1;
   u32 animSlot;
   u8 *workspace;
   u8 *pt;
   u32 idx_1;
-  u32 idx_2;
   volatile int idx_w1;
   s32 step;
   s32 step_w1;
@@ -136,11 +136,11 @@ void sub_0804A0F0(struct TargetEntity *entity)
       sub_080C31E0(entity, *((u32 *) (((u8 *) entity) + 0x24)));
       return;
     }
-    graphics = ((u32) (((s32) work->animSlot) << 6)) + 0x200; idx_1 = (animSlot + 8) << 12; graphics |= idx_1; sprite->graphics = (u16) graphics; workspace = (u8 *) 0x02025FF0; animAttrs = (void *) (*((u16 *) (workspace + 0x18C2))); sep_graphics1 = ((u32) animAttrs) | graphics; graphics = sep_graphics1; sprite->graphics = (u16) graphics;
+    graphics_1 = ((u32) (((s32) work->animSlot) << 6)) + 0x200; idx_1 = (animSlot + 8) << 12; graphics_1 |= idx_1; sprite->graphics = (u16) graphics_1; workspace = (u8 *) 0x02025FF0; do { animAttrs = (void *) (*((u16 *) (workspace + 0x18C2))); } while (0); do { sep_graphics1 = ((u32) animAttrs) | graphics_1; } while (0); graphics_2 = sep_graphics1; sprite->graphics = (u16) graphics_2;
     initSpriteGraphics(sprite, animData, (void *) (0x080CD400 + ((u32) (work->kind * 12))));
     setAnimationFrame(sprite, animData, 0x12, 0);
     sub_08014668(sprite, work->f10);
-    animAttrs = (u8 *) 0x080CF944; work->part1 = (u32) allocEffectPart();
+    do { animAttrs = (u8 *) 0x080CF944; } while (0); work->part1 = (u32) allocEffectPart();
     if (work->part1 == 0)
     {
       sub_080C31E0(entity, *((u32 *) (((u8 *) entity) + 0x24)));
@@ -194,8 +194,8 @@ void sub_0804A0F0(struct TargetEntity *entity)
   ((struct TargetLayer *) (*((u32 **) (layerPtrs + 4))))->attr5 = ((struct TargetKindEntry *) (kindAttrTable + ((u32) (work->kind * 40))))->palette;
   *((u32 *) (((u8 *) (*((u32 **) (layerPtrs + 4)))) + 0x10)) = (u32) sprite;
   pt = (u8 *) 0x02021E90;
-  idx_2 = (((u32) (*(workspace + 0x18A8))) + 1) * 0x40;
-  sprite->x = work->x - (((*((u32 *) ((pt + 0x1278) + idx_2))) + 0x8000) & 0xFFFF0000);
+  graphics_1 = (((u32) (*(workspace + 0x18A8))) + 1) * 0x40;
+  sprite->x = work->x - (((*((u32 *) ((pt + 0x1278) + graphics_1))) + 0x8000) & 0xFFFF0000);
   idx_w1 = (((u32) (*(workspace + 0x18A8))) + 1) * 0x40;
   sprite->y = work->y - (((*((u32 *) ((pt + 0x127C) + idx_w1))) + 0xFFFF8000) & 0xFFFF0000);
   entity->flags |= 0x1000;
@@ -204,7 +204,7 @@ void sub_0804A0F0(struct TargetEntity *entity)
     step = step * 2;
   }
   {
-    *((((u8 *) entity) + ((u32) step)) + 0x19) = 0;
+    *(((u8 *) entity) + (((u32) step) + 0x19)) = 0;
   }
   timerTable = (u32 *) 0x08671BB0;
   scriptData = ((u8 *) entity) + 0x18;

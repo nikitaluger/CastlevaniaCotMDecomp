@@ -2,7 +2,7 @@ extern void setAnimationFrame(s32, void *, s32, s32);
 extern s32 signedRemainder(s16, s32);
 extern s32 divInt32(s16, s32);
 extern s32 getSpriteFacingSign(s32);
-extern void *sub_08024E4C(s32, s32, s32, s32, s32);
+extern void *spawnKindA8Effect(s32, s32, s32, s32, s32);
 extern s32 (*gTrigFuncTable[])(s32);
 extern void sub_080C31E4(void *, void *, u32);
 extern void sub_080C31E8(void *, void *, s32, s32);
@@ -46,7 +46,7 @@ void sub_08024768(void *arg0)
       y = ((gTrigFuncTable[0](angle) * 20) + 0xFFD80000); y += (*((s32 *) (state + 0xC)));
     }
     while (0);
-    sub_08024E4C(x, y, angle, *((s32 *) ((*((u8 **) (control + 8))) + 4)), *((s16 *) (state + 0x1c)));
+    spawnKindA8Effect(x, y, angle, *((s32 *) ((*((u8 **) (control + 8))) + 4)), *((s16 *) (state + 0x1c)));
   }
   *((u16 *) control) = (*((u16 *) control)) + 1;
   temp = *((u8 *) anim);

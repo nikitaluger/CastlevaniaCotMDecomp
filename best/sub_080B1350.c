@@ -11,13 +11,15 @@ void sub_080B1350(void *actor) {
     u8 *state = *(u8 **)(self + 0x3C);
     u8 *p48 = state + 0x48;
     u8 *script = *(u8 **)(self + 0x4C);
+    u8 temp;
 
     sub_080B1960(state, script);
     if (sub_080B318C(actor) != 0) sub_080B317C((s32)actor);
     p48[5] = (u8)(p48[5] + 1);
-    if ((u8)p48[5] == 100) {
+    temp = (u8)p48[5];
+    if (temp == 100) {
         p48[5] = 0;
-        sub_080B2FFC((s32)actor, 0);
+        sub_080B2FFC((s32)actor, flag);
     }
 
     *(s32 *)(state + 0x10) = (s32)((s8)script[0x35]) << 15;
@@ -33,7 +35,7 @@ void sub_080B1350(void *actor) {
         }
         if (x > 0x00FFFFFF) goto done;
         if (*(s32 *)(state + 0xC) <= 0x0177FFFF) goto set4000;
-        if (*(s32 *)(state + 0xC) <= 0x1780000) goto done;
+        if (*(s32 *)(state + 0xC) <= (0xBC << 11)) goto done;
         flag = 1;
         goto done;
     } else {

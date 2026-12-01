@@ -2,7 +2,7 @@ extern u32 sub_080C3824(u32, u32);
 extern u32 sub_080C389C(u32, u32);
 s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
 {
-    u32 rem2;
+    
     u32 __repair_x_low16;
     
   u32 flag = 0;
@@ -21,7 +21,7 @@ s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
     {
       h--;
     }
-    alo = t; p1 = h;
+    do { alo = t; } while (0); p1 = h;
   }
   if (((s32) __repair_phase_bhi) < 0)
   {
@@ -90,9 +90,9 @@ s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
       y += low16;
     }
     y -= x * low16;
-    rem2 = sub_080C389C(y, d);
+    p1 = sub_080C389C(y, d);
     blo = sub_080C3824(y, d);
-    y = (rem2 << 16) | (alo & 0xFFFF);
+    y = (p1 << 16) | (alo & 0xFFFF);
     if (y < rem1)
     {
       blo--;
@@ -102,19 +102,19 @@ s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
         blo--;
       }
     }
-    rem2 = (x << 16) | blo;
+    p1 = (x << 16) | blo;
     blo = y;
   }
   if (((s32) flag) < 0)
   {
     u32 t = -blo;
-    u32 h = -rem2;
+    u32 h = -p1;
     if (t != 0)
     {
       h--;
     }
-    blo = t; rem2 = h;
+    do { blo = t; } while (0); p1 = h;
   }
-  return (s64) ((((u64) rem2) << 32) | blo);
+  return (s64) ((((u64) p1) << 32) | blo);
 }
 

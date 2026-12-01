@@ -17,6 +17,7 @@ extern void sub_0805FB5C(void *);
 
 void sub_0805F7BC(void *arg0)
 {
+    s32 *__base_gActiveObjectId;
     u8 *__base_gCameraState;
     void *p;
     s32 off, rawX, x, rawY, y;
@@ -26,19 +27,21 @@ void sub_0805F7BC(void *arg0)
     u16 flags, v2, v;
     void *newObj;
     void (*cb)(void *);
-    s16 wx, wy;
+    s16 wx;
+    int temp;
 
-    p = *(void **)((u8 *)arg0 + 0x3C);
-    __base_gCameraState = gCameraState;
+    do { p = *(void **)((u8 *)arg0 + 0x3C);
     off = (gMainWorkspace[0x18A8] + 1) << 6;
-    rawX = *(s32 *)(__base_gCameraState + 0x1278 + off);
-    if (rawX < 0) rawX -= 1;
+    temp = 0x1278 + off;
+    __base_gCameraState = gCameraState;
+    rawX = *(s32 *)(__base_gCameraState + temp);
+    do { if (rawX < 0) rawX -= 1;
     x = rawX >> 16;
-    rawY = *(s32 *)(__base_gCameraState + 0x127C + off);
+    rawY = *(s32 *)(gCameraState + 0x127C + off);
     if (rawY < 0) rawY -= 1;
     y = rawY >> 16;
     xMin = x - 0x40;
-    xMax = x + 0x130;
+    xMax = x + 0x130; } while (0); } while (0);
     yMin = y - 0x40;
     yMax = y + 0x120;
     i = 0;
@@ -49,8 +52,7 @@ void sub_0805F7BC(void *arg0)
         flags = rec->flags;
         if (flags & 1) goto next;
         wx = *(s16 *)((u8 *)rec->obj);
-        wy = *(s16 *)(((u8 *)rec->obj) + 2);
-        if (wx < xMin || wx > xMax || wy < yMin || wy > yMax) {
+        if (wx < xMin || wx > xMax || (*(s16 *)(((u8 *)rec->obj) + 2)) < yMin || (*(s16 *)(((u8 *)rec->obj) + 2)) > yMax) {
             *(u16 *)((u8 *)gSpawnRecs + byteOff) |= 8;
             goto next;
         }
@@ -64,10 +66,11 @@ void sub_0805F7BC(void *arg0)
             cb = sub_0805FB88;
         } else if ((u16)(v - 134) <= flags) {
             if ((u16)(v - 372) > 105) {
-                newObj = sub_0805FB24(gActiveObjectId, v);
+                __base_gActiveObjectId = &gActiveObjectId;
+                newObj = sub_0805FB24((*__base_gActiveObjectId), v);
                 cb = sub_0805FB5C;
             } else {
-                newObj = sub_0805FA88(gActiveObjectId, v);
+                newObj = sub_0805FA88((*__base_gActiveObjectId), v);
                 cb = sub_0805FB88;
             }
         } else if ((u16)(v - 482) <= 7) {

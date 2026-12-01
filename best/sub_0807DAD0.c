@@ -90,7 +90,7 @@ void sub_0807DAD0(void *entity)
     {
       do
       {
-        sub_080C31E0(entity, *((void **) ((*((void **) (((u8 *) m) + 0x14))) + ((*((u8 *) (sp[0] + ((*((s16 *) (((u8 *) entity) + 0x22))) * 2)))) * 4))));
+        sub_080C31E0(entity, *((void **) ((*((void **) (((u8 *) m) + 0x14))) + ((*((u8 *) (sp[0] + (((*((s16 *) (((u8 *) entity) + 0x22))) << 1))))) * 4))));
       }
       while (0);
     }

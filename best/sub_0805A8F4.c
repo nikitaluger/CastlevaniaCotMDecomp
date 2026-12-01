@@ -123,10 +123,10 @@ void sub_0805A8F4(struct ScriptThread *thread)
     extra->x = work->x;
     extra->y = work->x + ((((u16)refHolder->ref->flags >> 4) & 0xF) << 21);
     do { if (refHolder->ref->flags & 1) *(u16 *)(sprite + 2) |= 0x10;
-    work->x += ((((u16)refHolder->ref->flags >> 8) & 0xF) << 21);
+    do { work->x += ((((u16)refHolder->ref->flags >> 8) & 0xF) << 21);
     if (sub_08014990(sprite) > 0) *(u16 *)(sprite + 2) |= 0x6000;
     registerScriptObject((u8 *)thread, 0);
-    thread->flags |= 0x1000;
+    thread->flags |= 0x1000; } while (0);
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     lit = (s32 *)0x08671BB0;
     _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *lit);

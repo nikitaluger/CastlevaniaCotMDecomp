@@ -47,7 +47,7 @@ void sub_080385EC(u8 *entity) {
     U32(entity, 0x38) = (u32)sprite;
     allocWorkSlot(entity, 0, 0x48, 0);
     if (U32(entity, 0x3c) == 0) goto fail;
-    U32(sprite, 0x1c) = 0x0800000B;
+    U32(sprite, 0x1c) = 0x8000000B;
     work = (struct Work385EC *)U32(entity, 0x3c);
     animator = (u8 *)work + 0x34;
     installUpdateHandler(entity, (u8 *)work, (void *)sub_08014290);

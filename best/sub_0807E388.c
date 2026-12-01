@@ -51,7 +51,7 @@ void sub_0807E388(void *arg0)
     timer = ++*(s32 *)(p5 + 0x10);
     x = *(s32 *)((u8 *)&gMainWorkspace + 0x1728);
     tbl = (u8 *)D_080E50D4 + ((timer >> 7) & 0xf) * 8;
-    __base_gCameraState = (void *) *(s32 *)tbl; if (gMainWorkspace.f1738 & 0x10)
+    __base_gCameraState = (void *) *(s32 *)tbl; do { if (gMainWorkspace.f1738 & 0x10)
         x -= (u32) __base_gCameraState;
     else
         x += *(s32 *)tbl;
@@ -61,7 +61,7 @@ void sub_0807E388(void *arg0)
     d = *(s32 *)p5 - x;
     if (d < 0) d = x - *(s32 *)p5;
     accel = *(s32 *)(p5 + 0x40);
-    speed = accel << 5;
+    speed = accel << 5; } while (0);
     diff = *(s32 *)(p5 + 4) - y;
     decel = 0;
     if (diff >= 0) {
@@ -82,9 +82,9 @@ void sub_0807E388(void *arg0)
     v = (accel >> 8) * *(s32 *)(p5 + 8);
     if (v >= 0) v += 0xff;
     *(s32 *)p5 += v >> 8;
-    v = (accel >> 8) * *(s32 *)(p5 + 0xc);
+    do { v = (accel >> 8) * *(s32 *)(p5 + 0xc);
     if (v >= 0) v += 0xff;
-    *(s32 *)(p5 + 4) += v >> 8;
+    *(s32 *)(p5 + 4) += v >> 8; } while (0);
 
     if (gMainWorkspace.f24 != 0) {
         if (!(gMainWorkspace.f2A & *(u16 *)(g + 0x3BC))) {

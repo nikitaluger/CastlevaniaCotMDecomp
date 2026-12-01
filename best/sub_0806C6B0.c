@@ -44,8 +44,8 @@ inline static int inline_fn234(u32 *arg0, u8 *arg1, u32 arg2, int arg3)
 
 void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
 {
-  u8 *g = gGameStatus;
-  u8 *h = gMainWorkspace;
+  u8 *g;
+  u8 *h;
   u8 v18;
   u32 i;
   u32 j;
@@ -60,9 +60,12 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
   u32 *ploop;
   u32 *pq;
   u32 *pr;
+  g = gGameStatus;
+  h = gMainWorkspace;
   v18 = a[0x18];
   {
-    u32 *p = (u32 *) (c + 0x8C);
+    u32 *p;
+    p = (u32 *) (c + 0x8C);
     if (*p)
     {
       (*p)--;
@@ -87,7 +90,8 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
   }
 
   {
-    u32 *p = (u32 *) (c + 0x5C);
+    u32 *p;
+    p = (u32 *) (c + 0x5C);
     if (*p)
     {
       (*p)--;
@@ -135,7 +139,8 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
     sub_0806D81C();
   }
   {
-    u32 *p = (u32 *) (c + 0x110);
+    u32 *p;
+    p = (u32 *) (c + 0x110);
     if (*p)
     {
       divInt32(*((u32 *) (g + 0x2C8)), 100);
@@ -144,7 +149,8 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
     }
   }
   {
-    u32 *p = (u32 *) (c + 0x114);
+    u32 *p;
+    p = (u32 *) (c + 0x114);
     if (*p)
     {
       divInt32(*((u32 *) (g + 0x2D0)), 100);
@@ -158,9 +164,11 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
     sub_0806D844();
   }
   {
-    int flag = 0;
-    s32 x = ((s32) (*((u32 *) (g + 0x2C4)))) >> 8;
+    int flag;
+    s32 x;
     u16 y;
+    flag = 0;
+    x = ((s32) (*((u32 *) (g + 0x2C4)))) >> 8;
     if ((x * 100) <= ((((s32) (*((u32 *) (g + 0x2C8)))) >> 8) * 25))
     {
       flag = 1;
@@ -196,8 +204,10 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
   *((u32 *) (c + 0x44)) = 0;
   *(c + 0xAC) = 0;
   {
-    s32 r = getTileAttrAtPos((u32) (gTilemapPages + (h[0x18A8] * 0x10)), d[0], d[1] - 0x40000);
-    s32 v = r & 0x3F;
+    s32 r;
+    s32 v;
+    r = getTileAttrAtPos((u32) (gTilemapPages + (h[0x18A8] * 0x10)), d[0], d[1] - 0x40000);
+    do { v = r & 0x3F; } while (0);
     switch (v)
     {
       case 0x0A:
@@ -228,8 +238,10 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
     *((u32 *) (c + 0x44)) = 2;
   }
   {
-    s32 r = getTileAttrAtPos((u32) (gTilemapPages + (h[0x18A8] * 0x10)), d[0], d[1] - 0x40000);
-    u32 v = r & 0x3F;
+    s32 r;
+    u32 v;
+    r = getTileAttrAtPos((u32) (gTilemapPages + (h[0x18A8] * 0x10)), d[0], d[1] - 0x40000);
+    do { v = r & 0x3F; } while (0);
     if (v == 0x16)
     {
       if (((((u8) (v18 - 6)) <= 1) || (v18 == 0x25)) || (v18 == 0x2A))
@@ -265,13 +277,16 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
     }
   }
   {
-    s32 r = getTileAttrAtPos((u32) (gTilemapPages + (h[0x18A8] * 0x10)), d[0], d[1] - (*((u32 *) (c + 0x3C))));
-    u32 *p11C = (u32 *) (c + 0x11C);
+    s32 r;
+    u32 *p11C;
+    r = getTileAttrAtPos((u32) (gTilemapPages + (h[0x18A8] * 0x10)), d[0], d[1] - (*((u32 *) (c + 0x3C))));
+    p11C = (u32 *) (c + 0x11C);
     if ((r & 0x3F) == 0x17)
     {
       if ((*p11C) == 0)
       {
-        u32 v2 = (d[1] - (*((u32 *) (c + 0x3C)))) & 0xFFF80000;
+        u32 v2;
+        v2 = (d[1] - (*((u32 *) (c + 0x3C)))) & 0xFFF80000;
         if (g[0x3CF] == 0)
         {
           sub_0808E408(d[0], v2, 0x1000);
@@ -295,8 +310,10 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
   ploop = (u32 *) (c + 0xE0); pq = (u32 *) (c + 0xD0); pr = (u32 *) (c + 0xF0);
   for (i = 0; ploop <= ((u32 *) (c + 0xEC)); ploop++, pq++, pr++, i += 4)
   {
-    u16 mask = inline_fn(D_020232FE, 0xF0);
-    u16 *ap = (u16 *) ((u32) (((*ploop) << 1) + ((u32) (*((u32 **) (((u8 *) D_0866EB64) + i))))));
+    u16 mask;
+    u16 *ap;
+    mask = inline_fn(D_020232FE, 0xF0);
+    ap = (u16 *) ((u32) (((*ploop) << 1) + ((u32) (*((u32 **) (((u8 *) D_0866EB64) + i))))));
     if ((*ap) == mask)
     {
       *ploop = (*ploop) + 1;
@@ -321,7 +338,8 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
 
   runActionStepResponse(a, c, d);
   {
-    u16 v = *((u16 *) (h + 0x14E2));
+    u16 v;
+    v = *((u16 *) (h + 0x14E2));
     if (v == 0)
     {
       *((u32 *) (h + 0x14E4)) = 0;
@@ -329,7 +347,8 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
     }
     else
     {
-      u32 *pE8 = (u32 *) (h + 0x14E8);
+      u32 *pE8;
+      pE8 = (u32 *) (h + 0x14E8);
       if ((*pE8) == 0)
       {
         playSound(v);
@@ -363,8 +382,8 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
   *((u32 *) (h + 0x174C)) = d[0];
   *((u32 *) (h + 0x1750)) = d[1] + ((u32) (inline_fn23(ph) << 16));
   j = *((u32 *) (h + 0x1718));
-  *((u32 *) ((h + 0x1518) + (j * 4))) = d[0];
   *((u32 *) (h + 0x1718)) = 1;
+  *((u32 *) ((h + 0x1518) + (j * 4))) = d[0];
   *((u32 *) ((h + 0x1618) + (j * 4))) = d[1];
   *((u32 *) (h + 0x1718)) = (j + (*((u32 *) (h + 0x1718)))) & 0x3F;
 }

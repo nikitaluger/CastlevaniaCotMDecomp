@@ -18,6 +18,7 @@ extern s32 gMainObjTimerCallbacks;
 struct __rows_D_08100330_2 { struct { u16 m0; } e[1]; };
 void sub_0808EB08(u8 *entity)
 {
+    u16 __repair_narrow_0;
 int __repair_constant = 8;
 
   u32 *__base_D_0866F8E4;
@@ -58,8 +59,8 @@ int __repair_constant = 8;
   *((u32 *) (entity + 0x24)) = (u32) sub_0808EE90;
   params_1 = *((s16 **) (source + 4));
   *((u32 *) (work + 8)) = (u32) (((s32) params_1[0]) << 16);
-  *((u32 *) (work + 0xC)) = (u32) (((s32) params_1[1]) << 16);
   wsPtr = &gMainWorkspace;
+  *((u32 *) (work + 0xC)) = (u32) (((s32) params_1[1]) << 16);
   flagPtr = (u8 *) wsPtr;
   flagPtr += 0x18C2;
   {
@@ -69,8 +70,8 @@ int __repair_constant = 8;
     *((u16 *) sprite) = flags;
   }
   *((u32 *) (sprite + 0x1C)) = 0x8000000C;
-  camPtr = &gCameraState;
   idx = wsPtr->roomIdx;
+  camPtr = &gCameraState;
   xAdj = camPtr->cams[idx + 1].x;
   *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - ((xAdj + 0x8000) & 0xFFFF0000);
   __repair_phase_idx = wsPtr->roomIdx;
@@ -88,8 +89,9 @@ int __repair_constant = 8;
     goto fail;
   }
   *((u8 *) ((*((u8 * volatile *) (stateTail + 4))) + 1)) = 7;
-  *((u16 *) ((*((u8 * volatile *) (stateTail + 4))) + 2)) = (u16) zero;
+  __repair_narrow_0 = (u16) zero;
   params = *((s16 **) (source + 4));
+  *((u16 *) ((*((u8 * volatile *) (stateTail + 4))) + 2)) = __repair_narrow_0;
   *((u16 *) ((*((u8 * volatile *) (stateTail + 4))) + 4)) = (u16) params[0];
   *((u16 *) ((*((u8 * volatile *) (stateTail + 4))) + 6)) = (u16) (params[1] - 0xF);
   *((u16 *) ((*((u8 * volatile *) (stateTail + 4))) + 8)) = 0x10;
@@ -124,7 +126,7 @@ int __repair_constant = 8;
     s32 check_a = *((s32 *) (work + 0x34));
     s32 check_b = *((s32 *) (work + 0x34));
     __base_D_0866F8E4 = D_0866F8E4;
-    *((u32 *) (stateTail + 0x24)) = *((u32 *) (__base_D_0866F8E4 + (check_a << 2)));
+    *((u32 *) (stateTail + 0x24)) = *((u32 *) (__base_D_0866F8E4 + check_a * 4));
     *((u16 *) (sprite + 0x28)) = ((struct __rows_D_08100330_2 *) D_08100330)->e[check_b].m0;
   }
   *((u32 *) (entity + 0x9C)) = (u32) sub_0808EEC9;

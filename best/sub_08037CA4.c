@@ -10,7 +10,6 @@ void sub_08037CA4(void *a) {
     u8 *r4;
     u8 *r2;
     s32 r3;
-    s32 r5;
     s32 r6;
     s32 idx;
     s32 s;
@@ -38,12 +37,14 @@ void sub_08037CA4(void *a) {
         pp = &gScriptStepCallbacks;
         sub_080C31E8(pa + 0x18, pa + 0x22, 0, *pp);
     } else {
+      s32 r5;
         r5 = 1;
         r6 = 0;
         idx = *(u16 *)((u8 *)r8p + 0x28);
         idx -= 14;
         switch (idx) {
-            case 0: r3 = 0; r5 = 0; break;
+            case 0:  r5 = 0; r3 = 0;
+            break;
             case 4: r3 = 1; break;
             case 9: r3 = 2; break;
             case 14: r3 = 3; break;

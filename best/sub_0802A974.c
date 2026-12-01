@@ -4,7 +4,7 @@ extern s32 scaleByRandom(s32);
 extern s32 sub_08016830(s32);
 extern s32 absXFromFocus(s32);
 extern void *spawnBudgetedEffect(void *, s32);
-extern void allocWorkSlot(void *, s32, s32, s32);
+extern void allocWorkSlot(void *, volatile long long, s32, s32);
 extern void sub_080C31E0(void *, void *);
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
@@ -17,7 +17,7 @@ void sub_0802A974(void *entity)
 {
   u8 *__base_gCameraState;
   u8 *self = (u8 *) entity;
-  u8 *source = *((u8 **) (self + 0xAC));
+  u8 *source = *((u8 **) (((u8 *) entity) + 0xAC));
   u8 *work = *((u8 **) (self + 0x3C));
   s32 x;
   s32 y;
