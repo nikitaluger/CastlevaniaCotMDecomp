@@ -13,7 +13,7 @@ void sub_080C31E8(void *, void *, u32, u32);
 
 /* Runs one tick of a scripted entity: refreshes its owner/target state, does
  * a one-time action when flagged, then dispatches the current script step. */
-void sub_0804E7E8(void *arg0)
+void tickScriptedEntity(void *arg0)
 {
     void *owner;
     void *actor;

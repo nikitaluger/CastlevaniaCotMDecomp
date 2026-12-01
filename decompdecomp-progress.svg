@@ -3884,7 +3884,7 @@
 <g><title>sub_08033518: {&#x27;attempt&#x27;: 1}</title>
 <rect x="100.000" y="320" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080336B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntitySpritePose: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePathFollowingEntity: {&#x27;matched&#x27;: 1}</title>
@@ -5780,7 +5780,7 @@
 <g><title>sub_0804E584: {&#x27;attempt&#x27;: 1}</title>
 <rect x="20.000" y="400" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0804E7E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickScriptedEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0804E8DC: {&#x27;matched&#x27;: 1}</title>
@@ -6014,7 +6014,7 @@
 <g><title>spawnScriptedEffectSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08051B0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickScriptedEntityStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08051C00: {&#x27;matched&#x27;: 1}</title>

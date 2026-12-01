@@ -9936,7 +9936,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Best attempt 2426. Move on.",
   "by": "opencode-free-1",
   "created_at": 1795683533.948692,
@@ -13096,7 +13096,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08051B0C",
+  "function": "tickScriptedEntityStep",
   "text": "Releasing after 2 compiles. Best 905. Regalloc-heavy.",
   "by": "opencode-free-1",
   "created_at": 1795683533.964803,
@@ -31592,7 +31592,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Stuck at 2426 (79.6%). Link warnings: D_0866DD28/D_02021E90/D_02025FF0 treated as symbols causing wrong relocs. Regalloc. Cannot improve. Leaving.",
   "by": "opencode-free-1",
   "created_at": 1795683534.0693176,
@@ -31744,7 +31744,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Best 541 (95.4%, 117 insns vs target 119). Started from the MATCHED sibling sub_0803677C (84% similar) \u2014 its if-block and tail are byte-identical to this function's, so copying them verbatim (with D_0866DD28) gets everything from `ldr r0,=D_0866DD28` onward matching. The front is: `*(u16*)v38=(*(u16*)v38&0xFFF)|((*(u16*)(p3C+0x22)+8)<<12);` then `if(*(u8*)(arg0+0x80)==0){ t->flag=0; (v38+0x2A)->flag&=0xBF; return; }` then sub_080142C0 + sub_08014328. Tried (ALL produced identical 541): every prototype set ((void*,void*)/(s32,s32)/(u8*,u8*) for sub_080142C0, (void*,void*,void*)/(s32,void*,void*)/(void*,u16*,struct Sub08013B5C*) for sub_08014328, sub_080C31E0 vs _call_via_r1), local `struct S28 *t`, local `u8 flag=0`, `volatile u8` store, reversed comparison `0==*(u8*)...`. register-asm was rejected (not allowed), try_compiler agbcc-own-b3673d20 tool-errored.\nREMAINING: (1) TRUE branch regalloc \u2014 target `adds r0,r4,#0; adds r0,#0x80; ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]`; mine `...ldrb r1,[r0]; cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`. agbcc CSEs the condition-loaded 0 and reuses r1 as the store value, eliminating `movs r0,#0` (the ONLY real missing instruction). This 2-byte shift also moves the literal pool 4 bytes earlier (target `ldr r1,[pc,#0x2c]` vs mine `[pc,#0x28]`) and shifts all later branch offsets. Need a C form that prevents the CSE. (2) Three `bl` relocs are emitted as local stubs (`bl #0x3c/#0x46/#0x7e` vs target real offsets) and three literal-pool data warnings; these may all be downstream of the 2-byte code-length mismatch, but prototype changes did not affect them. Scratch-compiling the matched sub_0803677C with its exact source gives score 0 with NO warnings, so the project setup is fine.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.0701427,
@@ -32512,7 +32512,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Best 306/97.4% (119 vs 119 insns). Started from existing best attempt (inline_fn + struct S28/S2A + sub_0803677C-style tail). Tried: (1) removing inline_fn/structs and using raw pointer arithmetic \u2014 regressed to 541 with wrong call relocations and scrambled literal pool/data warnings (sub_080142C0/14328/C31E0 and D_0866DD28/D_02021E90/D_02025FF0 mislinked); (2) storing compared flag byte `flag80` instead of literal 0 in the true branch (`p3C->ptr28->byte1`) both with and without local \u2014 no score change at 306; (3) swapping v38/p3C declaration order \u2014 back to 306 but same diff.\n\nRemaining (from 306 diff): (A) Regalloc/spill: target `push {r4,r5,r6,lr}`, r4=arg0, r6=v38, r5=p3C kept throughout (tail stores `[r6,#0x14/#0x18]`); mine `push {r4,r5,r6,r7,lr}`, r5=v38,r6=p3C and emits extra `adds r7,r5,#0` to preserve v38 for tail, causing 17 regalloc diffs + 1 extra/1 missing insn and stack/pool offset shift (`ldr r1,[pc,#0x28]` vs `#0x2c`). Need to avoid r7 spill and match r5/r6 assignment. (B) True branch (arg0+0x80==0): target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]; ...` but mine CSEs known-zero flag into r1 (`ldrb r1,[r0]; cmp r1,#0; ... ldr r0,[r6,#0x28]; strb r1,[r0,#1]`) eliminating `movs r0,#0` (only real missing instruction) and swapping pointer/value regs; this also shifts branch offsets. Inner block, calls, and tail logic/offsets otherwise match the 84% similar sub_0803677C pattern (D_0866DD28 table, idx increment/indexing, new_var2/new_var3/new_var4 tail temps). Function is in normal range (not special compiler flags).",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.0744224,
@@ -115208,7 +115208,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Best score 215 (98.1%, 119/119 insns). Remaining diff is purely register allocation in the true branch (arg0+0x80 flag check).\n\nTarget: `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]`\nMine:   `ldrb r0,[r0]; adds r1,r0,#0; cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`\n\nThe extra `adds r1,r0,#0` copy comes from the volatile load needed to prevent CSE (without volatile, compiler reuses loaded zero for the store, reverting to 541). Volatile load makes compiler copy the value to r1 for comparison, then r1 (holding 0) is reused for the store instead of materializing `movs r0,#0`.\n\nTried: volatile load (essential for 215), do-while with temp (proposal #445 style), pointer arithmetic for zero, volatile store, split load/comparison - all either regress to 541 or keep the copy. The copy appears to be an agbcc quirk with volatile loads in conditional branches.\n\nOther diffs: 3 call relocations show as local stubs (likely downstream of the 2-byte code length mismatch from missing movs), literal pool addresses scrambled similarly. Register allocation otherwise matches target (push {r4,r5,r6,lr}, v38=r6, p3C=r5, tail block matches sub_0803677C pattern).",
   "by": "opencode-free-1",
   "created_at": 1795683534.524565,
@@ -116232,7 +116232,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Regalloc/CSE wall at 215 (98.1%, 119/119 insns). Best = the existing permuter code (volatile flag load + `zero_store` temp in do-while). Everything matches except the true branch: target `adds r0,r4,#0; adds r0,#0x80; ldrb r0,[r0]; cmp r0,#0; bne else; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]`; ours inserts `adds r1,r0,#0` after the ldrb, compares r1, loads pointer into r0 and reuses r1 as the store zero. The extra copy comes from the VOLATILE flag load (needed to stop the loaded 0 being constant-propagated into the store). Non-volatile load (plain pointer, switch, or `!` form) regresses to 541: no copy but the loaded 0 is CSE'd into the store, so `movs r0,#0` disappears and the literal pool shifts 4 bytes. Tried this session: volatile store, non-volatile load + volatile store, volatile struct field at 0x80, switch (with and without volatile), `!` operator, plain temp store \u2014 all either 215 or 541. Need a form that gives a non-volatile `ldrb r0,[r0]; cmp r0,#0` AND a fresh `movs r0,#0` for the store; could not find one. Tail block (D_0866DD28 table, idx inc, coord-table COORD block) is byte-exact from matched sibling sub_0803677C.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.5300453,
@@ -122400,7 +122400,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "RELEASE REQUEST #2 (wall confirmed): sub_080336B4 best 215 (98.1%, 119/119 insns), 4 compiles (215 x3 + search_flags showing -O2/-O3 tied best, -O1/-Os worse) \u2014 flags are not the problem. Remaining diff is purely whole-function agbcc register role assignment in the true branch that no C form tried (41+ agent attempts) can steer: target `cmp r0,#0` + fresh `movs r0,#0` + `strb r0,[r1,#1]` vs mine `adds r1,r0,#0; cmp r1,#0` copy + reuse known-zero `strb r1,[r0,#1]`. Structure, calls, and tail block are byte-exact. Exhausted levers: volatile load (required for 215 vs 541), plain/volatile/temp zero stores, zero-local, `!`/`==` form, declaration order, prototypes, register-asm (banned), flag variants. Release; session compiled claims: 4/8, claim next function.",
   "by": "opencode-free-1",
   "created_at": 1795683534.5635138,
@@ -124736,7 +124736,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Permanent regalloc/CSE wall at 215. Cannot get closer in C. Exhausted all levers.",
   "by": "opencode-beam-free-1",
   "created_at": 1795683534.575553,
@@ -130752,7 +130752,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Confirmed permanent agbcc regalloc/CSE wall at best score 215 (119/119 insns). Structure fully correct; sole diff is true branch: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]` vs mine `ldrb r0,[r0]; adds r1,r0,#0; cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`. Volatile load needed to prevent CSE (else 541), but forces copy `adds r1,r0,#0` and reuses r1 as store zero instead of `movs r0,#0`. 41+ agent attempts exhausted: volatile load/store, do-while, temp zero, `!`/`==`, declaration order, prototypes, register-asm (banned), flag variants. Tail block byte-exact from matched sibling sub_0803677C. Not not_c, not boundary.",
   "by": "opencode-free-1",
   "created_at": 1795683534.6078904,
@@ -134104,7 +134104,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Confirmed agbcc CSE/regalloc wall at best 215 (98.1%, 119/119 insns), 41+ prior agent attempts. Best source (preserved): plain `*(u8 *)(*((u8 **)(p3C+0x28)) + 1)) = 0` store + `*((volatile u8 *)(arg0+0x80)) == 0` condition; everything byte-exact except true branch: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]` vs mine `ldrb r0,[r0]; adds r1,r0,#0; cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`. This session tried: non-volatile load + struct-field store (541), volatile load + plain store (215, cleaner than prior do-while version), s32/u32 flag locals (541/215), volatile-qualified struct field store (415), statement reorder (680), `!` form (215), `(flag & 0xFF)==0` (541). Fundamental tradeoff: non-volatile load avoids the `adds r1,r0,#0` copy but lets agbcc CSE the known-zero flag into the store (kills `movs r0,#0`, 541); volatile load forces fresh zero but adds the copy (215). No C form gives both. Tail block byte-exact from matched sibling sub_0803677C. Not hand asm, not not_c, not boundary.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.625187,
@@ -136808,7 +136808,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Cannot get closer in pure C; confirmed permanent agbcc CSE/regalloc wall at 215 (98.1%, 119/119 insns), reproduced from best attempt. Sole remaining diff is true-branch zero materialization: target has fresh `movs r0,#0; strb r0,[r1,#1]` with no copy, ours has `adds r1,r0,#0; cmp r1,#0` and reuses r1 for store because volatile load (needed to avoid CSE regression to 541) forces the copy. No C form gives both non-CSE'd fresh zero store and no copy. 54+ prior attempts, matched sibling tail confirms rest is exact. Not not_c, not boundary.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.6397357,
@@ -143056,7 +143056,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Released because its agent stopped (decompdecomp closed while it worked); its attempts are kept.",
   "by": "opencode-free-1",
   "created_at": 1795683534.6729777,
@@ -143288,7 +143288,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Confirmed permanent agbcc regalloc/CSE wall at best score 215 (98.1%, 119/119 insns). This is a known wall exhausted by 41+ prior agent attempts across multiple models. The sole remaining diff is the `adds r1,r0,#0` copy in the true branch caused by the volatile load needed to prevent CSE regression to 541. No C form gives both non-CSE'd fresh zero store and no copy. Not not_c, not boundary, not fixable in C.",
   "by": "opencode-free-1",
   "created_at": 1795683534.6741111,
@@ -145840,7 +145840,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Confirmed agbcc CSE/regalloc wall at best 215 (98.1%, 119/119 insns). 6 compiles this session: best permuter source (volatile flag load + u8 zero_store in do-while) = 215 reproduced 4x; non-volatile flag load + u32 zero32 store = 541 (CSE regression); (s8) cast on volatile load = 215; u8 flag local from volatile load = 215. Sole residual diff is the true branch: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]` vs ours `ldrb r0,[r0]; adds r1,r0,#0 (extra); cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`. Fundamental tradeoff: non-volatile flag load avoids the copy but agbcc CSEs the known-zero flag into the store (drops `movs r0,#0`, score 541); volatile load forces a fresh zero but inserts the `adds r1,r0,#0` copy. 57+ prior attempts by many agents exhausted all levers (volatile store, temp zero, !/== form, s32/u32 flag locals, struct field, declaration order, prototypes, register-asm banned). Tail block is byte-exact from matched sibling sub_0803677C. Ordinary correct C, not hand asm, not not_c, not boundary. Best source (215) preserved: v38=*(arg0+0x38), p3C=*(arg0+0x3C); or/save flag-halfword at v38+0; if(*(volatile u8*)(arg0+0x80)==0){ u8 zero_store; ptr28=*(p3C+0x28); do{zero_store=0; *(u8*)(ptr28+1)=zero_store;}while(0); *(u8*)(v38+0x2A)&=0xBF; return; } sub_080142C0(...); sub_08014328(...)==0 branch with D_0866DD28/idx-inc/sub_080C31E0; COORD block from sub_0803677C using pt=D_02021E90, pb=D_02025FF0+0x18A8, pt+0x1278/+0x127C, +0x8000/+0xFFFF8000 & 0xFFFF0000.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.687694,
@@ -148320,7 +148320,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Proven agbcc CSE/regalloc wall, best score 215 (98.1%), cannot get closer in C. Residual diff is only the true-branch zero materialization: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]` vs best `ldrb r0,[r0]; adds r1,r0,#0; cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]` (extra adds copy; reuses copied zero instead of fresh movs). All C forms tried (this session + 64 prior attempts) give 215 (volatile flag load forces the copy) or 541 (non-volatile load lets agbcc CSE the flag's zero into the store, dropping movs and shifting the literal pool / breaking symbol linking): volatile load+store, do-while zero_store, separate u8 zero=0 local, !/== form, declaration order, prototypes, register-asm (banned), flag variants O1/O2/O3/Os. Structure/calls/tail block (D_0866DD28 idx-inc, COORD block pt=D_02021E90 pb=D_02025FF0+0x18A8) byte-exact from matched sibling sub_0803677C. This is an internal agbcc register-role decision, not fixable from C. Not hand-written asm, not not_c, not boundary. Best source = 215 baseline preserved by system.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
   "created_at": 1795683534.7006574,
@@ -153864,7 +153864,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Cannot get closer in pure C \u2014 irreducibly an agbcc CSE/regalloc wall, confirmed again this session at 215 (98.1%, 119/119 insns, 4 diff rows). True branch: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]`; any C form either uses a volatile load (needed to avoid CSE-to-541) which forces the `adds r1,r0,#0` copy and reuses r1 as the stored zero (215), or a plain load which drops the fresh `movs r0,#0` (541). 68+ attempts by many agents with every lever (volatile/plain loads & stores, zero locals, !/== forms, declaration order, prototypes, flag variants) all floor at 215. Not hand asm, not not_c, not boundary. Best source preserved; hand to a fresh function.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.7307103,
@@ -157264,7 +157264,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Releasing anyway: cannot get closer in plain C. Best 215 (119/119 insns, 4 rows) re-confirmed, and this session's plain-inline-load experiment reproduced the other side of the tradeoff (541, flag compared in r1 and reused for the store). The two sides are mutually exclusive in every C spelling tried by 69+ attempts: volatile load = fresh `movs r0,#0` but a forced `adds r1,r0,#0` copy; plain load = direct `cmp r0,#0` but cse reuses the known-zero flag for the store. The suggested SUBREG/HImode-compare idea would be the only remaining route (defeat record_jump_equiv without the copy) and I could not construct it with a QImode load. Register pinning banned. Not hand-written asm, not not_c, not a boundary case; the sibling sub_0803677C's matched tail confirms everything else is exact.",
   "by": "opencode-deepseek-v4.1-flash-1",
   "created_at": 1795683534.7493863,
@@ -158760,7 +158760,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Cannot get closer in pure C (confirmed 215, 119/119 insns, 70+ attempts). True-branch tradeoff: volatile load prevents CSE-to-541 but forces `adds r1,r0,#0` copy and reuses r1 as zero store; plain load removes copy but CSEs known-zero flag into store dropping `movs r0,#0`. No pure-C lever; register asm pinning banned. Tail byte-exact per matched sibling sub_0803677C. Not hand asm, not_c, boundary.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.7570817,
@@ -161720,7 +161720,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Confirmed 215 (98.1%, 119/119) this session. Sole diff is true-branch zero materialization: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]`; C gives extra `adds r1,r0,#0` and reuses r1 as stored zero. Volatile load avoids CSE-to-541 but forces copy; plain load drops copy but CSEs known-zero into store (541). 70+ attempts, all pure-C levers exhausted; register pinning banned. Matched sibling tail confirms rest exact. Not not_c, not boundary. Cannot get closer in pure C.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.772542,
@@ -166304,7 +166304,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Re-releasing: this cannot get closer in pure C. The residual 4-row diff is an irreducible agbcc CSE/regalloc wall confirmed by 72+ prior attempts and 5 compiles this session. The true branch needs BOTH a direct `cmp r0,#0` (no copy) and a fresh `movs r0,#0` for the store; every C form yields only one or the other: volatile flag load \u2192 fresh zero but forced `adds r1,r0,#0` copy (215); plain flag load \u2192 no copy but flag CSE'd into store, dropping `movs` (541, 117 insns, cascading literal-pool/call-offset breakage). This session additionally ruled out: u16 flag local (215, copy persists \u2192 copy is from the volatile load itself), volatile store (541), and SImode u32\u2192u8 subreg zero (541). Only banned register pinning could force the register roles. The matched sibling sub_0803677C confirms the rest of the function is byte-exact. Ordinary correct C, not hand asm, not not_c, no boundary issue. Best 215 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.7966137,
@@ -169440,7 +169440,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "6 compiles this claim; best remains inherited 215 (98.1%, 119/119 insns, 4 diff rows) \u2014 permanent agbcc CSE/regalloc wall. Sole residual is the true-branch zero materialization: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]`, ours `ldrb r0,[r0]; adds r1,r0,#0 (extra); cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`. Tradeoff confirmed: volatile flag load avoids CSE-to-541 but forces the `adds r1,r0,#0` copy; plain load removes copy but CSEs the known-zero flag into the store (541). Tried this session: literal-0 store, `!` form, `<=0` form, if/else (no early return), u8 flag local, s32 flag local, `register u8` flag \u2014 all 215. Matched sibling sub_0803677C confirms the rest of the function (D_0866DD28 block + COORD block) is byte-exact. Ordinary correct C, not asm/not_c/boundary. Best-215 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.81382,
@@ -171288,7 +171288,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "6 compiles this session; best remains inherited 215 (98.1%, 119/119 insns exact, 4-row residual), an agbcc CSE/regalloc wall. Sole residual is the true-branch zero materialization: target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]`; best (volatile flag load + zero_store do-while) gives `ldrb r0,[r0]; adds r1,r0,#0 (extra copy); cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`. Tried this session: plain non-volatile load + literal-0 store (541 \u2014 flag CSE'd into store, drops movs and 2 insns, cascading pool/call offsets); `& 0xFF` mask on volatile load (215); u16 flag local from volatile load (215); ptr28 loaded before the flag test (1356 \u2014 flag test becomes copy-free and flag stays in r0 but `movs r0,#0` still missing, and v38/p3C swap r5/r6 cascades); switch/case 0 instead of if (215); baseline reconfirm (215). 84 prior attempts across many agents exhausted volatile/plain loads, zero locals, !/==/<= forms, declaration order, register pinning banned. Matched sibling sub_0803677C confirms everything else byte-exact. Ordinary correct C, not hand asm, not not_c, not boundary. Best-215 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.8236394,
@@ -173696,7 +173696,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Full 6-compile budget used; best remains inherited 215 (98.1%, 119/119 insns exact, 5-row residual) after ~97 prior attempts \u2014 permanent agbcc CSE/regalloc wall. Sole residual: flag==0 branch target `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]` needs a direct compare AND a fresh zero; best (volatile flag load + do-while zero_store) gives `ldrb r0,[r0]; adds r1,r0,#0; cmp r1,#0; bne; ldr r0,[r5,#0x28]; strb r1,[r0,#1]`. This session: explicit goto + plain load -> 541 (CSE side, 117 insns); plain baseline reconfirm 215; switch/case 0 with volatile -> 215 (copy persists); `u32 flag` local from volatile load -> 215; `u16 zero_store16` cast to u8 -> 215; ptr28 hoisted before flag test -> 996 (swaps v38/p3C reg allocation, cascades); literal-0 store with volatile flag -> 215; baseline reconfirm -> 215. Volatile avoids CSE-to-541 but forces the `adds r1,r0,#0` copy; plain load removes the copy but CSEs the known-zero flag into the store. Mutually exclusive in all C spellings; only banned register-asm pinning could force it. Matched sibling sub_0803677C confirms D_0866DD28 block and coordinate block byte-exact. Ordinary correct pure C, not hand asm, not_c, no boundary. Best-215 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.8359184,
@@ -176984,7 +176984,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "Cannot get closer in pure C (confirmed 215, 98.1%, 119/119 insns, 4 diff rows). Irreducible agbcc CSE/regalloc wall: volatile flag load avoids CSE-to-541 but forces extra `adds r1,r0,#0` copy and reuses r1 as stored zero; plain load removes copy but CSEs known-zero into store dropping `movs r0,#0`. All other code byte-exact per matched sibling sub_0803677C. 70+ attempts exhausted; register-asm pinning banned. Not hand asm, not not_c, no boundary.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.8530838,
@@ -184024,7 +184024,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080336B4",
+  "function": "updateEntitySpritePose",
   "text": "MATCHED (122 insns, score 0) after 100+ prior attempts floored at 215. The fix for the true-branch zero-materialization CSE wall: keep the flag test PLAIN (`if (*((u8 *)(arg0 + 0x80)) == 0)`) and, inside the true branch, declare a two-field aggregate zero `struct Z { u32 w; u8 b; } z = {0, 0};` then store `*((u8 *)(ptr28 + 1)) = z.b;`. This gives the ROM's direct `ldrb r0,[r0]; cmp r0,#0; bne; ldr r1,[r5,#0x28]; movs r0,#0; strb r0,[r1,#1]` \u2014 no `adds r1,r0,#0` copy and a fresh zero. Volatile flag loads avoid CSE but force the copy; plain loads with a literal 0 CSE the known-zero flag into the store (541). The aggregate keeps the zero distinct. Everything else is the inherited source.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.8904548,
@@ -392081,5 +392081,95 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:804199d073fdde43380f4395fd1568b3bfdb0e41fdbacb048d02985bde3bf4fd"
+ },
+ {
+  "function": "sub_0803B2F8",
+  "text": "Score 21527 (44.0%, 385/314 insns). Candidate has widespread wrong symbol/call names causing literal-pool and call-target mismatches (allocSpriteObject/allocWorkSlot/findKindIndex/initSpriteGraphics/allocEffectPart/setAnimationFrame/signOf/sub_0803BB10/registerScriptObject/_call_via_r1/_r2, gSpriteKindTable/D_080CF2A0/D_080CBDD0/gMainWorkspace/gCameraState offsets). Also known relocation-folding wall around gSpriteKindTable + 0x63*0x14 (target keeps base in sb) per prior handoffs. Needs full symbol audit from target asm before structural work.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796095784.229572,
+  "score_before": 21527,
+  "score_after": 21527,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:a2b9c5fd7cb2a11071bfcc35ed7802f820268588668fd518196efa90f38bc1da"
+ },
+ {
+  "function": "sub_0806B5B0",
+  "text": "Score 10 (99.8%, 91/91 insns). Only rows 29-30 differ: target `ldr r1,[pc,#0x70]; adds r0,r0,r1` vs candidate `ldr r3,[pc,#0x70]; adds r0,r0,r3` in else branch (gCameraState+0x146C literal). 24 local repairs + 10 patches exhausted by prior agents; known agbcc register-coloring wall.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796095859.7876785,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:14071df106f114571d20b69ce9a006bf51b68c386a6d005613b5535196e1ace1"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Rev 3c01f04ff (score 183830, base -mthumb-interwork -O2 -fno-strength-reduce). Local repairs (try_local_repairs) gave no improvement (variants equal/worse). search_flags showed no better flag set. No similar matched functions found. C is a stub: cases 0-3 implemented; many switch cases (4-10,48-57,69,73 etc.) return/are placeholders; table has jumps to common tail 0x80740F8 for many indices. Claim objective (sub_08073DFA call at 0x8073DFA inside fn) already checked: extern decl matches call shape; Thumb addr-cast test regressed, reverted. Next real progress requires decoding missing handler bodies from ROM (switch targets) into C (high effort). 91/300 focused tries used.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796095920.1758015,
+  "score_before": 183830,
+  "score_after": 183830,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_0807699C",
+  "text": "Score 50 (99.7%, 185/185 insns). 10 register-allocation diffs remain (muls/adds/load/register moves, e.g. row 19 muls r1,r0,r1 vs muls r0,r1,r0; r8/r2 vs r1; tbl/pointer lifetimes). Prior handoffs report 51+ attempts and deterministic agbcc -O2 allocator tie. Fresh compile confirmed same 50/185/185.\nFresh compile confirmed baseline.\nNo change; same 10-register mismatch.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796095943.4390628,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:83bed43b3549abb781e4618d716cc06028f5a024d270ed3d33fe0cd3744f5f84"
+ },
+ {
+  "function": "sub_080A6AB0",
+  "text": "Rechecked baseline 3860/66.4% (rev 55ab81818e57407a6217, 115 target vs 107 cand insns, 67 differing rows). Dominant wall: target saves sb+r8 (`push {r4-r7,lr}; mov r7,sb; mov r6,r8; push {r6,r7}; mov r8,r0`) and keeps gTrigFuncTable in sb; candidate lacks sb save and shifts regs throughout (4 opcode/22 reg/8 branch-target/7 operand/9 reordered/6 inserted/11 deleted). Cleaned rewrite removing repair artifacts regressed 3860->5410. Harness rejects inline asm register pinning. Prior handoffs: 12 local repairs + 5 patches exhausted; consistent with terminal agbcc regalloc wall.\nClean rewrite without __repair_* artifacts; baseline recheck of saved candidate\nClean rewrite regressed 3860->5410; restored saved best 3860 with identical diff profile",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796096175.6911817,
+  "score_before": 3860,
+  "score_after": 3860,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:cea3c6647b1f81bf4e8fdfcc26e7a952801a7e9740f90c69dfc25f03efe2f663"
+ },
+ {
+  "function": "sub_080565B8",
+  "text": "Baseline 3782/85.7% (rev 662fa842b69f9b739483, 265/265 insns, 84 differing rows). Better than prior handoffs (5480). Main residuals: stack `sub sp,#8` vs target `#4` (1 extra slot), regalloc swap entityRef/gfxTable between r8/sb (target entityRef->r8, gfxTable(D_080CFBF8)->sb, animData->sl; candidate entityRef->sb, gfxTable->r8), plus scattered reg/operand/branch-target diffs and linker symbol-name diags (likely same-address symbol naming). Removing `volatile` from frame in sub_08056B30 call regressed 3782->4560; reverted. Handoffs indicate 25 local repairs + 24 patches exhausted historically; remaining looks like agbcc regalloc/stack-slot wall.\nRemoved volatile from frame temp in sub_08056B30 call; baseline recheck\nScore regressed 3782->4560 with wider reg/call diffs; revert restored 3782",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796096311.7842522,
+  "score_before": 3782,
+  "score_after": 3782,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:0d7467935e1ceb9ac9195bf1b8abb4b166939b487effdd68a5c28ece0f181d4e"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Tried bounded correction for claim objective (changed call/arg producer): sub_08073DFA is NOT an external function; resolve_addresses shows 0x08073DFA is inside sub_08072ED4 (offset 3878). Declaring as extern void(void*) and passing arg regressed 183830->184510; reverted to saved best 3c01f04f. The internal block at 0x8073dfa starts mov r0,r8; ldr r1,[r0,#0x24]; bl _call_via_r1; b ... and is called via bl from stepDelayTimer==0 path, so it must return and shares parent register state. Needs inlining/decompiling that internal subroutine, not an extern call. Also many switch cases (4-9,48-57,69,73 per jump table at 0x08072FA8) have real handlers but are stubs in C; main blocker remains missing control flow.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796096466.1011825,
+  "score_before": 183830,
+  "score_after": 183830,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_0809552C",
+  "text": "Rechecked baseline 80/99.3% (130/130 insns, 5 differing rows), rev 02fb84c4eb5841b9d0a4. Diffs: (1) row11 `beq #0x9a` target vs `#0xb8` candidate when motion==0; target should share tilemap-success cleanup tail `sub_080C31E0(entity, *(s32*)(entity+0x24)); return`, candidate falls through to flagset. (2-5) flagset reg/order: target `movs r2,#0; orrs r0,r1; ... strb r2,[r0,#0x19]` vs candidate `orrs r0,r1; movs r1,#0; strb r1,...`. Tried 3 structural fixes on rev 02fb84c4: else{cleanup24;return} (1470), goto cleanup24/flagset restructure (1600), post-block `if(motion==0){cleanup24;return}` guard (1470) - all regressed badly due to layout/regalloc changes. Need control-flow shape that routes motion==0 to cleanup24 without disturbing flagset allocation.\nAdded else cleanup24 return; goto-based restructure; post-block motion==0 cleanup guard\nAll regressed (1470/1600/1470) with widespread reg/branch/pool shifts; baseline restored to 80",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796096513.808115,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:a67a64556e83c81975b3b50f4fbb1ac94f99a5e8f0dcf78bec8290ca67d7e7b1"
+ },
+ {
+  "function": "sub_080A3044",
+  "text": "Rechecked baseline 5242/84.8% (346 target vs 345 cand, 107 differing rows), rev 02f849446a5de6d5ede8. Dominant wall matches prior handoffs: target `sub sp,#4` with arg0=r6/p=r7 allocation; candidate `sub sp,#8` with arg0=r7/p=r6, cascading through ~38 reg/22 branch-target/15 operand/10 reordered/11 inserted/7 deleted diffs. Linker symbol-name diagnostics present but core issue is allocator/stack trade. Multiple prior agents report 48+ lifetime attempts; no local improvement found.\nBaseline recheck only this session; prior agents tried extensive lifetime/decl-order/patch experiments\nNo change; 5242 with same sp/reg allocation trade",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796096567.8138344,
+  "score_before": 5242,
+  "score_after": 5242,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:799e67fb380319f245e3a66ef05a050faa1bc589272001d2dcf795be60be03e6"
+ },
+ {
+  "function": "sub_080C1274",
+  "text": "Rechecked baseline 235/88.2% (20/20 insns, 9 differing rows). Residual is register allocation/reorder: target keeps arg1 in r1/magic in r3/loads 0x1C into r4 after strh; candidate uses r3/r1/r4 differently with reordered load and bne byte diff. Handoffs report 35 local repairs + 25 patches exhausted, terminal agbcc allocator tie. No further edits attempted this session.\nBaseline recheck only\nNo change; 235 with same regalloc/reorder diff",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796096663.2516599,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
  }
 ]

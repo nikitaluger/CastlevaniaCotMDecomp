@@ -23,7 +23,7 @@ typedef struct
 
 /* Runs one tick of a scripted entity: flags the actor when its state changes,
  * performs a one-time step action, then dispatches the current script step. */
-void sub_08051B0C(ScriptObj *self)
+void tickScriptedEntityStep(ScriptObj *self)
 {
   void *sprite = (void *) self->sprite;
   ScriptObj *actor = (ScriptObj *) self->actor;
