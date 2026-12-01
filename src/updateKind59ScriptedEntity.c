@@ -10,7 +10,7 @@ struct F0 { u16 f0; };
 /* Runs a weapon entity's hit/state update: reports contact with the target
  * object, then advances either the hit-reaction slot dispatch or the normal
  * state-machine dispatch and mirrors the owner's camera-corrected position. */
-void sub_080A4134(void *arg0) {
+void updateKind59ScriptedEntity(void *arg0) {
     u8 *parent = *(u8 **)((u8 *)arg0 + 0x38);
     u8 *obj = *(u8 **)((u8 *)arg0 + 0x3C);
     u8 *self = (u8 *)arg0;

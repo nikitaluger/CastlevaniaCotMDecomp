@@ -1,4 +1,4 @@
-extern void sub_080983E8(void *);
+extern void restoreSpriteAttrNibbleOffset(void *);
 extern void sub_080A820C(void *, void *, void *, void *, void *);
 extern s32 sub_080C31E0(s32, s32);
 extern u8 gCameraState[];
@@ -7,7 +7,7 @@ extern u8 gMainWorkspace[];
 /* Initializes a weapon entity's state: updates the owner's animation flags,
  * dispatches its slot callback, runs the sub-object setup, then copies the
  * camera-corrected world position back through the coordinate table. */
-void sub_080A5E98(u8 *entity) {
+void updateScriptedWeaponEntity(u8 *entity) {
     u8 *parent;
     u8 *obj;
     u8 *slot;
@@ -42,7 +42,7 @@ void sub_080A5E98(u8 *entity) {
 
     *(u16 *)(entity + 0x22) = *(u16 *)(entity + 0x22) - 1;
     sub_080A820C(entity, parent, objSub, obj, objState);
-    sub_080983E8(parent);
+    restoreSpriteAttrNibbleOffset(parent);
 
     coordTable = gCameraState;
     stateOffset = 0x18A8;

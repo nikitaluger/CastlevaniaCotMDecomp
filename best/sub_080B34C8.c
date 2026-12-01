@@ -9,7 +9,7 @@ s32 sub_080C31E0(s32, s32);
 void sub_080C31E4(void *, void *, u32);
 void sub_080C31E8(void *, void *, s32, u32);
 void scriptSetPairedActorPose(u8 *, u8 *, u8 *);
-void sub_080983E8(void *);
+void restoreSpriteAttrNibbleOffset(void *);
 extern u32 gScriptEventCallbackTable;
 extern u32 gMainObjTimerCallbacks;
 
@@ -91,6 +91,6 @@ void sub_080B34C8(u8 *entity) {
         *(u16 *)(entity + 0x22) = *(u16 *)(entity + 0x22) - 1;
     }
     scriptSetPairedActorPose(gfxInit, work, stateField48);
-    sub_080983E8(sprite);
+    restoreSpriteAttrNibbleOffset(sprite);
     sub_08013C8C(entity, sprite);
 }

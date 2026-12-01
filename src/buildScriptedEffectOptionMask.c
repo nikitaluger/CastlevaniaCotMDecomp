@@ -4,7 +4,7 @@ extern u8 gCameraState[];
 /* Build the option mask stored at out+0x38: OR the bit values {1,2,4,8} from
  * a table into 0x30 for each of four global flag words whose 0x2000 bit is
  * clear. */
-void sub_0808D640(void *out) {
+void buildScriptedEffectOptionMask(void *out) {
     u8 optionBits[4];
     u8 result = 0x30;
     volatile u16 *flag;

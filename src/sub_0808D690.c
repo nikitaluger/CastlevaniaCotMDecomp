@@ -28,7 +28,7 @@ void sub_0808D690(u32 arg0, u32 *arg1, u32 arg2) {
     }
 }
 
-void sub_0808D640(void *arg0) ;
+void buildScriptedEffectOptionMask(void *arg0) ;
               
                  
            

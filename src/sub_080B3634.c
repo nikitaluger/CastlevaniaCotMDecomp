@@ -1,4 +1,4 @@
-extern void sub_080983E8(void *);
+extern void restoreSpriteAttrNibbleOffset(void *);
 extern s32 sub_080C31E0(s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
@@ -36,7 +36,7 @@ void sub_080B3634(u8 *entity) {
     }
 
     *(u16 *)(entity + 0x22) = *(u16 *)(entity + 0x22) - 1;
-    sub_080983E8(sprite);
+    restoreSpriteAttrNibbleOffset(sprite);
 
     layerTable = gCameraState;
     activeLayerOffset = 0x18A8;

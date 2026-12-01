@@ -9659,7 +9659,7 @@
 <g><title>sub_0808D330: {&#x27;aside&#x27;: 1}</title>
 <rect x="150.000" y="560" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_0808D364: {&#x27;matched&#x27;: 1}</title>
+<g><title>initScriptedEffectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateScriptedEffectState: {&#x27;matched&#x27;: 1}</title>
@@ -9671,7 +9671,7 @@
 <g><title>sub_0808D5F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0808D640: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildScriptedEffectOptionMask: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0808D690: {&#x27;matched&#x27;: 1}</title>
@@ -10541,7 +10541,7 @@
 <g><title>sub_08098338: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080983E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>restoreSpriteAttrNibbleOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08098400: {&#x27;aside&#x27;: 1}</title>
@@ -11579,7 +11579,7 @@
 <g><title>spawnKind59ScriptEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="640" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080A4134: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateKind59ScriptedEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="640" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080A4224: {&#x27;matched&#x27;: 1}</title>
@@ -11744,7 +11744,7 @@
 <g><title>sub_080A5D38: {&#x27;aside&#x27;: 1}</title>
 <rect x="700.000" y="640" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>sub_080A5E98: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedWeaponEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="640" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080A5F88: {&#x27;matched&#x27;: 1}</title>

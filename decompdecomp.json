@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796102629.6651864,
- "revision": 77594,
+ "saved_at": 1796104414.7948866,
+ "revision": 77646,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2276,17 +2276,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "118560:134336288": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "advanceScriptedEntityMotionB",
-   "vram": 134336288
   }
  },
  "instructions": "",
@@ -2982,8 +2971,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -13199,7 +13187,7 @@
   "spawnHitboxAttackBySlot": {
    "vram": 134579012,
    "matched_by": "opencode-iceman-contributor-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08058434": {
    "vram": 134579252,
@@ -18201,10 +18189,10 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_0808D364": {
+  "initScriptedEffectState": {
    "vram": 134796132,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "updateScriptedEffectState": {
    "vram": 134796372,
@@ -18221,7 +18209,7 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_0808D640": {
+  "buildScriptedEffectOptionMask": {
    "vram": 134796864,
    "matched_by": "autopilot",
    "readable": false
@@ -19596,7 +19584,7 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "sub_080983E8": {
+  "restoreSpriteAttrNibbleOffset": {
    "vram": 134841320,
    "matched_by": "autopilot",
    "readable": false
@@ -21256,10 +21244,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "sub_080A4134": {
+  "updateKind59ScriptedEntity": {
    "vram": 134889780,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_080A4224": {
    "vram": 134890020,
@@ -21521,7 +21509,7 @@
    "best_score": 10,
    "best_by": "opencode-hy4-flash-free-11"
   },
-  "sub_080A5E98": {
+  "updateScriptedWeaponEntity": {
    "vram": 134897304,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -44788,7 +44776,7 @@
    "status": "asm"
   },
   {
-   "name": "sub_0808D364",
+   "name": "initScriptedEffectState",
    "vram": 134796132,
    "size": 240,
    "status": "open"
@@ -44812,7 +44800,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0808D640",
+   "name": "buildScriptedEffectOptionMask",
    "vram": 134796864,
    "size": 80,
    "status": "open"
@@ -46552,7 +46540,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080983E8",
+   "name": "restoreSpriteAttrNibbleOffset",
    "vram": 134841320,
    "size": 24,
    "status": "open"
@@ -48628,7 +48616,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080A4134",
+   "name": "updateKind59ScriptedEntity",
    "vram": 134889780,
    "size": 240,
    "status": "open"
@@ -48958,7 +48946,7 @@
    "status": "asm"
   },
   {
-   "name": "sub_080A5E98",
+   "name": "updateScriptedWeaponEntity",
    "vram": 134897304,
    "size": 240,
    "status": "open"
@@ -58080,9 +58068,21 @@
    "kind": "func"
   },
   {
+   "name": "initScriptedEffectState",
+   "address": 134796132,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "updateScriptedEffectState",
    "address": 134796372,
    "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "buildScriptedEffectOptionMask",
+   "address": 134796864,
+   "size": 80,
    "kind": "func"
   },
   {
@@ -58374,6 +58374,12 @@
    "kind": "func"
   },
   {
+   "name": "restoreSpriteAttrNibbleOffset",
+   "address": 134841320,
+   "size": 24,
+   "kind": "func"
+  },
+  {
    "name": "startScriptOnce",
    "address": 134841956,
    "size": 30,
@@ -58656,6 +58662,12 @@
    "kind": "func"
   },
   {
+   "name": "updateKind59ScriptedEntity",
+   "address": 134889780,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "spawnKind59ScriptEffectAlt",
    "address": 134890604,
    "size": 396,
@@ -58689,6 +58701,12 @@
    "name": "spawnHitSpark",
    "address": 134895216,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedWeaponEntity",
+   "address": 134897304,
+   "size": 240,
    "kind": "func"
   },
   {
@@ -61110,6 +61128,12 @@
    "kind": "data"
   },
   {
+   "name": "gScriptedWeaponStepHandlers",
+   "address": 140967820,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gSceneEntityScriptHandlers",
    "address": 140968556,
    "size": 0,
@@ -61172,7 +61196,7 @@
   },
   {
    "address": 33693328,
-   "type": "u8[]",
+   "type": "struct EffectAngleTable",
    "source": "match"
   },
   {
@@ -62617,7 +62641,7 @@
   },
   {
    "address": 140975024,
-   "type": "u32",
+   "type": "s32",
    "source": "match"
   },
   {
