@@ -10,7 +10,7 @@ void sub_080C31E4(void *, void *, u32);
 void sub_080C31E8(void *, void *, s32, u32);
 void scriptSetPairedActorPose(u8 *, u8 *, u8 *);
 void sub_080983E8(void *);
-extern u32 gScriptEventCallbacks;
+extern u32 gScriptEventCallbackTable;
 extern u32 gMainObjTimerCallbacks;
 
 void sub_080B34C8(u8 *entity) {
@@ -41,7 +41,7 @@ void sub_080B34C8(u8 *entity) {
             u8 *stepData = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
             *(u8 *)(stepData + 0x1b) = 0;
         }
-        eventCallback = (u32 *)&gScriptEventCallbacks;
+        eventCallback = (u32 *)&gScriptEventCallbackTable;
         sub_080C31E8(entity + 0x18, entity + 0x22, 6, *eventCallback);
     }
     uploadPendingSpriteGraphic(entity, *(void **)((u8 *)work + 0x28));

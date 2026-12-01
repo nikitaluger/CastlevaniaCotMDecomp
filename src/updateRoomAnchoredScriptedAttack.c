@@ -10,7 +10,7 @@ extern s32 _call_via_r3(void *, void *, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gScriptedAttackCmdTable[];
-extern s32 gScriptEventCallbacks;
+extern s32 gScriptEventCallbackTable;
 
 void updateRoomAnchoredScriptedAttack(u8 *object) {
     u8 *attacker;
@@ -39,7 +39,7 @@ void updateRoomAnchoredScriptedAttack(u8 *object) {
             *(u8 *)(*(u8 **)(attack + 0x0C) + 1) = 0;
             playSound(0x6E);
             *(u8 *)(object + *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) * ATTACK_STEP_STRIDE + ATTACK_STEP_FLAG_B_OFF) = 0;
-            eventCallbackSlot = &gScriptEventCallbacks;
+            eventCallbackSlot = &gScriptEventCallbackTable;
             _call_via_r3(stepStream, object + SCRIPT_STEP_INDEX_OFFSET, 1, *eventCallbackSlot);
         }
     }

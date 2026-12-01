@@ -20,7 +20,7 @@ extern void resetActionResultState(void *, void *, void *, void *); /* reset sta
 extern void sub_0806BA20(void *, void *, void *);
 extern void sub_080694D8(void *, void *, void *);
 extern void sub_0806926C(void *);
-extern void sub_080693E0(void *, void *, void *, void *);
+extern void advanceEffectSpawnPhase(void *, void *, void *, void *);
 extern void D_0806AB04(void *, void *, void *, void *); /* update state position */
 extern void sub_0806A884(void *, void *);    /* clamp/adjust sprite position */
 extern void startEffectTimer(void *, s32, void *); /* initialise a control struct */
@@ -63,7 +63,7 @@ block8:
     { void *callback = &gScriptStepCallbacks; sub_080C31E8((u8 *)obj + 0x18, (u8 *)obj + 0x22, 0x2C, *(void **)callback); }
     goto merged;
 block9:
-    sub_080693E0(obj, (void *)sprite, stateHeader, state);
+    advanceEffectSpawnPhase(obj, (void *)sprite, stateHeader, state);
 merged:
     D_0806AB04(obj, (void *)sprite, stateHeader, state);
     {

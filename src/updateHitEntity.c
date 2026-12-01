@@ -8,7 +8,7 @@ extern s32 moveEntityWithCollision(void *, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 D_0866E9AC[];
-extern s32 gScriptEventCallbacks;
+extern s32 gScriptEventCallbackTable;
 
 struct TargetState { u8 a; u8 flag; };
 struct ObjFlags2 { u8 flag; };
@@ -65,7 +65,7 @@ struct AnimFlag { u16 flag; };
         tmp = tmp >> 24;
         if (tmp > 1) {
             *(u8 *)(p1 + 0x1B) = 0;
-            stateFn = &gScriptEventCallbacks;
+            stateFn = &gScriptEventCallbackTable;
             sub_080C31E8(slots, self + 0x22, 1, *stateFn);
         }
     }

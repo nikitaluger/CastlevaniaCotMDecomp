@@ -13,7 +13,7 @@ struct ControlledEntity {
     s16 stepIndex; u32 callback; u8 _28[0x10]; u8 *sprite; u8 *motion;
     u8 _40[0xAC - 0x40]; struct EntityControl *control;
 };
-extern u32 gScriptEventCallbacks;
+extern u32 gScriptEventCallbackTable;
 void stepAnimationTrack(void *, void *);
 void moveObjectHorizontally(void *, s32, s32);
 s32 detectActorHit(void *, void *, void *);
@@ -69,7 +69,7 @@ void updateControlledEntity(struct ControlledEntity *entity)
       }
     }
     *((u8 *) ((((u8 *) entity) + 0x1B) + (2 * entity->stepIndex))) = 0;
-    ((void (*)(void *, void *, s32)) gScriptEventCallbacks)(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, CONTROLLED_HIT_STEP);
+    ((void (*)(void *, void *, s32)) gScriptEventCallbackTable)(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, CONTROLLED_HIT_STEP);
   }
   if (updateObjectDisplayState(sprite, motion) == 0)
   {

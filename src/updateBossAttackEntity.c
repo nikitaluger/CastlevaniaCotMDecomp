@@ -2,7 +2,7 @@
  * resolves contact hits and their script events, advances the current script
  * step and animation counters, then copies the saved coordinates back to the
  * boss sprite and its linked children. */
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 extern void _call_via_r3(void *, void *, s32, void *);
 void applySpritePaletteVariant(void *, void *);
 s32 checkActorViewBounds(void *, void *);
@@ -81,7 +81,7 @@ void updateBossAttackEntity(void *self) {
         animState = (u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self);
         if (animState[0x1A] == 0) {
             animState[0x1B] = 0;
-            { void **fnaddr = &gScriptEventCallbacks;
+            { void **fnaddr = &gScriptEventCallbackTable;
               _call_via_r3((u8 *)self + 0x18, (u8 *)self + 0x22, 6, *fnaddr); }
         }
     }
@@ -92,7 +92,7 @@ void updateBossAttackEntity(void *self) {
         sub_08051CE8(self);
         animState2 = (u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self);
         animState2[0x1B] = 0;
-        { void **fnaddr = &gScriptEventCallbacks;
+        { void **fnaddr = &gScriptEventCallbackTable;
           _call_via_r3((u8 *)self + 0x18, (u8 *)self + 0x22, 7, *fnaddr); }
     }
     sub_08051D18(parent, hitbox);

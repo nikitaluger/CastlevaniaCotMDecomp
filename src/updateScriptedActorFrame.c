@@ -11,7 +11,7 @@ extern void _call_via_r3(void *, void *, s32, u32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u32 gActorActionHandlers[];
-extern u32 gScriptEventCallbacks[];
+extern u32 gScriptEventCallbackTable[];
 struct SpriteFlags { u8 flags; };
 struct AnimState { u16 flags; };
 void updateScriptedActorFrame(u8 *entity)
@@ -59,7 +59,7 @@ void updateScriptedActorFrame(u8 *entity)
     {
       *((u8 *) (stepEntry + 0x1B)) = 0;
       {
-        u32 *callbackTable = (u32 *) gScriptEventCallbacks;
+        u32 *callbackTable = (u32 *) gScriptEventCallbackTable;
         _call_via_r3(entity + 0x18, entity + 0x22, 3, *callbackTable);
       }
     }

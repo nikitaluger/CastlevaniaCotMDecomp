@@ -11,7 +11,7 @@ void uploadPendingSpriteGraphic(void *, void *);
 s32 _call_via_r1(s32, s32);
 void _call_via_r3(void *, void *, u32, u32);
 
-extern u32 gScriptEventCallbacks;
+extern u32 gScriptEventCallbackTable;
 
 /* One tick of a script-driven timer effect: drop out when the camera loses the
  * sprite, apply contact hits and their two scripted actions, then run the
@@ -40,7 +40,7 @@ void updateTimerDrivenEffectObject(void *obj) {
         if (!(*(u16 *)work & 0x0D)) {
             if (*(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x1A) != 2) {
                 *(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x1B) = 0;
-                eventCallbacks1 = &gScriptEventCallbacks;
+                eventCallbacks1 = &gScriptEventCallbackTable;
                 _call_via_r3((u8 *)obj + 0x18, (u8 *)obj + 0x22, 2, *eventCallbacks1);
             }
         }
@@ -50,7 +50,7 @@ void updateTimerDrivenEffectObject(void *obj) {
         if (*(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x1A) != 3) {
             updateActorWorldPosition(obj);
             *(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x1B) = 0;
-            eventCallbacks2 = &gScriptEventCallbacks;
+            eventCallbacks2 = &gScriptEventCallbackTable;
             _call_via_r3((u8 *)obj + 0x18, (u8 *)obj + 0x22, 3, *eventCallbacks2);
         }
     }

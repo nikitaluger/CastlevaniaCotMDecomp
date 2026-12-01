@@ -11,7 +11,7 @@ extern void setAttackHitboxFromAction(s32, void *);
 extern void syncSpriteToWorldPosition(void *, s32);
 extern void _call_via_r1(void *, void *);
 extern void _call_via_r3(void *, void *, s32, void *);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 extern u8 gCameraState[];
 extern struct { u8 _0[0x18A8]; u8 f18A8; } gMainWorkspace;
 
@@ -42,7 +42,7 @@ void updateScriptedCombatObject(u8 *self) {
             {
                 u8 *stepPtr = (u8 *)((u32)(*(s16 *)(self + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)self);
                 *(u8 *)(stepPtr + 0x1B) = 0;
-                { void **eventTable = &gScriptEventCallbacks;
+                { void **eventTable = &gScriptEventCallbackTable;
                   _call_via_r3(self + SCRIPT_STEP_BASE_OFFSET, self + SCRIPT_STEP_INDEX_OFFSET, COMBAT_SCRIPT_SOUND_EVENT, *eventTable); }
             }
         }

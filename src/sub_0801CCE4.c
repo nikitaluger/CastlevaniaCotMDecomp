@@ -3,7 +3,7 @@ extern void sub_080C31E4(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gTrigFuncTable;
 extern u32 gMainObjTimerCallbacks;
-extern u32 gScriptEventCallbacks;
+extern u32 gScriptEventCallbackTable;
 struct S_02025FF0_CC { u8 _0[0x18A8]; u8 f18A8; };
 extern struct S_02025FF0_CC gMainWorkspace;
 struct S_02021E90_CC { u8 _0[0x1278]; u32 f1278; u32 f127C; };
@@ -49,6 +49,6 @@ void sub_0801CCE4(u8 *obj)
         sub_080C31E4(scriptPtr, stepIndexPtr, (s32)*handlerTablePtr);
         stepFlagPtr = (u8 *)(*(s16 *)(obj + 0x22) * 2 + (u32)obj);
         stepFlagPtr[0x1B] = (u8)zero;
-        sub_080C31E8(scriptPtr, stepIndexPtr, 0, (s32)gScriptEventCallbacks);
+        sub_080C31E8(scriptPtr, stepIndexPtr, 0, (s32)gScriptEventCallbackTable);
     }
 }

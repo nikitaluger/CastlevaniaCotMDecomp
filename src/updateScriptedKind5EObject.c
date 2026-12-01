@@ -6,7 +6,7 @@ void _call_via_r1(void *, s32);
 void _call_via_r3(void *, void *, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern u32 gScriptEventCallbacks;
+extern u32 gScriptEventCallbackTable;
 extern u32 gScriptedKind5EStepTable;
 
 /* Per-frame update for a scripted kind-0x5E object: mark the linked collision
@@ -43,7 +43,7 @@ void updateScriptedKind5EObject(void *self) {
         if (*((u8 *)self + *(s16 *)((u8 *)self + 0x22) * 2 + 0x1A) != 1) {
             u32 *eventCallback;
             *((u8 *)self + *(s16 *)((u8 *)self + 0x22) * 2 + 0x1B) = 0;
-            eventCallback = &gScriptEventCallbacks;
+            eventCallback = &gScriptEventCallbackTable;
             _call_via_r3((u8 *)self + 0x18, (u8 *)self + 0x22, 1, *eventCallback);
         }
     }

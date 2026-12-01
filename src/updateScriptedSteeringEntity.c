@@ -8,7 +8,7 @@ extern s32 updateObjectDisplayState(s32, void *);
 extern void syncSpriteToWorldPosition(void *, s32);
 extern void _call_via_r1(void *, void *);
 extern void _call_via_r3(void *, void *, s32, void *);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 
 /* Main update for a scripted steering entity: refresh its sprite/owner state,
  * run the one-time contact/spawn step when flagged, dispatch the current
@@ -26,7 +26,7 @@ void updateScriptedSteeringEntity(u8 *entity) {
         u8 *stepPtr = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
         u8 zeroByte = 0;
         *(u8 *)(stepPtr + 0x1B) = zeroByte;
-        { void **actionTable = &gScriptEventCallbacks;
+        { void **actionTable = &gScriptEventCallbackTable;
           _call_via_r3(entity + 0x18, entity + 0x22, 3, *actionTable); }
         spawnContactEffectOnHit(entity, *(void **)(params + 0x28));
     }
@@ -43,7 +43,7 @@ void updateScriptedSteeringEntity(u8 *entity) {
                     u8 *stepPtr = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
                     *(u8 *)(stepPtr + 0x1B) = zeroByte;
                 }
-                { void **actionTable = &gScriptEventCallbacks;
+                { void **actionTable = &gScriptEventCallbackTable;
                   _call_via_r3(entity + 0x18, entity + 0x22, 2, *actionTable); }
             }
         }

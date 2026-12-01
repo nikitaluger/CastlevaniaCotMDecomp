@@ -5,7 +5,7 @@ void *hitTestEntities(void *);
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 void playSound(s32);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 extern u8 gMainWorkspace[];
 extern u8 gPlayerWorldXOffset[];
 extern void *gScriptedEnemyStepHandlers[];
@@ -45,7 +45,7 @@ void updateScriptedContactEnemy(u8 *entity) {
                 u8 *slot2 = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
                 slot2[0x1B] = 0;
             }
-            { void **callbackSlot = &gScriptEventCallbacks;
+            { void **callbackSlot = &gScriptEventCallbackTable;
               _call_via_r3(entity + 0x18, entity + 0x22, 1, *callbackSlot); }
         }
     }

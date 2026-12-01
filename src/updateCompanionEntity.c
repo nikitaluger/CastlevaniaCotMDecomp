@@ -10,7 +10,7 @@ extern void executeMoveCommand(void *, s32, s32);
 extern void syncSpriteToWorldPosition(void *, s32);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 struct SubObjectFlags { u8 unused; u8 flags; };
 
 /* Companion entity update: refresh its sprite and hit handling, dispatch the
@@ -40,7 +40,7 @@ void updateCompanionEntity(u8 *companion) {
             {
                 u8 *poseSlot = (u8 *)((u32)(*(s16 *)(companion + 0x22)) * 2 + (u32)companion);
                 *(u8 *)(poseSlot + 0x1B) = zero;
-                { void **attackCallback = &gScriptEventCallbacks;
+                { void **attackCallback = &gScriptEventCallbackTable;
                   sub_080C31E8(companion + 0x18, companion + 0x22, 2, *attackCallback); }
             }
         }

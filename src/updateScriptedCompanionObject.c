@@ -10,7 +10,7 @@ s32 checkActorViewBounds(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
 s32 _call_via_r1(s32, s32);
 void _call_via_r3(void *, void *, u32, u32);
-extern u32 gScriptEventCallbacks;
+extern u32 gScriptEventCallbackTable;
 extern u32 gCompanionActionHandlers;
 
 /* One frame for a scripted companion: leave through its pending callback when
@@ -46,7 +46,7 @@ void updateScriptedCompanionObject(void *obj) {
         if (*(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x1A) != 2) {
             updateActorWorldPosition(obj);
             *(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x1B) = 0;
-            eventCallbacks = &gScriptEventCallbacks;
+            eventCallbacks = &gScriptEventCallbackTable;
             _call_via_r3((u8 *)obj + 0x18, (u8 *)obj + 0x22, 2, *eventCallbacks);
         }
     }

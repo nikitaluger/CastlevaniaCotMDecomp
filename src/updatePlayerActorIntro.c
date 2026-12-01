@@ -9,7 +9,7 @@ extern void advanceMotion(void *, s32);
 extern void sub_0801EF8C(void *, void *);
 extern s32 sub_080C31E0(s32, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
-extern u32 gScriptEventCallbacks[];
+extern u32 gScriptEventCallbackTable[];
 extern u32 sPlayerIntroScriptStepTable[];
 extern struct PlayerActorCameraScroll gCameraState;
 extern struct PlayerActorWorkspace gMainWorkspace;
@@ -50,7 +50,7 @@ void updatePlayerActorIntro(u8 *self) {
         scriptState = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);
         if (scriptState[0x1A] != 2) {
             scriptState[0x1B] = 0;
-            callback = gScriptEventCallbacks;
+            callback = gScriptEventCallbackTable;
             sub_080C31E8(self + 0x18, self + 0x22, 2, *callback);
         }
     }

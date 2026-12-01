@@ -5,7 +5,7 @@
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
 extern void sub_0806926C(void *);
-extern s32 sub_080693E0(void *, void *, void *, void *);
+extern s32 advanceEffectSpawnPhase(void *, void *, void *, void *);
 extern s32 sub_080694D8(void *, void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
@@ -51,7 +51,7 @@ block8:
     sequenceTimer = (u8 *)state + 0x28;
     goto tail;
 block9:
-    scenarioChoice = sub_080693E0(actor, (void *)contextHandle, state, stateAlias);
+    scenarioChoice = advanceEffectSpawnPhase(actor, (void *)contextHandle, state, stateAlias);
     sequenceTimer = (u8 *)state + 0x28;
     if (scenarioChoice != 0) goto tail;
     facing = sub_080694D8((void *)contextHandle, state, stateAlias);

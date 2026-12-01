@@ -11,7 +11,7 @@ extern s32 checkActorViewBounds(s32, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern void _call_via_r1(void *, void *);
 extern void _call_via_r3(void *, void *, s32, void *);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 
 /*
  * Per-entity AI update: drop the entity when it is outside the view bounds or
@@ -43,7 +43,7 @@ void updateEntityAI(u8 *entity) {
                 u8 *stepData2 = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
                 u8 zero = 0;
                 *(u8 *)(stepData2 + 0x1B) = zero;
-                { void **scriptFn = &gScriptEventCallbacks;
+                { void **scriptFn = &gScriptEventCallbackTable;
                   _call_via_r3(entity + 0x18, entity + 0x22, 4, *scriptFn); }
             }
         }

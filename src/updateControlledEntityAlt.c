@@ -13,7 +13,7 @@ extern void syncSpriteToWorldPosition(void *, s32);
 extern void freeMotionTracker(void);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 struct EntityFlagBits { u16 lo; u16 hi; };
 
 void updateControlledEntityAlt(u8 *self) {
@@ -59,7 +59,7 @@ void updateControlledEntityAlt(u8 *self) {
             }
             stepPtr = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);
             *(u8 *)(stepPtr + 0x1B) = 0;
-            callbacks = (s32 *)&gScriptEventCallbacks;
+            callbacks = (s32 *)&gScriptEventCallbackTable;
             sub_080C31E8(self + 0x18, self + 0x22, ALT_CONTROLLED_HIT_STEP, *callbacks);
         }
     }

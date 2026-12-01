@@ -7,7 +7,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gProjectileScriptStepTable[];
-extern s32 gScriptEventCallbacks[];
+extern s32 gScriptEventCallbackTable[];
 
 /* Per-frame update for the camera-relative scripted projectile actor: latch
  * hit flags, dispatch a flagged event callback, run one script step, then
@@ -44,7 +44,7 @@ void updateScriptedProjectileActor(u8 *actor)
         if (*(u8 *)(stepStatePtr + SCRIPT_STEP_EVENT_OFFSET) != SCRIPT_PROJ_HIT_EVENT) {
             s32 *callback;
             *(u8 *)(stepStatePtr + SCRIPT_STEP_EVENT_TIMER_OFFSET) = 0;
-            callback = gScriptEventCallbacks;
+            callback = gScriptEventCallbackTable;
             sub_080C31E8(actor + SCRIPT_STEP_BASE_OFFSET, actor + SCRIPT_STEP_INDEX_OFFSET,
                          SCRIPT_PROJ_HIT_EVENT, *callback);
         }

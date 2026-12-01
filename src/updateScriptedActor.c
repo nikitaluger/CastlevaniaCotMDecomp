@@ -10,7 +10,7 @@ extern s32 checkActorViewBounds(s32, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 
 /* Runs one tick of a scripted entity: checks the view bounds, applies the
  * sprite variant and hit/upload work, performs a flagged one-time step action,
@@ -37,7 +37,7 @@ void updateScriptedActor(u8 *self) {
                 u8 *q = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);
                 u8 zero = 0;
                 *(u8 *)(q + 0x1B) = zero;
-                { void **actionTable = &gScriptEventCallbacks;
+                { void **actionTable = &gScriptEventCallbackTable;
                   sub_080C31E8(self + 0x18, self + 0x22, 2, *actionTable); }
             }
         }

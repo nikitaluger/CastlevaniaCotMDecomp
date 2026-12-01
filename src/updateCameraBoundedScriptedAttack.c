@@ -6,7 +6,7 @@ extern s32 stepAnimationTrack(void *, void *);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraBoundedAttackStepTable[];
-extern s32 gScriptEventCallbacks;
+extern s32 gScriptEventCallbackTable;
 
 /*
  * Per-frame update of a camera-bounded scripted attack: refresh the target's
@@ -55,7 +55,7 @@ void updateCameraBoundedScriptedAttack(u8 *script) {
         currentStep = (u8 *)((s32)stepOffset + (s32)script);
         if (*(u8 *)(currentStep + 0x1A) != 1) {
             *(u8 *)(currentStep + 0x1B) = 0;
-            eventCallbacks = &gScriptEventCallbacks;
+            eventCallbacks = &gScriptEventCallbackTable;
             _call_via_r3(stepBase, script + SCRIPT_STEP_INDEX_OFFSET, 1, *eventCallbacks);
         }
     }

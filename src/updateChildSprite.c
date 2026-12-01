@@ -11,7 +11,7 @@ void uploadPendingSpriteGraphic(void *, void *);
 void sub_0802B178(void *, void *);
 void sub_080C31E0(void *, void *);
 void sub_080C31E8(void *, void *, s32, void *);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 extern u8 D_0866DAE4[];
 
 /* Updates an entity's child sprite: checks visibility/animation, handles a
@@ -35,7 +35,7 @@ void updateChildSprite(void *obj) {
         updateActorWorldPosition(obj);
         *(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x1B) = 0;
         {
-            void **fnaddr = &gScriptEventCallbacks;
+            void **fnaddr = &gScriptEventCallbackTable;
             sub_080C31E8((u8 *)obj + 0x18, (u8 *)obj + 0x22, 2, *fnaddr);
         }
     }

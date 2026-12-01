@@ -10,7 +10,7 @@ extern void setGameStatusBit(u16);
 extern void playSound(s32);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 void sub_08090C78(u8 *arg0)
 {
   u8 *base;

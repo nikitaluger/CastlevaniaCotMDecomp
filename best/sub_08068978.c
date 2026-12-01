@@ -3,7 +3,7 @@ extern void startEffectTimer(void *, s32, void *);
 extern s32 getTileAttrAtPos(void *, s32, s32);
 extern s32 getMapTileAttribute(void *, s32, s32);
 extern void sub_0806926C(void *);
-extern s32 sub_080693E0(void *, void *, void *, void *);
+extern s32 advanceEffectSpawnPhase(void *, void *, void *, void *);
 extern s32 sub_080694D8(void *, void *, void *);
 extern void sub_0806A884(void *, void *);
 extern void resetActorForm(void *, void *);
@@ -178,7 +178,7 @@ void sub_08068978(u8 *arg0)
   else
   {
     block_20:
-    temp_r0_2 = sub_080693E0(arg0, r10, r7, r8);
+    temp_r0_2 = advanceEffectSpawnPhase(arg0, r10, r7, r8);
 
     var_r4 = r7 + 0x28;
     new_var = &r7;

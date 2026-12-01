@@ -5,7 +5,7 @@ extern s32 _call_via_r3(void *, void *, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraSnappedProjectileStepTable[];
-extern s32 gScriptEventCallbacks;
+extern s32 gScriptEventCallbackTable;
 
 /* Per-frame update of a camera-snapped projectile: refresh the hit target and
  * sprite visibility, dispatch the current script step, then place the sprite
@@ -54,7 +54,7 @@ void updateCameraSnappedProjectile(u8 *self) {
         tmp = tmp >> 24;
         if (tmp > 1) {
             *(u8 *)(currentStep + 0x1B) = 0;
-            eventCallbacks = &gScriptEventCallbacks;
+            eventCallbacks = &gScriptEventCallbackTable;
             _call_via_r3(stepBase, self + SCRIPT_STEP_INDEX_OFFSET, 1, *eventCallbacks);
         }
     }

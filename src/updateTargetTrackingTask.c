@@ -7,7 +7,7 @@ s32 updateMotionState(void *, void *, void *);
 void sub_080C31E0(s32, s32);
 void sub_080C31E8(void *, void *, s32, u32);
 extern u8 gTargetTrackingHandlers[];
-extern u32 gScriptEventCallbacks[];
+extern u32 gScriptEventCallbackTable[];
 
 /* Holds the currently selected target object at offset 0x1870. */
 struct MainWorkspaceTarget
@@ -50,7 +50,7 @@ void updateTargetTrackingTask(u8 *task)
       if (((u8) (stepState[0x1A] - 1)) > 1)
       {
         stepState[0x1B] = 0;
-        callbackTable = gScriptEventCallbacks;
+        callbackTable = gScriptEventCallbackTable;
         sub_080C31E8(task + 0x18, task + 0x22, 1, *callbackTable);
       }
     }

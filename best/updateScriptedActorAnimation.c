@@ -3,7 +3,7 @@ extern s32 sub_080C31E0(void *, s32);
 extern s32 sub_080C31E8(void *, void *, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern u8 D_0866E9C0[];
+extern u8 gScriptedActorAnimStepTable[];
 extern s32 gScriptEventCallbacks;
 
 struct HitTarget { u8 pad; u8 hitState; };
@@ -45,7 +45,7 @@ struct MotionFlags { u16 bits; };
             sub_080C31E8(stepBase, self + 0x22, 1, *eventCallbackPtr);
         }
     }
-    *(u32 *)(self + 0x14) = (u32)D_0866E9C0;
+    *(u32 *)(self + 0x14) = (u32)gScriptedActorAnimStepTable;
     *(u16 *)(self + 0x22) = *(u16 *)(self + 0x22) + 1;
     currentStepEntry = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);
     *(u8 *)(currentStepEntry + 0x19) = *(u8 *)(currentStepEntry + 0x19) + 1;

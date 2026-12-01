@@ -11,7 +11,7 @@ extern s32 moveEntityWithCollision(void *, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gGravityAttackStepTable[];
-extern s32 gScriptEventCallbacks;
+extern s32 gScriptEventCallbackTable;
 
 void updateGravityScriptedAttack(u8 *entity) {
     u8 *sprite;
@@ -56,7 +56,7 @@ void updateGravityScriptedAttack(u8 *entity) {
         scriptEntry = (u8 *)((s32)stepByteOffset + (s32)entity);
         if (*(u8 *)(scriptEntry + 0x1A) != 1) {
             *(u8 *)(scriptEntry + 0x1B) = 0;
-            callbackTable = &gScriptEventCallbacks;
+            callbackTable = &gScriptEventCallbackTable;
             _call_via_r3(stepStream, entity + 0x22, 1, *callbackTable);
         }
     }

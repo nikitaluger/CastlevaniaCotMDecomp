@@ -3,7 +3,7 @@ extern s32 updateObjectDisplayState(void *, void *);
 extern s32 hitTestEntities(void *);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
-extern u32 gScriptEventCallbacks[];
+extern u32 gScriptEventCallbackTable[];
 
 inline int orAnimFlag(u8 *state)
 {
@@ -45,7 +45,7 @@ void sub_080AA4D0(u8 *behav)
     if (*(u8 *)(entry + 0x1A) != 1)
     {
       *(u8 *)(entry + 0x1B) = 0;
-      cmdParam = gScriptEventCallbacks;
+      cmdParam = gScriptEventCallbackTable;
       sub_080C31E8(behav + 0x18, behav + 0x22, 1, *cmdParam);
     }
   }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796089161.5904968,
- "revision": 77319,
+ "saved_at": 1796090173.3941648,
+ "revision": 77340,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2276,17 +2276,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "388620:134606348": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "updateScriptedActorAnimation",
-   "vram": 134606348
   }
  },
  "instructions": "",
@@ -2982,8 +2971,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -13923,8 +13911,8 @@
   },
   "updateScriptedActorAnimation": {
    "vram": 134606348,
-   "matched_by": "opencode-hy4-flash-free-1",
-   "readable": true
+   "best_score": 400,
+   "best_by": "opencode-hy4-flash-free-1"
   },
   "sub_0805EF04": {
    "vram": 134606596,
@@ -14591,10 +14579,10 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
-  "sub_08066FE0": {
+  "spawnBurstPairEntities": {
    "vram": 134639584,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "sub_080670D8": {
    "vram": 134639832,
@@ -14741,10 +14729,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "sub_080693E0": {
+  "advanceEffectSpawnPhase": {
    "vram": 134648800,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "sub_080694D8": {
    "vram": 134649048,
@@ -14816,7 +14804,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0806A418": {
+  "tickEntityTileAction": {
    "vram": 134652952,
    "matched_by": "permuter",
    "readable": false
@@ -40252,7 +40240,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08066FE0",
+   "name": "spawnBurstPairEntities",
    "vram": 134639584,
    "size": 248,
    "status": "open"
@@ -40432,7 +40420,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080693E0",
+   "name": "advanceEffectSpawnPhase",
    "vram": 134648800,
    "size": 248,
    "status": "open"
@@ -40534,7 +40522,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0806A418",
+   "name": "tickEntityTileAction",
    "vram": 134652952,
    "size": 248,
    "status": "open"
@@ -57282,6 +57270,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnBurstPairEntities",
+   "address": 134639584,
+   "size": 248,
+   "kind": "func"
+  },
+  {
    "name": "updateScriptedEntityAction",
    "address": 134640624,
    "size": 268,
@@ -57339,6 +57333,18 @@
    "name": "spawnActorStateEffect",
    "address": 134648620,
    "size": 180,
+   "kind": "func"
+  },
+  {
+   "name": "advanceEffectSpawnPhase",
+   "address": 134648800,
+   "size": 248,
+   "kind": "func"
+  },
+  {
+   "name": "tickEntityTileAction",
+   "address": 134652952,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -60972,7 +60978,7 @@
   },
   {
    "address": 33710064,
-   "type": "u8[]",
+   "type": "struct GlobalFlagState",
    "source": "match"
   },
   {
@@ -61517,7 +61523,7 @@
   },
   {
    "address": 135129736,
-   "type": "struct ActorResourceEntry[]",
+   "type": "struct EffectEntryTable",
    "source": "match"
   },
   {
@@ -61532,7 +61538,7 @@
   },
   {
    "address": 135136160,
-   "type": "struct ActionTiming[]",
+   "type": "struct SpawnEntryTable",
    "source": "match"
   },
   {
@@ -62362,7 +62368,7 @@
   },
   {
    "address": 140975068,
-   "type": "s32[]",
+   "type": "s32",
    "source": "match"
   },
   {

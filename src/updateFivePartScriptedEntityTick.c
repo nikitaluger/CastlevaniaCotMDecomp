@@ -13,7 +13,7 @@ extern void applyFivePartSpriteAttributes(void *, void *);
 extern void _call_via_r1(void *, s32);
 extern void _call_via_r3(void *, void *, s32, s32);
 extern u32 gFivePartEntityStepHandlers[];
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 
 /*
  * Per-frame update of a scripted entity built from five OAM render parts:
@@ -64,7 +64,7 @@ void updateFivePartScriptedEntityTick(u8 *entity)
         u8 *scriptSlot2 = (u8 *)((u32)(*(s16 *)(entity + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)entity);
         scriptSlot2[0x1B] = 0;
         {
-          u32 *scriptDispatch = (u32 *) &gScriptEventCallbacks;
+          u32 *scriptDispatch = (u32 *) &gScriptEventCallbackTable;
           _call_via_r3(entity + SCRIPT_STEP_BASE_OFFSET, entity + SCRIPT_STEP_INDEX_OFFSET, 1, *scriptDispatch);
         }
       }

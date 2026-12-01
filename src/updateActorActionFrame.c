@@ -8,7 +8,7 @@ void updateActorWorldPosition(void*);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gActorActionCallbacks[];
-extern u32 gScriptEventCallbacks[];
+extern u32 gScriptEventCallbackTable[];
 
 s32 checkActorViewBounds(void *, void *);
 void applySpritePaletteVariant(void *, void *);
@@ -64,7 +64,7 @@ void updateActorActionFrame(u8 *entity) {
             updateActorWorldPosition(entity);
             playSound(0x85);
             ACTION_FLAG(entity) = 0;
-            callback = gScriptEventCallbacks;
+            callback = gScriptEventCallbackTable;
             _call_via_r3(entity + 0x18, entity + 0x22, 1, *callback);
         }
     }

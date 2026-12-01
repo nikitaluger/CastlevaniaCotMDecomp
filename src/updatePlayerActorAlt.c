@@ -15,7 +15,7 @@ void syncSpriteToWorldPosition(void *, void *);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 sPlayerAltScriptStepTable[];
-extern u32 gScriptEventCallbacks[];
+extern u32 gScriptEventCallbackTable[];
 
 /*
  * Alternate-variant per-frame actor update: test whether the actor has left
@@ -69,7 +69,7 @@ void updatePlayerActorAlt(u8 *actor)
       updateActorWorldPosition(actor);
       playSound(0x85);
       *((u8 *) (((((u32) (*((s16 *) (actor + 0x22)))) * 2) + ((u32) actor)) + 0x1B)) = zero;
-      scriptTable = gScriptEventCallbacks;
+      scriptTable = gScriptEventCallbackTable;
       sub_080C31E8(actor + 0x18, actor + 0x22, 4, *scriptTable);
     }
     if ((*((u16 *) player)) & 0x0C)

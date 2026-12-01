@@ -10,7 +10,7 @@ extern s32 checkActorViewBounds(void *, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern s32 _call_via_r1(s32, s32);
 extern void _call_via_r3(void *, void *, u32, u32);
-extern void *gScriptEventCallbacks;
+extern void *gScriptEventCallbackTable;
 
 /*
  * Per-frame update of a scripted attack object: view-cull its sprite, handle
@@ -45,7 +45,7 @@ void updateScriptedAttackObjectTick(void *entity)
         {
             updateActorWorldPosition(entity);
             *(u8 *)((u32)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)entity + 0x1B) = 0;
-            eventCallback = (u32 *)&gScriptEventCallbacks;
+            eventCallback = (u32 *)&gScriptEventCallbackTable;
             _call_via_r3((u8 *)entity + SCRIPT_STEP_BASE_OFFSET, (u8 *)entity + SCRIPT_STEP_INDEX_OFFSET, 4, *eventCallback);
         }
     }

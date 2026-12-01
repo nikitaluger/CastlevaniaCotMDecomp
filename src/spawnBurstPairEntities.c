@@ -12,7 +12,7 @@ void sub_080C31E4(void *, void *, s32);
 
 /* Spawn a paired burst of objects around an entity using its component data,
    then reset the current script step and advance the command script. */
-void sub_08066FE0(void *arg0)
+/* Spawns paired burst entities around the entity, updates timers/state, then advances the action script. */ void spawnBurstPairEntities(void *entity)
 {
     void *data;
     void *component;
@@ -24,12 +24,12 @@ void sub_08066FE0(void *arg0)
     s32 offset;
     s32 count;
 
-    component = *((void **)(((u8 *)arg0) + 0x6C));
+    component = *((void **)(((u8 *)entity) + 0x6C));
     data = ((u8 *)component) + 4;
-    mainObj = *((void **)(((u8 *)arg0) + 0x38));
+    mainObj = *((void **)(((u8 *)entity) + 0x38));
     state = data;
     if (syncViewPosition(state, state) == 0) {
-        resetActionResultState(arg0, mainObj, state, state);
+        resetActionResultState(entity, mainObj, state, state);
         delta = (*((s32 *)(((u8 *)component) + 0x110))) - (*((s32 *)(((u8 *)state) + 4)));
         if (delta < 0) {
             delta += 0xF;
@@ -39,19 +39,19 @@ void sub_08066FE0(void *arg0)
         component = ((u8 *)component) + 0x2C;
         if (stepDelayTimer(component, mainObj) == 0) {
             startEffectTimer(component, 0, gActorResourceTable.entries[0xDE].ptr);
-            scriptSteps = ((u8 *)arg0) + 0x18;
+            scriptSteps = ((u8 *)entity) + 0x18;
             {
-                void *scriptIndex = ((u8 *)arg0) + 0x22;
+                void *scriptIndex = ((u8 *)entity) + 0x22;
                 offset = 0;
                 zero = 0;
                 count = 7;
                 do {
-                    void *spawned = spawnEntity(arg0, 0x28, 0xA, 0x12);
+                    void *spawned = spawnEntity(entity, 0x28, 0xA, 0x12);
                     if (spawned != 0) {
                         *((u32 *)(((u8 *)spawned) + 0x7C)) = (u32)offset;
                         *((u32 *)(((u8 *)spawned) + 0x8C)) = 0;
                     }
-                    spawned = spawnEntity(arg0, 0x28, 0xA, 0x12);
+                    spawned = spawnEntity(entity, 0x28, 0xA, 0x12);
                     if (spawned != 0) {
                         *((u32 *)(((u8 *)spawned) + 0x7C)) = (u32)offset;
                         *((u32 *)(spawned + 0x8C)) = 2;
@@ -59,13 +59,13 @@ void sub_08066FE0(void *arg0)
                     offset += 0x20;
                     count -= 1;
                 } while (count >= 0);
-                *((u8 *)(((2 * ((u32)((s16)(*((u16 *)(((u8 *)arg0) + 0x22)))))) + ((u32)arg0)) + 0x19)) = zero;
+                *((u8 *)(((2 * ((u32)((s16)(*((u16 *)(((u8 *)entity) + 0x22)))))) + ((u32)entity)) + 0x19)) = zero;
                 {
                     void **litPtr = (void **)0x08671BB0;
                     sub_080C31E4(scriptSteps, scriptIndex, (s32)(*litPtr));
                 }
             }
         }
-        sub_0806C6B0(arg0, mainObj, data, state);
+        sub_0806C6B0(entity, mainObj, data, state);
     }
 }

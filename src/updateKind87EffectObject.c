@@ -9,7 +9,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 D_0866D6FC[];
-extern u32 gScriptEventCallbacks;
+extern u32 gScriptEventCallbackTable;
 
 struct SpriteFlags { u8 flag; };   /* sprite + 0x2A */
 struct MotionFlags { u16 flag; };  /* motion + 0x00 */
@@ -28,7 +28,7 @@ struct MotionFlags { u16 flag; };  /* motion + 0x00 */
     u32 stateByte;
     u8 *stateTable;    /* entity + 0x18 */
     s32 animOffset;
-    u32 *scriptTable;  /* gScriptEventCallbacks */
+    u32 *scriptTable;  /* gScriptEventCallbackTable */
 
     sprite = *(u8 **)(entity + 0x38);
     motion = *(u8 **)(entity + 0x3C);
@@ -50,7 +50,7 @@ struct MotionFlags { u16 flag; };  /* motion + 0x00 */
         *(u8 *)((u8 *)*(void **)(motion + 0x28) + 1) = 0;
         if (*((u8 *)entity + *(s16 *)(entity + 0x22) * 2 + 0x1A) != 1) {
             *((u8 *)entity + *(s16 *)(entity + 0x22) * 2 + 0x1B) = 0;
-            scriptTable = (u32 *)&gScriptEventCallbacks;
+            scriptTable = (u32 *)&gScriptEventCallbackTable;
             sub_080C31E8((u8 *)entity + 0x18, (u8 *)entity + 0x22, 1, (s32)*scriptTable);
         }
     }
