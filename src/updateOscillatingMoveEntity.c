@@ -23,7 +23,7 @@ void sub_0806D588(void *, void *);
 void sub_080719EC(void *, void *, void *);
 void sub_080C31E0(void *, s32);
 
-void sub_08070C78(void *entity)
+void updateOscillatingMoveEntity(void *entity)
 {
     void *state;
     void *work;

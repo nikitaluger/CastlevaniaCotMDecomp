@@ -193,6 +193,40 @@ void sub_08072ED4(void *arg)
     }
     case 4:
         return;
+    case 5:
+        return;
+    case 6:
+        return;
+    case 7:
+        return;
+    case 8:
+        return;
+    case 9:
+        return;
+    case 48:
+        return;
+    case 49:
+        return;
+    case 50:
+        return;
+    case 51:
+        return;
+    case 52:
+        return;
+    case 53:
+        return;
+    case 54:
+        return;
+    case 55:
+        return;
+    case 56:
+        return;
+    case 57:
+        return;
+    case 69:
+        return;
+    case 73:
+        return;
     default:
         return;
     }

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796090173.3941648,
- "revision": 77340,
+ "saved_at": 1796091234.7050598,
+ "revision": 77373,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2276,17 +2276,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "435224:134652952": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "tickEntityTileAction",
-   "vram": 134652952
   }
  },
  "instructions": "",
@@ -2982,8 +2971,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -15331,10 +15319,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_08070C78": {
+  "updateOscillatingMoveEntity": {
    "vram": 134679672,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08070D70": {
    "vram": 134679920,
@@ -15548,7 +15536,7 @@
   },
   "sub_08072ED4": {
    "vram": 134688468,
-   "best_score": 197670,
+   "best_score": 183830,
    "best_by": "opencode-iceman-contributor-free-16"
   },
   "sub_08074110": {
@@ -41188,7 +41176,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08070C78",
+   "name": "updateOscillatingMoveEntity",
    "vram": 134679672,
    "size": 248,
    "status": "open"
@@ -57534,6 +57522,12 @@
    "kind": "func"
   },
   {
+   "name": "updateOscillatingMoveEntity",
+   "address": 134679672,
+   "size": 248,
+   "kind": "func"
+  },
+  {
    "name": "initPoseCompanionSprite",
    "address": 134680116,
    "size": 308,
@@ -60990,7 +60984,7 @@
   },
   {
    "address": 33710064,
-   "type": "struct GlobalFlagState",
+   "type": "struct GameState_70C78",
    "source": "match"
   },
   {
