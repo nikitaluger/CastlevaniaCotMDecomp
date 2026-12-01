@@ -1,5 +1,5 @@
 extern s32 sub_0805FEC8(u16);
-extern void sub_0805FCFC(void);
+extern void initGraphicsStateAndLoadTiles(void);
 extern void sub_08061F38(void);
 extern u8 gMainWorkspace[];
 
@@ -18,7 +18,7 @@ void sub_0805FC70(void *arg0) {
     if ((u8)sceneResult == 0) {
         if (self[0x3C] != 0) {
             u32 handler;
-            sub_0805FCFC();
+            initGraphicsStateAndLoadTiles();
             handler = 0x0805FCC9;
             *(u32 *)(self + 0x14) = handler;
             *(u16 *)(self + 0x22) = 1;

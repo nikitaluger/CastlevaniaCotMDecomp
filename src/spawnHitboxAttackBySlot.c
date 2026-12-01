@@ -11,7 +11,7 @@ u8 sub_080C389C(u8, s32);
  * state (taken mod 6): state 1 fires a burst through spawnJitteredParticles, state 2
  * creates a projectile through sub_08058D60; the slot counter is reset once it
  * passes 60. */
-void sub_08058344(u8 *self)
+void spawnHitboxAttackBySlot(u8 *self)
 {
     s32 zero;
     u8 *obj;

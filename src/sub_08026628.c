@@ -3,7 +3,7 @@ extern void advanceMotion(void *, s32);
 extern void setSpriteFlip(u8 *, u32);
 extern s32 sub_08014A04(u8 *, s32, s32, s32, s32);
 extern void sub_08014B1C(u8 *, u8 *, s32, s32);
-extern void sub_08026954(u8 *, u8 *);
+extern void setRandomMotionOffsets(u8 *, u8 *);
 extern s32 sub_080C31E0(s32, s32);
 struct S_02025FF0_1728 { u8 _0[0x1728]; u32 worldX; u32 worldY; };
 extern struct S_02025FF0_1728 gMainWorkspace;
@@ -31,7 +31,7 @@ void sub_08026628(u8 *arg0) {
     posX = gMainWorkspace.worldX + *((u32 *)(ctrl + 0x08));
     posY = gMainWorkspace.worldY + *((u32 *)(ctrl + 0x0C));
     if (sub_08014A04(state, posX, posY, 0x80 << 13, 0x80 << 13) == 1) {
-        sub_08026954(state + 0x50, state + 0x54);
+        setRandomMotionOffsets(state + 0x50, state + 0x54);
     }
     sub_08014B1C(state, state + 0x7C, posX, posY);
     setSpriteFlip(targetObj, *((u32 *)(ctrl + 0x38)));

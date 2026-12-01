@@ -10,9 +10,9 @@ struct FollowWorkspace {
     s32 targetY;   /* 0x172C */
 };
 
-void sub_0805A500(u8 *self) {
-    s32 parent = *(s32 *)(self + 0x38);
-    u8 *obj = *(u8 **)(self + 0x3C);
+/* Update follower animation and move toward workspace target; follow path and adjust flip when out of range. */ void updateFollowTarget(u8 *entity) {
+    s32 parent = *(s32 *)(entity + 0x38);
+    u8 *obj = *(u8 **)(entity + 0x3C);
     u8 *animState = obj + 0x34;
     u8 *moveState = obj + 0x48;
     s32 dx, dy, ax, ay;
@@ -45,10 +45,10 @@ void sub_0805A500(u8 *self) {
         *(u16 *)(moveState + 8) = speed;
         *(u16 *)(moveState + 0xA) = 1;
         *(u16 *)(gMainWorkspace + 0x18BC) += 1;
-        *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
+        *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = zero;
         dispatch = (s32 *)0x08671BD0;
     }
-    sub_080C31E8(self + 0x18, self + 0x22, 1, *dispatch);
+    sub_080C31E8(entity + 0x18, entity + 0x22, 1, *dispatch);
     return;
 
 end:

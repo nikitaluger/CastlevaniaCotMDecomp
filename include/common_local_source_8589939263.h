@@ -1441,7 +1441,7 @@ struct ArcTrailState {
 #define KIND68_ALT_WORK_SIZE 0x5C
 
 /* Projected kind-0x68 script effect: actor +0x3C work state and +0x38 sprite.
- * The constructor randomizes +0x6C/+0x7C/+0x8C, then sub_080BC73C projects
+ * The constructor randomizes +0x6C/+0x7C/+0x8C, then updateRotatedPointProjection projects
  * the work state's motion into world coordinates. */
 struct ProjectedKind68Layer {
     u8 mode;         /* 0x00 */
@@ -1500,7 +1500,7 @@ struct ProjectedKind68GfxEntry {
 };
 
 /* Project actor motion using its sprite animation state and work output. */
-extern void sub_080BC73C(void *, void *, void *);
+extern void updateRotatedPointProjection(void *, void *, void *);
 
 /* Directional multi-part projectile, updated by updateDirectionalMultiPartProjectile
  * (whose graphics are built by initScriptedMultiPartGraphics).

@@ -4,7 +4,7 @@ void spawnType211Effect(s32, s32, s32, s32, s32, s32);
 s16 divInt32(s16, s32);
 s16 signedRemainder(s16, s32);
 void sub_080C31E4(void *, void *, void *);
-extern u8 D_08100B1E[];
+extern u8 gScriptedEffectAnimFrames[];
 extern void *gMainObjTimerCallbacks;
 
 /* Periodic entity update: occasionally spawns an effect/projectile, counts down
@@ -14,7 +14,7 @@ void sub_080965C0(void *self)
   u8 *gfx = *(u8 **)(self + 0x38);
   u8 *body = *(u8 **)(self + 0x3C);
   u8 *state = body + 0x48;
-  u8 *pTable = D_08100B1E;
+  u8 *pTable = gScriptedEffectAnimFrames;
   s32 animIdx = *(s32 *)state;
   s32 tableOffset = animIdx * 4;
   pTable += 2;

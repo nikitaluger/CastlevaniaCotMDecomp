@@ -2054,7 +2054,7 @@
 <g><title>updateAnimatedFixedEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801977C: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceScriptedEntityMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08019870: {&#x27;matched&#x27;: 1}</title>
@@ -2351,7 +2351,7 @@
 <g><title>updateKind87EffectObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0801CF20: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceScriptedEntityMotionB: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0801D014: {&#x27;matched&#x27;: 1}</title>
@@ -2990,7 +2990,7 @@
 <g><title>sub_08026374: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08026430: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedFacingEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08026520: {&#x27;aside&#x27;: 1}</title>
@@ -3017,7 +3017,7 @@
 <g><title>sub_08026920: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08026954: {&#x27;matched&#x27;: 1}</title>
+<g><title>setRandomMotionOffsets: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0802697C: {&#x27;aside&#x27;: 1}</title>
@@ -3746,7 +3746,7 @@
 <g><title>sub_08031934: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08031968: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnFacingBudgetedActorFlagEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08031A5C: {&#x27;matched&#x27;: 1}</title>
@@ -4520,7 +4520,7 @@
 <g><title>sub_0803CA24: {&#x27;attempt&#x27;: 1}</title>
 <rect x="620.000" y="340" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0803CBEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateWeaponHitboxScriptStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0803CCDC: {&#x27;matched&#x27;: 1}</title>
@@ -4910,7 +4910,7 @@
 <g><title>sub_08041F1C: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08041F84: {&#x27;matched&#x27;: 1}</title>
+<g><title>handleMainObjectApproach: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08042078: {&#x27;matched&#x27;: 1}</title>
@@ -5081,7 +5081,7 @@
 <g><title>sub_080444F0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="90.000" y="370" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080446C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateWeaponHitboxScriptStepB: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080447B8: {&#x27;matched&#x27;: 1}</title>
@@ -5555,7 +5555,7 @@
 <g><title>sub_0804B550: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0804B594: {&#x27;matched&#x27;: 1}</title>
+<g><title>attackProjectileAnimHandler: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0804B688: {&#x27;matched&#x27;: 1}</title>
@@ -6242,7 +6242,7 @@
 <g><title>spawnEntityKindEffectSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08054AF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickScriptedEntityCameraSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08054BEC: {&#x27;matched&#x27;: 1}</title>
@@ -6503,7 +6503,7 @@
 <g><title>sub_080582EC: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08058344: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnHitboxAttackBySlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08058434: {&#x27;matched&#x27;: 1}</title>
@@ -6641,7 +6641,7 @@
 <g><title>updateWeaponStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0805A500: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateFollowTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0805A5F4: {&#x27;attempt&#x27;: 1}</title>
@@ -6668,7 +6668,7 @@
 <g><title>sub_0805A8F4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="580.000" y="430" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_0805AB74: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickScriptedEntityWithAction2: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0805AC68: {&#x27;matched&#x27;: 1}</title>
@@ -6773,7 +6773,7 @@
 <g><title>scriptCmdSpawnJitteredSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0805C174: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickScriptedEntityC: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0805C268: {&#x27;matched&#x27;: 1}</title>
@@ -7031,7 +7031,7 @@
 <g><title>sub_0805FCC8: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0805FCFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>initGraphicsStateAndLoadTiles: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetMapRender: {&#x27;matched&#x27;: 1}</title>
@@ -8033,7 +8033,7 @@
 <g><title>sub_080749E4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="330.000" y="490" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08074B60: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCameraFollowEntity: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08074C54: {&#x27;matched&#x27;: 1}</title>
@@ -8318,7 +8318,7 @@
 <g><title>sub_080798C8: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08079970: {&#x27;matched&#x27;: 1}</title>
+<g><title>initScriptedEffectActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08079A64: {&#x27;matched&#x27;: 1}</title>
@@ -9662,7 +9662,7 @@
 <g><title>sub_0808D364: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0808D454: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedEffectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="560" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0808D548: {&#x27;matched&#x27;: 1}</title>
@@ -10088,7 +10088,7 @@
 <g><title>sub_080929BC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="780.000" y="570" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_08092AB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>processAttackContactStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="570" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08092BA8: {&#x27;matched&#x27;: 1}</title>
@@ -10367,7 +10367,7 @@
 <g><title>sub_08096484: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080964CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedEffectAnimStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="590" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080965C0: {&#x27;matched&#x27;: 1}</title>
@@ -12692,7 +12692,7 @@
 <g><title>sub_080B244C: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="680" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080B2494: {&#x27;matched&#x27;: 1}</title>
+<g><title>initCompanionSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="680" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080B2588: {&#x27;matched&#x27;: 1}</title>
@@ -13643,7 +13643,7 @@
 <g><title>sub_080BC718: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="720" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080BC73C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRotatedPointProjection: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="720" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080BC830: {&#x27;matched&#x27;: 1}</title>

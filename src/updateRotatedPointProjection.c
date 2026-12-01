@@ -4,10 +4,10 @@ extern u32 gTrigFuncTable;
 s32 divideInt(s32 a, s32 b);
 s32 sub_080C31E0(u32 a, u32 b);
 
-void sub_080BC73C(void *arg0, void *arg1, void *arg2) {
-    u8 *src = (u8 *)arg0;
-    u8 *anim = (u8 *)arg1;
-    u8 *out = (u8 *)arg2;
+/* Project rotated/scaled offsets into output position via trig and parent motion; update animation scale/facing flags. */ void updateRotatedPointProjection(void *entity, void *animData, void *output) {
+    u8 *src = (u8 *)entity;
+    u8 *anim = (u8 *)animData;
+    u8 *out = (u8 *)output;
     u8 *parent;
     u8 *motion;
     u8 *params;

@@ -6,7 +6,7 @@ extern s32 getAngleFromDelta(s32, s32);
 extern void stepAnimationTrack(void *, void *);
 extern void setSpriteFlipForDirection(void *, s32);
 extern void setPolarOffset(void *, s32, s32);
-extern void sub_080BC73C(void *, void *, void *);
+extern void updateRotatedPointProjection(void *, void *, void *);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E4(void *, void *, void *);
 extern void *gMainObjTimerCallbacks;
@@ -68,6 +68,6 @@ void sub_080BC628(void *arg0) {
         stepAnimationTrack(script, actorMotion);
         *(s32 *)(entity + 0x5C) += 0x600;
         *(s32 *)(entity + 0x7C) += *(s32 *)(entity + 0x8C);
-        sub_080BC73C(arg0, script, actor);
+        updateRotatedPointProjection(arg0, script, actor);
     }
 }

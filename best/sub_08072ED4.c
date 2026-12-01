@@ -17,9 +17,9 @@ void sub_08072ED4(void *arg)
     u8 sw;
 
     obj = (u8 *)arg;
+    o38 = *(void **)(obj + 0x38);
     f6c = *(u32 **)(obj + 0x6c);
     vec = (u8 *)f6c + 4;
-    o38 = *(void **)(obj + 0x38);
     mw = gMainWorkspace;
 
     if (applyAreaEffectBehavior(arg, o38, vec) != 0) {
@@ -42,8 +42,7 @@ void sub_08072ED4(void *arg)
     *(u32 *)((u8 *)f6c + 4) = *(u32 *)(mw + 0x1728);
     *(u32 *)(vec + 4) = *(u32 *)(mw + 0x172C);
 
-    tmp = *(u16 *)((u8 *)o38 + 2);
-    tmp &= 0xFFEF;
+    tmp = (*(u16 *)((u8 *)o38 + 2)) & 0xFFEF;
     *(u16 *)((u8 *)o38 + 2) = tmp;
     {
         u16 v = *(u16 *)((u8 *)*(void **)((u8 *)*(void **)(obj + 0x28) + 0x38) + 2);

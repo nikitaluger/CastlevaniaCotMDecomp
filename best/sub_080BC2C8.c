@@ -74,7 +74,7 @@ void setAnimationFrame(void *, void *, s32, s32);
 s32 findKindIndex(s16);
 void installUpdateHandler(void *, void *, void *);
 void *allocEffectPart(void);
-void sub_080BC73C(void *, void *, void *);
+void updateRotatedPointProjection(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 void sub_080C31E4(void *, void *, void *);
 void updateActorEffectSubObject(void);
@@ -144,7 +144,7 @@ ok:
   *((s32 *)((u8 *)actor + 0x8C)) = value;
   *((u32 *)((u8 *)actor + 0x5C)) = 1;
   *((u32 *)((u8 *)actor + 0x9C)) = 0;
-  sub_080BC73C(actor, (void *)sprite, work);
+  updateRotatedPointProjection(actor, (void *)sprite, work);
   actor->f2 |= 0x1000;
   {
     s16 idx = actor->f22;

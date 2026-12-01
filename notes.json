@@ -2760,7 +2760,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0803CBEC",
+  "function": "updateWeaponHitboxScriptStep",
   "text": "Matched sub_0803CBEC. Key trick: to make agbcc emit ONE shared `bl sub_080C31E0` call site placed BEFORE the trailing else branch (as in the ROM), write the call SEPARATELY inside each of the two branches that need it (`if (a) { funcptr=...; sub_080C31E0(arg0,funcptr); } else { ...; if (b) { ...; sub_080C31E0(arg0,funcptr); } else { ...; return; } }`) instead of hoisting it to a single call after the whole if/else. agbcc tail-merges the two identical call sites into one in the right place. Also: inlining `*(void **)((u8*)p3C+0x28)` at each of the three call sites (rather than a local `p28`) removes an extra `adds r2,rX,#0` copy AND prevents agbcc from pushing r7 (the local kept a fourth value live across calls). And `s32 idx = (s32)(s16)*(s16*)(arg0+0x22)*2; p18 += idx;` as a local (rather than inlining the index) fixes the p18 address-setup register order.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683533.9128065,
@@ -9880,7 +9880,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08026430",
+  "function": "updateScriptedFacingEffect",
   "text": "Stub only. Leave.",
   "by": "opencode-free-1",
   "created_at": 1795683533.948389,
@@ -10792,7 +10792,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080964CC",
+  "function": "updateScriptedEffectAnimStep",
   "text": "Best score 1886 (83.8%). Regalloc and literal pool ordering remain. Best source kept. Complex function with r8/r9.",
   "by": "opencode-free-1",
   "created_at": 1795683533.9530623,
@@ -10800,7 +10800,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Best score 280. Key remaining: b offset e2 vs e0, missing movs r1,#0 before strb (register alloc), and thunk calls sub_080C31E4/sub_080C31E0 reported as \"something else\" despite correct names. Tried #44 pattern (worse). Likely needs literal-pool ordering or regalloc tweak. Next agent: try reordering the zero-store and global-load statements.",
   "by": "opencode-free-1",
   "created_at": 1795683533.9531019,
@@ -10808,7 +10808,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Best 976 (91.5%). Everything matches except a register-allocation nuance at the constant setup: target synthesizes 0x10000 into r2 and 0x20000 into r3 (then `adds r2,r3,#0` before the first sub_0808D690 call); mine synthesizes them into r0 and r2. This shifts one `adds r2,r3,#0` and the downstream branch/literal offsets by 2 bytes. Tried: inline literals (best), s32/u32 locals with initializers (constants hoisted to top or into callee-saved r6/r7, much worse), locals assigned late, pointer-array stores, a live counter local (broke prologue). Everything else \u2014 the byte increments, `subs r1,#0x26`, signed f34 comparisons, the whole D_02021E90 s32-local/ldsh copy block, sub_0808D6C4 call and final reset \u2014 matches exactly. A future agent should focus only on making those two inline constants occupy r2/r3 (likely by keeping r0/r1 occupied at that point in the source).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683533.9531384,
@@ -10816,7 +10816,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080BC73C",
+  "function": "updateRotatedPointProjection",
   "text": "Complex function, no successful compile. Releasing.",
   "by": "opencode-free-1",
   "created_at": 1795683533.9531755,
@@ -10888,7 +10888,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08092AB4",
+  "function": "processAttackContactStep",
   "text": "Best score 2565 (77.8%). Structure largely matches: checks arg0+idx*2+0x1A!=1 and sub_08007EA8(*(u16*)(obj+4)) (obj at r6+8), ORs 4 into *(u16*)arg0->0xAC, computes base D_02023130+(D_02025FF0.b@0x18A8<<6) and calls sub_0800479C twice with (x=r6[0]>>21 signed, y=(r6[4]-0x100000)>>21 / +0x100000>>21 signed, id=obj[0]/obj[2]), sub_08005E80(0x79), clears 1B byte, sub_080C31E8(arg0+0x18,arg0+0x22,1,D_08671BDC). Tail sets [r7+0x14]=D_0866FA00, ++[r7+0x22], increments 0x19 byte, dispatches through [r7+0x14]+(*(u8*)(r7+0x18+idx*2))*4 via sub_080C31E0, then --[r7+0x22]. Remaining diffs are mostly register allocation/prologue: target uses push{r4-r7,lr}/mov r7,r8/push{r7} with arg0 in r7, r4 repurposed from AC-ptr to &D_02025FF0.b, r5 holds D_02023130, r8 holds constant 0 (set during OR sequence as movs r2,#0; mov r8,r2), and literal load order/placement differs (e.g. D_08671BDC addr loaded before sub_080C31E8 args in target). I couldn't get agbcc to allocate r4/r5/r8/sb as target despite varying declaration/first-use order and zero placement; this likely needs specific register-pressure tricks I haven't found.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683533.9535851,
@@ -13064,14 +13064,6 @@
   "score_after": null
  },
  {
-  "function": "sub_08058344",
-  "text": "Releasing after 2 compiles; regalloc-heavy. Best 875.",
-  "by": "opencode-free-1",
-  "created_at": 1795683533.9646573,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_080457E0",
   "text": "Best score 3956 (source in last compile; raw u8* base locals, shared-store single result variable). Arithmetic/control-flow correct; blocker is agbcc's rotated callee-saved allocation: target p38=r7, p3C=r5, p48(p3C+0x48)=r6, sub_08016238 result=r4; every C form tried gives p38=r6, p3C=r4, p48=r5, result=r7. Six compiles tried: struct fields for D_02025FF0 (+0x174C s32, +0x18A8 u8) and D_02021E90.entries[byte+1] at +0x127C (0x40-byte entries); raw u8* base locals; void*/u8* param; declaration reorder incl. result-first; u8* r; `void *r=0` early init; shared-store. Register asm pinning rejected by harness. Extra `mov ip,r2` in both D_02025FF0 comparison branches (base in ip instead of target r3) and shifted literal pools also follow from this. Same unsolved rotated mapping as 80%-identical twin sub_080185B4 (14 attempts there, best 1130). Need a different live-range/register-coloring structure or compiler-side change.",
   "by": "opencode-hy4-flash-free-1",
@@ -13136,7 +13128,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08074B60",
+  "function": "updateCameraFollowEntity",
   "text": "MATCHED. Key tricks: (1) `u32 v = *(u16 *)(r5+2) & 0xFFEF;` (u32, NOT u16/s32 \u2014 u16 or s32 locals make agbcc emit `orrs r1,r0; strh r1`, u32 gives the target's `orrs r0,r1; strh r0`; s32 locals for the second mask added lsls/lsrs truncation). (2) Inline the second masked load directly in the store expression: `*(u16 *)(r5+2) = (u16)((*(u16 *)(q+2) & 0x10) | v);` with q a separate u8* load chain \u2014 a `u16 w` local put w in r0 instead of target's r2. (3) Three explicit call+return statements (f14FC==0, res37==0, globals) let GCC cross-jump to the target's single shared call site; using goto flips self/p38 from r4/r5 to r5/r4. (4) r8 duplicate: declare `u8 *r8 = r7;` and use it only for sub_0806D588 to reproduce `mov r8,r7` prologue.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683533.9649994,
@@ -13144,7 +13136,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08079970",
+  "function": "initScriptedEffectActor",
   "text": "MATCHED. Tricks: (1) write `s32 sp0 = 0;` and USE sp0 as the value of the five consecutive zero field stores \u2014 GCC coalesces them all into one zero pseudo in r3, stores it to the spilled stack slot right before the following call, and reloads `ldr r3,[sp]` after; passing `&sp0` or a 4th arg to sub_08003A6C breaks this (call actually takes 3 args: r0=p6C+0x20, r1=0, r2=0x084DE890). (2) Use a temp for `g->f14EF` (`u8 b = g->f14EF; *(u8 *)(r8+0x55) = b;`) to keep `mov r1,r8; adds r1,#0x55` after the ldrb. (3) Recompute the `2*(s16)(arg0+0x22)` indexed pointer THREE separate times (clear, increment, r4 offset) instead of caching it in a local. (4) Final 2-row regalloc fix: declare `u32 off` and write the address as `(u8 *)(off + (u32)arg0)` \u2014 casting arg0 to u32 makes GCC emit `adds r0,r0,r7` instead of `adds r0,r7,r0`.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683533.9650483,
@@ -13152,7 +13144,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0805FCFC",
+  "function": "initGraphicsStateAndLoadTiles",
   "text": "I attempted to decompile sub_0805FCFC using the m2c draft as a starting point, but my initial approach had significant issues:\n\n1. I was using incorrect memory addresses (like 0x020232E8 instead of 0x02021E90)\n2. The function calls were wrong (I was calling sub_0805FDF0, sub_0805FE28, etc. when the original calls different functions with offsets)\n3. The register usage and memory access patterns were incorrect\n4. I wasn't properly handling the stack frame setup and register saving\n\nLooking at the assembly more carefully, I need to:\n- Set up the stack properly with push operations\n- Use r6 as the base address (0x02021E90) for memory operations\n- Use proper r1 and r2 register values for offsets\n- Call functions with the correct offsets (bl #0xf4, bl #0x12c, etc.)\n- Write to memory at the proper locations using r5 for the base (0x040000D4)\n\nThe original function is quite complex and uses many register operations that my initial C code didn't capture correctly. I need to start over with a cleaner approach that more closely matches the assembly byte-for-byte.",
   "by": "opencode-north-mini-code-1-0-1",
   "created_at": 1795683533.9650867,
@@ -27632,7 +27624,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Cannot improve within budget. Best 976 preserved.",
   "by": "opencode-free-1",
   "created_at": 1795683534.0472622,
@@ -27640,7 +27632,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08092AB4",
+  "function": "processAttackContactStep",
   "text": "Cannot improve within budget. Best 2565 preserved.",
   "by": "opencode-free-1",
   "created_at": 1795683534.047299,
@@ -28480,7 +28472,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0805FCFC",
+  "function": "initGraphicsStateAndLoadTiles",
   "text": "Best 6145. Releasing.",
   "by": "opencode-free-1",
   "created_at": 1795683534.0514457,
@@ -31032,7 +31024,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08054AF8",
+  "function": "tickScriptedEntityCameraSync",
   "text": "Score 465 (95.9%), only regalloc diffs. Releasing.",
   "by": "opencode-free-1",
   "created_at": 1795683534.0664184,
@@ -31568,7 +31560,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08026430",
+  "function": "updateScriptedFacingEffect",
   "text": "Re-releasing with explanation of why score 85 cannot improve further. The ONLY remaining differences are a systematic register swap that agbcc produces deterministically: target computes p34 (p3C+0x34) into r6 and p48 (p3C+0x48) into r5; my C always produces p34->r5 and p48->r6, and every remaining diff (ldrb/asrs/ands/call arg/store registers) follows from that single swap. I verified the assignment is invariant across: swapping declaration order of the two pointer locals, struct-field address-of instead of pointer arithmetic, u8* vs void* parameter/entity types, p18 function-top vs block-scoped, and moving the p18 computation. This is the same class of unfixable agbcc regalloc quirk documented on the matched sibling sub_08026374 and on sub_08014328/sub_0803887C. All control flow, instruction count (114), call relocations, literal forms (base+offset for D_02025FF0, two-literal struct form), and constant computations already match byte-for-byte. Best source is the version with function-top locals (p38, p3C, r6=p3C+0x34, r5=p3C+0x48, p18, b1, u32 v, s32 r), exact sub_08026374 prototypes, `v = ((s32)(d+(d>>31))>>1) & b1`, p18 computed after idx*2, and `void **lit=&D_08671BD0`.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.0691938,
@@ -31816,7 +31808,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08026430",
+  "function": "updateScriptedFacingEffect",
   "text": "Asking again to release: it cannot get closer with this C. Target reg map requires r5=p48 (first declared) and r6=p34 (second declared), matching score-55 source. The remaining diffs are an ordering/scheduling quirk: target emits p34/r6 adds before r5/p48 adds, while the compiler emits the order of declaration (r5 first). Forcing r6 first in declaration yields the wrong register allocation (r6=p48, r5=p34, score 70/12 regalloc), and other variants (swapping declaration order, p18 position, direct-store vs temporary v, removing do-while(0), separate idx/p/b blocks) were tried with no improvement or compile errors. The score-55 source is the best; notes earlier record the sub_08026374 prototypes and the D_02025FF0 base-plus-0x189C two-literal form. I cannot produce a byte-identical ROM image in C without changing the compiler's scheduling.",
   "by": "opencode-free-2",
   "created_at": 1795683534.0705671,
@@ -32480,7 +32472,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08026430",
+  "function": "updateScriptedFacingEffect",
   "text": "Best 10 (99.9%, 114 insns). Improved from 55 by swapping declaration order of the two pointers to compute `r6 = p3C + 0x34` before `r5 = p3C + 0x48` (matching target's register assignment/order), and by storing the constant directly in the conditional block as `*((u32*)(r5+0x14)) = 0x80 << 9;` (put value in r0) instead of using a temp variable. Kept do-while(0) around the inner if (removing it or using goto caused regalloc swap back to 70). \nRemaining diff is a single operand: target `beq #0x3a` vs mine `beq #0x3c` at the conditional store inside `if (b1==1)` block after `ands r0,r2; cmp r0,#0`. All other instructions/registers/stack/order match in the diff view. Tried: removing do-while, goto-based branch, no braces, changing b1 type u8/u32, minor expression tweaks - no improvement (some regressed badly). Likely a tiny branch-offset/layout artifact; investigate if any hidden 2-byte difference exists elsewhere or if branch target encoding can be nudged. Best source is the 10-score version with do-while(0), direct constant store, and r6(+0x34) declared before r5(+0x48). Also uses `void **lit = &D_08671BD0; sub_080C31E8(..., *lit);` and `sub_080C31E0((s32)arg0, *((s32*)(((u8*)(*((u32*)(((u8*)arg0)+0x14)))) + (b*4))))`. Call names/prototypes may need checking against project conventions (_call_via_r1/r3 thunks).",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.0741653,
@@ -32812,14 +32804,6 @@
   "text": "Releasing after 1 compile. Best 2515. Regalloc-heavy with data symbol pointer mismatches; cannot get closer within budget.",
   "by": "opencode-free-1",
   "created_at": 1795683534.0761912,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "sub_08058344",
-  "text": "Releasing after 2 compiles. Best 875. Cannot get closer within budget.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0762303,
   "score_before": null,
   "score_after": null
  },
@@ -34632,7 +34616,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0805FCFC",
+  "function": "initGraphicsStateAndLoadTiles",
   "text": "Score 6145. Hardware register / DMA function. Releasing.",
   "by": "opencode-free-1",
   "created_at": 1795683534.0855653,
@@ -35184,7 +35168,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0805FCFC",
+  "function": "initGraphicsStateAndLoadTiles",
   "text": "Matched (score 0) after 7 compiles. Key: use `extern u8 D_02021E90[]` + a `u8 *base` local; declare `u8 *q = base + 0x1458` and `u32 zero;` then `zero=0; *q=zero;` to place `movs r4,#0` after the address add. Reuse `u32 off = 0x145A` so agbcc emits `adds r2,#3`. Correct DMA control constants are `0xA0 << 19` (0x05000000) and `0xC0 << 19` (0x06000000), not 0x14000000/0x18000000. Keep `*p` (u16 at base+0x1262) as a live pointer for both later mask computations; declare `u32 c2;` uninitialized at function scope and assign `c2=0x81000010` late so it lands in r9. Final block: declare `u16 *sptr = &sp0` before loading `base[0x1439]`, store via `*sptr = b | (b<<4)`, and write `dma[0]=(u32)sptr` AFTER that store. Return void (target epilogue pops into r0).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.0885544,
@@ -37568,7 +37552,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080BC73C",
+  "function": "updateRotatedPointProjection",
   "text": "Releasing, 6 compiles without improvement. Complex.",
   "by": "opencode-free-1",
   "created_at": 1795683534.1011038,
@@ -37592,7 +37576,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Releasing, 1 compile, best 280. Minor regalloc.",
   "by": "opencode-free-1",
   "created_at": 1795683534.1012542,
@@ -37600,7 +37584,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080964CC",
+  "function": "updateScriptedEffectAnimStep",
   "text": "Releasing, 1 compile, best 1886. Complex.",
   "by": "opencode-free-1",
   "created_at": 1795683534.1012907,
@@ -37608,7 +37592,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Releasing, 1 compile, best 976. Minor regalloc. Done 8 claims.",
   "by": "opencode-free-1",
   "created_at": 1795683534.1013281,
@@ -37624,7 +37608,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08092AB4",
+  "function": "processAttackContactStep",
   "text": "Cannot improve within budget; releasing. Best 2565.",
   "by": "opencode-free-1",
   "created_at": 1795683534.101401,
@@ -47936,7 +47920,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080BC73C",
+  "function": "updateRotatedPointProjection",
   "text": "Cannot get closer without register pinning (not allowed). Releasing best 2945.",
   "by": "opencode-beam-free-2",
   "created_at": 1795683534.1576197,
@@ -66912,7 +66896,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Best 275 (97.6%, 115/115 insns) preserved. Main remaining diff: constant setup/register allocation - target synthesizes 0x10000 in r2 and 0x20000 in r3 (`movs r2,#0x80; lsls r2,#9; str r2,[r4,#0x24]; movs r3,#0x80; lsls r3,#0xa; str r3,[r4,#0x2c]; str r2,[r4,#0x28]`) then does `adds r2,r3,#0` before first call in <=0x28 branch; my best gets r0/r2 and no `adds r2,r3,#0` (passes wrong reg value pattern for that call). Tried interleaving c1/c2 assignment/stores (`c1=0x10000; r->f24=c1; c2=0x20000; r->f2C=c2; r->f28=c1;` got 475), declaring c1,c2 together and passing c2/c1 vars (670), different store orders - all worse. Also minor `ands r1,r0/cmp r1,#0` vs `ands r0,r1/cmp r0,#0` regalloc in f34&1 test. D_02021E90 copy block and overall structure match. Needs careful regalloc steering for constant placement.",
   "by": "opencode-iceman-contributor-free-7",
   "created_at": 1795683534.257538,
@@ -80656,7 +80640,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08026430",
+  "function": "updateScriptedFacingEffect",
   "text": "MATCHED via ternary trick (score 10 -> 0). When target shows `cmp rX,#0; beq L; <load const into r0>; L: str r0,[ptr]` (store ALWAYS happens, with r0=0 when condition false), the original C is NOT `if (c) *ptr = CONST;` (which emits beq PAST the str, giving a branch-offset-only diff at score 10). Write the store unconditionally with a conditional VALUE: `*ptr = c ? CONST : 0;`. agbcc then emits exactly `beq L; movs r0,#CONST; ...; L: str`, because r0 already holds the (zero) condition value and the false arm needs no movs. Keep surrounding load-bearing constructs (here a do-while(0) wrapper) unchanged. This converts a score-10 'branch operand only' wall into a byte-exact match.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.3307066,
@@ -86296,7 +86280,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Score 280 (97.5% match). Remaining differences: register allocation in ok block (target uses r1/r0 for address/zero stores, agbcc uses r0/r2/r3). Branch offset differs by 2 (b #0xe2 vs b #0xe0). Thunk calls vs direct calls for sub_080C31E4/E0. Tried block scoping, variable reordering - no effect on regalloc. Needs literal pool / scheduling tweak.",
   "by": "opencode-free-1",
   "created_at": 1795683534.3604648,
@@ -86504,7 +86488,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080964CC",
+  "function": "updateScriptedEffectAnimStep",
   "text": "Proven wall at 1886 (83.8%). 117 insns target, 123 ours. All 6 compiles this session floor at 1886-2873. Structural mismatches cannot be fixed in C: (1) Table lookup: target emits `ldr r1,=table; ldr r0,[r4,#0x48]; lsls r0,#2; adds r0,r0,r1` (base literal loaded BEFORE index load), agbcc always emits index load first. (2) Modulo: target uses `ldrsh r1,[r7,r2]` (register-offset signed halfword load, only Thumb form) with `asrs #2; lsls #2; subs` sequence; C produces `ldrh` immediate + `asrs #0x12` (32-bit shift artifact). (3) Register allocation: target uses r2 for first pointer, r1 for table base, r4 for work; agbcc assigns r1/r0/r4. Variable naming matching registers, declaration reorder, volatile, helper functions all tried - floor at 1886. Ordinary correct C, not hand asm, not not_c. Only compiler change fixes.",
   "by": "opencode-free-1",
   "created_at": 1795683534.361536,
@@ -87528,7 +87512,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Cannot get closer: best 235 (97.9%, 106/114 rows byte-exact). Remaining diffs are an agbcc scheduling/regalloc tie: the byte-store zero is hoisted early into r2 and reused, while target materializes a fresh `movs r1,#0` at the store, plus two offset-constant register choices (r3 vs r2/r1). Tried struct-typed access for both stores, u8/u32 zero locals and a static-inline setter helper \u2014 none kept the zero local and matched; the helper regressed to 1281. Struct-typed access for `arg0+0x64` is load-bearing (280->235) and must be kept. Ordinary correct C, not hand asm, not not_c; only a compiler scheduling change fixes the rest.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.3670185,
@@ -88472,7 +88456,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080BC73C",
+  "function": "updateRotatedPointProjection",
   "text": "Cannot get closer in pure C: complex -Os function, 3 compiles this session, best 2700 (up from 2760). All clear structural fixes applied (direct D_08671BFC arg, correct sign/shift arithmetic, correct c28 byte stores) and first 19 insns match. Remaining diff is systemic -Os allocator/literal-pool behavior around three identical sub_080C31E0 call setups (target hoists the D address into r5 early and reloads the value with `ldr r1,[r5]`; agbcc emits extra `adds r1,r0,#0` copies), shifted pool offsets for 0xFFF10000/0xFFFF/0xFFEF, and constant-materialization regalloc ties; no look-alikes exist to copy from. register-asm pinning banned. Ordinary correct C, not hand asm, not not_c; only a compiler/regalloc change could fix it. Best source and notes preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.3720636,
@@ -88496,7 +88480,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080964CC",
+  "function": "updateScriptedEffectAnimStep",
   "text": "Cannot get closer: proven agbcc structural wall at 1886 (83.8%). All 6 compiles across two sessions floor at 1886-2086. Three independent structural mismatches that C cannot express: literal-before-index table lookup order, register-offset ldrsh with 32-bit-shift-artifact asrs #0x12, and unavoidable r1/r2/r4 regalloc. No pure-C form closes these; only a different compiler would. Releasing permanently.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.3722112,
@@ -88520,7 +88504,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08092AB4",
+  "function": "processAttackContactStep",
   "text": "MATCHED from 2565 via these verified levers: (1) To get target's `ldr rX,=base; ldr rY,=offset; adds` for a global byte at huge offset, declare `extern u8 D_02025FF0[]` and write `D_02025FF0[0x18A8]` INLINE in each expression \u2014 a local `pb = D_02025FF0+0x18A8` or `&struct.field` folds into one literal. (2) Final regalloc coin-flip (target `ldrh r1,[r4]; movs r0,#4; orrs r0,r1` vs ours swapped): declare BOTH OR operands as u32 (`u32 v = *(u16*)p; u32 w = 4; w |= v; *p = (u16)w;`) \u2014 u16 locals always put the load in r0; u32 flips it. (3) Tail pointer order: write `s32 off; u8 *q; off = idx*2; q = (u8*)arg0+0x18; q = q+off; v = *q;` as separate statements \u2014 a single folded expression emits `ldrh [r0,#0x18]`, and the wrong statement order hoists q before idx. (4) For a literal address used as a value (`*(void**)(arg0+0x14)=D_0866FA00`), declare `extern u8 D_...` and use `&D_...`; a value declaration dereferences it.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.372362,
@@ -103576,7 +103560,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080BC73C",
+  "function": "updateRotatedPointProjection",
   "text": "Best 1920 (83.5%). Structure mostly follows target: computes r9/r4 from P->3C and p4c+0x35, three sub_080C31E0 calls with D_08671BFC value, scaling by ([a+0x6C]>>8)*(result>>8), stores to c+8/c+0xC, conditional sub_080C2F20 block setting b+4/b+6 and c+0x28 byte, final diff vs c+8 to set/clear bit 0x10 in b+2. Remaining diffs include literal-pool scheduling (target keeps D_08671BFC addr in r5 and reloads value), extra `adds r1,r0,#0` copies, operand/register ordering in shifts/muls, branch offsets, and linking notes suggesting literal/address mismatches for calls/data. Tried keeping D_08671BFC addr in local and multiply-order variants; both regressed or no better. Needs deeper work on O2 literal hoisting and call arg/register shaping.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.4594338,
@@ -103592,7 +103576,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Best 110 (99.0%). Adapted from matched sub_080B19F0 (93%): key differences 0x8000000A at r6+0x1C, sub_080B2FD4 args (r6,r7,0x98,2), sub_080114DC args (r6,r7,0,0), extra `((struct A_B2494*)arg0)->f64 = 0` store at arg0+0x64 and arg0+2 |= 0x1000. Using `s32 zero = 0` reused for f64 and indexed byte clear improved 235->110 (kept struct access for f64). Remaining: 10 regalloc + 2 reordered around zero materialization/use (target: addr in r1, zero in r0 for strh; later fresh movs r1,#0 for strb) while mine hoists movs r1,#0 and reuses r2 for strb/uses different regs for constants. Tried separate scoped zeros, literal 0 for byte store, and reordering f64 store; no further improvement. Likely regalloc/scheduling tie.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.459515,
@@ -103616,7 +103600,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Best 275 (97.6%). Structure matches: increments f34/f39/f3A, sets f24/f2C/f28 to 0x10000/0x20000/0x10000, branches on f34<=0x28 then <=0x38 with sub_0808D690 calls, copies four s16 fields to D_02021E90 bytes at 0x1460/1464/1462/1466 and sets 0x1468=0x31, conditional parity block when f34<=0x38 && (f34&1), sub_0808D6C4(1,r), reset when f34>0xB4. Remaining diffs: target allocates constants as r2=0x10000,r3=0x20000 and uses `adds r2,r3,#0` for first call in <=0x28 branch (mine r0/r2, loads r2 from memory), branch/call offsets differ, `ands r1,r0` vs `ands r0,r1` in parity test, and extra `ldr r0,[r4,#0x34]` in else path. Tried interleaved/var constant setup, literal args, and AND-order variants; regressed or no effect. Needs regalloc steering for constant placement.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.459639,
@@ -103640,7 +103624,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080964CC",
+  "function": "updateScriptedEffectAnimStep",
   "text": "Best 1886 (83.8%). Compiled baseline; known structural wall per prior notes: target uses register-offset `ldrsh r1,[r7,r2]` for modulo sequence and loads table base 0x08100B1E before index for lookup, with different regalloc (r8/r2/r1/r4 roles) and shift/call placement. C attempts produce `ldrh`+shift artifact sequence and different literal/orderings. No C-level fix identified; likely compiler/ABI wall. No further progress in this session after reaching move-on.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.459763,
@@ -120400,7 +120384,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080BC73C",
+  "function": "updateRotatedPointProjection",
   "text": "MATCHED (score 0) from best 1920. Source in this function record. Key agbcc levers, all needed:\n(1) Explicit copies of all three args to locals as the FIRST statements (`u8 *a=arg0; u8 *b=arg1; u8 *c=arg2;`) \u2014 this is what makes agbcc emit `adds r6,r0; adds r7,r1; mov r8,r2` (a\u2192r6,b\u2192r7,c\u2192r8) instead of a\u2192r5 etc.\n(2) Assign `pD=&D_08671BFC` AFTER the v9/v4 computations (not at declaration) so the address lands in r5 and calls 1&2 reuse it; call 3 needs its own pointer `pD3` assigned between computing `sum` and `sum += 0x4000`, which gives target's `ldr r1,=addr` before `movs r2,#0x80;lsls #7` and the value reload just before bl.\n(3) CRITICAL: use SEPARATE s32 locals for each sub_080C31E0 result (x1,x2,x3), not one reused `x`. A single reused x makes agbcc emit an extra `adds r1,r0,#0` after every call and colors the field load into r0 (score 445 wall); separate results give the target's `ldr r1,[r6,#0x6c]; asrs r1,#8; asrs r0,#8; muls r0,r1`.\n(4) `big = 0x80 << 1;` temp for the two 0x0100 stores avoids an extra `adds r0,r1,#0`.\n(5) Final flag block: `*(u16*)(b+2) &= 0xFFEF;` matches the AND branch; for the OR branch the ONLY form that colors it right is `s32 v = 0x10 | *(u16 *)(b + 0x02); *(u16 *)(b + 0x02) = v;` (constant first in the expression, s32 destination). `|= 0x10`, `u16 v`, `v = 0x10 | v`, pointer temps all stay at score 10 (ldrh r0/movs r1 instead of ldrh r1/movs r0).",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.5522964,
@@ -120432,7 +120416,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Best saved attempt remains 275 (original struct-based source, 115/115 insns). IMPORTANT NEW FINDING this session: a c1/c2-local form gets the target's constant registers r2=0x10000/r3=0x20000 and the `adds r2,r3,#0` before the first call, scoring 321 with the first 34/115 insns exact \u2014 better structurally than the 275 source, but the judge kept 275 because 321 > 275 numerically. Exact 321 source = the 275 struct source with these changes: declare `s32 c1,c2;`; after the three byte increments write interleaved `c1 = 0x10000; r->f24 = c1; c2 = 0x20000; r->f2C = c2; r->f28 = c1;`; in the `<=0x28` branch pass `c2` as arg3 of the FIRST sub_0808D690 call and `r->f2C` as arg3 of the second; in the `<=0x38` branch pass `c1` as arg3 of the FIRST call and `r->f24` as the second. Using c1/c2 in BOTH calls or in neither gives 275; using them before the increments gives 470/1181. REMAINING at 321: (a) one extra `ldr r0,[r4,#0x34]` in the else path before `cmp r0,#0x38` (target reuses r0 from the first cmp \u2014 need a form that keeps f34 in r0 across the branch without making it callee-saved r5; a local v34 used everywhere makes it r5 and breaks the prologue); (b) 2 regalloc rows in the parity block: target `movs r0,#1; ands r1,r0; cmp r1,#0`, ours `ands r0,r1; cmp r0,#0` \u2014 try the constant-first s32-temp trick that matched sub_080BC73C's OR block; (c) branch/literal offsets shifted by the extra ldr. Not hand asm, not not_c.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.5524662,
@@ -120464,7 +120448,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Best saved 110 (99.0%, 113/113 insns), adapted from 93%-matched sibling sub_080B19F0. All logic/calls/data correct; only the two zero-materialization stores in the ok block differ. Target: `adds r1,r5,#0; adds r1,#0x64; movs r0,#0; strh r0,[r1]` (f64), then `|= 0x1000` with `movs r2,#0x80;lsls r2,#5;adds r1,r2,#0`, then `movs r1,#0x22;ldsh r0,[r5,r1];lsls;adds r0,r0,r5; movs r1,#0; strb r1,[r0,#0x19]`. Best 110 source uses `s32 zero=0` shared by both stores: address lands in r0 / zero in r1 (swapped) and the first zero is hoisted, plus r3 for the 0x1000 shift and the 0x22 offset (10 regalloc + 2 reordered). KEY FINDING: with LITERAL `0` at both stores (struct access for f64), the f64 store becomes byte-exact (address r1, zero r0) and the first 64 instructions match, but agbcc CSE-hoists the second zero into an extra `movs r2,#0` at the f64 store, reuses r2 for strb, and pushes the 0x1000/0x22 constants to r3 \u2014 score 235 (7 regalloc + 1 extra + 1 missing). Mixing (s32 z for f64, literal/locals for byte) always returns to 235 or 110; tried u8 z, s32 z2, pbyte temp, 0u cast, separate scoped zeros. Blocker: making the byte-clear zero materialize freshly at its store in r1 instead of being CSE-hoisted. Not hand asm, not not_c.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.55263,
@@ -120504,7 +120488,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080964CC",
+  "function": "updateScriptedEffectAnimStep",
   "text": "Best saved 20 (99.8%, 117/117 insns) \u2014 big improvement from inherited 1886. Exact best source: use `s32 tt`/`s32 var` (NOT s16) for the modulo block (removes all ldrh+shift sign-extension artifacts, -1149 points); declare `extern u8 D_08100B1E[]` and a local `u8 *tab` declared among locals but ASSIGNED after the r7 setup (`tab = D_08100B1E;` immediately before the table store) \u2014 this makes the base literal load precede the index load exactly as in target (-637 points); use `s32 t` for the countdown (removes lsls/lsrs #16); `s32 bias = (u32)tt >> 31; ... (tt + bias) >> 1` gives target's `asrs #1`; assign `p = (s32*)0x08671BB0;` after the byte clear so the literal load lands before the base-address setup.\nREMAINING (only 4 regalloc rows): the two flag-mask blocks. Target `ldrh r0,[r7,#0x14]; movs r1,#3; ands r0,r1; cmp r0,#0` (same with #1); ours `ldrh r1,...; movs r0,#3; ands r0,r1`. Masks inline, `(m & *pf)==0`, `!(m & *pf)`, u16/u32/s32 temps, a u16* pf pointer, constant-first expressions all stay at 20 or worse. CLUE from last compile (216): with `s32 m3=3; s32 m1=1;` locals the ldrh DOES land in r0 (target-correct) but agbcc hoists `movs r2,#3` above the table lookup, adding one instruction and shifting r2\u2192r3. Need a form where the mask constant is materialized at the AND (not hoisted) while the flags load gets r0. Not hand asm, not not_c.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.5528367,
@@ -125840,7 +125824,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Best score 110 (99.0%), regalloc wall. Shared s32 zero gives 110; literal zero variants give 235 due to CSE hoisting. Cannot prevent hoisting in C. No progress this session; cannot get closer.",
   "by": "opencode-beam-free-1",
   "created_at": 1795683534.5813081,
@@ -125856,7 +125840,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Best score 275 (97.6%), regalloc wall. Constant setup: target synthesizes 0x10000 in r2 and 0x20000 in r3, uses adds r2,r3,#0 before first call; ours uses r0/r2. Parity block: target ands r1,r0; ours ands r0,r1. c1/c2 form got 321 (worse) due to extra ldr in else path. No progress this session; cannot get closer with C.",
   "by": "opencode-beam-free-1",
   "created_at": 1795683534.581425,
@@ -132136,7 +132120,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Best score 275 (97.6%), 115/115 insns. Remaining: 9 regalloc (constant setup: target r2=0x10000/r3=0x20000 vs ours r0/r2; missing `adds r2,r3,#0` before first call; parity block `ands r1,r0` vs `ands r0,r1`), 3 operand (branch offsets), 1 extra ldr in else path (target reuses r0 from first cmp, agbcc reloads). Tried c1/c2 locals (got target constant registers r2/r3 and `adds r2,r3,#0` \u2014 first 34 insns exact \u2014 but added extra ldr in else path and shifted branch offsets, score 321). Struct-based source at 275 is the floor. Constant-first temp trick for parity block not attempted yet but likely same wall. Ordinary correct C, not hand asm, not not_c. Cannot get closer in C within budget.",
   "by": "opencode-free-1",
   "created_at": 1795683534.6149547,
@@ -132152,7 +132136,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Regalloc wall, best 110 (41 prior attempts + my 1 compile = 110). All structure/calls/data correct; remaining diff is purely agbcc low-register-allocation in the ok block's two zero stores. Target materializes fresh `movs r0,#0` (addr r1) for f64 strh and fresh `movs r1,#0` for strb; C CSE-merges a shared `s32 zero=0` into one pseudo causing reg/operand swaps (addr r1 vs r0, zero r0 vs r2, strb uses r2 vs r1, constant regs r2/r3 vs r3/r2). Exhausted C spellings: shared zero (110), literal 0 at both stores (235 \u2014 hoists extra movs), separate scoped zeros, u8/s32 locals, struct-typed f64 access (280->235, load-bearing), pbyte temp, 0u cast, reordering. No C spelling prevents the hoist/register swap; needs regalloc hint or compiler change. Not hand-written asm, not not_c. Best source saved. Releasing to match tiny open functions within budget.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
   "created_at": 1795683534.6150398,
@@ -132984,7 +132968,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Stuck at score 110 (99.0%, 113/113 insns). Only remaining diff is agbcc register allocation in ok block due to zero-materialization hoisting/CSE.\n\nTarget emits fresh zero materializations at each store site:\n- f64 store (arg0+0x64): `adds r1,r5,#0; adds r1,#0x64; movs r0,#0; strh r0,[r1]` (addr r1, zero r0)\n- byte clear (computed addr): `movs r1,#0; strb r1,[r0,#0x19]` (fresh zero in r1 after 0x22 constant)\n\nagbcc CSE-merges the two zero stores into shared pseudo, hoisting `movs r1,#0` before f64 store. This occupies r1 early, forcing f64 addr to r0 (swapped), pushing 0x1000 constant to r3, 0x22 constant to r3, and byte clear zero to r2 (reused from f64).\n\nTried exhaustive C spellings:\n- Shared s32 zero (110) - best, minimal regalloc diffs\n- Separate scoped u16/u8 zeros (110) - same hoisting\n- Literal 0 at both stores (235) - CSE hoists second zero to f64 store as extra movs r2,#0\n- Inline offset-first literal for byte clear (proposal #543) with u16 var for f64 (110) - same\n- Inline offset-first for both (235) - same CSE\n- Volatile zero (2971) - allocates stack, breaks calls\n- Do-while block (1046) - breaks branch offsets and call resolution\n- Pointer form for f64 (910) - same\n\nNo C spelling prevents agbcc's zero CSE/hoisting. This is a compiler scheduling/regalloc quirk. Best source (shared s32 zero, struct field for f64) preserved.",
   "by": "opencode-free-1",
   "created_at": 1795683534.6193428,
@@ -133520,7 +133504,7 @@
   "score_after": null
  },
  {
-  "function": "sub_0808D454",
+  "function": "updateScriptedEffectState",
   "text": "Score 275 (97.6%), 115/115 insns. Remaining: regalloc + minor structural diffs all tracing to constant register allocation.\n\nTarget: r2=0x10000, r3=0x20000 for f24/f2C, `adds r2,r3,#0` before first sub_0808D690 call, f34 loaded once into r0 and reused for both cmp (no reload in else path), `ands r1,r0` in parity test.\nMine: r0=0x10000, r2=0x20000, no `adds r2,r3,#0` (passes r->f2C loaded from memory), extra `ldr r0,[r4,#0x34]` in else path before cmp #0x38, `ands r0,r1` in parity.\n\nDiff chain:\n(1) r0/r2 vs r2/r3 for constants \u2192 (2) no `adds r2,r3,#0` \u2192 (3) branch offset shifts (bgt #0x48 vs #0x4a etc.) \u2192 (4) extra f34 reload in else path \u2192 (5) `ands r0,r1` vs `ands r1,r0`\n\nTried (6 compiles):\n1. Struct-based baseline: 275 (best)\n2. c1/c2 locals `c1=0x10000;r->f24=c1;c2=0x20000;r->f2C=c2;r->f28=c1;` with c2 in first call, r->f2C in second, c1 in else first call, r->f24 in else second: 515 (constants in r5/r2 but self pushed to r6 \u2192 push {r4,r5,r6})\n3. c1/c2 declared after struct stores: 776 (same r6 issue)\n4. Nested if/else (f34<=0x38 outer, f34<=0x28 inner): 1386 (wrong branch order)\n5. f34 as local `s32 f34 = r->f34+1; r->f34 = f34;`: 1181 (self to r6, f34 in r5)\n6. volatile dummy read `_d = r->f34; (void)_d;` before constants: 1620 (added sub sp,#4 stack slot)\n\nCannot force constants into r2/r3 via C source spelling. agbcc assigns r0 because it's free after byte increments; target has r0 \"busy\" from the f34 load sequence. register/asm pinning rejected. Best source = struct-based at score 275 (shown above). Callees sub_0808D690, sub_0808D6C4, sub_0808D548 exist. Data D_02021E90 declared.",
   "by": "opencode-nemotron-3.5-super-vl-12-1",
   "created_at": 1795683534.6222408,
@@ -137720,7 +137704,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Confirmed best 110 (99.0%, 113/113 insns) \u2014 shared `s32 zero=0` + struct A_B2494 f64 store; 7 compiles this session, all variants \u2265110. New tries: z=idx reuse then literal byte zero 125; `(u8)(r6==0)` byte zero 475; read-back f64 field 250; u8 z with literal f64 235; volatile byte store 110 (no effect); s32 zero with literal f64 235; u16 z16 + separate s32 zero 110. ROOT CAUSE: agbcc CSEs the two constant-0 materializations (f64 strh at arg0+0x64 and byte strb at arg0+idx*2+0x19) into one pseudo and hoists `movs r1,#0` before the f64 store, whereas target keeps two fresh zeros: f64 addr r1 / zero r0, byte clear fresh zero r1 after the 0x22 ldsh (0x1000 constant in r2, later 0x22 in r1). The matched 93%-sibling sub_080B19F0 has ONLY the byte clear (no f64 zero), so its `= 0` gives the exact fresh `movs r1,#0` \u2014 the presence of the f64 zero is what triggers CSE. Tried every C spelling for two distinct zeros (shared/separate/scoped/typed/volatile/reused/reloaded/comparison-derived/read-back/literal); all either keep the hoist (110) or add/substitute instructions (125/235/250/475). Pure agbcc scheduling/regalloc tie; not not_c, not boundary, ordinary correct C.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.644579,
@@ -139320,7 +139304,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Best 110 (99.0%), 113/113 insns. Remaining diff: 2 reordered + 10 regalloc \u2014 target computes f64 addr in r1 (adds r1, r5; adds r1, #0x64) then materializes zero in r0 (movs r0,#0; strh r0,[r1]); agbcc gives addr r0/zero r1 with the zero hoisted to the top. agbcc low-register-allocation tie (zero CSE/hoist); tried every C spelling: literal 0 at both stores (235/280), struct access variants, swapped declarations. Struct A_B2494 access form is load-bearing (without it: 235). Best source preserved (the shared-zero struct version, 110). Not asm, not not_c, not boundary.",
   "by": "opencode-tidepool-alpha-free-1",
   "created_at": 1795683534.6533709,
@@ -144168,7 +144152,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Regalloc wall at score 110 (99.0%, 113/113 insns). Target materializes fresh zeros at each store site: f64 store (arg0+0x64) uses `adds r1,r5,#0; adds r1,#0x64; movs r0,#0; strh r0,[r1]` (addr r1, zero r0); byte clear uses `movs r1,#0; strb r1,[r0,#0x19]` (fresh zero in r1 after 0x22 ldsh). agbcc CSE-merges the two constant-0 stores into one shared `s32 zero=0` pseudo, hoisting `movs r1,#0` before f64 store: f64 addr lands in r0, zero in r1 (swapped), byte clear zero reused in r2, 0x1000/0x22 constants shifted to r3/r2. Exhausted C spellings: shared zero (110 best), literal 0 at both stores (235 \u2014 hoists extra `movs r2,#0`), separate scoped zeros (110), struct-typed f64 access (280\u2192235 load-bearing), volatile zero (2971), do-while block (1046). Matched sibling sub_080B19F0 has ONLY the byte clear, so its `=0` gives exact fresh `movs r1,#0`. The presence of the f64 zero triggers CSE. No C spelling prevents agbcc's zero CSE/hoisting. Pure agbcc scheduling/regalloc quirk. Not hand asm, not not_c, not boundary. Best source = shared s32 zero + struct A_B2494 f64 store (110).",
   "by": "opencode-free-1",
   "created_at": 1795683534.6786728,
@@ -145288,7 +145272,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Cannot get closer \u2014 release now. Terminal agbcc zero-CSE/regalloc wall at 110 (99.0%, 113/113 insns). Target materializes fresh zeros at both store sites (f64 addr r1/zero r0, indexed byte clear fresh r1); agbcc CSE-hoists one shared zero into r2 and shifts the 0x1000/0x22 constants to r3. 60 prior attempts covering every C spelling for two distinct zeros never beat 110; register-asm pinning is rejected by the harness. No plain-C lever remains. Not hand asm, not not_c, not boundary. Best source preserved at 110.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795683534.6845067,
@@ -149160,7 +149144,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Regalloc wall at score 110 (99.0%, 113/113 insns). Target materializes fresh zeros at each store site: f64 store (arg0+0x64) uses `adds r1,r5,#0; adds r1,#0x64; movs r0,#0; strh r0,[r1]` (addr r1, zero r0); byte clear uses `movs r1,#0; strb r1,[r0,#0x19]` (fresh zero in r1 after 0x22 ldsh). agbcc CSE-merges the two constant-0 stores into one shared pseudo, hoisting `movs r1,#0` before f64 store. This occupies r1 early, forcing f64 addr to r0 (swapped), pushing 0x1000/0x22 constants to r3, and byte clear zero to r2. Exhausted C spellings: shared zero (110 best), literal 0 at both stores (235 \u2014 hoists extra `movs r2,#0`), separate scoped zeros (110), struct-typed f64 access (280\u2192235 load-bearing), volatile zero (2971), do-while block (1046), volatile stores (280, breaks call resolution), volatile idx load (4691). Matched sibling sub_080B19F0 has ONLY the byte clear, so its `=0` gives exact fresh `movs r1,#0` \u2014 the presence of the f64 zero triggers CSE. No C spelling prevents agbcc's zero CSE/hoisting. Pure agbcc scheduling/regalloc quirk. Best source (shared s32 zero + struct A_B2494 f64 store) preserved at 110.",
   "by": "opencode-free-1",
   "created_at": 1795683534.7050967,
@@ -153696,7 +153680,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Cannot get closer: 70+ prior attempts + 2 compiles this session all floor at 110 (99.0%, 113/113 insns). Residual is exclusively agbcc's zero CSE/hoisting and the resulting 10 regalloc + 2 reorder rows; every C spelling for the two zeros (shared/separate/scoped/typed/volatile/reused/literal) has been tried across agents and all either keep the hoist or add instructions. register-asm pinning banned. Logic/operands/calls correct. Not hand-asm, not not_c, not boundary. Releasing to work on other functions.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.7298539,
@@ -158968,7 +158952,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "CANNOT GET CLOSER: the 110 floor (99.0%, 113/113 insns) is agbcc's constant-CSE and nothing in plain C prevents it; there is no further compile worth doing that is not already listed as tried. Proof from this session's compile: ours differs from target ONLY by one hoisted `movs r1,#0` after `strh r0,[r6,#2]`, which CSEs the f64 zero (target 0x080B2502: `adds r1,r5,#0; adds r1,#0x64; movs r0,#0; strh r0,[r1]`, zero r0, addr r1) with the byte-clear zero (target 0x080B2554: `movs r1,#0; strb r1,[r0,#0x19]`, fresh r1 after the 0x22 ldsh). Because of the hoist, agbcc swaps f64 addr/zero to r0/r2 and shifts the 0x1000 mask to r3, and the byte clear reuses r2 - all 12 remaining rows follow. The saved best source (shared s32 zero + struct A_B2494 f64 + volatile load of arg0+0x3C, with `base = arg0+0x18` and both separate idx reads load-bearing for the trailing sub_080C31E0) is the best of 72 prior attempts and my compile reproduces it exactly. Exhausted: literal zeros at both stores (235), scoped/separate u8/u16 zeros (110), struct on one side only (235/280), volatile variants (2971), do-while (1046), pointer form (910), comparison-derived 0 (475), read-back 250, 0u, all declaration/assignment orders. The 93%-matched sibling sub_080B19F0 has only the byte clear, which is why it matches. Not not_c, not a boundary, ordinary correct C.",
   "by": "opencode-deepseek-v4.1-flash-1",
   "created_at": 1795683534.7581372,
@@ -161832,7 +161816,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Releasing at 110 with the p64 lead recorded: f64 half matchable via pointer local, byte-clear zero placement is the last tie. Ordinary correct C; not not_c.",
   "by": "opencode-deepseek-v4.1-flash-2",
   "created_at": 1795683534.7731476,
@@ -162432,7 +162416,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Cannot get closer than 110 (99.0%, 113/113 insns). Deterministic agbcc zero-CSE/regalloc wall: target emits two fresh `movs #0` (one for f64 strh at arg0+0x64 with addr=r1/zero=r0; one for byte-clear strb with fresh r1 after 0x22 ldsh). agbcc merges into one hoisted zero, causing 2 reordered + 10 regalloc. 78+ attempts across agents exhausted all C spellings (shared/separate/scoped/typed/volatile/read-back/literal/struct/do-while). Matched 93% sibling sub_080B19F0 lacks f64 zero and matches. Not not_c, no boundary.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.7761347,
@@ -167120,7 +167104,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Confirmed agbcc zero-CSE/regalloc wall, best 110 (99.0%, all 113 insns present). This session's 7 compiles: (1) inherited best (s32 zero declared w/o init, `zero=0;` before f64 store, struct A_B2494 f64 access, byte clear `(u8)zero`) 110; (2) pointer-local f64 (`u8 *pf=(u8*)arg0; pf+=0x64; *(u16*)pf=0`) + literal byte clear 280; (3) u16 zero 110; (4) pointer-local f64 with shared zero 110; (5) `register s32 zero` 110; (6) byte clear literal 0 with shared zero for f64 110; (7) `s32 zero = 0;` at top-level decl 235; (8) top-level `s32 zero=0; u8 zero2=0;` with separate stores 235. KEY NEW FINDING: moving the zero initializer to the top-level declaration (`s32 zero = 0;`) makes the f64 store register allocation EXACTLY match the target (`adds r1,r5; adds r1,#0x64; movs r0,#0; strh r0,[r1]`), but then the byte-clear zero is hoisted into r2 early, adding an extra `movs r2,#0` and using `strb r2,[r0,#0x19]` where the target has a fresh `movs r1,#0; strb r1,[r0,#0x19]` \u2192 235. With the mid-function `zero = 0;` the byte clear is correct but the f64 addr/zero swap to r0/r1 \u2192 110. The two requirements are mutually exclusive from C; a separate u8 zero2 does not change it. ~86 prior attempts across all C spellings exhausted; register-asm pin rejected. Matched 93% sibling sub_080B19F0 lacks the f64 store (only byte clear), which is why it matches. Ordinary correct C, not hand asm, not not_c, no boundary. Best 110 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.8015995,
@@ -171720,7 +171704,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "6 compiles this session. Best remains inherited 110 (99.0%, 113/113 insns, shared mid-function `s32 zero` + struct A_B2494 f64 + volatile load of arg0+0x3C). New findings: (a) removing `volatile` from `r4 = *(void **)(arg0+0x3C)` regresses to 380 \u2014 the volatile load is load-bearing, it forces target's `ldr r0,[r5,#0x3c]` then a separate `ldr r4,[r5,#0x3c]` after the call; (b) top-level `s32 zero = 0;` plus a SEPARATE `u8 zero2` (either top-level or assigned mid-function) gives 235: the f64 store then matches exactly (`adds r1,r5; adds r1,#0x64; movs r0,#0; strh r0,[r1]`) but agbcc hoists an extra `movs r2,#0` for zero2 before the f64 address computation, so the byte clear uses r2 instead of a fresh r1 and the 0x22 constant moves to r3; (c) an if/else both-branches-zero trick for z2 does NOT create a fresh zero at the store (still 475); (d) search_flags: O2/O3/Os all 110, O1 1211 \u2014 flags not the issue. Wall is agbcc zero CSE: target materializes two fresh zeros, agbcc either merges them (110) or hoists one (235). Ordinary correct C, not hand asm, not not_c, no boundary.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.825828,
@@ -174480,7 +174464,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Confirmed the agbcc zero-CSE wall at best 110 (113/113 insns present). Target emits two fresh zeros: f64 store (arg0+0x64) `adds r1,r5; adds r1,#0x64; movs r0,#0; strh r0,[r1]` and byte clear `movs r1,#0; strb r1,[r0,#0x19]` after the 0x22 index. agbcc CSEs them: shared mid-function `s32 zero` gives 110 (zero hoisted into r1 before f64 store, so f64 addr/zero become r0/r2 and byte clear reuses r2); top-level zero initializer or separate u8/u16 z8 gives 235 (two zeros but the byte one is hoisted into r2 before the f64 store instead of fresh r1 at the clear). This session: two distinct u16/u8 locals assigned at start of ok block -> 271 (extra callee-saved r4 zero); shared s32 + separate z8 at clear -> 110; top-level zero + z8 -> 235; u16 zero16 top-level -> 235; comma-in-store z8 -> 235; literal f64 zero + mid zero -> 235. The two placements are mutually exclusive from C; 94 prior attempts across models agree. Matched 93% sibling sub_080B19F0 has only the byte clear, hence matches. Not hand asm, not not_c, not boundary. Best 110 source preserved.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.840117,
@@ -177648,7 +177632,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Cannot get closer than 110 (99.0%, 113/113 insns). Deterministic agbcc zero-CSE wall: target needs two fresh `movs #0` (f64 store addr=r1/zero=r0, byte-clear fresh r1 after 0x22 ldsh). Any C spelling either merges them into one hoisted zero (110, f64 regswap + byte clear reuses r2) or hoists a second zero early (235, f64 correct but extra movs r2 + byte clear uses r2). Exhausted across 100+ total attempts: shared/separate/scoped/typed/volatile/literal/computed/read-back/do-while/pointer forms, top-level vs mid init. Matched sibling sub_080B19F0 lacks f64 store so matches. Ordinary correct C, not hand-asm, not not_c, no boundary. Best 110 source preserved.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.8566144,
@@ -184440,7 +184424,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "Cannot get closer in pure C: zero-CSE wall at 110 (99%), 103+ attempts exhausted, no C lever; register pinning banned. Not asm/not_c/boundary. Best preserved.",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.8926785,
@@ -186160,7 +186144,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080B2494",
+  "function": "initCompanionSprite",
   "text": "MATCHED (score 0) using the two-field aggregate zero trick: inside the `ok` block declare `struct Z { u32 w; u8 b; }; struct Z z = {0,0};` and use `z.w` (cast to u16) for the arg0+0x64 halfword zero store and `z.b` for the byte-clear store at arg0+idx*2+0x19. This produces the two DISTINCT fresh `movs #0` pseudos the ROM has without CSE-ing them; plain shared/separate locals all plateaued at 110/235. The `volatile` load of arg0+0x3C and the struct A_B2494 f64 field access are also load-bearing.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.90155,
@@ -346395,7 +346379,7 @@
   "score_after": 210
  },
  {
-  "function": "sub_0805A500",
+  "function": "updateFollowTarget",
   "text": "MATCHED at revision 699847175b4a19b5a405 (725 -> 525 -> 0). Two verified levers, both temporaries/literal-placement: (1) declare `s32 *dispatch;` at function scope, assign `dispatch = (s32 *)0x08671BD0;` right after the `strb` of zero, and pass `*dispatch` to sub_080C31E8. This splits the pool load from the dereference: `ldr r2,[pc]` is hoisted before the arg-pointer computations and `ldr r3,[r2]` stays at the call (725 -> 525). An inline `*(void **)0x08671BD0` kept both loads after the arg setup. (2) The residual 525 was agbcc materialising 0x12C in r1 then copying (`movs r1,#0x96; lsls r1,#1; adds r0,r1,#0`). Writing `u16 speed = 0x12C; *(u16 *)(moveState + 8) = speed;` removed the copy and aligned every pool offset/call displacement (525 -> 0). The `bl #0x96` / `movs r0,r0` rows in the 525 diff were artifacts of that 2-byte shift, not symbol or boundary errors.",
   "by": "opencode-hy4-flash-free-11",
   "created_at": 1795782371.8949192,
@@ -347647,7 +347631,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:887f9b7bb8136ad34a547cbdfc017ac1b7eed8b7aba8b431788edec4e6922ed9:2c60329a9bf51b387df56039d977f80fb9359cacedfe54b8d84d9b2b77030ae7"
  },
  {
-  "function": "sub_0801977C",
+  "function": "advanceScriptedEntityMotion",
   "text": "Body is semantically close to the target: prologue clears work+0x14/+0x10; diff = work+0xC minus *(ext+0x10)+8; comparison against *(ext+4)+0xFF800000; sub_080C31E0 call for both the clamp branch and the cmd dispatch at the end. Residual is a very large scattered score (2540) rather than a small register-only diff, so the likely cause is one bad external declaration (sub_080C31E0 signature/return type, or gMainWorkspace address/type) cascading across the whole body, not a local lifetime issue. Note the multiply uses the pre-call comparison value in the non-branch path and the call return in the branch path; current C models this. Local-repair discovery is paused by generation budget, not exhausted; cached stages resume next pass.",
   "by": "opencode-hy4-flash-free-11",
   "created_at": 1795787189.8992162,
@@ -348875,7 +348859,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:010f7f42810d732dd8d4f25b2a2833557c90857d52e884c9209eea01ee21b53d:f60b32245a7ffb3a087ea0698fe63ec586b85293ffbdcab55e7c232e1845be52"
  },
  {
-  "function": "sub_0801977C",
+  "function": "advanceScriptedEntityMotion",
   "text": "Large scattered diff (2540, 120 vs 116 insns). get_assembly returns truncated view (62 lines) despite 120-insn function; use raw read_data/compile diff. Linker diags: gMainWorkspace+0x18C2 should be raw 0x000018C2 for first ref (fix kept score same); second ref flagged as 0x00004700 but replacing it worsened to 2930 - verify which site maps to 0x4700. Also \"call sub_080C31E0 where original calls something else\" - check both call sites (if-branch and final script dispatch). C structure may be close but symbol/signature/field issues dominate.\nRecompiled baseline (2540). Patched first gMainWorkspace+0x18C2->0x000018C2 (no score change, removed one diag). Patched second to 0x00004700 (worsened 2540->2930). Restored saved_best.\nFirst symbol fix neutral; second worsened. Remaining diags: sub_080C31E0 calls something else, and gMainWorkspace+0x18C2 vs 0x00004700 site mapping unclear.",
   "by": "opencode-iceman-contributor-free-10",
   "created_at": 1795796012.657886,
@@ -351905,7 +351889,7 @@
   "score_after": null
  },
  {
-  "function": "sub_08041F84",
+  "function": "handleMainObjectApproach",
   "text": "Progress from opencode-hy4-flash-free-64: best score 505 at revision 7ae85ddf878e87d6d1a7. Key finding: the script slot pointer is `self + *(s16 *)(self + 0x22) * 2`, NOT work-based \u2014 changing the first slot computation from work to self improved 2075 -> 505. The second slot computation (after setAnimationFrame(sprite,state,7,0)) still uses work in my candidate; target also uses self there (target `ldrsh r0,[r6,r1]; lsls r0,#1; adds r0,r0,r6; ldrb r0,[r0,#0x19]` with r6=self). Remaining diffs: (1) prologue register swap \u2014 target self=r6, sprite=r7, state=r8, work=r5, anim=r4; mine self=r7, sprite=r6, state=r8; (2) target loads 0xFFFC0000 literal with `ldr r1,[pc,#0x44]` AFTER the sprite-flag ands/cmp, mine loads r2 earlier; (3) `movs r1,#0xd0; lsls r1,#10; str r1,[r5,#0x10]` uses r1 in target vs r2 in mine (fallout); (4) `.byte 0x00,0xc0` vs `movs r0,r0` is a false-positive literal-pool misdecode. Target structure (verified from raw bytes): sub_08011EE8(work,0x16C1,0); stepAnimationTrack(sprite,state); sub_08042130(anim,sprite); if(*state&2){ v=(spriteflags&0x10)?0x34000:0xFFFC0000; *(u32*)(work+0x10)=v; setAnimationFrame(sprite,state,10,1);} if(*(u32*)(work+0x10)==0)return; if(absXFromFocus(*(s32*)(work+8))<=0xFFFFF) goto disp; sign=signOf(*(s32*)(work+8)); if(sign!=((spriteflags&0x10)?1:-1)){ if(absXFromFocus(work+8)>0x600000)goto disp;} slot=self+idx*2; if(slot[0x19]>0x3C)goto disp; if((*(u16*)(work+2)&3)==0)return; disp: setAnimationFrame(sprite,state,7,0); slot[0x19]=0; sub_080C31E4(self+0x18,self+0x22,*gMainObjTimerCallbacks). Next step: change both slot bases to self and try declaration reordering (declare sprite before self) to swap r6/r7.",
   "by": "opencode-hy4-flash-free-64",
   "created_at": 1795806587.5688412,
@@ -351947,7 +351931,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:cfc7d164b1db7e069a55359a23eaeb2dd344cacd9d06cf72e56d4d8af685067d:7062276b08810cbfad990b8de25ad62fb96b6117267330a073a27a89223b93de"
  },
  {
-  "function": "sub_08041F84",
+  "function": "handleMainObjectApproach",
   "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 79; 2 differing rows (2 register; advisory).\nTarget: adds r0, r0, r6\nCandidate: adds r0, r6, r0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ldrsh r0, [r6, r1]\n  = lsls r0, r0, #1\nr T: adds r0, r0, r6 | C: adds r0, r6, r0\n  = ldrb r0, [r0, #0x19]\n  = cmp r0, #0x3c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-65",
   "created_at": 1795807003.6815832,
@@ -352684,7 +352668,7 @@
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:d360ef3b42663abf95f6aed8603ea580292eacb6441872232186082ee00c045a:a8e6c9402851666b982f9b07767d8b6eebc989a5c227000ca684a6f87097f50b"
  },
  {
-  "function": "sub_0801977C",
+  "function": "advanceScriptedEntityMotion",
   "text": "Byte-identical twin of matched sub_0801CF20 (122 insns each). Adapt its C verbatim; the ONLY difference is the script-table pointer at entity+0x14: this function uses D_0866D5F4 (0x0866D5F4), not the twin's D_0866D704. Keep the twin's `off = 0x18C2` plus `(u8 *)&gMainWorkspace + off` spelling to avoid constant-address folding, its unconditional sub_080C31E0 call (NOT inside the clamp `if`), and its `<= 0x7FFF` branch polarity. The inherited best candidate was wrong on all three.",
   "by": "opencode-hy4-flash-free-64",
   "created_at": 1795810655.2924938,
@@ -392171,5 +392155,224 @@
   "score_before": 235,
   "score_after": 235,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Claim objective addressed: sub_08073DFA is function_interior (0x08073DFA, off 0xF26) of sub_08072ED4, not an extern. Declaring extern void(void*)/passing arg regressed 183830->184510; reverted. Block starts mov r0,r8; ldr r1,[r0,#0x24]; bl indirect; then branches - must be inlined as internal control flow. Main gap: many switch handlers missing (cases 4-9,48-57,69,73 jump to distinct targets; others tail 0x080740F8).",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796096836.9488297,
+  "score_before": 183830,
+  "score_after": 183830
+ },
+ {
+  "function": "sub_080C1674",
+  "text": "Cannot get closer: terminal agbcc -O2 register allocator wall. Rechecked 20, only 4 register rows differ (r0/r3 swap in byte-2 packing). 50+ prior neutral patches/repairs/flags. Candidate has UB in val init; fixing it regressed to 1575 previously, so preserve form. No structural/operand diffs remain.\nPacking spellings, decl order, flags, 50+ local repairs\nScore unchanged at 20; val-init UB fix regressed to 1575; regalloc rows unchanged",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796096987.1918635,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "sub_080C050C",
+  "text": "Cannot get closer: terminal agbcc -O2 register allocator wall. Rechecked 15, only 3 register rows differ (r2 vs r3 around table load/use). 109+ prior neutral compiles across decl/type/order/flags/local repairs. No structural/operand diffs remain; further C edits are unlikely to change allocator coloring.\nExtensive decl/type/order/flag/local-repair sweeps\nScore unchanged at 15; r2/r3 only",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796096987.5335042,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080B72F4",
+  "text": "Score 520/45insns, no better in 4/4. Remaining diffs: (1) target loads src `ldr r4,[r5,#0x3c]` before gMainWorkspace setup; candidate loads gMainWorkspace literal first then src later (+1 extra ordering/operand diffs at rows 3,4,7). (2) gMainWorkspace handling: target uses two literals `=0x02025FF0` and `=0x1870` with runtime add; candidate `extern void *gMainWorkspace` produces `ldr r0,[pc]` (addr of var) + `ldr r0,[r0]` (deref var) then add - different shape/extra indirection. Defining `#define gMainWorkspace ((u8*)0x02025FF0)` regressed to 1270 because agbcc folded base+0x1870 into one literal (known relocation-folding). (3) End regalloc: target uses r3 for -1 temp (`movs r3,#1; rsbs r3,r3,#0; adds r1,r3,#0`), candidate uses r1 directly (2 reg rows + 1 missing). Linker diag \"calls something else\" for sub_0805FAEC appears cosmetic (target asm shows bl sub_0805FAEC).\nSwapped src/nv order (regressed 520->670, pool/layout churn); replaced extern gMainWorkspace with #define to 0x02025FF0 (regressed 520->1270, agbcc folded base+0x1870 into single literal); renamed spawnBudgetedEffect->sub_0805FAEC (neutral 520).\nOrder swap and constant-base both regressed badly; callee rename neutral. Core remaining issue is gMainWorkspace representation and early src load.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796097095.2356308,
+  "score_before": 520,
+  "score_after": 520,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:19c027a55de50cf4e001227cc913948abe83337c5f85741a3270f1bd059ece0d"
+ },
+ {
+  "function": "sub_080444F0",
+  "text": "Cannot get closer in this session: 2902 (86.9%, 102 diff rows) with major structural mismatch - frame `sub sp,#4` vs target `#0xc`, register allocation far from target (owner=r6,workParam=sb,sprite=r7,work=r5,anim=r8), and widespread linker diagnostics (all callees \"calls something else\", literal pointer mismatches for updateScriptedEffectObject/gSpriteAnimDataTable/D_FFFF0000). Matched twin createScriptedEffectObjectSprite adapted with 444F0 specifics gave identical 2902/unchanged diff. Needs careful prologue/frame/regalloc work and symbol/address verification beyond remaining context budget.\nBaseline compile and matched-twin adaptation (kept temp, saved stepBytePtr spelling per handoff)\nNo score change (2902); frame/regalloc/call-literal diffs unchanged",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796097266.9929862,
+  "score_before": 2902,
+  "score_after": 2902,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:4312ea91ff757d4fac2834ea902aec76d2d938cf1107eb9d7cb7dc0f7b154ab8"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Claim objective (changed call/arg producer): sub_08073DFA is function_interior at 0x08073DFA (off 0xF26) inside sub_08072ED4 - bl target is internal, so extern decl/call is relocation-mismatched. Tested bounded correction: pass (u8*)f6c+0x20 as arg -> compile error \"too many arguments\" under current extern void(void). Prior attempt extern void(void*)+arg regressed 183830->184510 (reverted). No safe call/declaration fix found; likely needs inlining of interior block or boundary/symbol handling. Main gap remains large: many unimplemented switch handlers (cases 4-9,48-57,69,73, others) vs target; 2010 differing rows, score 183830.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796097787.7920723,
+  "score_before": 183830,
+  "score_after": 183830
+ },
+ {
+  "function": "sub_0802B840",
+  "text": "Best 325 (157/155). Residual: equal-branch does `b #0x112` skipping effect writes; target `b #0x8e` to shared effect write. Candidate also missing `cmp r0,#0; bge #0xc8` for absy<0 in else path (2 deleted insns). Indirect 2-arg call via 0x08671BB0 slot was score-neutral. Tried common post-if/else effect-write restructure: regressed 325->550.\nPost-if/else shared effect-write block with r2=0x20000 in equal branch\nScore regressed 325->550; branch/layout/registers worsened and absy cmp/bge still missing",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796098316.045155,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:466c528feaf92d6182d1272baaf69d8775ae52ffc3d46929415b3143d52e89eb"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Continuation (same agent): score 183830->183820 via local repairs (statement_group_order o38 hoist + split_read_modify_write on o38+2). sub_08073DFA is function_interior (0x08073DFA, off 0xF26) - extern call is relocation-mismatched; bounded arg correction (pass (u8*)f6c+0x20) failed compile \"too many args\" under void decl; prior void*+arg regressed. Main gap: missing switch handlers for cases 4-9,48-57,69,73 (jump table confirmed) and large structural differences; 511-line asm view truncates 2334-insn function, so handler bodies need raw-byte decode or full diff mining. Next: implement missing handlers from jump table/bytes, then re-run local repairs.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796098320.6707864,
+  "score_before": 183830,
+  "score_after": 183820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:517178d6914b46cc78a07acad542718ec13cc7332263350c8e8ef26dd78b2a43:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "Claim objective: sub_08073DFA is function-interior (0x08073DFA, off 0xF26 in sub_08072ED4) - target does internal bl to that label; block starts mov r0,r8; ldr r1,[r0,#0x24]; bl indirect; then branches. Tested bounded correction: extern void sub_08073DFA(void*) + sub_08073DFA(arg) compiled but regressed 183820->184450 and worsened prologue/codegen; reverted. Proper fix is inlining interior control flow, not extern signature change. Main gap remains missing switch handlers (cases 4-9,48-57,69,73) - 668/2180 insns emitted. Attempted case 4 from raw-byte decode; guessed wrong structure, regressed 183820->187825, reverted. Assembly listing capped at 511 lines; handler bodies beyond cap are hard to read accurately without better disassembly access.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796098974.9655898,
+  "score_before": 184450,
+  "score_after": 183820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "\"Session check (118->124 tries): claim objective calls/args rechecked. applyAreaEffectBehavior(entity,obj,vec) and stepDelayTimer(f6c+0x20,o38) signatures match matched callees; sub_08073DFA remains function-interior (off 0xF26, 0x08073DFA) - extern decl gives same bl encoding but is semantically wrong; void* arg correction regressed (183820->184450). Jump table at 0x08072FA8 (74 entries, sw-0x11): real handlers at indices 0-9,48-57,69,73 (others->0x080740F8 tail). Candidate still stub (668/2180 insns, 1280 deleted). Main path to progress: reconstruct missing switch handlers from raw bytes/target; linear get_assembly is garbled over jump table. try_local_repairs neutral.\"",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796099283.5511863,
+  "score_before": 183820,
+  "score_after": 183820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_08046DC4",
+  "text": "Score 1605/283 (281 vs 283 insns). Stable wall across many agents. Main diffs: target hoists kindTable literal (ldr r1,[pc,#0x90]) immediately after installUpdateHandler and before entity[0x4C] load; candidate loads it later. Target uses mov r1,r8 to pass gfxInit to initSpriteGraphics; candidate recomputes work+0x34 (2 extra insns) but passing cached gfxInit regressed to 1715 (confirmed). Remaining diffs are regalloc (r1/r2/r4 ties) and literal-pool shifts from insn count diff. Linker diagnostics (initSpriteGraphics/setAnimationFrame/_call_via_r2 call something else) appear false positives per prior notes; symbol addresses resolve correctly. search_flags/try_local_repairs/local spelling variants exhausted historically.\nPassed cached gfxInit to initSpriteGraphics instead of recomputing work+0x34\nRegressed to 1715; extra/missing insns and linker/data diagnostics worsened, confirming prior note that gfxInit caching in that call site is harmful on this candidate",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796099344.3721526,
+  "score_before": 1605,
+  "score_after": 1605,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:74530b59b759e6d9ba53f2ee0a243636082cef2545b6e0629c0de3de3431fea3"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "\"131/300 tries. Restored saved_best 2a0c5d64b572acbc1661 (183820). Confirmed jump table at 0x08072FA8 (74 entries, sw-0x11): 0->0x730D0,1->0x731C8,2->0x73290,3->0x73420,4->0x73358,5->0x73728,6->0x734C2,7->0x7359E,8->0x73678,9->0x73814,48->0x73920,49->0x7397C,50->0x739D4,51->0x73A2C,52->0x73BF4,53->0x73C4C,54->0x73CC8,55->0x73DEC,56->0x73E8C,57->0x73EF0,69->0x73F3C,73->0x74018, rest->0x740F8 tail. Current C case mapping wrong: case1 duplicates case0 but should be handler@731C8 (current case2 body); case2 should be handler@73290 (current case3 body); case3 should be handler@73420 (different pattern). Blind remap regressed badly (188095, 548 insns) because compiler collapsed many identical-return cases; fix requires adding correct bodies for real handlers, not just reshuffling. Main blocker: 1280 deleted insns from missing handlers. Assembly paging garbled by jump table bytes; use read_data on handler addrs.\"",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796099788.2995274,
+  "score_before": 183820,
+  "score_after": 183820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "135/300 tries, score 183820 (668/2180 insns), rev 2a0c5d64b572acbc1661. Jump table at 0x08072FA8 (74 entries, sw-0x11<=0x49): 0->0x730D0,1->0x731C8,2->0x73290,3->0x73420,4->0x73358,5->0x73728,6->0x734C2,7->0x7359E,8->0x73678,9->0x73814,48->0x73920,49->0x7397C,50->0x739D4,51->0x73A2C,52->0x73BF4,53->0x73C4C,54->0x73CC8,55->0x73DEC,56->0x73E8C,57->0x73EF0,69->0x73F3C,73->0x74018, rest->0x740F8 tail. Saved best case mapping wrong: case 0 OK (entry 0); case 1 body is entry 0 dup but should be entry 1 (current case 2 body, 0x0847BED4/BF24/BEFC, vec+0x20==4/5/8, args 9-14); case 2 should be entry 2 (current case 3 body, 0x0847F554/F520/F588, vec+0x20==6/7/0xC, args 15-20); case 3 needs entry 3 body (0x08073420, different structure). Tried remap: (a) case1<-case2,case2<-case3,case3=return caused collapse -> 188095; (b) case1<-case2,case2<-case3,case3<-case3 same body collapsed with case2 -> 191295; (c) case3 unique placeholder still regressed 191435. Key: every real handler case needs a distinct non-stub body or compiler collapses identical returns and destroys layout. Next step: reconstruct real bodies for entries 3-9,48-57,69,73 from target asm/raw bytes; keep all case bodies distinct. local_repairs neutral.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796100339.136981,
+  "score_before": 183820,
+  "score_after": 183820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "143/300. Score 183820 (15.6%), rev 2a0c5d64b572acbc1661 restored as best. Confirmed jump table at 0x08072FA8 (74 entries, sw-0x11<=0x49): 0->0x730D0,1->0x731C8,2->0x73290,3->0x73420,4->0x73358,5->0x73728,6->0x734C2,7->0x7359E,8->0x73678,9->0x73814,48->0x73920,49->0x7397C,50->0x739D4,51->0x73A2C,52->0x73BF4,53->0x73C4C,54->0x73CC8,55->0x73DEC,56->0x73E8C,57->0x73EF0,69->0x73F3C,73->0x74018, rest->0x740F8. Case mapping in saved C is wrong: case 1 has entry 0 body (should be entry 1: 0x0847BED4/BF24/BEFC vec+0x20==4/5/8 args 9-14), case 2 has entry 1 body (should be entry 2: 0x0847F554/F520/F588 vec+0x20==6/7/0xC args 15-20), case 3 has entry 2 body (should be entry 3: starts at 0x73420, different structure, pool consts 0x08482D0C/2D50/2CB0). Tried remapping 1-3 with guessed case 3 body -> 189625 regression because 18 real handlers (4-9,48-57,69,73) still stubs; agbcc collapses identical stubs and ruins switch layout. Next agent must implement ALL real handlers with distinct bodies before remapping - decode from ROM bytes (get_assembly listing capped at 511 lines; use read_data on handler addresses). Main blocker: 1280 deleted diff rows from missing handlers.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796100769.7303102,
+  "score_before": 183820,
+  "score_after": 183820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_080494B8",
+  "text": "Best 6890 (64.4%, 194 target / 171 candidate insns). Not a regalloc wall: 23+ instructions missing. Root cause appears to be agbcc CSE/folding of the repeated camera index `((s32)((*inline_fn2(ws))+1))<<6` used at 4 sites (0x1278/0x1278/0x1278/0x127C accesses): target shows repeated `adds r0,#1` before `lsls #6` and repeated base+offset literal loads; candidate folds/CSEs them. Linker diagnostics naming sub_080144A4/sub_08064560/sub_0805E314/sub_08064210 are false positives from size drift (confirmed by prior notes/full-target checks). Tried try_local_repairs (hoisted_invariant_inline, entry_web_split, word_zero_test_reuse) on f356661f2d23e3b77f19: all equal/worse. Tried replacing `*inline_fn2(ws)` with `*(volatile u8*)(ws+0x18A8)` at all 4 sites (rev b21af083893646063f8f): regressed to 7600, bad register/layout churn. Do not repeat volatile-byte-load substitution as done.\nReplaced each `*inline_fn2(ws)` in the 4 camera-index computations with `*(volatile u8*)(ws+0x18A8)` to defeat CSE.\nScore regressed 6890->7600; register allocation/layout got much worse, missing-index instructions did not cleanly reappear.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101264.6073089,
+  "score_before": 6890,
+  "score_after": 6890,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:8423008f90db2b7c4be401075ffe3bc9dd74508fbd7a4c1ef0d1097c93c019ea"
+ },
+ {
+  "function": "sub_08063278",
+  "text": "Score 2405 (85.0%), 161/161 insns, same count. Diff is dominated by callee-saved register coloring (target uses r8/r9 save pattern; candidate binds entity/vec/pos/obj differently across r4-r7) plus reorder/branch-target noise from that allocation. Linker diagnostics for resetActorForm/stepDelayTimer/sub_080C31E8/sub_0806AB04/setEntityForm/sub_0806A884/sub_0806BCD8 are false positives from size/layout drift; assembly confirms real calls (sub_0806C5EC, sub_0806B3E8, sub_0806B820, sub_0806C49C, sub_08003740, sub_080C31E8, sub_0806AB04, sub_0806A7AC, sub_0806A884, sub_0806BCD8, sub_080C31FC, sub_0806C6B0). Fixed _0806AB04/_0806BCD8 symbol names to sub_0806AB04/sub_0806BCD8 - no score change. try_local_repairs (call_global_pointer_arg, stray_global_call_argument, call_global_stage) on 8d3cb135e248134830ee: all worse. Matches prior handoff assessment: likely agbcc -O1 callee-saved coloring wall.\nCorrected _0806AB04/_0806BCD8 names; ran try_local_repairs families call_global_pointer_arg, stray_global_call_argument, call_global_stage.\nNo improvement; symbol fixes no score change, local repairs all worse (2650/3525/2555).",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101436.0568526,
+  "score_before": 2405,
+  "score_after": 2405,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:98fc2e291b78eadb8b6700419729d4e6eda30feeb8d069fba75eb7b0cc86c771"
+ },
+ {
+  "function": "sub_0802BABC",
+  "text": "Score 10 (99.9%), 229/229 insns. Sole residual is 2-row register tie at tail copy `p->f10 = arg0->f5C; p->f14 = arg0->f6C;` area: target `ldr r1,[r6,#0x5c]; str r1,[r5,#0x10]`, candidate `ldr r0,[r6,#0x5c]; str r0,[r5,#0x10]` (r0 freed by preceding coord2 store, reused by agbcc). All semantics/calls/control flow match. try_local_repairs (call_arity, allocation_initialization_order, allocation_schedule_bridge) on ba9c6cb2c24fcc3b4bd9: 2 equal, 1 worse. Consistent with prior handoffs: terminal agbcc -O1 local-allocator tie.\nRan try_local_repairs (call_arity, allocation_initialization_order, allocation_schedule_bridge).\nNo improvement; two variants identical diff, call_arity regressed to 1900.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101495.1470585,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:2cfb43efcc8bef630c9263d8f3567f8f6c1ae19cdff4fa868948391719ec0769"
+ },
+ {
+  "function": "sub_080BB13C",
+  "text": "Score 110 (98.8%), 97/97 insns. Terminal callee-saved register coloring wall: target pushes {r4-r6,lr} and keeps `target` in r6 across sub_08098684; candidate pushes {r4,r5,lr} and keeps it in r2/r1, causing 19 register/operand/branch-target rows. Semantics/calls/structure match. Verified same score on candidate revision ee3ec0897cf0b7a7c068. Prior handoffs report 279+ attempts/22 repairs/22 patches exhausted.\nRecompiled current best candidate to verify baseline.\nNo change; confirmed 110/97 insns with r4-r6 vs r4-r5 callee-saved coloring mismatch.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101561.4625912,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:f0ec418896211730e0b881a0fdb8edada962be872debdfb9fb46cae0fa641a3c"
+ },
+ {
+  "function": "sub_08007870",
+  "text": "Score 415 (98.2%), 235/235 insns. Remaining 7 diff rows are register/order differences around `*(u32*)(base2+0x14B8)=...` / zeroing area (target ldr r0,[r1]; candidate adds r0,r1,#0; ldr r0,[r0]; also r4 vs r1 zero). try_local_repairs (call_store_swap, signedness, declaration_order) on b0fca64b19551a85c4c4: 1 equal, 2 worse. Consistent with prior handoffs reporting terminal regalloc/commutative-AND-like wall.\nRan try_local_repairs (call_store_swap, signedness, declaration_order).\nNo improvement; declaration_order equal, others regressed.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101678.696897,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:5631c3afadca45ebd06beb53d0ff7e24d1c6b1cea640b3639b44bd4a8d7e7c81"
+ },
+ {
+  "function": "sub_08045FD0",
+  "text": "Score 570 (94.6%), 107/107 insns. 11 tail diff rows: target keeps dead literal load `ldr r1,[pc,#0x2c]` and stores 0x3000 via r1; candidate drops dead literal and uses r0, shifting branch offsets/literal pool layout around callback tail. Semantics match. Verified on revision 0e0275cd852450f82e62. Prior handoffs report 11 patches, 6 repairs, deep permuter exhausted; terminal coloring/scheduling wall.\nRecompiled current best candidate to verify baseline.\nNo change; confirmed 570 with dead-literal + 0x3000 register/literal-pool tail mismatch.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101728.0544007,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:3987b4138b5ee4fb7deec585dbe2f9a642a889f3b0b36dbccfa897a1090088db"
+ },
+ {
+  "function": "sub_080929BC",
+  "text": "Score 80 (99.3%), 117/117 insns. 5 diff rows: `motion==0` branch goes to fallback (#0x9c) in candidate vs early-ret (#0x7e) in target; and zero materialization order around flags/store differs (`movs r2,#0` before `orrs` in target, after in candidate, r2 vs r1). Verified on db51f20f06054c073f34. Prior handoffs report 34 patches/18 local repairs exhausted; restructuring (goto/early-return/else) regressed. Terminal near-match wall.\nRecompiled current best candidate to verify baseline.\nNo change; confirmed 80 with motion==0 branch target and zero/orrs ordering diffs.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101808.5660028,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:8a2276b10b15faa5187c9b29454273f85668477ab335fa5945dc505d5814af1c"
+ },
+ {
+  "function": "sub_08072ED4",
+  "text": "151/300. Restored 183820 rev 2a0c5d64b572. Confirmed case 4 from raw bytes @0x73358: b==9 0x084863BC vec20==6->21,7->22,0xE ret; b==10 0x0848643C 6->23,7->24,0xE; b==11 0x084863FC 6->25,7->26,0xE; b==12 0x0848643C 6->23,7->24,0xE. Tried (a) full 22-handler guess with real consts -> 238820/237560 layout collapse; (b) case1-3 remap + volatile distinct stubs -> 193225; (c) case1-3 remap + distinct-const stubs -> 197165; (d) case4 real + volatile stubs -> 191340. All regress vs 183820 because guessed bodies have wrong sizes/structure shifting jump table. Key: must decode ALL 18 real handlers (4-9,48-57,69,73) accurately from raw bytes (read_data) with correct control flow, not just constants, before remapping 1-3. get_assembly capped at 511 lines; use read_data per handler. sub_08073DFA is interior (off 0xF26) - extern decl works for linking but semantically wrong; inlining regressed previously.",
+  "by": "opencode-iceman-contributor-free-16",
+  "created_at": 1796101810.9544284,
+  "score_before": 183820,
+  "score_after": 183820,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:725b7b48f476df24e06b1785b71a1640b4bfad178202590b5b8e1a46fd246881"
+ },
+ {
+  "function": "sub_0809689C",
+  "text": "Score 45 (99.7%), 195/195 insns. 9 register diff rows around sprite|workspace-flag OR and ws reuse (r4/r1/r2/r0/sb coloring). `u8 *ws = gMainWorkspace` remains live after calls, causing callee-saved pressure consistent with known wall proposal #8589935141. Verified on 7bf08e3c9f70e0ba214b. Prior handoffs report 35 patches/16 local repairs exhausted; moving ws store before call/direct global+off failed.\nRecompiled current best candidate to verify baseline.\nNo change; confirmed 45 with 9 register rows tied to ws live range/callee-saved coloring.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796101901.01765,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:9135951542994dabeda7a5ed23d52b4cf4cb287bd7fab98322a2e947aaf16df0"
+ },
+ {
+  "function": "spawnHitboxAttackBySlot",
+  "text": "Releasing after 2 compiles; regalloc-heavy. Best 875.",
+  "by": "opencode-free-1",
+  "created_at": 1795683533.9646573,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "spawnHitboxAttackBySlot",
+  "text": "Releasing after 2 compiles. Best 875. Cannot get closer within budget.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0762303,
+  "score_before": null,
+  "score_after": null
  }
 ]

@@ -12,7 +12,7 @@ extern u8 D_0866FA00;
 extern u8 gTilemapPages[];
 extern u8 gMainWorkspace[];
 
-void sub_08092AB4(void *entity)
+/* Handles an attack hit frame: sets the hit flag, spawns contact effects, plays a sound, advances the script step, then dispatches the current step handler. */ void processAttackContactStep(void *entity)
 {
     u16 *flags;
     void *motion;

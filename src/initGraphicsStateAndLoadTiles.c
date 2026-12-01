@@ -8,7 +8,7 @@ extern void sub_08061084(void);
 extern void sub_080610D0(void);
 
 /* Clears graphics state, loads tiles into VRAM and fills palette memory with DMA. */
-void sub_0805FCFC(void) {
+/* Clears graphics/camera state, loads compressed tiles into VRAM, and initializes palette regions via DMA fills. */ void initGraphicsStateAndLoadTiles(void) {
     u8 *gfxState = gCameraState;
     u16 fillValue;
     u16 *vramFlags;

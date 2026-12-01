@@ -3,7 +3,7 @@ extern void sub_080C050C(s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern s16 D_08100B1C[];      /* animation index per part kind */
 extern u8 D_0866FAFC;         /* part handler pointer table (4 bytes per kind) */
-extern u8 D_08100B1E;         /* part parameter table (2 bytes per kind) */
+extern u8 gScriptedEffectAnimFrames;         /* part parameter table (2 bytes per kind) */
 
 /* Advances a part's animation; once its timer passes the limit, plays a cue,
  * resets the timer and flags, loads the next handler/parameter for this part
@@ -27,7 +27,7 @@ void sub_080963F4(void *arg0)
       u8 *handlerTable = &D_0866FAFC;
       s32 entryOffset = (*((s32 *) (work + 0x48))) << 2;
       *((u32 *) (sprite + 0x24)) = *((u32 *) (handlerTable + entryOffset));
-      *((u16 *) (sprite + 0x28)) = *((u16 *) (&D_08100B1E + entryOffset));
+      *((u16 *) (sprite + 0x28)) = *((u16 *) (&gScriptedEffectAnimFrames + entryOffset));
     }
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
     {

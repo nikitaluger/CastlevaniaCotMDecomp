@@ -51,7 +51,7 @@ extern vu32 D_040000D4[];
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void sub_0808D640(void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_0808D454(void);
+extern void updateScriptedEffectState(void);
 
 /* Initializes a scripted effect entity: sets up its graphics transfer
  * registers, allocates and seeds a transform/velocity record from the parent
@@ -106,5 +106,5 @@ void sub_0808D364(struct A_0808D364 *entity) {
 
     entity->f02 = 0x800 | entity->f02;
     entity->f22 = zero;
-    entity->f14 = sub_0808D454;
+    entity->f14 = updateScriptedEffectState;
 }

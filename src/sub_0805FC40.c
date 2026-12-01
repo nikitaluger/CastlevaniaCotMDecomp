@@ -1,5 +1,5 @@
 extern void sub_08061F38(void);
-extern void sub_0805FCFC(void);
+extern void initGraphicsStateAndLoadTiles(void);
 extern void sub_080C31E0(void *, void *);
 extern void sub_0805FC70(void);
 
@@ -14,7 +14,7 @@ void sub_0805FC40(void *arg0) {
     s8 *self;
     sub_08061F38();
     self = (s8 *)arg0;
-    sub_0805FCFC();
+    initGraphicsStateAndLoadTiles();
     *((u16 *)(((s8 *)arg0) + 2)) = withFlag800(self, 2);
     *((void **)(((s8 *)arg0) + 0x14)) = (void *)sub_0805FC70;
     *((s16 *)(((s8 *)arg0) + 0x22)) = 1;

@@ -1,4 +1,4 @@
-void sub_08026954(void *, void *);
+void setRandomMotionOffsets(void *, void *);
 void sub_080269A8(void *, u16);
 void sub_080C31E4(void *, void *, s32);
 
@@ -18,7 +18,7 @@ void sub_08026158(void *arg0) {
     anim = *(void **)((u8 *)arg0 + 0x3C);
     state = (struct AnimState *)((u8 *)anim + 0x48);
     if (*(s16 *)state != 0) {
-        sub_08026954((u8 *)anim + 0x50, (u8 *)anim + 0x54);
+        setRandomMotionOffsets((u8 *)anim + 0x50, (u8 *)anim + 0x54);
         zero = 0;
         state->delay = 0x168;
         sub_080269A8(arg0, 0x22);

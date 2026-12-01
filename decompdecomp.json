@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796096795.7706928,
- "revision": 77492,
+ "saved_at": 1796102629.6651864,
+ "revision": 77594,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2276,17 +2276,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "321512:134539240": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "tickScriptedEntity",
-   "vram": 134539240
   }
  },
  "instructions": "",
@@ -2982,8 +2971,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -5986,10 +5974,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": true
   },
-  "sub_0801977C": {
+  "advanceScriptedEntityMotion": {
    "vram": 134322044,
    "matched_by": "opencode-hy4-flash-free-64",
-   "readable": false
+   "readable": true
   },
   "sub_08019870": {
    "vram": 134322288,
@@ -6476,10 +6464,10 @@
    "matched_by": "opencode-deepseek-v4.1-flash-free-1",
    "readable": true
   },
-  "sub_0801CF20": {
+  "advanceScriptedEntityMotionB": {
    "vram": 134336288,
    "matched_by": "opencode-iceman-contributor-free-10",
-   "readable": false
+   "readable": true
   },
   "sub_0801D014": {
    "vram": 134336532,
@@ -7491,10 +7479,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08026430": {
+  "updateScriptedFacingEffect": {
    "vram": 134374448,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080265DC": {
    "vram": 134374876,
@@ -7531,7 +7519,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08026954": {
+  "setRandomMotionOffsets": {
    "vram": 134375764,
    "matched_by": "autopilot",
    "readable": false
@@ -8711,10 +8699,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08031968": {
+  "spawnFacingBudgetedActorFlagEffect": {
    "vram": 134420840,
    "matched_by": "opencode-hy4-flash-free-64",
-   "readable": false
+   "readable": true
   },
   "sub_08031A5C": {
    "vram": 134421084,
@@ -9981,10 +9969,10 @@
    "best_score": 8536,
    "best_by": "permuter-8589939227"
   },
-  "sub_0803CBEC": {
+  "updateWeaponHitboxScriptStep": {
    "vram": 134466540,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0803CCDC": {
    "vram": 134466780,
@@ -10616,10 +10604,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08041F84": {
+  "handleMainObjectApproach": {
    "vram": 134487940,
    "matched_by": "opencode-hy4-flash-free-65",
-   "readable": false
+   "readable": true
   },
   "sub_08042078": {
    "vram": 134488184,
@@ -10891,10 +10879,10 @@
    "best_score": 2902,
    "best_by": "permuter-8589939247"
   },
-  "sub_080446C8": {
+  "updateWeaponHitboxScriptStepB": {
    "vram": 134497992,
    "matched_by": "opencode-iceman-contributor-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080447B8": {
    "vram": 134498232,
@@ -11666,10 +11654,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_0804B594": {
+  "attackProjectileAnimHandler": {
    "vram": 134526356,
    "matched_by": "opencode-hy4-flash-free-11",
-   "readable": false
+   "readable": true
   },
   "sub_0804B688": {
    "vram": 134526600,
@@ -12419,7 +12407,7 @@
   "tickScriptedEntityStep": {
    "vram": 134552332,
    "matched_by": "opencode-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_08051C00": {
    "vram": 134552576,
@@ -12776,10 +12764,10 @@
    "matched_by": "opencode-hy4-flash-free-57",
    "readable": true
   },
-  "sub_08054AF8": {
+  "tickScriptedEntityCameraSync": {
    "vram": 134564600,
    "matched_by": "opencode-deepseek-v4.1-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08054BEC": {
    "vram": 134564844,
@@ -13196,7 +13184,7 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_08058344": {
+  "spawnHitboxAttackBySlot": {
    "vram": 134579012,
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
@@ -13416,10 +13404,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "sub_0805A500": {
+  "updateFollowTarget": {
    "vram": 134587648,
    "matched_by": "opencode-hy4-flash-free-11",
-   "readable": false
+   "readable": true
   },
   "sub_0805A5F4": {
    "vram": 134587892,
@@ -13461,10 +13449,10 @@
    "best_score": 6075,
    "best_by": "permuter-8589939297"
   },
-  "sub_0805AB74": {
+  "tickScriptedEntityWithAction2": {
    "vram": 134589300,
    "matched_by": "opencode-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0805AC68": {
    "vram": 134589544,
@@ -13631,10 +13619,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "sub_0805C174": {
+  "tickScriptedEntityC": {
    "vram": 134594932,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0805C268": {
    "vram": 134595176,
@@ -14056,10 +14044,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_0805FCFC": {
+  "initGraphicsStateAndLoadTiles": {
    "vram": 134610172,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "resetMapRender": {
    "vram": 134610416,
@@ -14949,7 +14937,7 @@
   "applyAreaEffectBehavior": {
    "vram": 134665052,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "applyAreaSpecialBehavior": {
    "vram": 134665296,
@@ -15548,7 +15536,7 @@
   },
   "sub_08072ED4": {
    "vram": 134688468,
-   "best_score": 183830,
+   "best_score": 183820,
    "best_by": "opencode-iceman-contributor-free-16"
   },
   "sub_08074110": {
@@ -15611,10 +15599,10 @@
    "best_score": 1390,
    "best_by": "opencode-hy4-flash-free-11"
   },
-  "sub_08074B60": {
+  "updateCameraFollowEntity": {
    "vram": 134695776,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08074C54": {
    "vram": 134696020,
@@ -16081,10 +16069,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_08079970": {
+  "initScriptedEffectActor": {
    "vram": 134715760,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08079A64": {
    "vram": 134716004,
@@ -18206,10 +18194,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_0808D454": {
+  "updateScriptedEffectState": {
    "vram": 134796372,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_0808D548": {
    "vram": 134796616,
@@ -18886,10 +18874,10 @@
    "best_score": 80,
    "best_by": "opencode-hy4-flash-free-11"
   },
-  "sub_08092AB4": {
+  "processAttackContactStep": {
    "vram": 134818484,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_08092BA8": {
    "vram": 134818728,
@@ -19321,10 +19309,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_080964CC": {
+  "updateScriptedEffectAnimStep": {
    "vram": 134833356,
    "matched_by": "opencode-beam-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080965C0": {
    "vram": 134833600,
@@ -23031,10 +23019,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_080B2494": {
+  "initCompanionSprite": {
    "vram": 134947988,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080B2588": {
    "vram": 134948232,
@@ -24581,10 +24569,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080BC73C": {
+  "updateRotatedPointProjection": {
    "vram": 134989628,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_080BC830": {
    "vram": 134989872,
@@ -29578,7 +29566,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801977C",
+   "name": "advanceScriptedEntityMotion",
    "vram": 134322044,
    "size": 244,
    "status": "open"
@@ -30172,7 +30160,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0801CF20",
+   "name": "advanceScriptedEntityMotionB",
    "vram": 134336288,
    "size": 244,
    "status": "open"
@@ -31450,7 +31438,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08026430",
+   "name": "updateScriptedFacingEffect",
    "vram": 134374448,
    "size": 240,
    "status": "open"
@@ -31504,7 +31492,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08026954",
+   "name": "setRandomMotionOffsets",
    "vram": 134375764,
    "size": 40,
    "status": "open"
@@ -32962,7 +32950,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08031968",
+   "name": "spawnFacingBudgetedActorFlagEffect",
    "vram": 134420840,
    "size": 244,
    "status": "open"
@@ -34510,7 +34498,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0803CBEC",
+   "name": "updateWeaponHitboxScriptStep",
    "vram": 134466540,
    "size": 240,
    "status": "open"
@@ -35290,7 +35278,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08041F84",
+   "name": "handleMainObjectApproach",
    "vram": 134487940,
    "size": 244,
    "status": "open"
@@ -35632,7 +35620,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080446C8",
+   "name": "updateWeaponHitboxScriptStepB",
    "vram": 134497992,
    "size": 240,
    "status": "open"
@@ -36580,7 +36568,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0804B594",
+   "name": "attackProjectileAnimHandler",
    "vram": 134526356,
    "size": 244,
    "status": "open"
@@ -37954,7 +37942,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08054AF8",
+   "name": "tickScriptedEntityCameraSync",
    "vram": 134564600,
    "size": 244,
    "status": "open"
@@ -38476,7 +38464,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08058344",
+   "name": "spawnHitboxAttackBySlot",
    "vram": 134579012,
    "size": 240,
    "status": "open"
@@ -38752,7 +38740,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0805A500",
+   "name": "updateFollowTarget",
    "vram": 134587648,
    "size": 244,
    "status": "open"
@@ -38806,7 +38794,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0805AB74",
+   "name": "tickScriptedEntityWithAction2",
    "vram": 134589300,
    "size": 244,
    "status": "open"
@@ -39016,7 +39004,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0805C174",
+   "name": "tickScriptedEntityC",
    "vram": 134594932,
    "size": 244,
    "status": "open"
@@ -39532,7 +39520,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0805FCFC",
+   "name": "initGraphicsStateAndLoadTiles",
    "vram": 134610172,
    "size": 244,
    "status": "open"
@@ -41536,7 +41524,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08074B60",
+   "name": "updateCameraFollowEntity",
    "vram": 134695776,
    "size": 244,
    "status": "open"
@@ -42106,7 +42094,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08079970",
+   "name": "initScriptedEffectActor",
    "vram": 134715760,
    "size": 244,
    "status": "open"
@@ -44794,7 +44782,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0808D454",
+   "name": "updateScriptedEffectState",
    "vram": 134796372,
    "size": 244,
    "status": "open"
@@ -45646,7 +45634,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08092AB4",
+   "name": "processAttackContactStep",
    "vram": 134818484,
    "size": 244,
    "status": "open"
@@ -46204,7 +46192,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080964CC",
+   "name": "updateScriptedEffectAnimStep",
    "vram": 134833356,
    "size": 244,
    "status": "open"
@@ -50854,7 +50842,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080B2494",
+   "name": "initCompanionSprite",
    "vram": 134947988,
    "size": 244,
    "status": "open"
@@ -52756,7 +52744,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080BC73C",
+   "name": "updateRotatedPointProjection",
    "vram": 134989628,
    "size": 244,
    "status": "open"
@@ -55308,6 +55296,12 @@
    "kind": "func"
   },
   {
+   "name": "advanceScriptedEntityMotion",
+   "address": 134322044,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "releaseEffectObject",
    "address": 134322516,
    "size": 34,
@@ -55419,6 +55413,12 @@
    "name": "updateKind87EffectObject",
    "address": 134335948,
    "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "advanceScriptedEntityMotionB",
+   "address": 134336288,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -55776,6 +55776,18 @@
    "kind": "func"
   },
   {
+   "name": "updateScriptedFacingEffect",
+   "address": 134374448,
+   "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "setRandomMotionOffsets",
+   "address": 134375764,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "spawnEntitySpriteFromAngle",
    "address": 134376064,
    "size": 348,
@@ -56100,6 +56112,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnFacingBudgetedActorFlagEffect",
+   "address": 134420840,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "updateStateDrivenScriptedAttack",
    "address": 134421860,
    "size": 356,
@@ -56376,6 +56394,12 @@
    "kind": "func"
   },
   {
+   "name": "updateWeaponHitboxScriptStep",
+   "address": 134466540,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "spawnScriptedBurstEffect",
    "address": 134467236,
    "size": 328,
@@ -56478,6 +56502,12 @@
    "kind": "func"
   },
   {
+   "name": "handleMainObjectApproach",
+   "address": 134487940,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "updateThreePartEnemy",
    "address": 134489448,
    "size": 384,
@@ -56517,6 +56547,12 @@
    "name": "spawnKindIndexedEffect",
    "address": 134496256,
    "size": 504,
+   "kind": "func"
+  },
+  {
+   "name": "updateWeaponHitboxScriptStepB",
+   "address": 134497992,
+   "size": 240,
    "kind": "func"
   },
   {
@@ -56637,6 +56673,12 @@
    "name": "updateEntityAI",
    "address": 134524976,
    "size": 272,
+   "kind": "func"
+  },
+  {
+   "name": "attackProjectileAnimHandler",
+   "address": 134526356,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -56832,6 +56874,12 @@
    "kind": "func"
   },
   {
+   "name": "tickScriptedEntityCameraSync",
+   "address": 134564600,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "updateEffectWithCleanup",
    "address": 134564908,
    "size": 30,
@@ -56907,6 +56955,12 @@
    "name": "updateActorActionFrame",
    "address": 134577812,
    "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "spawnHitboxAttackBySlot",
+   "address": 134579012,
+   "size": 240,
    "kind": "func"
   },
   {
@@ -56988,6 +57042,18 @@
    "kind": "func"
   },
   {
+   "name": "updateFollowTarget",
+   "address": 134587648,
+   "size": 244,
+   "kind": "func"
+  },
+  {
+   "name": "tickScriptedEntityWithAction2",
+   "address": 134589300,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "spawnKind51Effect",
    "address": 134590108,
    "size": 476,
@@ -57015,6 +57081,12 @@
    "name": "scriptCmdSpawnJitteredSprite",
    "address": 134594324,
    "size": 608,
+   "kind": "func"
+  },
+  {
+   "name": "tickScriptedEntityC",
+   "address": 134594932,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -57129,6 +57201,12 @@
    "name": "spawnBudgetedEffect",
    "address": 134609644,
    "size": 56,
+   "kind": "func"
+  },
+  {
+   "name": "initGraphicsStateAndLoadTiles",
+   "address": 134610172,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -57654,6 +57732,12 @@
    "kind": "func"
   },
   {
+   "name": "updateCameraFollowEntity",
+   "address": 134695776,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "spawnActorEffectPart",
    "address": 134696260,
    "size": 316,
@@ -57777,6 +57861,12 @@
    "name": "spawnActorParamSubObject",
    "address": 134714948,
    "size": 404,
+   "kind": "func"
+  },
+  {
+   "name": "initScriptedEffectActor",
+   "address": 134715760,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -57978,6 +58068,12 @@
    "kind": "func"
   },
   {
+   "name": "updateScriptedEffectState",
+   "address": 134796372,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "spawnVariant2Effect",
    "address": 134798400,
    "size": 72,
@@ -58110,6 +58206,12 @@
    "kind": "func"
   },
   {
+   "name": "processAttackContactStep",
+   "address": 134818484,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "updateProximityAiStep",
    "address": 134819708,
    "size": 276,
@@ -58221,6 +58323,12 @@
    "name": "dispatchSavedSpriteHandler",
    "address": 134831332,
    "size": 30,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedEffectAnimStep",
+   "address": 134833356,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -58812,6 +58920,12 @@
    "kind": "func"
   },
   {
+   "name": "initCompanionSprite",
+   "address": 134947988,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "spawnKind65DirectionalEffect",
    "address": 134948736,
    "size": 380,
@@ -59043,6 +59157,12 @@
    "name": "updateHitTestTargetTracker",
    "address": 134988920,
    "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "updateRotatedPointProjection",
+   "address": 134989628,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -60062,6 +60182,12 @@
   {
    "name": "gVariantOutcomeTable",
    "address": 135268990,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gScriptedEffectAnimFrames",
+   "address": 135269150,
    "size": 0,
    "kind": "data"
   },
@@ -61104,7 +61230,7 @@
   },
   {
    "address": 33710064,
-   "type": "u8[]",
+   "type": "struct S_02025FF0",
    "source": "match"
   },
   {
@@ -62504,7 +62630,7 @@
   },
   {
    "address": 140975100,
-   "type": "u32[]",
+   "type": "u32",
    "source": "match"
   }
  ],
