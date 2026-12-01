@@ -11,7 +11,7 @@ struct MotionFlags { u16 bits; };
 
 /* Advance an actor's animation step: mark a collision, dispatch the current
  * sequence entry, then place its screen position relative to the camera. */
-void sub_0805EE0C(u8 *self) {
+void updateScriptedActorAnimation(u8 *self) {
     u8 *sprite;
     u8 *motion;
     u8 *sequence;

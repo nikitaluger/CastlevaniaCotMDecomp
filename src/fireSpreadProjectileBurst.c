@@ -5,11 +5,11 @@ struct Obj {
     void *field38;
     void *field3C;
 };
-extern u16 D_080CF9B0[];
+extern u16 gSpreadShotAngles[];
 extern u32 gMainObjTimerCallbacks;
 extern void setAnimationFrame(s32, void*, s32, s32);
 extern s32 getSpriteFacingSign(s32);
-extern void *sub_0804CBA0(s32, s32, u16, s32, s32);
+extern void *spawnType138Effect(s32, s32, u16, s32, s32);
 extern void sub_080C31E4(void*, void*, s32);
 
 /* Fires a spread of angled projectiles on an animation trigger, then clears the actor timer when all shots are spent. */
@@ -22,17 +22,17 @@ void fireSpreadProjectileBurst(struct Obj *actor) {
     setAnimationFrame(sprite, anim, 5, 1);
     if (*((u8*)anim + 1) == 3 && *(s32*)((u8*)anim + 4) == 1) {
         if (getSpriteFacingSign(sprite) < 0) {
-            u32 angleTable = (u32)D_080CF9B0;
+            u32 angleTable = (u32)gSpreadShotAngles;
             s32 angleIndex = 6 - *(s16*)((u8*)shotState + 4);
             u16 angleValue = *(u16*)(angleTable + angleIndex * 2);
             angle = (u16)(angleValue + 0x4000);
-            sub_0804CBA0(*(s32*)((u8*)work+8) + 0xFFE80000, *(s32*)((u8*)work+0xC) + 0xC0000, angle, 0x30000, *(s16*)((u8*)work + 0x1C));
+            spawnType138Effect(*(s32*)((u8*)work+8) + 0xFFE80000, *(s32*)((u8*)work+0xC) + 0xC0000, angle, 0x30000, *(s16*)((u8*)work + 0x1C));
         } else {
-            u32 angleTable = (u32)D_080CF9B0;
+            u32 angleTable = (u32)gSpreadShotAngles;
             s32 angleIndex = 6 - *(s16*)((u8*)shotState + 4);
             u16 angleValue = *(u16*)(angleTable + angleIndex * 2);
             angle = (u16)(0x4000 - angleValue);
-            sub_0804CBA0(*(s32*)((u8*)work+8) + 0x180000, *(s32*)((u8*)work+0xC) + 0xC0000, angle, 0x30000, *(s16*)((u8*)work + 0x1C));
+            spawnType138Effect(*(s32*)((u8*)work+8) + 0x180000, *(s32*)((u8*)work+0xC) + 0xC0000, angle, 0x30000, *(s16*)((u8*)work + 0x1C));
         }
         *(s16*)((u8*)shotState + 4) = *(s16*)((u8*)shotState + 4) - 1;
     }

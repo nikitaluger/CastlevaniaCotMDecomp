@@ -145847,7 +145847,7 @@
    "unit": "rom",
    "mode": "rom"
   },
-  "sub_0805EE0C": {
+  "updateScriptedActorAnimation": {
    "format": 1,
    "verdict": "exact",
    "abi": {
