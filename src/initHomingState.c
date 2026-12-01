@@ -4,7 +4,7 @@ s32 fixedPointDistance(s32, s32);
 /* Initialise a homing-state block: remember its owner, set its state to 4,
  * then record the angle and distance from the block's reference point
  * (+0x16C/+0x170) to the owner's position block (pos+8/pos+0xC). */
-void initHomingState(s32 owner, void *pos, void *state) {
+void sub_080ACE78(s32 owner, void *pos, void *state) {
     s32 dist;
 
     *(s32 *)((u8 *)state + 4) = owner;
