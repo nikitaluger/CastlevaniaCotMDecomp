@@ -3,7 +3,7 @@ extern struct S_02025FF0_1870 gMainWorkspace;
 
 /* Walk the object list rooted in the shared scene state and set bit 0 in the
  * flag word of every node whose type is 0x1AA. */
-void sub_080B07EC(void)
+void activateType1AAObjects(void)
 {
     void *unused;
     s8 *root;

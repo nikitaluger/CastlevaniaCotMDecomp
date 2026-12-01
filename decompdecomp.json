@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796092755.9890368,
- "revision": 77407,
+ "saved_at": 1796095721.815081,
+ "revision": 77458,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2276,17 +2276,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "640484:134858212": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "setPartsPeriodicSignalFlag",
-   "vram": 134858212
   }
  },
  "instructions": "",
@@ -2982,8 +2971,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -4321,10 +4309,10 @@
    "matched_by": "opencode-nemotron-3.5-super-vl-12-1",
    "readable": false
   },
-  "sub_0800A84C": {
+  "updateDialogueTrigger": {
    "vram": 134260812,
    "matched_by": "opencode-hy4-flash-free-2",
-   "readable": false
+   "readable": true
   },
   "sub_0800A940": {
    "vram": 134261056,
@@ -7606,10 +7594,10 @@
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
   },
-  "sub_080272F0": {
+  "InitTrailEmitter": {
    "vram": 134378224,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "steerEntityTowardTarget": {
    "vram": 134378468,
@@ -8691,10 +8679,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08031774": {
+  "spawnFacingBudgetedActorEffect": {
    "vram": 134420340,
    "matched_by": "opencode-hy4-flash-free-11",
-   "readable": false
+   "readable": true
   },
   "sub_0803186C": {
    "vram": 134420588,
@@ -10831,10 +10819,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_08043EA0": {
+  "updateScriptedEffectSpawnStep": {
    "vram": 134495904,
    "matched_by": "opencode-beam-free-9",
-   "readable": false
+   "readable": true
   },
   "sub_08043F98": {
    "vram": 134496152,
@@ -22336,10 +22324,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080AC478": {
+  "setupMainObjectSpawn": {
    "vram": 134923384,
    "matched_by": "opencode-deepseek-v4.1-flash-1",
-   "readable": false
+   "readable": true
   },
   "updatePartJoinTimeline": {
    "vram": 134923632,
@@ -22376,7 +22364,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080ACE78": {
+  "initHomingState": {
    "vram": 134925944,
    "matched_by": "autopilot",
    "readable": false
@@ -22751,7 +22739,7 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080B07EC": {
+  "activateType1AAObjects": {
    "vram": 134940652,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
@@ -22791,7 +22779,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "sub_080B0934": {
+  "spawnType1AFObject": {
    "vram": 134940980,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
@@ -23516,10 +23504,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080B5F80": {
+  "syncPairedPoseAction": {
    "vram": 134963072,
    "matched_by": "permuter",
-   "readable": false
+   "readable": true
   },
   "sub_080B6078": {
    "vram": 134963320,
@@ -27346,7 +27334,7 @@
    "status": "open"
   },
   {
-   "name": "sub_0800A84C",
+   "name": "updateDialogueTrigger",
    "vram": 134260812,
    "size": 244,
    "status": "open"
@@ -31600,7 +31588,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080272F0",
+   "name": "InitTrailEmitter",
    "vram": 134378224,
    "size": 244,
    "status": "open"
@@ -32938,7 +32926,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08031774",
+   "name": "spawnFacingBudgetedActorEffect",
    "vram": 134420340,
    "size": 248,
    "status": "open"
@@ -35560,7 +35548,7 @@
    "status": "open"
   },
   {
-   "name": "sub_08043EA0",
+   "name": "updateScriptedEffectSpawnStep",
    "vram": 134495904,
    "size": 248,
    "status": "open"
@@ -49990,7 +49978,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080AC478",
+   "name": "setupMainObjectSpawn",
    "vram": 134923384,
    "size": 248,
    "status": "open"
@@ -50044,7 +50032,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080ACE78",
+   "name": "initHomingState",
    "vram": 134925944,
    "size": 68,
    "status": "open"
@@ -50518,7 +50506,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080B07EC",
+   "name": "activateType1AAObjects",
    "vram": 134940652,
    "size": 60,
    "status": "open"
@@ -50566,7 +50554,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080B0934",
+   "name": "spawnType1AFObject",
    "vram": 134940980,
    "size": 64,
    "status": "open"
@@ -51448,7 +51436,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080B5F80",
+   "name": "syncPairedPoseAction",
    "vram": 134963072,
    "size": 248,
    "status": "open"
@@ -54696,6 +54684,12 @@
    "kind": "func"
   },
   {
+   "name": "updateDialogueTrigger",
+   "address": 134260812,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "handleMenuSelection",
    "address": 134262284,
    "size": 256,
@@ -55788,6 +55782,12 @@
    "kind": "func"
   },
   {
+   "name": "InitTrailEmitter",
+   "address": 134378224,
+   "size": 244,
+   "kind": "func"
+  },
+  {
    "name": "steerEntityTowardTarget",
    "address": 134378468,
    "size": 266,
@@ -56079,6 +56079,12 @@
    "name": "updateWeaponEntity",
    "address": 134419456,
    "size": 380,
+   "kind": "func"
+  },
+  {
+   "name": "spawnFacingBudgetedActorEffect",
+   "address": 134420340,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -56481,6 +56487,12 @@
    "name": "createChildEntitySprite",
    "address": 134494988,
    "size": 492,
+   "kind": "func"
+  },
+  {
+   "name": "updateScriptedEffectSpawnStep",
+   "address": 134495904,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -58632,6 +58644,12 @@
    "kind": "func"
   },
   {
+   "name": "setupMainObjectSpawn",
+   "address": 134923384,
+   "size": 248,
+   "kind": "func"
+  },
+  {
    "name": "updatePartJoinTimeline",
    "address": 134923632,
    "size": 780,
@@ -58653,6 +58671,12 @@
    "name": "updateTargetFlagTimer",
    "address": 134925900,
    "size": 42,
+   "kind": "func"
+  },
+  {
+   "name": "initHomingState",
+   "address": 134925944,
+   "size": 68,
    "kind": "func"
   },
   {
@@ -58719,6 +58743,18 @@
    "name": "initSpriteFromTemplate",
    "address": 134940140,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "activateType1AAObjects",
+   "address": 134940652,
+   "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "spawnType1AFObject",
+   "address": 134940980,
+   "size": 64,
    "kind": "func"
   },
   {
@@ -58821,6 +58857,12 @@
    "name": "spawnKind66ThreePartEffectAlt",
    "address": 134962492,
    "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "syncPairedPoseAction",
+   "address": 134963072,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -60956,7 +60998,7 @@
   },
   {
    "address": 33693328,
-   "type": "u8[]",
+   "type": "struct D02021E90",
    "source": "match"
   },
   {
@@ -62406,12 +62448,12 @@
   },
   {
    "address": 140975056,
-   "type": "u32[]",
+   "type": "u32",
    "source": "match"
   },
   {
    "address": 140975064,
-   "type": "u32[]",
+   "type": "u32",
    "source": "match"
   },
   {

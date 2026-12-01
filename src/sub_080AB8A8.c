@@ -1,5 +1,5 @@
 void sub_080B0860(void);
-void sub_080B07EC(void);
+void activateType1AAObjects(void);
 void sub_080B06A4(s32);
 s32 setObjectAnimation(s32, s32, s32, s32);
 void sub_080C31E4(void *, void *, s32);
@@ -29,7 +29,7 @@ void sub_080AB8A8(void *arg0)
     part = *(void **)((s8 *)work + 0x28);
     *(u8 *)((s8 *)part + 1) = 0;
     sub_080B0860();
-    sub_080B07EC();
+    activateType1AAObjects();
     slot = 0;
     work = (s8 *)work + 0x68;
     do {

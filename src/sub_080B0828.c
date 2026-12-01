@@ -12,7 +12,7 @@ void sub_080B074C(s32 arg0, s32 arg1)
     }
 }
 
-void sub_080B07EC(void)
+void activateType1AAObjects(void)
 {
     void *r2 = *(void **)((u8 *)(void *)gMainWorkspace.v + 0x30);
     while (r2 != 0) {

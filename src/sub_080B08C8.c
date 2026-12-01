@@ -26,7 +26,7 @@ void sub_080B08C8(void) {
 }
 
 struct S_70 { u8 pad[0x70]; u8 b; };
-void *sub_080B0934(s32 arg0, s32 arg1) {
+void *spawnType1AFObject(s32 arg0, s32 arg1) {
     void *r = spawnBudgetedEffect((void *)gMainWorkspace.p, 0x1AF);
     if (r == NULL) return NULL;
     *(s32 *)((u8 *)r + 0x4C) = arg0;

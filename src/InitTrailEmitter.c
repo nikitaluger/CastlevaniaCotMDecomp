@@ -4,7 +4,7 @@ void *spawnBudgetedEffect(void *, s32);
 void sub_080C31E4(void *, void *, void *);
 extern void *gMainObjTimerCallbacks;
 struct ZeroPair { u32 word; u8 byte; };
-void sub_080272F0(void *entity) {
+/* Initializes trail position history, spawns two linked trail segments, and dispatches the main-object timer callback. */ void InitTrailEmitter(void *entity) {
     u8 *state = *(u8 **)((u8 *)entity + 0x3C);
     u8 *ctrl = state + 0x48;
     u8 *trail = state + 0x5C;

@@ -14,7 +14,7 @@ void sub_080B074C(s32 value_4C, s32 value_5C)
 }
 
 /* Walk the entity list at obj+0x30 and flag (set bit 0 of +0x3C u16) every 0x1AA. */
-void sub_080B07EC(void)
+void activateType1AAObjects(void)
 {
     void *ent = *(void **)((u8 *)(void *)gMainWorkspace.obj + 0x30);
     while (ent != 0) {

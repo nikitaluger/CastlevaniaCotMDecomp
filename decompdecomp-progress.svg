@@ -938,7 +938,7 @@
 <g><title>sub_0800A804: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0800A84C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateDialogueTrigger: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0800A940: {&#x27;matched&#x27;: 1}</title>
@@ -3065,7 +3065,7 @@
 <g><title>sub_08027234: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080272F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>InitTrailEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>steerEntityTowardTarget: {&#x27;matched&#x27;: 1}</title>
@@ -3734,7 +3734,7 @@
 <g><title>sub_08031740: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08031774: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnFacingBudgetedActorEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0803186C: {&#x27;matched&#x27;: 1}</title>
@@ -5045,7 +5045,7 @@
 <g><title>sub_08043E3C: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_08043EA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateScriptedEffectSpawnStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_08043F98: {&#x27;matched&#x27;: 1}</title>
@@ -12260,7 +12260,7 @@
 <g><title>sub_080AC428: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="670" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080AC478: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupMainObjectSpawn: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="670" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePartJoinTimeline: {&#x27;matched&#x27;: 1}</title>
@@ -12287,7 +12287,7 @@
 <g><title>updateTargetFlagTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="670" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080ACE78: {&#x27;matched&#x27;: 1}</title>
+<g><title>initHomingState: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="670" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080ACEBC: {&#x27;attempt&#x27;: 1}</title>
@@ -12524,7 +12524,7 @@
 <g><title>sub_080B0778: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="680" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080B07EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>activateType1AAObjects: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="680" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080B0828: {&#x27;matched&#x27;: 1}</title>
@@ -12548,7 +12548,7 @@
 <g><title>sub_080B0910: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="680" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080B0934: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnType1AFObject: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="680" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080B0974: {&#x27;matched&#x27;: 1}</title>
@@ -12989,7 +12989,7 @@
 <g><title>sub_080B5EF0: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="700" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080B5F80: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncPairedPoseAction: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="700" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080B6078: {&#x27;matched&#x27;: 1}</title>
