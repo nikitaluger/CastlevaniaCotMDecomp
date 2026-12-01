@@ -17,7 +17,7 @@ extern struct S_02025FF0 gMainWorkspace;
 
 /* Spawns an entity's child sprite, copies its motion and position, then
  * advances the entity's step script and dispatches the next handler. */
-void sub_080AEE98(void *entity)
+/* Spawns and initializes an entity child sprite, then advances the entity step script. */ void spawnEntityChildSprite(void *entity)
 {
     void *sprite;
     void *motion;

@@ -10776,7 +10776,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080A9714",
+  "function": "spawnChildSpriteForActor",
   "text": "Best score 3135 (71.7%). Regalloc and literal pool ordering remain. Best source kept. Similar to sub_0809A750.",
   "by": "opencode-free-1",
   "created_at": 1795683533.9529877,
@@ -10784,7 +10784,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080ADE44",
+  "function": "updateEntityStepScript",
   "text": "Best score 1105 (90%). Regalloc and literal pool ordering remain. Best source kept. Similar to sub_080A4134.",
   "by": "opencode-free-1",
   "created_at": 1795683533.9530263,
@@ -37528,7 +37528,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080ADE44",
+  "function": "updateEntityStepScript",
   "text": "Releasing after 1 compile, best 1105. Same pattern as sub_080A4134, regalloc/literal pool hoisting remain. Cannot improve further in this session.",
   "by": "opencode-free-1",
   "created_at": 1795683534.1009486,
@@ -38112,7 +38112,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080A9714",
+  "function": "spawnChildSpriteForActor",
   "text": "Best 250. Minor regalloc remains. Releasing.",
   "by": "opencode-free-1",
   "created_at": 1795683534.104075,
@@ -86104,7 +86104,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080ADE44",
+  "function": "updateEntityStepScript",
   "text": "Best score 775 (93.1%, 111/113 insns) after 4 compiles. Improved from 1105 via fixing pointer arithmetic bug (load pointer from self+0x14 before indexing). Remaining diffs: register allocation (target r1 for halfword loads, compiler r0), `ands` sequence pattern (target uses `adds r0, r3, #0` / `ands r0, r1`, compiler uses `ands r0, r3`), literal pool offsets for 0x08671BB0 and 0x086701BC, branch offsets, operand order for adds (commutative), register allocation for ldrsh. These are compiler codegen/linking issues not fixable in pure C. Cannot improve further after 4 compiles.",
   "by": "opencode-free-1",
   "created_at": 1795683534.3595047,
@@ -88440,7 +88440,7 @@
   "score_after": null
  },
  {
-  "function": "sub_080ADE44",
+  "function": "updateEntityStepScript",
   "text": "MATCHED (score 0). This is the 'actor update with 0x141AC early-exit + 0x16238/0x14 flag checks' family; exact working source is the matched sibling sub_080A1B38 recipe with the extra sub_080141AC(p38,p3C)==1 early-exit block and the sub_08016238(*(void**)(p3C+0x28)) check prepended. LOAD-BEARING details: (1) declare `void *p38; void *p3C; s32 funcptr; u8 *self=(u8*)arg0;` with self LAST; (2) the flag-OR blocks MUST be `s32 tmp = 1 | *(u16 *)p3C; *(u16 *)p3C = tmp;` \u2014 constant FIRST, named s32 temp, NOT `|= 1` or `value | 1` (those emit ldrh r0 / movs r1 instead of target ldrh r1 / movs r0); (3) the AND check is `if (1 & *(u16 *)((u8 *)*(void **)((u8 *)p3C + 0x28) + 0x14))` with u8* arithmetic (not u16**) \u2014 this produces target's `ldrh r1,[r0,#0x14]; movs r3,#1; adds r0,r3,#0; ands r0,r1`; (4) final pointer deref `*(s32 *)((u32)(byte*4) + *(u32 *)(self+0x14))` loads the array base first; (5) use `base` locals in nested `{...}` blocks for the 0x19 byte updates; (6) both `sub_080C31E0((s32)arg0, ...)` calls (early-exit + success) are tail-merged by agbcc into the shared tail. Adapted this to sub_080A4134 but that one lacks the 141AC block and has different callee-save coloring (still 505 wall there).",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.371952,
@@ -392518,5 +392518,86 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:77a1d23e2d6dbeaf9f40729280a14a883f9161e43c3b95c2326518e743a2b2d8"
+ },
+ {
+  "function": "recordSpawnEvent",
+  "text": "Score 20 (99.5%, 40/40 insns). 4-row regalloc wall: target uses r4 for 0x305 constant (decremented in place), candidate uses r1; all other rows identical. Tried clean rewrite, 6 local repair families, declaration reorders, direct access, non-mutating offset - no improvement. This is a small agbcc register-coloring tie; further compiles unlikely to close it without backend/allocator changes. Next step: if any per-function allocator control becomes available, force 0x305 constant into r4.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796104466.1272142,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:750c3b182cd43765a5f8367f4fd85b3c4cfa76746e4e3f7bae1ef43717cf7ac0"
+ },
+ {
+  "function": "sub_080B7408",
+  "text": "Score 210 (94.3%, 37/37 insns). 4 diff rows: target computes -1 in r3 then `adds r1,r3,#0`, candidate folds to r1 directly (movs r1,#1; rsbs r1,r1,#0); plus trailing literal-pool alignment artifact shows as extra movs r0,r0. Tried goto/if-else restructuring and keeping r3 live in else branch - compiler always folds r3->r1. Next step: find a way to force agbcc to keep -1 in r3 and copy to r1 (e.g. different temp lifetime/use pattern) \u2014 likely small regalloc wall.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796104595.9511747,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:6936eaf75c4942a6b2d659e32ecd66da9d111633ea725b7accfda054bf1dfcb8"
+ },
+ {
+  "function": "sub_08051CA0",
+  "text": "Score 330 (90.5%, 35/34 insns). Main issues: (1) loop loads next early (`c=p->2C; next=c` before stores) vs target late (`ldr r0,[r1,2C]; adds r4,r0; ... cmp r0; bne`); (2) loop condition checks stale `t` not `next`. Tried: minimal while(t!=0)->while(next!=0) regressed to 545 (lost r4/ip); moving next load late regressed to 885; t=(u32)next update gave 440; local repairs no improvement. Saved best keeps r4/ip but wrong loop order/condition. Next step: find C shape that loads next late and checks it while preserving `push {r4,lr}` and `mov ip,r2` (e.g. keep extra temps/dummy do-while around next load to maintain register pressure).",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796104829.488008,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:af1ac6273ceedaae62f74795dae5b1880e684dbcc4f7653dae5cf84b22609e62"
+ },
+ {
+  "function": "sub_0809E980",
+  "text": "Score 3635 (81.0%, 192/190 insns). Fixed gMainWorkspace->gCameraState for 0x18A8 reads (3690->3635), cleared two symbol diagnostics. Remaining 75 diffs are deep agbcc regalloc/relocation-folding/call-annotation wall consistent with prior handoffs; wrong-callee diagnostics for setObjectAnimationFrame/updateObjectDisplayState/stepAnimationTrack persist despite address-name match, suggesting prototype/display issue needing investigation. Not productive to burn more compiles in this session. Next step: verify callee prototypes in headers vs matched uses; then address r1/r0 body-copy coloring and relocation folding.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796104995.8010826,
+  "score_before": 3690,
+  "score_after": 3635,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:1a7d58aa878d049aff5cff287e7940bb2d442c92e2983128b6a030518b9c96c7"
+ },
+ {
+  "function": "sub_08002C94",
+  "text": "Confirmed 540 (93.9%, 89/89 insns). Known terminal constant-materialization wall: target materializes 0xFFFF8000 into r2 then copies/orrs, candidate loads directly into r0; prior 22 patches + 12 repairs exhausted with no improvement. This is an agbcc codegen pattern not fixable by C changes. Further compiles in session not productive. Next step: per-function compiler/backend workaround if one becomes available.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796105043.9385536,
+  "score_before": 540,
+  "score_after": 540,
+  "handoff_inputs": "fd9f45f67e8e14748929d22155b2d0f48a5c2243cea7aaff409031a7f159a90f:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:d894fda48ada2f5633bd1c5ccc8a44450437e3a2672c9dfdf638316f31957060"
+ },
+ {
+  "function": "sub_0800E644",
+  "text": "Confirmed 1785 (91.1%, 202/202 insns). Terminal callee-saved register-rotation wall (r4-r7 permutation), identical to prior handoffs; no C/ordering/temp changes viable in-session. Further compiles not productive. Next step: per-function compiler/allocator workaround if available.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796105125.9673567,
+  "score_before": 1785,
+  "score_after": 1785,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:9b13e2e478f23dee13c1a45f25bbfdb718e740a088ce1e93defc1616b366f9d7"
+ },
+ {
+  "function": "sub_0805F31C",
+  "text": "Candidate is structurally garbled (43%, 17254). Many linker symbol mismatches: D_040000D4/gSpriteKindTable/gGfxIdIndexTable/gSpriteGfxInfoTable/gSpriteGfxTileBank/DMA addrs confused. get_assembly truncates at literal pool; raw bytes authoritative. Pools seen: @0x5F388 {040000D4,06017C80,06017C00,020279F0,FFFF}; @0x5F490 {020279F0,080CDAA8,020226EC,06014000,080CB2B8=gSpriteKindTable,080D00EC=gGfxIdIndexTable,0865E2F4=gSpriteGfxTileBank,00000FFF,080CDAA8}; @0x5F4B4 {040000D4,05000300,0865E2D4,05000240}; @0x5F558 {020279E8,08100264,050002C0,06013800,0862ED5C,06014000}. Rebuild C from raw Thumb decode/read_data, fixing DMA reg (0x040000D4) vs table symbol uses and loop structure.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796105320.9822054,
+  "score_before": 17254,
+  "score_after": 17254,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:daef64c64493d2a8aa22e3af7354c5b76c63d0b8ead345eccd81a58d4d81207b"
+ },
+ {
+  "function": "sub_0809689C",
+  "text": "Confirmed 45 (99.7%), 195/195, 9 reg-only diffs at row ~40 (ldr r4/adds r1,r3,r4/ldrh r0,[r7] vs r1/r0/r2) around ws+flag OR and later ws/frameCounter reuse. try_local_repairs (6 families) neutral/worse; no improvement. Matches known agbcc callee-saved/register-coloring wall (proposal #8589935141 style) - ws live across calls pressures sb/r7-r8 push shape. Not source-fixable with simple rewrites.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796105460.9413674,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:9135951542994dabeda7a5ed23d52b4cf4cb287bd7fab98322a2e947aaf16df0"
+ },
+ {
+  "function": "sub_0806637C",
+  "text": "73.6% (6015), 228/220 insns, 119 diff rows. Linker symbols confused (gMainWorkspace/gGameStatus swapped in places, gScriptStepCallbacks vs D_080E0BC8, _call_via_r3 tail). Handoff reports p lookup algebraically wrong and missing sl regalloc. Needs careful rebuild: verify symbol map from literal pools, fix p address calc (`D_080E0BC8 + (v305*15)<<4 + ...` per prior note), fix tail call to _call_via_r3, then address regalloc.",
+  "by": "opencode-iceman-contributor-free-13",
+  "created_at": 1796105527.419331,
+  "score_before": 6015,
+  "score_after": 6015,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:5feb8922ff4f149041f3903d1eb717d6afc6fbdcf58e95d395d990e931225896:3ce30364e30ddf5c4c18742a7ec40788fdd07f4138515fb911d30b971942cb2c"
  }
 ]

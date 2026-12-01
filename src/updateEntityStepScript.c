@@ -7,7 +7,7 @@ void sub_080C31E4(void *, void *, u32);
 
 /* Advances an entity's step script: reacts to sprite/motion state changes,
  * dispatches the next script handler, then updates world coordinates. */
-void sub_080ADE44(void *entity) {
+/* Advances entity step script: checks bounds/hits, updates motion flags, then runs step handler and syncs sprite. */ void updateEntityStepScript(void *entity) {
     void *sprite;
     void *motion;
     s32 handler;

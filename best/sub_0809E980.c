@@ -62,14 +62,14 @@ void sub_0809E980(u8 *entity)
     *((u16 *) (__base_gCrossfadeGfxState + 4)) = 0xFD << 6;
     *((u16 *) (__base_gCrossfadeGfxState + 6)) = 0x808;
   }
-  v = *((u8 *) (gMainWorkspace + moff));
+  v = *((u8 *) (gCameraState + moff));
   {
     s32 off = 0x1278 + ((v + 1) * 64);
     v = inline_fn(gCameraState, off);
   }
   b = v; b += 0x8000; v = b & 0xFFFF0000;
   __base_gCrossfadeGfxState = (void *) (*((s32 *) (body + 8))); *((s32 *) (gfx + 0x14)) = (u32) __base_gCrossfadeGfxState - v;
-  v = *((u8 *) (gMainWorkspace + moff));
+  v = *((u8 *) (gCameraState + moff));
   {
     s32 off2 = 0x127C + ((v + 1) * 64);
     v = inline_fn(gCameraState, off2);
@@ -106,4 +106,3 @@ void sub_0809E980(u8 *entity)
     }
   }
 }
-

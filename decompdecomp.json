@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796104414.7948866,
- "revision": 77646,
+ "saved_at": 1796105656.2653024,
+ "revision": 77685,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -2276,17 +2276,6 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
-  },
-  "623592:134841320": {
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ],
-   "timeout": 20,
-   "function": "restoreSpriteAttrNibbleOffset",
-   "vram": 134841320
   }
  },
  "instructions": "",
@@ -2982,8 +2971,7 @@
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
-  "local_source_8589939390": "common_local_source_8589939390.h",
-  "rom": "common_rom.h"
+  "local_source_8589939390": "common_local_source_8589939390.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -11649,11 +11637,6 @@
   "sub_0804B3B8": {
    "vram": 134525880,
    "matched_by": "opencode-iceman-contributor-free-1",
-   "readable": false
-  },
-  "sub_0804B3FC": {
-   "vram": 134525948,
-   "matched_by": "opencode-hy4-flash-free-11",
    "readable": false
   },
   "sub_0804B4EC": {
@@ -20448,8 +20431,8 @@
   },
   "sub_0809E980": {
    "vram": 134867328,
-   "best_score": 3690,
-   "best_by": "permuter-8589939375"
+   "best_score": 3635,
+   "best_by": "opencode-iceman-contributor-free-13"
   },
   "sub_0809EB0C": {
    "vram": 134867724,
@@ -21524,7 +21507,7 @@
   "updateScriptedWeaponEntity": {
    "vram": 134897304,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080A5F88": {
    "vram": 134897544,
@@ -21936,10 +21919,10 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
-  "sub_080A9714": {
+  "spawnChildSpriteForActor": {
    "vram": 134911764,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080A9804": {
    "vram": 134912004,
@@ -22461,10 +22444,10 @@
    "best_score": 525,
    "best_by": "permuter-8589938458"
   },
-  "sub_080ADE44": {
+  "updateEntityStepScript": {
    "vram": 134929988,
    "matched_by": "opencode-hy4-flash-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080ADF34": {
    "vram": 134930228,
@@ -22611,10 +22594,10 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
-  "sub_080AEE98": {
+  "spawnEntityChildSprite": {
    "vram": 134934168,
    "matched_by": "opencode-iceman-contributor-free-1",
-   "readable": false
+   "readable": true
   },
   "sub_080AEF88": {
    "vram": 134934408,
@@ -25444,6 +25427,11 @@
   "sub_080C3BB0": {
    "vram": 135019440,
    "matched_by": "opencode-iceman-contributor-free-1",
+   "readable": false
+  },
+  "updateEntityAttackAnimStep": {
+   "vram": 134525948,
+   "matched_by": "opencode-hy4-flash-free-11",
    "readable": false
   }
  },
@@ -36559,12 +36547,6 @@
    "name": "sub_0804B3B8",
    "vram": 134525880,
    "size": 68,
-   "status": "open"
-  },
-  {
-   "name": "sub_0804B3FC",
-   "vram": 134525948,
-   "size": 240,
    "status": "open"
   },
   {
@@ -49480,7 +49462,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080A9714",
+   "name": "spawnChildSpriteForActor",
    "vram": 134911764,
    "size": 240,
    "status": "open"
@@ -50158,7 +50140,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080ADE44",
+   "name": "updateEntityStepScript",
    "vram": 134929988,
    "size": 240,
    "status": "open"
@@ -50338,7 +50320,7 @@
    "status": "open"
   },
   {
-   "name": "sub_080AEE98",
+   "name": "spawnEntityChildSprite",
    "vram": 134934168,
    "size": 240,
    "status": "open"
@@ -54283,6 +54265,12 @@
    "name": "sub_080C3BB0",
    "vram": 135019440,
    "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "updateEntityAttackAnimStep",
+   "vram": 134525948,
+   "size": 240,
    "status": "open"
   }
  ],
@@ -58776,6 +58764,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnChildSpriteForActor",
+   "address": 134911764,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "spawnChildFromDefinition",
    "address": 134912568,
    "size": 256,
@@ -58872,6 +58866,12 @@
    "kind": "func"
   },
   {
+   "name": "updateEntityStepScript",
+   "address": 134929988,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "spawnKind64ScriptEffect",
    "address": 134930736,
    "size": 404,
@@ -58887,6 +58887,12 @@
    "name": "spawnEntitySpriteKind64",
    "address": 134932576,
    "size": 272,
+   "kind": "func"
+  },
+  {
+   "name": "spawnEntityChildSprite",
+   "address": 134934168,
+   "size": 240,
    "kind": "func"
   },
   {
@@ -61198,6 +61204,12 @@
    "address": 140975100,
    "size": 4,
    "kind": "data"
+  },
+  {
+   "name": "updateEntityAttackAnimStep",
+   "address": 134525948,
+   "size": 240,
+   "kind": "func"
   }
  ],
  "global_types": [
@@ -61208,7 +61220,7 @@
   },
   {
    "address": 33693328,
-   "type": "struct EffectAngleTable",
+   "type": "u8[]",
    "source": "match"
   },
   {

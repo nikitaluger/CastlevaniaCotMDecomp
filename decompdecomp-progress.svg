@@ -5546,7 +5546,7 @@
 <g><title>sub_0804B3B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_0804B3FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityAttackAnimStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_0804B4EC: {&#x27;matched&#x27;: 1}</title>
@@ -12005,7 +12005,7 @@
 <g><title>sub_080A96CC: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="650" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080A9714: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnChildSpriteForActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="650" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080A9804: {&#x27;matched&#x27;: 1}</title>
@@ -12344,7 +12344,7 @@
 <g><title>sub_080ADCA0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="300.000" y="670" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>sub_080ADE44: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEntityStepScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="670" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080ADF34: {&#x27;matched&#x27;: 1}</title>
@@ -12434,7 +12434,7 @@
 <g><title>sub_080AEE50: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="670" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>sub_080AEE98: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnEntityChildSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="670" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sub_080AEF88: {&#x27;matched&#x27;: 1}</title>
