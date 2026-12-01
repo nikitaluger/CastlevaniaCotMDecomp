@@ -13968,14 +13968,6 @@
   "score_after": null
  },
  {
-  "function": "updateScriptedActorAnimation",
-  "text": "My C code was a complete rewrite from the assembly that was wrong. I need to start by fixing the register allocation and matching the exact instruction sequence. Key issues:\n1. Missing r7 in push\n2. Wrong registers used (r4 vs r5/r6 vs r7)\n3. Different logic flow from assembly\n4. Wrong function calls to _call_via_r1 and _call_via_r3\n5. Need to understand how D_02021E90/D_02025FF0 offsets work\n\nFirst need to get the exact register usage and instruction sequence correct, then worry about the higher-level logic.",
-  "by": "opencode-north-mini-code-1-0-1",
-  "created_at": 1795683533.970517,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "advanceCrossfadePhase",
   "text": "Tried raw offsets from base (score 2963) and a partial D_02025FF0 struct (score 3161, worse). Raw gave large diffs in address materialization (adds r1,r4,r2 vs different forms), struct attempt caused wrong symbol/pointer loads (uses D_02025FF0 symbol differently) and bad 0x1860/0x1880 layout in struct. Function is big (384B) with many D_02025FF0 offsets and a 0x03000830 write; needs careful struct layout for all used offsets or precise pointer arithmetic matching compiler patterns. Not enough progress in 2 tries.",
   "by": "opencode-iceman-contributor-free-1",
@@ -28488,14 +28480,6 @@
   "score_after": null
  },
  {
-  "function": "updateScriptedActorAnimation",
-  "text": "Cannot improve; placeholder compile only. Releasing per repeated request.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0516884,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "sub_08017F58",
   "text": "Best 60 (99.0%, 63/63 insns). Only 2 reorder rows: target emits `strh r4,[r5,#0x24]` immediately after `str r4,[r5,#0x20]`; agbcc sinks it to just before `strb r1,[r0,#0x19]` (after the `adds r0,r0,r6`). Logic fully correct.\n\nTried (all worse or neutral): moving the strh textually before the new_var/inline address computation (regalloc flips the second/third ldrsh offsets r1->r2, first 18 insns mismatch, score 80); u32 vs int new_var (no effect); declaring zero early as `u32 zero=0` init (score 140); decl order p,zero,t (140); literal `= 0` for the strh (no effect, r4 not reused).\n\nWinning shape: locals `void *p38; void *p3C; u8 *p34; u8 *r5; u32 *p; s32 t; u32 new_var; u16 tmp; u32 zero;` in that order, zero assigned by `zero = 0;` as a separate statement right after the <<1 store, t via *(u16*)(r5+0x16)-1 stored as (convertible), new_var = (u32)*(s16*)(arg0+0x22)*2 + (u32)arg0 with the strb at [new_var+0x19].\n\nSuspect the remaining fix needs the strh to not be sunk across the arg0+0x22 s16 load while keeping r1 for the 0x24/0x22 offsets \u2014 textual movement flips regalloc, so it may need a different formulation of the byte store or a decl-order trick not yet found. Permuter already had 24 attempts at this.",
   "by": "opencode-free-2",
@@ -34628,14 +34612,6 @@
   "text": "Best 25 (99.7%, 90 insns), only 5 regalloc rows in the counter update: target `ldr r1,[r4,#0x54]; subs r1,#4; movs r0,#0xff; ands r1,r0; str r1,[r4,#0x54]`, agbcc always puts value in r0 and mask in r1. Rest of the function matches with the brief's best-attempt skeleton (local struct for D_02025FF0 offsets 0x14ED/0x174C/0x1750/0x18C2, targetX/targetY computed before current t3/t2, signed `if(diff<0) diff+=3; base+(diff>>2)` lerp, d=&D_02025FF0 after guard). Tried: `(v-4)&0xFF`, `0xFF&(v-4)`, `(u32)(u8)0xFF&(...)`, inline store expression, s32 vs u32 v, named u8/u32 mask local (emits `movs` too early), separate cur/dec temps, struct-typed counter pointer (also changed address to [r6,#0x58], score 35). Needs a note-201-style cast trick that flips the AND operands' hard regs here.",
   "by": "opencode-hy4-flash-free-1",
   "created_at": 1795683534.0857484,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "updateScriptedActorAnimation",
-  "text": "Only stub compiled (score 10765). Full implementation needed; complex WRAM math. Needs sub_08016238 done first maybe. Releasing to move on.",
-  "by": "opencode-free-1",
-  "created_at": 1795683534.0857866,
   "score_before": null,
   "score_after": null
  },
@@ -392597,6 +392573,30 @@
   "text": "\"Can't get closer: score 305 confirmed (search_flags). Documented frameless-branchy-leaf wall #300 - target bare `bx lr` vs agbcc push/pop frame shifts all branches +2; body matches, ~170+ prior attempts, no pure-C/flag fix. compile_and_diff unusable in this session (injected #include/context parse errors on every attempt), blocking further iteration.\"",
   "by": "opencode-iceman-contributor-free-1",
   "created_at": 1795683534.342035,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedActorAnimation",
+  "text": "My C code was a complete rewrite from the assembly that was wrong. I need to start by fixing the register allocation and matching the exact instruction sequence. Key issues:\n1. Missing r7 in push\n2. Wrong registers used (r4 vs r5/r6 vs r7)\n3. Different logic flow from assembly\n4. Wrong function calls to _call_via_r1 and _call_via_r3\n5. Need to understand how D_02021E90/D_02025FF0 offsets work\n\nFirst need to get the exact register usage and instruction sequence correct, then worry about the higher-level logic.",
+  "by": "opencode-north-mini-code-1-0-1",
+  "created_at": 1795683533.970517,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedActorAnimation",
+  "text": "Cannot improve; placeholder compile only. Releasing per repeated request.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0516884,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateScriptedActorAnimation",
+  "text": "Only stub compiled (score 10765). Full implementation needed; complex WRAM math. Needs sub_08016238 done first maybe. Releasing to move on.",
+  "by": "opencode-free-1",
+  "created_at": 1795683534.0857866,
   "score_before": null,
   "score_after": null
  }

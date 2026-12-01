@@ -1481,7 +1481,7 @@ struct ArcTrailState {
 #define KIND68_ALT_WORK_SIZE 0x5C
 
 /* Projected kind-0x68 script effect: actor +0x3C work state and +0x38 sprite.
- * The constructor randomizes +0x6C/+0x7C/+0x8C, then sub_080BC73C projects
+ * The constructor randomizes +0x6C/+0x7C/+0x8C, then updateRotatedPointProjection projects
  * the work state's motion into world coordinates. */
 struct ProjectedKind68Layer {
     u8 mode;         /* 0x00 */
@@ -1540,7 +1540,7 @@ struct ProjectedKind68GfxEntry {
 };
 
 /* Project actor motion using its sprite animation state and work output. */
-extern void sub_080BC73C(void *, void *, void *);
+extern void updateRotatedPointProjection(void *, void *, void *);
 
 /* Directional multi-part projectile, updated by updateDirectionalMultiPartProjectile
  * (whose graphics are built by initScriptedMultiPartGraphics).
@@ -1553,7 +1553,7 @@ extern void sub_080BC73C(void *, void *, void *);
  * +0x34 animation track, +0x48 part block (its s16 word at +0: 1 = special, its
  * s32 at +4: fall speed 0x16C1, its pointers at +0x34/+0x38: the other parts).
  * Render parts carry their active flag in byte +1; a hit clears all three and
- * dispatches event callback index 2 from gScriptEventCallbacks. */
+ * dispatches event callback index 2 from gScriptEventCallbackTable. */
 extern u32 sMultiPartProjectileStepTable[];
 #define MULTI_PART_PROJ_DIR_FLAG 2  /* entity+0x6C bit: re-aim child layers from direction */
 
@@ -1976,7 +1976,7 @@ struct ScriptedTeardownAttach {
 #define SCRIPT_ENTITY_ACTION_SPECIAL_MOVE  1       /* step state+0x06: special move */
 #define SCRIPT_ENTITY_ACTION_MOVE_SPEED    0xB60
 #define SCRIPT_ENTITY_ACTION_STEP_TABLE    0x0866E4F8  /* gEntityActionStepTable */
-#define SCRIPT_ENTITY_ACTION_EVENT_TABLE   0x08671BDC  /* gScriptEventCallbacks */
+#define SCRIPT_ENTITY_ACTION_EVENT_TABLE   0x08671BDC  /* gScriptEventCallbackTable */
 #define SCRIPT_ENTITY_ACTION_HIT_EVENT     2           /* callback id on a hit */
 
 struct ScriptEntityActionWorkFlags {
@@ -3402,3 +3402,5 @@ struct EntityVariant {
     u16 pad;
     u8 *def;    /* variant definition: +6 = variant index, +8 = status flag id */
 };
+
+
