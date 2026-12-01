@@ -5,7 +5,7 @@ extern s32 absXFromFocus(s32);
 extern void *sub_0804BBB4(s32, s32, s16, s16);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
-void updateEntityAttackAnimStep(void *arg0) {
+void sub_0804B3FC(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *sprite = *(void **)(self + 0x38);
     u8 *work = *(u8 **)(self + 0x3C);
