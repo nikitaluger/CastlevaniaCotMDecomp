@@ -32,6 +32,7 @@ void sub_080C31E0(u32, u32);
 typedef struct { unsigned char pad_0[6]; unsigned short field_6; unsigned short field_8; unsigned char pad_A[10]; unsigned short field_14; } __repair_record_obj_b1;
 void sub_0807EC4C(void *arg0)
 {
+    u8 *__base_D_080E50D4;
     u8 *s, *p4, *p5, *v38, *g, *tbl;
     s32 timer, x, y, d, diff, accel, speed, v;
     u32 *score;
@@ -43,16 +44,17 @@ void sub_0807EC4C(void *arg0)
     void *obj_b1_c;
     void *obj_b1_d;
 
-    s = (u8 *)arg0;
     g = gGameStatus;
     p4 = *(u8 **)(s + 0x6C);
     p5 = p4 + 4;
     v38 = *(u8 **)(s + 0x38);
+    s = (u8 *)arg0;
     if (applyAreaEffectBehavior(s, (s32)v38, p5) != 0) return;
 
     timer = ++*(s32 *)(p5 + 0x10);
     x = *(s32 *)((u8 *)&gMainWorkspace + 0x1728);
-    tbl = (u8 *)D_080E50D4 + ((timer >> 7) & 0xf) * 8;
+    __base_D_080E50D4 = D_080E50D4;
+    tbl = (u8 *)__base_D_080E50D4 + ((timer >> 7) & 0xf) * 8;
     obj_1 = (void *) *(s32 *)tbl; if (gMainWorkspace.f1738 & 0x10)
         x -= (u32) obj_1;
     else

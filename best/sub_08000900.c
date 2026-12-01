@@ -20,7 +20,7 @@ void sub_08000900(u8 *src, u8 *dst, u32 count)
     {
         u32 a = (u32)p & 3;
         u32 b = (u32)dd & 3;
-        if (a == b) {
+        do { if (a == b) {
             r = ((u32)(p + 4) & ~(u32)3) - (u32)p;
             n -= r;
             q = dd;
@@ -36,8 +36,8 @@ void sub_08000900(u8 *src, u8 *dst, u32 count)
                 do { *q++ = *p++; r--; } while (r != 0);
             }
             return;
-        }
-        if (((u32)p & 1) == ((u32)dd & 1)) {
+        } } while (0);
+        do { if (((u32)p & 1) == ((u32)dd & 1)) {
             if (((u32)p & 1) != 0) {
                 *dd = *p;
                 s = p + 1;
@@ -52,7 +52,7 @@ void sub_08000900(u8 *src, u8 *dst, u32 count)
             }
             if (n & 1) { *q = *p; }
             return;
-        }
+        } } while (0);
         p = s;
         q = dst;
         if (n != 0) {
