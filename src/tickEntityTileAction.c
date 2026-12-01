@@ -10,7 +10,7 @@ extern void sub_0806A7AC(void *, void *, s32);
 extern void sub_0806C6B0(void *, void *, void *, void *);
 extern s32 gMenuScriptCallback;
 
-void tickEntityTileAction(u8 *entity)
+void sub_0806A418(u8 *entity)
 {
   u8 *workArg;
   u8 *state = *((u8 **) (entity + 0x6C));
