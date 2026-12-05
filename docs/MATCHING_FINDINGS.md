@@ -21,6 +21,11 @@ and numerous phantom deletions. The remainder came from autopilot/deep-permuter 
 local-source reuse. Many agent notes blamed "terminal compiler walls"; the corrected bytes matched within
 4–45 attempts.
 
+**Update (2026-12-05, later session):** matched 4,222 / open 409 / asm 166. Since the table above:
+`sub_080C082C` (SampleFreqSet) matched and saved, and the m4a sound region was found to have been
+built with `old_agbcc` rather than the project's `agbcc` (next sections). `sub_080C1274`
+(TempoControl) improved to best 210 under agbcc and is byte-identical under old_agbcc offline.
+
 ## Root cause
 
 The wrong function extents were **already present in the baseline**, not introduced by the migration. In the
@@ -381,6 +386,48 @@ Sources used: pret/pokeemerald (`sound/m4a.c`, `include/gba/m4a_internal.h`), te
 Caveat: the ROM's library version may differ from the external project's (some m4a functions did not
 match the current upstream spelling), so a non-match does not retire the family -- it may mean an older
 or newer library revision.
+
+## Matching lever: `old_agbcc` for the m4a sound region
+
+The sound region (the `0x080Cxxxx` m4a cluster) was built with **`old_agbcc`**
+(gcc 2.9-arm-000512), not the project's newer `agbcc`. This mirrors pokeemerald, whose Makefile
+builds `m4a.o` (and `libc.o`) with `old_agbcc` specifically:
+
+    $(C_BUILDDIR)/m4a.o: CC1 := tools/agbcc/bin/old_agbcc
+
+Evidence (verified offline by compiling upstream pokeemerald C with local `old_agbcc` and comparing
+bytes with the ROM at the function's address):
+
+| Function | Upstream identity | New agbcc | old_agbcc |
+|---|---|---:|---:|
+| `sub_080C1274` | `m4aMPlayTempoControl` | best 210 | **40/40 bytes identical** |
+| `sub_080C13E0` | `ClearModM` | best 150 | **30/30 identical** |
+| `sub_080C0368` | `MPlayContinue` | match (with `-fprologue-bugfix`) | **28/28 identical** (no bugfix flag) |
+| `sub_080C0384` | `MPlayFadeOut` | match (with `-fprologue-bugfix`) | **32/32 identical** (no bugfix flag) |
+| `sub_080C1400` | `m4aMPlayModDepthSet` | best 10 | identical except local-linker veneer at the `bl` |
+| `sub_080C02B0` | `ClearModM` (r1 form) | best 15 | still differs (extra `movs`, branch inversion) |
+
+Discriminator (also documented by the EDS decomp): for nonvolatile constant RMW/bit tests,
+`old_agbcc` materializes the constant **before** loading memory, while newer agbcc loads first
+(e.g. `x |= 4`, `if (p->f & 0x80)`). The `-fprologue-bugfix` flag on newer agbcc emulates
+old_agbcc's leaf prologue (no saved `lr`); old_agbcc itself rejects that flag.
+
+**Blocker:** this app install exposes only `agbcc` and `agbcc-own-82b6c64c` (the f2003 build,
+byte-identical output to agbcc on every test) for DRACULA. Both `try_compiler` and `suggest`
+reject `old_agbcc` ("no compiler 'old_agbcc' for this game"), even though the binary exists at
+`~/.local/share/decompnet/toolchains/agbcc/bin/old_agbcc`. To unlock these in-app, enable
+`old_agbcc` for GBA in **Settings → Compilers & tools**, then `suggest` it for the m4a range
+(roughly `0x080C0000` and up). Until then, the `present = 0x80` temp shape under new agbcc
+(score 10 on ModDepthSet) is the closest emulation.
+
+Related match saved under the project compiler: `sub_080C082C` (SampleFreqSet) matched with
+explicit `divInt32()` calls plus `samples`/`pcmFreq` locals and a named `tm0cntL` pointer.
+Renaming `divInt32` → `__divsi3` was considered and **rejected by the app** because it breaks
+the matched caller `updateTrackingEffect` (explicit calls depend on ordinary-call clobber
+semantics); the explicit-call form above avoids the rename entirely.
+
+Notes recording this finding have been left on `sub_080C1274`, `sub_080C1400`, `sub_080C13E0`,
+and `sub_080C02B0`.
 
 ## Procedure used for an extent repair
 

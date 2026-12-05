@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796494306.6615264,
- "revision": 80544,
+ "saved_at": 1796501188.0391488,
+ "revision": 80561,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -3078,6 +3078,16 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
+  },
+  "788524:135006252": {
+   "vram": 135006252,
+   "function": "sub_080C082C",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
   }
  },
  "instructions": "",
@@ -3966,6 +3976,7 @@
   "local_source_8589938947": "common_local_source_8589938947.h",
   "local_source_8589938999": "common_local_source_8589938999.h",
   "local_source_8589939000": "common_local_source_8589939000.h",
+  "local_source_8589939011": "common_local_source_8589939011.h",
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939110": "common_local_source_8589939110.h",
@@ -26693,8 +26704,8 @@
   },
   "sub_080C082C": {
    "vram": 135006252,
-   "best_score": 415,
-   "best_by": "permuter-8589939354"
+   "matched_by": "manual-ebc93b5f6e494b8e",
+   "readable": false
   },
   "setSoundMode": {
    "vram": 135006416,
@@ -26758,8 +26769,8 @@
   },
   "sub_080C1274": {
    "vram": 135008884,
-   "best_score": 235,
-   "best_by": "deep-permuter"
+   "best_score": 210,
+   "best_by": "manual-ebc93b5f6e494b8e"
   },
   "sub_080C129C": {
    "vram": 135008924,
@@ -27236,6 +27247,7 @@
   "sub_080BEF60": "local_source_8589938947",
   "sub_080C0368": "local_source_8589938999",
   "sub_080C0384": "local_source_8589939000",
+  "sub_080C082C": "local_source_8589939011",
   "sub_080C0DA0": "local_source_8589939021",
   "sub_080C2E4C": "local_source_8589939072",
   "sub_080C39A8": "local_source_8589939110",

@@ -397015,5 +397015,86 @@
   "score_before": 885,
   "score_after": 885,
   "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:af1ac6273ceedaae62f74795dae5b1880e684dbcc4f7653dae5cf84b22609e62"
+ },
+ {
+  "function": "sub_080C1400",
+  "text": "m4aMPlayModDepthSet upstream verbatim: 70 (flags load order + test reg). present=0x80 temp fixes order -> 10 (99.8%, only mov r1,sb vs mov r0,sb at mod test). v-copy variants 270/70 worse. Saved best remains 10.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796494875.5261204,
+  "score_before": 1430,
+  "score_after": 70,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:a94653538341270c896ef7e76a0ca9cb036d8e4f42cb27d071976318b294bb13"
+ },
+ {
+  "function": "sub_080C0C30",
+  "text": "TrkVolPitSet. Upstream verbatim 1200 (missing saturation tail this ROM has). Hybrid upstream+saturation: 185 (98.2%). Saved best 135 remains. Remaining: entry movs/load order, volX copy into r0, pit bend offset reg swap, pit operand order - allocator micro-ties.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796496665.368437,
+  "score_before": 3455,
+  "score_after": 135,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:241c1e23d5baaaf35aa05f94b20b035611893a0dab6e386b7d1971be488a9d8c"
+ },
+ {
+  "function": "sub_080C1274",
+  "text": "m4aMPlayTempoControl upstream variants: verbatim 575 (field reload + lsrs), u32 local 580, s32 local inside 380, s32 top-loaded 220, top-loaded + (tempo*tempoD) 210 (new best, only tempoD load position differs: mine entry block, target after tempoU store; pool offset byte follows). t",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796497096.299576,
+  "score_before": 400,
+  "score_after": 210,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
+ },
+ {
+  "function": "sub_080C1274",
+  "text": "Best 210 banked (top-loaded s32 tempoD, (tempo*tempoD)>>8). compile_family signedness on tempoD field -> 550 worse; typed_temporary/branch_orientation/narrowing: no applicable variants. Remaining diff is tempoD load position only.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796500151.7879665,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
+ },
+ {
+  "function": "sub_080C1400",
+  "text": "Best 10 stands. compile_family: typed_temporary/branch_orientation/narrowing have no applicable variants for this candidate; signedness(flags->s8) 420 worse. Upstream GUIDE features (compiler map, struct guess, flag search depth) are MIPS-only.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796500200.8258533,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:a94653538341270c896ef7e76a0ca9cb036d8e4f42cb27d071976318b294bb13"
+ },
+ {
+  "function": "sub_080C1274",
+  "text": "COMPILER FINDING: this m4a function was built with old_agbcc (gcc 2.9-arm-000512), not the project's agbcc. Verified offline: upstream m4aMPlayTempoControl compiled with local old_agbcc (-mthumb-interwork -O2 -fno-strength-reduce) is byte-identical to ROM (0/40 diffs). New agbcc best is 210 (top-loaded s32 tempoD). App currently only exposes agbcc + agbcc-own-82b6c64c for this game; enabling old_agbcc in Settings would let this match in-app. Same applies to sub_080C13E0 (ClearModM, 0/30 under old_agbcc) and sub_080C1400 ModDepthSet (identical except bl veneer locally).",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796501102.7309885,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:e4dd76afad3dfbcb9503f343463f3bb0c2d921299085f3a3fa837d8e6f06445a"
+ },
+ {
+  "function": "sub_080C1400",
+  "text": "COMPILER FINDING: m4a region built with old_agbcc. Offline: upstream ModDepthSet with old_agbcc differs only in the ClearModM bl encoding (local veneer artifact) - otherwise byte-identical. New agbcc best is 10 (present-temp trick). Enable old_agbcc in app settings to match in-app.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796501102.7870026,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:a94653538341270c896ef7e76a0ca9cb036d8e4f42cb27d071976318b294bb13"
+ },
+ {
+  "function": "sub_080C13E0",
+  "text": "COMPILER FINDING: ClearModM here matches old_agbcc exactly offline (0/30 diffs, 1-arg track, lfoSpeedC store first). New agbcc best is 150 with v-local shape. App lacks old_agbcc for this project currently.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796501102.8664706,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:6de2bedaf6c80a9d895348163d22e1743d1e14331620ed8facda1d0d6f1366b4"
+ },
+ {
+  "function": "sub_080C02B0",
+  "text": "COMPILER FINDING: ClearModM variant (track in r1, 2-arg). Old_agbcc local tests: upstream shapes still differ (extra movs/branch inversion); new agbcc saved shape scores 15 (98.8%) with u8 v=0 local under -fprologue-bugfix. Pokeemerald keeps clear_modM as asm too.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796501102.9489524,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:7abc56f8f23456757adb979fd19f5a4149831f8e28ec60df855c1bb21d0991e1"
  }
 ]

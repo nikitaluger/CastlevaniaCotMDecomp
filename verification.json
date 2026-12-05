@@ -293440,8 +293440,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796494266.628474,
-   "attempt_id": 8591401729,
+   "recorded_at": 1796500509.8835258,
+   "attempt_id": 8591402603,
    "source_sha256": "0eb5be8c879490d865e859fe1be0a2d04b098f488b2afbe99c79110dc84bf70d",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 518,
@@ -293518,8 +293518,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796494304.8723364,
-   "attempt_id": 8591401730,
+   "recorded_at": 1796500510.0490386,
+   "attempt_id": 8591402604,
    "source_sha256": "eeb757e528d55f77a4a24de9bde82f84318358af139593d42de2fcc3dad10240",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 519,
@@ -294095,6 +294095,81 @@
    "relocations_sha256": "6ebf8faaab3f5798e3ef08304a54e8f804ebc52e81bc9b0f01f9d669902cc211",
    "vram": 135006060,
    "unit": "rom",
+   "mode": "rom"
+  },
+  "sub_080C082C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796500510.210478,
+   "attempt_id": 8591402605,
+   "source_sha256": "e549bf89c1f12df9b91743dcb150bac49dbc0adc094c2aed8fdfa0666653fd2b",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 520,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589939011",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "7c475fd597833348bca9d3fca6b59dd185765c14bf171b5f414a8426380946a2",
+   "relocations_sha256": "b018cdf5170829b2257082a9f9a92aa88ce8dd695aea100e6c5b999a5cd25e59",
+   "vram": 135006252,
+   "unit": "local_source_8589939011",
    "mode": "rom"
   },
   "setSoundMode": {
@@ -313837,6 +313912,7 @@
   "1ce55034e863fee18a3a313d0435d4851d598e0782e868089a32823e80e51c09": "void sub_080C31E0(void *obj, u32 handler);\n\n/* Call the sound engine's per-channel callback registered at 0x030040C8. */\nvoid sub_080C0744(void *chan) {\n    sub_080C31E0(chan, *(s32 *)0x030040C8);\n}\n",
   "bf686c9dd80e7a94b4dcdb23af019e9e7b2d3bdbb123f5bc23586746cf3cea9f": "void sub_080C31E0(void *obj, u32 handler);\n\n/* Call the sound engine's per-channel callback registered at 0x030040CC. */\nvoid sub_080C0758(void *chan) {\n    sub_080C31E0(chan, *(s32 *)0x030040CC);\n}\n",
   "df62fc847b5b40477a01da254b1cb0792aa6e837bd5ba5b96155d0dc0d57f39d": "void sub_080C082C(u32);\nvoid sub_080C2F1C(u32 *, void *, u32);\nvoid sub_080C0064(void);\nvoid sub_080C1760(void);\n\n/* Initializes the sound driver: resets the sound channels and sound DMA,\n * publishes the sound struct at 0x03007FF0, zero-fills it with CpuSet,\n * installs the callback table and finally marks the driver as ready. */\n/* Initializes the sound driver: resets sound channels and DMA, publishes the sound struct at 0x03007FF0, zero-fills it with CpuSet, installs the callback table, and marks the driver ready. */ void initSoundDriver(void *sound) {\n    u32 zeroWord;\n    *(u32*)sound = 0;\n    *(vu16*)0x040000C6 = 0;\n    *(vu16*)0x040000D2 = 0;\n    *(vu16*)0x04000084 = 0x8F;\n    *(vu16*)0x04000082 = 0xA90E;\n    *(vu8*)0x04000089 = (*(vu8*)0x04000089 & 0x3F) | 0x40;\n    *(vu32*)0x040000BC = (u32)sound + 0x350;\n    *(vu32*)0x040000C0 = 0x040000A0;\n    *(vu32*)0x040000C8 = (u32)sound + 0x980;\n    *(vu32*)0x040000CC = 0x040000A4;\n    *(vu32*)0x03007FF0 = (u32)sound;\n    zeroWord = 0;\n    sub_080C2F1C(&zeroWord, sound, 0x050003EC);\n    *((u8*)sound + 6) = 8;\n    *((u8*)sound + 7) = 0x0F;\n    *(void**)((u8*)sound + 0x38) = (void*)0x080C0065;\n    *(void**)((u8*)sound + 0x28) = (void*)0x080C1761;\n    *(void**)((u8*)sound + 0x2C) = (void*)0x080C1761;\n    *(void**)((u8*)sound + 0x30) = (void*)0x080C1761;\n    *(void**)((u8*)sound + 0x3C) = (void*)0x080C1761;\n    *(u32*)((u8*)sound + 0x34) = 0x0810C738;\n    sub_080C082C(0x40000);\n    *(u32*)sound = 0x68736D53;\n}\n",
+  "e549bf89c1f12df9b91743dcb150bac49dbc0adc094c2aed8fdfa0666653fd2b": "extern u16 D_0810C8DE[];\nextern void sub_080C0A08(void);\nextern s32 divInt32(s32, s32);\n\nstruct SoundInfo {\n    u32 ident;\n    u8 pcmDmaCounter;\n    u8 reverb;\n    u8 maxChans;\n    u8 masterVolume;\n    u8 freq;\n    u8 mode;\n    u8 c15;\n    u8 pcmDmaPeriod;\n    u8 maxLines;\n    u8 gap[3];\n    s32 pcmSamplesPerVBlank;\n    s32 pcmFreq;\n    s32 divFreq;\n};\n\nvoid sub_080C082C(u32 freq)\n{\n    struct SoundInfo *soundInfo = *(struct SoundInfo **)0x03007FF0;\n    s32 samples;\n    s32 pcmFreq;\n\n    freq = (freq & 0xF0000) >> 16;\n    soundInfo->freq = freq;\n    samples = D_0810C8DE[freq - 1];\n    soundInfo->pcmSamplesPerVBlank = samples;\n    soundInfo->pcmDmaPeriod = divInt32(1584, samples);\n\n    pcmFreq = divInt32(597275 * samples + 5000, 10000);\n    soundInfo->pcmFreq = pcmFreq;\n\n    soundInfo->divFreq = (divInt32(16777216, pcmFreq) + 1) >> 1;\n\n    *(volatile u16 *)0x04000102 = 0;\n\n    {\n        volatile u16 *tm0cntL = (volatile u16 *)0x04000100;\n        *tm0cntL = -(divInt32(280896, samples));\n    }\n\n    sub_080C0A08();\n\n    while (*(volatile u8 *)0x04000006 == 159)\n        ;\n\n    while (*(volatile u8 *)0x04000006 != 159)\n        ;\n\n    *(volatile u16 *)0x04000102 = 0x80;\n}\n",
   "93efb0bf3de0d87ce78895270d2be782f07b0a88da5ade2d1ff581a93d9875e9": "void sub_080C082C(s32);\nvoid sub_080C09BC(void);\n\n/* m4a/MP2k sound-engine shared state; its pointer lives at 0x03007FF0.\n * magic 0x68736D53 (\"Smsh\") guards access and is bumped while settings change. */\nstruct SoundInfo {\n    u32 magic;           /* 0x00 */\n    u8 _0x04;\n    u8 volume;           /* 0x05 */\n    u8 panning;          /* 0x06 */\n    u8 extFreq;          /* 0x07 */\n    u8 _0x08[0x48];\n    u8 palette[0x300];   /* 0x50: 12 channel entries of 0x40 bytes */\n};\n\n/* Apply a sound-mode bitfield: master volume (0xFF), panning plus channel-palette\n * clear (0xF00), external frequency (0xF000), sound-register bits (0xB00000), and\n * a channel/sound reset (0xF0000). Restore the magic afterwards to publish it. */\nvoid setSoundMode(s32 mode)\n{\n    struct SoundInfo *soundInfo;\n    u32 field;\n    u8 *pal;\n\n    soundInfo = *(struct SoundInfo **)0x03007FF0;\n    if (soundInfo->magic != 0x68736D53) return;\n    soundInfo->magic = soundInfo->magic + 1;\n\n    field = mode & 0xFF;\n    if (field != 0) {\n        soundInfo->volume = field & 0x7F;\n    }\n    field = mode & 0xF00;\n    if (field != 0) {\n        soundInfo->panning = field >> 8;\n        field = 12;\n        pal = soundInfo->palette;\n        do {\n            *pal = 0;\n            field--;\n            pal += 0x40;\n        } while (field != 0);\n    }\n    field = mode & 0xF000;\n    if (field != 0) {\n        soundInfo->extFreq = field >> 12;\n    }\n    field = mode & 0xB00000;\n    if (field != 0) {\n        field = (field & 0x300000) >> 14;\n        *(u8 *)0x04000089 = (*(u8 *)0x04000089 & 0x3F) | field;\n    }\n    field = mode & 0xF0000;\n    if (field != 0) {\n        sub_080C09BC();\n        sub_080C082C(field);\n    }\n    soundInfo->magic = 0x68736D53;\n}\n",
   "03fa9050e519b1e794e703bc27acc34767bbc3d221ac263153691900f495ad51": "/* When the transfer state sits at the handshake magic, advance it, stop the\n * two sound DMAs and zero-fill part of the transfer buffer via BIOS CpuSet. */\nextern void sub_080C2F1C(void *, void *, void *);\n\nvoid sub_080C09BC(void)\n{\n    u32 *transfer = *(u32 **)0x03007FF0;\n    u32 state = transfer[0];\n    if ((u32)(state + 0x978C92AD) <= 1) {\n        u32 zero;\n        transfer[0] = state + 10;\n        *(vu16 *)0x040000C6 = 0;\n        *(vu16 *)0x040000D2 = 0;\n        zero = 0;\n        sub_080C2F1C(&zero, (void *)((u8 *)transfer + 0x350), (void *)0x05000318);\n    }\n}\n",
   "18e6b0653df429190521c893daa905711d86451ca84f5453e8a68458421c97f9": "/* If the multiboot handshake structure pointed to by 0x03007FF0 is valid,\n * write 0xB600 to two I/O registers, clear its flag byte and decrement its\n * magic word. */\nvoid sub_080C0A08(void)\n{\n  u32 *mbInfo = *((u32 **) 0x03007FF0);\n  u32 magic = mbInfo[0];\n  if (magic != 0x68736D53)\n  {\n    vu16 *ioReg = (vu16 *) 0x040000C6;\n    u32 val = 0xB600;\n    ioReg[0] = (u16) 0xB600;\n    ioReg = ioReg + 6;\n    ioReg[0] = (u16) 0xB600;\n    (void) ((vu8 *) mbInfo)[4];\n    ((vu8 *) mbInfo)[4] = 0;\n    mbInfo[0] = magic - 10;\n  }\n}\n",
