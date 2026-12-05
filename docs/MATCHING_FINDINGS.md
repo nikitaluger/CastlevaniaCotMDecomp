@@ -492,3 +492,33 @@ those per-function (already used for `sub_0805F194`'s 120 profile).
    minutes). The DB kept every match; the manifest needed one restart cycle to flush the most recent one. Relaunch
    with `setsid nohup decomp … &` so the app survives the agent harness's background shell tasks. Routine single
    repairs can be made in place with `busy_timeout`; batch work is safer with the app closed.
+
+
+## Frameless computed-goto switch leaves: -fprologue-bugfix class (2026-12, 5 matches)
+
+Functions with `mov pc,r0` jump-table dispatch and bare `bx lr` (no LR save) were repeatedly
+written off as "agbcc unconditionally frames branchy Thumb leaves". That is false under
+`-fprologue-bugfix`: default agbcc emits `push {lr}` / `pop {r0}; bx r0`, but
+`agbcc -mthumb-interwork -O2 -fprologue-bugfix` emits the frameless form. Matched this way
+(function-only `suggest`): `sub_0803DDF0`, `sub_0808C18C`, `sub_0802B178`, `sub_08090F70`
+(all verified byte-identical in `try_compiler` and by local ROM compare). Scan for this class
+by ROM bytes: aligned halfword `0x4687` (`mov pc,r0`) with no `push` prologue -- do not trust
+handoff notes claiming the frame is irremovable; several such notes also had wrong switch
+case-to-table mappings (decode the ROM jump table entries and case stubs directly).
+
+Reusable shape (from matched twins `sub_08019254` et al.): switch only selects a table
+pointer (or computes per-case results into a `result` var), common tail after the switch;
+dest reload per store comes from a `volatile` pointer field (`u8 * volatile field28`).
+Case *source order* controls case-block layout in emitted code -- e.g. `sub_0802B178` only
+matched with the case-0 block listed last (its block falls through to the copy tail).
+Per-case duplicated bodies (no hoisting of shared loads) need a volatile reload per case
+(volatile field/cast), and a `result` variable + common return reproduces the
+cross-jumped `adds r3,r0,r1; adds r0,r3; bx lr` tail including the unassigned-result
+default fallthrough. For DMA-sequence cases, a `static inline` helper called per branch
+with `(dma, src)` arguments (in that order) reproduced duplicate per-branch DMA loads and
+the dead `(void)dma[2]` reloads, where a plain variable form rotated registers.
+
+Also matched: `sub_08007E50` (clear-game-status-flag) is the `&=` twin of matched
+`setGameStatusBit`/`isGameStatusFlagSet` -- same stated-order shape
+(`base=gGameStatus; idx>>5; bit&0x1F; mask=1<<bit; idx<<=2; base+=0x0C; *(u32*)(base+idx) &= ~mask;`)
+is byte-identical despite older notes claiming a 615 allocator wall.

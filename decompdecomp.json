@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796503295.8682091,
- "revision": 80565,
+ "saved_at": 1796508146.4040284,
+ "revision": 80594,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -3088,6 +3088,46 @@
     "-O2",
     "-fno-strength-reduce"
    ]
+  },
+  "253424:134471152": {
+   "vram": 134471152,
+   "function": "sub_0803DDF0",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fprologue-bugfix"
+   ]
+  },
+  "573836:134791564": {
+   "vram": 134791564,
+   "function": "sub_0808C18C",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fprologue-bugfix"
+   ]
+  },
+  "176504:134394232": {
+   "vram": 134394232,
+   "function": "sub_0802B178",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fprologue-bugfix"
+   ]
+  },
+  "593776:134811504": {
+   "vram": 134811504,
+   "function": "sub_08090F70",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fprologue-bugfix"
+   ]
   }
  },
  "instructions": "",
@@ -3816,16 +3856,11 @@
  },
  "claim_order": "",
  "priority": [
+  "sub_08001148",
+  "sub_080C02CC",
   "sub_080BFB68",
   "sub_080C13E0",
-  "sub_080C3B80",
   "sub_080C02B0",
-  "sub_080C0384",
-  "sub_080C0368",
-  "sub_0804CC18",
-  "sub_080C3AC0",
-  "sub_080C3A20",
-  "sub_080C3A48",
   "sub_08010D84",
   "computeTerrainSegment",
   "sub_08017888",
@@ -3871,7 +3906,6 @@
   "sub_08001034",
   "sub_08000C0C",
   "sub_08000C84",
-  "getMotionData",
   "sub_080A3ADC",
   "sub_080A2648",
   "sub_08046AE4",
@@ -3928,6 +3962,8 @@
   "local_source_8589935368": "common_local_source_8589935368.h",
   "local_source_8589935399": "common_local_source_8589935399.h",
   "local_source_8589935429": "common_local_source_8589935429.h",
+  "local_source_8589935660": "common_local_source_8589935660.h",
+  "local_source_8589936041": "common_local_source_8589936041.h",
   "local_source_8589936144": "common_local_source_8589936144.h",
   "local_source_8589936356": "common_local_source_8589936356.h",
   "local_source_8589936555": "common_local_source_8589936555.h",
@@ -3939,6 +3975,7 @@
   "local_source_8589937398": "common_local_source_8589937398.h",
   "local_source_8589937587": "common_local_source_8589937587.h",
   "local_source_8589937595": "common_local_source_8589937595.h",
+  "local_source_8589937598": "common_local_source_8589937598.h",
   "local_source_8589937617": "common_local_source_8589937617.h",
   "local_source_8589937625": "common_local_source_8589937625.h",
   "local_source_8589937631": "common_local_source_8589937631.h",
@@ -3947,6 +3984,7 @@
   "local_source_8589937688": "common_local_source_8589937688.h",
   "local_source_8589937696": "common_local_source_8589937696.h",
   "local_source_8589937706": "common_local_source_8589937706.h",
+  "local_source_8589937714": "common_local_source_8589937714.h",
   "local_source_8589937722": "common_local_source_8589937722.h",
   "local_source_8589937740": "common_local_source_8589937740.h",
   "local_source_8589937749": "common_local_source_8589937749.h",
@@ -5105,6 +5143,11 @@
   "setGameStatusBit": {
    "vram": 134250020,
    "matched_by": "manual-c0a8a0b5f86c4fa6",
+   "readable": false
+  },
+  "sub_08007E50": {
+   "vram": 134250064,
+   "matched_by": "manual-899e7d6853084f1d",
    "readable": false
   },
   "isGameStatusFlagSet": {
@@ -9354,8 +9397,8 @@
   },
   "sub_0802B178": {
    "vram": 134394232,
-   "best_score": 1965,
-   "best_by": "manual-c0a8a0b5f86c4fa6"
+   "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
   },
   "sub_0802B220": {
    "vram": 134394400,
@@ -11460,6 +11503,11 @@
   "sub_0803DDC0": {
    "vram": 134471104,
    "matched_by": "autopilot",
+   "readable": false
+  },
+  "sub_0803DDF0": {
+   "vram": 134471152,
+   "matched_by": "manual-899e7d6853084f1d",
    "readable": false
   },
   "sub_0803DE84": {
@@ -19542,6 +19590,11 @@
    "matched_by": "api-gemma4-e4b-1",
    "readable": false
   },
+  "sub_0808C18C": {
+   "vram": 134791564,
+   "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
+  },
   "sub_0808C2E4": {
    "vram": 134791908,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -20169,8 +20222,8 @@
   },
   "sub_08090F70": {
    "vram": 134811504,
-   "best_score": 14140,
-   "best_by": "manual-c0a8a0b5f86c4fa6"
+   "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
   },
   "sub_080910B0": {
    "vram": 134811824,
@@ -27196,6 +27249,8 @@
   "copyEffectAffineParams": "local_source_8589935368",
   "sub_0801EF2C": "local_source_8589935399",
   "sub_08020498": "local_source_8589935429",
+  "sub_0802B178": "local_source_8589935660",
+  "sub_0803DDF0": "local_source_8589936041",
   "sub_08042900": "local_source_8589936144",
   "updateActorApproach": "local_source_8589939263",
   "sub_0804CC18": "local_source_8589936356",
@@ -27208,6 +27263,7 @@
   "runActionStepResponse": "local_source_8589937398",
   "sub_0808B458": "local_source_8589937587",
   "initCrossfadeGfxState": "local_source_8589937595",
+  "sub_0808C18C": "local_source_8589937598",
   "sub_0808CB58": "local_source_8589937617",
   "sub_0808D330": "local_source_8589937625",
   "sub_0808D690": "local_source_8589937631",
@@ -27217,6 +27273,7 @@
   "updateFlaggedAiStep": "local_source_8589939150",
   "sub_080904AC": "local_source_8589937696",
   "sub_08090A7C": "local_source_8589937706",
+  "sub_08090F70": "local_source_8589937714",
   "getAttackEffectIndex": "local_source_8589937722",
   "getTrackedSpriteBehaviorIndex": "local_source_8589937740",
   "sub_0809295C": "local_source_8589937749",
@@ -27486,7 +27543,7 @@
    "name": "sub_08001148",
    "vram": 134222152,
    "size": 138,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080011D4",
@@ -28668,7 +28725,7 @@
    "name": "sub_08007E50",
    "vram": 134250064,
    "size": 44,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "isGameStatusFlagSet",
@@ -55242,7 +55299,7 @@
    "name": "sub_080C02CC",
    "vram": 135004876,
    "size": 10,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080C02D8",
@@ -68512,31 +68569,6 @@
    "asm_code": "3 agents (opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer from C. Terminal agbcc callee-save register-allocation wall at 865/92.4% (115 target insns, 117 mine), confirmed by baseline+variation this session and ~160+ prior attempts across agents. All instruction kinds/control flow match; only residual is allocator coloring: ROM keeps sub_0"
   },
   {
-   "name": "sub_08001148",
-   "vram": 134222152,
-   "not_c": {
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Regalloc wall at 1870. Target uses r8=arg0, r5=D base, r6=table, r12=table copy, r4=-1, r2=cur, r1=prev, r3=v6, r7=offset. agbcc allocates differently. 32+ attempts. Not hand-written asm. Cannot get closer in pure C. Best preserved.",
-     "t": 1795683534.280358,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Asking to release via the 'ask again with notes' path: sub_08001148 is a documented pure regalloc wall, best 1800 across ~280 attempts (mine: 2840 then 1800, reproduced the known best). Logic/control flow 69/69 insns identical; differences are only which registers hold long-lived values: target arg0->r8 (saved across function), D->r5, table->r6/r12, nodes->r6, -1->r4 computed once; this agbcc gives arg0->ip, D->r0/r8, table->r7, -1 recomputed inline. Cannot force callee-saved allocation from pure C; not a flag issue (all O levels tried). Not hand-written asm, not not_c. Best source preserved at 1800.",
-     "t": 1795683534.301271,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-11": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Asking again \u2014 cannot get closer: all 69 real target instructions are present and semantically identical; the entire residual is agbcc register-coloring (27 register rows plus consequent insertions/deletions), a deterministic allocator tie documented in accepted game knowledge. No C spelling, statement order, type or temporary changes it; this session's 3 variants and ~280 prior cross-model attempts all failed to improve. Not hand-written asm.",
-     "t": 1795701214.7897775,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Asking again \u2014 cannot get closer: all 69 real target instructions are present and semantically identical; the entire residual is agbcc register-coloring (27 register rows plus consequent insertions/deletions), a deterministic allocator tie documented in accepted game knowledge. No C spelling, statem"
-  },
-  {
    "name": "sub_08001534",
    "vram": 134223156,
    "not_c": {
@@ -68752,31 +68784,6 @@
     }
    },
    "asm_code": "3 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Releasing immediately: this cannot get closer in C. The 646-point residual is a uniform register rotation across the whole function, a compiler-allocation choice; my z16-helper removal regressed to 918, confirming the coupling. Not hand-written assembly, not not_c. Best source preserved at 646."
-  },
-  {
-   "name": "sub_08007E50",
-   "vram": 134250064,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Score 660 (70%) \u2014 identical blocker to sibling sub_08007E24. Bit extraction (lsls r0,#0x10; ldr r4,=base; lsrs r3,#0x15; movs r1,#0xf8; lsls r1,#0xd; ands r1,r0; lsrs r1,#0x10; movs r2,#1; lsls r2,r1; lsls r3,r3,#2; adds r4,#0xc; adds r3,r3,r4; ldr r0,[r3]; bics r0,r2; str r0,[r3]) matches except target uses callee-saved r4 with `push {r4,lr}` / `pop {r4}; pop {r0}; bx r0` frame; agbcc keeps it a leaf with base literal folded into the address (18 insns, bx lr). Best C: `u32 t=(u32)arg0<<16; u32 idx=t>>21; u32 bit=(t&0x1F0000)>>16; u32 mask=1<<bit; u32 *base=(u32*)0x02025368; base+=3; base[idx]&=~mask;`. Tried extern array, struct-with-0xC-pad, u8*+0xC \u2014 all worse (855-2046). No C form forces the r4 frame. Likely hand-written asm or compiler quirk.",
-     "t": 1794905037.8668818,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Best score 660 (70%). Target: bit-clear function. t = arg0<<16; idx = t>>21; bit = (t&0x1F0000)>>16; mask = 1<<bit; D_02025368[3+idx] &= ~mask. Leaf bit manipulation, all real instructions match target exactly.\n\nTarget uses r4 as callee-saved base register: push {r4,lr}; ldr r4,=base; adds r4,#0xC; adds r3,r3,r4 (idx*4 + base+0xC); ldr/bics/str; pop {r4}; pop {r0}; bx r0.\n\nMy C (660): compiles as leaf with bx lr (18 insns), reloads base from literal pool at end instead of keeping in r4. Register allocation differs (r2/r0 instead of r3/r1 for intermediate values) but all arithmetic matches.\n\nAttempts that did NOT force r4:\n- u32 *base = ...; base += 3; base[idx] &= ~mask; \u2192 660\n- u32 *addr = base + 3; addr[idx] &= ~mask; \u2192 660  \n- base[3 + idx] &= ~mask; \u2192 660\n- extern u32 D_02025368[]; D_02025368[3 + idx] &= ~mask; \u2192 1050 (worse)\n- Declaring base before bit computations \u2192 660 (no change)\n\nSame sibling blocker as sub_08007E24. agbcc refuses to use callee-saved r4 for base without asm(\"r4\") which is not allowed. Likely hand-written asm or needs compiler/attribute control.\n\nNext agent: try adding dummy live variables to increase register pressure, or consider not_c.",
-     "t": 1794945414.1522279,
-     "from": "note"
-    },
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Callee-saved-r4 leaf-frame wall (re-confirmed this session, score 615). All 16 real body insns byte-exact. Sole delta is agbcc frame choice for a 4-pseudo leaf. 47+ prior attempts floor at 615. register-asm rejected. Not hand-written asm, not not_c. Cannot get closer.",
-     "t": 1795232856.5175126,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Callee-saved-r4 leaf-frame wall (re-confirmed this session, score 615). All 16 real body insns byte-exact. Sole delta is agbcc frame choice for a 4-pseudo leaf. 47+ prior attempts floor at 615. register-asm rejected. Not hand-written asm, not not_c. Cannot get closer."
   },
   {
    "name": "sub_080083B0",
@@ -71775,23 +71782,6 @@
     }
    },
    "asm_code": "8 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free, opencode-iceman-contributor-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Compiler-idiom/toolchain wall at 11667 (54.6%, 257 target vs 290 insns). Logic/structs/offsets correct. Irreducible: target uses `tst` x11 and `cmp #0x80; bhs/bcs` encodings, prologue saving r8-r11 via r4-r7 with `pop/mov r8-r11/bx r0` epilogue; agbcc emits `ands`+`cmp #0`, `cmp #0x7f; bhi`, differe"
-  },
-  {
-   "name": "sub_080C02CC",
-   "vram": 135004876,
-   "not_c": {
-    "manual-1e09bb6ba3614215": {
-     "model": "manual-1e09bb6ba3614215",
-     "why": "NOT C - hand-written assembly leaf, proven by the return-value register. Target is exactly 5 insns: ldr r2,[r1,#0x40]; adds r3,r2,#1; str r3,[r1,#0x40]; ldrb r3,[r2]; bx lr. It never touches r0 and deliberately builds the result in r3. agbcc's Thumb ABI returns a u8 in r0 unconditionally; no C spelling, type, or statement order changes that, so the 3-row r0/r3 diff is definitional rather than a regalloc tie. Rechecked fresh this session: score 15, 5/5 insns, sole diff rows 1-3 are adds/str/ldrb dest r0 vs r3. Supporting evidence: both callers (sub_080C02D8, sub_080C02EC) are themselves asm-bucket entries and consume the value from r3 after 'mov r12,lr; bl sub_080C02CC' (e.g. strb r3,[r1,#0x19]; cmp r3,#0), which is a hand-authored calling convention, not a C one. This whole cluster is an asm block in the original source. Recommend the same verdict for sub_080C02D8/sub_080C02EC if they surface in future batches.",
-     "t": 1796435672.9155915
-    },
-    "you": {
-     "model": "you",
-     "why": "not_c",
-     "t": 1796437057.1166682
-    }
-   },
-   "asm_code": "you set it aside: not_c"
   },
   {
    "name": "sub_080C02D8",

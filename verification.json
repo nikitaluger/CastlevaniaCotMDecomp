@@ -14816,6 +14816,81 @@
    "unit": "local_source_8589934821",
    "mode": "rom"
   },
+  "sub_08007E50": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796506185.649487,
+   "attempt_id": 8591402909,
+   "source_sha256": "7fdb412894d2fb2546832b9d6f512a20f1908bf8da5c9ab5268e8993b05df8f3",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 475,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "6d779554e15f2e6f7da09414506349e14c7d7f31903df089c9e7cb7b1be373a2",
+   "relocations_sha256": "dafba18327dbf709d35cdabc2d25ccc90b7f228e04de813e7b29b791d08f2802",
+   "vram": 134250064,
+   "unit": "rom",
+   "mode": "rom"
+  },
   "isGameStatusFlagSet": {
    "format": 1,
    "verdict": "exact",
@@ -70675,6 +70750,81 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_0802B178": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796507985.465046,
+   "attempt_id": 8591402915,
+   "source_sha256": "d6a7aed23646e8c7847c5d23db6181c90a1818eabf17ad3c15ec35f991e39948",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 523,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fprologue-bugfix"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589935660",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "63852bb1a5da102844a33c7421e761f5631c375b6d8eeb5ee9cf6a2d3498dbe3",
+   "relocations_sha256": "f49b0a538eb350169146b8340613f7076dc6dedc9b80e1355b89e57f204482ca",
+   "vram": 134394232,
+   "unit": "local_source_8589935660",
+   "mode": "rom"
+  },
   "sub_0802B220": {
    "format": 1,
    "verdict": "exact",
@@ -97435,6 +97585,81 @@
    "relocations_sha256": "ee35fb44633164b0fc1555bbc7ad2b26951d933097ffe059fe15350ff5ee3e44",
    "vram": 134471104,
    "unit": "rom",
+   "mode": "rom"
+  },
+  "sub_0803DDF0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796507503.033934,
+   "attempt_id": 8591402912,
+   "source_sha256": "8cf5dcf6ee98268ea7ac72a290fd3cc1bcc5d73e70deafaf7e2198ee7da22657",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 521,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fprologue-bugfix"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589936041",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "cf69bdd2281d0d400c5ae2748b76d55880a30edc963745c1c3b2460063024367",
+   "relocations_sha256": "d9e38a54334de443145701109f37ed13ea1807ddda1eb2fd8955fafe90cf1d02",
+   "vram": 134471152,
+   "unit": "local_source_8589936041",
    "mode": "rom"
   },
   "sub_0803DE84": {
@@ -200022,6 +200247,81 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_0808C18C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796507858.2833533,
+   "attempt_id": 8591402914,
+   "source_sha256": "e1300cfe1b517efe9cd745f6ba176a043c355728f8da937a3e7c31a533e47507",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 522,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fprologue-bugfix"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589937598",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "432c356db0c087572dec3916d4c6bb20a882c4e7c16cf9d467c6446170cef4f3",
+   "relocations_sha256": "2790ccf4ec2681c9c99d5dd507321afbce8f6a476f5bd63236ba80cd9b56a976",
+   "vram": 134791564,
+   "unit": "local_source_8589937598",
+   "mode": "rom"
+  },
   "sub_0808C2E4": {
    "format": 1,
    "verdict": "exact",
@@ -208155,6 +208455,81 @@
    "relocations_sha256": "d7d5a526d6df1a384b34aa5a1ee7f99ac89f085adb74085b944e3a03b9c1fdee",
    "vram": 134811472,
    "unit": "rom",
+   "mode": "rom"
+  },
+  "sub_08090F70": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796508141.9184117,
+   "attempt_id": 8591402916,
+   "source_sha256": "966eb8fa5afef0c5775fcc7ffcea9cb1b9ea8387824ae30ee67e0e5e0d9ff905",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 524,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fprologue-bugfix"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fprologue-bugfix"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589937714",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "7d44aa510f47db96d250fe1820b9ee1d668fc093bce250fcabee8607ff35f8f2",
+   "relocations_sha256": "d09980f121252899d6b6528332f99307842bcf1dac88bfba6330cae60f322a7a",
+   "vram": 134811504,
+   "unit": "local_source_8589937714",
    "mode": "rom"
   },
   "sub_080910B0": {
@@ -310140,6 +310515,7 @@
   "124faea5693db9a1b19532a17345f9b43c3b16e6acb54dc4c818538f8388a803": "extern u16 D_080C98D0[][8][8];\nextern s32 getMetatileAttribute(s32, s32, s32);\n\n/* Returns the terrain of the 8x8 cell under (x, y), both 16.16 fixed point, in\n * the given tilemap: 1 for a wall, the low 6 bits (slope id) for a slope, and\n * 0 for open ground. */\ns32 getTileTerrain(s32 map, s32 x, s32 y) {\n    s32 i = getMetatileAttribute(map, x, y);\n    if (i == -1)\n        return 0;\n    i = D_080C98D0[i][(y >> 16) & 7][(x >> 16) & 7];\n    if (i & 0x80)\n        return 1;\n    return (i & 0x8000) ? (i & 0x3F) : 0;\n}\n",
   "aef2d62d4dbae664fdcb5313cf788c7f06ea104d09a09587bedae034014686ff": "extern u16 D_080C98D0[][8][8];\nextern s32 getMetatileAttribute(s32, s32, s32);\n\n/* Look up the metatile at the given map position and return its low 6-bit\n * index when its 0x40 attribute bit is set, otherwise 0. */\ns32 getTileTerrainB(s32 mapCtx, s32 x, s32 y) {\n    s32 metatile = getMetatileAttribute(mapCtx, x, y);\n    if (metatile == -1)\n        return 0;\n    metatile = D_080C98D0[metatile][(y >> 16) & 7][(x >> 16) & 7];\n    return (metatile & 0x40) ? (metatile & 0x3F) : 0;\n}\n",
   "1477365dd6cb2d8222352e097a37a94c33fad97c0cd6dd341efd0456bf974db8": "\nextern u8 gGameStatus[];\nvoid setGameStatusBit(u16 arg0)\n{\n    u8 *base;\n    u32 idx;\n    u32 bit;\n    u32 mask;\n\n    base = gGameStatus;\n    idx = arg0 >> 5;\n    bit = arg0 & 0x1F;\n    mask = 1 << bit;\n    idx <<= 2;\n    base += 0x0C;\n    *(u32 *)(base + idx) |= mask;\n}\n",
+  "7fdb412894d2fb2546832b9d6f512a20f1908bf8da5c9ab5268e8993b05df8f3": "extern u8 gGameStatus[];\nvoid sub_08007E50(u16 arg0)\n{\n    u8 *base;\n    u32 idx;\n    u32 bit;\n    u32 mask;\n\n    base = gGameStatus;\n    idx = arg0 >> 5;\n    bit = arg0 & 0x1F;\n    mask = 1 << bit;\n    idx <<= 2;\n    base += 0x0C;\n    *(u32 *)(base + idx) &= ~mask;\n}\n",
   "d406c23c9730bc6cba2d5fa7e15030a62b79b79b1ee5cdcdaa198124ece77541": "\nextern u8 gGameStatus[];\nu32 isGameStatusFlagSet(u16 arg0)\n{\n    u8 *base;\n    u32 idx;\n    u32 bit;\n    u32 mask;\n\n    base = gGameStatus;\n    idx = arg0 >> 5;\n    bit = arg0 & 0x1F;\n    mask = 1 << bit;\n    idx <<= 2;\n    base += 0x0C;\n    return *(u32 *)(base + idx) & mask;\n}\n",
   "44a0c86a34d39a0eaa4057d3b1af539da8fb8f5c2db12a25648102ac079dca78": "/* Clears 0xF4 words of EWRAM at 0x02025368 with a DMA3 fill from a zero word\n * on the stack; returns the control register read back. */\ns32 sub_08007ED0(void) {\n    s32 *dest = (s32 *)0x02025368;\n    s32 zero = 0;\n    volatile s32 *dma = (volatile s32 *)0x040000D4;\n    dma[0] = (s32)&zero;\n    dma[1] = (s32)dest;\n    dma[2] = 0x850000F4;\n    return dma[2];\n}\n",
   "1d20940e5e838637295220efe0069664b6ba6e912bf9c21a04b67db3dde9b34d": "/* Clear a block of the global workspace with a filling DMA (fixed zero\n * source), then restore one saved byte in the state block at 0x02025358. */\nvoid sub_08007FE0(void) {\n    vu8 *state = (vu8 *)0x02025358;\n    s32 zero = 0;\n    vu32 *dma = (vu32 *)0x040000D4;\n\n    dma[0] = (u32)&zero;\n    dma[1] = 0x02025FF0;\n    dma[2] = 0x85000637;\n    dma[2];\n    state[0x1A] = state[0x0B];\n}\n",
@@ -310891,6 +311267,7 @@
   "ee2c39d6702bff3d81d7b2142f6d6e006cf2e0414e1968069cc6f324cccf5a18": "extern void setAnimationFrame(void *, void *, s32, s32);\nextern s32 rollProbability(s32);\nextern void sub_080C31E8(void *, void *, s32, s32);\n\n/* Play pose 5 and stand still; when the pose finishes, launch the entity up or\n * down (which way is picked by the timer), clear its state slot and detach it. */\nvoid sub_0802B0C0(void *self)\n{\n    u8 *work;\n    void *gfx;\n    u8 *anim;\n\n    gfx = *(void **)((u8 *)self + 0x38);\n    work = *(u8 **)((u8 *)self + 0x3C);\n    anim = work + 0x34;\n\n    *(s32 *)(work + 0x10) = 0;\n    setAnimationFrame(gfx, anim, 5, 0);\n\n    if (*anim & 2) {\n        s16 stateIndex;\n        s32 *handlerSlot;\n\n        if (rollProbability(0x1388) == 1) {\n            *(s32 *)(work + 0x10) = 0x2000;\n        } else {\n            *(s32 *)(work + 0x10) = 0xFFFFE000;\n        }\n\n        stateIndex = *(s16 *)((u8 *)self + 0x22);\n        *(u8 *)((u8 *)self + stateIndex * 2 + 0x19) = 0;\n\n        handlerSlot = (s32 *)0x08671BD0;\n        {\n            void *statePtr = (u8 *)self + 0x18;\n            void *slotPtr = (u8 *)self + 0x22;\n            sub_080C31E8(statePtr, slotPtr, 0, *handlerSlot);\n        }\n    }\n}\n",
   "1ebd36dfedcaab6121d0e7b08d837d2bbc5d0a07d6929be320ad39155012a375": "void spawnVariant2Effect(s32 x, s32 y, u16 param);\nvoid sub_080C31E0(void *obj, u32 handler);\n\nstruct SubObj {\n    u8 pad_0x00[0x08];\n    s32 x;\n    s32 y;\n};\n\nstruct MainObj {\n    u8 pad_0x00[0x22];\n    s16 unk_0x22;\n    u32 handler;                /* +0x24: current script handler */\n    u8 pad_0x28[0x38 - 0x28];\n    u32 unk_0x38;\n    struct SubObj *sub;         /* +0x3C: position/physics sub-object */\n};\n\n/* Spawn the variant-2 effect at this object's position (parameter 8), then\n * dispatch the object's script handler. */\nvoid sub_0802B128(struct MainObj *obj) {\n    struct SubObj *sub = obj->sub;\n    spawnVariant2Effect(sub->x, sub->y, 8);\n    sub_080C31E0(obj, obj->handler);\n}\n",
   "85330583d0cebf7d0c1dbbaa2a30f8a3649f08a95cd644f61d79d3d3fa8bed1b": "void freeMotionTracker(void);\nvoid unlinkAndFreeObject(void);\nvoid sub_08016678(void *);\nvoid sub_080C31E0(void *, u32);\n\nstruct MainObj {\n    u8 pad_0x00[0x22];\n    s16 unk_0x22;\n    u32 unk_0x24;\n    u8 pad_0x28[0x38 - 0x28];\n    u32 unk_0x38;\n    u32 sub;            /* sub-object driving this actor's script/animation */\n};\n\nstruct SubObj {\n    u8 pad_0x00[0x24];\n    u32 handler;        /* per-frame update handler, run last */\n    u32 attachedA;      /* auxiliary object, freed when non-NULL */\n    u32 attachedB;      /* auxiliary object, freed when non-NULL */\n};\n\n/* Per-frame actor update: free the sub-object's auxiliary objects when flagged,\n * update its animation, then run the sub-object's update handler. */\nvoid sub_0802B148(struct MainObj *actor) {\n    struct SubObj *r4 = (struct SubObj *)actor->sub;\n    if (r4->attachedA != 0) {\n        unlinkAndFreeObject();\n    }\n    if (r4->attachedB != 0) {\n        freeMotionTracker();\n    }\n    sub_08016678(actor);\n    sub_080C31E0(actor, r4->handler);\n}\n",
+  "d6a7aed23646e8c7847c5d23db6181c90a1818eabf17ad3c15ec35f991e39948": "extern u16 D_080CE9C0[];\nextern u16 D_080CE9C8[];\nextern u16 D_080CE9D0[];\nextern u16 D_080CE9D8[];\nextern u16 D_080CE9E0[];\nstruct StB178 { u8 pad[0x28]; u8 * volatile field28; };\nvoid sub_0802B178(void *arg0, void *arg1) {\n    struct StB178 *st = arg1;\n    u16 *tbl = D_080CE9C0;\n    u16 idx = *(u16 *)((u8 *)arg0 + 0x28);\n    switch (idx) {\n    case 10:\n        tbl = D_080CE9C8;\n        break;\n    case 13:\n        tbl = D_080CE9D0;\n        break;\n    case 16:\n    case 20:\n        tbl = D_080CE9D8;\n        break;\n    case 0:\n        tbl = D_080CE9E0;\n        break;\n    }\n    *(u16 *)(st->field28 + 6) = tbl[0];\n    *(u16 *)(st->field28 + 8) = tbl[1];\n    *(u16 *)(st->field28 + 0xA) = tbl[2];\n    *(u16 *)(st->field28 + 0xC) = tbl[3];\n}\n",
   "09dd59ff755c6338d1b6f128b30270b5f2514b48a8ef511c3ac6bcf7e0565ae0": "extern u32 D_0866DAF8[];\n\n/* Dispatch the entity's current script command: step the command cursor past\n   its slot, run that command's handler, then step the cursor back. */\nvoid sub_0802B268(void *a)\n{\n    u8 *self = (u8 *)a;\n    s16 commandIndex;\n    u8 opcode;\n\n    *(u32 *)(self + 0x14) = (u32)D_0866DAF8;\n    *(u16 *)(self + 0x22) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    *(u8 *)(self + 0x19 + commandIndex * 2) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    {\n        s32 offset = commandIndex * 2;\n        u8 *commands = self;\n        commands += 0x18;\n        commands = commands + offset;\n        opcode = *commands;\n    }\n\n    ((void (**)(void *))*(u32 *)(self + 0x14))[opcode](a);\n\n    *(u16 *)(self + 0x22) -= 1;\n}\n\nextern u32 D_0866DB14[];\n\n/* Same command dispatch, with this entity's command-handler table. */\nvoid sub_0802BA74(void *a)\n{\n    u8 *self = (u8 *)a;\n    s16 commandIndex;\n    u8 opcode;\n\n    *(u32 *)(self + 0x14) = (u32)D_0866DB14;\n    *(u16 *)(self + 0x22) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    *(u8 *)(self + 0x19 + commandIndex * 2) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    {\n        s32 offset = commandIndex * 2;\n        u8 *commands = self;\n        commands += 0x18;\n        commands = commands + offset;\n        opcode = *commands;\n    }\n\n    ((void (**)(void *))*(u32 *)(self + 0x14))[opcode](a);\n\n    *(u16 *)(self + 0x22) -= 1;\n}\n\nextern u32 D_0866DB2C[];\n\n/* Same command dispatch, with this entity's command-handler table. */\nvoid sub_0802BEAC(void *a)\n{\n    u8 *self = (u8 *)a;\n    s16 commandIndex;\n    u8 opcode;\n\n    *(u32 *)(self + 0x14) = (u32)D_0866DB2C;\n    *(u16 *)(self + 0x22) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    *(u8 *)(self + 0x19 + commandIndex * 2) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    {\n        s32 offset = commandIndex * 2;\n        u8 *commands = self;\n        commands += 0x18;\n        commands = commands + offset;\n        opcode = *commands;\n    }\n\n    ((void (**)(void *))*(u32 *)(self + 0x14))[opcode](a);\n\n    *(u16 *)(self + 0x22) -= 1;\n}\n\nextern u32 D_0866DB48[];\n\n/* Same command dispatch, with this entity's command-handler table. */\nvoid sub_0802C708(void *a)\n{\n    u8 *self = (u8 *)a;\n    s16 commandIndex;\n    u8 opcode;\n\n    *(u32 *)(self + 0x14) = (u32)D_0866DB48;\n    *(u16 *)(self + 0x22) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    *(u8 *)(self + 0x19 + commandIndex * 2) += 1;\n\n    commandIndex = *(s16 *)(self + 0x22);\n    {\n        s32 offset = commandIndex * 2;\n        u8 *commands = self;\n        commands += 0x18;\n        commands = commands + offset;\n        opcode = *commands;\n    }\n\n    ((void (**)(void *))*(u32 *)(self + 0x14))[opcode](a);\n\n    *(u16 *)(self + 0x22) -= 1;\n}\n",
   "ddf971886e37aa254884d443ef7a43ad6d79301eb3f495898bc2c3e52f3f58ec": "/* Alternate controlled-entity script update: refresh contact/link state, run\n * the next script opcode from the shared handler table, then resync the sprite. */\nextern void applySpritePaletteVariant(void *, s32);\nextern s32 checkActorViewBounds(s32, void *);\nextern s32 detectActorHit(s32, void *, void *);\nextern void spawnContactEffectOnHit(void *, void *);\nextern void uploadPendingSpriteGraphic(void *, void *);\nextern void updateActorWorldPosition(void *);\nextern s32 updateObjectDisplayState(s32, void *);\nextern void stepAnimationTrack(s32, void *);\nextern void moveObjectHorizontally(void *, s32, s32);\nextern void syncSpriteToWorldPosition(void *, s32);\nextern void freeMotionTracker(void);\nextern void sub_080C31E0(void *, void *);\nextern void sub_080C31E8(void *, void *, s32, s32);\nextern void *gScriptEventCallbackTable;\nstruct EntityFlagBits { u16 lo; u16 hi; };\n\nvoid updateControlledEntityAlt(u8 *self) {\n    s32 sprite = *(s32 *)(self + 0x38);\n    u8 *control = *(u8 **)(self + 0xAC);\n    u8 *motion = *(u8 **)(self + 0x3C);\n    u8 *animState = motion + 0x34;\n    u8 *motionEx = motion + 0x48;\n\n    if (checkActorViewBounds(sprite, motion) == 1) {\n        *(u16 *)motionEx = 0;\n        return;\n    }\n\n    applySpritePaletteVariant(self, sprite);\n    if (detectActorHit(sprite, motion, *(void **)(motion + 0x28)) != 0) {\n        spawnContactEffectOnHit(self, *(void **)(motion + 0x28));\n    }\n    if (*(u16 *)(*(u8 **)(control + 4) + 6) == 0) {\n        uploadPendingSpriteGraphic(self, *(void **)(motion + 0x28));\n    }\n    if (*(u16 *)motion & ALT_CONTROLLED_MOTION_FLAG) {\n        u8 *scriptStep = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);\n        if (*(u8 *)(scriptStep + 0x1A) != ALT_CONTROLLED_HIT_STEP) {\n            u8 *stepPtr;\n            s32 *callbacks;\n            if (*(u16 *)(*(u8 **)(control + 4) + 6) == 0) {\n                updateActorWorldPosition(self);\n            } else {\n                if (control != NULL) {\n                    ((struct EntityFlagBits *)control)->lo |= ALT_CONTROLLED_CONTROL_FLAG;\n                }\n                if (*(void **)(motion + 0x2C) != NULL) {\n                    freeMotionTracker();\n                    *(void **)(motion + 0x2C) = NULL;\n                }\n                {\n                    u8 *linked = *(u8 **)(motion + 0x30);\n                    if (linked != NULL) {\n                        ((struct EntityFlagBits *)linked)->hi |= ALT_CONTROLLED_LINK_FLAG;\n                    }\n                }\n            }\n            stepPtr = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);\n            *(u8 *)(stepPtr + 0x1B) = 0;\n            callbacks = (s32 *)&gScriptEventCallbackTable;\n            sub_080C31E8(self + 0x18, self + 0x22, ALT_CONTROLLED_HIT_STEP, *callbacks);\n        }\n    }\n    if (updateObjectDisplayState(sprite, motion) == 0) {\n        u8 *stepPtr;\n        s32 stepOffset;\n        u8 *scriptSteps;\n        u8 opcode;\n        void **handlerTable;\n        void *handler;\n        *(void **)(self + 0x14) = (void *)ALT_CONTROLLED_STEP_HANDLERS;\n        *(u16 *)(self + 0x22) = (u16)(*(u16 *)(self + 0x22) + 1);\n        stepPtr = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);\n        *(u8 *)(stepPtr + 0x19) = (u8)(*(u8 *)(stepPtr + 0x19) + 1);\n        stepOffset = (*(s16 *)(self + 0x22)) * 2;\n        scriptSteps = self + 0x18;\n        opcode = *(scriptSteps + stepOffset);\n        handlerTable = *(void **)(self + 0x14);\n        handler = handlerTable[opcode];\n        sub_080C31E0(self, handler);\n        *(u16 *)(self + 0x22) = (u16)(*(u16 *)(self + 0x22) - 1);\n        if ((*(u16 *)(self + 2) & ALT_CONTROLLED_READY_FLAG) == 0) {\n            stepAnimationTrack(sprite, animState);\n            moveObjectHorizontally(motion, ALT_CONTROLLED_MOVE_STEP, ALT_CONTROLLED_MOVE_STEP);\n        } else {\n            goto done;\n        }\n    }\n    syncSpriteToWorldPosition(self, sprite);\ndone: ;\n}\n",
   "80ce728eebb778b3b3dbb02515d870e4e39d50c255fe4c99f908b6e61eb58a09": "s32 scaleByRandom(s32);\nvoid setAnimationFrame(s32, void *, s32, s32);\ns32 absXFromFocus(s32);\ns32 absYFromFocus(s32);\nvoid updateFacingFlipTimer(s32, void *, void *, s32, s32);\nvoid _call_via_r3(void *, void *, s32, u32);\nextern struct MainWorkspaceView gMainWorkspace;\n\n/* Advance a hovering effect's facing and velocity timers. Finish the step and\n   hand control back to the script when both coordinates are near the focus,\n   reverse the X velocity when the effect drifts away from its target, and pick\n   the longer delay while it is still far from the target. */\nvoid updateHoveringEffectStep(u8 *entity)\n{\n    u8 *self = entity;\n    u8 *sprite = *(u8 **)(self + 0x38);\n    u8 *work = *(u8 **)(self + 0x3C);\n    u8 *animTrack = work + 0x34;\n    u8 *motion = work + 0x48;\n\n    updateFacingFlipTimer(sprite, work, motion, HOVER_FLIP_MIN_DELAY, HOVER_FLIP_MAX_DELAY);\n    setAnimationFrame(sprite, animTrack, 0, 1);\n\n    *(s16 *)(motion + 4) = *(s16 *)(motion + 4) - 1;\n    if (*(s16 *)(motion + 4) <= 0)\n    {\n        *(u16 *)(motion + 4) = (u16)(scaleByRandom(HOVER_FACING_TIMER_SPAN) +\n                                     HOVER_FACING_TIMER_BASE);\n        if (absXFromFocus(*(s32 *)(work + 8)) > HOVER_END_DISTANCE) goto div;\n        if (absYFromFocus(*(s32 *)(work + 0xC)) > HOVER_END_DISTANCE) goto div;\n        {\n            s16 scriptIndex = *(s16 *)(self + 0x22);\n            u32 *callback;\n            *(u8 *)(scriptIndex * 2 + (self + 0x19)) = 0;\n            callback = (u32 *)SCRIPT_STEP_CALLBACK_TABLE;\n            _call_via_r3(self + 0x18, self + 0x22, 1, callback[0]);\n            return;\n        }\n    div:\n        {\n            s32 signedTimer = *(s16 *)(motion + 4);\n            *(s16 *)(motion + 4) = ((s32)(signedTimer + ((u32)signedTimer >> 31))) >> 1;\n        }\n    }\n\n    if (*(u16 *)(work + 2) & HOVER_WORK_FLAG_REVERSE)\n    {\n        *(s32 *)(work + 0x10) = -*(s32 *)(work + 0x10);\n        *(u16 *)(motion + 2) = (u16)(scaleByRandom(HOVER_VEL_SHORT_SPAN) +\n                                     HOVER_VEL_SHORT_BASE);\n    }\n\n    *(s16 *)(motion + 2) = *(s16 *)(motion + 2) - 1;\n    if (*(s16 *)(motion + 2) <= 0)\n    {\n        s32 useLongDelay = 0;\n        s32 farFromTarget = 0;\n        s32 toTargetX;\n\n        if (absXFromFocus(*(s32 *)(work + 8)) > HOVER_FAR_X_DISTANCE)\n            farFromTarget = 1;\n\n        toTargetX = gMainWorkspace.targetX - *(s32 *)(work + 8);\n        if ((toTargetX < 0 && *(s32 *)(work + 0x10) < 0) ||\n            (toTargetX > 0 && *(s32 *)(work + 0x10) > 0))\n        {\n            if (farFromTarget != 0)\n                goto check_delay;\n            goto set25;\n        }\n        else\n        {\n            if (farFromTarget == 1)\n                useLongDelay = 1;\n        }\n\ncheck_delay:\n        if (useLongDelay != 0)\n            goto set25;\n\n        *(u16 *)(motion + 2) = (u16)(scaleByRandom(HOVER_VEL_LONG_SPAN) +\n                                     HOVER_VEL_LONG_BASE);\n        goto after_set;\n\nset25:\n        *(u16 *)(motion + 2) = (u16)(scaleByRandom(HOVER_VEL_SHORT_SPAN) +\n                                     HOVER_VEL_SHORT_BASE);\nafter_set:\n        *(s32 *)(work + 0x10) = -*(s32 *)(work + 0x10);\n    }\n}\n",
@@ -311246,6 +311623,7 @@
   "d93be0f98e0b4911a8245911925f949b8d99757e90fd107a7ac69a13e37136c8": "extern s32 scaleByRandom(s32);\nextern void sub_080C31E8(void *, void *, s32, s32);\n\nstruct Countdown { u8 pad[2]; u16 state; u16 timer; };\n\n/* Decrements the sub-object countdown; on expiry clears its state, restarts the\n * timer at 30 plus a random delay, clears the element's timer byte and fires the\n * callback selected from the 0x08671BD8 table. */\nvoid sub_0803DD54(void *actor) {\n    u8 *self = (u8 *)actor;\n    struct Countdown *cd = (struct Countdown *)(*(u8 **)(self + 0x3C) + 0x48);\n    s32 remaining;\n    s32 *callbackTable;\n    u8 *elementTimer;\n\n    remaining = cd->timer;\n    remaining = remaining - 1;\n    cd->timer = remaining;\n    if ((s32)((u16)remaining << 16) <= 0) {\n        cd->state = 0;\n        cd->timer = scaleByRandom(0x97) + 0x1E;\n        elementTimer = (u8 *)((*(s16 *)(self + 0x22) << 1) + (s32)self) + 0x17;\n        *elementTimer = 0;\n        callbackTable = (s32 *)0x08671BD8;\n        sub_080C31E8(self + 0x18, self + 0x22, 0, *callbackTable);\n    }\n}\n",
   "e11b533bfe174dca6a95ffea096c7d337aae8c986fe0625946cb2d8df97fdbd9": "void spawnVariant2Effect(s32 x, s32 y, u16 param);\nvoid sub_080C31E0(void *obj, u32 handler);\n\nstruct SubObj {\n    u8 pad_0x00[0x08];\n    s32 x;\n    s32 y;\n};\n\nstruct MainObj {\n    u8 pad_0x00[0x22];\n    s16 unk_0x22;\n    u32 handler;                /* +0x24: current script handler */\n    u8 pad_0x28[0x38 - 0x28];\n    u32 unk_0x38;\n    struct SubObj *sub;         /* +0x3C: position/physics sub-object */\n};\n\n/* Spawn the variant-2 effect at this object's position (parameter 8), then\n * dispatch the object's script handler. */\nvoid sub_0803DDA0(struct MainObj *obj) {\n    struct SubObj *sub = obj->sub;\n    spawnVariant2Effect(sub->x, sub->y, 8);\n    sub_080C31E0(obj, obj->handler);\n}\n",
   "e3a3f882bbe71d4338225b25399392c837e3ab680f72ccac24ee4e78c73188f0": "void freeMotionTracker(void);\nvoid unlinkAndFreeObject(void);\nvoid sub_08016678(void *);\nvoid sub_080C31E0(void *, u32);\n\nstruct MainObj {\n    u8 pad_0x00[0x22];\n    s16 unk_0x22;\n    u32 unk_0x24;\n    u8 pad_0x28[0x38 - 0x28];\n    u32 unk_0x38;\n    u32 sub;            /* sub-object driving this actor's script/animation */\n};\n\nstruct SubObj {\n    u8 pad_0x00[0x24];\n    u32 handler;        /* per-frame update handler, run last */\n    u32 attachedA;      /* auxiliary object, freed when non-NULL */\n    u32 attachedB;      /* auxiliary object, freed when non-NULL */\n};\n\n/* Per-frame actor update: free the sub-object's auxiliary objects when flagged,\n * update its animation, then run the sub-object's update handler. */\nvoid sub_0803DDC0(struct MainObj *actor) {\n    struct SubObj *r4 = (struct SubObj *)actor->sub;\n    if (r4->attachedA != 0) {\n        unlinkAndFreeObject();\n    }\n    if (r4->attachedB != 0) {\n        freeMotionTracker();\n    }\n    sub_08016678(actor);\n    sub_080C31E0(actor, r4->handler);\n}\n",
+  "8cf5dcf6ee98268ea7ac72a290fd3cc1bcc5d73e70deafaf7e2198ee7da22657": "extern u16 D_080CF3C4[];\nextern u16 D_080CF3CC[];\nextern u16 D_080CF3D4[];\nstruct StDDF0 { u8 pad[0x28]; u8 * volatile field28; };\nvoid sub_0803DDF0(void *arg0, void *arg1) {\n    struct StDDF0 *st = arg1;\n    u16 *tbl = D_080CF3C4;\n    u16 val = *(u16 *)((u8 *)arg0 + 0x28);\n    switch (val - 8) {\n    case 0:\n    case 3:\n    case 6:\n    case 12:\n    case 15:\n    case 18:\n        tbl = D_080CF3CC;\n        break;\n    case 9:\n        tbl = D_080CF3D4;\n        break;\n    }\n    *(u16 *)(st->field28 + 6) = tbl[0];\n    *(u16 *)(st->field28 + 8) = tbl[1];\n    *(u16 *)(st->field28 + 0xA) = tbl[2];\n    *(u16 *)(st->field28 + 0xC) = tbl[3];\n}\n",
   "1ea6ee948d5c31cfe7c276eccb4556cf46f909a8575750d15155e2e4e219ee7f": "extern u32 D_0866DFF0[]; /* command handler table */\nextern u32 D_0866E030[];\nextern u32 D_0866E044[];\nextern u32 D_0866E058[];\n\n/* Enter one command step of an entity's command script: install the\n   script's jump table, descend one nesting level, bump the repeat counter\n   of the current command slot, then call the handler named by that slot. */\nvoid sub_0803D2C8(void *entity)\n{\n    u8 *e = (u8 *)entity;\n    s16 level;\n    u8 cmd;\n\n    *(u32 *)(e + 0x14) = (u32)D_0866DFF0;\n    *(u16 *)(e + 0x22) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    *(u8 *)(e + 0x19 + level * 2) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    {\n        s32 off = level * 2;\n        u8 *slot = e;\n        slot += 0x18;\n        slot = slot + off;\n        cmd = *slot;\n    }\n\n    ((void (**)(void *))*(u32 *)(e + 0x14))[cmd](entity);\n\n    *(u16 *)(e + 0x22) -= 1;\n}\n\nvoid sub_0803DE84(void *entity)\n{\n    u8 *e = (u8 *)entity;\n    s16 level;\n    u8 cmd;\n\n    *(u32 *)(e + 0x14) = (u32)D_0866E030;\n    *(u16 *)(e + 0x22) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    *(u8 *)(e + 0x19 + level * 2) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    {\n        s32 off = level * 2;\n        u8 *slot = e;\n        slot += 0x18;\n        slot = slot + off;\n        cmd = *slot;\n    }\n\n    ((void (**)(void *))*(u32 *)(e + 0x14))[cmd](entity);\n\n    *(u16 *)(e + 0x22) -= 1;\n}\n\nvoid sub_0803E5AC(void *entity)\n{\n    u8 *e = (u8 *)entity;\n    s16 level;\n    u8 cmd;\n\n    *(u32 *)(e + 0x14) = (u32)D_0866E044;\n    *(u16 *)(e + 0x22) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    *(u8 *)(e + 0x19 + level * 2) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    {\n        s32 off = level * 2;\n        u8 *slot = e;\n        slot += 0x18;\n        slot = slot + off;\n        cmd = *slot;\n    }\n\n    ((void (**)(void *))*(u32 *)(e + 0x14))[cmd](entity);\n\n    *(u16 *)(e + 0x22) -= 1;\n}\n\nvoid sub_0803EA6C(void *entity)\n{\n    u8 *e = (u8 *)entity;\n    s16 level;\n    u8 cmd;\n\n    *(u32 *)(e + 0x14) = (u32)D_0866E058;\n    *(u16 *)(e + 0x22) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    *(u8 *)(e + 0x19 + level * 2) += 1;\n\n    level = *(s16 *)(e + 0x22);\n    {\n        s32 off = level * 2;\n        u8 *slot = e;\n        slot += 0x18;\n        slot = slot + off;\n        cmd = *slot;\n    }\n\n    ((void (**)(void *))*(u32 *)(e + 0x14))[cmd](entity);\n\n    *(u16 *)(e + 0x22) -= 1;\n}\n",
   "512ddb37046fc26d267db2056855914a20673825981c25c2eda9cb958ce9d5b7": "extern void sub_08005E80(s32);\nextern void stepAnimationTrack(s32, void *);\nextern void executeMoveCommand(void *, s32, s32);\nextern void updateActorWorldPosition(void *);\nextern s32 updateObjectDisplayState(s32, void *);\nextern void applySpritePaletteVariant(void *, s32);\nextern void sub_08013C8C(void *, void *);\nextern s32 checkActorViewBounds(s32, void *);\nextern void uploadPendingSpriteGraphic(void *, void *);\nextern s32 sub_08013558(s32, void *, void *);\nextern void spawnContactEffectOnHit(void *, void *);\nextern void updateScriptedPartTilesForFrame(void *, void *);\nextern void _call_via_r1(void *, s32);\nextern void _call_via_r3(void *, void *, s32, s32);\nextern u32 D_0866E038[];\n\n/* Per-frame update for a scripted actor: cull it outside the camera view, refresh its\n * sprite flags and graphics, spawn contact effects, run one script command, apply\n * distance-based translucency, and copy its world position into the sprite. */\nvoid updateScriptedActorWithParts(u8 *entity)\n{\n  u8 *sprite = *((u8 **) (entity + 0x38));\n  u8 *work = *((u8 **) (entity + 0x3C));\n  u8 *animTrack = work + 0x34;\n  u8 partFlag = 0;\n  u8 translucent;\n  u8 *spriteParts;\n  s32 partIndex;\n  u8 *partObj;\n\n  spriteParts = work;\n  spriteParts += 0x4C;\n  {\n    u8 *partAddr;\n    u8 **partSlot;\n    partAddr = work;\n    partAddr += 0x4C;\n    partSlot = (u8 **) partAddr;\n    for (partIndex = 1; partIndex >= 0; partIndex--)\n    {\n      partObj = *(partSlot++);\n      partObj[1] = partFlag;\n    }\n  }\n  if (checkActorViewBounds(sprite, work) == 1)\n  {\n    return;\n  }\n  applySpritePaletteVariant(entity, sprite);\n  if (sub_08013558(sprite, work, *((u32 *) (work + 0x28))) != 0)\n  {\n    spawnContactEffectOnHit(entity, *((u32 *) (work + 0x28)));\n  }\n  uploadPendingSpriteGraphic(entity, *((u32 *) (work + 0x28)));\n  {\n    u8 **partPtr = (u8 **) spriteParts;\n    for (partIndex = 1; partIndex >= 0; partIndex--)\n    {\n      uploadPendingSpriteGraphic(entity, *(partPtr++));\n    }\n  }\n  if ((*((u16 *) work) & 1) != 0)\n  {\n    u8 *actionSlot = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);\n    if (actionSlot[0x1A] != 2)\n    {\n      updateActorWorldPosition(entity);\n      sub_08005E80(0x85);\n      {\n        u8 *stepSlot = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);\n        stepSlot[0x1B] = 0;\n        {\n          u32 *eventTable = (u32 *) 0x08671BDC;\n          _call_via_r3(entity + 0x18, entity + 0x22, 2, *eventTable);\n        }\n      }\n    }\n  }\n  if (updateObjectDisplayState(sprite, work) == 0)\n  {\n    *((u32 *) (entity + 0x14)) = (u32) D_0866E038;\n    *((u16 *) (entity + 0x22)) = *((u16 *) (entity + 0x22)) + 1;\n    {\n      u8 *stepSlot = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);\n      stepSlot[0x19] = stepSlot[0x19] + 1;\n    }\n    {\n      s32 stepOffset = (*(s16 *)(entity + 0x22)) * 2;\n      u8 *scriptBase = entity + 0x18;\n      u8 command = *(scriptBase + stepOffset);\n      u32 handlerTable = *((u32 *) (entity + 0x14));\n      _call_via_r1(entity, *((u32 *)(handlerTable + (command * 4))));\n    }\n    *((u16 *) (entity + 0x22)) = *((u16 *) (entity + 0x22)) - 1;\n    if ((*((u16 *)(entity + 2)) & 0x8000) != 0)\n    {\n      return;\n    }\n    stepAnimationTrack(sprite, animTrack);\n    executeMoveCommand(work, 0x16C1, 0);\n  }\n  if ((*((u16 *) work) & 0x0D) == 0)\n  {\n    u16 spriteDist = *((u16 *) (sprite + 0x28));\n    spriteDist = spriteDist - 0x10;\n    if (spriteDist <= 0x10)\n    {\n      translucent = 1;\n      {\n        u8 **partPtr = (u8 **) spriteParts;\n        for (partIndex = 1; partIndex >= 0; partIndex--)\n        {\n          partObj = *(partPtr++);\n          partObj[1] = translucent;\n        }\n      }\n    }\n  }\n  updateScriptedPartTilesForFrame(entity, sprite);\n  sub_08013C8C(entity, sprite);\n}\n",
   "f7bf5dbb1770bbd7021c4207039e8ba1aab7f94acde48294ac84016a2b54fba1": "extern s32 setAnimationFrame(s32, s32, s32, s32);\nextern s32 absXFromFocus(s32);\nextern s32 absYFromFocus(s32);\nextern s32 signOf(s32);\nextern s32 getSpriteFacingSign(s32);\nextern void sub_080149A4(s32, void *, void *, s32, s32);\nextern void _call_via_r3(void *, void *, s32, s32);\n\n/*\n * Countdown entity update: run the actor's display step, tick a timer on the\n * enemy's state block, and when it expires with matching coordinates dispatch\n * a script command; otherwise set the enemy's direction value from the actor.\n */\n/* Countdown entity update: run the actor's display step, tick a timer on the enemy's state block, and when it expires with matching coordinates dispatch a script command; otherwise set the enemy's direction value from the actor. */ void updateCountdownEntity(void *self) {\n    s32 *actor;\n    u8 *enemy;\n    u8 *enemyData;\n    u8 *enemyState;\n    s32 timer;\n    s32 coordX;\n\n    actor = *(s32 **)((u8 *)self + 0x38);\n    enemy = *(u8 **)((u8 *)self + 0x3C);\n    enemyData = enemy + 0x34;\n    enemyState = enemy + 0x48;\n    setAnimationFrame((s32)actor, (s32)enemyData, 0, 1);\n    sub_080149A4((s32)actor, enemy, enemyState, 0x78, 0xF0);\n    timer = *(u16 *)(enemyState + 2) - 1;\n    *(u16 *)(enemyState + 2) = timer;\n    if ((s32)(timer << 16) <= 0) {\n        *(u16 *)(enemyState + 2) = 0x3C;\n        if (absXFromFocus(*(s32 *)(enemy + 8)) <= 0x300000 &&\n            absYFromFocus(*(s32 *)(enemy + 0xC)) <= 0x300000) {\n            coordX = signOf(*(s32 *)(enemy + 8));\n            if (coordX == getSpriteFacingSign((s32)actor)) {\n                s16 scriptIndex = *(s16 *)((u8 *)self + 0x22);\n                *((u8 *)self + scriptIndex * 2 + 0x19) = 0;\n                {\n                    s32 *pScriptParam = (s32 *)0x08671BD0;\n                    _call_via_r3((u8 *)self + 0x18, (u8 *)self + 0x22, 1, *pScriptParam);\n                }\n                return;\n            }\n        }\n    }\n    if (getSpriteFacingSign((s32)actor) > 0) {\n        *(s32 *)(enemy + 0x10) = 0x4000;\n    } else {\n        *(s32 *)(enemy + 0x10) = (s32)0xFFFFC000;\n    }\n}\n",
@@ -312633,6 +313011,7 @@
   "a9c6177830669a40d62789bc74246db88b98241b6d37f64b3cde1216e6da3155": "extern u32 gMainWorkspace[];\nextern u8 gCameraState[];\n\n/* Periodic timer in the global state: while its countdown is nonzero it writes a\n * fixed sprite pattern into gCameraState when the count reaches a trigger value, clears\n * that pattern when the count runs out, and reloads the timer from a repeat counter.\n */\n/* Periodic timer in the global state: while its countdown is nonzero it writes a fixed sprite pattern into gCameraState when the count reaches a trigger value, clears that pattern when the count runs out, and reloads the timer from a repeat counter. */ void updateCameraPeriodicTimer(void) {\n  s32 zero;\n  u8 *state = (u8 *)gMainWorkspace;\n  s32 *timer = (s32 *)(state + 0x1764);\n  s32 *trigger;\n  s32 *repeat;\n  s32 count, remaining;\n\n  count = *timer;\n  if (count != 0) {\n    count--;\n    *timer = count;\n    trigger = (s32 *)(state + 0x175C);\n    if (count == *trigger) {\n      u8 *sprites = gCameraState;\n      u8 *field1468 = sprites + 0x1468;\n      zero = 0;\n      *field1468 = 0x31;\n      sprites[0x146A] = 0x1F;\n      sprites[0x1460] = zero;\n      sprites[0x1464] = zero;\n      sprites[0x1462] = 0xF8;\n      sprites[0x1466] = 0xA0;\n    }\n    remaining = *timer;\n    if (remaining == 0) {\n      u8 *sprites = gCameraState;\n      sprites[0x1460] = remaining;\n      sprites[0x1464] = remaining;\n      sprites[0x1462] = remaining;\n      sprites[0x1466] = remaining;\n      repeat = (s32 *)(state + 0x1758);\n      if (--*repeat != 0) {\n        *timer = *trigger + *(s32 *)(state + 0x1760);\n      }\n    }\n  }\n}\n",
   "8806a87a7a1dab44b6fc3a3944d27dea6b1a8ffcd3788e54481d010e3e974544": "\nextern u8 gMainWorkspace[];\nextern u8 *D_0866F840[];\n\nstruct CrossfadeGfxState {\n    u16 pad0;\n    u16 pad2;\n    u16 f4;\n    u16 f6;\n    u16 f8;\n};\nextern struct CrossfadeGfxState gCrossfadeGfxState;\n\nvoid initCrossfadeGfxState(void)\n{\n    u8 *ws = gMainWorkspace;\n    u8 *p = ws + 0x50;\n    u8 *ptr;\n    if (*p != 0x0F) {\n        u8 *tbl = (u8 *)D_0866F840;\n        ptr = *(u8 **)(tbl + *p * 4) + (u32)(*(ws + 0x51)) * 0x60;\n    } else {\n        ptr = D_0866F840[*p];\n    }\n\n    gCrossfadeGfxState.f4 = *(u16 *)(ptr + 0x5A);\n    gCrossfadeGfxState.f6 = 0x0808;\n    gCrossfadeGfxState.f8 = 0;\n}\n",
   "13c266ee8d400279ac80c5e5f695d60a471b941cb7ffc9ff95dab8ff92e75a9a": "/* Block in the global game state where palette-effect requests are queued. */\nstruct S_02025FF0 {\n    u8 pad[0x50];\n};\nextern struct S_02025FF0 gMainWorkspace;\n\n/* Offsets of the palette-effect request fields inside gMainWorkspace. */\nconst u32 FX_EFFECT_OFF = 0x00001758;\nconst u32 FX_DURATION_OFF = 0x0000175C;\nconst u32 FX_TAIL_OFF = 0x00001764;\n\n/* Queues a palette-effect request: records the three parameters in the request\n * block at gMainWorkspace+0x1758 and stores duration+1 in its trailing word. */\nvoid queuePaletteEffect(u32 effect, u32 duration, u32 param) {\n    const struct S_02025FF0 *state = &gMainWorkspace;\n\n    *(u32 *)((u32)state + FX_EFFECT_OFF) = effect;\n    *(u32 *)((u32)state + FX_DURATION_OFF) = duration;\n    *(u32 *)((u32)state + FX_EFFECT_OFF + 0x08) = param;\n\n    state = (const struct S_02025FF0 *)((u32)state + FX_TAIL_OFF);\n    duration += 1;\n    *(u32 *)state = duration;\n}\n",
+  "e1300cfe1b517efe9cd745f6ba176a043c355728f8da937a3e7c31a533e47507": "extern u8 gGameStatus[];\nextern u8 D_02025FF0[];\nstatic inline void dma_pair_c18c(volatile s32 *dma, s32 *src) {\n    dma[0] = (s32)src;\n    dma[1] = 0x050001E0;\n    dma[2] = 0x80000010;\n    (void)dma[2];\n    dma[0] = (s32)src;\n    dma[1] = 0x050002C0;\n    dma[2] = 0x80000010;\n    (void)dma[2];\n}\nvoid sub_0808C18C(void) {\n    u8 *gs; u8 *B; u32 sel;\n    gs = gGameStatus; B = D_02025FF0;\n    sel = ((*(u8 *)(B + 0x50)) << 8) + *(u8 *)(B + 0x51);\n    switch (sel - 0xA01) {\n    case 0: case 2: case 4: case 5: case 8: case 9: case 10:\n        if (gs[0x3CF] == 3) dma_pair_c18c((volatile s32 *)0x040000D4, (s32 *)0x085D3CC4);\n        else dma_pair_c18c((volatile s32 *)0x040000D4, (s32 *)0x085D3D24);\n        break;\n    default: break;\n    }\n}\n",
   "93ac2af1e64520b4fd2748cc55186088815a0b12db10ca42efe45fc2b4c7edcc": "extern u32 D_0866F888[];\n\n/* Script step dispatcher: install handler table 0x0866F888, bump the repeat\n * counter of the current command slot, read the slot's next command byte and\n * run that command's handler on the object. */\nvoid sub_0808C2E4(void *a)\n{\n    u8 *obj = (u8 *)a;\n    s16 slot;\n    u8 command;\n\n    *(u32 *)(obj + 0x14) = (u32)D_0866F888;\n    *(u16 *)(obj + 0x22) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    *(u8 *)(obj + 0x19 + slot * 2) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    {\n        s32 off = slot * 2;\n        u8 *addr = obj;\n        addr += 0x18;\n        addr = addr + off;\n        command = *addr;\n    }\n\n    ((void (**)(void *))*(u32 *)(obj + 0x14))[command](a);\n\n    *(u16 *)(obj + 0x22) -= 1;\n}\n",
   "246fde8061d446837504709334a0325296347c62eaaa160728f76e7def31872a": "/* Spawn-time setup for an entity: allocate its motion object and sprite view,\n * seed the sprite index from the global counter and clear the first animation\n * frame slot, run the first animation command, then dispatch the callback\n * chosen by the animation state. */\ns32 allocWorkSlot(void *, s32, s32, s32);\nvoid *allocSpriteObject(void);\nvoid dispatchActorCallback(void *);\nvoid startScriptStep(void *, void *, s32);\nvoid sub_080C31E0(void *, s32);\n\nstruct S_02025FF0 {\n    u8 _0x000[0x18C2];\n    u16 spriteIndex;\n};\nextern struct S_02025FF0 gMainWorkspace;\n\nvoid sub_0808C32C(void *entity)\n{\n    u8 *self = (u8 *)entity;\n    void *view;\n\n    if (allocWorkSlot(entity, 0, 0x38, 3) == 0)\n    {\n        sub_080C31E0(entity, *(s32 *)(self + 0x24));\n        return;\n    }\n\n    view = allocSpriteObject();\n    if (view == 0)\n    {\n        dispatchActorCallback(entity);\n        return;\n    }\n\n    *(void **)(self + 0x38) = view;\n    *(u32 *)((u8 *)view + 0x1C) = 0x8000000D;\n    {\n        u16 spriteIndex = gMainWorkspace.spriteIndex;\n        u32 zero = 0;\n        *(u16 *)view = spriteIndex;\n\n        {\n            s32 animIndex = *(s16 *)(self + 0x22);\n            *(u8 *)(self + animIndex * 2 + 0x19) = zero;\n        }\n    }\n\n    {\n        const u32 *animScript = (const u32 *)0x08671BB0;\n        void *animState = self + 0x18;\n        startScriptStep(animState, self + 0x22, *animScript);\n        *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;\n        animState = (u8 *)animState + *(s16 *)(self + 0x22) * 2;\n        sub_080C31E0(entity, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)animState * 4));\n    }\n}\n",
   "a9fe9284c8ded7a75270410ea4750855b10e9805ad9cd560531c7c8a9231e60d": "extern void startEffectTimer(void *, s32, void *);\nextern void sub_0806D588(void *, void *);\nextern void startScriptStep(void *, void *, s32);\nextern void sub_080C31E0(void *, s32);\nextern void dispatchActorCallback(void *);\n\n/* Initialize the actor's script/callback state, snap its position to the grid, then advance the script slot and invoke the resulting callback. */\n/* Initialize the actor's script/callback state, snap its position to the grid, then advance the script slot and invoke the resulting callback. */ void initActorScriptState(void *entity)\n{\n    u8 *p = (u8 *)entity;\n    void *actor = *(void **)(p + 0x6C);\n    void *pos = (u8 *)actor + 4;\n    void *script = *(void **)(p + 0x38);\n\n    *(u32 *)((u8 *)pos + 0x18) = *(u32 *)(p + 0x24);\n    *(u32 *)(p + 0x24) = (u32)dispatchActorCallback;\n    *(u32 *)((u8 *)script + 0x24) = 0x0862ECE4;\n    startEffectTimer((u8 *)actor + 0x20, 0, (void *)0x0862ED1C);\n    *(u32 *)((u8 *)actor + 4) = 0x780000;\n    *(u32 *)((u8 *)pos + 4) = 0x480000;\n    sub_0806D588(script, pos);\n\n    *(u8 *)(p + (s32)*(s16 *)(p + 0x22) * 2 + 0x19) = 0;\n    {\n        const u32 *scriptTable = (const u32 *)0x08671BB0;\n        void *entry = p + 0x18;\n        startScriptStep(entry, p + 0x22, *scriptTable);\n        *(u8 *)(p + (s32)*(s16 *)(p + 0x22) * 2 + 0x19) += 1;\n        entry = (u8 *)entry + (s32)*(s16 *)(p + 0x22) * 2;\n        sub_080C31E0(entity, *(u32 *)(*(u32 *)(p + 0x14) + *(u8 *)entry * 4));\n    }\n}\n",
@@ -312743,6 +313122,7 @@
   "ecaf091bdec67954e9ede328baf01c0da6cfbbacead12861a2b2badb9313cf13": "extern s32 scaleByRandom(s32);\nextern s32 randomSignedOffset(s32);\nextern s32 signedRemainder(u32, s32);\nextern void sub_0808E05C(s32, s32, s16, s32);\nextern void spawnType207Effect(s32, s32, s32, s32, s32, s32, s32);\nextern void sub_080C31E4(void *, void *, s32);\nextern u32 gMainWorkspace[];\n\n/*\n * Spawns a projectile from the entity's stored coordinates, choosing between\n * two spawner helpers according to a flag, then advances the step counter and\n * fires the script callback once it passes its limit.\n */\n/* Spawns a projectile from the entity's stored coordinates, choosing between two spawner helpers according to a flag, then advances the step counter and fires the script callback once it passes its limit. */ void spawnProjectileFromEntity(void *arg0)\n{\n  u8 *state = (u8 *) arg0;\n  u32 *coords = *((u32 **) (state + 0x3C));\n  s32 scaleConst = 0xC0000;\n  s32 originX;\n  s32 originY;\n  s32 speed;\n  s32 angle;\n  u32 worldFlags;\n  s32 r0;\n  s32 r1;\n\n  r0 = randomSignedOffset(scaleConst);\n  r0 += 0x100000;\n  r1 = coords[2];\n  originX = r1 + r0;\n  r0 = randomSignedOffset(scaleConst);\n  r0 += 0x100000;\n  r1 = coords[3];\n  originY = r1 + r0;\n  r0 = gMainWorkspace[0x1898 / 4];\n  r0 = signedRemainder(r0, 5) - 2;\n  speed = r0 << 15;\n  angle = 0x8000 - scaleByRandom(0x20000);\n  worldFlags = gMainWorkspace[0x1898 / 4];\n  if (worldFlags & 1)\n  {\n    s32 spawnKind = 0x16C1;\n    spawnType207Effect(originX, originY, speed, angle, spawnKind,\n      (s16)(((((s32)(worldFlags + (worldFlags >> 31))) >> 1)) - ((((((s32)(worldFlags + (worldFlags >> 31))) >> 1)) + ((s32)((worldFlags + (worldFlags >> 31)) >> 31))) >> 1 << 1)),\n      0xD);\n  }\n  else\n  {\n    u32 sum;\n    s32 half;\n    s32 biased;\n    s32 halfOfBiased;\n    s16 variant;\n\n    sum = worldFlags + (worldFlags >> 31);\n    half = ((s32) sum) >> 1;\n    biased = half + ((s32) (sum >> 31));\n    halfOfBiased = biased >> 1;\n    variant = (s16) ((half - (halfOfBiased << 1)) + 5);\n    sub_0808E05C(originX, originY, variant, 0xD);\n  }\n  {\n    u8 counter = (state + ((*((s16 *) (state + 0x22))) * 2))[0x19];\n    if (counter > 0xA)\n    {\n      s32 *callback;\n      (state + ((*((s16 *) (state + 0x22))) * 2))[0x19] = 0;\n      callback = (s32 *) 0x08671BB0;\n      sub_080C31E4(state + 0x18, state + 0x22, *callback);\n    }\n  }\n}\n",
   "26e3c12fc094daa4cfff1a55219226b05e175b9b504960d9da9125df768fa52b": "struct Entity_0x24 {\n    u8 _0[0x24];\n    void (*update)(struct Entity_0x24 *);\n};\n\n/* Invoke the update callback saved in the entity at +0x24. */\nvoid sub_08090F44(struct Entity_0x24 *entity) {\n    entity->update(entity);\n}\n",
   "7bfb23adcfde890089eabe49f5c303cc4c0f3a9e4875d345a778c99591195034": "void unlinkAndFreeObject(void);\nvoid sub_080C31E0(void *obj, s32 handler);\n\nstruct MainObj {\n    u8 pad_0x00[0x3C];\n    struct SubObj *sub;         /* +0x3C: state sub-object */\n};\n\nstruct SubObj {\n    s32 child;                  /* +0x00: child object unlinked when nonzero */\n    s32 handler;                /* +0x04: script handler passed to sub_080C31E0 */\n};\n\n/* Dispatch this object's script handler, first unlinking a stale child object\n * recorded in its sub-object when one is present. */\nvoid sub_08090F50(struct MainObj *self) {\n    struct SubObj *sub = self->sub;\n    if (sub->child != 0) {\n        unlinkAndFreeObject();\n    }\n    sub_080C31E0(self, sub->handler);\n}\n",
+  "966eb8fa5afef0c5775fcc7ffcea9cb1b9ea8387824ae30ee67e0e5e0d9ff905": "extern u8 gGameStatus[];\nextern u8 D_08100470[];\nextern u8 D_08100480[];\nextern u8 D_08100490[];\nextern u8 D_081004A0[];\nextern u8 D_081004C0[];\nextern u8 D_081004C8[];\nextern u8 D_081004E8[];\nextern u8 D_081004F8[];\nextern u8 D_08100518[];\nextern u8 D_08100540[];\nextern u8 D_08100550[];\nextern u8 D_08100570[];\nextern u8 D_08100578[];\nextern u8 D_081005A0[];\nstruct Inner90F70 { u8 pad[4]; u8 * volatile f4; };\nvoid *sub_08090F70(void *arg0) {\n    u8 *gs = gGameStatus;\n    struct Inner90F70 *r2 = *(struct Inner90F70 **)((u8 *)arg0 + 0xAC);\n    u8 idx = gs[0x94];\n    void *result;\n    switch (idx) {\n    case 0: result = D_08100470 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 1: result = D_08100480 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 2: result = D_08100490 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 3: result = D_081004A0 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 4: result = D_081004C0 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 5: result = D_081004C8 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 6: result = D_081004E8 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 7: result = D_081004F8 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 8: result = D_08100518 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 9: result = D_08100540 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 10: result = D_08100550 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 11: result = D_08100570 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 12: result = D_08100578 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    case 13: result = D_081005A0 + (*(u16 *)(((struct Inner90F70 *)r2)->f4 + 6) << 3); break;\n    }\n    return result;\n}\n",
   "cc9bd56003fc194945ac0d80b6f9be288a63acb45390e1142fa70a5ea5c67247": "extern u32 D_0866F998[];\n\n/* Script step dispatcher: install the handler table 0x0866F998 at +0x14, bump\n * the current step's sub-counter, read the command byte and call its handler\n * with the actor, then restore the step index. */\nvoid sub_080910B0(void *a)\n{\n    u8 *obj = (u8 *)a;\n    s16 slot;\n    u8 command;\n\n    *(u32 *)(obj + 0x14) = (u32)D_0866F998;\n    *(u16 *)(obj + 0x22) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    *(u8 *)(obj + 0x19 + slot * 2) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    {\n        s32 off = slot * 2;\n        u8 *addr = obj;\n        addr += 0x18;\n        addr = addr + off;\n        command = *addr;\n    }\n\n    ((void (**)(void *))*(u32 *)(obj + 0x14))[command](a);\n\n    *(u16 *)(obj + 0x22) -= 1;\n}\n",
   "537f34f7b9e56b778c6f19b0c2c769f8df288be699a9aa29a47408ed3bd86958": "/* Advance a room-anchored scripted attack: reject it when its hit box leaves\n * the camera, resolve a hit, dispatch one script command, then re-anchor the\n * attacker to the current room's scroll coordinates. */\nextern s32 isOutsideCameraBounds(s32, s32);\nextern void stepAnimationTrack(void *, void *);\nextern s32 hitTestEntities(void *);\nextern void playSound(s32);\nextern s32 _call_via_r1(void *, s32);\nextern s32 _call_via_r3(void *, void *, s32, s32);\nextern u8 gCameraState[];\nextern u8 gMainWorkspace[];\nextern u8 gScriptedAttackCmdTableAlt[];\nextern s32 gScriptEventCallbackTable;\n\nvoid updateRoomAnchoredScriptedAttackAlt(u8 *object) {\n    u8 *attacker;\n    u8 *attack;\n    u8 *attackAnimState;\n    u8 *stepStream;\n    s16 stepIndex;\n    s32 stepByteOffset;\n    u8 commandId;\n\n    attacker = *(u8 **)(object + 0x38);\n    attack = *(u8 **)(object + 0x3C);\n    attackAnimState = attack + 0x14;\n\n    if (isOutsideCameraBounds(*(s32 *)(attack + 0x04), *(s32 *)(attack + 0x08)) == 1) {\n        _call_via_r1(object, *(s32 *)(object + 0x24));\n        return;\n    }\n\n    stepIndex = *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET);\n    if (*(u8 *)(object + stepIndex * ATTACK_STEP_STRIDE + ATTACK_STEP_FLAG_A_OFF) == 1) {\n        stepStream = object + SCRIPT_STEP_BASE_OFFSET;\n    } else {\n        stepStream = object + SCRIPT_STEP_BASE_OFFSET;\n        if (hitTestEntities(*(void **)(attack + 0x10)) != 0) {\n            *(u8 *)(*(u8 **)(attack + 0x10) + 1) = 0;\n            playSound(0x6E);\n            *(u8 *)(object + *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) * ATTACK_STEP_STRIDE + ATTACK_STEP_FLAG_B_OFF) = 0;\n            {\n                s32 *eventCallbackSlot = &gScriptEventCallbackTable;\n                _call_via_r3(stepStream, object + SCRIPT_STEP_INDEX_OFFSET, 1, *eventCallbackSlot);\n            }\n        }\n    }\n\n    *(u32 *)(object + SCRIPT_STEP_TABLE_OFFSET) = (u32)gScriptedAttackCmdTableAlt;\n    *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) = *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) + 1;\n    *(u8 *)(object + *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) * ATTACK_STEP_STRIDE + ATTACK_STEP_TIMER_OFF) = *(u8 *)(object + *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) * ATTACK_STEP_STRIDE + ATTACK_STEP_TIMER_OFF) + 1;\n    stepByteOffset = *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) * ATTACK_STEP_STRIDE;\n    commandId = *(u8 *)((u32)stepStream + (u32)stepByteOffset);\n    _call_via_r1(object, *(s32 *)(*(u32 *)(object + SCRIPT_STEP_TABLE_OFFSET) + commandId * 4));\n    *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) = *(s16 *)(object + SCRIPT_STEP_INDEX_OFFSET) - 1;\n\n    if (*(u16 *)(object + 2) & SCRIPT_OBJ_FLAG_SKIP_ANIM)\n        return;\n\n    stepAnimationTrack(attacker, attackAnimState);\n\n    {\n        u8 *camera = gCameraState;\n        u8 *roomCounterPtr = gMainWorkspace;\n        u8 *scrollXTable;\n        u8 *scrollYTable;\n        u32 scrollRowOffset;\n\n        roomCounterPtr += ATTACK_ROOM_COUNTER_OFF;\n\n        scrollRowOffset = ((u32)*roomCounterPtr + 1) * ATTACK_SCROLL_STRIDE;\n        scrollXTable = camera + ATTACK_SCROLL_X_OFF;\n        *(u32 *)(attacker + 0x14) = *(u32 *)(attack + 0x04) - ((*(u32 *)(scrollXTable + scrollRowOffset) + ATTACK_SCROLL_BIAS_X) & ATTACK_SCROLL_FRAC_MASK);\n\n        scrollRowOffset = ((u32)*roomCounterPtr + 1) * ATTACK_SCROLL_STRIDE;\n        scrollYTable = camera + ATTACK_SCROLL_Y_OFF;\n        *(u32 *)(attacker + 0x18) = *(u32 *)(attack + 0x08) - ((*(u32 *)(scrollYTable + scrollRowOffset) + ATTACK_SCROLL_BIAS_Y) & ATTACK_SCROLL_FRAC_MASK);\n    }\n}\n",
   "f8d3819cfdee0a8f6f45bf426984801b2f1f4cd7b37800de59536495a1c60e19": "/* Empty stub: returns immediately without doing anything. */\nvoid sub_080913C8(void)\n{\n}\n",

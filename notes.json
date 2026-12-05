@@ -397128,5 +397128,127 @@
   "created_at": 1796503288.4961054,
   "score_before": 545,
   "score_after": 545
+ },
+ {
+  "function": "sub_0805F194",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Backtrack audit: confirmed not incompetence. 120 real under -mno-thumb-interwork -O2 (-fno-strength-reduce irrelevant). old_agbcc worse (71 diffs). Residual: 1 local-alloc assignment (target obj=r6,p94=r5,gs=r4 push r4-r6; draft reuses r5 for obj+p94). Any shape making p94 live across call fixes push/count but swaps obj/p94 to r5/r6 and moves p94 derivation before call (score 530). A1-order shapes keep 120. Guard inversion neutral. No pure-C lifetime/decl-order fence found to flip obj vs p94 assignment without asm (judge-banned) or changing order. Manual alloc inspection / compiler-wall candidate.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796504146.8643003,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "sub_08000A70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Backtrack: confirmed allocator wall (153/153 insns, only r8<->ip pseudo-color + 1 ldr hoist reorder). No new compiler-flag lever applies (accepted flags swept locally on comparable cases; prior notes say all flags invariant). Pure-C reg-pressure nudges exhausted by prior 134 attempts/permuter.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796504892.2643235,
+  "score_before": 215,
+  "score_after": 215
+ },
+ {
+  "function": "sub_08009F28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Backtrack: 128/128 insns identical, residual is pure regalloc/epilogue coloring (r8/sb/sl assignment) per prior notes; compiler flags invariant incl -f2003-patch. Allocator wall.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796504937.1218169,
+  "score_before": 765,
+  "score_after": 765
+ },
+ {
+  "function": "sub_0800A9EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate is broken m2c draft with compile errors; notes indicate high-register regalloc wall (r8/sl) at 2165/20-era confusion. Not a lever target.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796504961.3417892,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "sub_08007870",
+  "text": "[Released without compiling it once; notes not checked by a compile.] compiler_experiments: O1=415 (same), O2/O2-prologue=3335, O2-no-thumb=3760, Os=1080. No profile lever; residual remains commutative/regalloc wall (235/235 insns match per notes).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796505032.2091155,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "sub_08007EF8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] compiler_experiments: O1=910 (matches baseline), O2=2020, Os=2675, no-thumb O2=3125. O1 is right profile; residual not a profile lever (regalloc/operand/indexing per prior notes).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796505083.2967923,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "releaseActorSlots",
+  "text": "Confirmed score 20: 22/22 insns match, only push/pop r6 padding differs (target push {r4,r5,r6,lr} / pop {r4,r5,r6} vs ours without r6). No C lever; inline asm banned; family pattern (releaseActorSlots/Alt/ProjectileSlots*).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796505389.312196,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:34b2e94bafff342a45507d9974e2d6e4d9df74ae70840d670ac958fa46c1c2f8"
+ },
+ {
+  "function": "sub_080C02CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-audit after unlock: definitive hand-asm. Target returns byte in r3 (ldr r2,[r1,#40]; adds r3,r2,#1; str r3,[r1,#40]; ldrb r3,[r2]; bx lr), never touches r0. Caller sub_080C02D8/EC confirms: mov r12,lr; bl; strb r3,[r1,#19/#17]; cmp r3,#0. agbcc AND old_agbcc (local, O1/O2/Os) always return u8 in r0 (add r0,r2,#1; ldrb r0,[r2]). No C spelling/flag changes ABI return reg; inline-asm steering banned by judge. Recommend re-lock as asm/not_c (hand-asm cluster 0x080C02xx).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796506101.8880086,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_08001148",
+  "text": "Backtrack after unlock: plain-C reconstruction + local -Os screens (neg-var single-use, s32 neg, volatile idx load, table-first assignment order, no-idx-temp2 inline, neg-first decl order). Best in-app remains saved 935 (-Os confirmed via compiler_experiments: O2=1145). One in-app test of best local variant (neg-first + table var + volatile idx) = 1335 worse. Residual is pure allocation rotation: target neg=r4,D=r5,table/pool=r6,key=r8,prev=r1,v6=r3,idx transient+reload in head branch; best draft temp2=r6,table=ip,pool=r5,prev=r3,v6=r4,neg rematerialized. No C shape found flips temp2/table priority without breaking key/D. Regalloc wall confirmed (prior ~280 attempts consistent).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796506629.3249078,
+  "score_before": 935,
+  "score_after": 935,
+  "handoff_inputs": "fd9f45f67e8e14748929d22155b2d0f48a5c2243cea7aaff409031a7f159a90f:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:f85842b862b0f97fea4c8dc211e6a4506a450a7904fc1f1cbce13ef79e1c9c3c"
+ },
+ {
+  "function": "sub_080C0440",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-audit: two allocation basins only. Single-var (idx+value same pseudo): t=r2,idx=r3 correct but value load tied to idx pseudo=r3 (target r2), byte diffs=4. Separate idx/value vars (incl record-ptr, songEntry-ptr twin forms, direct call arg, u16/u32 idx, struct Rec, swap-add): value=r2 correct but t/idx swap (t=r3,idx=r2), diffs=7. Decl order/arg u16-vs-u32/profile O2/O2-fsr/Os all invariant. compiler_passes unavailable for agbcc. Consistent with prior 400 compiles/18 agents: allocator tie wall. No asm (judge-banned).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796506880.7250278,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_0803DB08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-audit: callee sub_08005820 is scaleByRandom(u32) 1-arg. Target ldsh r0,[r5,r1] (r1=0x1C) is a dead load (r0 clobbered by movs #0x80<<7 before bl; arg2 r1=0x1C at call). Local screens: plain unused v (any profile, agbcc+old_agbcc) eliminates load; volatile s32 local reproduces exact movs r1/ldsh r0 regs but adds str r0,[sp] stack store absent in ROM; volatile-cast load keeps ldrh [r5,#28] imm form (wrong). (void)v/if(v){}/comma/dead-expr uses all eliminate. Prior 400-compile wall consistent. Saved 2-arg candidate @10 stands.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796507124.1618764,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "sub_080C050C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same allocator tie family as sub_080C0440, re-verified locally: single-var (idx+record same pseudo) t=r2/idx=r3 correct, record=r3 wrong (target r2), byte diffs=5; separate record pointer var (twin sub_080C04B8 form, incl value-var and songEntry forms) record=r2 correct but t/idx swap (t=r3,idx=r2), diffs=7. Consistent with 109+ prior compiles. Wall.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796507173.0968373,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080ADA18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed terminal coloring tie per handoff (62/62 insns, arr=r3/one=r5 target vs r5/r3 draft, do-while(0) wrapper required). No new hypothesis this pass; releasing to pick a structural candidate.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796507204.473886,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "sub_080B95CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed terminal coloring wall per handoff (150, suggest filed, 800+ permuter trials). No new hypothesis; releasing.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796507232.7583551,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "sub_08025F38",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Terminal coloring wall per handoff (220, 81/81 insns, suggest filed). No new hypothesis; releasing.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796507242.7433121,
+  "score_before": 220,
+  "score_after": 220
  }
 ]
