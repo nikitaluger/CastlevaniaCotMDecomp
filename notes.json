@@ -397096,5 +397096,37 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:7abc56f8f23456757adb979fd19f5a4149831f8e28ec60df855c1bb21d0991e1"
+ },
+ {
+  "function": "sub_0806E248",
+  "text": "[Released without compiling it once; notes not checked by a compile.] EDS lever audit: terminal -O1 allocator tie per handoff notes; no new compile burned. Switch-on-copy lever already embodied in saved draft.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796502557.7410073,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "sub_0805F194",
+  "text": "[Released without compiling it once; notes not checked by a compile.] EDS lever test (3 in-app compiles + ~25 local -dg screened shapes): residual under -mno-thumb-interwork -O2 -fno-strength-reduce is one allocation row - target obj=r6 (push r4,r5,r6,lr), gs=r4, gs94-derive=r5; saved draft obj=r5/gs94=r5 reuse. Tried: staged p94 local late (neutral 120), p94 before call (530: obj/p94 swapped to r5/r6 + adds before bl), p94+1 uses, dead +=0 refs, v6/v7 temps before state load (push matches, obj/derive swap), gs-after-call, declaration order, do{}while(0) fences on loads/call - locally none gives gs=r4,derive=r5,obj=r6. Local -dg: only 2 global regs (gs refs5 live54; another refs3 live4); obj/gs94 are local-alloc quantities. Next idea: original pseudo structure for gs94 (struct field?) not yet found. Best kept at alternate-profile 120.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796503149.6314096,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "sub_080111D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] EDS lever 1 test: break->return in while(1) bottom-exit loop (nothing after loop, semantics identical) = score 975 neutral, identical diff. Loop rotation does not affect the documented arg0=r6/mask=r7 vs ours swapped coloring wall; mask recompute before call also already known-regressing. Deep Permuter ladders exhausted prior. No further compiles burned.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796503248.5839648,
+  "score_before": 975,
+  "score_after": 975
+ },
+ {
+  "function": "sub_0800EDAC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] EDS lever audit: switch-on-copy (s32 st=*(s8*)state; switch((u8)st)) pattern exists here, but documented residual is prologue scheduling (gMenuState load r1 vs r0, obj-copy/Q-base/literal scheduling, 191/191 insns) - lever does not address those rows. Not compiled; no further attempts burned.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796503288.4961054,
+  "score_before": 545,
+  "score_after": 545
  }
 ]

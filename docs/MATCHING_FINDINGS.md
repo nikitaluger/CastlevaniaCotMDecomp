@@ -429,6 +429,44 @@ semantics); the explicit-call form above avoids the rename entirely.
 Notes recording this finding have been left on `sub_080C1274`, `sub_080C1400`, `sub_080C13E0`,
 and `sub_080C02B0`.
 
+## EDS catalog lever audit (2026-12-05)
+
+The EDS decomp's matching-tricks catalog (1,050 lines) was audited for techniques not already
+covered by the Klonoa/FE8U/sonic-battle audits. Its `asm("")` / `register … asm("rN")` FAKEMATCH
+hints are not usable here (the judge rejects inline asm), so only ordinary-C forms were tested:
+
+1. **`break` vs `return` loop rotation** (EDS: `break` jumps to the loop-end label so the whole
+   head rotates; `return` only rotates the test). Tested on `sub_080111D0`
+   (`while(1){ … if(p[3]&1) break; }`, nothing after the loop): `break`→`return` scored **975,
+   identical diff** — neutral. The residual there is the documented `arg0`/`mask` r6/r7 coloring
+   swap, untouched by loop rotation.
+2. **CSE path control** (`if` vs `if/else` path-following, guard polarity/labels, empty repeated
+   test, `do{}while(0)` around in-loop reads). No fresh candidate: the matching open functions
+   are documented terminal allocator/scheduling walls whose residuals these forms do not address.
+3. **Variable literal loop bound** (folded `i<8` → `cmp #7; bls` vs variable bound → `cmp #8; bcc`).
+   **No candidates:** a scan of all open functions' target disassembly found every backward loop
+   compare already in folded form (`cmp #31; bls`, `cmp #15; ble`, `cmp #63; …`). Do not spend
+   attempts on unfolded-bound spellings here.
+4. **`switch ((u8)st)` on a copy** (separate pseudo stops CSE folding case constants). Pattern
+   exists on `sub_0800EDAC`, but its documented residual is prologue scheduling
+   (191/191 insns) — not addressed by this lever; not compiled.
+5. **Ordinary-C allocation padding** (dead stores, `do{}while(0)` loop-depth ref weighting,
+   lifetime staging — the C-only equivalents of the FAKEMATCH asm hints). Tested exhaustively on
+   `sub_0805F194` (best 120 under `-mno-thumb-interwork -O2 -fno-strength-reduce`; residual is a
+   single allocation row: target `obj=r6, gs=r4, gs+0x94=r5`, draft reuses `r5` for both `obj`
+   and the `gs+0x94` derive). In-app: staged `p94` local late = neutral 120; `p94` before the
+   call = 530 (obj/p94 swapped). ~25 further shapes screened locally with `-dg` (p94+1 uses,
+   dead `+=0` refs, byte temps before the `obj+0x3c` load, declaration/`gs`-assignment order,
+   `do{}while(0)` fences): none yields `gs=r4, derive=r5, obj=r6`. Local `-dg` shows only two
+   global pseudos (`gs` refs 5/live 54; another refs 3/live 4) — `obj`/`gs94` are local-alloc
+   quantities. The original pseudo structure for the `gs+0x94` access (possibly a struct field)
+   remains unidentified.
+
+Also noted from function VIEWs: several open functions sit in address ranges whose neighbouring
+matched functions use plain `-mthumb-interwork -O2` (no `-fno-strength-reduce`) or `-O1`; the
+app's `compiler_experiments` / alternate-profile `suggest` path is the supported way to apply
+those per-function (already used for `sub_0805F194`'s 120 profile).
+
 ## Procedure used for an extent repair
 
 1. Confirm the proposed end from **ROM bytes**, not from agent notes (some notes contain typo'd addresses).
