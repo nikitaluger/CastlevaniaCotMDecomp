@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796492116.7305908,
- "revision": 80539,
+ "saved_at": 1796494306.6615264,
+ "revision": 80544,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -3056,6 +3056,28 @@
     "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
+  },
+  "787304:135005032": {
+   "vram": 135005032,
+   "function": "sub_080C0368",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "787332:135005060": {
+   "vram": 135005060,
+   "function": "sub_080C0384",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
   }
  },
  "instructions": "",
@@ -3942,6 +3964,8 @@
   "local_source_8589938908": "common_local_source_8589938908.h",
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589938947": "common_local_source_8589938947.h",
+  "local_source_8589938999": "common_local_source_8589938999.h",
+  "local_source_8589939000": "common_local_source_8589939000.h",
   "local_source_8589939021": "common_local_source_8589939021.h",
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939110": "common_local_source_8589939110.h",
@@ -26609,13 +26633,13 @@
   },
   "sub_080C0368": {
    "vram": 135005032,
-   "best_score": 525,
-   "best_by": "autopilot"
+   "matched_by": "manual-ebc93b5f6e494b8e",
+   "readable": false
   },
   "sub_080C0384": {
    "vram": 135005060,
-   "best_score": 390,
-   "best_by": "autopilot"
+   "matched_by": "manual-ebc93b5f6e494b8e",
+   "readable": false
   },
   "sub_080C03A4": {
    "vram": 135005092,
@@ -27210,6 +27234,8 @@
   "setAttachedObjectMode": "local_source_8589938908",
   "sub_080BE99C": "local_source_8589938934",
   "sub_080BEF60": "local_source_8589938947",
+  "sub_080C0368": "local_source_8589938999",
+  "sub_080C0384": "local_source_8589939000",
   "sub_080C0DA0": "local_source_8589939021",
   "sub_080C2E4C": "local_source_8589939072",
   "sub_080C39A8": "local_source_8589939110",

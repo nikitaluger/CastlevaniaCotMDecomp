@@ -346,6 +346,42 @@ Caveats:
   order in C controls the return-stub order (`sub_080932F8` matched only after `case 4` was written
   before `case 1`/`case 2`).
 
+## Matching lever: cross-game source recovery for shared library code
+
+When a function belongs to a shared library/SDK rather than game code, another decompilation that has
+already matched that library is a direct source. Identify the library first, then take its C verbatim
+before respelling anything.
+
+Worked example (this project): the `0x080Cxxxx` cluster is the **m4a (MP2K) sound engine**. The struct
+offsets give it away:
+
+- `MusicPlayerInfo`: `status` +0x04, `tempoD` 0x1C, `tempoU` 0x1E, `tempoI` 0x20, `fadeOI` 0x24,
+  `fadeOC` 0x26, `fadeOV` 0x28, `ident` 0x34.
+- `MusicPlayerTrack`: `flags` 0x00, `modM` 0x16, `modT` 0x18, `lfoSpeedC` 0x1A.
+
+Taking the bodies from pret/pokeemerald's `sound/m4a.c` matched `sub_080C0368` (= `MPlayContinue`) and
+`sub_080C0384` (= `MPlayFadeOut`) byte for byte.
+
+The load-bearing detail: upstream contains lock dances such as `ident++; ...; ident = ID_NUMBER;`.
+Those stores are dead-store-eliminated, but they still steer agbcc's register allocation before
+elimination. A reconstruction that omits them can stay stuck on a two-register difference forever --
+which is exactly what the earlier attempts on these functions did.
+
+Method:
+
+1. Grep the external project for the ROM's distinctive constants (`0x68736D53` = `ID_NUMBER`) and for
+   the field offsets recovered from the target assembly.
+2. Map the target's offsets to the external struct's fields to name the function.
+3. Test the upstream body **verbatim** (same field names, same statement order) before any rewriting.
+4. Only then adapt names/types to this project.
+
+Sources used: pret/pokeemerald (`sound/m4a.c`, `include/gba/m4a_internal.h`), testyourmine/cvaos
+(`include/m4a_internal.h`), and the local agbcc toolchain sources.
+
+Caveat: the ROM's library version may differ from the external project's (some m4a functions did not
+match the current upstream spelling), so a non-match does not retire the family -- it may mean an older
+or newer library revision.
+
 ## Procedure used for an extent repair
 
 1. Confirm the proposed end from **ROM bytes**, not from agent notes (some notes contain typo'd addresses).

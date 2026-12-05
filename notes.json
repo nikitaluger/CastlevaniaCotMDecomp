@@ -397006,5 +397006,14 @@
   "score_before": 970,
   "score_after": 970,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:f661ddac9311e1b16b94ffc072f175661dd050f06bfa9f61f2444b9e28de8efe"
+ },
+ {
+  "function": "sub_08051CA0",
+  "text": "Best 320 (permuter output, never understood; uses do-while fences and an __rise staging temp). My clean rewrites: 885 with a2 local removed (no effect), 2245 with p=next moved after the load. Target keeps arg2 in ip (mov ip,r2 x3) and two pointer variables alive (push {r4,lr}) where agbcc coalesces. Register/allocation wall.",
+  "by": "manual-ebc93b5f6e494b8e",
+  "created_at": 1796493616.8788362,
+  "score_before": 885,
+  "score_after": 885,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:af1ac6273ceedaae62f74795dae5b1880e684dbcc4f7653dae5cf84b22609e62"
  }
 ]
