@@ -2,7 +2,7 @@ extern s32 sub_08005910(s32 a, s32 b);
 extern s32 sub_0801473C(s32 a, s32 b);
 extern void sub_080146D0(void *a, s32 b, s32 c);
 extern s32 sub_080C2F20(s32 a, s32 b);
-extern void sub_080C31E4(void *a, void *b, void *c);
+extern void startScriptStep(void *a, void *b, void *c);
 extern void sub_08057B6C(void *a, void *b, void *c, void *d);
 
 struct S_02025FF0_sub {
@@ -73,10 +73,10 @@ if (part[0x19] == 0x3C)
             gMainWorkspace.field_0x1750 - *(u32 *)((u8 *)work + 0x0C),
             gMainWorkspace.field_0x174C - *(u32 *)((u8 *)work + 0x08)) + 0x7FFF; a = t - ~(*(s32 *)(state + 0x0C)); }
         a &= 0xFFFF;
-        angle = 0x10000 - a;
-        if (angle < a)
+        __repair_phase_facing_1 = 0x10000 - a;
+        if (__repair_phase_facing_1 < a)
         {
-            r_b1 = sub_080C2F20(angle, 0x0F);
+            r_b1 = sub_080C2F20(__repair_phase_facing_1, 0x0F);
             *(s32 *)(state + 0x18) = r_b1;
         }
         else
@@ -88,7 +88,7 @@ if (part[0x19] == 0x3C)
         *((u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19)) = 0;
         {
             u32 *scriptTable = (u32 *)0x08671BB0;
-            sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (void *)*scriptTable);
+            startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (void *)*scriptTable);
         }
     }
     }

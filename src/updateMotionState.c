@@ -20,32 +20,32 @@ struct S_02025FF0
   u32 globalFlags;
 };
 extern struct S_02025FF0 gMainWorkspace;
-s32 sub_08014090(s16);
-void sub_08013FAC(struct Motion *);
-void sub_08014060(struct Motion *);
+s32 effectGfxAvailable(s16);
+void expireMotionClearFlag4(struct Motion *);
+void expireMotionClearFlag8(struct Motion *);
 
 /* Applies a motion state's sprite-attribute overrides and advances its timer,
  * then folds the state's mode bits into the motion flags. */
-s32 updateMotionState(void *entity, u16 *attrFlags, struct Motion *motion)
+/* Applies a motion state's sprite-attribute overrides and advances its timer, then folds the state's mode bits into the motion flags. Returns 1 when the motion state was processed, 0 when skipped. */ s32 updateMotionState(void *entity, u16 *attrFlags, struct Motion *motion)
 {
-  struct Motion *p = *((struct Motion **) (((u8 *) entity) + 0x3C));
+  struct Motion *entMotion = *((struct Motion **) (((u8 *) entity) + 0x3C));
   if (entity == gMainWorkspace.currentEntity)
   {
     return 0;
   }
   {
     u16 flags;
-    if (p->flags & 0xC)
+    if (entMotion->flags & 0xC)
     {
-      if (p->flags & 4)
+      if (entMotion->flags & 4)
       {
-        if ((p->age > 0x3C) || (!(gMainWorkspace.globalFlags & 2)))
+        if ((entMotion->age > 0x3C) || (!(gMainWorkspace.globalFlags & 2)))
         {
           *attrFlags = ((*attrFlags) & 0x0FFF) | 0xD000;
         }
       }
       else
-        if ((p->age > 0x3C) || (!(gMainWorkspace.globalFlags & 2)))
+        if ((entMotion->age > 0x3C) || (!(gMainWorkspace.globalFlags & 2)))
       {
         *attrFlags = ((*attrFlags) & 0x0FFF) | 0xC000;
       }
@@ -54,7 +54,7 @@ s32 updateMotionState(void *entity, u16 *attrFlags, struct Motion *motion)
         motion->sprite->flags1 &= 0xFE;
       }
     }
- do { do { if (!(p->flags & 1)) { if (sub_08014090(p->timer) == 1) { goto final; } if (!(p->flags & 0xC)) { return 0; } if (p->flags & 4) { sub_08013FAC(motion); } else { sub_08014060(motion); } final: { int x = motion->flags & 0xFFF3; motion->flags = x; motion->flags = (p->flags & 0xC) | x; } return 1; } } while (0); } while (0);
+ do { do { if (!(entMotion->flags & 1)) { if (effectGfxAvailable(entMotion->timer) == 1) { goto final; } if (!(entMotion->flags & 0xC)) { return 0; } if (entMotion->flags & 4) { expireMotionClearFlag4(motion); } else { expireMotionClearFlag8(motion); } final: { int newFlags = motion->flags & 0xFFF3; motion->flags = newFlags; motion->flags = (entMotion->flags & 0xC) | newFlags; } return 1; } } while (0); } while (0);
   }
   return 0;
 }

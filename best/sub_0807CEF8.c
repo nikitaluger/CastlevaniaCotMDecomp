@@ -22,6 +22,7 @@ void sub_0807CEF8(void *arg0)
   u8 *r7;
   u8 *r5;
   s32 r2;
+  s32 r2_1;
   s32 *new_var;
   r9 = (u8 *) arg0;
   r8 = *((u8 **) (r9 + 0x6C));
@@ -68,8 +69,8 @@ void sub_0807CEF8(void *arg0)
     _call_via_r1((u32) r9, *(new_var3 = (u32 *) (r9 + 0x24)));
     return;
   }
-  r2 = ((u32) gMainWorkspace) + ((u32) D_000018A8);
-  r2 = ((*((u8 *) r2)) << 6) + ((u32) gTilemapPages);
+  r2_1 = ((u32) gMainWorkspace) + ((u32) D_000018A8);
+  r2 = ((*((u8 *) r2_1)) << 6) + ((u32) gTilemapPages);
   if ((getTileTerrainB(r2, *((s32 *) (r8 + 4))) << 0x10) != 0)
   {
     do { sub_0808DBF8(*((s32 *) (r8 + 4)), *new_var, 0); } while (0);

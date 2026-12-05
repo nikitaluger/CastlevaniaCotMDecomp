@@ -1,6 +1,6 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void updateFollowPath(void *, void *, u32, u32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0_174C { u8 pad[0x174C]; u32 targetX; u32 targetY; };
 extern struct S_02025FF0_174C gMainWorkspace;
 
@@ -21,6 +21,6 @@ void sub_08053598(void *arg0)
         s32 *handlerTable;
         *(u8 *)(self + stateIndex * 2 + 0x19) = 0;
         handlerTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+        startScriptStep(self + 0x18, self + 0x22, *handlerTable);
     }
 }

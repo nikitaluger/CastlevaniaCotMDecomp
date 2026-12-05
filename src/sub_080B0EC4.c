@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Advance the actor's script in place: clear the work's +0x4F flag and the
  * current step's substep counter, advance one script step, bump the new
@@ -14,7 +14,7 @@ void sub_080B0EC4(void *arg0)
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     scriptAdvance = (s32 *)0x08671BB0;
     stepBase = self + 0x18;
-    sub_080C31E4(stepBase, self + 0x22, *scriptAdvance);
+    startScriptStep(stepBase, self + 0x22, *scriptAdvance);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     stepBase += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(s32 *)(*(u32 *)(self + 0x14) + *(u8 *)stepBase * 4));
@@ -37,7 +37,7 @@ void sub_080B1180(void *arg0)
             s32 *scriptAdvance;
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = stepState;
             scriptAdvance = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptAdvance);
+            startScriptStep(self + 0x18, self + 0x22, *scriptAdvance);
         }
     }
 }

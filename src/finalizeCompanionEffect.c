@@ -4,8 +4,8 @@ extern void setEffectBehavior(void *, s32);
 extern void loadEffectGfxTile(void);
 extern void sub_0808D0A4(s32);
 extern void playSound(s32);
-extern s32 _call_via_r2(void *, void *, s32);
-extern u32 gMainObjTimerCallbacks;
+extern s32 startScriptStep(void *, void *, s32);
+extern u32 gScriptCmdCallbackTable;
 
 /*
  * Tears down a companion effect: clears its motion and pending-cancel bits,
@@ -84,7 +84,7 @@ void finalizeCompanionEffect(void *arg0)
         u8 *poseBase = self + 0x18;
         u8 *poseIndexPtr = self + 0x22;
         s32 *handlerTable = (s32 *)0x08671BB0;
-        _call_via_r2(poseBase, poseIndexPtr, *handlerTable);
+        startScriptStep(poseBase, poseIndexPtr, *handlerTable);
     }
     {
         s16 poseIndex = *(s16 *)(self + 0x22);

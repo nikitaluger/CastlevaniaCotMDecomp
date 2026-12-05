@@ -1,6 +1,6 @@
 extern s32 startEnemyAction(s32, s32, void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Set up this entity's first pose, reset its motion/state data, bump the state
  * counter and dispatch the handler selected from the table at 0x08671BB0. */
@@ -23,7 +23,7 @@ void sub_08040FD8(void *arg0)
 
     handlerTable = (s32 *)0x08671BB0;
     statePtr = self + 0x18;
-    sub_080C31E4(statePtr, self + 0x22, *handlerTable);
+    startScriptStep(statePtr, self + 0x22, *handlerTable);
     *((u8 *)((self + ((*((s16 *)(self + 0x22))) * 2)) + 0x19)) += 1;
     statePtr = statePtr + ((*((s16 *)(self + 0x22))) * 2);
     sub_080C31E0(self, *((void **)((*((u32 *)(self + 0x14))) + ((*((u8 *)statePtr)) * 4))));

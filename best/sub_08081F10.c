@@ -1,57 +1,50 @@
-struct S_02025FF0
-{
-  u8 _0x000[0x18C2];
-  u16 w;
-};
-extern struct S_02025FF0 D_02025FF0;
-extern u32 D_08671BB0[];
-extern u16 D_03000830[];
-void sub_08081F10(void *arg0)
-{
-  u8 *self = (u8 *) arg0;
-  void *tmp;
-  u8 zero;
-  if (sub_0800168C(arg0, 0, 0x68, 3) == 0)
-  {
-    _call_via_r1(arg0, *((void **) (((u8 *) arg0) + 0x24)));
-    return;
-  }
-  tmp = sub_0800355C();
-  if (tmp == 0)
-  {
-    sub_0806D2D0(arg0);
-    return;
-  }
-  *((void **) (((u8 *) arg0) + 0x38)) = tmp;
-  *((u32 *) (((u8 *) tmp) + 0x1C)) = 0x80000004;
-  {
-    u16 *pdest = (u16 *)((u8 *)tmp + 2);
-    u16 spriteFlags = (u16)(0x400 | *pdest);
-    *pdest = spriteFlags;
-    zero = 0;
-  }
-  {
-    u16 w = D_02025FF0.w;
-    *((u16 *) tmp) = w;
-    D_03000830[3] = 0x1000;
-    {
-      s32 idx = *((s16 *) (((u8 *) arg0) + 0x22));
-      if (tmp || (&D_02025FF0))
-      {
-        *((u8 *) ((((u8 *) arg0) + (idx * 2)) + 0x19)) = (u8) zero;
-      }
-      else
-      {
-        *((u8 *) ((((u8 *) arg0) + (idx * 2)) + 0x19)) = (u8) zero;
-      }
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 sub_0800168C(void *, s32, s32, s32);            /* extern */
+void *sub_0800355C();                               /* extern */
+M2C_UNK sub_0806D2D0(void *);                       /* extern */
+M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
+M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
+
+void sub_08081F10(void *arg0) {
+    void *temp_r0;
+    void *temp_r1;
+    void *temp_r4;
+
+    if (sub_0800168C(arg0, 0, 0x68, 3) == 0) {
+        sub_080C31E0(arg0, M2C_FIELD(arg0, s32 *, 0x24));
+        return;
     }
-  }
-  {
-    const u32 *lit = (const u32 *) 0x08671BB0;
-    void *r4 = ((u8 *) arg0) + 0x18;
-    _call_via_r2(r4, ((u8 *) arg0) + 0x22, *lit);
-    *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) += 1;
-    r4 = ((u8 *) r4) + ((*((s16 *) (self + 0x22))) * 2);
-    _call_via_r1(arg0, *((u32 *) ((*((u32 *) (((u8 *) arg0) + 0x14))) + ((*((u8 *) r4)) * 4))));
-  }
+    temp_r0 = sub_0800355C();
+    if (temp_r0 == NULL) {
+        sub_0806D2D0(arg0);
+        return;
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = temp_r0;
+    M2C_FIELD(temp_r0, s32 *, 0x1C) = 0x80000004;
+    M2C_FIELD(temp_r0, u16 *, 2) = (u16) (0x400 | M2C_FIELD(temp_r0, u16 *, 2));
+    M2C_FIELD(temp_r0, u16 *, 0) = (u16) *(u16 *)0x020278B2;
+    M2C_FIELD((void *)0x03000830, s16 *, 6) = 0x1000;
+    M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
+    temp_r4 = arg0 + 0x18;
+    sub_080C31E4(temp_r4, arg0 + 0x22, *(s32 *)0x08671BB0);
+    temp_r1 = (M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0;
+    M2C_FIELD(temp_r1, u8 *, 0x19) = (u8) (M2C_FIELD(temp_r1, u8 *, 0x19) + 1);
+    sub_080C31E0(arg0, *(u8 *)((*(u8 *)(temp_r4 + (M2C_FIELD(arg0, s16 *, 0x22) * 2)) * 4) + M2C_FIELD(arg0, s32 *, 0x14)));
 }

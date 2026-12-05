@@ -14,7 +14,7 @@ void cleanupFailedEffectSpawn(void *);
 u16 scalePercentSaturate16(u16, u32);
 void setDirectionVector(u32, u8);
 void sub_080C31E0(u32, u32);
-void sub_080C31E4(u32, u32, u32);
+void startScriptStep(u32, u32, u32);
 extern void releaseActorEffectParts(void);
 
 void sub_0807DDF8(struct Arg0 *arg0) {
@@ -68,7 +68,7 @@ void sub_0807DDF8(struct Arg0 *arg0) {
     *(u8 *)((u8 *)arg0 + (s16)arg0->f22 * 2 + 0x19) = zero;
     g = (u32 *)0x08671BB0;
     r4 = (u8 *)arg0 + 0x18;
-    sub_080C31E4((u32)r4, (u32)((u8 *)arg0 + 0x22), *g);
+    startScriptStep((u32)r4, (u32)((u8 *)arg0 + 0x22), *g);
     { u8 *p = (u8 *)((s16)arg0->f22 * 2 + (u32)arg0) + 0x19; *p = *p + 1; }
     r4 += (s16)arg0->f22 * 2;
     sub_080C31E0((u32)arg0, *(u32 *)((u32)arg0->f14 + *(u8 *)r4 * 4));

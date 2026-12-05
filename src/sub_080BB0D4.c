@@ -1,6 +1,6 @@
 extern s32 scaleByRandom(s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Throw step: clear the grabbed target's action byte, reset the hold state,
  * pick a random throw direction (2..4) and clear the step byte, then run the
@@ -22,7 +22,7 @@ void sub_080BB0D4(void *entity) {
 
     interpreter = (s32 *)0x08671BB0;
     stepBase = self + 0x18;
-    sub_080C31E4(stepBase, self + 0x22, *interpreter);
+    startScriptStep(stepBase, self + 0x22, *interpreter);
 
     stepIndex = *(s16 *)(self + 0x22);
     stepByte = *(u8 *)(self + stepIndex * 2 + 0x19);

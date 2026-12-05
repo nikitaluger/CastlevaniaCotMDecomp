@@ -1,10 +1,10 @@
 struct S_02025358 { u8 _[0x0C]; u8 flag; };
 extern struct S_02025358 D_02025358;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 extern s32 gMenuScriptCallback;
 void *createChildObject(void *, s32);
 void sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
 
 /* Branch on a global mode flag: either jump to an alternate script table, or
@@ -23,7 +23,7 @@ void sub_08010B74(void *actor)
         *(u8 *)((u8 *)actor + (*(s16 *)((u8 *)actor + 0x22)) * 2 + 0x19) = mode;
         {
             s32 *scriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)actor + 0x18, (u8 *)actor + 0x22, *scriptTable);
+            startScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *scriptTable);
         }
         {
             u8 *stepFlagPtr = (u8 *)((u32)(*(s16 *)((u8 *)actor + 0x22)) * 2 + (u32)actor);

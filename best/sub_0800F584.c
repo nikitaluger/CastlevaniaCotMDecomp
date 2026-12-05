@@ -11,15 +11,18 @@ struct S25368
   u8 b[0xA];
 };
 extern struct S25368 gGameStatus;
-extern u8 D_080E47E8[];
+extern u8 gRoomCounterAdjustTable[];
 extern u16 D_080CB082[10][10];
 extern u8 D_080CB14A[10][10];
 extern u32 D_0866CFDC[];
 void sub_0800F584(u8 arg0, u8 arg1)
 {
   u8 *new_var;
-  u32 result = 0;
-  if ((gGameStatus.a[arg1 - 1] == 0) || (gGameStatus.b[arg0 - 1] == 0))
+  u32 result;
+  u8 temp;
+  result = 0;
+  do { temp = gGameStatus.a[arg1 - 1]; } while (0);
+  if ((temp == 0) || (gGameStatus.b[arg0 - 1] == 0))
   {
     loadTileGfx(0x816A, 2, 0xFC0);
     drawDecimalNumber(0, 3, 0x511C, (void *) 0x0600EB48);
@@ -28,13 +31,13 @@ void sub_0800F584(u8 arg0, u8 arg1)
     if (sub_08086E78(arg0, arg1) != 0)
   {
     u32 off = result = ((arg1 - 1) * 12) + ((arg0 - 1) * 120);
-    if ((*((u32 *) (D_080E47E8 + off))) != 0)
+    if ((*((u32 *) (gRoomCounterAdjustTable + off))) != 0)
     {
-      result = divideInt(*((u32 *) (D_080E47E8 + off)), 0x444);
+      result = divideInt(*((u32 *) (gRoomCounterAdjustTable + off)), 0x444);
     }
     else
     {
-      new_var = (D_080E47E8 + off) + 6;
+      new_var = (gRoomCounterAdjustTable + off) + 6;
       result = *((u16 *) new_var);
     }
     loadTileGfx(D_080CB082[arg0 - 1][arg1 - 1], 2, 0xFC0);

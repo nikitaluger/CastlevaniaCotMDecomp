@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void setAnimationFrame(u32, void *, u32, u32);
 
 /* Scripted object header: current command slot index (0x22), the callback run
@@ -31,6 +31,6 @@ void sub_0805066C(struct MainObj *entity) {
         scriptTable = (u32 *)0x08671BB0;
         cmdBuf = (u8 *)entity + 0x18;
         slotPtr = (u8 *)entity + 0x22;
-        sub_080C31E4(cmdBuf, slotPtr, *scriptTable);
+        startScriptStep(cmdBuf, slotPtr, *scriptTable);
     }
 }

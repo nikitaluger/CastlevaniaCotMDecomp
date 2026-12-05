@@ -6,11 +6,11 @@ extern void advanceAnimTrack(s32, u8 *);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void updateEnemyScriptMotion(void *);
 extern void setEffectBehavior(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gMenuScriptCallback;
 extern u32 gScriptStepCallbacks;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Enemy script-step handler: run the shared enemy pre-update, advance the
  * animation track, and while its flag bit 0x2 is set use a tick counter to
@@ -84,8 +84,8 @@ void enemyScriptStepCycleAnimation(void *scriptThread)
                 stepIndex = *((s16 *) (((u8 *) scriptThread) + 0x22));
                 stepByte = (u8 *) (((u32) (stepIndex * 2)) + ((u32) scriptThread));
                 stepByte[0x19] = zero;
-                callbackTable = &gMainObjTimerCallbacks;
-                sub_080C31E4(((u8 *) scriptThread) + 0x18, ((u8 *) scriptThread) + 0x22, *callbackTable);
+                callbackTable = &gScriptCmdCallbackTable;
+                startScriptStep(((u8 *) scriptThread) + 0x18, ((u8 *) scriptThread) + 0x22, *callbackTable);
             }
     }
 }

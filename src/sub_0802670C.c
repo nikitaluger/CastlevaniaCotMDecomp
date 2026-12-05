@@ -1,7 +1,7 @@
 struct GameGlobals { u8 _0[0x174C]; u32 playerX; u32 playerY; };
 extern struct GameGlobals gMainWorkspace;
 void updateFollowPath(void *, void *, u32, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Drive a bounded follow controller toward the player; when its turn timer
  * expires (bit 2 of the controller's direction flags), reset its travel
@@ -20,6 +20,6 @@ void sub_0802670C(void *arg0) {
         *(u32*)(path + 0x14) = 0x200;
         *(u8*)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         stepTable = (u32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *stepTable);
+        startScriptStep(self + 0x18, self + 0x22, *stepTable);
     }
 }

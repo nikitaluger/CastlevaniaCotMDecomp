@@ -1,5 +1,5 @@
 extern void forceAnimationFrame(void *, void *, u16, u8);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 
 /* Script step for an entity with a linked body: when self+0x4C is nonzero it
@@ -28,7 +28,7 @@ void sub_080B5EF0(void *arg0) {
         *(u8 *)(self + stepIndex * 2 + 0x19) = zero;
         scriptTable = (s32 *)0x08671BB0;
         stepData = self + 0x18;
-        sub_080C31E4(stepData, self + 0x22, *scriptTable);
+        startScriptStep(stepData, self + 0x22, *scriptTable);
         stepIndex = *(s16 *)(self + 0x22);
         *(u8 *)(self + stepIndex * 2 + 0x19) += 1;
         stepIndex = *(s16 *)(self + 0x22);

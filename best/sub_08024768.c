@@ -4,7 +4,7 @@ extern s32 divInt32(s16, s32);
 extern s32 getSpriteFacingSign(s32);
 extern void *spawnKindA8Effect(s32, s32, s32, s32, s32);
 extern s32 (*gTrigFuncTable[])(s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 inline static u8 *inline_fn(u8 *arg0)
 {
@@ -66,7 +66,7 @@ void sub_08024768(void *arg0)
     else
     {
       *((u8 *) ((self + ((*((s16 *) inline_fn(self + 0x22))) * 2)) + 0x19)) = 0;
-      sub_080C31E4(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0));
+      startScriptStep(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0));
     }
   }
 }

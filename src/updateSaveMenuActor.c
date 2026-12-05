@@ -1,9 +1,9 @@
 extern void scanSaveSlotFlags(void *, void *);
 extern void playSoundAndLoadTiles(u16, u16, s32);
-extern void sub_0800B9A8(s32, s32, void *);
+extern void redrawMenuEntry(s32, s32, void *);
 extern void sub_0800BDBC(void *, void *, u32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u16 gCameraState[];
 extern u16 gMenuSoundTable[];
 
@@ -30,7 +30,7 @@ void updateSaveMenuActor(void *arg0) {
     }
     case 1:
         playSoundAndLoadTiles(0x81D4, 0x9C << 2, 0x600);
-        sub_0800B9A8(*(s8 *)(bytes + 0x50), 0, menuData);
+        redrawMenuEntry(*(s8 *)(bytes + 0x50), 0, menuData);
         break;
     case 3: {
         u32 offset = 0x638;
@@ -38,7 +38,7 @@ void updateSaveMenuActor(void *arg0) {
             playSoundAndLoadTiles(0x81D5, 0x9C << 2, offset - 0x38);
         else
             playSoundAndLoadTiles(0x81DD, 0x9C << 2, offset - 0x38);
-        sub_0800B9A8(*(s8 *)(bytes + 0x50), 0, menuData);
+        redrawMenuEntry(*(s8 *)(bytes + 0x50), 0, menuData);
         break;
     }
     case 2:
@@ -50,21 +50,21 @@ void updateSaveMenuActor(void *arg0) {
             playSoundAndLoadTiles(0x81D6, 0x9C << 2, 0x600);
         else
             playSoundAndLoadTiles(0x81DD, 0x9C << 2, 0x600);
-        sub_0800B9A8(*(s8 *)(bytes + 0x50), 1, menuData);
-        sub_0800B9A8(*(s8 *)(bytes + 0x54), 2, menuData);
+        redrawMenuEntry(*(s8 *)(bytes + 0x50), 1, menuData);
+        redrawMenuEntry(*(s8 *)(bytes + 0x54), 2, menuData);
         break;
     case 6:
         if (*(u8 *)(menuData + 0x638) != 0)
             playSoundAndLoadTiles(0x81DA, 0x9C << 2, 0x600);
         else
             playSoundAndLoadTiles(0x81DD, 0x9C << 2, 0x600);
-        sub_0800B9A8(*(s8 *)(bytes + 0x50), 0, menuData);
+        redrawMenuEntry(*(s8 *)(bytes + 0x50), 0, menuData);
         break;
     }
     *(u8 *)(bytes + *(s16 *)(bytes + 0x22) * 2 + 0x19) = 0;
     callbacks = (s32 *)0x08671BB0;
     timerEntry = bytes + 0x18;
-    sub_080C31E4(timerEntry, bytes + 0x22, *callbacks);
+    startScriptStep(timerEntry, bytes + 0x22, *callbacks);
     (*(u8 *)(bytes + *(s16 *)(bytes + 0x22) * 2 + 0x19))++;
     timerEntry += *(s16 *)(bytes + 0x22) * 2;
     sub_080C31E0(bytes, *(s32 *)((u8 *)*(void **)(bytes + 0x14) + *timerEntry * 4));

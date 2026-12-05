@@ -9,9 +9,9 @@ extern s32 scaleByRandom(s32);
 extern void applyFivePartSpriteAttributes(u8 *, u8 *);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void registerScriptObject(u8 *, s32);
-extern s32 sub_080C31E4(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 struct E5
 {
   u8 _0;
@@ -95,9 +95,11 @@ extern struct TBL6 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 D_080CFE3C[];
 extern u16 D_080CFE44[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
+typedef struct { unsigned char pad[36]; int value; } __repair_field_24;
 void sub_0805C3B4(struct Arg5 *arg0)
 {
+  u32 __rise;
   struct RefHolder5 *refHolder;
   u8 *sprite;
   struct P5 *state;
@@ -105,14 +107,17 @@ void sub_0805C3B4(struct Arg5 *arg0)
   struct E5 *gfx;
   s16 kindVal;
   u32 attrs;
+u32 __repair_phase_attrs;
   u32 zero;
   u8 *table;
   u8 *table2;
   s32 kindIndex;
+
   u8 *scratch;
   u8 **childSlot;
   struct E5 *child;
   char i;
+  u8 *temp;
   attrs = (struct RefHolder5 *) (*((u32 *) (((u8 *) arg0) + 0xAC)));
   refHolder = attrs;
   sprite = (u8 *) allocSpriteObject();
@@ -122,7 +127,7 @@ void sub_0805C3B4(struct Arg5 *arg0)
   }
   goto ok0;
   fail0:
-  _call_via_r1((u8 *) arg0, *((s32 *) (((u8 *) arg0) + 0x24)));
+  _call_via_r1((u8 *) arg0, ((__repair_field_24 *)arg0)->value);
 
   return;
   ok0:
@@ -135,8 +140,9 @@ void sub_0805C3B4(struct Arg5 *arg0)
     goto fail;
   }
   anim = ((u8 *) state) + 0x34;
-  state->updateFn = *((u32 *) (((u8 *) arg0) + 0x24));
-  *((u32 *) (((u8 *) arg0) + 0x24)) = 0x0805C9B9;
+  __rise = ((__repair_field_24 *)arg0)->value;
+  state->updateFn = __rise;
+  ((__repair_field_24 *)arg0)->value = 0x0805C9B9;
   zero = 0;
   kindVal = *((s16 *) (((u8 *) refHolder->ref) + 4));
   if (!(kindVal == 0x172))
@@ -150,7 +156,8 @@ void sub_0805C3B4(struct Arg5 *arg0)
   {
     state->kind = 0x62;
   }
-  table = (u8 *) gSpriteKindTable;
+  temp = (u8 *) gSpriteKindTable;
+  table = temp;
   kindIndex = state->kind;
   state->param = ((struct TBL5 *) (table + (kindIndex * 20)))->f2;
   state->x = refHolder->ref->x << 16;
@@ -170,7 +177,7 @@ void sub_0805C3B4(struct Arg5 *arg0)
   }
   goto fields;
   fail:
-  _call_via_r1((u8 *) arg0, *((s32 *) (((u8 *) arg0) + 0x24)));
+  _call_via_r1((u8 *) arg0, ((__repair_field_24 *)arg0)->value);
 
   return;
   fields:
@@ -187,12 +194,12 @@ void sub_0805C3B4(struct Arg5 *arg0)
   state->spriteDef->f10 = (u32) sprite;
   state->spriteDef->f14 = zero;
   {
-    attrs = ((*((u16 *) sprite)) & 0xC00) | ((((*((s16 *) (((u8 *) state) + 0x22))) << 6) + 0x200) | (((*((u16 *) (((u8 *) state) + 0x22))) + 8) << 12));
-    *((u16 *) sprite) = attrs;
+    __repair_phase_attrs = ((*((u16 *) sprite)) & 0xC00) | ((((*((s16 *) (((u8 *) state) + 0x22))) << 6) + 0x200) | (((*((u16 *) (((u8 *) state) + 0x22))) + 8) << 12));
+    *((u16 *) sprite) = __repair_phase_attrs;
   }
   do
   {
-    *((u16 *) sprite) = attrs | gMainWorkspace.flags;
+    *((u16 *) sprite) = __repair_phase_attrs | gMainWorkspace.flags;
   }
   while (0);
   *((u32 *) (sprite + 0x1C)) = 0x8000000A;
@@ -262,7 +269,7 @@ void sub_0805C3B4(struct Arg5 *arg0)
   {
     s32 *st = (s32 *) 0x08671BB0;
     table2 = ((u8 *) arg0) + 0x18;
-    _call_via_r2(table2, ((u8 *) arg0) + 0x22, *st);
+    startScriptStep(table2, ((u8 *) arg0) + 0x22, *st);
   }
   {
     u32 idx2 = 2 * ((u32) arg0->index);

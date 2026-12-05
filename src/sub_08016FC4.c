@@ -1,7 +1,7 @@
 extern s32 scaleByRandom(s32);
 extern s32 signOf(s32);
 extern s32 getSpriteFacingSign(void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct SpriteAttrs { u8 pad[2]; u16 flags; };
 
@@ -36,6 +36,6 @@ void sub_08016FC4(void *actor)
     *((u16 *) (animState + 0x1C)) = (u16) (scaleByRandom(0x3D) + 0x3C);
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zeroByte;
     scriptTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+    startScriptStep(self + 0x18, self + 0x22, *scriptTable);
   }
 }

@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
 void sub_08097EF4(s32, void *, s32, s32);
 void sub_08097F70(void *, s32);

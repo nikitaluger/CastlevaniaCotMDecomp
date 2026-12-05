@@ -4,12 +4,12 @@ extern s32 sub_08091B68(s32);
 extern void initSpriteGraphics(s32, s32, s32);
 extern void setAnimationFrame(s32, s32, s32, s32);
 extern s32 _call_via_r1(s32, s32);
-extern s32 _call_via_r2(s32, s32, s32);
+extern s32 startScriptStep(s32, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 D_081005F4[];
 extern u8 D_08100600[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 void sub_08091954(u8 *entity)
 {
@@ -99,8 +99,8 @@ tail:
         tmp = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + 0x19 + tmp * 2) = 0;
         {
-            s32 *dispatchTable = &gMainObjTimerCallbacks;
-            _call_via_r2((s32)(entity + 0x18), (s32)(entity + 0x22), *dispatchTable);
+            s32 *dispatchTable = &gScriptCmdCallbackTable;
+            startScriptStep((s32)(entity + 0x18), (s32)(entity + 0x22), *dispatchTable);
         }
         slot = *(s16 *)(entity + 0x22);
         p = (u8 *)((u32)slot * 2 + (u32)entity);

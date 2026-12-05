@@ -1,6 +1,6 @@
 struct S_03000830 { u8 _[4]; u16 f04; u16 f06; };
 s32 sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 #define IDLE_DISPLAY 0x3F52
 #define COUNT_START  0x10
@@ -26,7 +26,7 @@ void sub_0800A358(void *actor)
         *(u8 *)((u8 *)actor + (*(s16 *)((u8 *)actor + 0x22)) * 2 + 0x19) = 0;
         {
             s32 *nextScriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4(actor + 0x18, actor + 0x22, *nextScriptTable);
+            startScriptStep(actor + 0x18, actor + 0x22, *nextScriptTable);
         }
         {
             u8 *scriptBytePtr = (u8 *)((u32)(*(s16 *)((u8 *)actor + 0x22)) * 2 + (u32)actor);

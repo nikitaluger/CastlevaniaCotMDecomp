@@ -2,7 +2,7 @@
  * the actor's flag at +0x5C, advances the script and dispatches the next
  * command's handler from the actor's handler table. */
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080096B4(void *actor)
 {
@@ -22,7 +22,7 @@ void sub_080096B4(void *actor)
 
     scriptTable = (s32 *)0x08671BB0;
     stepSlot = (u8 *)actor + 0x18;
-    sub_080C31E4(stepSlot, (u8 *)actor + 0x22, *scriptTable);
+    startScriptStep(stepSlot, (u8 *)actor + 0x22, *scriptTable);
 
     step = *(s16 *)((u8 *)actor + 0x22);
     *(u8 *)((u8 *)actor + step * 2 + 0x19) += 1;

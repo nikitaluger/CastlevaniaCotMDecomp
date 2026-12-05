@@ -1,6 +1,6 @@
 extern s32 stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0_AAD4 { u8 _0[0x1C]; u32 v1C; u8 _1[0x14D8-0x20]; u16 v14D8; u16 v14DA; };
 extern struct S_02025FF0_AAD4 gMainWorkspace;
 
@@ -23,6 +23,6 @@ void sub_0808AAD4(void *arg0) {
         gMainWorkspace.v14DA = 0x14;
         *((u8 *)((self + ((*((s16 *)(self + 0x22))) * 2)) + 0x19)) = zero;
         handlerTable = &(*((s32 *)0x08671BB0));
-        sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+        startScriptStep(self + 0x18, self + 0x22, *handlerTable);
     }
 }

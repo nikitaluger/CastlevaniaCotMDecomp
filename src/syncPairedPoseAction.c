@@ -5,7 +5,7 @@ extern void forceAnimationFrame(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void advanceAnimTrack(void *, void *);
 extern void copyPoseAttrs(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 inline u8 *inline_fn(u8 *arg0)
 {
   return arg0 - 4;
@@ -69,7 +69,7 @@ inline u8 *inline_fn(u8 *arg0)
       {
         s32 *callbackTable = (s32 *) 0x08671BC0;
         callbackArg = self + 0x18;
-        sub_080C31E4(callbackArg, self + 0x22, *callbackTable);
+        startScriptStep(callbackArg, self + 0x22, *callbackTable);
       }
     }
   }

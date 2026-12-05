@@ -4,7 +4,7 @@ extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 /* Work state hung off the entity's +0x3C pointer. */
 struct Kind29Work {
@@ -39,7 +39,7 @@ extern struct Kind29Workspace gMainWorkspace;
 struct Kind29Scroll { u8 _0[0x1278]; u32 scrollX; u32 scrollY; };
 extern struct Kind29Scroll gCameraState;
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawns a kind-0x29 fixed-frame sprite for an entity: allocates the sprite and its
  * 0x48-byte work state, seeds the kind and fixed-point position from the entity, sets
@@ -83,5 +83,5 @@ void spawnKind29FixedFrameSprite(struct Kind29Entity *entity) {
     entity->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->index + 0x19) = 0;
     callback = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
 }

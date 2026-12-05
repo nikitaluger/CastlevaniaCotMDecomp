@@ -1,8 +1,8 @@
 extern void spawnTimedRandomEffect(u8, void *);
 extern void sub_08005E80(s32);
 extern void sub_080B0908(s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable[];
 
 struct S_02025FF0_1754 {
     u8 _0x000[0x1754];
@@ -33,7 +33,7 @@ void sub_080AC2B8(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptHandlers = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+            startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
         }
     }
 }

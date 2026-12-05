@@ -10,7 +10,7 @@ extern void updateRefSprite(void *);
 extern void sub_080149A4(void *, void *, u16 *, u16, s32);
 extern s32 getSpriteFacingSign(u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
 
 struct RefSpawnLayer { u8 a; u8 kind; u8 subkind; u8 state; u16 gfxA; u16 af[4]; u16 pal; u32 sprite; u16 timer; };
@@ -64,7 +64,7 @@ void sub_0804F704(struct RefSpawnThread *thread) {
     do { do { thread->flags |= 0x1000; } while (0); } while (0);
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     callbackSlot = (s32 *)0x08671BB0;
-    do { do { _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot); } while (0); } while (0);
+    do { do { startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot); } while (0); } while (0);
     {
         u32 timerAddr;
         u8 *timerByte;

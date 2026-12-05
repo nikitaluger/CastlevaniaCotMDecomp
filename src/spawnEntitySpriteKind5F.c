@@ -4,7 +4,7 @@ extern void initSpriteGraphics(void *, void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 findKindIndex(s16);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void computePosePlacementOffset(void *, void *);
 extern s64 scaleByRandom(s32);
 struct MainWorkspaceGfx
@@ -71,7 +71,7 @@ void spawnEntitySpriteKind5F(void *entity)
   }
   callbackTable = (u32 *) MAIN_OBJ_TIMER_CALLBACK_TABLE;
   stepStream = ((char *) entity) + 0x18;
-  sub_080C31E4(stepStream, ((char *) entity) + 0x22, (s32) (*callbackTable));
+  startScriptStep(stepStream, ((char *) entity) + 0x22, (s32) (*callbackTable));
   {
     u8 *p = (u8 *) ((((s16) (*((s16 *) (((char *) entity) + 0x22)))) * 2) + ((u32) entity));
     p[0x19] = p[0x19] + 1;

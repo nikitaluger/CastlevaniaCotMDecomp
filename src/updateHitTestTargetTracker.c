@@ -2,7 +2,7 @@ s32 hitTestEntities(void *);
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 void updateHitTestTargetTracker(void *arg0) {
     void *script;
@@ -40,7 +40,7 @@ cont:
         }
         callbackTable = (u32 *)0x08671BB0;
         statePtr = (u8 *)arg0 + 0x18;
-        sub_080C31E4(statePtr, (u8 *)arg0 + 0x22, *callbackTable);
+        startScriptStep(statePtr, (u8 *)arg0 + 0x22, *callbackTable);
         {
             u8 *stateBytePtr;
             stateBytePtr = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);

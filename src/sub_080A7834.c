@@ -3,7 +3,7 @@ extern void sub_08005E80(s32);
 extern void spawnEffectWithFlags(s32, s32, s32);
 extern void sub_080A8B44(void *, void *);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 inline char *inline_fn(void *arg0) { return (char *) arg0; }
 
 /*
@@ -62,6 +62,6 @@ void sub_080A7834(void *arg0)
     *((u8 *) (inline_fn(stateData) + 0x100)) = newCount;
     *(((u8 *) ((((s16) (*((s16 *) (inline_fn(arg0) + 0x22)))) * 2) + ((u32) arg0))) + 0x19) = stepOffset;
     endCallbacks = (s32 *) 0x08671BB0;
-    sub_080C31E4(inline_fn(arg0) + 0x18, inline_fn(arg0) + 0x22, *endCallbacks);
+    startScriptStep(inline_fn(arg0) + 0x18, inline_fn(arg0) + 0x22, *endCallbacks);
   }
 }

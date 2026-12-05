@@ -14,7 +14,7 @@ extern M2C_UNK _0808D0A4(s32);
 extern M2C_UNK sub_080B300C(void);
 extern M2C_UNK sub_080B307C(void);
 extern M2C_UNK sub_080B31AC(void *);
-extern M2C_UNK sub_080C31E4(void *, void *, s32);
+extern M2C_UNK startScriptStep(void *, void *, s32);
 void sub_080B1734(void *arg0)
 {
   int new_var;
@@ -25,7 +25,7 @@ void sub_080B1734(void *arg0)
   _0808D0A4(0x11);
   *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
   new_var = 0x08671BB0;
-  sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *((s32 *) new_var));
+  startScriptStep(arg0 + 0x18, arg0 + 0x22, *((s32 *) new_var));
 }
 
 extern void sub_080C31E8(void *, void *, s32, s32);

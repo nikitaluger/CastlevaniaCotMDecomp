@@ -1,7 +1,7 @@
 void advanceAnimTrack(void *, void *);
 s32 objectWithinFocusRadius(void *, s32);
 void sub_080A1744(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0_3C {
     u8 pad[0x3C];
@@ -24,7 +24,7 @@ void sub_080A0B60(void *actor) {
             s32 idx = *(s16 *)((u8 *)actor + 0x22);
             *(u8 *)((u8 *)actor + idx * 2 + 0x19) = 0;
             handlerTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)actor + 0x18, (u8 *)actor + 0x22, *handlerTable);
+            startScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *handlerTable);
         }
     }
 }

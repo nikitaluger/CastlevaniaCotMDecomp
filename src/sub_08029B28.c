@@ -1,5 +1,5 @@
 s32 sub_0808DBF8(s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Spawn a level-8 effect at the work object's position while the current
  * script step counter is exactly 1; once that counter passes 5, reset it and
@@ -18,6 +18,6 @@ void sub_08029B28(void *arg0)
     {
         *((u8 *)(((*(s16 *)((u8 *)arg0 + 0x22)) * 2) + (u8 *)arg0) + 0x19) = 0U;
         handlerTable = &(*((s32 *)0x08671BB0));
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *handlerTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *handlerTable);
     }
 }

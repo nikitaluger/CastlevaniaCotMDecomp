@@ -7,13 +7,13 @@ extern void updateActorWorldPosition(void *);                      /* final acto
 extern void setGameStatusBit(s32);                         /* play sound */
 extern s32 updateObjectDisplayState(void *, void *);   /* apply part display state */
 extern void sub_0809C618(s32, void *, void *);         /* register part collision */
-extern void sub_0809C318(void *, void *, void *, void *, s32); /* collision query */
-extern void sub_0809C3F4(void *, void *, void *, void *);      /* collision query */
+extern void applyAngleSpawnOffset(void *, void *, void *, void *, s32); /* collision query */
+extern void syncLinkedEntities(void *, void *, void *, void *);      /* collision query */
 extern void sub_0809C490(void *, void *, void *, void *);      /* collision query */
-extern void sub_08098338(s32, void *);                 /* set sprite flags */
+extern void updatePaletteBlocks(s32, void *);                 /* set sprite flags */
 extern void sub_08013C8C(void *, void *);              /* finish part update */
 extern void sub_080C31E0(void *, void *);              /* indirect call */
-extern void sub_080C31E4(void *, void *, s32);         /* indirect call */
+extern void startScriptStep(void *, void *, s32);         /* indirect call */
 extern u32 gCompositeStateHandlers[];
 
 struct Entity
@@ -62,7 +62,7 @@ void updateCompositeEnemy(u8 *entity)
     timerCallback = (void **) MAIN_OBJ_TIMER_CALLBACK_TABLE;
     stepData = entity;
     stepData += 0x18;
-    sub_080C31E4(stepData, entity + 0x22, (s32) (*timerCallback));
+    startScriptStep(stepData, entity + 0x22, (s32) (*timerCallback));
     stepOffset = self->stateIndex * 2;
     *((u8 *) ((((u32) stepOffset) + ((u32) self)) + 0x19)) = (*((u8 *) ((((u32) stepOffset) + ((u32) self)) + 0x19))) + 1;
     stepOffset = self->stateIndex * 2;
@@ -91,9 +91,9 @@ void updateCompositeEnemy(u8 *entity)
   sub_0809C618(zero, gfxInit, *((void **) (work + 0x28)));
   sub_0809C618(1, gfxInit, *((void **) (work + 0x48)));
   sub_0809C618(2, gfxInit, *((void **) (parts + 4)));
-  sub_0809C318(*((void **) (parts + 8)), sprite, work, gfxInit, *((u16 *) (parts + 0x24)));
-  sub_0809C3F4(work + 0x54, sprite, work, gfxInit);
+  applyAngleSpawnOffset(*((void **) (parts + 8)), sprite, work, gfxInit, *((u16 *) (parts + 0x24)));
+  syncLinkedEntities(work + 0x54, sprite, work, gfxInit);
   sub_0809C490(*((void **) (parts + 0x14)), sprite, work, gfxInit);
-  sub_08098338(3, sprite);
+  updatePaletteBlocks(3, sprite);
   sub_08013C8C(entity, sprite);
 }

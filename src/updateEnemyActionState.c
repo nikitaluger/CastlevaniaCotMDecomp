@@ -1,5 +1,5 @@
 extern u8 gMainWorkspace[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 extern u32 gMenuScriptCallback[];
 
 s32 syncViewPosition(void*, void*);
@@ -8,7 +8,7 @@ void sub_0806AB04(void*, void*, void*, void*);
 void setEntityForm(void*, void*, s32);
 s32 spawnKind2CEntity(void*, s32, s32, s32);
 void playSound(u16);
-void sub_080C31E4(void*, void*, u32);
+void startScriptStep(void*, void*, u32);
 void sub_0806A884(void*, void*);
 u16 sub_0806BCD8(void*, void*, void*, void*);
 void sub_080C31E8(void*, void*, s32, u32);
@@ -71,10 +71,10 @@ label_BC:
         *(u8 *)(ptr + 0x19) = 0;
     }
     {
-        u32 *callback = gMainObjTimerCallbacks;
+        u32 *callback = gScriptCmdCallbackTable;
         u8 *scriptArgs = enemy + 0x18;
         u8 *scriptIndex = enemy + 0x22;
-        sub_080C31E4(scriptArgs, scriptIndex, *callback);
+        startScriptStep(scriptArgs, scriptIndex, *callback);
     }
     goto label_73A;
 

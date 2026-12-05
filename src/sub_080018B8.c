@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct InputRegs {
     u16 pad0;
@@ -26,7 +26,7 @@ void sub_080018B8(void *arg0)
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
   advanceTable = (s32 *) 0x08671BB0;
   stepBase = self + 0x18;
-  sub_080C31E4(stepBase, self + 0x22, *advanceTable);
+  startScriptStep(stepBase, self + 0x22, *advanceTable);
   stepPtr = &(*((s16 *) (self + 0x22)));
   *((u8 *) ((self + ((*stepPtr) * 2)) + 0x19)) += 1;
   stepBase += (*stepPtr) * 2;

@@ -1,7 +1,7 @@
 void sub_08005E80(s32);
 void sub_080C31E8(void *, void *, s32, s32);
 void sub_0809C510(s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0_1848 {
     u8 _0x000[0x1848];

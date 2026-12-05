@@ -1,6 +1,6 @@
 extern s32 scaleByRandom(s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 static inline u16 zeroU16(void) { u16 v = 0; return v; }
 static inline u32 zeroU32(void) { u32 v = 0; return v; }
@@ -33,7 +33,7 @@ void sub_080599C0(void *arg0)
         ((u8 *)(self + ((*(s16 *)(self + 0x22)) * 2)))[0x17] = (u8)zero;
         {
             void **handlerTable = (void **)0x08671BB4;
-            sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+            startScriptStep(self + 0x18, self + 0x22, *handlerTable);
         }
     }
 }

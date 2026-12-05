@@ -1,6 +1,6 @@
 void sub_08011368(s32, void *, s32, s32);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s16 sub_08014938(s32);
 s16 getSpriteFacingSign(s32);
 
@@ -14,7 +14,7 @@ void sub_080554E4(void *arg0) {
     q[3] = 0x3C;
     ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = zero;
     pp = (void **)0x08671BB0;
-    sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
 }
 
 void sub_080553D4(void *arg0) {
@@ -28,7 +28,7 @@ void sub_080553D4(void *arg0) {
         *(u16 *)(p + 4) = 0x200 | *(u16 *)(p + 4);
         ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = zero;
         pp = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
     }
 }
 
@@ -43,7 +43,7 @@ void sub_08055840(void *arg0) {
     q[6] = getSpriteFacingSign(v38);
     ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = zero;
     pp = (void **)0x08671BB0;
-    sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
 }
 
 void sub_08056DB0(void *arg0, void *arg1, void *arg2, s32 arg3) {

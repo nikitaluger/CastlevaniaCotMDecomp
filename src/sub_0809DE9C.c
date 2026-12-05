@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Update an effect sprite's attributes and animation table from its script
  * step flag, then advance the script when the flag reaches 0x40. */
@@ -30,7 +30,7 @@ void sub_0809DE9C(void *arg0)
         *(u8 *)(step + 0x19) = zero;
         {
             s32 *scriptEvent = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptEvent);
+            startScriptStep(self + 0x18, self + 0x22, *scriptEvent);
         }
     }
 }

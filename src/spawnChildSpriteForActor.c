@@ -5,11 +5,11 @@ extern void installUpdateHandler(void *, void *, void *);
 extern void sub_080AA9C8(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 f18C2; };
 extern struct S_02025FF0 gMainWorkspace;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u8 D_08102124[];
 struct S_Obj {
   u8 _0[2]; u16 flags; u8 _1[0x14 - 4]; u32 handlers; u8 _2[0x22 - 0x18];
@@ -57,9 +57,9 @@ init:
   stepWords = (u16 *)actor;
   ((u8 *)(&stepWords[stepIndex]))[0x19] = 0;
   {
-    u32 *timerCallbacks = &gMainObjTimerCallbacks;
+    u32 *timerCallbacks = &gScriptCmdCallbackTable;
     stepData = ((u8 *)actor) + 0x18;
-    sub_080C31E4(stepData, ((u8 *)actor) + 0x22, *timerCallbacks);
+    startScriptStep(stepData, ((u8 *)actor) + 0x22, *timerCallbacks);
   }
   stepIndex = actor->stepIndex;
   stepWords = (u16 *)actor;

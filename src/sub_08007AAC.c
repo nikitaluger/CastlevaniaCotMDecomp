@@ -1,7 +1,7 @@
-void sub_08006404(void *);
+void restoreCrossfadeGraphics(void *);
 void createChildObject(void *, s32);
 void sub_08061B4C(void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 extern u32 gMainWorkspace[];
 
@@ -14,7 +14,7 @@ void sub_08007AAC(void *obj) {
     u8 mode;
     s32 *lit;
 
-    sub_08006404(obj);
+    restoreCrossfadeGraphics(obj);
 
     modeOffset = 0x18C4;
     mode = *(u8 *)((u8 *)gMainWorkspace + modeOffset);
@@ -38,5 +38,5 @@ void sub_08007AAC(void *obj) {
 
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     lit = (s32 *)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *lit);
+    startScriptStep(self + 0x18, self + 0x22, *lit);
 }

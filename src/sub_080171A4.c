@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Work-area timer view: reload value at +0x16, countdown at +0x1A (i.e.
  * work+0x5E and work+0x62). */
@@ -20,7 +20,7 @@ void sub_080171A4(void *arg0) {
         *(u8 *)(p + *(s16 *)(p + 0x22) * 2 + 0x19) = 0;
         {
             s32 *script = (s32 *)0x08671BB0;
-            sub_080C31E4(p + 0x18, p + 0x22, *script);
+            startScriptStep(p + 0x18, p + 0x22, *script);
         }
     }
 }

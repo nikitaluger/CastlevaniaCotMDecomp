@@ -10,13 +10,13 @@ struct S_02025FF0
 };
 extern struct S_02025FF0 gMainWorkspace;
 extern u32 D_08102EEC[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern s32 getAngleFromDelta(s32, s32);
 extern void setFacingDirection(s32, s32);
 extern s32 divideInt(s32, s32);
 extern void playSound(s32);
 extern s32 sub_080C31E0(void *, s32);
-extern s32 sub_080C31E4(void *, void *, s32);
+extern s32 startScriptStep(void *, void *, s32);
 inline static int inline_fn(s32 arg0, int arg1)
 {
   return arg0 + arg1;
@@ -161,7 +161,7 @@ void sub_080BA9EC(u8 *self)
   {
     u32 *cb = (u32 *) 0x08671BB0;
     u8 *q = self + 0x18;
-    sub_080C31E4(q, self + 0x22, *cb);
+    startScriptStep(q, self + 0x22, *cb);
     *((u8 *) (inline_fn(((s16) (*((s16 *) (self + 0x22)))) * 2, (u32) self) + 0x19)) += 1;
     q += ((s16) (*((s16 *) (self + 0x22)))) * 2;
     {

@@ -10,9 +10,9 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void *allocEffectPart(void);
 extern void registerScriptObject(u8 *, s32);
-extern void sub_0801D678(u8 *, u8 *);
+extern void copyEffectAffineParams(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern void sub_0801D5F8(void);
 
 /* Graphics/animation descriptor hung off the spawned effect object. */
@@ -116,9 +116,9 @@ void spawnKind87EffectFromObject(struct MainObj *obj) {
     work->extraA = obj->extraA;
     work->extraB = obj->extraB;
     setAnimationFrame(sprite, anim, FIXED_EFFECT_ANIM_FRAME, 0);
-    sub_0801D678((u8 *)obj, sprite);
+    copyEffectAffineParams((u8 *)obj, sprite);
     obj->flags |= CHILD_SPRITE_READY;
     *(u8 *)((u8 *)obj + 2 * obj->index + 0x19) = zero;
     callbackTable = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
+    startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
 }

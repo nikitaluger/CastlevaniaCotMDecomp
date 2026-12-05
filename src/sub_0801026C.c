@@ -1,5 +1,5 @@
 s32 sub_080C3060(void *, void *, s32);
-s32 sub_080C3100(void *, void *, s32);
+s32 executeCompareFromStack(void *, void *, s32);
 
 extern u32 D_02021E80;
 extern vu32 D_040000D4[];
@@ -26,7 +26,7 @@ void sub_0801026C(void)
 
     for (attempt = 0; attempt <= 9; attempt++) {
         sub_080C3060(buffer, (void *)dest, 0x10);
-        result = sub_080C3100(buffer, (void *)dest, 0x10);
+        result = executeCompareFromStack(buffer, (void *)dest, 0x10);
         if (result == 0) break;
     }
 

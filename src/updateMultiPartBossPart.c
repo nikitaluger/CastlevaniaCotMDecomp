@@ -12,14 +12,14 @@ struct S_02021E90 { u8 _0[0x146C]; u16 f146C; };
 extern struct S_02025FF0 gMainWorkspace;
 extern struct S_02021E90 gCameraState;
 extern u8 gGameStatus[];                     /* level/enemy data block */
-extern u8 gCountdownAdjustmentTable[];                      /* per-state value/clamp table */
+extern u8 gEnemyParamTable[];                      /* per-state value/clamp table */
 extern void *gScriptStepCallbacks;
 
 extern s32 syncViewPosition(void *, void *);     /* select movement/camera mode */
 extern void resetActionResultState(void *, void *, void *, void *); /* reset state block */
 extern void sub_0806BA20(void *, void *, void *);
-extern void sub_080694D8(void *, void *, void *);
-extern void sub_0806926C(void *);
+extern void setFacingTableValue(void *, void *, void *);
+extern void selectEffectTableVariant(void *);
 extern void advanceEffectSpawnPhase(void *, void *, void *, void *);
 extern void D_0806AB04(void *, void *, void *, void *); /* update state position */
 extern void sub_0806A884(void *, void *);    /* clamp/adjust sprite position */
@@ -41,15 +41,15 @@ void updateMultiPartBossPart(struct UpdateObj *obj) {
     resetActionResultState(obj, (void *)sprite, state, state);
     sub_0806BA20((void *)sprite, state, state);
     {
-        u8 *stateTable = gCountdownAdjustmentTable;
+        u8 *stateTable = gEnemyParamTable;
         u32 rowOffset = (2 * state->f44) * 44;
         s32 currentValue = state->f0C + *(u32 *)(stateTable + rowOffset);
         u32 valueLimit;
         state->f0C = currentValue;
-        valueLimit = *(u32 *)((u8 *)gCountdownAdjustmentTable + rowOffset + 4);
+        valueLimit = *(u32 *)((u8 *)gEnemyParamTable + rowOffset + 4);
         if (currentValue > (s32)valueLimit) state->f0C = valueLimit;
     }
-    sub_080694D8((void *)sprite, state, state);
+    setFacingTableValue((void *)sprite, state, state);
     if (gMainWorkspace.f24 != 0) {
         if ((gMainWorkspace.f28 & *(u16 *)(levelData + 0x3BC)) != 0) goto block8;
         goto block9;
@@ -57,7 +57,7 @@ void updateMultiPartBossPart(struct UpdateObj *obj) {
         if ((gCameraState.f146C & *(u16 *)(levelData + 0x3BC)) == 0) goto block9;
     }
 block8:
-    sub_0806926C(stateHeader);
+    selectEffectTableVariant(stateHeader);
     *(u32 *)((u8 *)stateHeader + 0xB8) = 0;
     *(u8 *)((u32)obj->f22 * 2 + (u32)obj + 0x19) = 0;
     { void *callback = &gScriptStepCallbacks; sub_080C31E8((u8 *)obj + 0x18, (u8 *)obj + 0x22, 0x2C, *(void **)callback); }

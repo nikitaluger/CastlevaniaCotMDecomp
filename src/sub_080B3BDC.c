@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 M2C_UNK sub_08005E80(s32);
 M2C_UNK setObjectAnimation(s32, s32, s32, s32);
 M2C_UNK advanceAnimTrack(s32, s32);
-M2C_UNK sub_080C31E4(void *, void *, s32);
+M2C_UNK startScriptStep(void *, void *, s32);
 
 /* A frame-table entry is 4 bytes; its property word lives at offset +2. */
 struct FrameProp { u8 _pad[2]; u16 value; };
@@ -47,6 +47,6 @@ void sub_080B3BDC(void *actor)
     if (ANIM_BUSY_FLAG & *((u8 *)((s8 *)anim + 0))) {
         *((s8 *)(((s8 *)(((*((s16 *)(((s8 *)actor) + 0x22))) * 2) + actor)) + 0x19)) = 0;
         callbackTable = 0x08671BB0;
-        sub_080C31E4(actor + 0x18, actor + ((unsigned int)0x22), *((s32 *)callbackTable));
+        startScriptStep(actor + 0x18, actor + ((unsigned int)0x22), *((s32 *)callbackTable));
     }
 }

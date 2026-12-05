@@ -4,7 +4,7 @@ void markType1D6Objects(void *);
 void markType1D7Objects(void);
 void markType1DAObjects(void);
 void sub_080BE8D0(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Fade-in step: step the attached mover, ramp the fade group's level from 0 to
  * 1.0 (0x10000) by 0x300 per frame and apply it to the group's fade target;
@@ -35,6 +35,6 @@ void sub_080BA088(void *entity)
     markType1D6Objects(entity);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) entity) + 0x22))) * 2) + entity)) + 0x19)) = 0;
     scriptTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *scriptTable);
+    startScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
   }
 }

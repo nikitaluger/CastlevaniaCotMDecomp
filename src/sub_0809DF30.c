@@ -4,7 +4,7 @@ extern struct GameState gMainWorkspace;
 extern void initCrossfadeGfxState(void);
 extern void sub_08097EF4(s32, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Handle the effect's colour state: when the work flags' bit 0 is set, apply
  * the screen-blend palette and switch the object to its next state handler;
@@ -28,6 +28,6 @@ void sub_0809DF30(void *entity) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x17) = (u8)flag;
     {
         s32 *scriptCb = (s32 *)0x08671BB4;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptCb);
+        startScriptStep(self + 0x18, self + 0x22, *scriptCb);
     }
 }

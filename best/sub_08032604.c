@@ -6,7 +6,7 @@ extern void setObjectAnimationFrame(s32, void *, s32, s32);
 extern void sub_0803B7E4(void *, void *);
 extern void sub_0803B7E0(void *, void *);
 extern u8 gMainWorkspace[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable[];
 void sub_08032604(void *arg0)
 {
   u8 *self;
@@ -32,6 +32,7 @@ void sub_08032604(void *arg0)
   u8 opcode;
   u32 *table;
   void *handler;
+  u8 *commandSlot;
   self = arg0;
   sprite = *((u8 **) (self + 0x38));
   work = *((u8 **) (self + 0x3C));
@@ -110,12 +111,13 @@ void sub_08032604(void *arg0)
 
   setObjectAnimationFrame((s32) sprite, animTrack, 0, 1);
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
-  sub_0803B7E4(self + 0x18, self + 0x22);
+  ((void (*)(void *, void *)) gScriptCmdCallbackTable[0])(self + 0x18, self + 0x22);
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
   stepIndex = *((s16 *) (self + 0x22));
   stepOffset = stepIndex * 2;
-  opcode = *((u8 *) ((self + 0x18) + stepOffset));
-  table = *((u32 **) (stepState + 0x14));
+  commandSlot = self + 0x18;
+  opcode = *((u8 *) (commandSlot + stepOffset));
+  table = *((u32 **) (self + 0x14));
   handler = (void *) table[opcode];
   sub_0803B7E0(self, handler);
 }

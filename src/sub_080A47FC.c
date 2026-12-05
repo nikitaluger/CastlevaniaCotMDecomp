@@ -1,7 +1,7 @@
 s32 sub_080C31E0(s32, s32);
 void stepAnimationTrack(void *, void *);
 s32 getAngleTurnDirection(u16, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void sub_080A43AC(void *arg0) {
     void *r5 = *(void **)((u8 *)arg0 + 0x3C);
@@ -43,6 +43,6 @@ void sub_080A47FC(void *arg0)
     *((u16 *) (((s8 *) sprite) + 8)) = (u16) target;
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = zero;
     callback = (s32 *) 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *callback);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *callback);
   }
 }

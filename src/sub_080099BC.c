@@ -3,7 +3,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 M2C_UNK sub_080C31E0(void *, s32);
-M2C_UNK sub_080C31E4(void *, void *, s32);
+M2C_UNK startScriptStep(void *, void *, s32);
 inline s8 *inline_fn(void *arg0)
 {
   return (s8 *) arg0;
@@ -43,6 +43,6 @@ void sub_080099BC(void *entity)
       while (node != NULL);
     }
     *((s8 *) (((s8 *) (((*((s16 *) (inline_fn(entity) + 0x22))) * 2) + entity)) + 0x19)) = 0;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *((s32 *) 0x08671BB0));
+    startScriptStep(entity + 0x18, entity + 0x22, *((s32 *) 0x08671BB0));
   }
 }

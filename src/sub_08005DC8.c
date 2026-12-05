@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02021E90_Check
 {
   u8 pad[0x146C];
@@ -28,6 +28,6 @@ void sub_08005DC8(void *obj)
     *((u8 *) (((u8 *) ((((u32) (*((s16 *) (((u8 *) obj) + 0x22)))) * 2) + ((u32) obj))) + 0x19)) = 0;
     bytes = (u8 *) obj;
     charData = (s32 *) 0x08671BB0;
-    sub_080C31E4(bytes + 0x18, bytes + 0x22, *charData);
+    startScriptStep(bytes + 0x18, bytes + 0x22, *charData);
   }
 }

@@ -1,10 +1,10 @@
 extern s32 sub_08014A04(void *, s32, s32, s32, s32);
 extern s32 sub_08014B1C(s32, s32, s32, s32);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern s32 gTrigFuncTable;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 extern s32 gScriptStepCallbacks;
 static inline s32 add2(s32 a, s32 b) { return a + b; }
 static inline u16 zeroU16(void) { return 0; }
@@ -50,7 +50,7 @@ static inline u16 zeroU16(void) { return 0; }
       *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) = (u8) zz;
     }
     successFunc = (s32 *) 0x08671BB0;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *successFunc);
+    startScriptStep(entity + 0x18, entity + 0x22, *successFunc);
     return;
   }
   {

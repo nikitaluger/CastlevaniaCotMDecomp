@@ -7,10 +7,10 @@ extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern u16 scalePercentSaturate16(u16, s32);
 extern void _call_via_r1(void *, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectParts(void);
 extern u8 gGameStatus[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Animation sequence and script-timer table installed on the spawned child. */
 #define CHILD_EFFECT_ANIM_SEQ  0x084A65BC
@@ -115,9 +115,9 @@ void pad_08075E4C(u8 *actor)
     u8 zero = 0;
     *((u8 *) ((actor + ((*((s16 *) (actor + 0x22))) * 2)) + 0x19)) = zero;
   }
-  callbacks = (u32 *) &gMainObjTimerCallbacks;
+  callbacks = (u32 *) &gScriptCmdCallbackTable;
   scriptPtr = actor + 0x18;
-  _call_via_r2(scriptPtr, actor + 0x22, *callbacks);
+  startScriptStep(scriptPtr, actor + 0x22, *callbacks);
   stepSlot = (u8 *) ((s16) *((s16 *) (actor + 0x22)) * 2 + (u32) actor);
   *((u8 *) (stepSlot + 0x19)) = (u8) (*((u8 *) (stepSlot + 0x19)) + 1);
   stepParam = scriptPtr + (s16) *((s16 *) (actor + 0x22)) * 2;

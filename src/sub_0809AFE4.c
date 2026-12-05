@@ -1,5 +1,5 @@
 void sub_0809C840(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s32 sub_080C31E0(void *, void *);
 struct Zero { u32 w; u8 b; };
 
@@ -28,6 +28,6 @@ void sub_0809AFE4(void *arg0)
     *((s32 *) (self + 4)) = 0xB4 << 1;
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = z.b;
     handlerTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+    startScriptStep(self + 0x18, self + 0x22, *handlerTable);
   }
 }

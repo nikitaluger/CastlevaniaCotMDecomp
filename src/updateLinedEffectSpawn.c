@@ -1,7 +1,7 @@
 s32 randomSignedOffset(s32);
-s32 sub_08012A94(s32, s32, s32);
+s32 findFloorOffset(s32, s32, s32);
 void sub_0805077C(s32, s32, s16);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s32 signedRemainder(s16, s32);
 
 /* Every 12 ticks, place one of ten type-0x142 entities at a tile-spaced X
@@ -74,7 +74,7 @@ void updateLinedEffectSpawn(void *arg0)
       baseX = (*((s32 *) (((u8 *) entity) + 8))) - ((halfStepNeg + 1) * 0x160000);
     }
     spawnX = baseX + xOffset;
-    clearance = sub_08012A94(spawnX, *((s32 *) (((u8 *) entity) + 0xC)), 9);
+    clearance = findFloorOffset(spawnX, *((s32 *) (((u8 *) entity) + 0xC)), 9);
     if (clearance <= 0x3FFFFF)
     {
       sub_0805077C(spawnX, (*((s32 *) (((u8 *) entity) + 0xC))) + clearance, *((s16 *) (((u8 *) entity) + 0x1C)));
@@ -87,6 +87,6 @@ void updateLinedEffectSpawn(void *arg0)
     *((s16 *) body) = 0xB4;
     *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) = 0;
     timerCallbacks = (s32 *)0x08671BB0;
-    _call_via_r2(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *timerCallbacks);
+    startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *timerCallbacks);
   }
 }

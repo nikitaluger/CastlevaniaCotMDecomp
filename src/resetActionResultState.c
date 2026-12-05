@@ -31,7 +31,7 @@ extern s32 divInt32(s32, s32);
 
 /* Reset the shared result flags, recompute the stats block, then derive a
  * result code from the current mode and store a masked copy on the object. */
-void resetActionResultState(s32 unused0, s32 unused1, struct SObj *obj) {
+/* Reset the shared result flags, recompute the stats block, then derive a result code from the current mode and store a masked copy on the object. */ void resetActionResultState(s32 unused0, s32 unused1, struct SObj *obj) {
     u32 *state = gGameStatus.data;
     struct S02025FF0 *flags = &gMainWorkspace;
     u8 *modeFlag, *resultFlag;

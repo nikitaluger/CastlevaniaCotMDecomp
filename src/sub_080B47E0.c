@@ -1,6 +1,6 @@
 s32 setObjectAnimation(s32, s32, s32, s32);
 s32 advanceAnimTrack(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Play animation 0x62 on the actor; at script step 0x8C, set the enemy's +0x14
  * value to 0x10000 (and its vertical speed) and step the script on. */
@@ -21,6 +21,6 @@ void sub_080B47E0(void *arg0)
     *((s32 *) (((u8 *) enemy) + 0x14)) = 0x10000;
     *((s8 *) (((u8 *) (((*((s16 *) (((u8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
     eventPtr = &(*((s32 *) 0x08671BB0));
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *eventPtr);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *eventPtr);
   }
 }

@@ -1,6 +1,6 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 // Sets this entity's velocity and animation frame, then advances and dispatches its step callbacks.
 void sub_08041DC4(u8 *obj)
@@ -19,7 +19,7 @@ void sub_08041DC4(u8 *obj)
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = 0;
     stepFunc = (s32 *)0x08671BB0;
     stepData = obj + 0x18;
-    sub_080C31E4(stepData, obj + 0x22, *stepFunc);
+    startScriptStep(stepData, obj + 0x22, *stepFunc);
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) += 1;
     stepData += *(s16 *)(obj + 0x22) * 2;
     sub_080C31E0(obj, *(void **)(*(u32 *)(obj + 0x14) + *(u8 *)stepData * 4));

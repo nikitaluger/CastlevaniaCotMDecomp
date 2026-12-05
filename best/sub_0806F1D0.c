@@ -3,7 +3,7 @@ extern void sub_080C31E0(void *, void *);
 extern void advanceRoomScroll(void *, s32);
 extern void setSpriteScreenPosition(void *, void *);
 extern void playSound(u16);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct GameWorkspace
 {
   u8 _0[0x1510];
@@ -20,18 +20,18 @@ struct GameWorkspace
 extern struct GameWorkspace gMainWorkspace;
 void sub_0806F1D0(void *self_in)
 {
-  int __repair_constant = 0x100;
   void *self;
   u8 *s;
   u8 *actor;
   u8 *view;
   u16 *modePtr;
-  s32 v;
   s32 v_a;
   s32 v_b;
   int temp;
+    u8 *other;
+    u32 *temp2;
   s = (u8 *) self_in;
-  actor = (*((u8 **) (s + 0x6C))) + 4;
+  actor = (void *)((*((u8 **) (s + 0x6C)))); actor = (void *)((char *)actor + (s32)(4));
   self = self_in;
   do
   {
@@ -73,20 +73,12 @@ void sub_0806F1D0(void *self_in)
   {
     *((s32 *) actor) = gMainWorkspace.f1728;
   }
-  if ((*modePtr) == 2)
-  {
-    v = gMainWorkspace.f1748;
-  }
-  else
-  {
-    v = gMainWorkspace.f172C;
-  }
-  *((s32 *) (actor + 4)) = v + 0xFFEA0000;
+  temp2 = (u32 *) (view + 0x24);
+  *((s32 *) (actor + 4)) = (0xFFEA0000) + (((*modePtr) == 2) ? (s32) (gMainWorkspace.f1748) : (s32) (gMainWorkspace.f172C));
   setSpriteScreenPosition(view, actor);
   *((u8 *) (view + 0x2A)) |= 0x40;
-  *((u32 *) (view + 0x24)) = 0x0847297C;
+  *temp2 = 0x0847297C;
   {
-    u8 *other;
     u16 flags;
     other = *((u8 **) (((u8 *) self) + 0x28));
     flags = *((u16 *) ((*((u8 **) (other + 0x38))) + 2));
@@ -100,9 +92,8 @@ void sub_0806F1D0(void *self_in)
     }
   }
   {
-    u8 *dst;
-    dst = *((u8 **) (actor + 0x3C));
-    dst[1] = gMainWorkspace.f1510 & 5;
+    other = *((u8 **) (actor + 0x3C));
+    other[1] = gMainWorkspace.f1510 & 5;
   }
   if ((*modePtr) == 1)
   {
@@ -133,15 +124,13 @@ void sub_0806F1D0(void *self_in)
     *((s32 *) (actor + 0xC)) = 0xFFFB0000;
     *((s32 *) (actor + 8)) = v_b;
   }
-  *((u16 *) (view + 4)) = __repair_constant;
+  *((u16 *) (view + 4)) = 0x100;
   *((u16 *) (view + 6)) = 0x100;
   *((u16 *) (view + 8)) = 0;
   playSound(0x94);
   {
-    s32 zero;
-    zero = 0;
-    *((u8 *) ((s + ((*((s16 *) (s + 0x22))) * 2)) + 0x19)) = zero;
-    sub_080C31E4(s + 0x18, s + 0x22, *((s32 *) 0x08671BB0));
+    *((u8 *) ((s + ((*((s16 *) (s + 0x22))) * 2)) + 0x19)) = 0;
+    startScriptStep(s + 0x18, s + 0x22, *((s32 *) 0x08671BB0));
   }
 }
 

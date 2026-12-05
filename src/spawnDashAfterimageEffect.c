@@ -6,13 +6,13 @@ extern void *allocEffectPart(void);              /* allocate an effect part */
 extern void cleanupFailedEffectSpawn(void *);    /* bail out / release entity */
 extern u16 scalePercentSaturate16(u16, s32);     /* scale a value by a percentage */
 extern void playSound(u16);                      /* play a sound effect */
-extern void _call_via_r2(void *, void *, s32);   /* indirect call through r2 */
+extern void startScriptStep(void *, void *, s32);   /* indirect call through r2 */
 extern void _call_via_r1(void *, void *);        /* indirect call through r1 */
 extern void releaseEffectGroup(void);            /* effect release handler */
 extern u8 gGameStatus[];    /* game/player data: +0x8C character, +0x2DE stat */
 extern u8 gMainWorkspace[];    /* scene state: +0x1510 colour, +0x1728/0x172C camera, +0x18C2 sprite bits */
 extern u32 gDashAfterimageYOffsets[];   /* per-weapon Y offsets */
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* 0x34-byte effect part object allocated by allocEffectPart. */
 struct DashAfterimagePart {
@@ -116,7 +116,7 @@ void spawnDashAfterimageEffect(u8 *entity)
     *(u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity + 0x19) = 0;
     handlerTable = (s32 *)0x08671BB0;
     stepBase = entity + 0x18;
-    _call_via_r2(stepBase, entity + 0x22, *handlerTable);
+    startScriptStep(stepBase, entity + 0x22, *handlerTable);
     {
         u8 *step = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
         step[0x19]++;

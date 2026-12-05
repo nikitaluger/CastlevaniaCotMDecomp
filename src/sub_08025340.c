@@ -1,6 +1,6 @@
 extern s32 sub_08014114(s32, s32, s32, s32, s32, s32);
 extern void randomizeLaunchOffsets(void *, void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 inline int inline_fn(s16 arg0, int arg1)
 {
   return arg0 * arg1;
@@ -29,7 +29,7 @@ void sub_08025340(void *arg0)
       *((u8 *)((u32)inline_fn(*((s16 *)(self + 0x22)), 2) + (u32)self) + 0x19) = zero;
       {
         s32 *animPtr = (s32 *) 0x08671BB0;
-        _call_via_r2(selfCopy + 0x18, self + 0x22, *animPtr);
+        startScriptStep(selfCopy + 0x18, self + 0x22, *animPtr);
       }
     }
   }

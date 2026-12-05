@@ -8,12 +8,12 @@ extern void *allocEffectPart(void);
 extern void *allocMotionTracker(void);
 extern void setTwoHitboxTiles(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, u32);
-extern void sub_080C31E4(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 extern void destroyObject(void);
 extern u8 gSpriteAnimDataTable[];
 extern u16 gSpriteKindTable[];
 extern u16 D_080CEBA0[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 struct GlobalStateA
 {
   u8 _0[0x18A8];
@@ -79,7 +79,7 @@ void sub_0803109C(u8 *obj)
   u8 *sprite;
   struct W3109C *work;
   u8 *gfxInit;
-  s32 kindIndex;
+  s16 kindIndex;
   u32 zero;
   u16 *kindTable;
   u32 attrs;
@@ -89,14 +89,14 @@ void sub_0803109C(u8 *obj)
   sprite = allocSpriteObject();
   if (sprite == NULL)
   {
-    goto fail;
+    { sub_080C31E0(obj, *((u32 *) (obj + 0x24))); return; }
   }
   *((u8 **) (obj + 0x38)) = sprite;
   allocWorkSlot(obj, 0, 0x54, 0);
   work = *((struct W3109C **) (obj + 0x3C));
   if (work == NULL)
   {
-    goto fail;
+    { sub_080C31E0(obj, *((u32 *) (obj + 0x24))); return; }
   }
   gfxInit = ((u8 *) work) + 0x34;
   work->f24 = *((u32 *) (obj + 0x24));
@@ -122,19 +122,20 @@ void sub_0803109C(u8 *obj)
   work->f8 = ((u32) DEF[0]) << 16;
   work->fC = ((u32) DEF[1]) << 16;
   kindIndex = findKindIndex(work->f1C);
+  (void)&zero;
   zero = 0;
-  temp = (s16) kindIndex;
-  work->f22 = (s16) kindIndex;
+  temp = kindIndex;
+  work->f22 = kindIndex;
   if (temp < 0)
   {
-    goto fail;
+    { sub_080C31E0(obj, *((u32 *) (obj + 0x24))); return; }
   }
   work->f4 = 0x10;
   initSpriteGraphics(sprite, ((u8 *) work) + 0x34, gSpriteAnimDataTable + (work->f1C * 12));
   work->f28 = allocEffectPart();
   if (work->f28 == NULL)
   {
-    goto fail;
+    { sub_080C31E0(obj, *((u32 *) (obj + 0x24))); return; }
   }
   work->f28->f1 = 0;
   work->f28->f2 = 8;
@@ -153,23 +154,18 @@ void sub_0803109C(u8 *obj)
   *((u32 *) (sprite + 0x1C)) = 0x8000000A;
   cameraBase = (u8 *) (&gCameraState);
   {
-    u32 coordOff = 0x1278;
-    *((u32 *) (sprite + 0x14)) = work->f8 - (((*((u32 *) ((cameraBase + coordOff) + ((gMainWorkspace.cameraIndex + 1) << 6)))) + 0x8000) & 0xFFFF0000);
+    *((u32 *) (sprite + 0x14)) = work->f8 - (((*((u32 *) ((cameraBase + ((u32) (0x1278))) + ((gMainWorkspace.cameraIndex + 1) << 6)))) + 0x8000) & 0xFFFF0000);
   }
   {
     u32 coordOff = 0x127C;
     *((u32 *) (sprite + 0x18)) = work->fC - (((*((u32 *) ((cameraBase + coordOff) + ((gMainWorkspace.cameraIndex + 1) << 6)))) + 0xFFFF8000) & 0xFFFF0000);
   }
-  if (FLAGS & 2)
-  {
-    *((u32 *) (((u8 *) gfxInit) + 0x14)) = zero;
-  }
-  else
+  if (!(FLAGS & 2))
   {
     *((u32 *) (((u8 *) gfxInit) + 0x14)) = (u32) allocMotionTracker();
     if ((*((u32 *) (((u8 *) gfxInit) + 0x14))) == 0)
     {
-      goto fail;
+      { sub_080C31E0(obj, *((u32 *) (obj + 0x24))); return; }
     }
     ((struct T3109C *) (*((u32 *) (((u8 *) gfxInit) + 0x14))))->f1 = 1;
     ((struct T3109C *) (*((u32 *) (((u8 *) gfxInit) + 0x14))))->f2 = zero;
@@ -179,6 +175,10 @@ void sub_0803109C(u8 *obj)
     ((struct T3109C *) (*((u32 *) (((u8 *) gfxInit) + 0x14))))->fA = 0x14;
     ((struct T3109C *) (*((u32 *) (((u8 *) gfxInit) + 0x14))))->fC = (u32) obj;
     work->f4 = 0x10;
+  }
+  else
+  {
+    *((u32 *) (((u8 *) gfxInit) + 0x14)) = zero;
   }
   if (FLAGS & 1)
   {
@@ -194,10 +194,10 @@ void sub_0803109C(u8 *obj)
   *((u16 *) sprite) |= 0x1000;
   *((u8 *) ((obj + ((*((s16 *) (obj + 0x22))) * 2)) + 0x19)) = 0;
   {
-    const u32 *cb = &gMainObjTimerCallbacks;
+    const u32 *cb = &gScriptCmdCallbackTable;
     do
     {
-      sub_080C31E4(obj + 0x18, obj + 0x22, *cb);
+      startScriptStep(obj + 0x18, obj + 0x22, *cb);
     }
     while (0);
   }
@@ -208,7 +208,7 @@ void sub_0803109C(u8 *obj)
     sub_080C31E0(obj, (u32) callback);
   }
   return;
-  fail:
+  
   sub_080C31E0(obj, *((u32 *) (obj + 0x24)));
 
 }

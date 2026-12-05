@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void sub_080C31E8(void *, void *, void *, void *);
 void sub_08017C38(void *arg0);
 /* Advance the actor's model animation to frame 0xB; when its restart flag is

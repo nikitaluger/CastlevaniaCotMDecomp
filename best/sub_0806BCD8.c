@@ -21,6 +21,7 @@ extern u16 sub_0806D5C4(u16, u16);
 u16 sub_0806BCD8(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3)
 {
   s32 sentinel_const1 = 1;
+    u16 ret;
   u8 * volatile a0 = arg0;
   s32 sentinel_const0 = 1;
   u8 * volatile gs = gGameStatus;
@@ -42,13 +43,13 @@ u16 sub_0806BCD8(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3)
   s32 hf;
   if ((*gw) == ((float) 3))
   {
-    return 0;
+    ret = 0; goto done;
   }
   if ((*((u32 *) (arg2 + 0x8c))) != 0)
   {
     do
     {
-      return 0;
+      ret = 0; goto done;
     }
     while (0);
   }
@@ -146,6 +147,8 @@ cnt2 = 0;
       }
     }
   }
-  return (u16) (((((((((a + b) + c) + d) + e) + acc) + ((s32) a0)) + ((s32) arg1)) + ((s32) arg3)) + ((s32) gs));
+  ret = (u16) (((((((((a + b) + c) + d) + e) + acc) + ((s32) a0)) + ((s32) arg1)) + ((s32) arg3)) + ((s32) gs)); goto done;
+done:
+    return ret;
 }
 

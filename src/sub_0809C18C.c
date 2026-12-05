@@ -1,7 +1,7 @@
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s8 scaleByRandom(s32);
 void loadEffectPalette(u32, void *);
 extern void sub_0809BEE8(void);
@@ -47,7 +47,7 @@ void sub_0809C18C(void *entity) {
     *(u8 *)((u8 *)entity + (*(s16 *)((u8 *)entity + 0x22)) * 2 + 0x19) = zero;
     {
         s32 *advanceCb = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *advanceCb);
+        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *advanceCb);
     }
 }
 

@@ -1,4 +1,4 @@
-extern s32 sub_08014090(s32);
+extern s32 effectGfxAvailable(s32);
 extern void *spawnBudgetedEffect(void *, s32);
 extern unsigned int scaleByRandom(u32);
 struct D25FF0_443EC
@@ -15,7 +15,7 @@ extern struct D25FF0_443EC gMainWorkspace;
 extern struct D21E90_443EC gCameraState;
 void sub_080443EC(void *arg0)
 {
-  s32 r4 = 0;
+  s32 r4;
   s32 b;
   void *r5;
   u8 *p;
@@ -31,7 +31,8 @@ void sub_080443EC(void *arg0)
   s32 a;
   s32 base;
   s32 upper;
-  if (sub_08014090(0x33) != 0)
+  r4 = 0;
+  if (effectGfxAvailable(0x33) != 0)
   {
     return;
   }
@@ -61,15 +62,16 @@ void sub_080443EC(void *arg0)
     return;
   }
   {
-    u8 *p1 = (u8 *) (&gCameraState);
+    u8 *p1;
+    p1 = (u8 *) (&gCameraState);
     idx = gMainWorkspace.idx;
-    off = (idx + 1) << 6;
+    lo = (idx + 1); off = lo << 6;
     q = p1 + 0x1278;
     tmp = *((u32 *) (off + q));
     lo = ((s32) tmp) + 0x8000;
     hi = ((s32) tmp) + 0xF08000;
     upper = b;
-    a = (base = *((s32 *) (((u8 *) arg0) + 0x5C)));
+    do { do { do { a = (base = *((s32 *) (((u8 *) arg0) + 0x5C))); } while (0); } while (0); } while (0);
     upper = (b = *((s32 *) (((u8 *) arg0) + 0x6C)));
     new_var2 = a;
     if ((lo < new_var2) && (hi > b))
@@ -82,14 +84,14 @@ void sub_080443EC(void *arg0)
     }
     if (lo < new_var2)
     {
-      base = a;
+      do { base = a; } while (0);
       upper = (new_var2 = hi);
     }
     else
       if ((((s32) tmp) + 0xF08000) <= b)
     {
       base = lo;
-      upper = new_var2;
+      do { upper = new_var2; } while (0);
     }
     else
     {

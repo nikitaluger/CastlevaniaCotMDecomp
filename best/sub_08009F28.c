@@ -1,7 +1,7 @@
 void sub_080103BC(u8);
 s32 isSaveSlotValid(u8);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 extern u8 D_02025358[];
 extern u8 D_080CAB64[];
 extern vu32 D_040000D4[];
@@ -67,7 +67,7 @@ void sub_08009F28(void *arg0)
     u8 *base = (u8 *) ((((u32) (*((s16 *) (self + 0x22)))) * 2) + ((u32) self));
     *((u8 *) (base + 0x19)) = 0;
   }
-  sub_080C31E4(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0));
+  startScriptStep(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0));
   {
     u8 *base = (u8 *) ((((u32) (*((s16 *) (self + 0x22)))) * 2) + ((u32) self));
     *((u8 *) (base + 0x19)) = (*((u8 *) (base + 0x19))) + 1;

@@ -64,13 +64,13 @@ void setObjectAnimationFrame(void *, void *, u32, u32);
 void *allocEffectPart(void);
 void sub_08035D6C(void);
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 extern u8 gEffectGfxTable[];
 extern u8 gMultiPartAnimData[];
 extern u8 gSpriteLayerAttrs[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Builds a scripted multi-part object's graphics: allocates its sprite and work
  * state, sets up animation and two render layers from the kind attribute tables,
@@ -171,10 +171,10 @@ success:
   scriptStep = *((s16 *)(((u8 *)entity) + 0x22));
   *((((u8 *)entity) + (((s32)scriptStep) * 2)) + 0x19) = 0;
   {
-    u32 *timerTable = &gMainObjTimerCallbacks;
+    u32 *timerTable = &gScriptCmdCallbackTable;
     u8 *scriptData = ((u8 *)entity) + 0x18;
     u8 *stepPtr = ((u8 *)entity) + 0x22;
-    sub_080C31E4(scriptData, stepPtr, *timerTable);
+    startScriptStep(scriptData, stepPtr, *timerTable);
     {
       s16 step = *((s16 *)stepPtr);
       u8 *command = (u8 *)((((s32)step) * 2) + (u32)entity);

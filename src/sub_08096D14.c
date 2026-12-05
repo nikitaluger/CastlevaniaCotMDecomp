@@ -1,6 +1,6 @@
 s64 sub_08096F00(void *);
 void setObjectAnimationFrame(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* When the player is out of range (sub_08096F00 returns 0), switch the
  * entity's animation/rotation state to 7, mark it as engaged and hand
@@ -22,5 +22,5 @@ void sub_08096D14(void *self) {
     *(u8 *)(*(u8 **)(work + 4) + 1) = 7;
     *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self) + 0x19) = zero;
     handlerTable = (u32 *)0x08671BB0;
-    sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *handlerTable);
+    startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *handlerTable);
 }

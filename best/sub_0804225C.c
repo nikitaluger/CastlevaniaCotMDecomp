@@ -4,33 +4,38 @@ extern s16 sub_08013C2C(s32);
 extern void sub_0801131C(void *, void *, s32);
 extern void *sub_08016190(void);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_080428B8(void);
 extern u16 gSpriteAnimDataTable[];
 extern u16 gEffectGfxTable[];
 extern u16 gSpriteKindTable[];
 extern u16 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 extern u32 D_080CF4FC[];
 extern u32 D_080CF52C[];
 extern u32 D_080CF538[];
-void sub_0804225C(u8 *entity)
+void sub_0804225C(u8 *entity_in)
 {
+  u8 * entity;
+int __repair_constant = 8;
+
   u8 *__base_gSpriteKindTable;
   s32 sum;
   s32 sum_arm;
-  u8 *params = *((u8 **) (entity + 0xAC));
+  u8 *params;
   u8 *coord;
-  u8 *sprite = sub_0800355C();
+  u8 *sprite;
   u8 *work;
   u8 *gfxInit;
   u8 *layer;
   u32 attrs;
-  u32 zero;
-  u32 one;
+  
   u8 *camera;
   u32 idx;
+  do { params = *((u8 **) (entity_in + 0xAC)); } while (0);
+  entity = entity_in;
+  sprite = sub_0800355C();
   if (sprite == NULL)
   {
     goto fail;
@@ -76,11 +81,10 @@ void sub_0804225C(u8 *entity)
   {
     goto fail;
   }
-  zero = 0;
-  layer[1] = zero;
-  layer[2] = 8;
-  one = 1;
-  layer[3] = one;
+  layer[1] = 0U;
+  layer[2] = __repair_constant;
+  sum_arm = 1;
+  layer[3] = sum_arm;
   __base_gSpriteKindTable = gEffectGfxTable;
   *((u16 *) (layer + 4)) = *((u16 *) ((__base_gSpriteKindTable + ((*((s16 *) (work + 0x1C))) * 20)) + 4));
   *((u16 *) (layer + 6)) = gSpriteAnimDataTable[0];
@@ -109,7 +113,7 @@ void sub_0804225C(u8 *entity)
     *((u32 *) D_080CF538) = (u32) D_080CF538;
   }
   *((u16 *) (coord + 0)) = 0;
-  *((u16 *) (coord + 4)) = one;
+  *((u16 *) (coord + 4)) = sum_arm;
   *((u8 **) (coord + 8)) = sub_08016190();
   if ((*((u8 **) (coord + 8))) == NULL)
   {
@@ -117,8 +121,8 @@ void sub_0804225C(u8 *entity)
   }
   layer = *((u8 **) (coord + 8));
   layer[1] = 0;
-  layer[3] = one;
-  layer[2] = 8;
+  layer[3] = sum_arm;
+  layer[2] = __repair_constant;
   *((u16 *) (layer + 4)) = *((u16 *) ((__base_gSpriteKindTable + ((*((s16 *) (work + 0x1C))) * 20)) + 4));
   *((u16 *) (layer + 6)) = gSpriteAnimDataTable[0];
   *((u16 *) (layer + 8)) = gSpriteAnimDataTable[1];
@@ -133,17 +137,19 @@ void sub_0804225C(u8 *entity)
   sub_08016664(entity, 0);
   *((u16 *) (entity + 2)) = (*((u16 *) (entity + 2))) | 0x1000;
   {
-    u8 *p = entity + ((*((s16 *) (entity + 0x22))) * 2);
-    *((u8 *) (p + 0x19)) = zero;
+    *((u8 *) (((u8 *) (entity + ((*((s16 *) (entity + 0x22))) * 2))) + 0x19)) = 0U;
   }
-  sub_080C31E4(entity + 0x18, entity + 0x22, D_080CF538[0]);
+  startScriptStep(entity + 0x18, entity + 0x22, D_080CF538[0]);
   {
-    u8 *p = entity + ((*((s16 *) (entity + 0x22))) * 2);
+    u8 *p;
+    p = entity + ((*((s16 *) (entity + 0x22))) * 2);
     *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) = (*((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19))) + 1;
   }
   {
-    u8 *p = (entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x18;
-    u32 off = *((u8 *) p);
+    u8 *p;
+    u32 off;
+    p = (entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x18;
+    off = *((u8 *) p);
     sub_080C31E0(entity, *((u32 *) (((u8 *) (*((u32 *) (entity + 0x14)))) + (off * 4))));
   }
   return;

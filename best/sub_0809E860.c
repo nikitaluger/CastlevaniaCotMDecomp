@@ -4,7 +4,7 @@ extern void sub_0801131C(void *, void *, void *);
 extern s32 sub_08013C2C(void);
 extern void sub_08014288(void *, void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 w; };
 extern struct S_02025FF0 D_02025FF0;
 extern u8 D_080CD400[];
@@ -63,7 +63,7 @@ void sub_0809E860(void *arg0)
   }
   pp = (void **)0x08671BB0;
   r4b = ((char *) arg0) + 0x18;
-  sub_080C31E4(r4b, ((char *) arg0) + 0x22, (s32) (*pp));
+  startScriptStep(r4b, ((char *) arg0) + 0x22, (s32) (*pp));
   {
     u8 *p = (u8 *) ((((s16) (*((s16 *) (((char *) arg0) + 0x22)))) * 2) + ((u32) arg0));
     p[0x19] = p[0x19] + 1;

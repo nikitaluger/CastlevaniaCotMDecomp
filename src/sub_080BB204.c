@@ -1,10 +1,10 @@
 extern void sub_080BB940(void *a, void *b);
-extern void sub_080BB984(void *a, void *b);
+extern void updateProjectileOffset(void *a, void *b);
 extern void sub_080BBB60(void *a);
 extern void advanceMotion(void *a, s32 b);
 extern void sub_080BE8D0(s32 a, s32 b);
 extern void sub_080BB898(void *a);
-extern void sub_080C31E4(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 
 /* Script-step callback: updates the companion's AI state and integrates its
  * motion, then ramps a control value up to 0x10000 and writes it to a target
@@ -18,7 +18,7 @@ void sub_080BB204(u8 *arg0)
     if (*(u8 *)(targetObj + 0x25) != 2)
         sub_080BB940(scriptState, targetObj);
     else
-        sub_080BB984(scriptState, control);
+        updateProjectileOffset(scriptState, control);
 
     sub_080BBB60(scriptState);
     advanceMotion(scriptState, 0);
@@ -34,7 +34,7 @@ void sub_080BB204(u8 *arg0)
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *lit);
+            startScriptStep(arg0 + 0x18, arg0 + 0x22, *lit);
         }
     }
 }

@@ -21,7 +21,7 @@ struct St {
 extern struct In gCameraState;
 extern struct St gMenuState;
 extern u32 gGameStatus[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *gPoseScriptCallbacks;
 
 void playSound(s32);
@@ -33,7 +33,7 @@ void sub_0800F3C8(u32, u32);
 void sub_0806D930(struct St *);
 void copyBytes(struct St *, u8 *, u32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 
 void sub_0800D860(u8 *a)
 {
@@ -77,13 +77,13 @@ void sub_0800D860(u8 *a)
     }
     do { temp = gCameraState.c1470; } while (0);
     r_2 = 0x100 & temp;
-    if (r_2 != 0) {
+    do { if (r_2 != 0) {
         *p6A = *p6A + 1;
         if ((s8)*p6A > 3) *p6A = 0;
         i = *p6A;
         if (g->cF3[i] == 0) *p6A = *p6A + 1;
         if ((s8)*p6A > 3) *p6A = 0;
-    }
+    } } while (0);
     r = 0x300 & gCameraState.c1470;
     if (r != 0) {
         u32 t_arm;
@@ -180,7 +180,7 @@ D9A4:
             d[0x19] = 0;
         }
         __base_gPoseScriptCallbacks = &gPoseScriptCallbacks;
-        do { sub_080C31E4(a + 0x18, a + 0x22, *(void **)__base_gPoseScriptCallbacks); } while (0);
+        do { startScriptStep(a + 0x18, a + 0x22, *(void **)__base_gPoseScriptCallbacks); } while (0);
         return;
     }
     t = 1;
@@ -188,8 +188,8 @@ D9A4:
     if (t != 0) {
         u8 *d;
         d = a + ((s16)*(u16 *)(a + 0x22) << 1);
-        __base_gMainObjTimerCallbacks = &gMainObjTimerCallbacks;
+        __base_gMainObjTimerCallbacks = &gScriptCmdCallbackTable;
         d[0x19] = 0;
-        sub_080C31E4(a + 0x18, a + 0x22, *(void **)__base_gMainObjTimerCallbacks);
+        startScriptStep(a + 0x18, a + 0x22, *(void **)__base_gMainObjTimerCallbacks);
     }
 }

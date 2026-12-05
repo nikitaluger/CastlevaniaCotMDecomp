@@ -1,6 +1,6 @@
 extern u8 gMainWorkspace[];
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080A38D8(void *arg0)
 {
@@ -17,7 +17,7 @@ void sub_080A38D8(void *arg0)
     {
         s32 *ext = (s32 *)0x08671BB0;
         script = actor + 0x18;
-        sub_080C31E4(script, actor + 0x22, *ext);
+        startScriptStep(script, actor + 0x22, *ext);
     }
     *(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) += 1;
     script += (*(s16 *)(actor + 0x22)) * 2;

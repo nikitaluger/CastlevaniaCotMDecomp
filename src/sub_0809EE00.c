@@ -1,5 +1,5 @@
 void setAnimationFrame(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Script step: unless the entity's parameter byte is 1, set its body animation
  * to frame 7, clear the current step byte and run the next script step. */
@@ -12,6 +12,6 @@ void sub_0809EE00(void *a) {
         setAnimationFrame(scene, anim, 7, 0);
         *((u8 *)a + (*(s16 *)((u8 *)a + 0x22)) * 2 + 0x19) = 0;
         stepTable = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)a + 0x18, (u8 *)a + 0x22, *stepTable);
+        startScriptStep((u8 *)a + 0x18, (u8 *)a + 0x22, *stepTable);
     }
 }

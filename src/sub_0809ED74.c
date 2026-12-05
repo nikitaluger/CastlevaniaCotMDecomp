@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 /* When the task's +0x6C flag is set, set the attached sprite's two halfword
  * parameters to 0x400 and set its 0x40 flag bit, then clear this step's
@@ -25,5 +25,5 @@ void sub_0809ED74(void *arg0)
     *((u8 *)(sprite + 0x2A)) = newFlags;
     *((u8 *)((task + ((*((s16 *)(task + 0x22))) * 2)) + 0x19)) = zero;
     scriptTable = (u32 *)0x08671BB0;
-    sub_080C31E4(task + 0x18, task + 0x22, *scriptTable);
+    startScriptStep(task + 0x18, task + 0x22, *scriptTable);
 }

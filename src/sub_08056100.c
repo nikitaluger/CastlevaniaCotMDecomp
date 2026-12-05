@@ -1,5 +1,5 @@
 extern s32 updateScriptedEffectPath(void *, void *, void *, s32, void *, void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Fixed arc path: base X/velocity X, base Y/velocity Y. */
 struct PathData { s32 baseX, velX, baseY, velY; };
@@ -20,7 +20,7 @@ void sub_08056100(void *self) {
         ((u8 *)self)[index * 2 + 0x19] = 0;
         {
             s32 *callbackTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *callbackTable);
+            startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *callbackTable);
         }
     }
 }

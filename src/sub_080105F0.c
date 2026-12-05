@@ -1,6 +1,6 @@
 extern void createChildObject(void *, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, void *, void *);
 
 /* Clears the byte at self+0x17 for the current script step, then dispatches
@@ -23,7 +23,7 @@ void sub_08010760(void *arg0) {
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) = 0;
     scriptTable = (s32*)0x08671BB0;
     scriptData = self + 0x18;
-    sub_080C31E4(scriptData, self + 0x22, *scriptTable);
+    startScriptStep(scriptData, self + 0x22, *scriptTable);
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) += 1;
     scriptData += (s16)*(u16*)(self + 0x22) * 2;
     sub_080C31E0(self, *(u32*)(*(u32*)(self + 0x14) + *(u8*)scriptData * 4));
@@ -39,7 +39,7 @@ void sub_080105F0(void *arg0) {
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) = 0;
     scriptTable = (s32*)0x08671BB0;
     scriptData = self + 0x18;
-    sub_080C31E4(scriptData, self + 0x22, *scriptTable);
+    startScriptStep(scriptData, self + 0x22, *scriptTable);
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) += 1;
     scriptData += (s16)*(u16*)(self + 0x22) * 2;
     sub_080C31E0(self, *(u32*)(*(u32*)(self + 0x14) + *(u8*)scriptData * 4));
@@ -55,7 +55,7 @@ void sub_08010834(void *arg0) {
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) = 0;
     scriptTable = (s32*)0x08671BB0;
     scriptData = self + 0x18;
-    sub_080C31E4(scriptData, self + 0x22, *scriptTable);
+    startScriptStep(scriptData, self + 0x22, *scriptTable);
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) += 1;
     scriptData += (s16)*(u16*)(self + 0x22) * 2;
     sub_080C31E0(self, *(u32*)(*(u32*)(self + 0x14) + *(u8*)scriptData * 4));

@@ -6,9 +6,9 @@ struct S_02025FF0_AC { u8 _0[0x18A8]; u8 idx; u8 _1[0x13]; u16 f; };
 extern struct S_02025FF0_AC gMainWorkspace;
 struct S_02021E90_AC { u8 _0[0x1278]; struct Rec64 recs[1]; };
 extern struct S_02021E90_AC gCameraState;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s32 spawnType1AFObject(s32, s32);
 extern void initHomingState(void *, void *, void *);
 extern void sub_080ACEBC(void *, void *);
@@ -55,5 +55,5 @@ void setupMainObjectSpawn(void *entity) {
     scriptStep = *(s16 *)(entityBytes + 0x22);
     *(u8 *)(entityBytes + scriptStep * 2 + 0x19) = 0;
     callbackTable = (u32 *)0x08671BB0;
-    sub_080C31E4(entityBytes + 0x18, entityBytes + 0x22, *callbackTable);
+    startScriptStep(entityBytes + 0x18, entityBytes + 0x22, *callbackTable);
 }

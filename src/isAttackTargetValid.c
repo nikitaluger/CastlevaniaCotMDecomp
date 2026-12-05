@@ -6,7 +6,7 @@ extern u8 D_080CF5AC[];
  * relative to this entity (bit 0x10), its flag bit matches, it lies within the
  * Y/X distance window, and the global state byte is one of the two IDs listed
  * in D_080CF5AC; otherwise 0. */
-s32 isAttackTargetValid(void *entity, void *target)
+/* Targeting test: returns 1 when target faces the same way as the player relative to this entity (bit 0x10), its flag bit matches, it lies within the Y/X distance window, and the global state byte is one of the two IDs listed in D_080CF5AC; otherwise 0. */ s32 isAttackTargetValid(void *entity, void *target)
 {
   void *motion;
   s32 facingSign;

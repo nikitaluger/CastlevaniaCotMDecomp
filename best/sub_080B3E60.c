@@ -22,6 +22,7 @@ void sub_080B3E60(u8 *arg0)
   s32 diff;
   s32 x;
   s16 slot;
+  u8 temp;
   setObjectAnimation(sprite, animator);
   advanceAnimTrack(sprite, animator);
   executeMoveCommand(work, 0x4000, 0);
@@ -35,8 +36,9 @@ void sub_080B3E60(u8 *arg0)
   }
   if (stepState[0x1e] == ((float) 0))
   {
+    temp = *((u8 *) (animator + 1));
     frameTable = *((s32 **) (animator + 8));
-    frameSum = (*((s16 *) (animator + 0xe))) + (*((u8 *) (animator + 1)));
+    diff = (*((s16 *) (animator + 0xe))); frameSum = diff + temp;
     {
       s32 tableFrame = *frameTable;
       frame = ((frameSum * 4) + tableFrame) - 4;

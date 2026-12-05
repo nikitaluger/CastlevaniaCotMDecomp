@@ -4,7 +4,7 @@ extern s32 sub_08014990(s32);
 extern s32 sub_080C364C(s16, s32);
 extern void *spawnKindA8Effect(s32, s32, s32, s32, s32);
 extern s32 (*gTrigFuncTable[])(s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 inline static int inline_fn(s32 arg0)
 {
   return (gTrigFuncTable[0](arg0 + 0x4000) << 4) + 0xFFEC0000;
@@ -21,6 +21,7 @@ void sub_080245EC(void *arg0)
   s32 angle;
   s32 x;
   s32 y;
+
   s32 sep_y;
   s16 step;
   self = (u8 *) arg0;
@@ -49,14 +50,13 @@ void sub_080245EC(void *arg0)
     else
     {
       s32 a;
-      a = sub_080C364C(*((s16 *) control), 10);
-      angle = (u16) ((((u16) a) << 12) + 0xE000);
+      angle = (u16) ((((u16) (sub_080C364C(*((s16 *) control), 10))) << 12) + 0xE000);
       a = *((s32 *) (state + 8)); x = ((gTrigFuncTable[0](angle + 0x4000) << 4) + 0x140000) + a;
       y = (gTrigFuncTable[0](angle) * 20) + 0xFFD80000;
     }
     sep_y = (*((s32 *) (state + 0xC))) + y; y = sep_y;
     spawnKindA8Effect(x, y, angle, *((s32 *) ((*((u8 **) (state + 0x50))) + 4)), *((s16 *) (state + 0x1c)));
-    y = (*((u16 *) control)); *((u16 *) control) = y + 1;
+    sep_y = (*((u16 *) control)); *((u16 *) control) = sep_y + 1;
   }
   if ((*((u8 *) anim)) & 2)
   {
@@ -75,7 +75,7 @@ void sub_080245EC(void *arg0)
       s16 step;
       step = *((s16 *) (self + 0x22));
       *((u8 *) ((self + (step * 2)) + 0x19)) = 0;
-      do { sub_080C31E4(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0)); } while (0);
+      do { startScriptStep(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0)); } while (0);
     }
   }
 }

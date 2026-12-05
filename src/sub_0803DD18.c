@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Turn the actor around: flip the horizontal-flip bit (0x10) of its sprite's
  * attribute word, set the step's 60-frame timer, clear the step counter and
@@ -16,5 +16,5 @@ void sub_0803DD18(void *arg0) {
         *(u8 *)((u32)(*(s16 *)(actor + 0x22) << 1) + (u32)actor + 0x19) = zero;
     }
     advanceCb = (s32 *)0x08671BB0;
-    sub_080C31E4(actor + 0x18, actor + 0x22, *advanceCb);
+    startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
 }

@@ -9,7 +9,7 @@ extern void setSpriteFlip(u8 *, u16);
 extern void setPolarOffset(u8 *, u16, s32);
 extern void sub_08025A6C(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 struct E
 {
   u8 _0;
@@ -147,5 +147,5 @@ void sub_08025798(struct Arg0 *arg0)
   arg0->f2 |= 0x1000;
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) = 0;
   fp = (s32 *) 0x08671BB0;
-  _call_via_r2(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *fp);
+  startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *fp);
 }

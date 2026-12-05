@@ -1,5 +1,5 @@
 extern void sub_08097F70(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 /* gMainWorkspace-based save/state block: mode is the game mode word at +0x40. */
 struct S_40 { u8 pad[0x40]; u32 mode; };
 extern struct S_40 gMainWorkspace;
@@ -20,7 +20,7 @@ void sub_080B0DE8(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
         {
             s32 *scriptAdvance = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptAdvance);
+            startScriptStep(self + 0x18, self + 0x22, *scriptAdvance);
         }
     }
 }

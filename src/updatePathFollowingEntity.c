@@ -7,7 +7,7 @@ void setObjectAnimationFrame(void *, void *, s16, s32);
 void stepAnimationTrack(void *, void *);
 void setSpritePoseAttrs(void *, void *);
 void copyBytes(void *, void *, u32);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 extern s32 gPathVelocityTable[];
 
 struct PathSpriteFlags { u8 pad[0x2A]; u8 flags; };
@@ -65,6 +65,6 @@ void updatePathFollowingEntity(void *entity) {
         *step = zero;
         *(u8 *)((u32)(*(s16 *)((u8 *)entity + 0x22)) * 2 + (u32)entity + 0x19) = zero;
         scriptFunc = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptFunc);
+        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptFunc);
     }
 }

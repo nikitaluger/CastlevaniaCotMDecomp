@@ -8,7 +8,7 @@ extern void spawnChildPair(void *, void *, void *, void *, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern void updateActorWorldPosition(void *);
 extern void sub_08005E80(s32);
-extern s32 sub_0801576C(s32, void *, void *, void *, void *, void *);
+extern s32 updateEffectObject(s32, void *, void *, void *, void *, void *);
 extern void stepAnimationTrack(s32, void *);
 extern void advanceMotion(void *, s32);
 extern void sub_08047A30(s32, void *);
@@ -56,7 +56,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
             sub_080C31E8(entity + 0x18, entity + 0x22, 2, *scriptTable);
         }
     }
-    if (sub_0801576C(sprite, motion, *(void **)(motion + 0x28), *(void **)(targetInfo + 0x10), targetState, targetInfo + 0x14) == 0) {
+    if (updateEffectObject(sprite, motion, *(void **)(motion + 0x28), *(void **)(targetInfo + 0x10), targetState, targetInfo + 0x14) == 0) {
         u8 *frameEntry;
         s32 stateOffset;
         u8 *stateTable;

@@ -1,6 +1,6 @@
 extern void setAnimationFrame(s32, s32, s32, s32);
 extern void stepAnimationTrack(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Advance the projectile's animation and, once it reports completion (bit 1 of
  * its status byte), switch it to animation 3, clear the current script byte and
@@ -20,6 +20,6 @@ void sub_08044A1C(void *arg0)
     setAnimationFrame(owner, animator, 3, 1);
     *((s8 *)((s8 *)(((*((s16 *)((s8 *)arg0 + 0x22))) * 2) + arg0)) + 0x19) = 0;
     advanceFunc = (s32 *)0x08671BB0;
-    sub_080C31E4((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *advanceFunc);
+    startScriptStep((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *advanceFunc);
   }
 }

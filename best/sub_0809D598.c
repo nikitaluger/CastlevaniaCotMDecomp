@@ -17,6 +17,7 @@ void sub_0809D598(u8 *self)
     u8 *step_2;
     u8 command;
     void *handler;
+    void *handler_1;
     void **scriptFn;
     u8 *table;
     u32 rnd;
@@ -73,8 +74,8 @@ dispatch:
         slot = *(s16 *)(self + 0x22);
         table = (self + slot * 2) + 0x18;
         command = *table;
-        handler = *(void **)(*(u32 *)(self + 0x14) + command * 4);
-        sub_080C31E0(self, handler);
+        handler_1 = *(void **)(*(u32 *)(self + 0x14) + command * 4);
+        sub_080C31E0(self, handler_1);
         return;
     case 1:
     arg5:

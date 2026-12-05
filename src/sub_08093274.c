@@ -45,7 +45,7 @@ void sub_0808FB30(void *entity)
     }
 }
 
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Command script step: once the state's completion flag at +0x18 (bit 1) is
  * set, clear the sub-object's flag byte at +1 and the script flag byte, then
@@ -56,6 +56,6 @@ void sub_0808FA90(void *entity)
     if (2 & *(u8 *)((s8 *)state + 0x18)) {
         *(u8 *)(*(u32 *)((s8 *)state + 4) + 1) = 0;
         *(u8 *)((s8 *)entity + (s32)(s16)((u16 *)entity)[0x11] * 2 + 0x19) = 0;
-        sub_080C31E4((s8 *)entity + 0x18, (s8 *)entity + 0x22, *(u32 *)0x08671BB0);
+        startScriptStep((s8 *)entity + 0x18, (s8 *)entity + 0x22, *(u32 *)0x08671BB0);
     }
 }

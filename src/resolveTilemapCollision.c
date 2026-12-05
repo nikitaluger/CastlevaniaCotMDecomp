@@ -1,5 +1,5 @@
 extern s32 getMetatileAttribute(void *, s32, s32);
-extern s32 sub_08012A94(s32, s32, s32);
+extern s32 findFloorOffset(s32, s32, s32);
 
 struct TilemapWorkspace {
     u8 _0[0x18A8];
@@ -63,7 +63,7 @@ after:
         }
     }
 
-    clearance = sub_08012A94(newX, y, 2);
+    clearance = findFloorOffset(newX, y, 2);
     step = dx;
     if (dx < 0)
         step = -dx;
@@ -75,7 +75,7 @@ after:
         else
             newX = (newX & TILEMAP_TILE_MASK) + TILEMAP_CENTER_UP;
         out->flags |= TILEMAP_HIT_Y;
-        clearance = sub_08012A94(newX, y, 1);
+        clearance = findFloorOffset(newX, y, 1);
     }
 
     {

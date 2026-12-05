@@ -68,8 +68,8 @@ extern void registerScriptObject(u8 *, s32);
 extern s32 signOf(s32);
 extern void setSpriteFlip(u8 *, u32);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, s32);
-extern u32 *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern u32 *gScriptCmdCallbackTable;
 extern u8 gSpriteAnimDataTable[];
 
 /* Builds a kind-0x5E sprite from the entity's spawn parameters: allocates its
@@ -139,7 +139,7 @@ void spawnKind5ESpriteFromParams(struct Entity *entity) {
         s32 *timerTable;
         timerTable = (s32 *)0x08671BB0;
         scriptData = (u8 *)entity + 0x18;
-        sub_080C31E4(scriptData, (u8 *)entity + 0x22, *timerTable);
+        startScriptStep(scriptData, (u8 *)entity + 0x22, *timerTable);
         *(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19) = *(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19) + 1;
         scriptData = scriptData + 2 * entity->scriptStep;
         sub_080C31E0((u8 *)entity, *(u32 *)(*(u32 *)((u8 *)entity + 0x14) + 4 * *(u8 *)scriptData));

@@ -8,14 +8,14 @@ extern void setSpriteFacingToTarget(void *);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
 extern void registerScriptObject(void *, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void updateScriptedEffectObject(void);
 
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 D_080CF57C[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 struct Part {
     u8 _0; u8 f1; u8 f2; u8 f3;
@@ -105,23 +105,27 @@ body:
     }
     registerScriptObject(scriptObj, 0);
     {
-        u16 flags = *(u16 *)(scriptObj + 2);
+        u16 flags;
+        flags = *(u16 *)(scriptObj + 2);
         flags |= 0x1000;
         *(u16 *)(scriptObj + 2) = flags;
     }
     *(u8 *)((u32)(*(s16 *)(scriptObj + 0x22) * 2) + (u32)scriptObj + 0x19) = (u8)workParam;
     {
-        u32 *scriptCallback = (u32 *)gMainObjTimerCallbacks;
-        u8 *scriptState = scriptObj + 0x18;
-        sub_080C31E4(scriptState, scriptObj + 0x22, *scriptCallback);
+        u32 *scriptCallback;
+        u8 *scriptState;
+        scriptCallback = (u32 *)gScriptCmdCallbackTable;
+        scriptState = scriptObj + 0x18;
+        startScriptStep(scriptState, scriptObj + 0x22, *scriptCallback);
         {
-            u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(scriptObj + 0x22) * 2) + (u32)scriptObj + 0x19);
+            u8 *stepBytePtr;
+            do { do { do { stepBytePtr = (u8 *)((u32)(*(s16 *)(scriptObj + 0x22) * 2) + (u32)scriptObj + 0x19); } while (0); } while (0); } while (0);
             *stepBytePtr = (u8)(*stepBytePtr + 1);
-            stepBytePtr = scriptState;
+            do { stepBytePtr = scriptState; } while (0);
             partAttrs = (void *) *(s16 *)(scriptObj + 0x22); stepBytePtr += (u32) partAttrs * 2;
             {
-                u8 stepByte = *stepBytePtr;
-                void *cleanupFn = ((void **)*(void **)(scriptObj + 0x14))[stepByte];
+                void *cleanupFn;
+                do { do { do { cleanupFn = ((void **)*(void **)(scriptObj + 0x14))[(u8) (*stepBytePtr)]; } while (0); } while (0); } while (0);
                 sub_080C31E0(scriptObj, cleanupFn);
             }
         }

@@ -7,7 +7,7 @@ extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void _call_via_r1(void *, void *);
 extern void registerScriptObject(void *, s32);
-extern void _call_via_r2(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void updateScriptedEffectObject(void);
 extern s32 nextRandomWord(void);
 extern void setSpriteFlipForDirection(void *, void *);
@@ -15,7 +15,7 @@ extern void setSpriteFlipForDirection(void *, void *);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 extern u16 gScriptEffectLayerAttrs[];
 
 struct Part {
@@ -114,9 +114,9 @@ body:
     }
     *(u8 *)((u32)(*(s16 *)(scriptObj + 0x22) * 2) + (u32)scriptObj + 0x19) = 0;
     {
-        u32 *scriptCallback = (u32 *)gMainObjTimerCallbacks;
+        u32 *scriptCallback = (u32 *)gScriptCmdCallbackTable;
         u8 *scriptState = scriptObj + 0x18;
-        _call_via_r2(scriptState, scriptObj + 0x22, *scriptCallback);
+        startScriptStep(scriptState, scriptObj + 0x22, *scriptCallback);
         {
             u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(scriptObj + 0x22) * 2) + (u32)scriptObj + 0x19);
             *stepBytePtr = (u8)(*stepBytePtr + 1);

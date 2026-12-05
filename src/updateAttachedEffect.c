@@ -7,9 +7,9 @@ void updateActorWorldPosition(void *);
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 _call_via_r1(s32, s32);
-void _call_via_r2(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Update an effect attached to an owner: filter it against the camera view,
  * resolve contact and pending sprite graphics, then either run the hit script
@@ -50,9 +50,9 @@ void updateAttachedEffect(void *entity) {
             base = (u8 *)((u32)(*(s16 *)((u8 *)entity + 0x22)) * 2 + (u32)entity);
             *(u8 *)(base + 0x19) = zero;
         }
-        cueTable = &gMainObjTimerCallbacks;
+        cueTable = &gScriptCmdCallbackTable;
         scriptPtr = (u8 *)entity + 0x18;
-        _call_via_r2(scriptPtr, (u8 *)entity + 0x22, *cueTable);
+        startScriptStep(scriptPtr, (u8 *)entity + 0x22, *cueTable);
         {
             u8 *base;
             base = (u8 *)((u32)(*(s16 *)((u8 *)entity + 0x22)) * 2 + (u32)entity);

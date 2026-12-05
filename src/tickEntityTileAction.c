@@ -2,7 +2,7 @@
  * run its timer and contact checks, then dispatch the resulting message id and state. */
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
-extern void sub_0806AA64(void *, void *);
+extern void applyScrollOffsets(void *, void *);
 extern s32 stepDelayTimer(void *, void *);
 extern u16 selectTileActionStep(void *, void *, void *, void *);
 extern void sub_0806C31E8(void *, void *, u16, s32);
@@ -28,7 +28,7 @@ void tickEntityTileAction(u8 *entity)
       diff += 7;
     }
     *((s32 *) (workArg + 4)) = (*((s32 *) (work + 4))) + (diff >> 3);
-    sub_0806AA64(other, workArg);
+    applyScrollOffsets(other, workArg);
     if (stepDelayTimer(state + 0x2C, other) == 0)
     {
       *((s32 *) (work + 4)) = *((s32 *) (state + 0x108));

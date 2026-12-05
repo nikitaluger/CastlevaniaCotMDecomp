@@ -1,7 +1,7 @@
 extern s32 stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_0806D588(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Low part of the main game state; mode at 0x1C. */
 struct S_02025FF0_1C
@@ -30,7 +30,7 @@ void sub_08089C1C(void *arg0)
     gMainWorkspace.mode = 8;
     *((u8 *)((entity + ((*((s16 *)(entity + 0x22))) * 2)) + 0x19)) = (u8)done;
     litp = &(*((s32 *)0x08671BB0));
-    sub_080C31E4(entity + 0x18, entity + 0x22, *litp);
+    startScriptStep(entity + 0x18, entity + 0x22, *litp);
   }
   sub_0806D588(obj, pos);
 }

@@ -5,12 +5,12 @@ extern s32 allocEffectPart(void);
 extern void initSpriteGraphics(s32, s32, s32);
 extern void sub_08090484(void *);
 extern s32 _call_via_r1(s32, s32);
-extern s32 _call_via_r2(s32, s32, s32);
+extern s32 startScriptStep(s32, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 D_081003CC[];
 extern u16 D_081003EC[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 inline static u32 *inline_fn(u8 *arg0)
 {
   return (u32 *) (arg0 + 4);
@@ -117,8 +117,8 @@ void sub_0808FCDC(u8 *entity)
   slot_1 = *((s16 *) (entity + 0x22));
   *((u8 *) ((entity + 0x19) + (slot_1 * 2))) = 0;
   {
-    s32 *callbacks = &gMainObjTimerCallbacks;
-    _call_via_r2((s32) (entity + 0x18), (s32) (entity + 0x22), *callbacks);
+    s32 *callbacks = &gScriptCmdCallbackTable;
+    startScriptStep((s32) (entity + 0x18), (s32) (entity + 0x22), *callbacks);
   }
   slot_2 = *((s16 *) (entity + 0x22));
   *((u8 *) ((entity + 0x19) + (slot_2 * 2))) += 1;

@@ -1,6 +1,6 @@
 void setAnimationFrame(void *, void *, s32, s32);
 void stepAnimationTrack(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Advance the actor's sprite animation; when the script step reads 0x28,
  * fix the actor's size at 0x80x0x80, switch to animation 0x21 and step on. */
@@ -16,7 +16,7 @@ void sub_080A46AC(void *arg0) {
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = (u8)zero;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *lit);
+            startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *lit);
         }
     }
 }

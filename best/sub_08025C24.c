@@ -5,7 +5,7 @@ extern void sub_0801131C(void *, void *, s32);
 extern void sub_08011368(void *, void *, s32, s32);
 extern void *sub_08016190(void);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_08016664(void *, s32);
 extern s32 sub_08014938(s32);
 extern void sub_0801468C(void *);
@@ -16,7 +16,7 @@ extern u16 D_080CE908[];
 extern u16 gSpriteKindTable[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 void sub_08025C24(u8 *entity)
 {
   u32 key;
@@ -151,7 +151,7 @@ void sub_08025C24(u8 *entity)
     p = (void *) ((((*((s16 *) (entity + 0x22))) * 2)) + (s32) entity);
     *((u8 *) (p + 0x19)) = 0;
   }
-  sub_080C31E4(entity + 0x18, entity + 0x22, gMainObjTimerCallbacks[0]);
+  startScriptStep(entity + 0x18, entity + 0x22, gScriptCmdCallbackTable[0]);
   {
     u8 *p;
     do { p = (void *) ((((*((s16 *) (entity + 0x22))) * 2)) + (s32) entity);

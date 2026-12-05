@@ -1,8 +1,8 @@
-extern s32 sub_080AC908(s32, void *, void *, void *);
+extern s32 advanceAimMotionSequence(s32, void *, void *, void *);
 extern void setPolarOffset(void *, s32, s32);
 extern void advanceMotion(void *, s32);
 extern void spawnTimedRandomEffect(u8, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Orbiting projectile update: advances the aim animation, accelerates the orbit
  * speed (capped at 0x30000), turns the angle and speed into velocity, integrates
@@ -13,7 +13,7 @@ void sub_080AB430(void *arg0) {
     u8 *work = *(u8 **)(self + 0x3C);
     u8 *aim;
     s32 *handlerTable;
-    sub_080AC908(sprite, work + 0x34, work, aim = work + 0x48);
+    advanceAimMotionSequence(sprite, work + 0x34, work, aim = work + 0x48);
     *(s32 *)(aim + 0x18) = *(s32 *)(aim + 0x18) + (0x80 << 4);
     if (*(s32 *)(aim + 0x18) > (0xC0 << 0x0A)) {
         *(s32 *)(aim + 0x18) = 0xC0 << 0x0A;
@@ -24,6 +24,6 @@ void sub_080AB430(void *arg0) {
     if (*(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) == 0x3C) {
         *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = 0;
         handlerTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+        startScriptStep(self + 0x18, self + 0x22, *handlerTable);
     }
 }

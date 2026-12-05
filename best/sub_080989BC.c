@@ -10,13 +10,13 @@ extern void sub_0809C618(s32, u8 *, void *);
 extern void sub_080036C0(s32);
 extern void sub_08097F70(void *, s32);
 extern s32 spawnBudgetedEffect(void *, s32);
-extern void sub_0809C318(s32, u8 *, u8 *, u8 *, s32);
-extern void sub_0809C3F4(u8 *, u8 *, u8 *, u8 *);
+extern void applyAngleSpawnOffset(s32, u8 *, u8 *, u8 *, s32);
+extern void syncLinkedEntities(u8 *, u8 *, u8 *, u8 *);
 extern void sub_0809C490(s32, u8 *, u8 *, u8 *);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080992DC(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 struct E
 {
   u8 _0;
@@ -164,10 +164,10 @@ void sub_080989BC(struct Arg0 *arg0)
   sub_080036C0(0xA);
   sub_08097F70(D_083CE604, 3);
   *((s32 *) (r6 + 8)) = spawnBudgetedEffect(arg0, 0x17A);
-  sub_0809C318(*((s32 *) (r6 + 8)), obj, p, r9, *((u16 *) (r6 + 0x24)));
+  applyAngleSpawnOffset(*((s32 *) (r6 + 8)), obj, p, r9, *((u16 *) (r6 + 0x24)));
   *((s32 *) (r6 + 0xC)) = spawnBudgetedEffect(arg0, 0x17B);
   *((s32 *) (r6 + 0x10)) = spawnBudgetedEffect(arg0, 0x17C);
-  sub_0809C3F4(p + 0x54, obj, p, r9);
+  syncLinkedEntities(p + 0x54, obj, p, r9);
   tmp = spawnBudgetedEffect(arg0, 0x175);
   *((s32 *) (r6 + 0x14)) = tmp;
   sub_0809C490(tmp, obj, p, r9);
@@ -176,7 +176,7 @@ void sub_080989BC(struct Arg0 *arg0)
   arg0->f2 |= 0x1000;
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) = *((u8 *) (&sp4[2]));
   base = ((u8 *) arg0) + 0x18;
-  sub_080C31E4(base, ((u8 *) arg0) + 0x22, *((s32 *) 0x08671BB0));
+  startScriptStep(base, ((u8 *) arg0) + 0x22, *((s32 *) 0x08671BB0));
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) += 1;
   sub_080C31E0((u8 *) arg0, *((s32 *) (arg0->f14 + (base[2 * arg0->f22] * 4))));
   end:

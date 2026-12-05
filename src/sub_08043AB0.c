@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31F0(void *);
 
 /* Restarts the object's animation: resets the current animation slot, sets up
@@ -15,7 +15,7 @@ void sub_08043AB0(void *obj) {
     *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = zero;
     frameRoutine = (const u32 *)0x08671BB0;
     slot = self + 0x18;
-    sub_080C31E4(slot, self + 0x22, *frameRoutine);
+    startScriptStep(slot, self + 0x22, *frameRoutine);
     *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     slot += (s32)*(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(u32 *)((u8 *)*(u32 *)(self + 0x14) + *(u8 *)slot * 4));

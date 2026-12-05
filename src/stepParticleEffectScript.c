@@ -5,7 +5,7 @@ s32 setObjectAnimation(u16 *, s32, s32, s32);
 s32 advanceAnimTrack(u16 *, s32);
 s32 spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
 s32 spawnEffectParticle(s32, s32, s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 extern s32 sub_080C0384;
 
 /* Per-frame update for an entity effect: refresh its animation, then react to
@@ -43,6 +43,6 @@ void stepParticleEffectScript(void *arg0)
         callOnMatchingObjects(0, 0x186, 0xF, 0, &sub_080C0384);
         *(s8 *)((u8 *)(*(s16 *)((u8 *)arg0 + 0x22) * 2 + arg0) + 0x19) = 0;
         scriptData = (s32 *)0x08671BB0;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *scriptData);
+        startScriptStep(arg0 + 0x18, arg0 + 0x22, *scriptData);
     }
 }

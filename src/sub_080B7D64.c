@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void setAnimationFrame(s32, void *, s32, s32);
@@ -23,7 +23,7 @@ void sub_080B7F5C(void *arg0) {
         *(u8*)(r5 + 9) = 0;
         *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *lit);
+        startScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }
 
@@ -36,7 +36,7 @@ void sub_080B7D64(void *entity) {
     if (*(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) == 0x10) {
         *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) = 0;
         advanceCb = (s32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *advanceCb);
+        startScriptStep(self + 0x18, self + 0x22, *advanceCb);
     }
 }
 
@@ -51,6 +51,6 @@ void sub_080B8084(void *arg0) {
     if (*(u8*)r4 & 2) {
         *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *lit);
+        startScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

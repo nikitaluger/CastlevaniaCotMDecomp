@@ -1,6 +1,6 @@
 extern s32 scaleByRandom(s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 /* Parameter block written at collision+0x18 when a spawned effect is created. */
 struct SpawnEffect {
@@ -51,6 +51,6 @@ void sub_08053500(void *entity) {
         params->f28 = zero;
         *(u8 *)((u8 *)entity + ((s32)*(s16 *)((u8 *)entity + 0x22) * 2) + 0x19) = 0;
         callback = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
     }
 }

@@ -1,7 +1,7 @@
 extern s32 sub_08005820(s32, s32);
 extern s32 getSpriteFacingSign(s32);
 extern void sub_08011368(s32, void *, u16, u8);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_0803DB08(void *arg0)
 {
@@ -27,6 +27,6 @@ void sub_0803DB08(void *arg0)
         *(s32 *)(r5 + 0x14) = sub_08005820(0x4000, v) + 0xFFFE0000;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *lit);
+        startScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

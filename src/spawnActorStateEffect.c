@@ -3,7 +3,7 @@ extern void *spawnEntity(void *, s32, s32, s32);
 
 /* Spawn a one-shot effect object for actor states 0/1/2, gated by a flag at
  * +0xB8 and a condition at +0x2C; states 0 and 1 also play a sound. */
-void spawnActorStateEffect(void *owner, void *actor)
+/* Spawn a one-shot effect object for actor states 0/1/2, gated by a flag at +0xB8 and a condition at +0x2C; states 0 and 1 also play a sound. */ void spawnActorStateEffect(void *owner, void *actor)
 {
   u8 *statePtr = ((u8 *) actor) + 0x129;
   u8 state = *statePtr;

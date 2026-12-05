@@ -1,8 +1,8 @@
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void refreshMotionTrail(u8 *, u8 *);
 extern void playSound(u16);
-extern void sub_080A8A00(void *, void *);
+extern void spawnSpreadProjectile(void *, void *);
 
 void sub_080A6F3C(void *arg0)
 {
@@ -43,7 +43,7 @@ s32 __repair_phase_scale;
     if (*(s32 *)(work + 0xf4) <= 0xefff && __repair_phase_scale == 0) {
         *(s32 *)(work + 0xf8) = 0xc;
         playSound(0x176);
-        sub_080A8A00(self, work);
+        spawnSpreadProjectile(self, work);
     }
 
     v = *(s32 *)(work + 0xf4) + 0x100;
@@ -56,6 +56,6 @@ s32 __repair_phase_scale;
     if (*(s32 *)(work + 0xf4) > 0xffff) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         fnSlot = (s32 **)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *fnSlot);
+        startScriptStep(self + 0x18, self + 0x22, *fnSlot);
     }
 }

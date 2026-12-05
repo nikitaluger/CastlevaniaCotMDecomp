@@ -3,7 +3,7 @@ extern void setObjectAnimation(s32, s32, s32, s32);
 extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void sub_080A17B0(s32, s32, void *);
-extern s32 sub_080A17DC(s32, void *, s32, void *, s32);
+extern s32 updateFacingFromTrack(s32, void *, s32, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gScriptStepCallbacks[];
 extern u32 gMenuScriptCallback[];
@@ -35,7 +35,7 @@ void stepActorDirectionChange(void *arg0)
     {
         *(s32 *)(self + 0x04) = timer - 1;
     }
-    if (sub_080A17DC(scene, anim, track, facing, 0x4000) != 0)
+    if (updateFacingFromTrack(scene, anim, track, facing, 0x4000) != 0)
     {
         timerNow = *(s32 *)(self + 0x04);
         if (timerNow == 0)

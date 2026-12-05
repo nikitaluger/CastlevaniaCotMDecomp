@@ -1,5 +1,5 @@
 void setObjectAnimation(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Prepare the actor's sprite (work+0x34) with animation 9, set the display
  * flags in work+0x48, clear the current command slot and run the next
@@ -22,5 +22,5 @@ void sub_080AB320(void *arg0) {
     *(u8 *)(base + 0x11) = 1;
     *(u8 *)(obj + (*(s16 *)(obj + 0x22)) * 2 + 0x19) = zero;
     table = (s32 *)0x08671BB0;
-    sub_080C31E4(obj + 0x18, obj + 0x22, *table);
+    startScriptStep(obj + 0x18, obj + 0x22, *table);
 }

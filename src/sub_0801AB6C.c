@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_0801BC84(void *);
+extern void updatePositionHistoryAndFollowers(void *);
 
 /* Dispatch a script step: pick a handler from the table at 0x0866D66C using
  * the current step's argument, run it, then restore the step index and refresh
@@ -23,5 +23,5 @@ void sub_0801AB6C(void *arg0)
     }
 
     *(u16 *)(script + 0x22) = *(u16 *)(script + 0x22) - 1;
-    sub_0801BC84(arg0);
+    updatePositionHistoryAndFollowers(arg0);
 }

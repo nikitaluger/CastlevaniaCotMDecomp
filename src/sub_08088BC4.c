@@ -1,8 +1,8 @@
 extern void stepDelayTimer(s32, s32);
 extern void startEffectTimer(s32, s32, s32);
 extern void sub_0806D588(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable[];
 extern u8 gMainWorkspace[];
 
 struct F02 { u8 pad[2]; u16 f02; };
@@ -33,7 +33,7 @@ void sub_08088BC4(void *arg0) {
             *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
             scriptHandlers = (s32 *)0x08671BB0;
         }
-        sub_080C31E4(obj + 0x18, obj + 0x22, *scriptHandlers);
+        startScriptStep(obj + 0x18, obj + 0x22, *scriptHandlers);
     }
     stepDelayTimer((s32)(base + 0x20), actor);
     sub_0806D588(actor, (s32)sprite);

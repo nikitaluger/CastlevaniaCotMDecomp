@@ -11,6 +11,7 @@ inline static int inline_fn(u8 *arg0)
 
 void sub_080AF954(u8 *arg0)
 {
+    int named_sum;
   char pad;
   u8 *obj = *((u8 **) (arg0 + 0x38));
   struct S2 *objFlags = (struct S2 *) obj;
@@ -48,8 +49,8 @@ void sub_080AF954(u8 *arg0)
     volatile char idx = (3 * (*(arg0 + 0x50))) + (12 * (*(arg0 + 0x4c)));
     u8 *s2 = *((u8 **) (part + 4));
     *(s0 + 1) = (*(u8 *)(idx + (u8 *)D_08100010));
+    *(s1 + 1) = (*(u8 *)((named_sum = idx + 1) + (u8 *)D_08100010));
     *(s2 + 1) = D_08100010[idx + 2];
-    *(s1 + 1) = (*(u8 *)((idx + 1) + (u8 *)D_08100010));
   }
   if (inline_fn(p60))
   {

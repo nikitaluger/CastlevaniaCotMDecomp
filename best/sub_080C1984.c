@@ -8,11 +8,11 @@ typedef struct
   u32 f3;
   u32 f4;
 } Num;
-void *sub_080C1984(u8 *arg0, u8 *arg1, u8 *arg2)
+void *sub_080C1984(u8 *arg0, u8 *arg1, f32 unused_parameter, u8 *arg2)
 {
-  u32 *out = (u32 *) arg2;
   u32 *a = (u32 *) arg0;
   u32 *b = (u32 *) arg1;
+  u32 *out = (u32 *) arg2;
   u32 ta;
   u32 tb;
   s32 f0;

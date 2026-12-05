@@ -3,7 +3,7 @@ extern s32 sub_08014114(void *, s32, s32, s32, s32, s32);
 extern s32 setPolarOffset(void *, s32, s32);
 extern s32 absXFromFocus(s32);
 extern s32 sub_080C31E0(u16, s32);
-extern s32 sub_080C31E4(void *, void *, s32);
+extern s32 startScriptStep(void *, void *, s32);
 
 /* Steering block at motion+0x48 for this bobbing projectile. */
 struct BobbingSteer {
@@ -42,7 +42,7 @@ void sub_0804F220(void *entity)
             stateIndex = *(s16 *)((u8 *)entity + 0x22);
             *((u8 *)entity + (stateIndex * 2) + 0x19) = 0;
             callback = 0x08671BB0;
-            sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *((s32 *)callback));
+            startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *((s32 *)callback));
         }
     }
 }

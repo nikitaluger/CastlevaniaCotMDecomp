@@ -1,6 +1,6 @@
 void setSpriteFlipForDirection(s32, s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Knock-back reaction: copy the launch velocity at self+0x6C into the target's
  * x velocity, set the sprite's animation step left/right from its sign, then
@@ -22,7 +22,7 @@ void sub_08032D30(void *arg0) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     stepTable = (s32 *)0x08671BB0;
     partState = self + 0x18;
-    sub_080C31E4(partState, self + 0x22, *stepTable);
+    startScriptStep(partState, self + 0x22, *stepTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     partState = partState + *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)partState * 4));

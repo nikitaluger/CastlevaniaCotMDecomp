@@ -1,7 +1,7 @@
 void sub_08005E80(s32);
 void setObjectAnimationFrame(void *, void *, s32, s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Starts a short scripted effect: plays sound 0x18A, clears a byte in the work
  * object's resource block, plays animation frame 0x28, then clears the step
@@ -25,7 +25,7 @@ void sub_0803AE4C(void *arg0)
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     scriptHandlers = (s32 *)0x08671BB0;
     stepBase = self + 0x18;
-    sub_080C31E4(stepBase, self + 0x22, *scriptHandlers);
+    startScriptStep(stepBase, self + 0x22, *scriptHandlers);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     stepBase = stepBase + *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)((u32)*stepBase * 4 + *(u32 *)(self + 0x14)));

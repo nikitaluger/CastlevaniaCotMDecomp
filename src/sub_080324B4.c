@@ -8,7 +8,7 @@ extern void sub_08014414(void *);
 extern s32 updateObjectDisplayState(void *, void *);
 extern void sub_08013C8C(void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Update an entity: refresh its main-object flags and camera visibility, handle
    contact with the target (spawning hit effects), then advance its command
@@ -42,7 +42,7 @@ void sub_080324B4(void *arg0) {
             litPtr = (s32 *)0x08671BB0;
             scriptBase = obj;
             scriptBase += 0x18;
-            sub_080C31E4(scriptBase, obj + 0x22, *litPtr);
+            startScriptStep(scriptBase, obj + 0x22, *litPtr);
             scriptOffset = *(s16 *)(obj + 0x22) * 2;
             *(u8 *)((u32)scriptOffset + (u32)obj + 0x19) = *(u8 *)((u32)scriptOffset + (u32)obj + 0x19) + 1;
             scriptOffset = *(s16 *)(obj + 0x22) * 2;

@@ -1,9 +1,9 @@
-void sub_080AC908(s32, void *, void *, void *);
+void advanceAimMotionSequence(s32, void *, void *, void *);
 void setPolarOffset(void *, s32, s32);
 void advanceMotion(void *, s32);
 void spawnTimedRandomEffect(u8, void *);
-void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks;
+void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable;
 
 /* Wind down a moving effect: advance its aim/step sequence, lower its speed by
  * 0x800 a frame down to zero, turn angle+speed into velocity, integrate the
@@ -20,7 +20,7 @@ void sub_080AB4AC(void *arg0) {
 
     animator = work + 0x34;
     aim = work + 0x48;
-    sub_080AC908(sprite, animator, work, aim);
+    advanceAimMotionSequence(sprite, animator, work, aim);
     speed = *(s32 *)(aim + 0x18) + 0xFFFFF800;
     *(s32 *)(aim + 0x18) = speed;
     if (speed < 0) {
@@ -31,7 +31,7 @@ void sub_080AB4AC(void *arg0) {
     spawnTimedRandomEffect(*(u8 *)(work + 0x244), work + 0x68);
     if (*(s32 *)(aim + 0x18) == 0) {
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
-        lit = &gMainObjTimerCallbacks;
-        sub_080C31E4(entity + 0x18, entity + 0x22, *lit);
+        lit = &gScriptCmdCallbackTable;
+        startScriptStep(entity + 0x18, entity + 0x22, *lit);
     }
 }

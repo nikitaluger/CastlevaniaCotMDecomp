@@ -12,8 +12,8 @@ judge accepted them as matches.
 - **Compiler:** agbcc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 4142 matching function(s), 361 best attempt(s)
-- **Completion:** 4,142 / 4,491 functions (92.2%). 306 set aside, excluded from completion.
+- **Progress:** 4219 matching function(s), 413 best attempt(s)
+- **Completion:** 4,219 / 4,631 functions (91.1%). 166 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -47,8 +47,10 @@ functions. Keep git conflict markers out of these files; unresolved conflicts pa
 <!-- decompdecomp:visuals:start -->
 ## Progress map
 
-![Decompilation completion and function map](decompdecomp-progress.svg)
+![Decompilation completion treemap](decompdecomp-progress.svg)
+
+![Decompilation completion and function map](decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
-The image and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
+The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
 <!-- decompdecomp:visuals:end -->

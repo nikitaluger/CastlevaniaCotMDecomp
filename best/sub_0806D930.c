@@ -23,6 +23,8 @@ void sub_0806D930(u8 *arg0)
   s32 r6;
   s32 r3v;
   s32 r2v;
+    u8 *e;
+    s32 x;
   volatile int repair_scratch;
   *((s32 *) (arg0 + 0x04)) = ((*((s32 *) (t + 0x00))) + ((*((s32 *) (t + 0x04))) * ((s32) r4))) + (((s32) base[0x3C5]) * 0xA0000);
   *((s32 *) (arg0 + 0x0C)) = ((*((s32 *) (t + 0x08))) + ((*((s32 *) (t + 0x0C))) * ((s32) r4))) + (((s32) base[0x3C6]) * 0xA0000);
@@ -45,7 +47,7 @@ void sub_0806D930(u8 *arg0)
   repair_scratch = *((u8 *) (arg0 + 0x42));
   if (repair_scratch != 0)
   {
-    u8 *e = D_080E0970 + ((*((u8 *) (arg0 + 0x42))) * 8);
+    e = D_080E0970 + ((*((u8 *) (arg0 + 0x42))) * 8);
     *((s16 *) (arg0 + 0x1A)) = r7 + (*((u16 *) (e + 0)));
     *((s16 *) (arg0 + 0x22)) = inline_fn(r6, e);
     *((s16 *) (arg0 + 0x2A)) = r3v + (*((u16 *) (e + 4)));
@@ -54,7 +56,6 @@ void sub_0806D930(u8 *arg0)
   repair_scratch = (int) (arg0 + 0x43);
   if ((*((u8 *) repair_scratch)) != 0)
   {
-    u8 *e;
     if (((*((u8 *) repair_scratch)) == 0x17) && (arg0[0x44] == 0x17))
     {
       e = D_080E0AB8;
@@ -70,7 +71,6 @@ void sub_0806D930(u8 *arg0)
   }
   if (arg0[0x44] != 0)
   {
-    u8 *e;
     if (arg0[0x44] == 0x18)
     {
       e = D_080E0AC0;
@@ -113,7 +113,7 @@ void sub_0806D930(u8 *arg0)
         break;
       case 0x24:
       {
-        s32 x = sub_08061C78();
+        x = sub_08061C78();
         *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) + sub_080C3824(x * 3, 10);
         break;
       }
@@ -122,7 +122,7 @@ void sub_0806D930(u8 *arg0)
         break;
       case 0x28:
       {
-        s32 x = sub_08061C78();
+        x = sub_08061C78();
         *((s16 *) (arg0 + 0x1C)) = (*((s16 *) (arg0 + 0x1C))) + sub_080C3824(x * 3, 10);
         break;
       }

@@ -4,8 +4,8 @@
  * chosen by the animation state. */
 s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
-void sub_0808C9BC(void *);
-void sub_080C31E4(void *, void *, s32);
+void dispatchActorCallback(void *);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
 
 struct S_02025FF0 {
@@ -28,7 +28,7 @@ void sub_0808C5FC(void *entity)
     view = allocSpriteObject();
     if (view == 0)
     {
-        sub_0808C9BC(entity);
+        dispatchActorCallback(entity);
         return;
     }
 
@@ -48,7 +48,7 @@ void sub_0808C5FC(void *entity)
     {
         const u32 *animScript = (const u32 *)0x08671BB0;
         void *animState = self + 0x18;
-        sub_080C31E4(animState, self + 0x22, *animScript);
+        startScriptStep(animState, self + 0x22, *animScript);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         animState = (u8 *)animState + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(entity, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)animState * 4));

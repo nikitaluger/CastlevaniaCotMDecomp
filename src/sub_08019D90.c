@@ -1,5 +1,5 @@
 void setAnimationFrame(s32, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Advance the actor's model animation by 0x1A frames; if its restart flag is
  * set, reload the 0x1E timer, clear the level's repeat counter and run the
@@ -16,6 +16,6 @@ void sub_08019D90(void *arg0) {
         *timer = 0x1E;
         ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = zero;
         handlerTable = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*handlerTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*handlerTable);
     }
 }

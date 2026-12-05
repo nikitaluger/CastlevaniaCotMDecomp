@@ -1,11 +1,11 @@
 extern void startEffectTimer(void *, s32, const void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 extern u32 gMainWorkspace[];
 extern const void D_084FEC0C;
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /* Tick a mover's attached animation: when the global mode word (+0x1C) is 1,
  * start the sub-script stored at mover+0x20 on its frame data and advance the
@@ -23,8 +23,8 @@ void sub_08088AEC(void *self)
         startEffectTimer(mover + 0x20, 0, &D_084FEC0C);
         gMainWorkspace[7] = 2;
         *(u8 *)(a + (*(s16 *)(a + 0x22) * 2) + 0x19) = 0;
-        scriptTable = gMainObjTimerCallbacks;
-        sub_080C31E4(a + 0x18, a + 0x22, scriptTable[0]);
+        scriptTable = gScriptCmdCallbackTable;
+        startScriptStep(a + 0x18, a + 0x22, scriptTable[0]);
     }
 
     stepDelayTimer(mover + 0x20, sprite);

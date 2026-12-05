@@ -1,6 +1,6 @@
 extern void sub_08007E50(u16);
 extern void sub_08005E80(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0_1848 { u8 _0x000[0x1848]; u32 v; };
 extern struct S_02025FF0_1848 gMainWorkspace;
@@ -25,7 +25,7 @@ void sub_08090398(void *arg0) {
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = zero;
         {
             s32 *scriptCb = (s32 *)0x08671BB0;
-            sub_080C31E4(entity + 0x18, entity + 0x22, *scriptCb);
+            startScriptStep(entity + 0x18, entity + 0x22, *scriptCb);
         }
     }
 }

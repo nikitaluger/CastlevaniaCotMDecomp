@@ -6,7 +6,7 @@ struct S_02025FF0
 };
 extern struct S_02025FF0 gMainWorkspace;
 extern u32 gTrigFuncTable;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 s32 getAngleFromDelta(s32, s32);
 void sub_08005E80(s32);
 void setObjectAnimation(void *, void *, s32, s32);
@@ -14,7 +14,7 @@ void executeMoveCommand(void *, s32, s32);
 void setSpriteFacingToTarget(void *, s32);
 void setEffectBehavior(s32, s32);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Enemy script-step handler: face the shared target and seed the base X
    velocity, apply gravity for low opcodes, activate a spawned effect for
@@ -85,8 +85,8 @@ void enemyScriptStepAimAtPlayer(void *scriptThread)
             sub_08005E80(0x164);
             *((u8 *) ((((u8 *) thread) + ((*((s16 *) (((u8 *) thread) + 0x22))) * 2)) + 0x19)) = 0;
             {
-                u32 *callbackTable = &gMainObjTimerCallbacks;
-                sub_080C31E4(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *callbackTable);
+                u32 *callbackTable = &gScriptCmdCallbackTable;
+                startScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *callbackTable);
             }
         }
     }

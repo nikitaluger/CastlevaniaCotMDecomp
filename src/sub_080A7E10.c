@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s32 D_081020E4[];
 extern s32 D_081020EC[];
 
@@ -24,7 +24,7 @@ void sub_080A7E10(void *actor) {
     }
     handlerTable = (s32 *)0x08671BB0;
     base = self + 0x18;
-    sub_080C31E4(base, self + 0x22, *handlerTable);
+    startScriptStep(base, self + 0x22, *handlerTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     base = base + *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)base * 4));

@@ -6,7 +6,7 @@ struct Ws569BC { u8 pad[0x174C]; s32 scrollX, scrollY; };
 extern struct Ws569BC gMainWorkspace;
 extern u8 D_080CFBF8[];
 extern void advanceMotion(struct Motion569BC *, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void stepAnimationTimer(u32, u32, void *, u8, u8);
 
 void sub_080569BC(u8 *entity) {
@@ -38,7 +38,7 @@ tail:
     if (U8(entity, 0x6c) == 0) {
         do { do { do { U32(state, 0xc) = 0; } while (0); } while (0); } while (0);
         U8(entity + S16(entity, 0x22) * 2, 0x19) = 0;
-        sub_080C31E4(entity + 0x18, entity + 0x22, *(u32 *)0x08671BC0);
+        startScriptStep(entity + 0x18, entity + 0x22, *(u32 *)0x08671BC0);
     }
     do { stepAnimationTimer((u32)sprite, (u32)anim, state, 0xc, 8); } while (0);
 }

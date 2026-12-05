@@ -10,7 +10,7 @@ extern void updateSpawnedRefSprite(void);
 extern void sub_080C31E0(void *, u32);
 extern s32 computeTerrainSegment(u8 *, u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
 extern u16 D_080CFD78[];
 #define gSpriteAffineParams D_080CFD78
@@ -157,7 +157,7 @@ void scriptCmdSpawnTerrainRefSprite(struct ScriptThread *thread)
     thread->flags |= 0x1000;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     callbackSlot = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
+    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
     {
         u32 timerAddr = 2 * (u32)thread->stateIndex;
         Rec_sub_08058E78_timerByte *timerByte;

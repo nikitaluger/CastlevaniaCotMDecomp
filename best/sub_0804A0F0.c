@@ -75,7 +75,7 @@ void setAnimationFrame(void *, void *, u32, u32);
 void sub_08014668(void *, s32);
 void *allocEffectPart(void);
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void sub_0804A0F0(struct TargetEntity *entity)
 {
   struct TargetSprite *sprite;
@@ -209,7 +209,7 @@ void sub_0804A0F0(struct TargetEntity *entity)
   timerTable = (u32 *) 0x08671BB0;
   scriptData = ((u8 *) entity) + 0x18;
   stepPtr = ((u8 *) entity) + 0x22;
-  sub_080C31E4(scriptData, stepPtr, *timerTable);
+  startScriptStep(scriptData, stepPtr, *timerTable);
   step_w1 = *((s16 *) stepPtr);
   step_w1 = step_w1 * 2;
   p19 = (u8 *) (((u8 *) entity) + ((u32) step_w1));

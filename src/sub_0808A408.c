@@ -1,8 +1,8 @@
 extern void stepDelayTimer(s32, s32);
 extern void startEffectTimer(s32, s32, s32);
 extern void sub_0806D588(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable[];
 extern u8 gMainWorkspace[];
 
 /* Tick a mover's attached animation: when the global mode word (+0x1C) is 1,
@@ -21,7 +21,7 @@ void sub_0808A408(void *entity) {
         *(s32 *)(gameState + 0x1C) = 0x10;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+        startScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
     stepDelayTimer((s32)(mover + 0x20), sprite);
     sub_0806D588(sprite, (s32)pos);

@@ -10,7 +10,7 @@ extern s16 scaleByRandom(s32);
 extern void sub_0804EA20(u8 *);
 extern void sub_0804E9F0(void);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct E
 {
   u8 _0;
@@ -88,12 +88,13 @@ extern u16 D_080CFA3C[];
 extern u8 gSpriteAnimDataTable[];
 void sub_0804E584(struct Arg0 *arg0)
 {
+  u32 coord;
   struct Arg0 *new_var2;
-  struct H *e = arg0->fAC;
+  struct H *e;
   u32 *new_var3;
   u8 *obj;
   struct P *r5;
-  s16 new_var;
+  s32 new_var;
   u8 *r10;
   u8 *s;
   s32 r0_3;
@@ -103,6 +104,7 @@ void sub_0804E584(struct Arg0 *arg0)
   u8 *base;
   u8 *r4b;
   u8 *r2b;
+  e = arg0->fAC;
   obj = allocSpriteObject();
   r5 = NULL;
   new_var3 = &zero;
@@ -128,20 +130,24 @@ void sub_0804E584(struct Arg0 *arg0)
   r5->f28->f10 = (u32) obj;
   r5->f28->f14 = zero;
   {
-    s32 v = ((*((u16 *) obj)) & 0xC00) | ((((*((s16 *) (((u8 *) r5) + 0x22))) << 6) + 0x200) | (((*((u16 *) (((u8 *) r5) + 0x22))) + 8) << 12));
+    s32 v;
+    v = ((*((u16 *) obj)) & 0xC00) | ((((*((s16 *) (((u8 *) r5) + 0x22))) << 6) + 0x200) | (((*((u16 *) (((u8 *) r5) + 0x22))) + 8) << 12));
     *((u16 *) obj) = v;
     *((u16 *) obj) = v | gMainWorkspace.f18C2;
   }
   *((u32 *) (obj + 0x1C)) = 0x8000000A;
   base = (u8 *) (&gCameraState);
   {
-    u32 k = 0x1278;
-    u32 coord = *((u32 *) ((base + k) + ((gMainWorkspace.f18A8 + 1) << 6)));
+    u32 k;
+    
+    k = 0x1278;
+    coord = *((u32 *) ((base + k) + ((gMainWorkspace.f18A8 + 1) << 6)));
     tblv = 0x8000;
     *((u32 *) (obj + 0x14)) = r5->f8 - ((coord + tblv) & 0xFFFF0000);
   }
   {
-    u32 k = 0x127C;
+    u32 k;
+    k = 0x127C;
     *((u32 *) (obj + 0x18)) = r5->fC - (((*((u32 *) ((base + (k & 0xFFFF)) + ((gMainWorkspace.f18A8 + 1) << 6)))) + 0xFFFF8000) & 0xFFFF0000);
   }
   if (gSpriteKindTable)
@@ -150,7 +156,7 @@ void sub_0804E584(struct Arg0 *arg0)
     *((s32 *) (((u8 *) r5) + 0x48)) = r5->f8;
     *((s32 *) (r4b + 4)) = r5->fC;
     *((u16 *) (r4b + 0x10)) = zero;
-    *((u16 *) (r4b + 0x12)) = scaleByRandom(0xB4);
+    check_0: *((u16 *) (r4b + 0x12)) = scaleByRandom(0xB4);
     sub_0804EA20((u8 *) arg0);
     new_var = *((s16 *) (r4b + 0x10));
     r2b = ((u8 *) r5) + 0x5C;
@@ -159,30 +165,25 @@ void sub_0804E584(struct Arg0 *arg0)
   else
   {
     r4b = ((u8 *) r5) + 0x48;
-    do
     {
       *((s32 *) (((u8 *) r5) + 0x48)) = r5->f8;
       *((s32 *) (r4b + 4)) = r5->fC;
       *((u16 *) (r4b + 0x10)) = *new_var3;
     }
-    while (0);
-    *((u16 *) (r4b + 0x12)) = scaleByRandom(0xB4);
-    sub_0804EA20((u8 *) arg0);
-    new_var = *((s16 *) (r4b + 0x10));
-    r2b = ((u8 *) r5) + 0x5C;
-    *((u32 *) (((u8 *) r5) + 0x5C)) = zero;
+    goto check_0;
   }
   {
-    u32 v1 = 0;
+    
+    coord = 0;
     if (new_var == 1)
     {
       do
       {
-        v1 = tblv;
+        coord = tblv;
       }
       while (0);
     }
-    *((u32 *) (r2b + 4)) = v1;
+    *((u32 *) (r2b + 4)) = coord;
   }
   *((u32 *) (r2b + 8)) = 0x800;
   *((u32 *) (r2b + 0x0C)) = 0x6000;
@@ -199,7 +200,7 @@ void sub_0804E584(struct Arg0 *arg0)
     s32 *lit;
     p18 = ((u8 *) arg0) + 0x18;
     lit = (s32 *) 0x08671BB0;
-    sub_080C31E4(p18, ((u8 *) arg0) + 0x22, *lit);
+    startScriptStep(p18, ((u8 *) arg0) + 0x22, *lit);
     *((u8 *) ((((u8 *) new_var2) + (2 * arg0->f22)) + 0x19)) = (*((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19))) + 1;
     p18 = p18 + (2 * arg0->f22);
     sub_080C31E0((u8 *) new_var2, *((u32 *) ((*((u32 *) (((u8 *) new_var2) + 0x14))) + (4 * (*((u8 *) p18))))));

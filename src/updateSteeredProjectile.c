@@ -4,10 +4,10 @@ void cullOffscreenEntity(void *, void *);
 void spawnKind2CEntity(void *, s32, s32, s32);
 void setDirectionVector(void *, u32);
 void turnHeadingToward(void *, s32, s32, void *);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 
 /*
  * Per-frame update for a projectile-like actor: run the common condition and
@@ -33,9 +33,9 @@ void updateSteeredProjectile(void *actor)
     {
         *(u8 *)(a + *(s16 *)(a + 0x22) * 2 + 0x19) = 0;
         {
-            void **scriptTable = &gMainObjTimerCallbacks;
+            void **scriptTable = &gScriptCmdCallbackTable;
             u8 *scriptPtr = a + 0x18;
-            sub_080C31E4(scriptPtr, a + 0x22, *scriptTable);
+            startScriptStep(scriptPtr, a + 0x22, *scriptTable);
             {
                 u8 *stateSlot = (u8 *)(*(s16 *)(a + 0x22) * 2);
                 u8 *scriptEntry = scriptPtr;
@@ -59,9 +59,9 @@ void updateSteeredProjectile(void *actor)
         {
             *(u8 *)(a + *(s16 *)(a + 0x22) * 2 + 0x19) = 0;
             {
-                void **scriptTable = &gMainObjTimerCallbacks;
+                void **scriptTable = &gScriptCmdCallbackTable;
                 u8 *scriptPtr = a + 0x18;
-                sub_080C31E4(scriptPtr, a + 0x22, *scriptTable);
+                startScriptStep(scriptPtr, a + 0x22, *scriptTable);
                 {
                     u8 *stateSlot = (u8 *)(*(s16 *)(a + 0x22) * 2);
                     u8 *scriptEntry = scriptPtr;

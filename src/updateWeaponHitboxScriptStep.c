@@ -7,7 +7,7 @@ void updateActorWorldPosition(void *);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Update weapon hitbox script step: sync palette, check bounds/hits,
  * advance the hitbox script state machine via callback tables, and
@@ -48,7 +48,7 @@ void updateWeaponHitboxScriptStep(void *self) {
 
             timerArgTable = (u32 *)0x08671BB0;
             scriptSlots = (u8 *)self + 0x18;
-            sub_080C31E4(scriptSlots, (u8 *)self + 0x22, *timerArgTable);
+            startScriptStep(scriptSlots, (u8 *)self + 0x22, *timerArgTable);
 
             {
                 u8 *slotPtr;

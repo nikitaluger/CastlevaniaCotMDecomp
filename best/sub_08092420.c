@@ -5,14 +5,14 @@ extern u8 *sub_08015914(void);
 extern void initSpriteGraphics(s32, s32, s32);
 extern void setAnimationFrame(s32, s32, s32, s32);
 extern void sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080928FC(void);
 extern void sub_0809291C(void);
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 extern u8 D_08100630[];
 extern u8 D_0810063C[];
-extern u8 gMainObjTimerCallbacks[];
+extern u8 gScriptCmdCallbackTable[];
 
 struct TrackerFields2 {
     u8 f0;
@@ -28,11 +28,11 @@ struct TrackerFields2 {
 void sub_08092420(u8 *a)
 {
     short zero;
-    u8 *src;
-    u8 *sprite;
-    u8 *state;
     u8 *animTrack;
     u8 *obj;
+    u8 *sprite;
+    u8 *src;
+    u8 *state;
     s32 check;
     u32 offset;
     u8 *workspace;
@@ -43,7 +43,7 @@ void sub_08092420(u8 *a)
     u32 yAdj;
     s32 diffY;
     u8 command;
-    u8 *callbacks;
+    
     u8 *entry;
     u8 *entry_b1;
     s32 byteIdx;
@@ -108,7 +108,7 @@ void sub_08092420(u8 *a)
     ((struct TrackerFields2 *)obj)->f1 = 7;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f2 = (u16)zero;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f4 = *(u16 *)(*(u32 *)(src + 4));
-    ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f6 = *(u16 *)(*(u32 *)(src + 4) + 2) + 1;
+    do { ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f6 = *(u16 *)(*(u32 *)(src + 4) + 2) + 1;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->f8 = 0x10;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->fA = 0xC;
     ((struct TrackerFields2 *)(*(u32 *)(state + 0x20)))->fC = (u32)a;
@@ -117,7 +117,7 @@ void sub_08092420(u8 *a)
     *(u16 *)(state + 0x10) = zero;
     *(u32 *)(state + 0x14) = *(u32 *)(state + 8);
     *(u32 *)(state + 0x18) = *(u32 *)(state + 8);
-    do { initSpriteGraphics((s32)sprite, (s32)animTrack, (s32)(D_08100630 + (*(u32 *)state) * 12)); } while (0);
+    do { initSpriteGraphics((s32)sprite, (s32)animTrack, (s32)(D_08100630 + (*(u32 *)state) * 12)); } while (0); } while (0);
     {
         u8 *frameTable = D_0810063C;
         setAnimationFrame((s32)sprite, (s32)animTrack, *(s16 *)(frameTable + (*(u32 *)state) * 4), 0);
@@ -126,8 +126,8 @@ void sub_08092420(u8 *a)
     *(u16 *)(a + 2) |= 0x1000;
     entry = (u8 *)((u32)(*(s16 *)(a + 0x22)) * 2 + (u32)a);
     *(u8 *)(entry + 0x19) = 0;
-    callbacks = (u8 *)gMainObjTimerCallbacks;
-    sub_080C31E4(a + 0x18, a + 0x22, *(s32 *)callbacks);
+    src = (u8 *)gScriptCmdCallbackTable;
+    startScriptStep(a + 0x18, a + 0x22, *(s32 *)src);
     entry_b1 = (u8 *)((u32)(*(s16 *)(a + 0x22)) * 2 + (u32)a);
     *(u8 *)(entry_b1 + 0x19) = *(u8 *)(entry_b1 + 0x19) + 1;
     byteIdx = *(s16 *)(a + 0x22) * 2;

@@ -2,7 +2,7 @@
  * downward drift, spawn two particles below it every sixth frame, and after
  * 120 frames reset the script phase byte and advance the script. */
 extern s32 spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 sub_080C389C(u8, s32);
 
 void sub_0805C920(void *entity)
@@ -26,6 +26,6 @@ void sub_0805C920(void *entity)
   {
     *((u8 *) (((s8 *) stepEntry) + 0x19)) = 0U;
     stepTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *stepTable);
+    startScriptStep(entity + 0x18, entity + 0x22, *stepTable);
   }
 }

@@ -10,13 +10,13 @@ struct SpawnedObj { u16 flags; u16 flags2; u8 _04[0x10]; u32 worldX; u32 worldY;
 struct GameState { u8 _0[0x18a8]; u8 scrollIndex; u8 _a9[0x19]; u16 flags; };
 extern struct GameState gMainWorkspace;
 extern u8 gCameraState[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 void *allocSpriteObject(void);
 void allocWorkSlot(void *, int, int, int);
 void initSpriteGraphics(void *, void *, void *);
 void setAnimationFrame(void *, void *, s32, int);
 void _call_via_r1(void *, void *);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Spawn a sprite effect for a main object: allocate the object and a work slot,
    seed its flags and camera-relative world coordinates from the object's spawn
@@ -63,10 +63,10 @@ bad:
     }
     *(u16 *)((u8 *)obj + 2) |= EFFECT_SPRITE_READY;
     *(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x19) = 0;
-    cmdTable = &gMainObjTimerCallbacks;
+    cmdTable = &gScriptCmdCallbackTable;
     scriptPtr = (u8 *)obj;
     scriptPtr += 0x18;
-    _call_via_r2(scriptPtr, (u8 *)obj + 0x22, (s32)*cmdTable);
+    startScriptStep(scriptPtr, (u8 *)obj + 0x22, (s32)*cmdTable);
     *(u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj + 0x19) += 1;
     stateBytePtr = scriptPtr + (u32)(*(s16 *)((u8 *)obj + 0x22)) * 2;
     _call_via_r1((u8 *)obj, *(void **)(*(u8 **)((u8 *)obj + 0x14) + *(u8 *)stateBytePtr * 4));

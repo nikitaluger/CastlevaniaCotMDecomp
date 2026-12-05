@@ -39,8 +39,8 @@ if (applyHomingContactRecoil(r10, sp0, r8, r7) != 0)
         r6 = new_var2[0] - 1;
       }
       new_var = r8;
-      r4 = sub_08049200(r9, new_var, new_var2[0], 0);
-      rr = sub_08049200(r9, r8, r6, 0);
+      r4 = spawnObjectAtAngle(r9, new_var, new_var2[0], 0);
+      rr = spawnObjectAtAngle(r9, r8, r6, 0);
       if ((r4 != 0) || (rr != 0))
       {
         *((u8 *) r7) = (*((u8 *) r7)) + 1;
@@ -57,7 +57,7 @@ if (applyHomingContactRecoil(r10, sp0, r8, r7) != 0)
       {
         new_var2[0] = 8 - (*((s8 *) r7));
       }
-      rr = sub_08049200(r9, r8, new_var2[0], 0);
+      rr = spawnObjectAtAngle(r9, r8, new_var2[0], 0);
       if (rr != 0)
       {
         *((u8 *) r7) = (*((u8 *) r7)) + 1;
@@ -75,6 +75,6 @@ if (applyHomingContactRecoil(r10, sp0, r8, r7) != 0)
     sub_08049160(r10, sp0, r7, 0);
     i = *((s16 *) (((u8 *) r9) + 0x22));
     ((u8 *) r9)[(i * 2) + 0x19] = 0;
-    { s32 *tp = (s32 *)0x08671BB0; sub_080C31E4(((u8 *) r9) + 0x18, ((u8 *) r9) + 0x22, *tp); }
+    { s32 *tp = (s32 *)0x08671BB0; startScriptStep(((u8 *) r9) + 0x18, ((u8 *) r9) + 0x22, *tp); }
   }
 }

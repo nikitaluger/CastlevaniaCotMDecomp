@@ -2,7 +2,7 @@ extern s32 scaleByRandom(s32);
 extern void sub_080A1744(void *);
 extern void sub_080A1780(void *, void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Initialize an effect's random offset and animation frame, then advance the
  * script step and dispatch its handler. */
@@ -31,7 +31,7 @@ void sub_080A0C0C(void *arg0)
   *((u8 *) ((*(s16 *)(self + 0x22)) * 2 + self + 0x19)) = (u8)zero;
   scriptEvent = (s32 *) 0x08671BB0;
   stepData = self + 0x18;
-  sub_080C31E4(stepData, self + 0x22, *scriptEvent);
+  startScriptStep(stepData, self + 0x22, *scriptEvent);
   state = (u8 *)(*(s16 *)(self + 0x22));
   (*(u8 *)((s32)state * 2 + self + 0x19))++;
   stepData += (*((s16 *) (self + 0x22))) * 2;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK sub_08005E80(s32);
 M2C_UNK setAnimationFrame(s32, s32, s32, s32);
 M2C_UNK sub_08011460(s32, s32, s32);
-M2C_UNK sub_080C31E4(void *, void *, s32);
+M2C_UNK startScriptStep(void *, void *, s32);
 
 /* Set up the sprite's animation from the work state; when the animator's
  * phase byte has bit 1 set, play sound 0x183 and advance the script. */
@@ -33,6 +33,6 @@ void sub_080B7FA4(void *arg0)
     sub_08005E80(0x183);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
     callback = (s32 *) 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *callback);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *callback);
   }
 }

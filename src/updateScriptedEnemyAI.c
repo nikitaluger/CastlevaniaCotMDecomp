@@ -8,7 +8,7 @@ void syncSpriteToWorldPosition(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
 void clearMotionSpriteOverride(void *, void *);
 s32 _call_via_r1(s32, s32);
-void _call_via_r2(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Extension hanging off the enemy's work state at +0x48 (tracker at +0x4C). */
 struct AIComponentExt { u8 unk0[4]; void *target; };
@@ -53,7 +53,7 @@ void updateScriptedEnemyAI(u8 *self) {
         }
         callbackSlot = (u32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
         script = self + 0x18;
-        _call_via_r2(script, self + 0x22, *callbackSlot);
+        startScriptStep(script, self + 0x22, *callbackSlot);
         {
             u8 *stepBase;
             stepBase = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);

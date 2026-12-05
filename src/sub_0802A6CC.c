@@ -1,5 +1,5 @@
 s32 setAnimationFrame(s32, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
 s32 divInt32(s32, s32);
 s32 sub_080C31E0(s32, s32);
@@ -17,6 +17,6 @@ void sub_0802A6CC(void *arg0) {
         s32 *script;
         *(u8 *)((u8 *)arg0 + step * 2 + 0x19) = 0;
         script = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *script);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *script);
     }
 }

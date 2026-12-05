@@ -1,6 +1,6 @@
 extern s8 sub_08010490(void *a);
 extern void sub_080C3060(void *a, void *b, s32 c);
-extern s32 sub_080C3100(void *a, void *b, s32 c);
+extern s32 executeCompareFromStack(void *a, void *b, s32 c);
 extern u8 *D_02021E80;
 extern u8 gGameStatus[];
 extern vu32 D_040000D4[];
@@ -33,7 +33,7 @@ void sub_08010320(u8 slot)
     attempt = 0;
     while (attempt <= 9) {
         sub_080C3060(block, dst, 0x3D0);
-        if (sub_080C3100(block, dst, 0x3D0) == 0)
+        if (executeCompareFromStack(block, dst, 0x3D0) == 0)
             break;
         attempt++;
     }

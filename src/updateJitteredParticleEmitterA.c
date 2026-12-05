@@ -2,7 +2,7 @@ extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void spawnType207Effect(s32, s32, s32, s32, s32, s32, s32);
 extern void copyBytes(void *, u32, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern u8 gJitteredParticleOffsetsA[];
 
 /* Each frame, spawn two particle objects whose offsets come from a fixed table
@@ -81,7 +81,7 @@ void updateJitteredParticleEmitterA(u8 *arg0)
     *((u8 *) ((entity + (((u32) (*((s16 *) (entity + 0x22)))) * 2)) + 0x17)) = 0;
     {
       u32 *pl = (u32 *) 0x08671BB4;
-      sub_080C31E4(entity + 0x18, entity + 0x22, *pl);
+      startScriptStep(entity + 0x18, entity + 0x22, *pl);
     }
   }
 }

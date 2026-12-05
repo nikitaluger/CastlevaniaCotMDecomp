@@ -7,7 +7,7 @@ extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 struct Actor
 {
   u8 _0[8];
@@ -54,7 +54,7 @@ struct CoordTable
 };
 extern struct CoordTable gCameraState;
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void spawnKind2FFixedFrameSprite(struct Entity *entity)
 {
   u8 *sprite;
@@ -95,5 +95,5 @@ void spawnKind2FFixedFrameSprite(struct Entity *entity)
   entity->flags |= EFFECT_SPRITE_READY;
   *((u8 *) ((((u8 *) entity) + (2 * entity->stepIndex)) + 0x19)) = 0;
   callback = (s32 *) MAIN_OBJ_TIMER_CALLBACK_TABLE;
-  _call_via_r2(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *callback);
+  startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *callback);
 }

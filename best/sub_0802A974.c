@@ -1,5 +1,5 @@
 extern s32 isOutsideCameraBounds(s32, s32);
-extern s32 sub_08014090(s32);
+extern s32 effectGfxAvailable(s32);
 extern s32 scaleByRandom(s32);
 extern s32 sub_08016830(s32);
 extern s32 absXFromFocus(s32);
@@ -32,7 +32,7 @@ void sub_0802A974(void *entity)
   }
   do
   {
-    if (sub_08014090(*((s16 *) work)) == 1)
+    if (effectGfxAvailable(*((s16 *) work)) == 1)
     {
       return;
     }

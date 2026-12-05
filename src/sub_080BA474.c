@@ -1,7 +1,7 @@
 s32 setObjectModeWord(s32, s32);
 s32 sub_080BE6A0(void *);
 s32 sub_080BE8D0(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Fade-out step: lower the linked effect state's level at +0x40 by 0x300 a
  * frame (clamped at 0) and mirror it into the effect object at +0x34; when it
@@ -30,6 +30,6 @@ void sub_080BA474(void *arg0)
     sub_080BE6A0(arg0);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = (s8) remaining;
     handlers = (s32 *) 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *handlers);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *handlers);
   }
 }

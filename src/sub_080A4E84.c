@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Actor step: advance the sprite's +4 and +6 offset fields until the +6 value
  * passes 0xFF, then clamp both to 0x100, flag completion on the control block,
@@ -20,7 +20,7 @@ void sub_080A4E84(void *arg0)
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *callback = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *callback);
+            startScriptStep(self + 0x18, self + 0x22, *callback);
         }
     }
 }

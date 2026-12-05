@@ -9,7 +9,7 @@ struct S_D
   u32 state1844;
 };
 extern struct S_D gMainWorkspace;
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void stepDelayTimer(void *, void *);
 void sub_0806D588(void *, void *);
 
@@ -32,7 +32,7 @@ void sub_08089630(void *arg0) {
     *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = zero;
     {
       s32 *advanceTable = (s32 *)0x08671BB0;
-      sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *advanceTable);
+      startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *advanceTable);
     }
   }
   stepDelayTimer((u8 *)mover + 0x20, sprite);

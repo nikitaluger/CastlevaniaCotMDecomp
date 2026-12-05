@@ -1,7 +1,7 @@
 void sub_08005E80(s32);
 void sub_080C31E8(void *, void *, s32, s32);
 void sub_0809C510(s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void sub_08096D64(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -52,7 +52,7 @@ void sub_08099E2C(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

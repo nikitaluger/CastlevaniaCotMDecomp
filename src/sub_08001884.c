@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script-step callback: write 0xFF and 0x10 into the shared state word at
  * 0x03000830, clear the current command byte, then dispatch the follow-up
@@ -12,5 +12,5 @@ void sub_08001884(void *arg0) {
     reg[4] = 0x10;
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = z;
     lit = (s32 *)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *lit);
+    startScriptStep(self + 0x18, self + 0x22, *lit);
 }

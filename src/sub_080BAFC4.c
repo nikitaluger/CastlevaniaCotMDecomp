@@ -1,7 +1,7 @@
-void sub_080BB984(void *, void *);
+void updateProjectileOffset(void *, void *);
 void setFacingDirection(void *, s32);
 void sub_080BBA08(void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Walk tick: advance the body bob, turn to face the direction of travel, pick
  * the next pose, and at script step 0x18 clear it and advance the script. */
@@ -16,13 +16,13 @@ void sub_080BAFC4(void *arg0)
   bodyBase = *((void **) (self + 0x3C));
   control = ((u8 *) bodyBase) + 0x48;
   animState = *((s32 *) (self + 0x4C));
-  sub_080BB984(bodyBase, control);
+  updateProjectileOffset(bodyBase, control);
   setFacingDirection((void *) animState, *((s32 *) (((u8 *) bodyBase) + 0x08)));
   sub_080BBA08(arg0);
   if ((*((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19))) == 0x18)
   {
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
     stepTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(self + 0x18, (self2 = self) + 0x22, *stepTable);
+    startScriptStep(self + 0x18, (self2 = self) + 0x22, *stepTable);
   }
 }

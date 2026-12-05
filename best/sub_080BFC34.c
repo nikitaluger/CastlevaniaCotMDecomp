@@ -1,7 +1,11 @@
-void sub_080BFC34(s32 unused, u8 *p)
-{
-    s32 n = p[2];
-    n--;
-    p[2] = n;
-    *(u32 *)(p + 0x40) = *(u32 *)(p + 0x44 + n * 4);
+
+void sub_080BFC34(s32 arg0, u8 *arg1) {
+    s32 n = arg1[2];
+    if (n != 0) {
+        u32 *p;
+        n--;
+        arg1[2] = n;
+        p = (u32 *)arg1;
+        p[0x10] = p[0x11 + n];
+    }
 }

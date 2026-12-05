@@ -1,5 +1,5 @@
 s32 sub_08014A6C(void *, s32, s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 extern u32 D_08671BB4[];
 
 /* A word-first zero pair keeps agbcc from merging the two distinct #0 stores. */
@@ -22,6 +22,6 @@ void sub_0804F508(u8 *arg0)
         *(s32 *)(work + 0x48) = *(s32 *)(work + 0xC);
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x17) = byteZero;
         handlerTable = D_08671BB4;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *handlerTable);
+        startScriptStep(arg0 + 0x18, arg0 + 0x22, *handlerTable);
     }
 }

@@ -55,10 +55,10 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 findKindIndex(s32);
 extern s32 sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gCameraState[];
 extern struct S_02025FF0 gMainWorkspace;
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *gTrigFuncTable;
 extern u8 gSpriteAnimDataTable[];
 
@@ -123,8 +123,8 @@ void initKind55EntitySprite(struct Entity *entity)
     scriptEntry[0x19] = 0;
   }
   {
-    void **callbackTable = &gMainObjTimerCallbacks;
-    sub_080C31E4(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, (s32) (*callbackTable));
+    void **callbackTable = &gScriptCmdCallbackTable;
+    startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, (s32) (*callbackTable));
   }
   {
     u8 *scriptEntry = (u8 *) ((((u32) entity->childIndex) * 2) + ((u32) entity));

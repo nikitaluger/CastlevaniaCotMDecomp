@@ -1,6 +1,6 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
-extern void *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, void *);
+extern void *gScriptCmdCallbackTable;
 
 /* Copy the attached object's position into its script state, then run the
  * entity's update routine and dispatch the handler for the next script frame. */
@@ -19,9 +19,9 @@ void sub_08057228(void *arg0) {
     frameIndex = *(s16 *)(self + 0x22);
     *(u8 *)(self + frameIndex * 2 + 0x19) = 0;
 
-    animTablePtr = &gMainObjTimerCallbacks;
+    animTablePtr = &gScriptCmdCallbackTable;
     framePtr = self + 0x18;
-    sub_080C31E4(framePtr, self + 0x22, *animTablePtr);
+    startScriptStep(framePtr, self + 0x22, *animTablePtr);
 
     frameIndex = *(s16 *)(self + 0x22);
     *(u8 *)(self + frameIndex * 2 + 0x19) += 1;

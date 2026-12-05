@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 
 /* Script step: refresh the sprite's flag-0x10 from the value at work+8, then,
@@ -15,6 +15,6 @@ void sub_080B7F5C(void *arg0) {
         *(u8*)(moveState + 9) = 0;
         *(u8*)(actor + *(s16*)(actor + 0x22) * 2 + 0x19) = 0;
         advanceCb = (s32*)0x08671BB0;
-        sub_080C31E4(actor + 0x18, actor + 0x22, *advanceCb);
+        startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
     }
 }

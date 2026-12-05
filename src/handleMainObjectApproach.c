@@ -1,10 +1,10 @@
 extern void executeMoveCommand(void *, u32, u32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_08042130(void *, void *);
+extern void selectPoseParams(void *, void *);
 extern s32 setAnimationFrame(s32, s32, s32, s32);
 extern s32 absXFromFocus(s32);
 extern s32 signOf(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Advances a main-object approach state: moves, animates, and dispatches a timer callback when the target is in range or the wait expires. */ void handleMainObjectApproach(void *entity)
 {
@@ -19,7 +19,7 @@ u8 *__repair_phase_slot;
 
     executeMoveCommand(workState, 0x16C1, 0);
     stepAnimationTrack(sprite, animTrack);
-    sub_08042130(poseAnim, sprite);
+    selectPoseParams(poseAnim, sprite);
 
     if (*animTrack & 2) {
         *(u32 *)(workState + 0x10) = (*(u16 *)(sprite + 2) & 0x10) ? 0x34000 : 0xFFFCC000;
@@ -45,6 +45,6 @@ doAnim:
     __repair_phase_slot[0x19] = 0;
     {
         s32 *timerCallbacks = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *timerCallbacks);
+        startScriptStep(self + 0x18, self + 0x22, *timerCallbacks);
     }
 }

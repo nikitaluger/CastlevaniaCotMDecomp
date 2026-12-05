@@ -10,7 +10,7 @@ extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 extern struct ScriptedEffectKindEntry gEffectGfxTable[];
@@ -138,7 +138,7 @@ void sub_08046DC4(u8 *entity)
   *((u8 *) ((((u32) ((*((s16 *) (entity + 0x22))) * 2)) + ((u32) entity)) + 0x19)) = (u8) zeroByte;
   scriptOps = (u32 *) 0x08671BB0;
   scriptSlots = entity + 0x18;
-  _call_via_r2(scriptSlots, entity + 0x22, *scriptOps);
+  startScriptStep(scriptSlots, entity + 0x22, *scriptOps);
   {
     __repair_phase_stepBytePtr = (u8 *) ((((u32) ((*((s16 *) (entity + 0x22))) * 2)) + ((u32) entity)) + 0x19);
     *__repair_phase_stepBytePtr = (u8) ((*__repair_phase_stepBytePtr) + 1);

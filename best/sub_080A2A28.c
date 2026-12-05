@@ -2,8 +2,8 @@ extern void moveEntityWithCollision(void *, s32);
 extern void advanceMotion(void *, s32);
 extern void sub_0808DBF8(s32, s32, s32);
 extern s32 randomSignedOffset(s32);
-extern void sub_080C31E4(void *, void *, u32);
-extern u32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, u32);
+extern u32 gScriptCmdCallbackTable[];
 extern s32 D_08101AC4[];
 extern s32 D_08101ACC[];
 
@@ -31,8 +31,8 @@ void sub_080A2A28(u8 *actor)
         *(u32 *)(work + 0x10) = randomSignedOffset(0x10000);
         *(u8 *)(actor + (*(s16 *)(actor + 0x22) * 2) + 0x19) = 0;
         {
-            u32 *cmdTable = gMainObjTimerCallbacks;
-            sub_080C31E4(actor + 0x18, actor + 0x22, *cmdTable);
+            u32 *cmdTable = gScriptCmdCallbackTable;
+            startScriptStep(actor + 0x18, actor + 0x22, *cmdTable);
         }
     }
 }

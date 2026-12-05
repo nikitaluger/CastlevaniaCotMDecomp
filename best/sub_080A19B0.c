@@ -13,7 +13,7 @@ struct Sarg {
 struct BD { u8 _0[4]; u16 f4; u16 f6; u16 f8; u16 fA; u8 _C[0x1C]; };
 extern struct BD gEffectGfxTable[];
 extern u16 gPoseAttrs[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -22,7 +22,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 void sub_080A19B0(struct Sarg *arg0) {
@@ -86,9 +86,9 @@ ok:
     s16 idx = arg0->f22;
     *((u8 *)(((u32)idx * 2) + (u32)arg0 + 0x19)) = 0;
   }
-  fn = &gMainObjTimerCallbacks;
+  fn = &gScriptCmdCallbackTable;
   p18 = ((u8 *)arg0) + 0x18;
-  sub_080C31E4(p18, ((u8 *)arg0) + 0x22, (s32)(*fn));
+  startScriptStep(p18, ((u8 *)arg0) + 0x22, (s32)(*fn));
   {
     s16 idx = arg0->f22;
     *((u8 *)(((u32)idx * 2) + (u32)arg0 + 0x19)) += 1;

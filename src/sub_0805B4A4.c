@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 
 /* Script entry (mode 2): set the entity's mode bytes, clear the current script
@@ -16,7 +16,7 @@ void sub_0805B4A4(void *arg0) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
     lit = (s32 *)0x08671BB0;
     script = self + 0x18;
-    sub_080C31E4(script, self + 0x22, *lit);
+    startScriptStep(script, self + 0x22, *lit);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     script += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)script * 4));

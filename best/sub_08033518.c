@@ -7,11 +7,11 @@ extern void installUpdateHandler(void *, void *, void *);
 extern void updateScriptedEffectObject(void);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u16 D_080CEC8C[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 struct TBL2
 {
   u8 _0[4];
@@ -122,9 +122,9 @@ void sub_08033518(u8 *arg0)
     q[0x19] = zero;
   }
   {
-    u32 *d = &gMainObjTimerCallbacks;
+    u32 *d = &gScriptCmdCallbackTable;
     a18 = arg0 + 0x18;
-    sub_080C31E4(a18, arg0 + 0x22, *d);
+    startScriptStep(a18, arg0 + 0x22, *d);
   }
   {
     u8 *q = (u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + arg0);

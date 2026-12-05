@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s32 isResourceLoaded(s32);
 
 /* Script step: when the step byte at the current script index passes 0x1D and
@@ -12,7 +12,7 @@ void sub_08008B00(void *arg0) {
                 s32 *advanceFunc;
                 *(u8 *)(script + *(s16 *)(script + 0x22) * 2 + 0x19) = flagCheck;
                 advanceFunc = (s32 *)0x08671BB0;
-                sub_080C31E4(script + 0x18, script + 0x22, *advanceFunc);
+                startScriptStep(script + 0x18, script + 0x22, *advanceFunc);
             }
         }
     }

@@ -1,7 +1,7 @@
 s32 signOf(s32);
 s32 startScriptOnce(s32, s32, s32);
 void sub_080B1960(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Moving-effect update: runs the object's motion, sets its horizontal direction
  * from its position relative to the scroll limit once it has started moving,
@@ -23,6 +23,6 @@ void sub_080B15D4(void *arg0) {
         startScriptOnce((s32)obj, 3, 1);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptHandlers = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+        startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
     }
 }

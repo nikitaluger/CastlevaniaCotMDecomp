@@ -1,8 +1,8 @@
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern void *D_0201E8A0;
 s32 getSpriteFacingSign(s32);
-void sub_0801843C(void);
-void sub_080C31E4(void *, void *, u32);
+void fillEntityDirectionTables(void);
+void startScriptStep(void *, void *, u32);
 void sub_080008A0(void *, s32);
 
 void sub_080172DC(void *arg0) {
@@ -13,7 +13,7 @@ void sub_080172DC(void *arg0) {
     void **pp;
     u8 zero;
 
-    sub_0801843C();
+    fillEntityDirectionTables();
     if (getSpriteFacingSign(v38) > 0) {
         *(s32 *)(field + 0x10) = 0x60000;
     } else {
@@ -23,7 +23,7 @@ void sub_080172DC(void *arg0) {
     *(u16 *)(r7 + 0x16) = 5;
     *(u8 *)(p + *(s16 *)(p + 0x22) * 2 + 0x19) = zero;
     pp = (void **)0x08671BB0;
-    sub_080C31E4(p + 0x18, p + 0x22, (s32)*pp);
+    startScriptStep(p + 0x18, p + 0x22, (s32)*pp);
 }
 
 void sub_08016160(void) {

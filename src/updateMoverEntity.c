@@ -8,8 +8,8 @@ extern s32 checkActorViewBounds(s32, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern s32 sub_08014F14(s32, void *, void *, void *);
 extern void spawnChildPair(void *, void *, void *, void *, void *);
-extern s32 sub_0801576C(s32, void *, void *, void *, void *, void *);
-extern void sub_0804E470(void *, s32);
+extern s32 updateEffectObject(s32, void *, void *, void *, void *, void *);
+extern void copyParamGroupsFromTable(void *, s32);
 extern void _call_via_r1(void *, s32);
 extern void _call_via_r3(void *, void *, s32, s32);
 extern u32 gMoverScriptStepTable[];
@@ -79,7 +79,7 @@ void updateMoverEntity(u8 *entity)
       }
     }
   }
-  if (sub_0801576C(sprite, motion, *((u32 *) (motion + 0x28)), *((u32 *) (motionExt + 0x10)), stateA, stateB) == 0)
+  if (updateEffectObject(sprite, motion, *((u32 *) (motion + 0x28)), *((u32 *) (motionExt + 0x10)), stateA, stateB) == 0)
   {
     *((u32 *) (entity + 0x14)) = (u32) gMoverScriptStepTable;
     *((u16 *) (entity + 0x22)) = *((u16 *) (entity + 0x22)) + 1;
@@ -112,6 +112,6 @@ void updateMoverEntity(u8 *entity)
       part[1] = translucent;
     }
   }
-  sub_0804E470(entity, sprite);
+  copyParamGroupsFromTable(entity, sprite);
   sub_08013C8C(entity, sprite);
 }

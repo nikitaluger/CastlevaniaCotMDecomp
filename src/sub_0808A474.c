@@ -4,8 +4,8 @@
 extern void stepDelayTimer(s32, s32);
 extern void startEffectTimer(s32, s32, s32);
 extern void sub_0806D588(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable[];
 extern u8 gMainWorkspace[];
 
 void sub_0808A474(void *entity) {
@@ -20,7 +20,7 @@ void sub_0808A474(void *entity) {
         *(s32 *)(gameState + 0x1C) = 0x10;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         cbTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *cbTable);
+        startScriptStep(self + 0x18, self + 0x22, *cbTable);
     }
     stepDelayTimer((s32)(subObj + 0x20), sprite);
     sub_0806D588(sprite, (s32)position);

@@ -2,7 +2,7 @@ extern void startEffectTimer(void *, s32, void *);
 extern void setSpriteScreenPosition(void *, void *);
 extern void advanceRoomScroll(void *, s32);
 extern void _call_via_r1(void *, u32);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern u8 gMainWorkspace[];
 
 /*
@@ -66,7 +66,7 @@ void scriptCmdStartMainObjectEffect(u8 *script)
     {
         void **cb = (void **)MAIN_OBJ_TIMER_CALLBACK_TABLE;
         anim = script + SCRIPT_STEP_BASE_OFFSET;
-        _call_via_r2(anim, script + SCRIPT_STEP_INDEX_OFFSET, *cb);
+        startScriptStep(anim, script + SCRIPT_STEP_INDEX_OFFSET, *cb);
     }
     stepIndex = *(s16 *)(script + SCRIPT_STEP_INDEX_OFFSET);
     *(u8 *)(script + stepIndex * 2 + 0x19) += 1;

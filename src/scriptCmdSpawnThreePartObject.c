@@ -11,14 +11,14 @@ void *spawnKind1C1Child(void *);
 void *spawnKind1C3Child(void *);
 void *spawnBudgetedEffect(void *, s32);
 void registerScriptObject(void *, s32);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 extern u8 gThreePartEffectPalette[];
 extern u16 gPairedPoseAttrs[];
 extern u8 gSpriteKindTable[];
 extern s16 gEffectGfxTable[];
 extern u32 gMainWorkspace[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 
 /* 0x34-byte render part returned by allocEffectPart. */
 struct Effect {
@@ -136,7 +136,7 @@ void scriptCmdSpawnThreePartObject(struct Thread *thread)
       *((u8 *) ((base + ((*((s16 *) (base + 0x22))) * 2)) + 0x19)) = 0;
       callbackTable = (s32 *) 0x08671BB0;
       scriptByte = base + 0x18;
-      sub_080C31E4(scriptByte, base + 0x22, *callbackTable);
+      startScriptStep(scriptByte, base + 0x22, *callbackTable);
       *((u8 *) ((base + ((*((s16 *) (base + 0x22))) * 2)) + 0x19)) += 1;
       scriptByte = scriptByte + ((*((s16 *) (base + 0x22))) * 2);
       sub_080C31E0(thread, *((void **) ((*((u32 *) (base + 0x14))) + ((*((u8 *) scriptByte)) * 4))));

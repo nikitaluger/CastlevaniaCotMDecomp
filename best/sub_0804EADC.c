@@ -7,7 +7,7 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void setSpriteFlipForDirection(u8 *);
 extern void sub_0804EE74(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 struct SubEffect {
     u8 mode; u8 kind; u8 layer; u8 priority;
@@ -87,5 +87,5 @@ void sub_0804EADC(struct Entity *entity) {
     entity->flags |= 0x1000;
     *(u8 *)((u8 *)entity + 2 * entity->step + 0x19) = zero;
     stepTable = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *stepTable);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *stepTable);
 }

@@ -34,16 +34,18 @@ struct S6C {
 
 u32 sub_0806056C(void)
 {
+    s32 zdiff0;
     struct S6C *base = (struct S6C *)&gCameraState;
     u8 *p = base->f1454 + 1;
     u8 cmd;
 
     if (base->f145C & 2) {
-        do { base->f1444 = p[0] & 0xF; } while (0);
+        { base->f1444 = p[0] & 0xF; }
+        { cmd = p[0]; }
     } else {
-        do { do { setScreenTransition(p[0] & 0xF); } while (0); } while (0);
+        do { { setScreenTransition(p[0] & 0xF); } } while (0);
+        { cmd = p[0]; }
     }
-    cmd = p[0];
     switch (cmd >> 4) {
     case 0:
         base->f1454 = p + 1;
@@ -51,7 +53,7 @@ u32 sub_0806056C(void)
     case 4:
     case 8: {
         u8 v;
-        do { base->f145F = cmd >> 4; } while (0);
+        { base->f145F = cmd >> 4; }
         if (p[0] >> 4 == 4) {
             base->f1360 = 3;
             if (base->f145C & 8) goto skip;
@@ -72,14 +74,14 @@ u32 sub_0806056C(void)
         base->f146A = 0x3F;
     skip:
         v = base->f1458;
-        if (v > 0x21) {
-            do { do { base->f1454 = p + 1; } while (0); } while (0);
+        do { if (v > 0x21) {
+            do { { base->f1454 = p + 1; } } while (0);
             return 0;
         }
         base->f1458 = v + 1;
         if ((u8)(v + 1) == 0x22)
             return 2;
-        base->f1458 = v + 2;
+        base->f1458 = v + 2; } while (0);
         return 2;
     }
     case 12: {
@@ -98,27 +100,28 @@ u32 sub_0806056C(void)
             base->f1467 = 0;
         }
         v = base->f1458;
-        if (v != 0) {
+        do { if (v != 0) {
             base->f1458 = v - 1;
-            if ((u8)(v - 1) == 0)
+            zdiff0 = v - 1;
+            if ((u8)(zdiff0 == 0))
                 return 2;
             base->f1458 = v - 2;
             return 2;
-        }
+        } } while (0);
         base->f1360 = v;
-        do { do { base->f1454 = p + 1; } while (0); } while (0);
+        do { { base->f1454 = p + 1; } } while (0);
         return 0;
     }
     case 1: {
         u8 v;
-        do { do { base->f145F = (p[0]) >> 4; } while (0); } while (0);
+        do { { base->f145F = (p[0]) >> 4; } } while (0);
         base->f1360 = 5;
         v = base->f1458;
         if (v <= 5) {
             base->f1458 = v + 1;
             return 2;
         }
-        do { do { base->f1454 = p + 1; } while (0); } while (0);
+        do { { base->f1454 = p + 1; } } while (0);
         return 0;
     }
     case 2: {
@@ -129,8 +132,8 @@ u32 sub_0806056C(void)
             return 2;
         }
         base->f1360 = v;
-        do { do { base->f1454 = p + 1; } while (0); } while (0);
+        do { { base->f1454 = p + 1; } } while (0);
         return 0;
     }
-    }
+    break; case 0xd: break; case 0xe: break; case 0xf: break; case 0x10: break; }
 }

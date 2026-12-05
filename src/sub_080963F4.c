@@ -1,6 +1,6 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C050C(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s16 D_08100B1C[];      /* animation index per part kind */
 extern u8 D_0866FAFC;         /* part handler pointer table (4 bytes per kind) */
 extern u8 gScriptedEffectAnimFrames;         /* part parameter table (2 bytes per kind) */
@@ -32,7 +32,7 @@ void sub_080963F4(void *arg0)
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
     {
       s32 *lit = (s32 *) 0x08671BB0;
-      sub_080C31E4(self + 0x18, self + 0x22, *lit);
+      startScriptStep(self + 0x18, self + 0x22, *lit);
     }
   }
 }

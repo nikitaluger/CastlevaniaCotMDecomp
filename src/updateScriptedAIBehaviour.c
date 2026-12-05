@@ -8,7 +8,7 @@ void sub_08013C8C(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
 void clearMotionSpriteOverride(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Extension hanging off the enemy component at +0x48 (target at +0x54). */
 struct AIComponentExt { u8 unk0[0xC]; void *target; };
@@ -51,7 +51,7 @@ struct AIComponentExt { u8 unk0[0xC]; void *target; };
         }
         effectRoutine = (u32 *)0x08671BB0;
         script = self + 0x18;
-        sub_080C31E4(script, self + 0x22, *effectRoutine);
+        startScriptStep(script, self + 0x22, *effectRoutine);
         {
             u8 *stepBase;
             stepBase = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);

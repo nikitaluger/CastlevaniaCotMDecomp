@@ -4,10 +4,10 @@ void sub_080C03A4(void);
 void sub_08003AA0(void);
 void sub_08006268(void);
 void sub_080036CC(void);
-void sub_08010158(void);
+void initSaveData(void);
 void sub_08057C8(u32);
 void sub_08002B80(u32);
-void sub_080007D8(void);
+void updateKeyState(void);
 void sub_080C2F34(u32);
 void sub_08016F8(u32);
 void sub_080057D4(void);
@@ -78,43 +78,46 @@ void sub_0800022C(void)
           (void) dma[2];
         }
       }
-      dma[0] = 0x03000880;
-      dma[1] = 0x03007FFC;
-      dma[2] = 0x04000200;
+      dma[0] = 0x080000FC;
+      dma[1] = 0x03000880;
+      dma[2] = 0x84000100;
       (void) dma[2];
-      *((volatile u32 *) 0x04000200) = 0x03007FFC;
+      *((volatile u32 *) 0x03007FFC) = 0x03000880;
       {
-        volatile u16 *ime = (volatile u16 *) 0x04000208;
-        *ime &= 0x7FFF;
-        *((volatile u16 *) 0x04000004) = 1;
-        *ime |= 1;
-        *ime |= 0x10;
-        *ime |= 0x200;
-        *ime |= 4;
-        *ime |= 0x2000;
+        volatile u16 *ie = (volatile u16 *) 0x04000200;
+        *ie &= 0x7FFF;
+        *((volatile u16 *) 0x04000208) = 1;
+        *ie |= 1;
+        *ie |= 0x10;
+        *ie |= 0x200;
+        *ie |= 4;
+        *ie |= 0x2000;
         *((volatile u16 *) 0x04000004) |= 8;
         *((volatile u16 *) 0x36F) = 0;
       }
       sub_08003AA0();
       sub_08006268();
       sub_080036CC();
-      sub_08010158();
-      sub_08057C8(0x146C);
+      initSaveData();
+      seedRng(0x146C);
       sub_08002B80(0);
-      sub_080007D8();
-      for (;;)
+      updateKeyState();
+      loop_goto_1:
+      if (1)
       {
-        sub_080007D8();
+        updateKeyState();
         {
           volatile u32 *c = (volatile u32 *) (cam + 0x146C);
           u32 v = (*c) & 0x00070008;
+          u16 temp;
           if (v == 0x00070008)
           {
             v = 0xFF;
           }
           sub_080C2F34(v);
           sub_08016F8(*((volatile u32 *) 0x02025B80));
-          *((volatile u16 *) (c - 0x146C)) = *((volatile u16 *) 0x34BC);
+          temp = *((volatile u16 *) 0x04000006);
+          *((volatile u16 *) (cam + 0x34BC)) = temp;
         }
         do
         {
@@ -122,7 +125,7 @@ void sub_0800022C(void)
           {
             if (((s32) (((u32) (*((volatile u16 *) (cam + 0x12)))) << 16)) >= ((s32) (((u32) (*((volatile u16 *) (cam + 0x10)))) << 16)))
             {
-              if (inline_fn(cam, 0x146C) >= ((s32) (((u32) (*((volatile u16 *) ((cam - 0x146C) + 0x10)))) << 16)))
+              if (((s32) (((u32) (*((volatile u16 *) ((cam - 0x146C) + 0x12)))) << 16)) >= ((s32) (((u32) (*((volatile u16 *) ((cam - 0x146C) + 0x10)))) << 16)))
               {
                 *((volatile u16 *) (cam + 0x12)) = 0xFFFF;
                 if (((s32) (((u32) (*((volatile u16 *) (cam + 0x12)))) << 16)) < 0)
@@ -145,9 +148,9 @@ void sub_0800022C(void)
           while (0);
         }
         while (0);
+          goto loop_goto_1;
       }
 
     }
   }
 }
-

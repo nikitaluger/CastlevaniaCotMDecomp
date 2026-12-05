@@ -5,7 +5,7 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
 extern void sub_08030810(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern void sub_080C31E8(u8 *, u8 *, s32, s32);
 struct SpriteAttribs { u8 _0; u8 kind; u8 subPriority; u8 shape; u16 baseTile; u16 tile0; u16 tile1; u16 tile2; u16 tile3; u16 extra; u32 object; u16 timer; };
 struct EntityState { u8 _0[8]; s32 x; s32 y; u32 _10; u32 _14; u32 active; s16 animId; u8 _1E[4]; s16 variant; u32 updateCallback; struct SpriteAttribs *attribs; u8 _2C[0x48 - 0x2C]; };
@@ -18,9 +18,11 @@ struct AnimTable { u8 _0[4]; u16 baseTile; u16 extra; u8 _8[0x28 - 8]; };
 extern struct AnimTable gEffectGfxTable[];
 extern u16 D_080CEB30[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void sub_08030188(struct Entity *arg0)
 {
+int __repair_constant = 8;
+
   u8 *obj;
   struct EntityState *state;
   u8 *anim;
@@ -33,7 +35,7 @@ void sub_08030188(struct Entity *arg0)
   obj = allocSpriteObject();
   if (obj == NULL)
   {
-    arg0->status |= 8;
+    arg0->status |= __repair_constant;
     *((u8 *) ((((u8 *) arg0) + (2 * arg0->index)) + 0x19)) = 0;
     { s32 *fcb = (s32 *) 0x08671BD0; sub_080C31E8(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, 2, *fcb); }
     return;
@@ -43,12 +45,12 @@ void sub_08030188(struct Entity *arg0)
   state = arg0->state;
   if (state == NULL)
   {
-    arg0->status |= 8;
+    arg0->status |= __repair_constant;
     *((u8 *) ((((u8 *) arg0) + (2 * arg0->index)) + 0x19)) = 0;
     { s32 *fcb = (s32 *) 0x08671BD0; sub_080C31E8(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, 2, *fcb); }
     return;
   }
-  anim = ((u8 *) state) + 0x34;
+  anim = ((u8 *) state) + 0x34; do { } while (0);
   state->updateCallback = *((u32 *) (((u8 *) arg0) + 0x24));
   *((u32 *) (((u8 *) arg0) + 0x24)) = (u32) sub_08030810;
   state->animId = 0x0A;
@@ -65,13 +67,13 @@ void sub_08030188(struct Entity *arg0)
     state->attribs = (struct SpriteAttribs *) attribs;
     if (attribs != NULL) goto success;
   }
-  arg0->status |= 8;
+  arg0->status |= __repair_constant;
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->index)) + 0x19)) = 0;
   { s32 *fcb = (s32 *) 0x08671BD0; sub_080C31E8(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, 2, *fcb); }
   return;
   success:
   state->attribs->kind = 0;
-  state->attribs->subPriority = 8;
+  state->attribs->subPriority = __repair_constant;
   state->attribs->shape = one;
   state->attribs->baseTile = gEffectGfxTable[state->animId].baseTile;
   state->attribs->tile0 = D_080CEB30[0];
@@ -104,7 +106,7 @@ void sub_08030188(struct Entity *arg0)
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->index)) + 0x19)) = 0;
   cb = (s32 *) 0x08671BB0;
   q = ((u8 *) arg0) + 0x18;
-  sub_080C31E4(q, ((u8 *) arg0) + 0x22, *cb);
+  startScriptStep(q, ((u8 *) arg0) + 0x22, *cb);
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->index)) + 0x19)) = (*((u8 *) ((((u8 *) arg0) + (2 * arg0->index)) + 0x19))) + 1;
   q = q + (2 * arg0->index);
   {

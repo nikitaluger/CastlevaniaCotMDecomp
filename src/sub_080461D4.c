@@ -1,6 +1,6 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_08047164(void *, void *, void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s16 D_080CF864[][1]; /* per-variant animation ids */
 
 /* Timed spawner update: marks its auxiliary state active, and after 20 frames
@@ -24,6 +24,6 @@ void sub_080461D4(void *arg0) {
         sub_08047164(arg0, work, aux, view);
         *((u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self) + 0x19) = 0;
         scriptHandlers = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+        startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
     }
 }

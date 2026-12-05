@@ -7,9 +7,9 @@ extern s32 findKindIndex(void);
 extern void initSpriteGraphics(void *, void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void updateActorEffectSubObject(void);
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawns and initializes an entity's child sprite: allocates the object, sets
  * up its motion/animation from a definition object, assigns sprite flags and
@@ -66,11 +66,11 @@ extern u32 gMainObjTimerCallbacks;
     *((u8 *)(actor + 0x4C)) = zero;
     *((u16 *)(actor + 2)) |= 0x1000;
     *((u8 *)((actor + ((*((s16 *)(actor + 0x22))) * 2)) + 0x19)) = zero;
-    gMainObjTimerCallbacks++;
-    gMainObjTimerCallbacks--;
+    gScriptCmdCallbackTable++;
+    gScriptCmdCallbackTable--;
     scriptTable = (void **)0x08671BB0;
     stepBase = actor + 0x18;
-    sub_080C31E4(stepBase, actor + 0x22, (u32)(*scriptTable));
+    startScriptStep(stepBase, actor + 0x22, (u32)(*scriptTable));
     *((u8 *)((actor + ((*((s16 *)(actor + 0x22))) * 2)) + 0x19)) += 1;
     stepData = stepBase + ((*((s16 *)(actor + 0x22))) * 2);
     stepByte = *stepData;

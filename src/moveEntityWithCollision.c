@@ -1,5 +1,5 @@
 s32 getTileTerrain(s32 map, s32 x, s32 y);
-s32 sub_08012A94(s32 x, s32 y, s32 count);
+s32 findFloorOffset(s32 x, s32 y, s32 count);
 s32 sub_08012C44(s32 x, s32 y, s32 count);
 s32 probeEntityCollision(s32 x, s32 y, s32 velX, s32 velY, s32 mask, void *out);
 extern u8 gMainWorkspace[];
@@ -45,7 +45,7 @@ struct Entity { u8 _0[2]; u16 touchFlags; };
         if ((4 & gTileTerrainFlags[(u16)terrain]) || (4 & *(u16 *)((u8 *)entity + 0x04))) {
             yLimit = sub_08012C44(*(s32 *)((u8 *)entity + 0x08), *(s32 *)((u8 *)entity + 0x0C), 2);
         } else {
-            yLimit = sub_08012A94(*(s32 *)((u8 *)entity + 0x08), *(s32 *)((u8 *)entity + 0x0C), 2);
+            yLimit = findFloorOffset(*(s32 *)((u8 *)entity + 0x08), *(s32 *)((u8 *)entity + 0x0C), 2);
         }
     }
     if (yLimit > velY) {

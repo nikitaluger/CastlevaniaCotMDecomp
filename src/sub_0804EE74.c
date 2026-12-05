@@ -1,10 +1,10 @@
 extern vu32 gMainWorkspace;
-extern vu32 gMainObjTimerCallbacks;
+extern vu32 gScriptCmdCallbackTable;
 
 void *spawnBudgetedEffect(s32, s32);
 void unlinkAndFreeObject(void);
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void setAnimationFrame(u32, void *, u32, u32);
 
 /* Scripted object header: current command slot index (0x22), the handler run
@@ -95,6 +95,6 @@ void sub_08019170(struct MainObj *arg0) {
     step = (u8 *)arg0 + idx * 2;
     if (step[0x19] > 0x1E) {
         step[0x19] = 0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, gMainObjTimerCallbacks);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, gScriptCmdCallbackTable);
     }
 }

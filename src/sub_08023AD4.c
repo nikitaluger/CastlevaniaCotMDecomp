@@ -1,5 +1,5 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script step: decrements the companion's timer; while it is still positive
  * clears two linked flags, and on expiry flags the sprite, changes its pose
@@ -26,7 +26,7 @@ void sub_08023AD4(void *arg0) {
             *(u8 *)(self + (*(s16 *)(self + 0x22) * 2) + 0x19) = zero;
             {
                 s32 *interpreter = (s32 *)0x08671BB0;
-                sub_080C31E4(self + 0x18, self + 0x22, *interpreter);
+                startScriptStep(self + 0x18, self + 0x22, *interpreter);
             }
         }
     }

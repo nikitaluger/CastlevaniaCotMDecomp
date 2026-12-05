@@ -2,7 +2,7 @@ void sub_0803B194(void *);
 void stepAnimationTrack(void *, void *);
 void setObjectAnimationFrame(void *, void *, s32, s32);
 void sub_0803B140(s32, void *, void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Enemy-AI update: refresh three sub-object states, advance the animation, and
  * on the animation's turn frame set a facing-dependent horizontal speed, reset
@@ -26,7 +26,7 @@ void sub_0803333C(void *self)
         *(u8 *)((u8 *)self + (*(s16 *)((u8 *)self + 0x22)) * 2 + 0x19) = 0;
         {
             s32 *scriptCb = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *scriptCb);
+            startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *scriptCb);
         }
     }
     sub_0803B140(7, sprite, (u8 *)moveState + 0xC, 0x080CED6E);

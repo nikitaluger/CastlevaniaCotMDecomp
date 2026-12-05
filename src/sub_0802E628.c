@@ -1,7 +1,7 @@
 extern s32 sub_08011408(s32, s32, s32, s32, s32);
 extern s32 signOf(s32);
-extern s32 sub_0802EDF4(s32, s32);
-extern s32 sub_080C31E4(void *, void *, s32);
+extern s32 spawnMarkerEffect(s32, s32);
+extern s32 startScriptStep(void *, void *, s32);
 
 /* Plays the entity's frame-0 animation, flips its sprite horizontally when it
  * lies left of the camera target, spawns an effect at its position, then clears
@@ -23,10 +23,10 @@ void sub_0802E628(void *entity)
   } else {
     *(u16 *)((u8 *)sprite + 2) &= 0xFFEF;
   }
-  sub_0802EDF4(*(s32 *)((u8 *)work + 8), *(s32 *)((u8 *)work + 0xC));
+  spawnMarkerEffect(*(s32 *)((u8 *)work + 8), *(s32 *)((u8 *)work + 0xC));
   *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
   {
     const s32 *lit = (const s32 *)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *lit);
+    startScriptStep(self + 0x18, self + 0x22, *lit);
   }
 }

@@ -1,7 +1,7 @@
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void updateBoundedTargetTracker(u8 *self)
 {
@@ -31,7 +31,7 @@ void updateBoundedTargetTracker(u8 *self)
             *(u8 *)((u32)scriptOff + (u32)self + 0x19) = 0;
             effectTable = (s32 *)0x08671BB0;
             cmdArray = self + 0x18;
-            sub_080C31E4(cmdArray, self + 0x22, *effectTable);
+            startScriptStep(cmdArray, self + 0x22, *effectTable);
             scriptOff = *(s16 *)(self + 0x22) * 2;
             *(u8 *)((u32)scriptOff + (u32)self + 0x19) = *(u8 *)((u32)scriptOff + (u32)self + 0x19) + 1;
             scriptOff = *(s16 *)(self + 0x22) * 2;

@@ -9,7 +9,7 @@ s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 void sub_0803B1B4(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Runs one tick of a scripted AI behaviour: refreshes contact with the enemy's
  * target, then either runs an effect routine or dispatches the next behaviour
@@ -46,7 +46,7 @@ void updateScriptedAIEx(void *arg0) {
         }
         effectRoutine = (u32 *)0x08671BB0;
         script = self + 0x18;
-        sub_080C31E4(script, self + 0x22, *effectRoutine);
+        startScriptStep(script, self + 0x22, *effectRoutine);
         {
             u8 *stepBase;
             stepBase = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);

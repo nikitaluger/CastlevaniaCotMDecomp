@@ -6,11 +6,11 @@ extern s32 findKindIndex(void);
 extern s32 nextRandomWord(void);
 extern s64 scaleByRandom(s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 w; };
 extern struct S_02025FF0 gMainWorkspace;
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 struct SpawnObj { u8 _00[0x14]; u32 stepHandlerTable; };
 
 /*
@@ -69,9 +69,9 @@ void sub_080AEC30(void *entity)
   stepArray = (u16 *)entity;
   ((u8 *)(&stepArray[stepIndex]))[0x19] = 0;
   {
-    u32 *pbb0 = &gMainObjTimerCallbacks;
+    u32 *pbb0 = &gScriptCmdCallbackTable;
     stepBase = ((u8 *) entity) + 0x18;
-    sub_080C31E4(stepBase, ((u8 *) entity) + 0x22, *pbb0);
+    startScriptStep(stepBase, ((u8 *) entity) + 0x22, *pbb0);
   }
   stepIndex = *((s16 *)(((char *) entity) + 0x22));
   stepArray = (u16 *)entity;

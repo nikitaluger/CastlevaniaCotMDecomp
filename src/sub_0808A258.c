@@ -1,7 +1,7 @@
 void startEffectTimer(s32, s32, s32);
 void stepDelayTimer(s32, s32);
 void sub_08005E80(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_0806D588(s32, s32);
 struct S_02025FF0_14
 {
@@ -47,7 +47,7 @@ void sub_0808A258(void *actor)
     gMainWorkspace.phaseTimer = 0x10;
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
     handlerTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+    startScriptStep(self + 0x18, self + 0x22, *handlerTable);
   }
   sub_0806D588(gfx, (s32) state);
 }

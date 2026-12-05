@@ -8,7 +8,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 extern void setSpriteFlipForDirection(u8 *, s32);
 extern void sub_08097EF4(s32, s32, s32, s32);
@@ -72,8 +72,8 @@ void sub_0809E6F4(struct ScriptedEffectEntity *actor)
       work->state = 0x000018A8;
       do
     {
-      work->radiusB = 0x00001278; work->updateCb = 0xFFFF0000;
-      *((u32 *) (((u8 *) work) + 0x1C)) = 0x0000127C;
+      *((u32 *) (((u8 *) work) + 0x1C)) = 0x0000127C; work->radiusB = 0x00001278;
+      work->updateCb = 0xFFFF0000;
       break;
     }
     while (0);

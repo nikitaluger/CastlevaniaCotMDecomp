@@ -1,10 +1,10 @@
 extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void sub_080C31E0(void *, void *);
 extern void sub_0806E6BC(void);
 extern u8 gMainWorkspace[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 void sub_0806E248(void *arg0)
 {
   u8 *r5;
@@ -105,7 +105,7 @@ void sub_0806E248(void *arg0)
   idx = *((s16 *) (r5 + 0x22));
   *((u8 *) ((r5 + (idx * 2)) + 0x19)) = 0;
   r4b = r5 + 0x18;
-  { void **__fence_gp; do { __fence_gp = gp; } while (0); sub_080C31E4(r4b, r5 + 0x22, *__fence_gp); }
+  { void **__fence_gp; do { __fence_gp = gp; } while (0); startScriptStep(r4b, r5 + 0x22, *__fence_gp); }
   ;
   *((u8 *) ((r5 + ((*((s16 *) (r5 + 0x22))) * 2)) + 0x19)) += 1;
   idx = *((s16 *) (r5 + 0x22));

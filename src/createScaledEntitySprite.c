@@ -4,13 +4,13 @@ extern s32 findKindIndex(s32);
 extern void installUpdateHandler(void *, void *, void *);
 extern void sub_08014290(void);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void initSpriteGraphics(void *, u8 *, s32);
 extern void setAnimationFrame(void *, u8 *, s32, s32);
 struct CameraInfo { u8 _0[0x18C2]; u16 spriteAttrMask; };
 extern struct CameraInfo gMainWorkspace;
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u32 gTrigFuncTable;
 
 /* The sprite object created for the entity. */
@@ -104,9 +104,9 @@ Lcont:
     pcWords = (u16 *)entity;
     ((u8 *)(&pcWords[pcOffset]))[0x19] = 0;
     {
-        u32 *scriptData = &gMainObjTimerCallbacks;
+        u32 *scriptData = &gScriptCmdCallbackTable;
         ctrlBase = ((u8 *)entity) + 0x18;
-        sub_080C31E4(ctrlBase, ((u8 *)entity) + 0x22, *scriptData);
+        startScriptStep(ctrlBase, ((u8 *)entity) + 0x22, *scriptData);
     }
     pcOffset = entity->dirIndex;
     pcWords = (u16 *)entity;

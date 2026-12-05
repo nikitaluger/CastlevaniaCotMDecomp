@@ -77,13 +77,13 @@ void setAnimationFrame(void *, void *, u32, u32);
 void setSpriteFlipForDirection(void *, u32);
 void *allocEffectPart(void);
 void _call_via_r1(void *, u32);
-void _call_via_r2(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 gKind36EffectAffineParams[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawns the fixed kind-0x36 effect sprite for an owner entity: allocates the
  * sprite and work state, fills the render layer from the kind/attribute tables,
@@ -160,10 +160,10 @@ cont:
   step = *((s16 *) (((u8 *) owner) + 0x22));
   *((((u8 *) owner) + (((s32) step) * 2)) + 0x19) = 0;
   {
-    u32 *timerCallback = &gMainObjTimerCallbacks;
+    u32 *timerCallback = &gScriptCmdCallbackTable;
     u8 *steps = ((u8 *) owner) + 0x18;
     u8 *stepIndexPtr = ((u8 *) owner) + 0x22;
-    _call_via_r2(steps, stepIndexPtr, *timerCallback);
+    startScriptStep(steps, stepIndexPtr, *timerCallback);
     { s16 stepA = *((s16 *) stepIndexPtr); u8 *stepByte = (u8 *)((((s32) stepA) * 2) + (u32) owner); stepByte[0x19] = (u8) (stepByte[0x19] + 1); }
     { s16 stepB = *((s16 *) stepIndexPtr); u8 *handler = steps + (((s32) stepB) * 2); _call_via_r1(owner, *((u32 *) ((((u32) (*handler)) * 4) + owner->dispatch))); }
   }

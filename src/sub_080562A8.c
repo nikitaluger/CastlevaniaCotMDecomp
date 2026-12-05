@@ -1,7 +1,7 @@
 extern u32 gPoseScriptCallbacks[];
 
 void stepAnimationTimer(s32, s32, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Ticks the object part's frame animation; when its countdown reaches zero it
  * clears a flag on each linked object and runs the next script step, then
@@ -35,7 +35,7 @@ void sub_080562A8(u8 *arg0) {
             } while (node != NULL);
         }
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = 0;
-        sub_080C31E4(stepBase, stepIndexPtr, *scriptHandlers);
+        startScriptStep(stepBase, stepIndexPtr, *scriptHandlers);
     }
     stepAnimationTimer((s32)sprite, (s32)animator, part, 0x0C, 8);
 }

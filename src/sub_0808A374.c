@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void startEffectTimer(void *, s32, void *);
 
 /* Actor effect step: bind an animation to the work state, flag the sprite,
@@ -34,7 +34,7 @@ void sub_0808A374(void *actor)
         void *entry;
         handlerTable = (const u32 *)0x08671BB0;
         entry = self + 0x18;
-        sub_080C31E4(entry, self + 0x22, *handlerTable);
+        startScriptStep(entry, self + 0x22, *handlerTable);
         *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         entry = (u8 *)entry + (s32)*(s16 *)(self + 0x22) * 2;
         sub_080C31E0(actor, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)entry * 4));

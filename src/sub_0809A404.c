@@ -5,7 +5,7 @@ extern void setSpriteFacingToTarget(void *, s32);
 extern void forceAnimationFrame(void *, void *, s32, s32);
 extern void setEffectBehavior(s32, s32);
 extern void sub_08005E80(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_0809A404(void *entity) {
     u8 *self = (u8 *)entity;
@@ -21,7 +21,7 @@ void sub_0809A404(void *entity) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *cbTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *cbTable);
+            startScriptStep(self + 0x18, self + 0x22, *cbTable);
         }
     }
 }

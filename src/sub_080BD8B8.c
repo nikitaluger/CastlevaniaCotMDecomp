@@ -1,7 +1,7 @@
 extern s32 randomSignedOffset(s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Entity update: advance the animation.  When its flag byte has bit 1 set
  * (the animation finished), give the sub-struct at actor+0x48 a random upward
@@ -36,7 +36,7 @@ void sub_080BD8B8(void *arg0)
         }
         {
             s32 *funcSlot = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *funcSlot);
+            startScriptStep(self + 0x18, self + 0x22, *funcSlot);
         }
     }
 }

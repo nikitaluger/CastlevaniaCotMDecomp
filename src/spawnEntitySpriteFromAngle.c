@@ -36,7 +36,7 @@ extern struct CameraInfo gMainWorkspace;
 struct CoordTable { u8 _0[0x1278]; u32 camX; u32 camY; };
 extern struct CoordTable gCameraState;
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u8 *allocSpriteObject(void);
 extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 findKindIndex(s32);
@@ -44,7 +44,7 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 /* Indirect-call thunks: invoke the callback pointer passed as the last arg. */
 extern void _call_via_r1(u8 *arg, s32 callback);
-extern void _call_via_r2(u8 *arg0, u8 *arg1, s32 callback);
+extern void startScriptStep(u8 *arg0, u8 *arg1, s32 callback);
 
 void spawnEntitySpriteFromAngle(struct Entity *entity)
 {
@@ -87,7 +87,7 @@ main:
 	setAnimationFrame((u8 *)sprite, animState, 0x1E, 0);
 	entity->flags |= 0x1000;
 	*(u8 *)((u8 *)entity + 2 * entity->dirIndex + 0x19) = 0;
-	scriptData = &gMainObjTimerCallbacks;
-	_call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptData);
+	scriptData = &gScriptCmdCallbackTable;
+	startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptData);
 	return;
 }

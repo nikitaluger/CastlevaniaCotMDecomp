@@ -2,7 +2,7 @@ extern s32 updateObjectDisplayState(void *);
 extern void advanceAnimTrack(void *, void *);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern s32 scaleByRandom(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Action step: display the current animation frame; when it finishes, start
  * animation 0x28 with flag 1, store a random byte (0x28 + rand(0x28)) at +0x70,
@@ -24,6 +24,6 @@ void sub_080A9B98(void *arg0) {
             *(u8*)(task + *(s16*)(task + 0x22) * 2 + 0x19) = (u8)zero;
         }
         scriptTable = (s32*)0x08671BB0;
-        sub_080C31E4(task + 0x18, task + 0x22, *scriptTable);
+        startScriptStep(task + 0x18, task + 0x22, *scriptTable);
     }
 }

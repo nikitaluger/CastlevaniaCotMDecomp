@@ -17,9 +17,9 @@ extern void setAnimationFrame(struct SpawnSprite *a, u8 *b, int c, int d);
 extern void allocSpriteConfigPart(void *a, struct SpawnLogic *b, struct SpawnSprite *c);
 extern void *spawnBudgetedEffect(void *a, int b);
 extern void _call_via_r1(void *a, u32 b);
-extern void _call_via_r2(u8 *a, s16 *b, u32 c);
+extern void startScriptStep(u8 *a, s16 *b, u32 c);
 extern void registerScriptObject(void *a, u32 b);
-extern u8 gCameraState[]; extern u8 gMainWorkspace[]; extern u8 gSpriteAnimDataTable[]; extern u32 gMainObjTimerCallbacks;
+extern u8 gCameraState[]; extern u8 gMainWorkspace[]; extern u8 gSpriteAnimDataTable[]; extern u32 gScriptCmdCallbackTable;
 
 /* Spawn a scripted sprite plus a budgeted child effect of kind 8: set up the
  * work block, config part and kind from the owner's byte, place the sprite
@@ -84,9 +84,9 @@ void scriptCmdSpawnKind8Effect(void *scriptObj) {
     registerScriptObject(scriptObj, 0);
     U16(scriptObj, 0x02) = 0x1000 | U16(scriptObj, 0x02);
     U8(scriptObj, 0x19 + (s16)U16(scriptObj, 0x22) * 2) = zero;
-    timerCallbackSlot = &gMainObjTimerCallbacks;
+    timerCallbackSlot = &gScriptCmdCallbackTable;
     scriptState = (u8 *)scriptObj + 0x18;
-    _call_via_r2(scriptState, (s16 *)((u8 *)scriptObj + 0x22), *timerCallbackSlot);
+    startScriptStep(scriptState, (s16 *)((u8 *)scriptObj + 0x22), *timerCallbackSlot);
     {
         u8 *stepSlot;
         stepSlot = (u8 *)((s16)U16(scriptObj, 0x22) * 2 + (u32)scriptObj);

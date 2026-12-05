@@ -1,6 +1,6 @@
 void sub_080C31E0(void *, void *);
 s32 sub_08023F34(s32, s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* State handler: restart both animations; if the effect spawn fails, fall
  * back to the object's base handler, otherwise reset to state 9 and dispatch. */
@@ -26,5 +26,5 @@ void sub_08023A7C(void *arg0) {
     ent = (u8 *)((idx << 1) + (u32)obj);
     ent[0x19] = zero;
     handlerTable = (u32 *)0x08671BB0;
-    sub_080C31E4(obj + 0x18, obj + 0x22, *handlerTable);
+    startScriptStep(obj + 0x18, obj + 0x22, *handlerTable);
 }

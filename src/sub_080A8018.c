@@ -1,5 +1,5 @@
 void stepAnimationTrack(s32, s32);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void advanceAnimTrack(void *, void *);
 void _call_via_r1(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
@@ -19,7 +19,7 @@ void sub_080ADFE8(void *arg0) {
             *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = zero;
             {
                 s32 *advanceCb = (s32 *)0x08671BB0;
-                _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+                startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
             }
         }
     }
@@ -66,6 +66,6 @@ void sub_080A8018(void *arg0) {
     *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
     {
         s32 *advanceCb = (s32 *)0x08671BB0;
-        _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+        startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
     }
 }

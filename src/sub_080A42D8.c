@@ -1,8 +1,8 @@
 extern void stepAnimationTrack(s32, s32);
 extern void setAnimationFrame(s32, s32, s32, s32);
 extern s32 scaleByRandom(s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable[];
 
 /* Effect update: advances the sprite animation, and when the sprite reaches
  * state 13 applies gravity, switches it to animation 0x11 and gives it a random
@@ -25,7 +25,7 @@ void sub_080A42D8(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
         {
             s32 *scriptHandlers = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+            startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
         }
     }
 }

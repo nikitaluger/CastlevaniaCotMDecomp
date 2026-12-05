@@ -1,5 +1,5 @@
 void sub_08061F88(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Loads tile graphics into VRAM (0x06016000) and two 64-byte palettes into
  * palette RAM (0x05000380/0x050003A0) with three DMA copies, services pending
@@ -26,6 +26,6 @@ void sub_0800D174(void *arg0) {
     {
         void **callbackTable;
         callbackTable = (void **)0x08671BB0;
-        sub_080C31E4(obj + 0x18, obj + 0x22, *callbackTable);
+        startScriptStep(obj + 0x18, obj + 0x22, *callbackTable);
     }
 }

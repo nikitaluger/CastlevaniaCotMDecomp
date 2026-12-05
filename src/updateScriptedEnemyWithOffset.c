@@ -8,7 +8,7 @@ extern u16 selectTileActionStep(void *a, void *b, void *c, void *d);
 extern u16 sub_0806BCD8(void *a, void *b, void *c, void *d);
 extern void sub_0806C6B0(void *a, void *b, void *c, void *d);
 extern void _call_via_r3(void *a, void *b, s32 c, s32 d);
-extern u8 gCountdownAdjustmentTable[];
+extern u8 gEnemyParamTable[];
 extern s32 gMenuScriptCallback;
 
 /* Camera-mode handler for a scripted enemy: mirror its X offset from the
@@ -23,7 +23,7 @@ void updateScriptedEnemyWithOffset(u8 *entity) {
     if (status != 0) return;
     resetActionResultState(entity, target, ai, ai);
     if (((*(u16 *)(target + 2)) & 0x10) == 0) {
-        u8 *paramTable = gCountdownAdjustmentTable;
+        u8 *paramTable = gEnemyParamTable;
         s32 paramIndex = *(s32 *)(work + 0x44);
         s32 entryOffset = paramIndex * 0x58;
         s32 newX;
@@ -32,7 +32,7 @@ void updateScriptedEnemyWithOffset(u8 *entity) {
         *(s32 *)(work + 8) = newX;
         if (newX < 0) *(s32 *)(work + 8) = status;
     } else {
-        u8 *paramTable = gCountdownAdjustmentTable;
+        u8 *paramTable = gEnemyParamTable;
         s32 paramIndex = *(s32 *)(work + 0x44);
         s32 entryOffset = paramIndex * 0x58;
         s32 newX;

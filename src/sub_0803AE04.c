@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void advanceMotion(void *, s32); /* integrates x/y position from velocity, then applies gravity */
 extern void stepAnimationTrack(s32, void *); /* updates the animation of the object's physics body */
 
@@ -19,7 +19,7 @@ void sub_0803AE04(void *arg0) {
             s32 *lit;
             *(u8 *)(slot + 0x19) = 0;
             lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

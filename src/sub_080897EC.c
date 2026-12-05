@@ -1,6 +1,6 @@
 extern u32 gMainWorkspace[];
 void sub_0806D588(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Tick of a grounded actor while the global state is 0x10: mark the script
  * halted, clear the current script step and advance the script, then refresh
@@ -14,7 +14,7 @@ void sub_080897EC(void *arg0) {
         *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = 0;
         {
             s32 *stepTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *stepTable);
+            startScriptStep(self + 0x18, self + 0x22, *stepTable);
         }
     }
     sub_0806D588(sprite, moverPos);

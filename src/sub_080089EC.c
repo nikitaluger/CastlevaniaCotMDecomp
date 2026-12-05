@@ -2,7 +2,7 @@
  * drives the global gfx highlight color (gCrossfadeGfxState[2]) and crossfade weight ([3]),
  * and on expiry releases the two linked objects and advances the script. */
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 extern u16 gCrossfadeGfxState[];
 
@@ -37,7 +37,7 @@ void sub_080089EC(u8 *self) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+            startScriptStep(self + 0x18, self + 0x22, *scriptTable);
         }
     }
 }

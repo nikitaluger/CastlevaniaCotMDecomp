@@ -1,7 +1,7 @@
 extern s32 getSpriteFacingSign(void *);
 extern void setAnimationFrame(s32, s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern u32 gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern u32 gScriptCmdCallbackTable;
 
 /* Runs a state check on the object's linked state at +0x3C; when bit 1 is set,
  * writes a facing-dependent +/-0x8000 offset into that state, clears this
@@ -22,6 +22,6 @@ void sub_0802A4E0(void *arg0) {
         }
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = 0;
         charData = (void **)0x08671BB0;
-        sub_080C31E4(obj + 0x18, obj + 0x22, (s32)*charData);
+        startScriptStep(obj + 0x18, obj + 0x22, (s32)*charData);
     }
 }

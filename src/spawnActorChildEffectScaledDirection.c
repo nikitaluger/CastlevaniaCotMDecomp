@@ -11,11 +11,11 @@ extern s16 scalePercentSaturate16(u16, s32);
 extern void setDirectionVector(void *, u8);
 extern void releaseActorEffectParts(void);
 extern void _call_via_r1(void *, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gGameStatus[];
 extern u32 gScaledDirectionChildAnimTable;
 extern u32 gScaledDirectionChildTimerTable;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Work state reached through the actor's +0x6C pointer (plus four bytes):
  * +0x2C is the spawned render part and is reloaded on every access. */
@@ -81,9 +81,9 @@ void spawnActorChildEffectScaledDirection(u8 *entity) {
     }
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = zero;
     {
-        s32 *callbackSlot = &gMainObjTimerCallbacks;
+        s32 *callbackSlot = &gScriptCmdCallbackTable;
         u8 *scriptPtr = entity + 0x18;
-        _call_via_r2(scriptPtr, entity + 0x22, *callbackSlot);
+        startScriptStep(scriptPtr, entity + 0x22, *callbackSlot);
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) + 1;
         scriptPtr += *(s16 *)(entity + 0x22) * 2;
         {

@@ -1,0 +1,373 @@
+# Matching and import findings
+
+Findings and repair log for the DRACULA AGB1 project: import-time extent defects, app/infrastructure
+issues, and compiler-matching levers.
+
+Baseline for comparison: commit `c0108aa` (the original save as committed before this session).
+App versions: started on 1.0.11-rr.1 (branch build), upgraded to 1.0.13-rr.1, then 1.0.14-rr.1 (release channel).
+
+## Result
+
+| Metric | Baseline (`c0108aa`) | Now | Delta |
+|---|---:|---:|---:|
+| Matched functions | 3,894 | 4,137 | **+243** |
+| Set aside (`asm`) | 368 | 317 | −51 (phantom deletions, recovered functions matched) |
+| Layout entries | 4,551 | 4,797 | +246 (282 functions added, 36 phantoms deleted) |
+
+A large share of the new matches is directly attributable to the repairs below: 3 boundary cuts, 30+ extent
+extensions, 1 compiler-profile correction, 7 source restorations, six re-point pairs, two jump-table/data
+splits, three recovered 4-byte prologue stubs, **282 functions recovered from gaps the importer never declared**,
+and numerous phantom deletions. The remainder came from autopilot/deep-permuter passes and the app's token-free
+local-source reuse. Many agent notes blamed "terminal compiler walls"; the corrected bytes matched within
+4–45 attempts.
+
+## Root cause
+
+The wrong function extents were **already present in the baseline**, not introduced by the migration. In the
+original project these functions were best attempts (scores 100–1000), never matches. The defect originates in
+the initial port/import of the ROM: the GBA splitter records function ends at the return instruction and
+excludes the function's own trailing literal pool and alignment pad. The pool bytes are then either left
+outside the declared extent (compiled object emits its own pool → permanent extra diff rows) or misclassified
+as tiny separate `asm` functions (`pad_*`, `sub_080…` 2–20 byte entries). One such artifact was a zero-byte
+function (`sub_0801569A`) which the newer app's manifest validator rejected outright, blocking every sync.
+
+A second sub-type of the same import bug: the splitter sometimes placed a function start **on a literal-pool
+word** rather than at the real prologue 2–4 bytes later. The "function" then began with the halfwords of another
+function's constant (e.g. `sub_0805B878` began with `subs r0,r6,r6; lsrs r7,r4,#1`, which are really the two
+halfwords of `0x08671BB0` loaded by `sub_0805B808`). Agents interpreted these as linker leftovers or a
+non-standard calling convention and set the entry aside; correcting the address made 7 of 8 such cases match.
+
+Two further shapes of the same import bug appeared in the larger cases: a function could be declared as a
+**4-byte `pad_*` prologue stub** with its entire body unlisted (`pad_08054910`, `pad_08075E4C`, `pad_080B4F94`
+— all matched once extended to 488/336/196 bytes), and a jump-table dispatcher could end at `mov pc,r0` with
+its 0x81-entry table and case code split into large "functions" (`sub_08084500`, 1,188 bytes real). In both
+cases a literal-reference scan against the ROM identified the true owner and end address.
+
+The migration was the **trigger**, not the cause: the newer build validates manifests strictly and judges
+saved C against these extents, so the old latent defect became visible. The dev fixed the zero-size crash in
+1.0.13 ("a function without a recorded size no longer stops saving"; reader skips zero-size entries with no C).
+
+## Repairs applied
+
+All edits were made with a DB backup and a manifest backup under `backups/`, verified against the ROM bytes at
+the target address, and validated with the app's own `_manifest` validator before resuming sync.
+
+### Boundary cuts (declared extent too long — the trailing bytes were the *next* function's prologue)
+
+| Function | Size |
+|---|---|
+| `sub_080548C8` | 76 → 72 |
+| `sub_08075DA4` | 172 → 168 |
+| `sub_080B4F34` | 100 → 96 |
+
+### Extent extensions (declared extent too short — excluded the function's own pool/pad)
+
+| Function | Size | Notes |
+|---|---|---|
+| `sub_080AD8D4` | 128 → 132 | phantom `sub_080AD956` removed |
+| `sub_08012704` | 360 → 364 | |
+| `sub_0808AFD4` | 104 → 108 | bad 135-score source replaced with correct 300-score C |
+| `sub_08053DFC` | 264 → 268 | |
+| `sub_0804964C` | 68 → 72 | phantom `sub_08049692` removed |
+| `sub_0807FB98` | 148 → 152 | |
+| `sub_08032A04` | 72 → 76 | invalid 115-score source replaced with correct 200-score C |
+| `sub_080BA79C` | 60 → 64 | invalid 135-score source replaced with correct 200-score C |
+| `sub_080B8084` | 78 → 84 | fence/r7 135-score source replaced with correct 300-score C |
+| `sub_0807F5E0` | 148 → 152 | |
+| `sub_08084348` | 148 → 152 | |
+| `sub_08079DF0` | 348 → 352 | |
+| `sub_0806A5C8` | 474 → 484 | stale 365 source replaced with correct 500-score C; two phantoms removed |
+| `sub_08082B58` | 190 → 208 | |
+| `sub_0808154C` | 218 → 236 | |
+| `sub_08081AE8` | 190 → 208 | saved 1325 source was known-wrong; an agent wrote fresh C and matched |
+| `sub_0801565C` | 60 → 64 | absorbed `sub_0801569A`; exact match later found by local-source reuse (`remaining` vs `t`) |
+| `sub_0808039C` | 202 → 220 | |
+| `sub_0804C2F8` | 240 → 248 | pool phantom `sub_0804C3E8` removed |
+| `sub_08055840` | 74 → 84 | was set aside; reopened, score-500 source restored, phantom `sub_0805588A` removed |
+| `sub_080A36AC` | 300 → 324 | was set aside; reopened, score-1200 source restored |
+| `sub_08080920` | 200 → 220 | phantom `sub_080809E8` removed |
+| `sub_08061E34` | 32 → 44 | phantom `sub_08061E54` was three literal words (`0x02027A00`, `0x02021E90`, `0x0000127C`), not code; matched after 22 attempts |
+| `sub_08084500` | 78 → 1,188 | 0x81-entry jump table + case code; phantoms `sub_0808454E` (36 B) and `sub_08084572` (1,074 B) deleted — 2,461 attempts recovered; still open, best 9,860 (82.4%) |
+| `sub_0804006C` | 404 → 480 | mid-body split; phantom `sub_08040200` (76 B, 1,426 attempts) deleted; matched |
+| `sub_080121F8` | 154 → 256 | unlisted tail through `bx r1` + pool word; still open, best 80 |
+| `sub_080BF7C8` | 890 → 904 | phantom `sub_080BFB42` was its own `bx r1` + `Smsh` string; re-set aside as m4a ARM blobs |
+| `sub_080BFDBE` | 594 → 610 | phantom `sub_080C0010` was its `bx r1` tail + literal; still open, no match yet |
+| `sub_08085158` | 566 → 576 | own `pop`/`bx r1` epilogue + referenced literal `0x1508` |
+| `sub_080B4DD4` | 138 → 352 | five referenced literal words + tail pool; matched after 45 attempts |
+| `pad_08054910` | 4 → 488 | 4-byte prologue stub; entire body unlisted; matched after 4 attempts |
+| `pad_08075E4C` | 4 → 336 | same; matched after 11 attempts |
+| `pad_080B4F94` | 4 → 196 | same; matched after 54 attempts |
+| `sub_08012A94` | 416 → 432 | **still unmatched** (see below) |
+| `sub_08012C44` | 416 → 432 | **still unmatched** (see below) |
+
+### Compiler-profile correction
+
+`sub_080825EC` (192 → 212 bytes) plus its exact compiler range changed from
+`-mno-thumb-interwork -O2 -fno-strength-reduce` to `-mthumb-interwork -O2 -fno-strength-reduce`
+(12 of its 12 nearest matched neighbours use the latter). Body became byte-exact and it matched.
+
+### Re-point fixes (neighbour starts on a literal-pool word)
+
+Six pairs had a set-aside neighbour whose `vram` pointed at a pool word instead of the real prologue. For each,
+the preceding function was extended through its literal and the neighbour was re-pointed to the real entry with
+the same end address; `rom_offset`, target and symbol were re-derived, and the manifest layout/`set_aside` vram
+updated. The neighbour's set-aside status was preserved unless the judge matched it.
+
+| Preceding function | Re-pointed neighbour | Result |
+|---|---|---|
+| `sub_0805B808` 110 → 116 | `sub_0805B878` 460 → 388 @ `0x0805B87C` | both matched (agent / reused) |
+| `sub_08021200` 136 → 140 | `sub_0802128A` 54 → 52 @ `0x0802128C` | both matched (`restored` + autopilot) |
+| `sub_080653B0` 240 → 244 | `sub_080654A0` 392 → 388 @ `0x080654A4` | preceding matched; neighbour remains set aside with corrected bytes |
+| `sub_0801E0DC` 76 → 80 | `sub_0801E12A` 54 → 52 @ `0x0801E12C` | both matched (`restored` + autopilot) |
+| `sub_080B9F64` 84 → 88 | `sub_080B9FB8` 4 B deleted @ `0x080B9FB8` | both matched; score-200 note said all 38 body insns were exact and only the `0x08671BB0` pool word was excluded |
+| `sub_08001614` 16 → 20 | `sub_08001626` 54 → 52 @ `0x08001628` | both matched; six agents had identified the 2 phantom leading bytes |
+
+`sub_08061E34` / `sub_08061E54` is a variant of the same pattern: the neighbour was **pure pool data**, not a
+misaligned function, so it was deleted rather than re-pointed. It had burned 1,180 attempts on a "literal-pool
+leaf wall"; the real function matched on the first 22 attempts with the three words inside its own extent.
+The same pure-data case was `sub_0803CE96` (12 B, 1,540 attempts, no function referenced the bytes) — deleted.
+
+### Functions the splitter never declared
+
+A literal-pointer / `bl`-target scan over the ROM found gaps containing real code with no function entry at all.
+**282 such functions were added** in seventeen batches (5 pilot, six batches of 10, six batches of 30, a final
+23, and three smaller batches from an external runtime recomp cross-check — see below). One (`sub_0805A500`,
+244 B) matched at score 0 after 13 attempts; all were registered as `open` with a symbol, target bytes, a Thumb
+disassembly and a manifest layout entry, with no attempt or note history — the cleanest work in the project.
+
+### Cross-check with the Circle of the Moon static recomp
+
+`Zaxaerith/CastlevaniaCircleOfTheMoonRecomp` (gbarecomp, same AAME ROM) publishes runtime-discovered function
+seeds in `game.toml` (~222 cart addresses) and a full ~4,092-entry guest symbol map in `src/game/symbol_map.cpp`.
+Those are addresses the recomp's interpreter **actually executed**, so they are independent evidence of real code.
+The published C is machine-translated CPU-state code, not semantic C — worthless as a donor — but the addresses
+are valuable:
+- 106 of the `game.toml` seeds matched our existing starts, 93 were mid-body jump targets, 23 were in gaps.
+- Of the gap seeds, 10 had real Thumb prologues and passed `function_at()` + ownership checks; 8 were added
+  (`sub_08002C08`, `sub_0800377C`, `sub_0805F194`, `sub_0805F31C`, `sub_0805F590`, `sub_0805F7BC`,
+  `sub_0806E054`, `sub_080C23F8`). Two IWRAM `code_copy` sources (`0x080C3CA8`, `0x080C40FC`) were excluded
+  as unmatchable at ROM base.
+- The full symbol map then yielded only 3 more unverified gap prologues, all added: `sub_0800022C` (572 B),
+  `sub_0806BCD8` (1,988 B), `sub_08085440` (3,584 B). Each contained only mid-body jump targets, not other
+  functions.
+
+After this, of 4,092 recomp addresses: 438 match our starts, 3,271 are mid-body, and every gap prologue is
+covered. The recomp angle is exhausted.
+
+The high-confidence filter ended up using the app's own machinery rather than a custom heuristic:
+`decompnet.consoles.gba.split.function_at(rom, addr, limit, name)` derives a missed function's extent from its
+prologue, first return and owned literal pool, and **rejected a candidate our heuristic accepted**
+(`0x0801200`). Candidate starts came from pointer/`bl` evidence, then each was checked for: all own literal
+references inside the extent, no literal owned by an existing function inside it, no overlap, and an end at a
+prologue or existing function start. Of 293 raw candidates, 248 passed; custom heuristics without `function_at`
+passed only 2–10. The app's UI "Find missed functions" is N64-only; the GBA implementation lives in the console
+module but is not exposed.
+
+Batches were inserted with the app closed (it holds DB write locks for minutes), a DB + manifest backup per batch,
+`progress._manifest` validation, and a restart afterwards. Each batch was also **prepended to `config["priority"]`
+and the manifest `priority` array** (newest first), so agents worked the fresh functions before anything with a
+history. The operator unmarked entries as soon as each received its first compile. A batch used the forced-stop
+window of a frozen app whenever one occurred: stop → verify → insert → validate → detached restart, so no extra
+downtime was needed. At the point this was written, the verified backlog was exhausted (the two earlier re-scan
+candidates were superseded by the recomp cross-check).
+
+A batch is safe only with the app closed: it holds DB write locks for minutes and an in-place insert once waited
+>5 minutes. Each batch used fresh DB + manifest backups and post-insert manifest validation. Watch for stale
+priority names after a batch — two earlier entries (`sub_0802CC98`, `sub_08027B48`) were matched and renamed by
+the app, leaving dead names that were later removed. When agents stopped picking up priority functions,
+`claim_ahead` was failing: `claim_ahead.py:115 → claim_state.brief → progress.sync → _StillFailing` with a cached
+"you hold another claim: `sub_080008A0`" error. Removing the stale priority names and restarting restored claim
+dispatch; the app had also cleaned its own expired claim rows during shutdown.
+
+## Unresolved
+
+`sub_08012A94` and `sub_08012C44` (twins, both 432 bytes, open, best 200) have all 203 instructions present
+and differ by exactly one row: ROM `adds r3,r7,#0` vs agbcc `movs r3,#0` for `i = status` with `status = 0`.
+Every C spelling, declaration permutation, type, volatile/register hint, flag profile, repair family and
+`prove_chain` has been tried without moving off 200. Both are left open with no active claim so the token-free
+local-source reuse path can still solve them — a single source variant emitting the register copy should fix both.
+
+Set-aside verdicts are not always final: `sub_08094A40` was labelled a permanent commutative-AND coloring wall
+and matched at score 0 after 1,144 attempts. The single-register ties listed below are plausible reuse targets,
+but each already has 100–1,400 attempts behind it.
+
+Several other open functions are genuine compiler walls (frameless-leaf LR frames, high-register coloring
+ties, linker-level interworking veneers) with 100–500 attempts across many models. A set-aside audit of 347
+entries found two further extent mislabels (`sub_08055840`, `sub_080A36AC`), both repaired above; the remaining
+small entries are padding, literal fragments or BIOS stubs, and the larger ones are documented toolchain ceilings.
+`sub_080654A0` (388 B, re-pointed to `0x080654A4`) is still set aside: its old verdict ("non-standard calling
+convention, hand-written asm") was based on the pool-word halfwords now excluded from its extent, so the reason
+is obsolete, but 1,140 attempts stayed between scores 17,805 and 18,005 and there is no preserved source — a
+new agent would need to reconstruct a large function from scratch.
+
+Two set-asides are **genuine not-C cases**, not extent defects. `sub_080BF7C8` (904 B) is `m4aSoundMain`
+(magic `0x68736D53`) with two inline raw ARM opcode blobs entered via `add rX,pc,#4; bx rX`; none of the 4,131
+matched sources uses inline asm, while the other m4a functions in the same region match without such blobs.
+`sub_080BFDBE` (610 B) has a hand-crafted split prologue and a `pop {r3}; bx r3` return that agbcc cannot emit;
+agents reached `not_c` after the extent fix. Leave both set aside — unlike the cases above, their verdicts are
+about code shape, not wrong bytes.
+
+Still open but close: `sub_080121F8` (256 B, best **80**, unclaimed), `sub_08085158` (576 B, best 560) and
+`sub_08084500` (1,188 B, best 9,860 / 82.4% after reconstructing the switch case bodies from the operator note).
+
+## Final audit — systematic hunt for remaining matchable functions
+
+After the recovery batches, seven read-only phases checked every remaining angle for functions that should match
+but don't:
+
+| Phase | Check | Result |
+|---|---|---|
+| 1 | `function_at()` extent comparison + twin/source detection | No new truncation. 3 exact-duplicate target pairs and 1 near-twin (`sub_08038C8C`, ~8% byte difference) |
+| 2 | Compile/verify donor sources against their twins | Reuse worked, but the donors were themselves unmatched (scores 215/225/455), so no score-0 win |
+| 3 | Compiler-profile misassignment vs matched neighbours | All 8 explicitly profiled functions already matched; all flag variants of the candidates had been tried |
+| 4 | Invalid "best" source restoration | 39 notes flag invalid bests, but only one lower-scoring payload exists (`sub_08084500` 2,460) and it is itself wrong; the earlier classic cases were already fixed |
+| 5 | Stale `report_boundary` entries | 2 open reports (`sub_0803157C`, `sub_080929BC`) both wanted to cut the function's own epilogue/pool — dismissed in the UI |
+| 6 | Score ≤ 30 near-matches with all instructions present | 42 candidates; 6 with concrete matched-donor evidence got reuse notes; the rest are long-run allocator walls |
+| 7 | Overlaps, unpromoted score-0 attempts, disk/DB source mismatches | 0 overlaps, 0 score-0 attempts unpromoted, 22 "mismatches" all a single trailing newline — benign |
+
+`function_at()` itself is conservative (first return, ignores trailing pools), so it under-reports extents we
+verified manually — do not re-flag those as truncations. The systematic angles are now exhausted: what remains
+is genuine frameless-leaf LR frames, allocator ties and hand-written ARM code, which only change if the toolchain
+or app changes.
+
+## Tool defects observed (not project-data problems)
+
+The following are defects or constraints in the app / repair library, not in any function's saved data. They
+surfaced as "needs attention" flags, stalls or manual work; none damaged a source or a match.
+
+### 1. Deep-proposal result key race (`KeyError: 'choices'`)
+
+`decompnet/app/deep_proposals.py:252` reads `result['choices']`, but the worker writes `result['candidates']` and a
+done-callback renames the key. Under DB-write contention the reader can win the race, get no `choices`, and fail
+the whole deep-lane turn. `sub_08096F5C` was flagged because of this; its saved data is intact (it is a genuine
+frameless-branchy-leaf wall with a semantically wrong score-325 best). Needs a library fix or a defensive `.get`.
+
+### 2. `nested_guard_repairs` prefix collision (`ValueError: substring not found`)
+
+`decomprepair/nested_guard_repairs.py:69` used `str.index(parts[1])` to locate the second `&&` operand. When that
+operand is a prefix of the first (`mask != 0` inside `mask != 0xC0`, `r_arm != 0` inside `r_arm != 0x30`) `index`
+returns 0, and the following `raw.rindex('&&', 0, cut)` raises. One crashing family aborts the whole proposal
+batch, so deep-permuter produced **zero** candidates for `sub_0800E644` and `sub_0800D860`.
+
+Resolved locally by changing `index` → `rindex` on that line (original backed up at
+`backups/nested_guard_repairs.py.orig`); with the patched library both functions generate candidates again
+(800 and 1,544). A source-side workaround — swapping the `&&` operands — also works, but the library fix covers
+every function with the same shape. This needs the same fix upstream; release 1.0.14-rr.1 reports itself current.
+
+### 3. Project-lock contention stalls the app as the project grows
+
+Repeated hangs (API timeouts, 50–93% CPU, 3.3–7.8 GB RSS, force-kill after 75 s) left **no exception in the log** —
+it simply stopped. The diagnostics show why: 51 `project-lock-diagnostics` warnings, 29 in phase
+**"Comparing saved files"**, with owners holding the project lock 5–16 s inside `progress.py:_sync`
+(`_merge_manifest`, `_hash`, `_reconcile_renames`, match-commit snapshots), and tool calls/autosave waiting ~5 s
+behind them. DB writes waited 2.9–4.1 s behind `progress.py:2762 (_sync)`; `history_summary.py:86 (build)` did
+full scans up to 3.7 s. This is a lock/verification stall, not OOM: the app's own maintenance actions, agents and
+tool calls all queue behind saved-file verification, which gets slower as the layout grows.
+
+A later freeze had a **different signature**: 97% CPU but only **211 MB RSS**, with a deep-permutation pass
+(`deep-pass_6`, `deep-permutation-pass 2ad762`) active when logging stopped at 05:29 and no further output for
+hours. That points to a CPU-bound loop/stall inside the deep pass rather than lock or memory pressure, so the
+thread caps and lock diagnosis do not explain every hang. Each freeze required `decomp stop` force-killing after
+75 s and a detached restart; the DB and manifest always validated afterwards.
+
+Two mitigating settings were applied by the operator: `maintenance_cpu_percent = 50` (was already set) and
+`worker_threads = 4` instead of the automatic 14 (16 cores − 2 reserved). Peak memory fell from ~7.8 GB to
+~3.3 GB, but the app still froze, so thread caps do **not** address this lock contention. Deep-pass concurrency
+(concurrent compiles / functions at a time / threads per function) is a separate set of controls and also needs
+capping before an autopilot/deep-permuter sweep.
+
+By the end of the session there were 12+ forced restarts and the project DB had grown to **6 GB** (~1.1M attempts,
+2.3M `reuse_trials`). The worst stall was a **485-second project-lock hold** in `progress.py:_sync` phase
+"Comparing saved files", while `/api/agents/stop` and UI requests sat 230+ seconds in `writer_gate.hold →
+store.tx`; `/api/stats` still answered, so this was a severe stall rather than a full freeze. Thread stacks were
+captured to `logs/request-lane-stacks.log` (copies in `/tmp/opencode/freeze_20261129_{decomp,stacks}.log`).
+The unused app cleanup tools cannot fix this: `reuse_trials` is not pruned by source cleanup (0 eligible attempts at
+7/14/30-day cutoffs) and compaction would reclaim only ~16 MB of free pages.
+
+A stale cached sync error was also observed blocking claim dispatch: `claim_ahead.py:115 → claim_state.brief →
+agent_tokens.candidate → core._function → progress.sync → _StillFailing("you hold another claim: sub_080008A0")`
+long after that claim was gone. Removing stale priority names and restarting restored dispatch.
+
+**Follow-up diagnosis (2026-11-30).** The 489-second freeze was traced to a **cross-process writer-lock
+convoy**, not just file verification: a project-lock hold in phase "Comparing saved files" had the owner stack
+`project_lock → progress.py:_sync:2845 → saves.py:_remember_revision:529 → store.py:tx → writer_gate.py:hold`.
+`writer_gate` is an `flock` on `2.sqlite3.writer.lock` shared by the app, `tool_reader_worker`,
+`permuter_worker` and `render_worker_child`, all of which hold the DB open; the writer waited ~490 s for that
+gate while every UI and agent request queued behind the project lock. Separately, `/api/map` and `/api/stats`
+repeatedly spent 8–11 s in `history_summary.py:40/86`: `summary()` falls back to a full scan of 1.29M attempts
+whenever `history_rewrites` records a correction (the batched edits above create many), and `recency()` has no
+incremental path at all — its cache is invalidated by `history_revisions` on nearly every attempt. With 31 GiB
+RAM but 7.3 GiB swapped and the app at ~9 GB RSS, every random read of the 6.9 GiB DB was amplified.
+
+Four leaked `judge.py` children (1h47–3h old, sleeping in futex) were removed. The live settings at that point
+were `worker_threads = 0` (automatic 14) with `reuse_auto = true` at 128 attempts / 120 s; the earlier
+`worker_threads = 4` and `maintenance_cpu_percent = 50` were no longer in effect. They are now
+`worker_threads = 2`, `iterative_threads = 2`, `reuse_attempts = 32`, `reuse_seconds = 300`, with autopilot
+still enabled. Afterwards `/api/stats` answered in 0.08 s (was 10.9 s under load), instantaneous CPU fell to
+~12% and no new project-lock warning appeared. RSS and swap did not drop (that needs a restart or DB
+compaction), and the writer-gate and history-summary hot paths remain: this is a mitigation, not a fix.
+
+More fundamentally, every repair in this document was made **outside the app's supported write path**: GBA has no
+extent adapter (`propose_change` trim/split is MIPS-only), no supported boundary review, no "find missed functions"
+in the UI, and `suggest` refuses profile changes unless already exact. The app then has to reconcile our DB/manifest
+edits on the next sync (drafts moved to `unlisted/`, saved-file reverification), adding to the very lock pressure
+that stalls it. A native GBA extent adapter, missed-function finder and bulk-add/priority path would remove the
+friction; until then, edits must be batched with the app closed, backed up and validated, as described below.
+
+## Matching lever: `-fprologue-bugfix`
+
+Symptom: the target function is frameless -- it has no `push`/`pop` and ends in a bare `bx lr` -- but agbcc
+emits a saved-lr frame (`push {lr}` ... `pop {rN}; bx rN`) for any branching function. The body can be
+otherwise byte-exact and still fail on the frame alone.
+
+Fix: add `-fprologue-bugfix` to that function's flags:
+
+    agbcc -mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix
+
+Apply it function-only (`suggest` with `compiler`, `flags` and the exact source); neighbouring settings
+are unchanged. agbcc's `--help` documents it as "Prevent unnecessary saving of the lr register to the
+stack".
+
+Evidence (this project): 16 functions matched with it in one session, mostly small Thumb leaves --
+`signOf` (0x08014938), `sub_08014964`, `initCrossfadeGfxState` (0x0808BB54), `sub_080932F8`,
+`clearAttachedObjectAnimFlags`, `setAttachedObjectMode`, `sub_080C3B0C`, `sub_080C39A8`,
+`sub_080C39CC`, `sub_080C3A6C`, `sub_080C3A48`, `sub_080C3A20`, `sub_080C3AC0`, `sub_080C3B80`,
+`sub_0804CC18`, `getMotionData`.
+
+Caveats:
+
+- Validate per function with `try_compiler`; it is not a project-wide flag. External GBA decomps report
+  at least one ROM where the opposite holds (their ROM keeps the framed leaf epilogue), so the target
+  bytes decide.
+- It only removes the frame. Remaining diffs (register allocation, literal placement) still have to be
+  resolved in C; the flag pays off when the body is already byte-exact or nearly so.
+- Frameless and `bx lr`-ending is required: a target with a real `push`/`pop` should not be judged with it.
+- Companion recipe for switches: when the target lowers a small switch to a compare ladder, the case
+  order in C controls the return-stub order (`sub_080932F8` matched only after `case 4` was written
+  before `case 1`/`case 2`).
+
+## Procedure used for an extent repair
+
+1. Confirm the proposed end from **ROM bytes**, not from agent notes (some notes contain typo'd addresses).
+2. Ownership check: the trailing bytes must be referenced by this function's own code (pcrel `ldr` into the pool)
+   or be the next function's prologue. A return instruction (`4700` / `7047`) at the proposed end means the
+   report is cutting off the function's own return — do not apply it.
+3. Back up `progress/decompdecomp.json` and the project DB to `backups/` (on the real disk; `/tmp` is a 16 GB
+   tmpfs and filled up once).
+4. In one transaction: extend `size`/`n_insns`/`target`, delete the pool phantom row + claim + symbol, update the
+   function's symbol size; mirror the layout/`set_aside` change in the manifest. For source restores, set
+   `best_source` to the known-good payload digest and restore `best/<name>.c`.
+5. Validate with `progress._manifest(...)`; the first validation may transiently fail while the app moves the
+   phantom's draft to `unlisted/` — re-check after the move.
+6. For a re-point case, instead of deleting the neighbour: set its `vram`, `rom_offset`, `size`, `n_insns` and
+   `target` from the ROM at the real prologue address, update its symbol and the manifest layout/`set_aside` vram,
+   and keep the same end address. Check no other function starts inside the new range.
+7. For a missing function, close the app first: find the start via pointer/`bl` evidence, derive the exact extent
+   with `consoles.gba.split.function_at`, reject any range containing a literal owned by an existing function,
+   then insert the row/symbol/target/disassembly and manifest layout entry. Prepend the names to `priority` in both
+   the DB config and the manifest (the app's own `set_priority` prepends too — newest first). Validate and restart.
+8. Let the agents recompile. Do not hand-edit the manifest while the app is running without checking the DB lock;
+   repeated app hangs required a forced stop/restart (API timeouts, 50–93% CPU, 3–9 GB RSS, DB write lock held for
+   minutes). The DB kept every match; the manifest needed one restart cycle to flush the most recent one. Relaunch
+   with `setsid nohup decomp … &` so the app survives the agent harness's background shell tasks. Routine single
+   repairs can be made in place with `busy_timeout`; batch work is safer with the app closed.

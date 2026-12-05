@@ -7,7 +7,7 @@ void updateActorWorldPosition(void *);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Runs the hit/damage responses for a weapon entity's owner and hitbox
  * sub-object: updates their collision state, spawns a contact effect, advances
@@ -41,7 +41,7 @@ void sub_08052538(void *self) {
             }
             argTable = (u32 *)0x08671BB0;
             slots = (u8 *)self + 0x18;
-            sub_080C31E4(slots, (u8 *)self + 0x22, *argTable);
+            startScriptStep(slots, (u8 *)self + 0x22, *argTable);
             {
                 u8 *slot;
                 slot = (u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self);

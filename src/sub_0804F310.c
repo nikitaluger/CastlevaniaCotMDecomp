@@ -3,7 +3,7 @@ s32 absYFromFocus(s32);
 s32 signOf(s32);
 s32 sub_08014964(s32);
 s32 getSpriteFacingSign(s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* If the view entity faces the target and the target lies within range of the
  * screen bounds, restarts the target's animation. */
@@ -30,7 +30,7 @@ void sub_0804F310(void *self)
         {
           *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) self) + 0x22))) * 2) + self)) + 0x19)) = 0;
           frameRoutine = (s32 *) 0x08671BB0;
-          sub_080C31E4(self + 0x18, self + 0x22, *frameRoutine);
+          startScriptStep(self + 0x18, self + 0x22, *frameRoutine);
         }
       }
     }

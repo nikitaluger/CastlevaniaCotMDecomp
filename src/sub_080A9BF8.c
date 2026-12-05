@@ -1,6 +1,6 @@
 s32 setObjectAnimation(s32, s32, s32, s32);
 s32 advanceAnimTrack(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 inline s32 ActorOf(void *obj)
 {
@@ -23,6 +23,6 @@ void sub_080A9BF8(void *arg0)
     setObjectAnimation(actor, anim, 0x2C, 0);
     *((s8 *) (((u8 *) (((*((s16 *) (((u8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
     actor = 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *((s32 *) actor));
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *((s32 *) actor));
   }
 }

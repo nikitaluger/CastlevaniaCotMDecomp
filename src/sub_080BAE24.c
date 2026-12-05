@@ -2,7 +2,7 @@
  * extra field, reset the step byte and restart the script callback. */
 extern void sub_080BB940(void *, void *);
 extern void setFacingDirection(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080BAE24(void *arg0) {
     u8 *actor = (u8 *)arg0;
@@ -16,7 +16,7 @@ void sub_080BAE24(void *arg0) {
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
         {
             s32 *advanceCb = (s32 *)0x08671BB0;
-            sub_080C31E4(actor + 0x18, actor + 0x22, *advanceCb);
+            startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
         }
     }
 }

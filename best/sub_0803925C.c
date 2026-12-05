@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void installUpdateHandler(u8 *, u8 *, void *);
 extern void sub_080397B0(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 struct EffectPart3925C {
   u8 unk0;
@@ -61,7 +61,7 @@ extern u8 gSpriteAnimDataTable[];
 extern struct EffectTemplate3925C gEffectGfxTable[];
 extern u32 gKind8EffectKindTable[];
 extern u16 D_080CF0C4[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 void sub_0803925C(struct ScriptedObject3925C *arg0)
 {
@@ -99,8 +99,7 @@ void sub_0803925C(struct ScriptedObject3925C *arg0)
   work->gfx = allocEffectPart();
   if (work->gfx == NULL) goto fail;
   work->gfx->kind = 0;
-  layer = 8;
-  work->gfx->layer = 8;
+  work->gfx->layer = layer = 8;
   work->gfx->priority = 1;
     priority = 1;
   work->gfx->gfxIndex = gEffectGfxTable[work->kind].gfxIndex;
@@ -141,9 +140,9 @@ main:
   arg0->flags |= 0x1000;
   scriptBytePtr = (u8 *)((u32)(2 * arg0->index) + (u32)arg0) + 0x19;
   *scriptBytePtr = 0;
-  scriptOps = (u32 *)gMainObjTimerCallbacks;
+  scriptOps = (u32 *)gScriptCmdCallbackTable;
   scriptPtr = ((u8 *)arg0) + 0x18;
-  _call_via_r2(scriptPtr, ((u8 *)arg0) + 0x22, *scriptOps);
+  startScriptStep(scriptPtr, ((u8 *)arg0) + 0x22, *scriptOps);
   scriptBytePtr = (u8 *)((u32)(2 * arg0->index) + (u32)arg0) + 0x19;
   *scriptBytePtr = (u8)((*scriptBytePtr) + 1);
   scriptPtr += (u32)(2 * arg0->index);

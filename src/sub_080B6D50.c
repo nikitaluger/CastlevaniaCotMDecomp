@@ -3,7 +3,7 @@ extern s32 stepAnimationTrack(s32, u8 *);
 extern s32 moveEntityWithCollision(u8 *, s32);
 extern s32 sub_0809856C(s32, u8 *, s32);
 extern s32 sub_080B72CC(u8 *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct ScriptStepObj {
     u8 pad0[0x22];
@@ -46,6 +46,6 @@ void sub_080B6D50(struct ScriptStepObj *self)
         *(u8 *)(*(u8 **)(work + 0x28) + 1) = zero;
         *((u8 *)self + self->stepIndex * 2 + 0x19) = zero;
         handlerTable = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)self + 0x18, (u8 *)&self->stepIndex, *handlerTable);
+        startScriptStep((u8 *)self + 0x18, (u8 *)&self->stepIndex, *handlerTable);
     }
 }

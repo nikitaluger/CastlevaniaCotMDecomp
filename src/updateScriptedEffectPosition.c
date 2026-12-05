@@ -9,7 +9,7 @@ extern u8 gMainWorkspace[];
 
 struct S2A { u8 flag; };
 
-void updateScriptedEffectPosition(u8 *effect) {
+/* Sync a scripted effect's position: update in-view flag from camera bounds, drive display state, then store fixed-point position and convert to camera-relative screen coordinates. */ void updateScriptedEffectPosition(u8 *effect) {
     void *sprite;
     void *fxState;
     u8 *motion;

@@ -4,7 +4,7 @@ extern s16 scalePercentSaturate16(u16, u16);
 extern void startEffectTimer(void *a, s32 b, s32 c);
 extern s32 signedRemainder(s32, s32);
 extern void _call_via_r1(void *a, s32 b);
-extern void _call_via_r2(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 extern void releaseActorEffectParts(void);
 
 struct S_02025FF0 { u8 _0[0x1510]; u8 b1510; };
@@ -12,7 +12,7 @@ extern struct S_02025FF0 gMainWorkspace;
 extern u8 gGameStatus[];
 extern u8 D_080E5BFC[];
 extern u8 D_080E5BC8[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Child render part allocated for the actor (offsets from m2c). */
 struct ChildConfigPart {
@@ -104,10 +104,10 @@ void spawnActorChildFromConfig(u8 *actor) {
 
     *((u8 *)((s16)*(s16 *)(actor + 0x22) * 2 + (u32)actor) + 0x19) = 0;
 
-    stepCallbacks = (u32 *)&gMainObjTimerCallbacks;
+    stepCallbacks = (u32 *)&gScriptCmdCallbackTable;
     {
         u8 *scriptState = actor + 0x18;
-        _call_via_r2(scriptState, actor + 0x22, *stepCallbacks);
+        startScriptStep(scriptState, actor + 0x22, *stepCallbacks);
         {
             u8 *stepSlot = (u8 *)((s16)*(s16 *)(actor + 0x22) * 2 + (u32)actor);
             *(u8 *)(stepSlot + 0x19) = (u8)(*(u8 *)(stepSlot + 0x19) + 1);

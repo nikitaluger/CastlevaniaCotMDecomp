@@ -1,8 +1,8 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void stepAnimationTrack(void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
-extern void *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, void *);
+extern void *gScriptCmdCallbackTable;
 
 /* Idle update for a scripted object: refresh its animation and, after a
  * 32-frame delay, play animation 5 and execute the next script command. */
@@ -29,9 +29,9 @@ void sub_0804AA48(void *arg0)
         ((u8 *)arg0)[scriptIdx * 2 + 0x19] = 0;
 
         {
-            void **lit = &gMainObjTimerCallbacks;
+            void **lit = &gScriptCmdCallbackTable;
             scriptPos = (u8 *)arg0 + 0x18;
-            sub_080C31E4(scriptPos, (u8 *)arg0 + 0x22, *lit);
+            startScriptStep(scriptPos, (u8 *)arg0 + 0x22, *lit);
         }
 
         scriptIdx = *(s16 *)((u8 *)arg0 + 0x22);

@@ -7,7 +7,7 @@ extern void updateActorWorldPosition(void *);
 extern s32 updateObjectDisplayState(void *, void *);
 extern void sub_08013C8C(void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script-driven enemy update: run the hit/collision helpers, then advance the
  * script step and dispatch its handler from the entity's function table. */
@@ -47,7 +47,7 @@ void runScriptedEnemy(void *arg0) {
         audioCmd = (s32 *)0x08671BB0;
         scriptData = self;
         scriptData += 0x18;
-        sub_080C31E4(scriptData, self + 0x22, *audioCmd);
+        startScriptStep(scriptData, self + 0x22, *audioCmd);
         idx2 = *(s16 *)(self + 0x22) * 2;
         *(u8 *)((u32)idx2 + (u32)self + 0x19) = *(u8 *)((u32)idx2 + (u32)self + 0x19) + 1;
         idx2 = *(s16 *)(self + 0x22) * 2;

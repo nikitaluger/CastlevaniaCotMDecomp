@@ -6,7 +6,7 @@ s32 sub_0809295C(void)
     return -1;
 }
 
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* When the entity's group has state 1 at +0xE, latch it into +0xC, clear the
  * entity's current script slot flag and re-dispatch its command script. */
@@ -19,7 +19,7 @@ void sub_080922A4(void *arg0)
         *(s16 *)(group + 0xC) = state;
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         pp = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
     }
 }
 
@@ -33,7 +33,7 @@ void sub_0809310C(void *arg0)
         *(u8 *)(*(u8 **)(group + 4) + 1) = 0;
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         pp = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
     }
 }
 

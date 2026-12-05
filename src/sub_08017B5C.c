@@ -1,10 +1,10 @@
 extern u8 D_0866D57C[];
 extern u8 D_0866D56C[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u32 gMenuScriptCallback;
 
 void _call_via_r1(void *, void *);
-void _call_via_r2(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void _call_via_r3(void *, void *, u32, u32);
 void setAnimationFrame(u32, void *, u32, u32);
 

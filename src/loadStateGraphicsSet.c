@@ -6,7 +6,7 @@ extern u8 sub_0806DDF4(void);
 
 /* Load one of four graphics sets into VRAM according to the current state's
  * type, then retint four sprite attributes to point at the loaded tiles. */
-void loadStateGraphicsSet(u16 *arg0) {
+void loadStateGraphicsSet(u16 *spriteAttrs) {
     u32 gfxIndex;
     u32 typeCode;
     u8 *base;
@@ -28,10 +28,10 @@ void loadStateGraphicsSet(u16 *arg0) {
     postDisplaySprite((void *)1, (void *)(0x06003DE0 + shift), (void *)(0x06005F60 + shift), 0x80, 0x10);
     for (i = 0; i < 4; i++) {
         if (gfxIndex != 0) {
-            *arg0 = (*arg0 & 0x0FFF) | (0xC0 << 7);
+            *spriteAttrs = (*spriteAttrs & 0x0FFF) | (0xC0 << 7);
         } else {
-            *arg0 = (*arg0 & 0x0FFF) | (0xA0 << 7);
+            *spriteAttrs = (*spriteAttrs & 0x0FFF) | (0xA0 << 7);
         }
-        arg0++;
+        spriteAttrs++;
     }
 }

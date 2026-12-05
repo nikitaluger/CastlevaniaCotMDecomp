@@ -3,18 +3,30 @@ extern void sub_080C31E0(void *, void *);
 extern void sub_08071A20(void *, s32);
 extern void setSpriteScreenPosition(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
+typedef struct Rec_sub_0806F4C0_other {
+    u8 pad0[0x38];
+    void * m38;
+} Rec_sub_0806F4C0_other;
+typedef struct Rec_sub_0806F4C0_sprite {
+    u8 pad0[0x2];
+    u16 m2;
+} Rec_sub_0806F4C0_sprite;
+typedef struct Rec_sub_0806F4C0_p {
+    u8 pad0[0x19];
+    u8 m19;
+} Rec_sub_0806F4C0_p;
 void sub_0806F4C0(u8 *entity) {
     u8 *state;
     u8 *objectData;
-    u8 *sprite;
+    Rec_sub_0806F4C0_sprite *sprite;
     u8 *gw;
     u16 *modePtr;
     s32 v;
-    u8 *other;
+    Rec_sub_0806F4C0_other *other;
     u16 otherFlags;
     state = *(u8 **)(entity + 0x6C) + 4;
     objectData = state;
@@ -55,10 +67,10 @@ void sub_0806F4C0(u8 *entity) {
     startEffectTimer(state + 0x2C, 0, (void *)0x08472A9C);
 
     other = *(u8 **)(entity + 0x28);
-    if (((otherFlags = *(u16 *)(*(u8 **)(other + 0x38) + 2)) & 0x10) == 0) {
-        *(u16 *)(sprite + 2) |= 0x10;
+    if (((otherFlags = *(u16 *)(other->m38 + 2)) & 0x10) == 0) {
+        sprite->m2 |= 0x10;
     } else {
-        *(u16 *)(sprite + 2) &= 0xFFEF;
+        sprite->m2 &= 0xFFEF;
     }
 
     do { {
@@ -69,11 +81,11 @@ void sub_0806F4C0(u8 *entity) {
 
     if (*modePtr == 1) {
         v = (s32)0xFFFD0000;
-        if ((*(u16 *)(sprite + 2) & 0x10) != 0)
+        if ((sprite->m2 & 0x10) != 0)
             v = 0x30000;
     } else {
         v = 0x30000;
-        if ((*(u16 *)(sprite + 2) & 0x10) != 0)
+        if ((sprite->m2 & 0x10) != 0)
             v = (s32)0xFFFD0000;
     }
     *(s32 *)(objectData + 8) = v;
@@ -82,9 +94,9 @@ void sub_0806F4C0(u8 *entity) {
     *(s32 *)(objectData + 0x14) = 1; } while (0);
 
     {
-        u8 *p;
+        Rec_sub_0806F4C0_p *p;
         p = (void *) ((0x22 + *(s16 *)(entity + 0x22) * 2) + (s32) entity);
-        *(u8 *)(p + 0x19) = 0;
+        p->m19 = 0;
     }
-    { const s32 *gMainObjTimerCallbacks_ptr = &gMainObjTimerCallbacks; sub_080C31E4(entity + 0x18, entity + 0x22, *gMainObjTimerCallbacks_ptr); }
+    { const s32 *gMainObjTimerCallbacks_ptr = &gScriptCmdCallbackTable; startScriptStep(entity + 0x18, entity + 0x22, *gMainObjTimerCallbacks_ptr); }
 }

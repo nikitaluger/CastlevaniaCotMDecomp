@@ -1,6 +1,6 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void createChildObject(void *, s32);
 extern void stepAnimationTrack(void *, void *);
 extern void startEnemyAction(s32, s32, void *, void *);
@@ -34,7 +34,7 @@ void sub_08040C70(void *arg0) {
     *(u8 *)(arg0 + (s32)*(s16 *)(arg0 + 0x22) * 2 + 0x19) = zero;
     stepFnTable = (const u32 *)0x08671BB0;
     steps = arg0 + 0x18;
-    sub_080C31E4(steps, arg0 + 0x22, *stepFnTable);
+    startScriptStep(steps, arg0 + 0x22, *stepFnTable);
     *(u8 *)(arg0 + (s32)*(s16 *)(arg0 + 0x22) * 2 + 0x19) += 1;
     steps += (s32)*(s16 *)(arg0 + 0x22) * 2;
     sub_080C31E0(arg0, *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 0x14) + *(u8 *)steps * 4));
@@ -53,7 +53,7 @@ void sub_080412F8(void *arg0) {
         startEnemyAction(0, sprite, (void *)work, (void *)anim);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         stepFnTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *stepFnTable);
+        startScriptStep(self + 0x18, self + 0x22, *stepFnTable);
     }
 }
 
@@ -69,7 +69,7 @@ void sub_080108FC(void *arg0) {
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) = 0;
     stepFnTable = (s32*)0x08671BB0;
     steps = self + 0x18;
-    sub_080C31E4(steps, self + 0x22, *stepFnTable);
+    startScriptStep(steps, self + 0x22, *stepFnTable);
     *(u8*)((s16)*(u16*)(self + 0x22) * 2 + self + 0x19) += 1;
     steps += (s16)*(u16*)(self + 0x22) * 2;
     sub_080C31E0(self, *(u32*)(*(u32*)(self + 0x14) + *(u8*)steps * 4));

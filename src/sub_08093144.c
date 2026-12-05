@@ -1,7 +1,7 @@
 extern void setObjectAnimationFrame(void *, void *, s32, s32);
 extern s64 isPlayerInEntityZone(void *);
-extern void sub_080C31E4(void *, void *, u32);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, u32);
+extern s32 gScriptCmdCallbackTable[];
 extern struct GameState { u8 _0[0x3C]; u16 mode; } gMainWorkspace;
 extern struct FrameEntry { s16 frame; s16 pad; } D_08100684[];
 
@@ -28,5 +28,5 @@ void sub_08093144(void *self) {
     *(u8 *)(*(u8 **)(work + 4) + 1) = 7;
     *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self) + 0x19) = zero;
     litp = (u32 *)0x08671BB0;
-    sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *litp);
+    startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *litp);
 }

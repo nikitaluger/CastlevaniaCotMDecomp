@@ -5,7 +5,7 @@ extern void stepDelayTimer(void *, void *);
 extern void cullOffscreenEntity(void *, void *);
 extern void sub_0806D588(void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0 {
     u8 _0[0x10];
     s32 f10;
@@ -19,7 +19,7 @@ struct S_02025FF0 {
     u16 f18C2;
 };
 extern struct S_02025FF0 gMainWorkspace;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Advances an entity's motion/animation and checks its collision row; clears
  * its state on a hit, then either dispatches the current handler or applies
@@ -68,8 +68,8 @@ extern s32 gMainObjTimerCallbacks;
             stateOffset += (u32)entity;
             stateBytePtr = (u8 *)stateOffset;
             *(u8 *)(stateBytePtr + 0x19) = 0;
-            callbacks = &gMainObjTimerCallbacks;
-            sub_080C31E4(entity + 0x18, entity + 0x22, *callbacks);
+            callbacks = &gScriptCmdCallbackTable;
+            startScriptStep(entity + 0x18, entity + 0x22, *callbacks);
         }
         *(u16 *)sprite = gMainWorkspace.f18C2;
         stepDelayTimer(vector + 0x1C, sprite);

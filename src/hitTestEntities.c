@@ -1,6 +1,6 @@
-extern struct Ent *D_020202B0;
-extern struct Ent *D_020202AC;
-extern struct Ent *D_020202A8;
+extern struct Ent *gCurrentAttacker;
+extern struct Ent *gHitListHead;
+extern struct Ent *gEntityListHead;
 
 struct Ent {
     u8 flags00;          /* bit 0x40: active / collidable */
@@ -24,49 +24,49 @@ struct Ent {
 
 /* Scan the collision list for the first entity the attacker overlaps, unlink
  * it, set its hit flags and return it; return 0 when nothing is hit. */
-struct Ent *hitTestEntities(struct Ent *attacker) {
-    struct Ent *candidate;
-    struct Ent **listLink;
+/* Scan the collision list for the first entity the attacker overlaps, unlink it, set its hit flags and return it; return 0 when nothing is hit. */ /* Scan the collision list for the first entity the attacker overlaps, unlink it, set its hit flags and return it; return 0 when nothing is hit. */ struct Ent *hitTestEntities(struct Ent *attacker) {
+    struct Ent *target;
+    struct Ent **link;
     s32 dist;
-    u16 hitFlags;
+    u16 flags;
 
     if (!(attacker->flags24 & 4))
         return 0;
     if (!(attacker->flags00 & 0x40))
         return 0;
-    if (attacker == D_020202B0) {
-        candidate = D_020202AC;
-        listLink = &D_020202AC;
+    if (attacker == gCurrentAttacker) {
+        target = gHitListHead;
+        link = &gHitListHead;
     } else {
-        candidate = D_020202A8;
-        D_020202B0 = attacker;
-        listLink = &D_020202AC;
+        target = gEntityListHead;
+        gCurrentAttacker = attacker;
+        link = &gHitListHead;
     }
-    if (candidate == 0)
+    if (target == 0)
         goto clear;
     while (1) {
-        if ((attacker->attackCat & candidate->vulnerableCat) && (1 & candidate->flags24) &&
-            (attacker->owner != candidate->owner) && (candidate->flags00 & 0x40)) {
-            dist = candidate->posX - attacker->posX;
+        if ((attacker->attackCat & target->vulnerableCat) && (1 & target->flags24) &&
+            (attacker->owner != target->owner) && (target->flags00 & 0x40)) {
+            dist = target->posX - attacker->posX;
             if (dist < 0) dist = -dist;
-            if (dist < (s32)(candidate->radiusX + attacker->radiusX)) {
-                dist = candidate->posY - attacker->posY;
+            if (dist < (s32)(target->radiusX + attacker->radiusX)) {
+                dist = target->posY - attacker->posY;
                 if (dist < 0) dist = -dist;
-                if (dist < (s32)(candidate->radiusY + attacker->radiusY)) {
-                    *listLink = candidate->next;
-                    hitFlags = 1 | candidate->status;
-                    candidate->status = hitFlags;
-                    if (attacker->flags04 & 0x200) candidate->status = hitFlags | 2;
-                    return candidate;
+                if (dist < (s32)(target->radiusY + attacker->radiusY)) {
+                    *link = target->next;
+                    flags = 1 | target->status;
+                    target->status = flags;
+                    if (attacker->flags04 & 0x200) target->status = flags | 2;
+                    return target;
                 }
             }
         }
-        candidate = candidate->next;
-        if (candidate == 0)
+        target = target->next;
+        if (target == 0)
             goto clear;
     }
 
 clear:
-    *listLink = 0;
+    *link = 0;
     return 0;
 }

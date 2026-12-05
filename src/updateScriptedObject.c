@@ -32,7 +32,7 @@ extern void sub_080113A8(s32, void *);      /* advance an animation track */
 extern void executeMoveCommand(void *, s32, s32); /* effect at the work state's position */
 extern s32 sub_08013B5C(s32, void *);       /* apply the object's display state */
 extern s32 hitTestEntities(void *);         /* hit-test the collision target */
-extern void sub_0802CB5C(s32, void *);      /* refresh the sprite's frame parameters */
+extern void setSpriteFrameFromAnimIndex(s32, void *);      /* refresh the sprite's frame parameters */
 extern s32 sub_0805F9B4(s32, s32);          /* outside camera bounds? */
 extern void sub_080C31E0(void *, void *);   /* indirect cleanup callback */
 extern void sub_080C31E8(void *, void *, s32, void *); /* indirect script handler */
@@ -85,7 +85,7 @@ void updateScriptedObject(struct ScriptObject *obj)
       if (q[0x1A] != 1) {
         zero = 0;
         *(u16 *)stepState = zero;
-        sub_0802CB5C((s32)sprite, work);
+        setSpriteFrameFromAnimIndex((s32)sprite, work);
         sub_08005E80(0x18A);
         ((u8 *)(((u32)obj->stepIndex) * 2 + (u32)obj))[0x1B] = zero;
         {
@@ -118,7 +118,7 @@ void updateScriptedObject(struct ScriptObject *obj)
     executeMoveCommand(work, 0x16C1, 0);
   }
 lab_de:
-  sub_0802CB5C((s32)sprite, work);
+  setSpriteFrameFromAnimIndex((s32)sprite, work);
   *(u16 *)((u8 *)work->target + 0x14) = 0;
   coordOffset = 0x1278;
   cameraTable = gCameraState;

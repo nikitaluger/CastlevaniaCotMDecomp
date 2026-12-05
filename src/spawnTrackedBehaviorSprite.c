@@ -97,14 +97,14 @@ extern struct S_02025FF0 gMainWorkspace;
 extern u8 gCameraState[];
 extern u32 gBehaviorHandlerTable[];
 extern u16 D_081008CA[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void *allocSpriteObject(void);
 extern void *allocMotionTracker(void);
 extern s32 getSpawnBehaviorIndex(void);
 extern void *getMotionData(void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_08095418(void);
 extern void sub_08095438(void);
 
@@ -211,9 +211,9 @@ extern void sub_08095438(void);
     u8 *p = (u8 *) ((u32) (arg0->step * 2) + (u32) arg0);
     p[0x19] = 0;
   }
-  behaviorTable = gMainObjTimerCallbacks;
+  behaviorTable = gScriptCmdCallbackTable;
   p18 = ((u8 *) arg0) + 0x18;
-  sub_080C31E4(p18, ((u8 *) arg0) + 0x22, *behaviorTable);
+  startScriptStep(p18, ((u8 *) arg0) + 0x22, *behaviorTable);
   {
     u8 *p = (u8 *) ((u32) (arg0->step * 2) + (u32) arg0);
     p[0x19] = (u8) (p[0x19] + 1);

@@ -3,7 +3,7 @@ extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *, s32, void *);
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void releaseActorEffectParts(void);
 
 /* Per-frame counters and effect-kind words in the main workspace. */
@@ -106,7 +106,7 @@ void spawnActorChildEffect(u8 *entity) {
     *((u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity) + 0x19) = 0;
     callbackSlot = (s32 *)0x08671BB0;
     ctrlBase = entity + 0x18;
-    _call_via_r2(ctrlBase, entity + 0x22, *callbackSlot);
+    startScriptStep(ctrlBase, entity + 0x22, *callbackSlot);
     {
         u8 *desc = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
         *(u8 *)(desc + 0x19) = (u8)(*(u8 *)(desc + 0x19) + 1);

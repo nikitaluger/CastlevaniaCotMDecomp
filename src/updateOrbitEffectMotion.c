@@ -4,10 +4,10 @@ s32 sub_080BE5A4();
 s32 sub_080BE5FC(void *);
 volatile short setEffectPartState(s32, s32);
 s32 sub_080C31E0(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 extern s32 gTrigFuncTable[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 /* Update a trig-driven orbiting effect: reposition the sprite from its angle
  * and scale, integrate and clamp its angular and vertical velocity, wrap its
@@ -73,7 +73,7 @@ block_13:
     setObjectModeWord(effectKind, 1);
     setEffectPartState(*(s32 *)((u8 *)orbitState + 0x34), 2);
     *(s8 *)((u8 *)(*(s16 *)((u8 *)entity + 0x22) * 2 + entity) + 0x19) = 0;
-    callbackTable = gMainObjTimerCallbacks;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *callbackTable);
+    callbackTable = gScriptCmdCallbackTable;
+    startScriptStep(entity + 0x18, entity + 0x22, *callbackTable);
   }
 }

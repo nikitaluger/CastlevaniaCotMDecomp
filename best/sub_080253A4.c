@@ -5,7 +5,7 @@ extern s32 randomSignedOffset(s32);
 extern void randomizeLaunchOffsets(void *, void *);
 extern void sub_08014B1C(s32, s32, s32, s32);
 extern void setSpriteFlip(s32, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080253A4(void *arg0)
 {
@@ -50,7 +50,7 @@ void sub_080253A4(void *arg0)
                 *(u8 *)(entity + scriptIndex * 2 + 0x19) = 0;
                 {
                     s32 *callbacks = (s32 *)0x08671BB0;
-                    do { _call_via_r2(entity + 0x18, entity + 0x22, *callbacks); } while (0);
+                    do { startScriptStep(entity + 0x18, entity + 0x22, *callbacks); } while (0);
                 }
             }
             return;

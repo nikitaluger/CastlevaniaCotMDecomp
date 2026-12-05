@@ -4,7 +4,7 @@ extern s32 sub_08091890(s32, s32);
 extern void sub_080C31E0(void *, void *);
 extern void sub_0801131C(void *, void *, u8 *);
 extern void setAnimationFrame(void *, void *, s16, s32);
-extern void _call_via_r2(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 extern u32 D_08671BB0[];
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
@@ -106,7 +106,7 @@ tail:
         {
             u32 *dispatchTable;
             dispatchTable = D_08671BB0;
-            _call_via_r2(entity + 0x18, entity + 0x22, dispatchTable[0]);
+            startScriptStep(entity + 0x18, entity + 0x22, dispatchTable[0]);
         }
         slot = *(s16 *)(entity + 0x22);
         p = (u8 *)((u32)slot * 2 + (u32)entity);

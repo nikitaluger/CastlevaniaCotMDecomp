@@ -1,5 +1,5 @@
-void sub_080BB984(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void updateProjectileOffset(void *, void *);
+void startScriptStep(void *, void *, s32);
 
 /* EWRAM scene/transition state: the current transition step and the saved
  * color/frame/display values used by the fade-in family. */
@@ -25,13 +25,13 @@ extern struct GfxState gCrossfadeGfxState;
 void sub_080BAF88(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *r0 = *(void **)(self + 0x3C);
-    sub_080BB984(r0, (u8 *)r0 + 0x48);
+    updateProjectileOffset(r0, (u8 *)r0 + 0x48);
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0xF0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *nv;
             nv = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *nv);
+            startScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }

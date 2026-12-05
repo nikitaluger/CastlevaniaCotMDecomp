@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *obj, s32 state, void *handler);
+extern void startScriptStep(void *obj, s32 state, void *handler);
 
 /* Initialize a falling-projectile object: start it at its target height, set
  * the fall limit to infinity, mark it active (flag 0x800), install the
@@ -15,5 +15,5 @@ void sub_0808E6C0(void *obj)
     *(void **)((u8 *)obj + 0x14) = (void *)0x0808E6F5;
     state = 1;
     *(u16 *)((u8 *)obj + 0x22) = (u16)state;
-    sub_080C31E4(obj, state, (void *)0x0808E6F5);
+    startScriptStep(obj, state, (void *)0x0808E6F5);
 }

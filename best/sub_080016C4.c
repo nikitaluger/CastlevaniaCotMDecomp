@@ -1,19 +1,16 @@
-extern void sub_08000BE8(void *);
 
-void sub_080016C4(u8 *arg0, u32 arg1)
+void sub_08000BE8(u8 *block);
+void sub_080016C4(u8 *arg0, s32 arg1)
 {
-    u8 *p = arg0;
-    u32 mask = (u32)(0x10000 << arg1) >> 16;
-    u16 val = *(u16 *)(p + 0x34);
-    if (mask & val) {
-        u16 nv = val & ~mask;
-        s32 zero = 0;
-        u32 off;
-        *(u16 *)(p + 0x34) = nv;
-        off = arg1 << 4;
-        p += 0x3C;
-        p += off;
-        sub_08000BE8(*(void **)p);
-        *(u32 *)p = zero;
+    u16 mask = (u16)((0x10000 << arg1) >> 16);
+    u16 flags = *(u16 *)(arg0 + 0x34);
+    if (flags & mask) {
+        u16 f = flags & ~mask;
+        u32 zero = 0;
+        void **slot;
+        *(u16 *)(arg0 + 0x34) = f;
+        slot = (void **)(arg0 + 0x3C + (arg1 << 4));
+        sub_08000BE8(*slot);
+        *slot = (void *)zero;
     }
 }

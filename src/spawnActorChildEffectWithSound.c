@@ -6,11 +6,11 @@ extern s16 scalePercentSaturate16(u16, s32);
 extern void setDirectionVector(void *, u8);
 extern void releaseActorEffectParts(void);
 extern void _call_via_r1(void *, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gGameStatus[];
 extern u32 D_084DE7BC;
 extern u32 D_084DE884;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Work state reached through the entity's +0x6C pointer (plus four bytes):
  * +0x2C is the spawned render part and is reloaded on every access. */
@@ -84,9 +84,9 @@ void spawnActorChildEffectWithSound(u8 *entity) {
     playSound(0x14B);
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = zero;
     {
-        s32 *callbackSlot = &gMainObjTimerCallbacks;
+        s32 *callbackSlot = &gScriptCmdCallbackTable;
         u8 *ctrlBase = entity + 0x18;
-        _call_via_r2(ctrlBase, entity + 0x22, *callbackSlot);
+        startScriptStep(ctrlBase, entity + 0x22, *callbackSlot);
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) + 1;
         ctrlBase += *(s16 *)(entity + 0x22) * 2;
         {

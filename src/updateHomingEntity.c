@@ -5,7 +5,7 @@ extern void setPolarOffset(void *, s32, s32);
 extern s32 getAngleTurnDirection(s32, s32);
 extern void applyHomingContactRecoil(void *, void *, void *, void *);
 extern s32 _call_via_r1(s32, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Fixed-point target position held in the global game-state block. */
 struct HomingGamePos { u8 _0[0x174C]; s32 targetX; s32 targetY; };
@@ -24,7 +24,7 @@ struct HomingEntity {
 };
 extern struct HomingGamePos gMainWorkspace;
 extern s32 gTrigFuncTable;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Steers a homing entity toward a wobbling target point (the workspace target
  * plus a trig-driven circular offset), nudging its angle one step per frame
@@ -68,8 +68,8 @@ void updateHomingEntity(struct HomingEntity *entity)
     setPolarOffset(motion, steer->angle, 0);
     ((struct HomingState *)((u8 *)entity + entity->stateIndex * 2))->state = zero;
     {
-      s32 *callback = &gMainObjTimerCallbacks;
-      _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+      s32 *callback = &gScriptCmdCallbackTable;
+      startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
     }
   }
 }

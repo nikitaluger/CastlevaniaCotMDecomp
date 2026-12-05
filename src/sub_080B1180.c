@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 extern void sub_080B1960(void *, void *);
 
@@ -18,7 +18,7 @@ void sub_080B1180(void *arg0)
             s32 *scriptAdvance;
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = stepState;
             scriptAdvance = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptAdvance);
+            startScriptStep(self + 0x18, self + 0x22, *scriptAdvance);
         }
     }
 }

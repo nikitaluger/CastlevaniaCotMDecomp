@@ -12,5 +12,5 @@ void sub_080C1640(void *owner, void *task) {
     command = cursor[0];
     p[0x40 / 4] = (u32)(cursor + 1);
     handler = D_0810C9E0[command];
-    sub_080C31E4(owner, task, handler);
+    startScriptStep(owner, task, handler);
 }

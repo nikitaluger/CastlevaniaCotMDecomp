@@ -3,8 +3,8 @@ void clearActorPool(s32);
 void sub_080158F4(void);
 void sub_08016160(void);
 void sub_08016530(void);
-void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks;
+void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable;
 static inline u8 zero8(void) { u8 v = 0; return v; }
 static inline u16 zero16(void) { u16 v = 0; return v; }
 
@@ -43,6 +43,6 @@ void sub_08006920(void *actor)
     s32 *scriptTable = (s32 *) 0x08671BB0;
     void *actionList = ((s8 *) self) + 0x18;
     void *indexPtr = ((s8 *) self) + 0x22;
-    sub_080C31E4(actionList, indexPtr, *scriptTable);
+    startScriptStep(actionList, indexPtr, *scriptTable);
   }
 }

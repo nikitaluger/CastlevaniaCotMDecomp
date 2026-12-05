@@ -1,6 +1,6 @@
 s32 advanceAnimTrack(s32, void *);
 void executeMoveCommand(void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 // Animator step: set up the animator with its sprite, clear work+0x10 when
 // certain sprite flags are set, then look up the current animation frame and
@@ -33,6 +33,6 @@ void sub_080B3DE4(void *arg0)
     {
         *(s8 *)(((s8 *)(((*(s16 *)((s8 *)arg0 + 0x22)) * 2) + arg0)) + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *scriptTable);
+        startScriptStep((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *scriptTable);
     }
 }

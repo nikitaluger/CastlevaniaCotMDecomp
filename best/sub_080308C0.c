@@ -5,7 +5,7 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
 extern u32 scaleByRandom(u32);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteKindTable[];
 extern u16 gSpriteAnimDataTable[];
 extern u16 gSpriteAffineParams[];
@@ -43,16 +43,18 @@ void sub_080308C0(u8 *thread)
   sprite = allocSpriteObject();
   if (sprite == 0)
   {
-    goto fail;
+    _call_via_r1(thread, *((s32 *) (thread + 0x24)));
+    return;
   }
   *((u8 **) (thread + 0x38)) = sprite;
   allocWorkSlot(thread, 0);
   work = *((u8 **) (thread + 0x3C));
   if (work == 0)
   {
-    goto fail;
+    _call_via_r1(thread, *((s32 *) (thread + 0x24)));
+    return;
   }
-  anim = work + 0x34;
+  anim = (void *) ((0x34) + (s32) work);
   *((u32 *) (work + 0x24)) = *((u32 *) (thread + 0x24));
   *((u32 *) (thread + 0x24)) = 0x08030F55;
   switch (*((s16 *) ((*((u8 **) (refHolder + 4))) + 4)))
@@ -82,7 +84,8 @@ void sub_080308C0(u8 *thread)
   *((s16 *) (work + 0x22)) = (s16) findKindIndex(*((s16 *) (work + 0x1C)));
   if ((findKindIndex(*((s16 *) (work + 0x1C))) << 16) < 0)
   {
-    goto fail;
+    _call_via_r1(thread, *((s32 *) (thread + 0x24)));
+    return;
   }
   do
   {
@@ -103,7 +106,8 @@ void sub_080308C0(u8 *thread)
   while (0);
   if ((*((u8 **) (work + 0x28)) = allocEffectPart()) == 0)
   {
-    goto fail;
+    _call_via_r1(thread, *((s32 *) (thread + 0x24)));
+    return;
   }
   *((u8 *) ((*((u8 **) (work + 0x28))) + 1)) = 0;
   *((u8 *) ((*((u8 **) (work + 0x28))) + 2)) = 8;
@@ -131,7 +135,7 @@ void sub_080308C0(u8 *thread)
   *((u32 *) (sprite + 0x14)) = (*((u32 *) (work + 8))) - (((*((u32 *) addr_b1_entry)) + 0x8000) & 0xFFFF0000);
   addr_b1 = (0x127C + ((((u32) (*((u8 *) (__base_gMainWorkspace + 0x18A8)))) + 4) * 0x40)) + ((u32) camera);
   *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - (((*((u32 *) addr_b1)) + 0xFFFF8000) & 0xFFFF0000);
-  animPos = anim + 0x14;
+  animPos = (void *) ((0x14) + (s32) anim);
   {
     layer = (void *) (*((s16 *) (work + 0x22))); addr_b1_entry = ((u32) layer) ^ 0xB;
     *((u16 *) (anim + 0x14)) = (u16) ((addr_b1_entry | (-addr_b1_entry)) >> 31);
@@ -143,7 +147,8 @@ void sub_080308C0(u8 *thread)
   *((u32 *) (animPos + 0x10)) = *((u32 *) (work + 0xC));
   if ((*((u8 **) (animPos + 0x14)) = allocEffectPart()) == 0)
   {
-    goto fail;
+    _call_via_r1(thread, *((s32 *) (thread + 0x24)));
+    return;
   }
   *((u8 *) ((*((u8 **) (animPos + 0x14))) + 1)) = 0;
   *((u8 *) ((*((u8 **) (animPos + 0x14))) + 2)) = 8;
@@ -159,16 +164,15 @@ void sub_080308C0(u8 *thread)
   *((u16 *) (thread + 2)) |= 0x1000;
   *((u16 *) (work + 4)) = 8;
   *((u32 *) (work + 0x14)) = 0x08671BB0;
-  _call_via_r2(thread + 0x18, thread + 0x22, *((s32 *) 0x08671BB0));
+  startScriptStep(thread + 0x18, thread + 0x22, *((s32 *) 0x08671BB0));
   *((u8 *) ((thread + ((*((s16 *) (thread + 0x22))) * 2)) + 0x19)) += 1;
   {
     u8 *stepByte;
     addr_b1 = thread + 0x22;
-    stepByte = (thread + ((*((s16 *) addr_b1)) * 2)) + 0x18;
+    stepByte = (void *) (((((*((s16 *) addr_b1)) * 2) + 0x18)) + (s32) thread);
     _call_via_r1(thread, *((s32 *) ((*((u32 *) (thread + 0x14))) + ((*stepByte) * 4))));
   }
   return;
-  fail:
   _call_via_r1(thread, *((s32 *) (thread + 0x24)));
 
 }

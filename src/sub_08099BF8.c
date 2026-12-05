@@ -1,6 +1,6 @@
 extern void setObjectAnimation(s32, void *, s32, s32);
 extern void setEffectBehavior(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_08099BF8(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -26,5 +26,5 @@ void sub_08099BF8(void *arg0) {
     setEffectBehavior(*(s32 *)(parts + 8), 1);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zeroByte;
     scriptCb = (s32 *)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *scriptCb);
+    startScriptStep(self + 0x18, self + 0x22, *scriptCb);
 }

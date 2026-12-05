@@ -1,12 +1,12 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 rollProbability(s32);
-extern s32 sub_08012A94(s32, s32, s32);
+extern s32 findFloorOffset(s32, s32, s32);
 extern s32 terrainHasSolidFlags(s32);
 extern void spawnWorldEffect(s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u8 gMainWorkspace[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 extern u32 gMenuScriptCallback[];
 struct Arg
 {
@@ -58,7 +58,7 @@ void sub_08022FF8(struct Arg *arg0)
     u8 *base = gMainWorkspace;
     *((u32 *) (q + 0x14)) = (*((u32 *) (base + 0x1728))) + ((*((s16 *) (q + 0x24))) << 22);
     base += 0x172C;
-    res = sub_08012A94(*((s32 *) (q + 0x14)), *((u32 *) base), 0x11);
+    res = findFloorOffset(*((s32 *) (q + 0x14)), *((u32 *) base), 0x11);
     bit = (*((u32 *) base)) + res;
     *((u32 *) (q + 0x18)) = bit;
   }
@@ -90,7 +90,7 @@ void sub_08022FF8(struct Arg *arg0)
     u8 *base = gMainWorkspace;
     *((u32 *) (q + 0x14)) = (*((u32 *) (base + 0x1728))) + ((*((s16 *) (q + 0x24))) << 22);
     base += 0x172C;
-    res = sub_08012A94(*((s32 *) (q + 0x14)), *((u32 *) base), 0x11);
+    res = findFloorOffset(*((s32 *) (q + 0x14)), *((u32 *) base), 0x11);
     bit = (*((u32 *) base)) + res;
     *((u32 *) (q + 0x18)) = bit;
   }
@@ -130,8 +130,8 @@ void sub_08022FF8(struct Arg *arg0)
   spawnWorldEffect(*((s32 *) (q + 0x14)), *((s32 *) (q + 0x18)), 0);
 
   *((u8 *) ((u32)(arg0->idx << 1) + (u32) arg0) + 0x19) = 0;
-  new_var = gMainObjTimerCallbacks;
-  sub_080C31E4(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, new_var[0]);
+  new_var = gScriptCmdCallbackTable;
+  startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, new_var[0]);
   end:
   ;
 }

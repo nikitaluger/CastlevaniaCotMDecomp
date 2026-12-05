@@ -1,5 +1,5 @@
 s32 setAnimationFrame(s32, s32, s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 inline s8 *asBytePtr(void *arg0)
 {
   return (s8 *) arg0;
@@ -29,6 +29,6 @@ void sub_0803DB84(void *arg0)
     setAnimationFrame(owner, animState, 0xD, 0);
     *((s8 *) (asBytePtr(((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0) + 0x19)) = 0;
     animTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *animTable);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *animTable);
   }
 }

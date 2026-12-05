@@ -5,10 +5,10 @@ extern void spawnChildPair(void *, void *, void *, void *, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern void updateActorWorldPosition(void *);
 extern void sub_08005E80(s32);
-extern s32 sub_0801576C(s32, void *, void *, void *, void *, void *);
+extern s32 updateEffectObject(s32, void *, void *, void *, void *, void *);
 extern void stepAnimationTrack(s32, void *);
 extern void executeMoveCommand(void *, s32, s32);
-extern void sub_0803BB10(void *, s32);
+extern void setTwoSubObjectHitboxOffsets(void *, s32);
 extern void sub_08013C8C(void *, s32);
 extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
@@ -61,7 +61,7 @@ void updateTwoSubObjectWeapon(u8 *self)
             sub_080C31E8(self + 0x18, self + 0x22, 2, *callbackTable);
         }
     }
-    if (sub_0801576C(parent, obj, *(void **)(obj + 0x28), *(void **)(objState + 0x0C), objTail, effectState) == 0) {
+    if (updateEffectObject(parent, obj, *(void **)(obj + 0x28), *(void **)(objState + 0x0C), objTail, effectState) == 0) {
         u8 *slot;
         s32 stateIdx;
         u8 *slotArea;
@@ -86,7 +86,7 @@ void updateTwoSubObjectWeapon(u8 *self)
     if ((*(u16 *)obj & 0x0D) == 0) {
         *(u8 *)(*(u8 **)(objState + 8) + 1) = 1;
     }
-    sub_0803BB10(self, parent);
+    setTwoSubObjectHitboxOffsets(self, parent);
     sub_08013C8C(self, parent);
 end:
     ;

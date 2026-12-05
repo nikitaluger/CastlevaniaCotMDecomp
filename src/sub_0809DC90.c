@@ -1,7 +1,7 @@
 void sub_080A0204(s32, s32);
 void sub_080A0294(s32);
 void sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Tears down the actor's attached effect state: clears the attached object's
  * flag and the actor's timer, marks the linked object's state 4, releases the
@@ -31,5 +31,5 @@ void sub_0809DC90(void *arg0) {
     *(void **)(extra + 0x1C) = NULL;
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
     scriptTable = (s32 *)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+    startScriptStep(self + 0x18, self + 0x22, *scriptTable);
 }

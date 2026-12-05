@@ -3,7 +3,7 @@
  * back to the stored callback and return. */
 extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_0808CC14(void *entity) {
     u8 *self = (u8 *)entity;
@@ -17,7 +17,7 @@ void sub_0808CC14(void *entity) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     cbTable = (s32 *)0x08671BB0;
     entryBase = self + 0x18;
-    sub_080C31E4(entryBase, self + 0x22, *cbTable);
+    startScriptStep(entryBase, self + 0x22, *cbTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     {
         u8 *entryPtr = entryBase + *(s16 *)(self + 0x22) * 2;

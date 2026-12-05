@@ -1,6 +1,6 @@
 void sub_08005E80(s32);
 void advanceAnimTrack(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Animation tick: keep the actor's current animation playing; at script step
  * 0x4B play sound 0x186, clear the step and advance the script. */
@@ -15,6 +15,6 @@ void sub_080A3A90(void *arg0)
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = 0;
         self = arg0;
         stepTable = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *stepTable);
+        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *stepTable);
     }
 }

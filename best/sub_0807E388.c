@@ -17,7 +17,7 @@ extern struct E388Workspace gMainWorkspace;
 extern u8 gGameStatus[];
 extern u8 gCameraState[];
 extern u8 D_084E80D8[];
-extern u8 D_080E47E8[];
+extern u8 gRoomCounterAdjustTable[];
 extern u8 D_080E50D4[];
 static inline u8 *e388_plus4(u8 *p) { return p + 4; }
 s32 applyAreaEffectBehavior(void *);
@@ -51,18 +51,20 @@ void sub_0807E388(void *arg0)
     timer = ++*(s32 *)(p5 + 0x10);
     x = *(s32 *)((u8 *)&gMainWorkspace + 0x1728);
     tbl = (u8 *)D_080E50D4 + ((timer >> 7) & 0xf) * 8;
-    __base_gCameraState = (void *) *(s32 *)tbl; do { if (gMainWorkspace.f1738 & 0x10)
+    __base_gCameraState = (void *) *(s32 *)tbl; do {
+  u8 *temp; if (gMainWorkspace.f1738 & 0x10)
         x -= (u32) __base_gCameraState;
     else
         x += *(s32 *)tbl;
-    y = *(s32 *)(tbl + 4) + *(s32 *)((u8 *)&gMainWorkspace + 0x172C);
+    temp = (u8 *)&gMainWorkspace;
+    y = *(s32 *)(tbl + 4) + *(s32 *)(temp + 0x172C);
     turnHeadingToward(p5, x, y, p5 + 0x40);
 
     d = *(s32 *)p5 - x;
-    if (d < 0) d = x - *(s32 *)p5;
+    other_w1 = (void *) *(s32 *)p5; if (d < 0) d = x - (u32) other_w1;
     accel = *(s32 *)(p5 + 0x40);
     speed = accel << 5; } while (0);
-    diff = *(s32 *)(p5 + 4) - y;
+    other_w2 = (void *) *(s32 *)(p5 + 4); diff = (u32) other_w2 - y;
     decel = 0;
     if (diff >= 0) {
         if (speed >= d + diff) decel = 1;
@@ -101,7 +103,7 @@ void sub_0807E388(void *arg0)
                     *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
                     a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
                     score = (u32 *)(g + 0x2CC);
-                    *score -= *(u32 *)(D_080E47E8 + 4 + a1);
+                    *score -= *(u32 *)(gRoomCounterAdjustTable + 4 + a1);
                 }
             }
             goto skip; }
@@ -125,7 +127,7 @@ void sub_0807E388(void *arg0)
                     *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
                     a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
                     score = (u32 *)(g + 0x2CC);
-                    *score -= *(u32 *)(D_080E47E8 + 4 + a1);
+                    *score -= *(u32 *)(gRoomCounterAdjustTable + 4 + a1);
                 }
             }
             goto skip; }
@@ -145,7 +147,7 @@ void sub_0807E388(void *arg0)
             *(u32 *)(o + 0x8C) = *(u32 *)(p5 + 4);
             a1 = (*(u8 *)(g + 0x304) - 1) * 12 + (*(u8 *)(g + 0x305) - 1) * 120;
             score = (u32 *)(g + 0x2CC);
-            *score -= *(u32 *)(D_080E47E8 + 4 + a1);
+            *score -= *(u32 *)(gRoomCounterAdjustTable + 4 + a1);
         }
     }
 skip:

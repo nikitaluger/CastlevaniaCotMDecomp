@@ -6,14 +6,15 @@ extern void initSpriteGraphics(s32, s32, s32);
 extern void sub_08096EB8(void *);
 extern void sub_08096ED8(void *);
 extern s32 _call_via_r1(s32, s32);
-extern s32 _call_via_r2(s32, s32, s32);
+extern s32 startScriptStep(s32, s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 D_08100B64[];
 extern u8 D_080B0B64[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 void sub_0809689C(u8 *entity)
 {
+  u32 off;
   u8 *source;
   u8 *sprite;
   u8 *state;
@@ -28,7 +29,7 @@ void sub_0809689C(u8 *entity)
   u8 *scrollXRow;
   u32 scrollRow;
   u32 scrollRow_w1;
-  u32 scrollX;
+  
   u32 scrollYRaw;
   s32 slot_w1;
   s32 slot_w2;
@@ -52,28 +53,32 @@ void sub_0809689C(u8 *entity)
   *((u32 *) (state + 8)) = *((u32 *) (entity + 0x24));
   *((u32 *) (entity + 0x24)) = (u32) sub_08096EB8;
   {
-    s16 *src = *((s16 **) (source + 4));
+    s16 *src;
+    src = *((s16 **) (source + 4));
     *((u32 *) (state + 0xC)) = ((s32) src[0]) << 16;
     *((u32 *) (state + 0x10)) = ((s32) src[1]) << 16;
   }
   {
-    u8 *ws = gMainWorkspace;
-    u32 off = 0x18C2;
- do { flagPtr = ws + off; } while (0);
+    u8 *ws;
+    
+    ws = gMainWorkspace;
+    { off = 0x18C2; }
+ { flagPtr = off + ws; }
     {
-      u16 flags = (*((u16 *) sprite)) | (*((u16 *) flagPtr));
+      u16 flags;
+      frameCounterPtr = (void *) (*((u16 *) sprite)); flags = (u32) frameCounterPtr | (*((u16 *) flagPtr));
       zero = 0;
       *((u16 *) sprite) = flags;
     }
     *((u32 *) (sprite + 0x1C)) = 0x8000000C;
     scrollTable = gCameraState;
-    off -= 0x1A;
-    frameCounterPtr_w1 = ws + off;
+    do { { off -= 0x1A; } } while (0);
+    frameCounterPtr_w1 = off + ws;
   }
   scrollRow = ((*((u8 *) frameCounterPtr_w1)) + 1) * 0x40;
   scrollXRow = scrollTable + 0x1278;
-  scrollX = *((u32 *) (scrollXRow + scrollRow));
-  *((u32 *) (sprite + 0x14)) = (*((u32 *) (state + 0xC))) - ((scrollX + 0x8000) & 0xFFFF0000);
+  off = *((u32 *) (scrollXRow + scrollRow));
+  *((u32 *) (sprite + 0x14)) = (*((u32 *) (state + 0xC))) - ((off + 0x8000) & 0xFFFF0000);
   scrollRow_w1 = ((*((u8 *) frameCounterPtr_w1)) + 1) * 0x40;
   scrollTable += 0x127C;
   scrollYRaw = *((u32 *) (scrollTable + scrollRow_w1));
@@ -85,11 +90,9 @@ void sub_0809689C(u8 *entity)
     _call_via_r1((s32) entity, *((u32 *) (entity + 0x24)));
     return;
   }
-  do
   {
     initSpriteGraphics((s32) sprite, (s32) animTrack, (s32) D_08100B64);
   }
-  while (0);
   effectResult = (s32) allocMotionTracker();
   *((u32 *) (state + 4)) = effectResult;
   if (effectResult == 0)
@@ -113,13 +116,15 @@ void sub_0809689C(u8 *entity)
   zero = *((s16 *) (entity + 0x22));
   *((u8 *) ((entity + 0x19) + (zero * 2))) = 0;
   {
-    s32 *callbacks = &gMainObjTimerCallbacks;
-    _call_via_r2((s32) (entity + 0x18), (s32) (entity + 0x22), *callbacks);
+    s32 *callbacks;
+    callbacks = &gScriptCmdCallbackTable;
+    startScriptStep((s32) (entity + 0x18), (s32) (entity + 0x22), *callbacks);
   }
   slot_w1 = *((s16 *) (entity + 0x22));
   *((u8 *) ((entity + 0x19) + (slot_w1 * 2))) += 1;
   {
-    u8 *stepStream = entity + 0x18;
+    u8 *stepStream;
+    stepStream = entity + 0x18;
     slot_w2 = *((s16 *) (entity + 0x22));
     command = *((u8 *) (stepStream + (slot_w2 << 1)));
     _call_via_r1((s32) entity, *((u32 *) ((*((u32 *) (entity + 0x14))) + (command * 4))));

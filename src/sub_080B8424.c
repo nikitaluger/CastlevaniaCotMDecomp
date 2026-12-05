@@ -1,6 +1,6 @@
 void setSpriteFacingToTarget(void *, s32);
 s32 sub_080B9824(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct GameState10 {
     u8 _0[0x10];
@@ -26,6 +26,6 @@ void sub_080B8424(void *arg0) {
         gMainWorkspace.state = 0xC;
         *(u8 *)(entity + (*(s16 *)(entity + 0x22) * 2) + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(entity + 0x18, entity + 0x22, *scriptTable);
+        startScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
     }
 }

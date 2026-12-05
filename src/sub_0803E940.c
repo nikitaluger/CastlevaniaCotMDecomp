@@ -1,5 +1,5 @@
 void setAnimationFrame(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Decrement the control countdown; while it is nonzero, set control+4 to
  * 0x16C1 and advance the script step. */
@@ -21,6 +21,6 @@ void sub_0803E940(void *arg0)
     *((u32 *) (control + 0x04)) = 0x000016C1;
     *((u8 *) (((u8 *) ((((u32) (*((s16 *) (((u8 *) arg0) + 0x22)))) * 2) + ((u32) arg0))) + 0x19)) = 0;
     stepHandler = (u32 *) 0x08671BB0;
-    sub_080C31E4(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *stepHandler);
+    startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *stepHandler);
   }
 }

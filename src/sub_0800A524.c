@@ -3,7 +3,7 @@ extern u8 D_0083FC00;
 extern s32 sub_08005F1C(u16 id);
 extern void stopAllSounds(void);
 extern void sub_080C08D0(s32 mode);
-extern void sub_080C31E4(void *state, void *step, s32 data);
+extern void startScriptStep(void *state, void *step, s32 data);
 
 void sub_0800A524(u8 *arg0)
 {
@@ -28,7 +28,7 @@ void sub_0800A524(u8 *arg0)
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = result;
 
         animStep = (s32 *)0x08671BB0;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *animStep);
+        startScriptStep(arg0 + 0x18, arg0 + 0x22, *animStep);
         return;
     }
 
@@ -37,6 +37,6 @@ void sub_0800A524(u8 *arg0)
     {
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = status;
         animStep = (s32 *)0x08671BB0;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *animStep);
+        startScriptStep(arg0 + 0x18, arg0 + 0x22, *animStep);
     }
 }

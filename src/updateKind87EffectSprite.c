@@ -4,7 +4,7 @@
 s32 isOutsideCameraBounds(s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-void updateKind87EffectSprite(void *entity)
+/* Update sprite visibility flag, fixed-point position and horizontal flip from entity state; convert to room-local screen coords using scroll offsets. */ void updateKind87EffectSprite(void *entity)
 {
   void *gfx;
   void *motion;

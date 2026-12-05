@@ -3,11 +3,11 @@ extern u8 gMainWorkspace[];
 extern u32 gTilemapPages[];
 extern s16 D_020232FE;
 extern u8 D_080E4764[];
-extern u8 D_080E47E8[];
+extern u8 gRoomCounterAdjustTable[];
 extern u32 D_0866EB64[];
 extern void playSound(u32);
 extern s32 getTileAttrAtPos(u32, u32, u32);
-extern void sub_08061B90(u32, u32);
+extern void placeDecorationTile(u32, u32);
 extern void sub_0806CD80(u8 *,  u8 *);
 extern void beginRoomTransition(u8 *, u8 *, u32 *);
 extern void sub_0806D7F4(void);
@@ -97,7 +97,7 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
       (*p)--;
     }
   }
-  sub_08061B90(d[0], d[1]);
+  placeDecorationTile(d[0], d[1]);
   if (c[0x120] < g[0x3C4])
   {
     c[0x120] = g[0x3C4];
@@ -180,7 +180,7 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
     {
       goto skip2;
     }
-    __repair_phase_old = *((u32 *) (g + 0x2CC)); val = *((u32 *) (tab = (u8 *) (D_080E47E8 + (4 + ((__repair_phase_idx2 * 12) + (idx2 * 120))))));
+    __repair_phase_old = *((u32 *) (g + 0x2CC)); val = *((u32 *) (tab = (u8 *) (gRoomCounterAdjustTable + (4 + ((__repair_phase_idx2 * 12) + (idx2 * 120))))));
     if (val > __repair_phase_old)
     {
       goto set1;
@@ -373,7 +373,7 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
   *((u16 *) (h + 0x1730)) = inline_fn2(ph);
   *((u16 *) (h + 0x1734)) = ph[5];
   *((u16 *) (h + 0x1732)) = ph[4];
-  *((u16 *) (h + (val = 0x1736))) = inline_fn23(ph);
+  do { *((u16 *) (h + (val = 0x1736))) = inline_fn23(ph);
   *((u16 *) (h + 0x1738)) = *(b + 2);
   *((u8 *) (h + 0x173A)) = a[0x18];
   *((u32 *) (h + 0x173C)) = *((u32 *) (c + 0x70));
@@ -382,7 +382,7 @@ void sub_0806C6B0(u8 *a, u8 *b, u8 *c, u32 *d)
   *((u32 *) (h + 0x174C)) = d[0];
   *((u32 *) (h + 0x1750)) = d[1] + ((u32) (inline_fn23(ph) << 16));
   j = *((u32 *) (h + 0x1718));
-  *((u32 *) (h + 0x1718)) = 1;
+  *((u32 *) (h + 0x1718)) = 1; } while (0);
   *((u32 *) ((h + 0x1518) + (j * 4))) = d[0];
   *((u32 *) ((h + 0x1618) + (j * 4))) = d[1];
   *((u32 *) (h + 0x1718)) = (j + (*((u32 *) (h + 0x1718)))) & 0x3F;

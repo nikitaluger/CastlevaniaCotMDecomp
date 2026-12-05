@@ -8,7 +8,7 @@ extern void stepAnimationTrack(s32, void *);
 extern s32 applyFacingSign(s32, s32);   /* -speed when the sprite faces left */
 extern void setSpriteFlipForDirection(s32, s32);  /* set the sprite's facing flag from a direction */
 extern void startEnemyAction(u8, s32, void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080411D0(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -26,7 +26,7 @@ void sub_080411D0(void *arg0) {
         *(u8 *)(self + (*(s16 *)(self + 0x22) * 2) + 0x19) = 0;
         {
             s32 *stepCallback = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *stepCallback);
+            startScriptStep(self + 0x18, self + 0x22, *stepCallback);
         }
     }
 }

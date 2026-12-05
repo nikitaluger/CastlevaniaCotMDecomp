@@ -1,5 +1,5 @@
 extern void stepAnimationTrack(void *sprite, void *animTrack);
-extern void sub_080C31E4(void *stepBase, void *stepIndex, s32 handler);
+extern void startScriptStep(void *stepBase, void *stepIndex, s32 handler);
 extern void copyPoseAttrs(void *hitbox, void *record);
 extern u8 gLargeAttackAffineParams[];             /* 8 hitbox records, four halfwords each */
 
@@ -19,7 +19,7 @@ void sub_08033EB4(u8 *entity) {
     if (*animTrack & 2) {
         *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = pose;
         handlerTable = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)*handlerTable);
+        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)*handlerTable);
     }
     switch (*(u16 *)(sprite + 0x28)) {
     case 62: case 69: case 76: case 83: pose = 1; break;

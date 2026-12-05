@@ -1,13 +1,13 @@
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *gMenuScriptCallback;
 struct S_02021E90 { u8 _0[0x146C]; u16 f146C; };
 extern struct S_02021E90 gCameraState;
 extern void sub_08005E80(s32);
 extern void playSoundAndLoadTiles(s32, s32, s32);
-extern s32 sub_0800B8C4(void *, s32);
-extern void sub_0800B9A8(s32, s32, void *);
+extern s32 updateMenuCursor(void *, s32);
+extern void redrawMenuEntry(s32, s32, void *);
 extern s32 sub_080103F0(u8);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Handles a menu-style selection for an entity: updates the highlighted entry,
@@ -23,7 +23,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
     parentState = *(parent + 0x638);
     if (parentState != 0) {
         u8 *selected;
-        selectionChanged = sub_0800B8C4(self, 1);
+        selectionChanged = updateMenuCursor(self, 1);
         if (selectionChanged == 0) {
             if (gCameraState.f146C & 1) {
                 selected = self + 0x50;
@@ -36,13 +36,13 @@ extern void sub_080C31E8(void *, void *, s32, s32);
                     } else {
                         self[0x54] = 1;
                     }
-                    sub_0800B9A8((s8)self[0x54], 2, parent);
+                    redrawMenuEntry((s8)self[0x54], 2, parent);
                     playSoundAndLoadTiles(0x81D7, 0x270, 0x600);
                     scriptIndex = *(s16 *)(self + 0x22);
                     *(self + scriptIndex * 2 + 0x19) = 0;
                     {
-                        void **fnaddr = &gMainObjTimerCallbacks;
-                        sub_080C31E4(self + 0x18, self + 0x22, (s32)*fnaddr);
+                        void **fnaddr = &gScriptCmdCallbackTable;
+                        startScriptStep(self + 0x18, self + 0x22, (s32)*fnaddr);
                     }
                 }
             }

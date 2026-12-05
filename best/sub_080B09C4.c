@@ -9,7 +9,7 @@ extern struct Camera gCameraState;
 extern struct MainWs gMainWorkspace;
 extern u8 gSpriteKindTable[];
 extern u16 D_081026B8[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -25,7 +25,7 @@ extern void sub_0809865C(u8 *, s32, s32);
 extern void sub_08098684(u8 *, s32, s32);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080B09C4(u8 *actor) {
     s32 sprite;
@@ -104,10 +104,10 @@ part2:
     registerScriptObject(actor, 0);
     *(u16 *)(actor + 2) |= 0x1000;
     *(u8 *)(actor + (u32)*(s16 *)(actor + 0x22) * 2 + 0x19) = zero;
-    timerCallbacks = &gMainObjTimerCallbacks;
+    timerCallbacks = &gScriptCmdCallbackTable;
     scriptStream = actor;
     scriptStream += 0x18;
-    sub_080C31E4(scriptStream, actor + 0x22, (s32)*timerCallbacks);
+    startScriptStep(scriptStream, actor + 0x22, (s32)*timerCallbacks);
     *(u8 *)(actor + (u32)*(s16 *)(actor + 0x22) * 2 + 0x19) += 1;
     scriptStep = scriptStream + (u32)*(s16 *)(actor + 0x22) * 2;
     sub_080C31E0(actor, *(void **)(*(u8 **)(actor + 0x14) + *(u8 *)scriptStep * 4));

@@ -1,6 +1,6 @@
 extern s32 signOf(s32);
 extern s32 getSpriteFacingSign(void *);
-extern void _call_via_r2(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 struct SpriteAttrs { u8 pad[2]; u16 flags; };
 
@@ -38,6 +38,6 @@ void sub_08017558(void *actor) {
         *(s32 *)(work + 0x10) = zeroByte;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        _call_via_r2(self + 0x18, self + 0x22, (u32)*scriptTable);
+        startScriptStep(self + 0x18, self + 0x22, (u32)*scriptTable);
     }
 }

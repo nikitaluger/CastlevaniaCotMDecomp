@@ -1,5 +1,5 @@
-void sub_080BB984(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void updateProjectileOffset(void *, void *);
+void startScriptStep(void *, void *, s32);
 
 struct S_02021E90_all {
     u8 _0x000[0x125C];
@@ -24,13 +24,13 @@ extern struct S_03000830 gCrossfadeGfxState;
 void sub_080BAF88(void *arg0) {
     u8 *obj = (u8 *)arg0;
     void *res = *(void **)(obj + 0x3C);
-    sub_080BB984(res, (u8 *)res + 0x48);
+    updateProjectileOffset(res, (u8 *)res + 0x48);
     if (*(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) == 0xF0) {
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit;
             lit = (s32 *)0x08671BB0;
-            sub_080C31E4(obj + 0x18, obj + 0x22, *lit);
+            startScriptStep(obj + 0x18, obj + 0x22, *lit);
         }
     }
 }

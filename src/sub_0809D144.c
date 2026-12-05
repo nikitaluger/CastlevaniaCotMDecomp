@@ -2,7 +2,7 @@ void setObjectAnimation(s32, s32, s32, s32);
 void sub_0809E278(s32, s32, void *, s32);
 void sub_080A01CC(s32, s32);
 s32 sub_080A01D4(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Enemy actor step: advance animation frame 7 and its wobble offset, then
  * interpret the script step byte: steps 8/0x5A set a target's status to 1/2;
@@ -37,7 +37,7 @@ void sub_0809D144(void *actor)
                 *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = status;
                 {
                     s32 *handlerTable = (s32 *)0x08671BB0;
-                    sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+                    startScriptStep(self + 0x18, self + 0x22, *handlerTable);
                 }
             }
         }

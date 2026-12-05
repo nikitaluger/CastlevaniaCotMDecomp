@@ -1,5 +1,5 @@
 extern void computePosePlacementOffset(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void moveEntityWithCollision(void *, s32);
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
@@ -16,7 +16,7 @@ void sub_080AA828(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *nv = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *nv);
+            startScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }

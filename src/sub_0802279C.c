@@ -6,7 +6,7 @@ extern void sub_080C31E0(void *, s32);
 struct S_02025FF0_1870 { u8 _0[0x1870]; u32 v; };
 extern struct S_02025FF0_1870 gMainWorkspace;
 
-void *sub_0801C9A0(s32 arg0, s32 arg1)
+void *spawnResultObject(s32 arg0, s32 arg1)
 {
     void *temp_r0 = spawnBudgetedEffect(gMainWorkspace.v, 0x90);
     s32 var_r0;

@@ -37,7 +37,7 @@ void updateScriptedEffectEntity(void *self)
     *((u8 *) stateFlag) = 0;
     *((u8 *) (((((u32) (*((s16 *) (((u8 *) r5) + 0x22)))) * 2) + ((u32) r5)) + 0x19)) = 0;
     switchScriptTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(((u8 *) r5) + 0x18, ((u8 *) r5) + 0x22, *switchScriptTable);
+    startScriptStep(((u8 *) r5) + 0x18, ((u8 *) r5) + 0x22, *switchScriptTable);
     goto done;
   }
   if ((objectWithinFocusRadius(params, 0x700000) == 0) && ((*((u16 *) (((u8 *) params) + 0x02))) & 4))

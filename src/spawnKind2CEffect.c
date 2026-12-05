@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void setSpriteFlipForDirection(u8 *, s32);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern void sub_0802A030(void);
 
 struct EffectGfx {
@@ -138,5 +138,5 @@ fields:
     owner->flags |= 0x1000;
     *(u8 *)((u8 *)owner + 2 * owner->scriptStep + 0x19) = 0;
     timerTable = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)owner + 0x18, (u8 *)owner + 0x22, *timerTable);
+    startScriptStep((u8 *)owner + 0x18, (u8 *)owner + 0x22, *timerTable);
 }

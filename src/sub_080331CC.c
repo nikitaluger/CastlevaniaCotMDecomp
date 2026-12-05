@@ -3,7 +3,7 @@ void sub_0803B0D8(void *work, void *moveState, s32 speed);
 void setObjectAnimationFrame(void *sprite, void *animState, s32 frame, s32 flag);
 void setSpriteFlipForDirection(void *sprite, void *direction);
 void sub_080C31E0(void *actor, void *handler);
-void sub_080C31E4(void *actionList, void *scriptIndex, s32 scriptId);
+void startScriptStep(void *actionList, void *scriptIndex, s32 scriptId);
 
 /* Enemy AI step: refresh facing velocity and animation, run the current
  * script action, then switch to the state handler named by the action list. */
@@ -26,7 +26,7 @@ void sub_080331CC(void *arg0) {
     scriptTable = (u32 *)0x08671BB0;
     actionList = self + 0x18;
     scriptIndexPtr = self + 0x22;
-    sub_080C31E4(actionList, scriptIndexPtr, *scriptTable);
+    startScriptStep(actionList, scriptIndexPtr, *scriptTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     actionList += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)(*(u8 *)actionList * 4 + *(u32 *)(self + 0x14)));

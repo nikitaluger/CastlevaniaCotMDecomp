@@ -1,5 +1,5 @@
 void sub_0808BBE0(void *, s32);
-void sub_0808BA9C(void);
+void updateCameraPeriodicTimer(void);
 void drawStatusHud(void);
 
 /* Reloads the current room's presentation: reads the active scene id from global
@@ -10,6 +10,6 @@ void sub_0808BA78(void *obj) {
     u32 sceneIdOff = 0x1890;
     s32 sceneId = *(s32 *)((u8 *)gMainWorkspace + sceneIdOff);
     sub_0808BBE0(obj, sceneId);
-    sub_0808BA9C();
+    updateCameraPeriodicTimer();
     drawStatusHud();
 }

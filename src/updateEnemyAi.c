@@ -9,14 +9,14 @@ extern void resetActionResultState(void *, void *, void *, void *);
 extern void sub_0806AB04(void *, void *, void *, void *);
 extern void sub_0806A7AC(void *, void *, s32);
 extern void sub_0806A884(void *, void *);
-extern void sub_0806A800(void *, s32);
+extern void loadActorDefinition(void *, s32);
 extern void startEffectTimer(void *, s32, void *);
 extern u16 sub_0806BCD8(void *, void *, void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
-extern void *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern void *gScriptCmdCallbackTable;
 extern void *gScriptStepCallbacks;
 extern void *gMenuScriptCallback;
 
@@ -47,9 +47,9 @@ void updateEnemyAi(struct Enemy *enemy) {
     if (enemy->f18 == 0x14) {
         switch (work->f2C) {
         case 3:
-            sub_0806A800(work, 0x87);
+            loadActorDefinition(work, 0x87);
             if (state->fD2 & 0x200) {
-                sub_0806A800(work, 0x1D);
+                loadActorDefinition(work, 0x1D);
                 startEffectTimer(timer, 0, (void *)0x0846B23C);
                 work->f08 = (u32)status;
                 work->f0C = (u32)status;
@@ -58,10 +58,10 @@ void updateEnemyAi(struct Enemy *enemy) {
             }
             break;
         case 4:
-            sub_0806A800(work, 0x88);
+            loadActorDefinition(work, 0x88);
             *(u8 *)((u32)enemy->f22 * 2 + (u32)enemy + 0x19) = status;
             scriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)enemy + 0x18, (u8 *)enemy + 0x22, *scriptTable);
+            startScriptStep((u8 *)enemy + 0x18, (u8 *)enemy + 0x22, *scriptTable);
             break;
         }
     }

@@ -7,7 +7,7 @@ extern void *allocEffectPart(void);
 extern void sub_0805075C(void);
 extern void sub_080507E0(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 /* Graphics/animation descriptor hung off the spawned effect object. */
 struct EffectGfx {
@@ -58,7 +58,7 @@ struct EffectDef { u8 _0[4]; u16 gfxIndex; u16 palette; u8 _8[0x28 - 0x08]; };
 extern struct EffectDef gEffectGfxTable[];
 extern u16 gObjectKindEffectAffineParams[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawn a graphics effect from a main object: allocate a free object, build its
    EffectGfx from gEffectGfxTable/gObjectKindEffectAffineParams, and place it at the object's world coords. */
@@ -113,5 +113,5 @@ void spawnObjectKindEffect(struct MainObj *arg0) {
     arg0->flags |= 0x1000;
     *(u8 *)((u8 *)arg0 + 2 * arg0->index + 0x19) = zero;
     audioCmd = (s32 *)0x08671BB0;
-    sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *audioCmd);
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *audioCmd);
 }

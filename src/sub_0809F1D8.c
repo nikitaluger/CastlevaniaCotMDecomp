@@ -1,6 +1,6 @@
-void sub_08098598(s32, void *, void *, s32);
+void playTimedSoundEffect(s32, void *, void *, s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Ramp the entity's 16.16 scale (self+0x5C) up by 0x1000 per frame; once it
  * passes 0xFFFF, clamp it to 1.0 (0x10000), clear the current step timer and
@@ -15,7 +15,7 @@ void sub_0809F1D8(void *arg0)
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+            startScriptStep(self + 0x18, self + 0x22, *scriptTable);
         }
     }
 }

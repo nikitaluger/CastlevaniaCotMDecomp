@@ -1,7 +1,7 @@
 void setObjectAnimation(void *, void *, s32, s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, void *);
-extern void *gMainObjTimerCallbacks;
+void startScriptStep(void *, void *, void *);
+extern void *gScriptCmdCallbackTable;
 
 /* Script step: play animation frame 2 and clear the aim state's +0x10 flag,
  * then clear the step byte, run the script interpreter, advance the step byte
@@ -25,9 +25,9 @@ void sub_080AB748(void *entity)
     ((u8 *)entity)[stepIndex * 2 + 0x19] = 0;
 
     {
-        void **interpreter = &gMainObjTimerCallbacks;
+        void **interpreter = &gScriptCmdCallbackTable;
         stepBase = (u8 *)entity + 0x18;
-        sub_080C31E4(stepBase, (u8 *)entity + 0x22, *interpreter);
+        startScriptStep(stepBase, (u8 *)entity + 0x22, *interpreter);
     }
 
     stepIndex = *(s16 *)((u8 *)entity + 0x22);

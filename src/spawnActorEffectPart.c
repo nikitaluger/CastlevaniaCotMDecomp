@@ -3,7 +3,7 @@ extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern u32 scalePercentSaturate16(u32, u32);
 extern void _call_via_r1(void *, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectParts(void);
 
 /* Main workspace fields used while spawning the effect. */
@@ -20,7 +20,7 @@ extern u8 gGameStatus[];
 extern void *D_02027740;
 extern u8 gActorEffectAnimSequence[];
 extern u8 gActorEffectTimerData[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Render part allocated for the actor's effect. */
 struct ActorEffectPart
@@ -145,9 +145,9 @@ void spawnActorEffectPart(struct ActorEffectOwner *obj)
   ((struct ActorEffectWorkTail *)state)->initFlag = 1;
   ((struct ActorEffectStepSlot *) (((u8 *) obj) + (obj->stepIndex * 2)))->stepParam = zero;
   {
-    s32 *fn = &gMainObjTimerCallbacks;
+    s32 *fn = &gScriptCmdCallbackTable;
     u8 *p18 = ((u8 *) obj) + 0x18;
-    _call_via_r2(p18, ((u8 *) obj) + 0x22, *fn);
+    startScriptStep(p18, ((u8 *) obj) + 0x22, *fn);
     stepSlot = (u8 *) ((s16) obj->stepIndex * 2 + (u32) obj);
     *((u8 *) (stepSlot + 0x19)) = (u8) (*((u8 *) (stepSlot + 0x19)) + 1);
     off = obj->stepIndex;

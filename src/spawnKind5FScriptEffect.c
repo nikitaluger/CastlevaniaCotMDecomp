@@ -7,7 +7,7 @@ extern struct SpawnParams gEffectGfxTable[];
 extern s16 D_0810216C[];
 extern u32 D_08102170[];
 extern u8 D_0810215C[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void initSpriteGraphics(void *, void *, void *);
@@ -16,7 +16,7 @@ extern s32 scaleByRandom(s32);
 extern void installUpdateHandler(void *, void *, void *);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 void spawnKind5FScriptEffect(u8 *arg0)
 {
@@ -74,9 +74,9 @@ cont:
     host->f28->f10 = gfx;
     *(u16 *)(arg0 + 2) |= 0x1000;
     *(u8 *)(((*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0) + 0x19) = 0;
-    scriptTablePtr = &gMainObjTimerCallbacks;
+    scriptTablePtr = &gScriptCmdCallbackTable;
     scriptPtr = arg0 + 0x18;
-    sub_080C31E4(scriptPtr, arg0 + 0x22, (s32)*scriptTablePtr);
+    startScriptStep(scriptPtr, arg0 + 0x22, (s32)*scriptTablePtr);
     *(u8 *)(((*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0) + 0x19) += 1;
     scriptEntry = scriptPtr + (*(s16 *)(arg0 + 0x22) * 2);
     sub_080C31E0(arg0, *(void **)(*(u32 *)(arg0 + 0x14) + (*(u8 *)scriptEntry * 4)));

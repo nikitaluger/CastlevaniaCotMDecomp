@@ -2,9 +2,9 @@ extern s32 randomSignedOffset(s32);
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern s32 divInt32(s32, s32);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s32 gTrigFuncTable;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 extern u8 D_0866DA10[];
 
 /* Bob this object sideways: advance its phase timer, offset the sub-object's

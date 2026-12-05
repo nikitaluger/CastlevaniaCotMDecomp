@@ -1,9 +1,9 @@
 extern void *createChildObject(s32, s32);
 extern void loadStateGraphicsSet(s32);
-extern void sub_0800ECF8(void);
+extern void drawRecordPanel(void);
 extern void sub_0800EDAC(s32);
 extern void loadMenuGfx(s32);
-extern void sub_0800F040(void);
+extern void loadEquippedItemTiles(void);
 extern void sub_0800F104(void);
 extern void sub_0800F1D8(u8, s32);
 extern void sub_0800F3C8(u8, s32);
@@ -14,14 +14,14 @@ void sub_0800D4BC(s32 arg0)
 {
     u32 i;
     s32 zero;
-    s32 clearZero = 0;
+    s32 clearZero;
     u8 *base_1;
     u8 *base_2;
     u8 *base_3;
     void **entry;
 
     base_1 = gMenuState;
-    base_1[0x69] = clearZero;
+    base_1[0x69] = 0;
     i = 0;
     base_1 += 0x48;
     do {
@@ -53,7 +53,7 @@ void sub_0800D4BC(s32 arg0)
     sub_0800F1D8(gMenuState[0x6A], 0);
     sub_0800F1D8(gMenuState[0x6A], 1);
     sub_0800F3C8(gMenuState[0x69], 0);
-    sub_0800F040();
+    loadEquippedItemTiles();
     loadMenuGfx(0xFF);
 
     gCameraState[0xA3 << 5] = zero;
@@ -62,7 +62,7 @@ void sub_0800D4BC(s32 arg0)
     gCameraState[0x1466] = 0x80;
     gCameraState[0x1468] = 0x3F;
     gCameraState[0x146A] = 0x3D;
-    sub_0800ECF8();
+    drawRecordPanel();
     sub_0800EDAC(1);
     loadStateGraphicsSet(0x060072B2);
 }

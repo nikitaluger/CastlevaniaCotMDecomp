@@ -1,7 +1,7 @@
 void startEffectTimer(void *, s32, u32);
 void *spawnEntity(void *, s32, s32, s32);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 struct ActorResourceEntry { u32 data; u32 aux; };
 extern struct ActorResourceEntry gActorResourceTable[];
@@ -45,7 +45,7 @@ void runScrollEffectActionStep(u8 *actor) {
         *(u8 *)((u32)(*(s16 *)(actor + 0x22)) * 2 + (u32)actor + 0x19) = 0;
         callbackTable = (u32 *)0x08671BB0;
         scriptPtr = actor + 0x18;
-        sub_080C31E4(scriptPtr, actor + 0x22, *callbackTable);
+        startScriptStep(scriptPtr, actor + 0x22, *callbackTable);
         {
             u8 *stepEntry;
             stepEntry = (u8 *)((u32)(*(s16 *)(actor + 0x22)) * 2 + (u32)actor);

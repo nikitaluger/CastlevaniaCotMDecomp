@@ -1,5 +1,5 @@
 void stepAnimationTrack(s32, u8 *);
-void sub_08035DEC(s32, u8 *);
+void updateChildPoseAttrs(s32, u8 *);
 void sub_080C31E0(void *, s32);
 
 /* Update the object attached to this entity's owner: mirror the owner's sprite
@@ -29,6 +29,6 @@ void sub_08035D08(void *arg0) {
     if (*(u8 *)animState & 2) {
         sub_080C31E0(self, *(s32 *)(self + 0x24));
     } else {
-        sub_08035DEC(owner, children);
+        updateChildPoseAttrs(owner, children);
     }
 }

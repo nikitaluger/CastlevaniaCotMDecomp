@@ -6,7 +6,7 @@ extern void cullOffscreenEntity(void *, s32);
 extern s32 checkGlobalStateChange(void *, s32, void *);
 extern void setSpriteScreenPosition(s32, void *);
 extern void sub_080719EC(void *, void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
 
 void sub_0806F78C(void *arg0v)
@@ -82,7 +82,7 @@ void sub_0806F78C(void *arg0v)
         *((u16 *)((u8 *)res_b3 + 0xC)) = new_var2;
         *((u8 *)((arg0 + (2 * (*((s16 *)(arg0 + 0x22))))) + 0x19)) = (u8)zero;
         fp = (void **)0x08671BB0;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, (s32)(*fp));
+        startScriptStep(arg0 + 0x18, arg0 + 0x22, (s32)(*fp));
     }
     t = (*((s32 *)(p4 + 0x14))) - 1;
     *((s32 *)(p4 + 0x14)) = t;

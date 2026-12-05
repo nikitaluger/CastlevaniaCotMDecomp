@@ -1,6 +1,6 @@
 extern void sub_0800168C(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void sub_08097CD4(void);
 extern u8 D_02025FF0[];
 extern u16 D_020213DC;
@@ -46,7 +46,7 @@ void sub_08097AB0(u8 *arg0)
   {
     void **lit = &D_08671BB0;
     base = arg0 + 0x18;
-    sub_080C31E4(base, arg0 + 0x22, *lit);
+    startScriptStep(base, arg0 + 0x22, *lit);
   }
   idx = *((s16 *) (arg0 + 0x22));
   arg0[(idx * 2) + 0x19]++;

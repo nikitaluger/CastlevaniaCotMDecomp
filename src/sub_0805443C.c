@@ -1,5 +1,5 @@
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable;
 
 struct S {
     s16 angle;
@@ -22,8 +22,8 @@ void sub_0805443C(void *obj)
         angleState->counter = 0x14;
         *(u8 *)((u8 *)obj + *(s16 *)((u8 *)obj + 0x22) * 2 + 0x19) = (u8)0;
         {
-            s32 *p = &gMainObjTimerCallbacks;
-            sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *p);
+            s32 *p = &gScriptCmdCallbackTable;
+            startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *p);
         }
     }
     else if (angle <= -0x4000) {
@@ -32,8 +32,8 @@ void sub_0805443C(void *obj)
         angleState->counter = 0x14;
         *(u8 *)((u8 *)obj + *(s16 *)((u8 *)obj + 0x22) * 2 + 0x19) = (u8)0;
         {
-            s32 *p = &gMainObjTimerCallbacks;
-            sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *p);
+            s32 *p = &gScriptCmdCallbackTable;
+            startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *p);
         }
     }
 }

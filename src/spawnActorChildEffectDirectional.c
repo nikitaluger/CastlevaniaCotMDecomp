@@ -4,7 +4,7 @@ extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *a, s32 b, void *c);
 extern void setDirectionVector(void *a, u8 b);
 extern void _call_via_r1(void *a, void *b);
-extern void _call_via_r2(void *a, void *b, void *c);
+extern void startScriptStep(void *a, void *b, void *c);
 extern void releaseActorEffectParts(void);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
@@ -101,7 +101,7 @@ void spawnActorChildEffectDirectional(u8 *entity)
   *(((u8 *) ((((s16) (*((s16 *) (entity + 0x22)))) * 2) + ((u32) entity))) + 0x19) = 0;
   callbackSlot = (s32 *) 0x08671BB0;
   ctrlBase = entity + 0x18;
-  _call_via_r2(ctrlBase, entity + 0x22, (void *) (*callbackSlot));
+  startScriptStep(ctrlBase, entity + 0x22, (void *) (*callbackSlot));
   {
     u8 *stepDesc = (u8 *) ((((s16) (*((s16 *) (entity + 0x22)))) * 2) + ((u32) entity));
     stepDesc[0x19]++;

@@ -1,7 +1,7 @@
 extern s32 getAngleFromDelta(s32, s32);
 extern s32 getAngleTurnDirection(s32, s32);
 extern void sub_080B5ACC(void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0_1750 { u8 _0[0x174C]; s32 f174C; s32 f1750; };
 extern struct S_02025FF0_1750 gMainWorkspace;
@@ -24,6 +24,6 @@ void sub_080B5A5C(void *obj) {
         s32 *lit;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *lit);
+        startScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

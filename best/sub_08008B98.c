@@ -1,6 +1,6 @@
 extern void *allocSpriteObject(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 
 struct Pair {
     u32 first;
@@ -33,7 +33,7 @@ void sub_08008B98(void *arg0)
     {
         void **lit = (void **)0x08671BB0;
         r4 = self + 0x18;
-        sub_080C31E4(r4, self + 0x22, *lit);
+        startScriptStep(r4, self + 0x22, *lit);
     }
     (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19))++;
     r4 += *(s16 *)(self + 0x22) * 2;

@@ -9,7 +9,7 @@ struct S_02025FF0 {
     u32 flags;
 };
 extern struct S_02025FF0 gMainWorkspace;
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Reset the affine screen effect (scroll 0, scale 1) and this object's
  * position, set the effect flag, and run the next script command. */
@@ -31,5 +31,5 @@ void sub_0808CC80(void *arg0)
     gMainWorkspace.flags |= 0x10000000;
     *(s8 *)(((s8 *)(((*(s16 *)((s8 *)arg0 + 0x22)) * 2) + arg0)) + 0x19) = 0;
     litp = (s32 *)0x08671BB0;
-    sub_080C31E4((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *litp);
+    startScriptStep((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *litp);
 }

@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Restart the entity's command script with fresh timers: set two u16 fields in
  * the script state (state+8 = 20, state+0x1C = 3), clear the current step
@@ -14,5 +14,5 @@ void sub_08021D90(void *arg0)
     *(u16 *)(state + 0x1C) = 3;
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
     scriptTable = (void **)0x08671BB0;
-    sub_080C31E4(obj + 0x18, obj + 0x22, (s32)*scriptTable);
+    startScriptStep(obj + 0x18, obj + 0x22, (s32)*scriptTable);
 }

@@ -2,7 +2,7 @@ extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct ScriptedEffectKindEntry gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 gKind4CThrowableLayerAttrs[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -11,7 +11,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 /* Spawns the kind-0x4C throwable: allocate the sprite and work state, build its
@@ -74,9 +74,9 @@ ok:
         s16 stepIndex = actor->step;
         *((u8 *)(((u32)stepIndex * 2) + (u32)actor + 0x19)) = zero;
     }
-    scriptTable = &gMainObjTimerCallbacks;
+    scriptTable = &gScriptCmdCallbackTable;
     scriptData = ((u8 *)actor) + 0x18;
-    sub_080C31E4(scriptData, ((u8 *)actor) + 0x22, (s32)(*scriptTable));
+    startScriptStep(scriptData, ((u8 *)actor) + 0x22, (s32)(*scriptTable));
     {
         s16 stepIndex = actor->step;
         *((u8 *)(((u32)stepIndex * 2) + (u32)actor + 0x19)) += 1;

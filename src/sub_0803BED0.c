@@ -3,7 +3,7 @@
 s32 signOf(s32);
 void setSpriteFlipForDirection(s32, s32);
 void sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void sub_0803BED0(void *obj)
 {
@@ -28,7 +28,7 @@ void sub_0803BED0(void *obj)
     *(u8 *)((u8 *)obj + (*(s16 *)((u8 *)obj + 0x22)) * 2 + 0x19) = zero;
     {
         s32 *endFuncs = (s32 *)0x08671BB0;
-        sub_080C31E4(obj + 0x18, obj + 0x22, *endFuncs);
+        startScriptStep(obj + 0x18, obj + 0x22, *endFuncs);
     }
     {
         u8 *counterPtr = (u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj);

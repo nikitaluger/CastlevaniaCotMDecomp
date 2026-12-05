@@ -4,11 +4,11 @@ extern s32 findKindIndex(void);
 extern void installUpdateHandler(void *, void *, void *);
 extern void initSpriteGfx(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 f18C2; };
 extern struct S_02025FF0 gMainWorkspace;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u8 gActorEffectGfxTable[];
 struct Entity {
   u8 _0[2]; u16 flags; u8 _1[0x14 - 4]; u32 actionTable; u8 _2[0x22 - 0x18];
@@ -60,9 +60,9 @@ Lcont:
   pcWords = (u16 *)entity;
   ((u8 *)(&pcWords[pcOffset]))[0x19] = 0;
   {
-    u32 *callbackTable = &gMainObjTimerCallbacks;
+    u32 *callbackTable = &gScriptCmdCallbackTable;
     stepPtr = ((u8 *)entity) + 0x18;
-    sub_080C31E4(stepPtr, ((u8 *)entity) + 0x22, *callbackTable);
+    startScriptStep(stepPtr, ((u8 *)entity) + 0x22, *callbackTable);
   }
   pcOffset = entity->scriptPc;
   pcWords = (u16 *)entity;

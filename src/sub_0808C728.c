@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Ease the sprite's 8.8 scale at +6 back toward 1.0 by a quarter of its
  * current value; once it reaches 0x100, clear the current script step and
@@ -23,7 +23,7 @@ void sub_0808C728(void *arg0)
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         {
             s32 *stepTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stepTable);
+            startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stepTable);
         }
     }
 }

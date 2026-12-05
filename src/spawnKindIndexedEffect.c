@@ -76,14 +76,14 @@ void setAnimationFrame(void *, void *, u32, u32);
 void setSpriteFlipForDirection(void *, u32);
 void *allocEffectPart(void);
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 extern u8 gEffectGfxTable[];
 extern u16 D_080CF55C[];
 extern u8 gSpriteAnimDataTable[];
 extern u32 gChildSpriteKindTable[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void spawnKindIndexedEffect(struct EffectSpawnerEntity *actor)
 {
   struct EffectSprite *sprite;
@@ -174,10 +174,10 @@ void spawnKindIndexedEffect(struct EffectSpawnerEntity *actor)
   stateIndex = *((s16 *) (((u8 *) actor) + 0x22));
   *((((u8 *) actor) + (((s32) stateIndex) * 2)) + 0x19) = 0;
   {
-    u32 *callbackTable = &gMainObjTimerCallbacks;
+    u32 *callbackTable = &gScriptCmdCallbackTable;
     u8 *extra = ((u8 *) actor) + 0x18;
     u8 *stateIndexPtr = ((u8 *) actor) + 0x22;
-    sub_080C31E4(extra, stateIndexPtr, *callbackTable);
+    startScriptStep(extra, stateIndexPtr, *callbackTable);
     {
       s16 index2 = *((s16 *) stateIndexPtr);
       u8 *stateByte = (u8 *)((((s32) index2) * 2) + (u32) actor);

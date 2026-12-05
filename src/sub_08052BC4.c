@@ -1,9 +1,9 @@
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 void setAnimationFrame(s32, void *, u16, u8);
 void stepAnimationTrack(s32, void *);
 void advanceMotion(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Advances the entity's animation and physics; when the animation ends it sets
  * the work object's resource bytes, launches the object downward with a new
@@ -30,8 +30,8 @@ void sub_08052BC4(u8 *arg0) {
         setAnimationFrame(sprite, animator, 0x0F, 1);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
         {
-            u32 *scriptHandlers = gMainObjTimerCallbacks;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+            u32 *scriptHandlers = gScriptCmdCallbackTable;
+            startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
         }
     }
 }

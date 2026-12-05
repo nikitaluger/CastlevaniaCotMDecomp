@@ -9,7 +9,7 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
 extern void sub_0802D658(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 struct SpriteAttribs { u8 _0; u8 kind; u8 subPriority; u8 shape; u16 baseTile; u16 tile0; u16 tile1; u16 tile2; u16 tile3; u16 extra; u32 object; u16 timer; };
 struct EntityState { u8 _0[8]; s32 x; s32 y; u32 _10; u32 _14; u32 active; s16 animId; u8 _1E[4]; s16 variant; u32 updateCallback; struct SpriteAttribs *attribs; u8 _2C[0x48-0x2C]; s32 lifetime; s32 counter; };
@@ -102,5 +102,5 @@ body:
     entity->flags |= CHILD_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->step + 0x19) = zero;
     stepTable = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *stepTable);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *stepTable);
 }

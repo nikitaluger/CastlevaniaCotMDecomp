@@ -4,7 +4,7 @@
  */
 extern s32 getAngleFromDelta(s32 dy, s32 dx);  /* direction angle of a vector */
 extern void stepAnimationTrack(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct PlayerPos {
     u8 pad[0x174C];
@@ -28,7 +28,7 @@ void sub_080351B0(u8 *self) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *stepCallback = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *stepCallback);
+            startScriptStep(self + 0x18, self + 0x22, *stepCallback);
         }
     }
 }

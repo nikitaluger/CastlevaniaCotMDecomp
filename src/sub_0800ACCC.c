@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script step: mark the linked scene object (work+0x630) as triggered, then
  * clear the step byte, run the script interpreter, advance the step and
@@ -14,7 +14,7 @@ void sub_0800ACCC(void *entity) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
     interpreter = (s32 *)0x08671BB0;
     stepBase = self + 0x18;
-    sub_080C31E4(stepBase, self + 0x22, *interpreter);
+    startScriptStep(stepBase, self + 0x22, *interpreter);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     stepBase = stepBase + *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)stepBase * 4));

@@ -1,7 +1,7 @@
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern void _call_via_r1(void *, u32);
-extern void _call_via_r2(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 void *allocEffectPart(void);
 
 /* Set up a main object's effect: initialise its graphics-init words, register
@@ -83,5 +83,5 @@ void initMainObjectEffectGraphics(void *object)
   work->layer2->tail = 0;
   *((u8 *) ((objBytes + ((*((s16 *) (objBytes + 0x22))) * 2)) + 0x19)) = 0;
   callback = (u32 *) MAIN_OBJ_TIMER_CALLBACK_TABLE;
-  _call_via_r2(objBytes + 0x18, objBytes + 0x22, *callback);
+  startScriptStep(objBytes + 0x18, objBytes + 0x22, *callback);
 }

@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern void setObjectAnimation(s32, void *, s32, s32);
 extern void advanceAnimTrack(s32, void *);
@@ -39,7 +39,7 @@ void sub_080B389C(void *arg0) {
     *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = z;
     lit = (const u32 *)0x08671BB0;
     r5 = self + 0x18;
-    sub_080C31E4(r5, self + 0x22, *lit);
+    startScriptStep(r5, self + 0x22, *lit);
     *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     r5 = (u8 *)r5 + (s32)*(s16 *)(self + 0x22) * 2;
     sub_080C31E0(arg0, *(u32 *)((u8 *)*(u32 *)(self + 0x14) + *(u8 *)r5 * 4));
@@ -57,6 +57,6 @@ void sub_080B36F8(void *arg0) {
         s32 *lit;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *lit);
+        startScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

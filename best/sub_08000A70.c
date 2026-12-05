@@ -52,7 +52,7 @@ loop_2:
   {
     goto advance;
   }
-  { { do { data = cur + 4; } while (0); } }
+  { { do { do { data = cur + 4; } while (0); } while (0); } }
   new_var2 = 0;
   goto align_loop;
 coalesce:
@@ -92,13 +92,14 @@ align_loop:
     new_var = (avail << 8); *((u32 *) p) = ((*((u32 *) p)) & ff) | new_var;
     do { new_var3_a1 = __repair_phase_size << 8; } while (0);
     *((u32 *) cur) = ((*((u32 *) cur)) & ff) | new_var3_a1;
+      do { cur = p; } while (0);
   }
   else
   {
     { if (first != cur) {
                           s32 hdr_a1; new_var3 = (avail << 8); *((u32 *) p) = ((*((u32 *) p)) & ff) | new_var3; __repair_phase___repair_phase_size = pad; do { do { do { hdr_a1 = *((u32 *) first); } while (0); } while (0); } while (0); *((u32 *) first) = (inline_fn(hdr_a1 >> 8, __repair_phase___repair_phase_size) << 8) | (hdr_a1 & ff); } else { goto b46; } }
+      do { cur = p; } while (0);
   }
-  cur = p;
   b46:
   p = NULL;
 

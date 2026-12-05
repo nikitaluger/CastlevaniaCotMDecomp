@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* If the entity's sprite descriptor requests a script restart (bit 1 of +0x5C),
  * clear the current command step counter and dispatch the next command from the
@@ -9,7 +9,7 @@ void sub_0803F6A0(void *entity) {
         {
             s32 *scriptTable;
             scriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptTable);
+            startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptTable);
         }
     }
 }

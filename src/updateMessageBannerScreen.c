@@ -2,7 +2,7 @@ extern void sub_08006210(void);
 extern void sub_08061E60(void);
 extern void sub_08061ED0(s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Screen overlay parameters kept in IWRAM. */
 struct ScreenParams { u8 _0[4]; u16 param0; u16 param1; };
@@ -20,7 +20,7 @@ struct ScrollInput { u8 _0[0x10]; u8 scrollXEnabled; u8 scrollYEnabled; };
 extern struct ScreenParams gCrossfadeGfxState;
 extern struct ScrollState gCameraState;
 extern struct ScrollInput gMessageBanner;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Sub-state byte at task + index*2 + 0x19. */
 struct TaskSubState { u8 _0[0x19]; u8 subState; };
@@ -48,9 +48,9 @@ void updateMessageBannerScreen(struct ScreenTask *task)
     sub_08006210();
     ((struct TaskSubState *)((u8 *)task + task->stateIndex * 2))->subState = 0;
     {
-      s32 *callback = &gMainObjTimerCallbacks;
+      s32 *callback = &gScriptCmdCallbackTable;
       stateArgs = (u8 *)task + 0x18;
-      sub_080C31E4(stateArgs, (u8 *)task + 0x22, *callback);
+      startScriptStep(stateArgs, (u8 *)task + 0x22, *callback);
     }
     ((struct TaskSubState *)((u8 *)task + task->stateIndex * 2))->subState++;
     stateOffset = task->stateIndex * 2;

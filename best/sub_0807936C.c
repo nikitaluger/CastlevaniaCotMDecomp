@@ -14,7 +14,7 @@ struct S_02025FF0
 extern struct S_02025FF0 gMainWorkspace;
 extern u32 gTilemapPages;
 extern u32 D_084DD0AC;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void stepDelayTimer(void *);
 void startEffectTimer(void *, s32, void *);
 void playSound(s32);
@@ -24,24 +24,26 @@ void releaseEntityIfOffscreen(void *, void *);
 s32 checkGlobalStateChange(void *, void *, void *);
 void setSpriteScreenPosition(void *, void *);
 s32 sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 inline u8 *inline_fn(void **arg0)
 {
   return (u8 *) (*arg0);
 }
 
+typedef struct { unsigned char pad_0[34]; short field_22; unsigned char pad_24[4]; int field_28; unsigned char pad_2C[12]; void * field_38; unsigned char pad_3C[48]; void * field_6C; } __repair_record_arg0;
 void sub_0807936C(void *arg0)
 {
+  u32 gMainObjTimerCallbacks_stage;
   u8 *new_var4;
   u8 *new_var6;
-  void *r4 = *((void **) (((u8 *) arg0) + 0x6C));
+  void *r4 = ((__repair_record_arg0*)arg0)->field_6C;
   int new_var7;
   u8 *new_var;
   s32 *new_var3;
   u8 *new_var2;
   void *r6 = ((u8 *) r4) + 4;
   void **new_var5;
-  void *r8 = *((void **) (((u8 *) arg0) + 0x38));
+  void *r8 = ((__repair_record_arg0*)arg0)->field_38;
   s32 i;
   new_var3 = &(*((s32 *) (((u8 *) r6) + 0x54)));
   if (checkGlobalStateChange(arg0, r8, r6) != 0)
@@ -68,7 +70,7 @@ void sub_0807936C(void *arg0)
     playSound(0x149);
     for (i = 0; i <= 7; i++)
     {
-      void *t = spawnEntity(*((s32 *) (((u8 *) arg0) + 0x28)), 0x4A, 0x0A, 0x12);
+      void *t = spawnEntity(((__repair_record_arg0*)arg0)->field_28, 0x4A, 0x0A, 0x12);
       if (t)
       {
         *((s32 *) (((u8 *) t) + 0x7C)) = *((s32 *) (((u8 *) r6) + 0x00));
@@ -77,21 +79,23 @@ void sub_0807936C(void *arg0)
       }
     }
 
-    *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) = 0;
-    sub_080C31E4(new_var + 0x18, new_var + 0x22, gMainObjTimerCallbacks);
+    *((u8 *) ((((u8 *) arg0) + ((((__repair_record_arg0*)arg0)->field_22) * 2)) + 0x19)) = 0;
+    gMainObjTimerCallbacks_stage = gScriptCmdCallbackTable;
+    startScriptStep(new_var + 0x18, new_var + 0x22, gMainObjTimerCallbacks_stage);
   }
-  *((u16 *) r8) = gMainWorkspace.f18C2;
+  *((u16 *) (((__repair_record_arg0*)arg0)->field_38)) = gMainWorkspace.f18C2;
   new_var4 = (u8 *) r4;
   stepDelayTimer(new_var4 + 0x20);
   setSpriteScreenPosition(r8, r6);
   i = *((u8 *) (((u8 *) (&gMainWorkspace)) + 0x173A));
-  if ((i == 0x1C) || ((gMainWorkspace.f14ED == 0) && (gMainWorkspace.f10 != 0)))
-  {
+  if ((i == 0x1C)) {
+    sub_080C31E0(arg0, *((s32 *) (new_var + 0x24)));
+  } else if (((gMainWorkspace.f14ED == 0) && (gMainWorkspace.f10 != 0))) {
     sub_080C31E0(arg0, *((s32 *) (new_var + 0x24)));
   }
   else
   {
-    releaseEntityIfOffscreen(arg0, r8);
+    do { do { releaseEntityIfOffscreen(arg0, r8); } while (0); } while (0);
   }
 }
 

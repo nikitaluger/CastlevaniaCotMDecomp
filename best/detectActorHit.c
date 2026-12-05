@@ -45,6 +45,7 @@ u32 detectActorHit(struct Ent13558 *b, struct C13558 *c, struct Ent13558 *d)
   struct Ent13558 *e = 0;
   u8 *new_var3;
   s16 idx;
+  u16 idx_1;
   
 s32 __repair_phase_r12;
 s32 __repair_phase___repair_phase_r12;
@@ -72,7 +73,9 @@ u8 *__repair_phase_p;
   idx = c->f20;
   if (idx > 0)
   {
-    idx = c->f20;
+    s16 temp2;
+    s16 temp3;
+    idx = (c->f20);
     __repair_phase_t = (s16) signedRemainder(idx, 3);
     switch (__repair_phase_t)
     {
@@ -131,9 +134,9 @@ u8 *__repair_phase_p;
             }
             else
             {
-              __repair_phase___repair_phase_r12 = (((idx << 16) + 0x8000) + (*((u32 *) ((gCameraState + 0x1278) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << 6))))) + (d->f26 << 16);
+              temp = (d->f26 << 16); __repair_phase___repair_phase_r12 = (((idx << 16) + 0x8000) + (*((u32 *) ((gCameraState + 0x1278) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << 6))))) + temp;
             }
-            r1 = (((d->f32 << 16) + 0xFFFF8000) + (*((u32 *) ((gCameraState + 0x127C) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << 6))))) - (d->f28 << 16);
+            temp = (((d->f32 << 16) + 0xFFFF8000) + (*((u32 *) ((gCameraState + 0x127C) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << 6))))); r1 = temp - (d->f28 << 16);
           }
           sub_0808D7BC(__repair_phase___repair_phase_r12, r1, __repair_phase_r12, 0);
           if (((s32) c->f18) <= 0)
@@ -160,8 +163,7 @@ u8 *__repair_phase_p;
   }
   if (d->f4 & 0x100)
   {
-    c->f0 |= 0x10;
-    return (u32) e;
+    goto repair_exit;
   }
   a2a = e->f2A & 0xF;
   d2a = d->f2A & 0xF;
@@ -192,8 +194,8 @@ u8 *__repair_phase_p;
   }
   else
   {
-    idx = (d->f30 << 16) + 0x8000;
-    r1 = (idx + (*((u32 *) ((gCameraState + 0x1278) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << new_var2))))); __repair_phase___repair_phase_r12 = r1 + (d->f26 << 16);
+    temp = (d->f30 << 16); idx_1 = temp + 0x8000;
+    r1 = (idx_1 + (*((u32 *) ((gCameraState + 0x1278) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << new_var2))))); __repair_phase___repair_phase_r12 = r1 + (d->f26 << 16);
   }
   r1 = (((d->f32 << 16) + 0xFFFF8000) + (*((u32 *) ((gCameraState + 0x127C) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << new_var2))))) - (d->f28 << 16);
   sub_0808D7BC(__repair_phase___repair_phase_r12, r1, __repair_phase_r12, 0);
@@ -248,4 +250,7 @@ u8 *__repair_phase_p;
   }
   sub_080158BC(c, e);
   return (u32) e;
+repair_exit:
+    c->f0 |= 0x10;
+    return (u32) e;
 }

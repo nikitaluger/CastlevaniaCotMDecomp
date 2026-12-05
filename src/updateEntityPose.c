@@ -1,6 +1,6 @@
 extern void advanceAnimTrack(void *, void *);
 extern void copyPoseAttrs(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 
 /*
@@ -104,7 +104,7 @@ void updateEntityPose(u8 *arg0)
 
         scriptFn = (s32 *)0x08671BC0;
         stepData = self + 0x18;
-        sub_080C31E4(stepData, self + 0x22, *scriptFn);
+        startScriptStep(stepData, self + 0x22, *scriptFn);
 
         stepIndex = *(s16 *)(self + 0x22);
         *(u8 *)(self + stepIndex * 2 + 0x19) += 1;

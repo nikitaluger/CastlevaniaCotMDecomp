@@ -7,7 +7,7 @@ extern void unregisterChildObject(u8 *);
 extern void setAttackHitbox(u8 *, void *);
 extern void releaseEntityState(void);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 extern struct ScriptedEffectWorkspace gMainWorkspace;
 extern struct ScriptedEffectScroll gCameraState;
@@ -79,5 +79,5 @@ void initScriptedProjectile(struct ProjectileSpawnEntity *entity) {
     entity->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->stateIndex + 0x19) = zero;
     scriptOps = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptOps);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptOps);
 }

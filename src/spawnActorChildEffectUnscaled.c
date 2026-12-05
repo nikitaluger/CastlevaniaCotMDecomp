@@ -3,14 +3,14 @@ extern void playSound(s32);
 extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void releaseActorEffectParts(void);
 struct EffectWorkspace { u8 _0[0x14EF]; u8 b14EF; u8 _1[0x1510 - 0x14F0]; u8 b1510; };
 extern struct EffectWorkspace gMainWorkspace;
 extern u8 gGameStatus[];
 extern u8 D_084CEC88[];
 extern u8 D_084CECC8[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 struct SubObject {
   u8 _0;
   u8 active;
@@ -106,9 +106,9 @@ void spawnActorChildEffectUnscaled(struct EffectOwner *self)
   playSound(0x6D);
   ((struct ScriptStep *)((u8 *)self + self->stepIndex * 2))->counter = zero;
   {
-    s32 *cueTable = &gMainObjTimerCallbacks;
+    s32 *cueTable = &gScriptCmdCallbackTable;
     u8 *scriptPtr = (u8 *)self + 0x18;
-    _call_via_r2(scriptPtr, (u8 *)self + 0x22, (void *)*cueTable);
+    startScriptStep(scriptPtr, (u8 *)self + 0x22, (void *)*cueTable);
     ((struct ScriptStep *)((u8 *)self + self->stepIndex * 2))->counter++;
     off = self->stepIndex * 2;
     _call_via_r1(self, *(void **)((u8 *)self->scriptTable + *(u8 *)((u32)scriptPtr + off) * 4));

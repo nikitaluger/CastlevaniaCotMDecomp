@@ -1,5 +1,5 @@
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void advanceMotion(void *, s32);
 
 /* Script command: flag the work object's display state active and step its
@@ -17,6 +17,6 @@ void sub_080A1DA0(void *arg0) {
     if (*(u8 *)(stepCmd + 0x19) == 4) {
         *(u8 *)(stepCmd + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+        startScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
 }

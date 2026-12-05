@@ -4,12 +4,12 @@ void cleanupFailedEffectSpawn(void *);
 u16 scalePercentSaturate16(u16, s32);
 void startEffectTimer(void *, s32, void *);
 void releaseActorEffectParts(void);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 void sub_0807C04C(void *owner)
 {
@@ -95,9 +95,9 @@ do {
     actorPtr = (u8 *) owner;
     scriptIdx = *((s16 *) (actorPtr + 0x22));
     *((u8 *) ((actorPtr + (scriptIdx * 2)) + 0x19)) = 0;
-    timerCallbacks = gMainObjTimerCallbacks;
+    timerCallbacks = gScriptCmdCallbackTable;
     scriptPtr = actorPtr + 0x18;
-    sub_080C31E4(scriptPtr, actorPtr + 0x22, (void *) (*timerCallbacks));
+    startScriptStep(scriptPtr, actorPtr + 0x22, (void *) (*timerCallbacks));
     scriptIdx = *((s16 *) (actorPtr + 0x22));
     *((u8 *) ((actorPtr + (scriptIdx * 2)) + 0x19)) += 1;
     scriptIdx = *((s16 *) (actorPtr + 0x22));

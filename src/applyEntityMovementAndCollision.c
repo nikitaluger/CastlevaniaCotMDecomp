@@ -10,7 +10,7 @@ struct Movement119B4 {
 };
 
 s32 getTileTerrain(s32 map, s32 x, s32 y);
-s32 sub_08012A94(s32 x, s32 y, s32 count);
+s32 findFloorOffset(s32 x, s32 y, s32 count);
 s32 probeEntityCollision(s32 x, s32 y, s32 velX, s32 velY, s32 mask, void *out);
 extern u8 gMainWorkspace[];
 extern u8 gTilemapPages[];
@@ -130,8 +130,8 @@ void applyEntityMovementAndCollision(struct Movement119B4 *entity, s32 accel, s3
             if (*(u16 *)&probe[0] & 8) entity->touchFlags |= 0x400;
         }
     }
-    yLimit = sub_08012A94(entity->x - halfWidth, entity->y, 2);
-    probeHit_8 = sub_08012A94(entity->x + width, entity->y, 2);
+    yLimit = findFloorOffset(entity->x - halfWidth, entity->y, 2);
+    probeHit_8 = findFloorOffset(entity->x + width, entity->y, 2);
     if (probeHit_8 > yLimit) probeHit_8 = yLimit;
     if (probeHit_8 > velY) {
         entity->y = entity->y + velY;

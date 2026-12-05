@@ -6,7 +6,7 @@ void sub_0803B1F4(void *, void *, void *);
 void updateActorWorldPosition(void *);
 void sub_0803B1A4(void *);
 s32 sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s32 updateObjectDisplayState(void *, void *);
 void syncChildObjectParams(void *, void *, void *);
 void sub_0803B1B4(void *, void *);
@@ -53,7 +53,7 @@ struct TaskState { u8 _0[0x19]; u8 state; };
       callbacks = (s32 *) 0x08671BB0;
       stateEntry = ((u8 *) task) + 0x18;
       stateArgs = stateEntry;
-      sub_080C31E4(stateArgs, ((u8 *) task) + 0x22, *callbacks);
+      startScriptStep(stateArgs, ((u8 *) task) + 0x22, *callbacks);
       {
         s32 stateOffset = ((s16) (*((u16 *) (((u8 *) task) + 0x22)))) * 2;
         u8 *stateBytePtr = (u8 *)(stateOffset + (u32)task);

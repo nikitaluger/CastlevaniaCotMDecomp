@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct Work10C {
     u8 pad[0x10C];
@@ -15,6 +15,6 @@ void sub_080A6A6C(void *arg0) {
         ((struct Work10C *)work)->value = (0xC0 << 8);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         stepTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *stepTable);
+        startScriptStep(self + 0x18, self + 0x22, *stepTable);
     }
 }

@@ -6,8 +6,8 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern s32 getAttackEffectIndex(void);
 extern void sub_080915F4(void);
 extern void sub_080C31E0(u8 *, s32);
-extern s32 sub_080C31E4(u8 *, u8 *, s32);
-extern u32 gMainObjTimerCallbacks[];
+extern s32 startScriptStep(u8 *, u8 *, s32);
+extern u32 gScriptCmdCallbackTable[];
 extern u8 gAttackEffectAnimTable[];
 extern u8 gAttackEffectFrameTable[];
 
@@ -107,9 +107,9 @@ extern struct ScrollState gCameraState;
     }
     *(u16 *)(object + 2) |= 0x1000;
     *(u8 *)(object + *(s16 *)(object + 0x22) * 2 + 0x19) = zero;
-    callbackSlot = gMainObjTimerCallbacks;
+    callbackSlot = gScriptCmdCallbackTable;
     commandPtr = object + 0x18;
-    sub_080C31E4(commandPtr, object + 0x22, *callbackSlot);
+    startScriptStep(commandPtr, object + 0x22, *callbackSlot);
     ++*(u8 *)(object + *(s16 *)(object + 0x22) * 2 + 0x19);
     commandPtr += *(s16 *)(object + 0x22) * 2;
     sub_080C31E0(object, *(s32 *)(*(u32 *)(object + 0x14) + *commandPtr * 4));

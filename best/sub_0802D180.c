@@ -1,8 +1,8 @@
 extern u8 gMainWorkspace[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *spawnBudgetedEffect(u32, s32);
 extern s32 getSpriteFacingSign(void *);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 void sub_0802D180(void *arg0)
 {
   u8 *entity = (u8 *) arg0;
@@ -59,8 +59,8 @@ void sub_0802D180(void *arg0)
     stepOffset = (*((s16 *) (entity + 0x22))) * 2;
     entity[stepOffset + 0x19] = 0;
     {
-      void **cbp = &gMainObjTimerCallbacks;
-      _call_via_r2(entity + 0x18, entity + 0x22, *cbp);
+      void **cbp = &gScriptCmdCallbackTable;
+      startScriptStep(entity + 0x18, entity + 0x22, *cbp);
     }
   }
 }

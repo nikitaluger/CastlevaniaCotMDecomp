@@ -4,7 +4,7 @@ extern u8 D_08102CAC[];
 void advanceAnimTrack(void *arg0, void *arg1);
 void copyPoseAttrs(void *arg0, void *arg1);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 inline void *inline_fn(u8 *arg0)
 {
   return *((void **) (arg0 + 0x04));
@@ -34,7 +34,7 @@ u32 *__repair_phase_new_var;
     *((u8 *) ((e + (idx * 2)) + 0x19)) = sel;
     new_var = gPoseScriptCallbacks;
     sp = e + 0x18;
-    sub_080C31E4((void *) sp, (void *) (e + 0x22), (s32) new_var[0]);
+    startScriptStep((void *) sp, (void *) (e + 0x22), (s32) new_var[0]);
     idx = *((s16 *) (e + 0x22));
     *((u8 *) ((e + (idx * 2)) + 0x19)) = (*((u8 *) ((e + (idx * 2)) + 0x19))) + 1;
     idx = *((s16 *) (e + 0x22));
@@ -100,6 +100,6 @@ u32 *__repair_phase_new_var;
     idx = *((s16 *) (e + 0x22));
     *((u8 *) ((e + (idx * 2)) + 0x19)) = zero;
     __repair_phase_new_var = gPoseScriptCallbacks;
-    sub_080C31E4((void *) (e + 0x18), (void *) (e + 0x22), (s32) __repair_phase_new_var[0]);
+    startScriptStep((void *) (e + 0x18), (void *) (e + 0x22), (s32) __repair_phase_new_var[0]);
   }
 }

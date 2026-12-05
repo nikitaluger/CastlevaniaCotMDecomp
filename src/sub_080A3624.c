@@ -1,7 +1,7 @@
-extern void sub_080A3E8C(void *a, void *b, void *c, void *d);
+extern void updateAnimationTowardTarget(void *a, void *b, void *c, void *d);
 extern void forceAnimationFrame(void *a, void *b, s16 c, s32 d);
 extern void sub_08005E80(s32);
-extern void sub_080C31E4(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 extern s16 D_08101C60[];
 
 /* When a state reaches its final value, clear its value, launch the effect
@@ -11,7 +11,7 @@ void sub_080A3624(u8 *self) {
     u8 *entity = *(u8 **)(self + 0x3C);
     u8 *anim = entity + 0x34;
     u8 *state = entity + 0x48;
-    sub_080A3E8C(gfx, anim, entity, state);
+    updateAnimationTowardTarget(gfx, anim, entity, state);
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0x78) {
         s32 zero = 0;
         s32 stateIndex;
@@ -29,7 +29,7 @@ void sub_080A3624(u8 *self) {
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
             {
                 s32 *cbTable = (s32 *)0x08671BB0;
-                sub_080C31E4(self + 0x18, self + 0x22, *cbTable);
+                startScriptStep(self + 0x18, self + 0x22, *cbTable);
             }
         }
     }

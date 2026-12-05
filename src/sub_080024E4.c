@@ -1,5 +1,5 @@
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct IoState { u8 pad[8]; u16 waitTimer; };
 extern struct IoState gCrossfadeGfxState;
@@ -21,7 +21,7 @@ void sub_080024E4(void *entity) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
         scriptTable = (s32 *)0x08671BB0;
         cmdPtr = self + 0x18;
-        sub_080C31E4(cmdPtr, self + 0x22, *scriptTable);
+        startScriptStep(cmdPtr, self + 0x22, *scriptTable);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         cmdPtr += *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(entity, *(void **)((u8 *)*(u32 *)(self + 0x14) + *(u8 *)cmdPtr * 4));

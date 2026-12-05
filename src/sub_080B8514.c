@@ -3,7 +3,7 @@ extern void unlinkAndFreeObject(void);
 extern void sub_08016678(void *);
 extern void sub_080C31E0(void *, s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_08042130(void *, void *);
+extern void selectPoseParams(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Tear down the entity's attached sub-objects, then re-dispatch its command
@@ -30,7 +30,7 @@ void sub_08042078(void *arg0) {
     void *r5 = (u8 *)r0p + 0x34;
     void *r7 = (u8 *)r0p + 0x48;
     stepAnimationTrack(r4, r5);
-    sub_08042130(r7, r4);
+    selectPoseParams(r7, r4);
     if (2 & *(u8 *)r5) {
         *(u8 *)((u8 *)*(void **)((u8 *)r7 + 4) + 1) = 0;
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = 0;

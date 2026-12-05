@@ -1,7 +1,7 @@
 extern s64 sub_0808FBB4(void);
 extern void sub_08005E80(s32);
 extern void setObjectAnimationFrame(s32, s32, s16, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 D_081003AC[]; /* animation frames: u16 id at +2, stride 4 */
 
 /* When the reference point is outside the entity's activation box, restart its
@@ -32,6 +32,6 @@ void sub_0808FAC8(void *arg0)
     sub_08005E80(0x73);
     stateIndex = *((s16 *) (self + 0x22));
     *((u8 *) ((self + (stateIndex * 2)) + 0x19)) = (u8) zero;
- do { handlerTable = (s32 *) 0x08671BB0; sub_080C31E4(self + 0x18, self + 0x22, *handlerTable); } while (0);
+ do { handlerTable = (s32 *) 0x08671BB0; startScriptStep(self + 0x18, self + 0x22, *handlerTable); } while (0);
   }
 }

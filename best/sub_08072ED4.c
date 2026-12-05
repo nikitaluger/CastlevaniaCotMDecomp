@@ -1,6 +1,6 @@
 extern u8 gMainWorkspace[];
 extern u8 gGameStatus[];
-extern s32 applyAreaEffectBehavior(void *, void *, void *);
+extern s32 applyAreaEffectBehavior(void *);
 extern void setSpriteScreenPosition(void *, void *);
 extern s32 stepDelayTimer(void *, s32);
 extern void sub_08084428(void *, s16, s16);
@@ -8,31 +8,39 @@ extern void sub_08073DFA(void);
 
 void sub_08072ED4(void *arg)
 {
+    s32 size2_a1_a1;
+    s32 size4_a1;
+    
+    
+    s32 size3;
+  s32 key;
+    
     u8 *obj;
-    u32 *f6c;
     u8 *vec;
+    u32 *f6c;
     void *o38;
     u8 *mw;
     u16 tmp;
     u8 sw;
 
     obj = (u8 *)arg;
-    o38 = *(void **)(obj + 0x38);
     f6c = *(u32 **)(obj + 0x6c);
+    o38 = *(void **)(obj + 0x38);
     vec = (u8 *)f6c + 4;
-    mw = gMainWorkspace;
 
-    if (applyAreaEffectBehavior(arg, o38, vec) != 0) {
+    if (applyAreaEffectBehavior(arg) != 0) {
         return;
     }
+    mw = gMainWorkspace;
 
     {
         u8 state = *(u8 *)(mw + 0x173A);
-        s32 v = (u8)(state - 0x17);
-        if ((u32)v <= 2) {
+        key = size3;
+        size3 = (u8)(state - 0x17);
+        do { if ((u32)key <= 2) {
             ((void (*)(void *))(*(u32 *)(obj + 0x24)))(arg);
             return;
-        }
+        } } while (0);
         if (state == 0x2E) {
             ((void (*)(void *))(*(u32 *)(obj + 0x24)))(arg);
             return;
@@ -42,8 +50,7 @@ void sub_08072ED4(void *arg)
     *(u32 *)((u8 *)f6c + 4) = *(u32 *)(mw + 0x1728);
     *(u32 *)(vec + 4) = *(u32 *)(mw + 0x172C);
 
-    tmp = (*(u16 *)((u8 *)o38 + 2)) & 0xFFEF;
-    *(u16 *)((u8 *)o38 + 2) = tmp;
+    *(u16 *)((u8 *)o38 + 2) = (tmp = (*(u16 *)((u8 *)o38 + 2)) & 0xFFEF);
     {
         u16 v = *(u16 *)((u8 *)*(void **)((u8 *)*(void **)(obj + 0x28) + 0x38) + 2);
         *(u16 *)((u8 *)o38 + 2) = tmp | (v & 0x10);
@@ -62,97 +69,104 @@ void sub_08072ED4(void *arg)
     }
 
     switch (sw - 0x11) {
+    do { size3 = 0x08479464; } while (0);
     case 0:
     {
-        sw = *(u8 *)(mw + 0x173A);
-        if (sw == 9) {
+        if ((*(u8 *)(mw + 0x173A)) == 9) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479430;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 0, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 1, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 2, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
+            do { { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } } while (0);
             return;
-        } else if (sw < 9) { return; }
-        else if (sw == 10) {
+        } else if ((*(u8 *)(mw + 0x173A)) < 9) { return; }
+        else if ((*(u8 *)(mw + 0x173A)) == 10) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 5, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } while (0);
             return;
-        } else if (sw == 11) {
-            *(u32 *)((u8 *)vec + 0x24) = 0x08479464;
+            do { } while (0);
+            do { } while (0);
+        } else if ((*(u8 *)(mw + 0x173A)) == 11) {
+            *(u32 *)((u8 *)vec + 0x24) = size3;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 6, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 7, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 8, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } while (0);
             return;
-        } else if (sw == 12) {
+            do { } while (0);
+        } else if ((*(u8 *)(mw + 0x173A)) == 12) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 5, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } while (0);
             return;
         } else { return; }
     }
     case 1:
     {
-        sw = *(u8 *)(mw + 0x173A);
-        if (sw == 9) {
+        if ((*(u8 *)(mw + 0x173A)) == 9) {
             *(u32 *)((u8 *)vec + 0x24) = 0x08479430;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 0, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 1, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 2, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } while (0);
             return;
-        } else if (sw < 9) { return; }
-        else if (sw == 10) {
-            *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
+        } else if ((*(u8 *)(mw + 0x173A)) < 9) { return; }
+        else if ((*(u8 *)(mw + 0x173A)) == 10) {
+        
+        do { size4_a1 = 0x08479498; } while (0);
+            *(u32 *)((u8 *)vec + 0x24) = size4_a1;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 5, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } while (0);
             return;
-        } else if (sw == 11) {
-            *(u32 *)((u8 *)vec + 0x24) = 0x08479464;
+            do { } while (0);
+        } else if ((*(u8 *)(mw + 0x173A)) != 11) {
+                   if ((*(u8 *)(mw + 0x173A)) == 12) {
+            *(u32 *)((u8 *)vec + 0x24) = size4_a1;
+            if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
+            if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
+            if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 5, 0);
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } while (0);
+            return;
+        } else { return; }
+               } else {
+            *(u32 *)((u8 *)vec + 0x24) = size3;
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 6, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 7, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 8, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return; } while (0);
             return;
-        } else if (sw == 12) {
-            *(u32 *)((u8 *)vec + 0x24) = 0x08479498;
-            if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 3, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 4, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 5, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
-            return;
-        } else { return; }
+        }
     }
     case 2:
     {
-        sw = *(u8 *)(mw + 0x173A);
-        if (sw == 9) {
+        if ((*(u8 *)(mw + 0x173A)) == 9) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BED4;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 9, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 10, 0);
-            if (*(u16 *)((u8 *)vec + 0x20) == 8) return;
+            do { if (*(u16 *)((u8 *)vec + 0x20) == 8) return; } while (0);
             return;
-        } else if (sw < 9) { return; }
-        else if (sw == 10) {
+            do { } while (0);
+        } else if ((*(u8 *)(mw + 0x173A)) < 9) { return; }
+        else if ((*(u8 *)(mw + 0x173A)) == 10) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BF24;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 11, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 12, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 8) return;
             return;
-        } else if (sw == 11) {
+        } else if ((*(u8 *)(mw + 0x173A)) == 11) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BEFC;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 13, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 14, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 8) return;
             return;
-        } else if (sw == 12) {
+        } else if ((*(u8 *)(mw + 0x173A)) == 12) {
             *(u32 *)((u8 *)vec + 0x24) = 0x0847BF24;
             if (*(u16 *)((u8 *)vec + 0x20) == 4) sub_08084428(vec, 11, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 5) sub_08084428(vec, 12, 0);
@@ -170,8 +184,11 @@ void sub_08072ED4(void *arg)
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
         } else if (b < 9) { return; }
-        else if (b == 10) {
-            *(u32 *)((u8 *)vec + 0x24) = 0x0847F520;
+        else if (b == 0) {
+        
+        
+        do { size2_a1_a1 = 0x0847F520; } while (0);
+            *(u32 *)((u8 *)vec + 0x24) = size2_a1_a1;
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 17, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 18, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
@@ -183,7 +200,7 @@ void sub_08072ED4(void *arg)
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
             return;
         } else if (b == 12) {
-            *(u32 *)((u8 *)vec + 0x24) = 0x0847F520;
+            *(u32 *)((u8 *)vec + 0x24) = size2_a1_a1;
             if (*(u16 *)((u8 *)vec + 0x20) == 6) sub_08084428(vec, 17, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 7) sub_08084428(vec, 18, 0);
             if (*(u16 *)((u8 *)vec + 0x20) == 0xC) return;
@@ -226,7 +243,7 @@ void sub_08072ED4(void *arg)
         return;
     case 73:
         return;
-    default:
+    case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f: case 0x50: case 0x51: case 0x52: case 0x53: case 0x54: case 0x55: case 0x56: case 0x57: case 0x58: case 0x59: case 0x5a: case 0x5b: case 0x5c: case 0x5d: case 0x5e: case 0x5f: default:
         return;
     }
 }

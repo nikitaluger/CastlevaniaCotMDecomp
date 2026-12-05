@@ -23,6 +23,7 @@ void sub_08057FF0(u8 *entity)
   s32 limit2;
   s32 limit3;
   s32 rnd;
+  s32 rnd_1;
   s32 switchVal;
   s32 a;
   s32 b;
@@ -69,8 +70,8 @@ void sub_08057FF0(u8 *entity)
     if ((*((u16 *) (actor + 2))) & 0x11)
     {
       *((u32 *) (actor + 0x10)) = -(*((u32 *) (actor + 0x10)));
-      rnd = scaleByRandom(0x79) + 0x78;
-      *((u16 *) exSave) = rnd;
+      rnd_1 = scaleByRandom(0x79) + 0x78;
+      *((u16 *) exSave) = rnd_1;
     }
     a = *((s16 *) (exSave + 4));
     b = 10 - a;
@@ -121,13 +122,13 @@ void sub_08057FF0(u8 *entity)
         y += 0xC0000;
         rnd = scaleByRandom(0x10000) + 0x10000;
         c_arm = randomSignedOffset(0x10000) + 0xFFFF8000;
-        if (sub_08013D38(*((s32 *) (actor + 8))) < 0)
+        if (sub_08013D38(*((s32 *) (actor + 8))) >= 0)
       {
-        sub_08058D60(x, y, -rnd, c_arm, 3, 2);
+        sub_08058D60(x, y, rnd, c_arm, 3, 2);
       }
       else
       {
-        sub_08058D60(x, y, rnd, c_arm, 3, 2);
+        sub_08058D60(x, y, -rnd, c_arm, 3, 2);
       }
         *((u16 *) (exSave + 4)) -= 1;
         break;

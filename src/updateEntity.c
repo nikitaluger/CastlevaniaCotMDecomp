@@ -4,9 +4,9 @@ void sub_08005E80(s32);
 s32 sub_08013B5C(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u32 D_0866E0D8;
 
 struct ObjFlag { u16 flag; };
@@ -40,9 +40,9 @@ void updateEntity(void *entity) {
             scriptStep = (u8 *)((u32)(*(s16 *)(entityBytes + 0x22)) * 2 + (u32)entityBytes);
             *(u8 *)(scriptStep + 0x19) = 0;
         }
-        timerCallbacks = &gMainObjTimerCallbacks;
+        timerCallbacks = &gScriptCmdCallbackTable;
         scriptBase = entityBytes + 0x18;
-        sub_080C31E4(scriptBase, entityBytes + 0x22, *timerCallbacks);
+        startScriptStep(scriptBase, entityBytes + 0x22, *timerCallbacks);
         {
             u8 *scriptStep;
             scriptStep = (u8 *)((u32)(*(s16 *)(entityBytes + 0x22)) * 2 + (u32)entityBytes);

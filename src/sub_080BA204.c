@@ -1,7 +1,7 @@
 s32 sub_080BE58C(void *, s32);
 s32 setEffectPartState(s32);
 s32 sub_080BE8D0(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Decrement an effect's fixed-point countdown; when it expires, flag the
  * target sprite, run cleanup, repeat a helper eight times and dispatch the
@@ -29,6 +29,6 @@ void sub_080BA204(void *arg0) {
             i += 1;
         } while (i <= 7U);
         *(s8 *)((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2) + 0x19) = 0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *(s32 *)0x08671BB0);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *(s32 *)0x08671BB0);
     }
 }

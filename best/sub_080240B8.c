@@ -6,7 +6,8 @@ extern void *allocEffectPart(void);
 extern void setAnimationFrame(s32, void *, u16, u8);
 extern s32 sub_08013B38(void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
+extern s32 registerScriptObject(void *, u16);
 extern void sub_08024AD0(void);
 extern u16 D_080CE8B4[];
 extern volatile unsigned short D_080CE8C4[];
@@ -179,18 +180,10 @@ void sub_080240B8(u8 *entity)
 
   }
 
-  paramTable = (u32 *) (state + 8);
+  paramTable = *((u32 **) (state + 8));
   attr = *((s16 *) paramTable);
-  *((s16 *) (state + 0x4c)) = attr / 4;
-  do
-  {
-    do
-    {
-      setAnimationFrame(entity, status, 0, 1);
-    }
-    while (0);
-  }
-  while (0);
+  *((s16 *) (state + 0x4c)) = (s16) attr / 4;
+  do { setAnimationFrame(entity, status, 0, 1); } while (0);
   if (((sub_08013B38(paramTable) + 1) - 1) <= (0 - 1))
   {
     *((u16 *) (sprite + 2)) |= 0x10;
@@ -221,7 +214,7 @@ void sub_080240B8(u8 *entity)
       {
         do
         {
-          sub_080C31E4(inline_fn(entity), entity + 0x22, *cb);
+          startScriptStep(inline_fn(entity), entity + 0x22, *cb);
         }
         while (0);
       }
@@ -235,4 +228,3 @@ void sub_080240B8(u8 *entity)
     }
   }
 }
-

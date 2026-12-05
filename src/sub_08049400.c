@@ -1,6 +1,6 @@
 extern void setAnimationFrame(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s32 getAngleFromDelta(s32, s32);
 extern void setSpriteFlipForDirection(void *, s32);
 extern s16 D_080CF904[];
@@ -37,7 +37,7 @@ void sub_08049360(void *arg0)
     *(u8 *)(arg0 + (s32)*(s16 *)(arg0 + 0x22) * 2 + 0x19) = 0;
     lit = (const u32 *)0x08671BB0;
     r5 = arg0 + 0x18;
-    sub_080C31E4(r5, arg0 + 0x22, *lit);
+    startScriptStep(r5, arg0 + 0x22, *lit);
     *(u8 *)(arg0 + (s32)*(s16 *)(arg0 + 0x22) * 2 + 0x19) += 1;
     r5 += (s32)*(s16 *)(arg0 + 0x22) * 2;
     sub_080C31E0(arg0, *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 0x14) + *(u8 *)r5 * 4));
@@ -56,7 +56,7 @@ void sub_08049400(void *obj)
     *(u8 *)(obj + (s32)*(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
     frameRoutine = (const u32 *)0x08671BB0;
     slot = obj + 0x18;
-    sub_080C31E4(slot, obj + 0x22, *frameRoutine);
+    startScriptStep(slot, obj + 0x22, *frameRoutine);
     *(u8 *)(obj + (s32)*(s16 *)(obj + 0x22) * 2 + 0x19) += 1;
     slot += (s32)*(s16 *)(obj + 0x22) * 2;
     sub_080C31E0(obj, *(u32 *)((u8 *)*(u32 *)((u8 *)obj + 0x14) + *(u8 *)slot * 4));

@@ -5,10 +5,10 @@ void spawnKind2CEntity(void *, s32, s32, s32);
 void setDirectionVector(void *, u32);
 void turnHeadingToward(void *, s32, s32, void *);
 void stepDelayTimer(void *, void *);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 
 struct GameState {
     u8 _0[0x10];
@@ -44,9 +44,9 @@ void updateScriptedWalkingActor(void *entityScript)
     {
         *(u8 *)(script + *(s16 *)(script + 0x22) * 2 + 0x19) = 0;
         {
-            void **cmdTable = &gMainObjTimerCallbacks;
+            void **cmdTable = &gScriptCmdCallbackTable;
             u8 *scriptPc = script + 0x18;
-            sub_080C31E4(scriptPc, script + 0x22, *cmdTable);
+            startScriptStep(scriptPc, script + 0x22, *cmdTable);
             {
                 u8 *statePtr = (u8 *)(*(s16 *)(script + 0x22) * 2);
                 u8 *scriptState = scriptPc;
@@ -70,9 +70,9 @@ void updateScriptedWalkingActor(void *entityScript)
         {
             *(u8 *)(script + *(s16 *)(script + 0x22) * 2 + 0x19) = 0;
             {
-                void **cmdTable = &gMainObjTimerCallbacks;
+                void **cmdTable = &gScriptCmdCallbackTable;
                 u8 *scriptPc = script + 0x18;
-                sub_080C31E4(scriptPc, script + 0x22, *cmdTable);
+                startScriptStep(scriptPc, script + 0x22, *cmdTable);
                 {
                     u8 *statePtr = (u8 *)(*(s16 *)(script + 0x22) * 2);
                     u8 *scriptState = scriptPc;

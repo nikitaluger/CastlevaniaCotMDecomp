@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script step transition: sets the mode flag from the linked state word
  * (0xFF when it is empty, 1 otherwise), clears the mode byte and the step
@@ -18,7 +18,7 @@ void sub_08049820(void *arg0) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     scriptHandlers = (s32 *)0x08671BB0;
     stepPtr = self + 0x18;
-    sub_080C31E4(stepPtr, self + 0x22, *scriptHandlers);
+    startScriptStep(stepPtr, self + 0x22, *scriptHandlers);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     stepPtr = stepPtr + *(s16 *)(self + 0x22) * 2;
     {

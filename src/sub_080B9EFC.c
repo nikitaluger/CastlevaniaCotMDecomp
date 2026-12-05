@@ -3,7 +3,7 @@ s32 setFacingDirection(s32, s32);
 s32 clearAttachedObjectAnimFlags(void *);
 s32 sub_080BB940(void *, s32);
 s32 sub_080BE8C0(s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Target-attach step: put the chosen target (entity+0x4C) into its hooked
  * mode, aim the work object at it and move the target along with it; after
@@ -27,6 +27,6 @@ void sub_080B9EFC(void *entity)
     attach = (u8 *) entity;
     *((s8 *) (((s8 *) (((*((s16 *) (attach + 0x22))) * 2) + entity)) + 0x19)) = 0;
     scriptTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *scriptTable);
+    startScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
   }
 }

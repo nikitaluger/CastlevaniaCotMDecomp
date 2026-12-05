@@ -7,7 +7,7 @@ extern void destroyObject(void);
 extern void clearObjectSlot(u8 *);
 extern void sub_08023BDC(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 struct SpriteAttribs { u8 _0; u8 kind; u8 subPriority; u8 shape; u16 baseTile; u16 tile0; u16 tile1; u16 tile2; u16 tile3; u16 extra; u32 object; u16 timer; };
 struct SubAttribs { u16 f0; u16 f2; struct SpriteAttribs *attribs; };
@@ -130,6 +130,6 @@ void scriptCmdSpawnEffect(struct Entity *entity) {
     *(u8 *)((u8 *)entity + 2 * entity->index + 0x19) = 0;
     {
         s32 *callbackTable = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
+        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
     }
 }

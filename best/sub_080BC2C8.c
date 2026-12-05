@@ -63,7 +63,7 @@ struct BD
 extern struct BD gEffectGfxTable[];
 extern u16 D_08102F10[];
 extern u16 D_08102F1C[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 void *allocSpriteObject(void);
 void allocWorkSlot(void *, s32, s32, s32);
 s32 nextRandomWord(void);
@@ -76,7 +76,7 @@ void installUpdateHandler(void *, void *, void *);
 void *allocEffectPart(void);
 void updateRotatedPointProjection(void *, void *, void *);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void updateActorEffectSubObject(void);
 void sub_080BC2C8(struct Actor *actor)
 {
@@ -89,6 +89,7 @@ void sub_080BC2C8(struct Actor *actor)
   u8 *scriptPtr;
   void **scriptTablePtr;
   u8 *scriptEntry;
+  u16 upd1;
 
   sprite = (s32)allocSpriteObject();
   if (sprite == 0) goto fail;
@@ -104,11 +105,12 @@ void sub_080BC2C8(struct Actor *actor)
   work->f22 = value;
   if ((s16)value < 0) goto fail;
   heading = work->f22;
-  heading = heading << 6;
-  heading = heading + 0x200;
+  heading = (heading << 6) + 0x200;
   heading &= 0xFC0;
   *((u16 *)sprite) = heading;
-  *((u16 *)sprite) |= gMainWorkspace.w;
+  upd1 = *((u16 *)sprite);
+  upd1 |= gMainWorkspace.w;
+  *((u16 *)sprite) = upd1;
   initSpriteGraphics((void *)sprite, animState, (s32)D_08102F10);
   setAnimationFrame((void *)sprite, animState, 0, 1);
   defaults = D_08102F1C;
@@ -136,12 +138,13 @@ ok:
   if (value < 0)
   {
     value = value - 0x80;
+      do { *((s32 *)((u8 *)actor + 0x8C)) = value; } while (0);
   }
   else
   {
     value = value + 0x80;
+      do { *((s32 *)((u8 *)actor + 0x8C)) = value; } while (0);
   }
-  *((s32 *)((u8 *)actor + 0x8C)) = value;
   *((u32 *)((u8 *)actor + 0x5C)) = 1;
   *((u32 *)((u8 *)actor + 0x9C)) = 0;
   updateRotatedPointProjection(actor, (void *)sprite, work);
@@ -150,9 +153,9 @@ ok:
     s16 idx = actor->f22;
     *((u8 *)(((u32)idx * 2) + (u32)actor + 0x19)) = 0;
   }
-  scriptTablePtr = &gMainObjTimerCallbacks;
+  scriptTablePtr = &gScriptCmdCallbackTable;
   scriptPtr = ((u8 *)actor) + 0x18;
-  sub_080C31E4(scriptPtr, ((u8 *)actor) + 0x22, *scriptTablePtr);
+  startScriptStep(scriptPtr, ((u8 *)actor) + 0x22, *scriptTablePtr);
   {
     s16 idx = actor->f22;
     *((u8 *)(((u32)idx * 2) + (u32)actor + 0x19)) += 1;

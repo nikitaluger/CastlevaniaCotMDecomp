@@ -1,6 +1,6 @@
 s32 setObjectAnimationFrame(s32, s32, s32, s32);
 s32 checkActorViewBounds(s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Timed effect update: once it has lived 30 frames (and its parent does not
  * report the motion finished), it switches the sprite to animation 9 or 0x11
@@ -28,6 +28,6 @@ void sub_08032858(void *arg0)
     }
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
     scriptHandlers = (s32 *)0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *scriptHandlers);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *scriptHandlers);
   }
 }

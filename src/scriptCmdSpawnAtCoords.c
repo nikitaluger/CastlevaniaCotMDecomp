@@ -12,7 +12,7 @@ extern s32 signOf(s32);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_0802358C(void);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct SpriteDef {
   u8 _0;
@@ -162,7 +162,7 @@ void scriptCmdSpawnAtCoords(struct ScriptThread *thread)
     s32 *lit;
     lit = (s32 *) 0x08671BB0;
     cmdPtr = ((u8 *) thread) + 0x18;
-    sub_080C31E4(cmdPtr, ((u8 *) thread) + 0x22, *lit);
+    startScriptStep(cmdPtr, ((u8 *) thread) + 0x22, *lit);
     *((u8 *) ((((u8 *) thread) + (2 * thread->stateIndex)) + 0x19)) = (*((u8 *) ((((u8 *) thread) + (2 * thread->stateIndex)) + 0x19))) + 1;
     cmdPtr = cmdPtr + (2 * thread->stateIndex);
     sub_080C31E0((u8 *) thread, *((u32 *) ((*((u32 *) (((u8 *) thread) + 0x14))) + (4 * (*((u8 *) cmdPtr))))));

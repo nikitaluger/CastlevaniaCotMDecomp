@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
 void sub_08097EF4(s32, s32, s32, s32);
 void sub_08097F70(s32, s32);
@@ -13,7 +13,7 @@ void sub_0809FE98(void *entity)
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptArg = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptArg);
+            startScriptStep(self + 0x18, self + 0x22, *scriptArg);
         }
     }
 }
@@ -53,7 +53,7 @@ void sub_0809FE54(void *entity)
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptArg = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptArg);
+            startScriptStep(self + 0x18, self + 0x22, *scriptArg);
         }
     }
     *(u16 *)(gfx + 6) = *(u16 *)(gfx + 4);

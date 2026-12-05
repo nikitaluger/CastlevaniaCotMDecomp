@@ -5,7 +5,7 @@ struct HostObject { u8 _0[8]; u32 f8, fC; u8 _10[0xC]; u16 f1C; u8 _1E[4]; u16 f
 struct SpawnParams { u8 _0[0x10]; u16 f10; u16 f12; u8 _14[0x14]; };
 extern struct SpawnParams gEffectGfxTable[];
 extern u16 gKind65FlipLayerAttrs[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -16,7 +16,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 /*
@@ -70,10 +70,10 @@ cont:
     *(u16 *)(sprite + 2) |= 0x400;
     *(u16 *)(actor + 2) |= 0x1000;
     *(u8 *)((u32)(*(s16 *)(actor + 0x22)) * 2 + (u32)actor + 0x19) = 0;
-    timerCallbacks = &gMainObjTimerCallbacks;
+    timerCallbacks = &gScriptCmdCallbackTable;
     scriptStream = actor;
     scriptStream += 0x18;
-    sub_080C31E4(scriptStream, actor + 0x22, (s32)*timerCallbacks);
+    startScriptStep(scriptStream, actor + 0x22, (s32)*timerCallbacks);
     *(u8 *)((u32)(*(s16 *)(actor + 0x22)) * 2 + (u32)actor + 0x19) += 1;
     scriptStep = scriptStream + (u32)(*(s16 *)(actor + 0x22)) * 2;
     sub_080C31E0(actor, *(void **)(*(u8 **)(actor + 0x14) + *(u8 *)scriptStep * 4));

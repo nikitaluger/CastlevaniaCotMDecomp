@@ -1,5 +1,5 @@
 extern s32 setAnimationFrame(void *, void *, s16, s32);
-extern s32 sub_080C31E4(void *, void *, u32);
+extern s32 startScriptStep(void *, void *, u32);
 
 extern s16 D_08101CDC[];
 
@@ -31,6 +31,6 @@ void sub_080A4F2C(void *arg0) {
     if (frameStep == 0 || frameStep == 4) {
         *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0) + 0x19) = 0;
         scriptTable = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
     }
 }

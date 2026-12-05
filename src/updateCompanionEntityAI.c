@@ -1,6 +1,6 @@
-extern void sub_08098338(s32, void *);
-extern void sub_0809C318(s32, void *, void *, void *, s32);
-extern void sub_0809C3F4(void *, void *, void *, void *);
+extern void updatePaletteBlocks(s32, void *);
+extern void applyAngleSpawnOffset(s32, void *, void *, void *, s32);
+extern void syncLinkedEntities(void *, void *, void *, void *);
 extern void sub_0809C490(s32, void *, void *, void *);
 extern void sub_080C31E0(void *, s32);
 
@@ -47,10 +47,10 @@ extern u8 gMainWorkspace[];
 
     *(u16 *)(entity + 0x22) = *(u16 *)(entity + 0x22) - 1;
 
-    sub_0809C318(*(s32 *)(companionState + 8), sprite, motion, animState, *(u16 *)(companionState + 0x24));
-    sub_0809C3F4(motion + 0x54, sprite, motion, animState);
+    applyAngleSpawnOffset(*(s32 *)(companionState + 8), sprite, motion, animState, *(u16 *)(companionState + 0x24));
+    syncLinkedEntities(motion + 0x54, sprite, motion, animState);
     sub_0809C490(*(s32 *)(companionState + 0x14), sprite, motion, animState);
-    sub_08098338(3, sprite);
+    updatePaletteBlocks(3, sprite);
 
     cameraScrollTable = gCameraState;
     areaIndexOffset = 0x18A8;

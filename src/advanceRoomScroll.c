@@ -11,7 +11,7 @@ extern s32 D_080DFFB0[];
 
 /* Advance a scrolling background by the per-room speed in D_080DFFB0,
  * limited to the remaining distance in gMainWorkspace.f150C. */
-void advanceRoomScroll(u8 *self, s32 speedIndex)
+/* Advance a scrolling background by the per-room speed in D_080DFFB0, limited to the remaining distance in gMainWorkspace.f150C. */ void advanceRoomScroll(u8 *self, s32 speedIndex)
 {
   u8 *scroll = gGameStatus;
   u8 *speedTbl;

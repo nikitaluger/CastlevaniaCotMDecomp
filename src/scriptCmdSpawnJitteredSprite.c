@@ -11,7 +11,7 @@ extern void registerScriptObject(u8 *, s32);
 extern s32 randomSignedOffset(s32);
 extern s32 scaleByRandom(s32);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 struct SpriteDef {
     u8 _0; u8 kind; u8 subkind; u8 state;
@@ -52,7 +52,7 @@ struct KindTable { u16 tile; s16 frame; u16 mode; u8 _6[0x14-6]; };
 extern struct KindTable gSpriteKindTable[];
 extern u16 D_080CFE34[];
 extern u8 gSpriteAnimDataTable[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 void scriptCmdSpawnJitteredSprite(struct ScriptThread *thread) {
     u8 *sprite;
@@ -143,7 +143,7 @@ fields:
     {
         s32 *lit = (s32 *)0x08671BB0;
         extra = (u8 *)thread + 0x18;
-        _call_via_r2(extra, (u8 *)thread + 0x22, *lit);
+        startScriptStep(extra, (u8 *)thread + 0x22, *lit);
     }
     {
         u32 idx2 = 2 * (u32)thread->stateIndex;

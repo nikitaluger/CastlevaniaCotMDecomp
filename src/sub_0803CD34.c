@@ -1,6 +1,6 @@
 void stepAnimationTrack(s32, void *);
 void setAnimationFrame(s32, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Animation-end update: clears the work's auxiliary state bytes, steps the
  * animation, and when that animation reports completion (bit 1) switches to
@@ -22,6 +22,6 @@ void sub_0803CD34(void *arg0) {
         *(u8 *)(*(u32 *)(work + 0x28) + 3) = 1;
         ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = zero;
         scriptHandlers = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*scriptHandlers);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*scriptHandlers);
     }
 }

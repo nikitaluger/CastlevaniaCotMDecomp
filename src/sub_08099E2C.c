@@ -1,5 +1,5 @@
 void sub_0809C510(s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Reconfigure this object's sound voice, then advance its phase counter by
  * -0x80; when the counter lands on the 0xD800 marker, reset the current
@@ -16,7 +16,7 @@ void sub_08099E2C(void *obj) {
         {
             s32 *tokenTable;
             tokenTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *tokenTable);
+            startScriptStep(self + 0x18, self + 0x22, *tokenTable);
         }
     }
 }

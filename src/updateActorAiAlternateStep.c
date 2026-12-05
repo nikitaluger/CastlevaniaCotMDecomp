@@ -1,7 +1,7 @@
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, s32, void *, void *);
 extern void sub_0806BA20(s32, void *, void *);
-extern void sub_080694D8(s32, void *, void *);
+extern void setFacingTableValue(s32, void *, void *);
 extern void sub_0806AB04(void *, s32, void *, void *);
 extern void sub_0806A884(s32, void *);
 extern s32 stepDelayTimer(void *, s32);
@@ -52,7 +52,7 @@ void updateActorAiAlternateStep(u8 *actor) {
         s32 maxValue = *(s32 *)(motionTable + tableOffset);
         if (((struct EffectState *)ai)->velY > maxValue) ((struct EffectState *)ai)->velY = maxValue;
     }
-    sub_080694D8(target, ai, ai);
+    setFacingTableValue(target, ai, ai);
     sub_0806AB04(actor, target, ai, ai);
     if (((struct EffectState *)ai)->action == 1) {
         u8 *stateByte;

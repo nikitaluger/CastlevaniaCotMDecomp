@@ -36,7 +36,7 @@ void *spawnType1AFObject(s32 arg0, s32 arg1) {
 }
 
 extern void sub_08097F70(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_40 { u8 pad[0x40]; u32 v; };
 extern struct S_40 D_02025FF0_x;
 void sub_080B0DE8(void *arg0) {
@@ -52,7 +52,7 @@ void sub_080B0DE8(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = z;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

@@ -1,5 +1,5 @@
 void setAnimationFrame(s32, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 // Unregisters this entity from the graphics manager's 10-slot table (unless
 // the flag at +0x64 is set) by clearing its matching entry.

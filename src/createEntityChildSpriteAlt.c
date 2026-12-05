@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void sub_0801F02C(void *);
 extern void sub_0801EF68(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 /* A child sprite record allocated from the shared spawn-slot pool. */
 struct ChildSprite {
@@ -56,7 +56,7 @@ struct SpriteDef { u8 _0[8]; u16 param8, paramA; u8 _C[0x28-0xC]; };
 extern struct SpriteDef gEffectGfxTable[];
 extern u16 D_080CE740[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Alternate child-sprite constructor: same flow as createEntityChildSprite, but it
  * reads the graphic ids from +8/+0xA of the sprite-definition entry and installs
@@ -139,5 +139,5 @@ void createEntityChildSpriteAlt(struct Entity *entity)
     entity->flags |= CHILD_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->ctrlIndex + 0x19) = zero;
     callbackSlot = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackSlot);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackSlot);
 }

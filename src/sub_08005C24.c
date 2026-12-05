@@ -4,11 +4,11 @@
  * lookup table indexed by the script byte.
  */
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 extern u16 gCrossfadeGfxState[];
 extern u8 D_080C98A6[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 #define END_BYTE     0x0A
 #define COUNT_START  0x10
@@ -25,9 +25,9 @@ void sub_08005C24(void *arg0) {
             s16 i = *(s16 *)((u8 *)arg0 + 0x22);
             *(u8 *)((u8 *)arg0 + i * 2 + 0x19) = 0;
         }
-        callbackTable = &gMainObjTimerCallbacks;
+        callbackTable = &gScriptCmdCallbackTable;
         scriptPtr = (u8 *)arg0 + 0x18;
-        sub_080C31E4(scriptPtr, (u8 *)arg0 + 0x22, *callbackTable);
+        startScriptStep(scriptPtr, (u8 *)arg0 + 0x22, *callbackTable);
         {
             s16 i = *(s16 *)((u8 *)arg0 + 0x22);
             u8 *scriptBytePtr = (u8 *)((s32)(i * 2) + (s32)arg0);

@@ -34,11 +34,11 @@ struct GameStatusState {
 };
 
 extern struct GameStatusState gGameStatus;
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *gScriptStepCallbacks;
 u16 scalePercentSaturate16(u16, s32);
 void _call_via_r1(void *, void *);
-void _call_via_r2(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void _call_via_r3(void *, void *, s32, void *);
 
 /* Build the status-display render layer from the global status when it is
@@ -92,8 +92,8 @@ void initStatusDisplayObject(void *arg0) {
         work->layer->tailHi = 0x10;
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + STATUS_STEP_TIMER_BYTE) = 0;
         {
-            void **callback = &gMainObjTimerCallbacks;
-            _call_via_r2((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (void *)*callback);
+            void **callback = &gScriptCmdCallbackTable;
+            startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (void *)*callback);
         }
         {
             u8 *step = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);

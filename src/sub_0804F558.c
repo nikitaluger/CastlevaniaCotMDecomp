@@ -2,7 +2,7 @@ extern void setAnimationFrame(void *, void *, s32, s32);
 extern void setPolarOffset(void *, s32, s32);
 extern s32 getSpriteFacingSign(void *);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 /* Scripted mover: advances the animation and a countdown; on expiry it picks a
  * left/right launch speed from the facing flag, fires the script callback and
@@ -33,7 +33,7 @@ void sub_0804F558(void *arg0) {
         setPolarOffset(work, speed, 0x28000);
         *(u8 *)((u8 *)arg0 + ((s32)*(s16 *)((u8 *)arg0 + 0x22) * 2) + 0x19) = 0;
         callbacks = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callbacks);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callbacks);
     } else {
         u32 phase;
         u32 *table;

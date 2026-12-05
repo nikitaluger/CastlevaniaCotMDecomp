@@ -1,5 +1,5 @@
 s32 sub_08005E80(s32);
-s32 sub_080A5504(s32);
+s32 spawnChildEffectAtRandomX(s32);
 
 /* Periodic timer: while active, every 0x30 ticks toggle a phase flag, play a
  * sound on odd phases, and spawn a child effect. */
@@ -17,7 +17,7 @@ void sub_080A3E4C(s32 owner, void *state) {
             if (phase != 0) {
                 sub_08005E80(0x173);
             }
-            sub_080A5504(owner);
+            spawnChildEffectAtRandomX(owner);
         }
     }
 }

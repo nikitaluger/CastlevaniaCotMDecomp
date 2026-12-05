@@ -19,7 +19,7 @@ void sub_08087EC4(void *arg0) {
     }
 }
 
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 /* Set the global 0x01000000 flag, clear the entity's current script-step
  * counter, and advance its command script via the shared advance callback. */
 void sub_08087DA8(void *entity) {
@@ -27,7 +27,7 @@ void sub_08087DA8(void *entity) {
     *(u8 *)((u8 *)entity + (*(s16 *)((u8 *)entity + 0x22)) * 2 + 0x19) = 0;
     {
         s32 *advanceCb = (s32 *)0x08671BB0;
-        sub_080C31E4(entity + 0x18, entity + 0x22, *advanceCb);
+        startScriptStep(entity + 0x18, entity + 0x22, *advanceCb);
     }
 }
 
@@ -43,7 +43,7 @@ void sub_08088010(void *arg0) {
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = 0;
         {
             s32 *nv = (s32 *)0x08671BB0;
-            sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *nv);
+            startScriptStep(arg0 + 0x18, arg0 + 0x22, *nv);
         }
     }
 }
@@ -62,7 +62,7 @@ void sub_080881AC(void *arg0) {
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = zero;
         {
             s32 *nv = (s32 *)0x08671BB0;
-            sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *nv);
+            startScriptStep(arg0 + 0x18, arg0 + 0x22, *nv);
         }
     }
     stepDelayTimer((u8 *)p6C + 0x20, p38);

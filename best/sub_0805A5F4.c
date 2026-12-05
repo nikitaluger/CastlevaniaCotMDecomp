@@ -1,7 +1,7 @@
 extern void setAnimationFrame(void *, void *, u16, u8);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern s32 fixedPointDistance(s32, s32);
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 
 extern struct { u8 _0[0x146C]; u16 keyInput; } gCameraState;
 typedef struct {
@@ -15,8 +15,9 @@ typedef struct {
 } WS_0805A5F4;
 extern WS_0805A5F4 gMainWorkspace;
 
+typedef struct { s32 f_0; s32 f_4; u16 f_8; s16 f_A; char pad_C[0x3C]; } __repair_stride_chase;
 void sub_0805A5F4(u8 *arg0) {
-    u8 *chase;
+    __repair_stride_chase *chase;
     u8 *work;
     void *sprite;
     u8 *anim;
@@ -25,38 +26,38 @@ void sub_0805A5F4(u8 *arg0) {
     u32 timer;
 
     sprite = *(void **)(arg0 + 0x38);
-    chase = *(u8 **)(arg0 + 0x3C);
+    chase = (__repair_stride_chase *) (*(u8 **)(arg0 + 0x3C));
     work = *(u8 **)(arg0 + 0x3C);
     anim = work + 0x34;
-    chase = chase + 0x48;
+    chase += 1;
 
     setAnimationFrame(sprite, anim, 9, 0);
-    if (*(s16 *)(chase + 0x0A) == 0) {
+    if (chase->f_A == 0) {
         s32 zero = 0;
-        *(u16 *)(chase + 8) = 10;
+        chase->f_8 = 10;
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = zero;
-        handlers = &gMainObjTimerCallbacks;
-        _call_via_r2(arg0 + 0x18, arg0 + 0x22, *handlers);
+        handlers = &gScriptCmdCallbackTable;
+        startScriptStep(arg0 + 0x18, arg0 + 0x22, *handlers);
         return;
     } else {
         s32 zero;
         if (gCameraState.keyInput & 0xF0)
-            *(u16 *)(chase + 8) -= 0x0A;
+            chase->f_8 -= 0x0A;
         world = &gMainWorkspace;
         if (world->chaseMode == 0xA9)
-            *(u16 *)(chase + 8) = 0;
-        timer = *(u16 *)(chase + 8);
+            chase->f_8 = 0;
+        timer = chase->f_8;
         timer--;
         zero = 0;
-        *(u16 *)(chase + 8) = timer;
+        chase->f_8 = timer;
         if ((s32)(timer << 16) < 0) {
-            *(s16 *)(chase + 0x0A) = zero;
+            chase->f_A = zero;
             world->chaserCount--;
         } else {
-            s32 tx = world->targetX + *(s32 *)chase;
-            s32 ty = (*(s32 *)(chase + 4) + 0xFFF80000) + world->targetY;
+            s32 tx = world->targetX + chase->f_0;
+            s32 ty = (chase->f_4 + 0xFFF80000) + world->targetY;
             if (fixedPointDistance(tx - *(s32 *)(work + 8), ty - *(s32 *)(work + 0xC)) > 0x80000) {
-                *(s16 *)(chase + 0x0A) = zero;
+                chase->f_A = zero;
                 world->chaserCount--;
             } else {
                 *(s32 *)(work + 0x10) = tx - *(s32 *)(work + 8);

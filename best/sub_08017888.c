@@ -2,7 +2,7 @@ extern s32 sub_08014990(void *);
 extern void sub_08011368(void *, void *, s32, s32);
 extern void *sub_08018CB0(void *, s32, s32);
 extern void *allocEffectPart(void);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 struct GfxLayer {
     u8 mode;
@@ -22,7 +22,7 @@ struct AnimState { u8 _0[0x34]; struct GfxLayer *gfx; };
 struct AnimEntry { u8 _0[4]; u16 baseTile; u16 extra; u8 _8[0x20]; };
 extern struct AnimEntry gEffectGfxTable[];
 extern u16 D_080CE680[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void sub_08017888(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -64,7 +64,7 @@ void sub_08017888(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *cb = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *cb);
+            startScriptStep(self + 0x18, self + 0x22, *cb);
         }
     }
 }

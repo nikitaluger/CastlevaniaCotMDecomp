@@ -26,8 +26,7 @@ void sub_0801F67C(void *arg0) {
         int r2c = 5;
         u32 *pp;
         u16 *qq;
-        s16 off;
-        void (*fn)(void *, void *);
+        do { void (*fn)(void *, void *);
         do {
             pp = (u32 *)r3p;
             if (*pp != 0) {
@@ -38,10 +37,9 @@ void sub_0801F67C(void *arg0) {
             r3p += 4;
             r2c--;
         } while (r2c >= 0);
-        off = *(s16 *)(r7 + 0x22);
-        (r7 + off * 2)[0x19] = 0;
+        (r7 + (*(s16 *)(r7 + 0x22)) * 2)[0x19] = 0;
         fn = (void (*)(void *, void *))sb[0];
-        fn(r12, r8);
+        fn(r12, r8); } while (0);
         goto end;
     }
 
@@ -85,8 +83,8 @@ blockB:
         u32 r1val2;
 
         val = D_02025FF0.f189C;
-        r1v = (u32)val >> 31;
-        val += r1v;
+        r0r = (u32)val >> 31;
+        val += r0r;
         r1v = val >> 1;
         r1v &= 1;
         if (r1v != 0) {

@@ -7,7 +7,7 @@ void setAnimationFrame(s32, s32, s32, s32);
 s32 sub_08014114(s32, s32, s32, s32, s32, s32);  /* is a box inside the room bounds */
 s32 absXFromFocus(s32);  /* |player X - x| */
 s32 absYFromFocus(s32);  /* |player Y - y| */
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void sub_08055364(void *arg0)
 {
@@ -21,6 +21,6 @@ void sub_08055364(void *arg0)
     {
         *(s8 *)((s8 *)((*(s16 *)((s8 *)arg0 + 0x22) * 2) + arg0) + 0x19) = 0;
         stepCallback = (s32 *)0x08671BB0;
-        sub_080C31E4((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *stepCallback);
+        startScriptStep((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *stepCallback);
     }
 }

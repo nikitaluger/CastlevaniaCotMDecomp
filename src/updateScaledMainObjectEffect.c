@@ -4,7 +4,7 @@ extern s32 stepDelayTimer(void *, void *);
 extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void setSpriteScreenPosition(void *, void *);
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void _call_via_r3(void *, void *, s32, s32);
 extern s32 divInt32(s32, s32);
 
@@ -57,7 +57,7 @@ void updateScaledMainObjectEffect(void *arg0) {
         ((u8 *)state->gfx)[1] = (u8)(gMainWorkspace[GWS_PARITY_FIELD] & 1);
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = zero;
         timerCallbacks = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        _call_via_r2((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *timerCallbacks);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *timerCallbacks);
     }
 
     if (gMainWorkspace[GWS_SCREEN_MODE_FIELD] == 0x1C ||

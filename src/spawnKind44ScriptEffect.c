@@ -16,7 +16,7 @@ struct Kind44WorkState {
 };
 struct Kind44KindEntry { u16 gfxIndex; u8 _2[2]; u16 palette; u8 _6[0xE]; };
 extern struct Kind44KindEntry gSpriteKindTable[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -25,7 +25,7 @@ extern void sub_0809C2F0(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
 
 void spawnKind44ScriptEffect(u8 *entity) {
@@ -67,10 +67,10 @@ cont:
     work->layer->sprite = spriteObj;
     *(u16 *)(entity + 2) |= KIND44_SCRIPT_EFFECT_READY;
     *(u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity + 0x19) = 0;
-    scriptCallbacks = &gMainObjTimerCallbacks;
+    scriptCallbacks = &gScriptCmdCallbackTable;
     scriptSteps = entity;
     scriptSteps += 0x18;
-    sub_080C31E4(scriptSteps, entity + 0x22, (s32)*scriptCallbacks);
+    startScriptStep(scriptSteps, entity + 0x22, (s32)*scriptCallbacks);
     *(u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity + 0x19) += 1;
     scriptCommand = scriptSteps + (u32)(*(s16 *)(entity + 0x22)) * 2;
     sub_080C31E0(entity, *(void **)(*(u8 **)(entity + 0x14) + *(u8 *)scriptCommand * 4));

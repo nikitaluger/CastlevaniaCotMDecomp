@@ -1,7 +1,7 @@
 void sub_080144D8(void *, void *);
 void sub_080144FC(void *, void *);
 void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void copyPoseAttrs(void *, void *);
 
 /* Advance this actor to its next script step (state table 0x0866DD1C): stamp
@@ -41,7 +41,7 @@ void sub_080338B4(void *arg0) {
     self[*(s16*)(self+0x22)*2 + 0x19] = 0;
     {
         void **stepFnTable = (void**)0x08671BC0;
-        sub_080C31E4(self + 0x18, self + 0x22, (s32)*stepFnTable);
+        startScriptStep(self + 0x18, self + 0x22, (s32)*stepFnTable);
     }
 }
 

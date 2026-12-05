@@ -38,7 +38,7 @@ void sub_0800F1D8(u8 arg0, u8 arg1) {
         dst = (u32)byte << 14;
         temp = D_080CB00A[i];
         t = temp;
-        dst = dst + ((u32)t << 5);
+        __index_D_02027943 = ((u32)t << 5); dst = dst + __index_D_02027943;
         dst = dst + 0x06000000;
         dma[1] = dst;
         dma[2] = 0x810000A0;
@@ -53,17 +53,17 @@ void sub_0800F1D8(u8 arg0, u8 arg1) {
         if (a1 != 0) setLayerTilemap(0, (u16)(t + 0x400));
         else setLayerTilemap(0, t);
         r4ptr = (u8 *) (0x02027943+ (r7 + r4off));
-        v = r4ptr[0]; idx = D_080CFF2A[v]; sub_0805FEC8(idx);
+        v = r4ptr[0]; t = D_080CFF2A[v]; sub_0805FEC8(t);
         v = r4ptr[0];
         if (v != 0) {
-            int temp2;
-            temp2 = 0x384 + v;
-            b = p[temp2]; __base_D_02023132 = &D_02023132;
+            
+            r4off = 0x384 + v;
+            b = p[r4off]; __base_D_02023132 = &D_02023132;
  base132 = (*__base_D_02023132);
-            temp2 = ((base132 & 0x1F00) << 3);
-            temp2 = temp2 + 0x06000000;
-            temp2 = temp2 + (((u32)r5 << 6) + ((u32)r6 << 1));
-            drawDecimalNumber(b, 2, 0x511C, (void *)temp2);
+            r4off = ((base132 & 0x1F00) << 3);
+            r4off = r4off + 0x06000000;
+            r4off = r4off + (((u32)r5 << 6) + ((u32)r6 << 1));
+            drawDecimalNumber(b, 2, 0x511C, (void *)r4off);
         } else {
             base132 = (*__base_D_02023132);
             ptr_web1 = ((base132 & 0x1F00) << 3);

@@ -13,7 +13,7 @@ extern struct S02025FF0_79970 gMainWorkspace;
 extern void startEffectTimer(void *, s32, void *);
 extern void releaseActorEffectParts(void);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Initializes a scripted effect actor: clears sub-slots, sets cleanup and timer/sprite setup, seeds motion from globals, then advances and runs the first script opcode. */ void initScriptedEffectActor(void *entity) {
     u8 *effectActor = *(u8 **)((u8 *)entity + 0x6C);
@@ -47,7 +47,7 @@ extern void sub_080C31E4(void *, void *, s32);
         {
             void **scriptTableArg = (void **)0x08671BB0;
             u8 *scriptPc = (u8 *)entity + 0x18;
-            sub_080C31E4(scriptPc, (u8 *)entity + 0x22, (s32)*scriptTableArg);
+            startScriptStep(scriptPc, (u8 *)entity + 0x22, (s32)*scriptTableArg);
             {
                 u8 *stepPtr = (u8 *)(scriptIndex + (u32)entity);
                 scriptIndex = (u32)(2 * (s16)*(u16 *)((u8 *)entity + 0x22));

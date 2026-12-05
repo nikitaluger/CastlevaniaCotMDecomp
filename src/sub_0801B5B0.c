@@ -1,8 +1,8 @@
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
-void _call_via_r2(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void setAnimationFrame(u32, void *, u32, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Set the object's animation to frame 5, copy over two of its state fields,
    clear the current step's progress and run the script interpreter. */
@@ -19,5 +19,5 @@ void sub_0801B5B0(void *arg0) {
     *(u32 *)(state + 0x0C) = *(u32 *)(field + 0x0C);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     scriptFn = (void **)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, (s32)*scriptFn);
+    startScriptStep(self + 0x18, self + 0x22, (s32)*scriptFn);
 }

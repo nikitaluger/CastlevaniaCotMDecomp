@@ -1,6 +1,6 @@
 extern s32 setPolarOffset(void *, u16, s32);
 extern s32 sub_08014964(s32);
-extern s32 sub_080C31E4(void *, void *, s32);
+extern s32 startScriptStep(void *, void *, s32);
 
 /* Enemy AI script step: while the target's y is not greater than work's y,
  * advance the heading at moveState+8 by half a turn (0x8000, wrapped to 16
@@ -18,6 +18,6 @@ void sub_0804F4B0(void *self) {
         setPolarOffset(work, (u16)angle, 0x20000);
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(actor + 0x18, actor + 0x22, *scriptTable);
+        startScriptStep(actor + 0x18, actor + 0x22, *scriptTable);
     }
 }

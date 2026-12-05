@@ -23,16 +23,16 @@ extern void setObjectAnimation(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void buildChainTail(void *, void *);
 extern void *spawnBudgetedEffect(void *, u32);
-extern void sub_080AAD08(void);
+extern void loadCompanionGraphicsIntoVram(void);
 extern void registerScriptObject(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern u8 D_0810201C[];
 extern u16 D_08101D1C[];
 extern u8 gSpriteKindTable[];
 extern u8 gEffectGfxTable[];
 extern u32 gMainWorkspace[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void sub_080A806C(void);
 void sub_080A5AE0(u8 *arg0)
 {
@@ -116,7 +116,7 @@ void sub_080A5AE0(u8 *arg0)
       *((void **) (p + 0x184)) = t;
       *((u32 *) (((u8 *) t) + 0x4C)) = *idxp;
     }
-    sub_080AAD08();
+    loadCompanionGraphicsIntoVram();
     *((u16 *) (p + 0x04)) |= 0x100;
     *((u8 *) (arg0 + 0x7C)) = 0;
     *((u32 *) (arg0 + 0x8C)) = *((u32 *) (p + 0x18));
@@ -126,9 +126,9 @@ void sub_080A5AE0(u8 *arg0)
     registerScriptObject(arg0, 0);
     *((u16 *) (arg0 + 0x02)) |= 0x1000;
     (arg0 + ((*((s16 *) (arg0 + 0x22))) * 2))[0x19] = 0;
-    tcbp = &gMainObjTimerCallbacks;
+    tcbp = &gScriptCmdCallbackTable;
     do { p18 = arg0 + 0x18; } while (0);
-    do { sub_080C31E4(p18, arg0 + 0x22, *tcbp); } while (0);
+    do { startScriptStep(p18, arg0 + 0x22, *tcbp); } while (0);
     (arg0 + ((*((s16 *) (arg0 + 0x22))) * 2))[0x19]++;
     p = (void *) (*((s16 *) (arg0 + 0x22))); p18 += (u32) p * 2;
     do { sub_080C31E0(arg0, *((void **) ((*((u32 *) (arg0 + 0x14))) + (p18[0] * 4)))); } while (0);

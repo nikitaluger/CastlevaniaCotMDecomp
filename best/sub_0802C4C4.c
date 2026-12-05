@@ -8,7 +8,7 @@ extern s32 sub_08014964(s32);
 extern s32 divInt32(s32 num, s32 den);
 extern s32 scaleByRandom(u32 arg);
 extern void sub_080C31E8(void *, void *, s32);
-extern u8 gMainObjTimerCallbacks[];
+extern u8 gScriptCmdCallbackTable[];
 
 void sub_0802C4C4(u8 *self)
 {

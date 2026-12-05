@@ -1,6 +1,6 @@
 extern void sub_080BB940(s32, s32);
 extern void sub_080BE8D0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct GameState { u8 pad[0x10]; s32 mode; };
 
@@ -32,6 +32,6 @@ void sub_080BB600(void *arg0) {
         idx = *((s16 *)((s8 *)actor + 0x22));
         *((u8 *)((s8 *)actor + idx * 2 + 0x19)) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4((s8 *)actor + 0x18, (s8 *)actor + 0x22, *scriptTable);
+        startScriptStep((s8 *)actor + 0x18, (s8 *)actor + 0x22, *scriptTable);
     }
 }

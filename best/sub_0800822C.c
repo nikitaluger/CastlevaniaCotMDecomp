@@ -1,6 +1,6 @@
 extern void sub_080085D8(void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern u8 D_02025368[];
 extern u8 D_02021E90[];
 extern u16 D_080CA8D0[];
@@ -51,7 +51,7 @@ cleanup:
     *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = 0;
     {
         u32 *fn = D_08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, (void *)fn[0]);
+        startScriptStep(self + 0x18, self + 0x22, (void *)fn[0]);
     }
     return;
 

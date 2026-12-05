@@ -3,9 +3,9 @@ extern void sub_080C31E0(void *, void *);
 extern void advanceRoomScroll(void *, s32);
 extern void setSpriteScreenPosition(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 void sub_0806FB2C(void *arg0)
 {
   u8 *self = arg0;
@@ -70,5 +70,5 @@ void sub_0806FB2C(void *arg0)
   }
   dst = *((u8 **) (object + 0x3C)); } while (0);
   dst[1] = (*((u8 *) (gMainWorkspace + off_1510))) & 5;
-  if (mode == 1) { int temp; temp = (*((u16 *) (parent + 2))) & 0x10; v = (s32) 0xFFFD0000; if (temp != 0) { v = 0x30000; } } else { int temp2; temp2 = ((u32) (*((u16 *) (parent + 2)))) & 0x10; v = 0x30000; if (temp2 != 0) { v = (s32) 0xFFFD0000; } } *((s32 *) (object + 8)) = v; *((s32 *) (object + 0x48)) = -(v / 64); *((s32 *) (object + 0x10)) = 0x20; *((s32 *) (object + 0x14)) = 1; { u8 *p = self + (((*((s16 *) (self + 0x22))) * 2) + 0x22); *((u8 *) (p + 0x19)) = 0; } { const s32 *gMainObjTimerCallbacks_ptr = &gMainObjTimerCallbacks; sub_080C31E4(self + 0x18, self + 0x22, *gMainObjTimerCallbacks_ptr); }
+  if (mode == 1) { int temp; temp = (*((u16 *) (parent + 2))) & 0x10; v = (s32) 0xFFFD0000; if (temp != 0) { v = 0x30000; } } else { int temp2; temp2 = ((u32) (*((u16 *) (parent + 2)))) & 0x10; v = 0x30000; if (temp2 != 0) { v = (s32) 0xFFFD0000; } } *((s32 *) (object + 8)) = v; *((s32 *) (object + 0x48)) = -(v / 64); *((s32 *) (object + 0x10)) = 0x20; *((s32 *) (object + 0x14)) = 1; { u8 *p = self + (((*((s16 *) (self + 0x22))) * 2) + 0x22); *((u8 *) (p + 0x19)) = 0; } { const s32 *gMainObjTimerCallbacks_ptr = &gScriptCmdCallbackTable; startScriptStep(self + 0x18, self + 0x22, *gMainObjTimerCallbacks_ptr); }
 }

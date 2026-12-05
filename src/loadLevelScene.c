@@ -1,4 +1,4 @@
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void clearActorPool(void);
 void decompressToVram(const void *src, void *dst);
 void postDisplaySprite(s32 a, const void *src, void *dst, s32 c, s32 d);
@@ -65,5 +65,5 @@ void loadLevelScene(void *scene)
       u32 byteOffset = objIndex * 2;
       stepTimer = (u8 *)(byteOffset + (u32)scene) + 0x19; }
     *stepTimer = zero;
-    ((Func2)gMainObjTimerCallbacks)((u8 *)scene + 0x18, (u8 *)scene + 0x22);
+    ((Func2)gScriptCmdCallbackTable)((u8 *)scene + 0x18, (u8 *)scene + 0x22);
 }

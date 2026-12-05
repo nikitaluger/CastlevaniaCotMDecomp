@@ -1,6 +1,6 @@
 void postDisplaySprite(u32, void *, u32, u32, u32);
 s32 divideInt(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Darkens a sprite's 4x16 palette by the current script step's counter, uploads
  * it to palette RAM, and advances the step once the fade is complete. */
@@ -69,7 +69,7 @@ void sub_080C31E4(void *, void *, s32);
         if (cmdSlot[0x19] == 0x18) {
             cmdSlot[0x19] = 0;
             scriptStepPtr = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptStepPtr);
+            startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptStepPtr);
         }
     }
 }

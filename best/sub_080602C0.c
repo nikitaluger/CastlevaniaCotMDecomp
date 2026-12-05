@@ -1,25 +1,15 @@
-struct S_02021E90b_2C0 {
-    u8 pad[0x1443];
-    u8 v1443;
-    u8 pad1[4];
-    s32 v1448;
-    s32 v144C;
-    u8 pad2[4];
-    s32 v1454;
-    u8 pad3[4];
-    u8 v145C;
-};
-extern struct S_02021E90b_2C0 D_02021E90;
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
+s32 sub_080602C0(void) {
+    s32 var_r3;
 
-void sub_080602C0(void) {
-    struct S_02021E90b_2C0 *p = &D_02021E90;
-    if (p->v145C & 8) {
-        s32 *q = &p->v1448;
-        *q = q[1] + 0x2E0;
+    if (8 & *(u8 *)0x020232EC) {
+        var_r3 = 0x2E0;
     } else {
-        p->v1448 = p->v144C + 0x2A0;
+        var_r3 = 0x2A0;
     }
-    p->v144C = p->v1448;
-    p->v1443 = 0;
-    p->v1454 += 1;
+    *(s32 *)0x020232D8 = *(s32 *)0x020232DC + var_r3;
+    *(s32 *)0x020232DC = (s32) *(s32 *)0x020232D8;
+    *(s8 *)0x020232D3 = 0;
+    *(s32 *)0x020232E4 += 1;
+    return 0;
 }

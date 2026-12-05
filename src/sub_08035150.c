@@ -1,7 +1,7 @@
 extern void stepAnimationTrack(s32, void *);
 extern void setPolarOffset(void *, s32, s32);
 extern void advanceMotion(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Projectile flight step: animate it, set its velocity from the fixed angle in
  * +0x4C and the shrinking speed budget in +0x48, integrate the position, then
@@ -27,6 +27,6 @@ void sub_08035150(void *arg0)
         *(s32 *)(work + 0x48) = 0;
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = zero;
         callback = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callback);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callback);
     }
 }

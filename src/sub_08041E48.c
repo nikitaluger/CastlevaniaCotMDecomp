@@ -1,6 +1,6 @@
 extern s32 executeMoveCommand(void *, s32, s32);
 extern void _call_via_r3(void *, void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 // Updates this entity's movement, merges collision flags and dispatches the matching step callback.
 void sub_08041E48(u8 *obj)
@@ -28,6 +28,6 @@ void sub_08041E48(u8 *obj)
         *(u16 *)(sprite + 2) = flag4;
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
         callbackTable = (s32 *)0x08671BB0;
-        sub_080C31E4(obj + 0x18, obj + 0x22, *callbackTable);
+        startScriptStep(obj + 0x18, obj + 0x22, *callbackTable);
     }
 }

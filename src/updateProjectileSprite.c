@@ -7,7 +7,7 @@ extern u8 gMainWorkspace[];
 /* If the actor leaves the view or its animation finishes, switch its state;
  * otherwise advance the animation and recompute its screen coordinates from
  * the camera table. */
-void updateProjectileSprite(void *arg0)
+/* If the actor leaves the view or its animation finishes, switch its state; otherwise advance the animation and recompute its screen coordinates from the camera table. */ void updateProjectileSprite(void *arg0)
 {
     void *sprite;
     void *work;

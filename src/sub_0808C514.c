@@ -1,5 +1,5 @@
 void startEffectTimer(s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0_14AC { u8 _0x000[0x14AC]; s32 mode; };
 extern struct S_02025FF0_14AC gMainWorkspace;
@@ -14,7 +14,7 @@ void sub_0808C514(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *handlers = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *handlers);
+            startScriptStep(self + 0x18, self + 0x22, *handlers);
         }
     }
 }

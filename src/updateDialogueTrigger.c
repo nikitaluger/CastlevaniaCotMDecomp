@@ -2,7 +2,7 @@
  * one of two message sequences, clearing a buffer with DMA for the second. */
 extern s32 sub_08005E80(s32);
 extern void sub_08007FE0(void);
-extern s32 sub_0800B8C4(void *, s32);
+extern s32 updateMenuCursor(void *, s32);
 extern s32 sub_080103F0(u8);
 extern void sub_080C31E8(void *, void *, s32, void *);
 extern u8 gMainWorkspace[];
@@ -34,7 +34,7 @@ void updateDialogueTrigger(struct A84C *entity) {
     u8 *data = (u8 *)entity->dataPtr;
     s32 dmaFill;
     u8 *msgEntry;
-    s32 cursorHandled = sub_0800B8C4(entity, 0);
+    s32 cursorHandled = updateMenuCursor(entity, 0);
     if (cursorHandled == 0) {
         if (gCameraState.flag & 1) {
             s32 slotValid = sub_080103F0(entity->id);

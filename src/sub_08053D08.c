@@ -1,5 +1,5 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* When the animation controller reports bit 2, clear the work state words and
  * re-run the current script step. */
@@ -18,6 +18,6 @@ void sub_08053D08(u8 *obj)
         idx = *(s16 *)(obj + 0x22);
         *(u8 *)(obj + idx * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(obj + 0x18, obj + 0x22, *scriptTable);
+        startScriptStep(obj + 0x18, obj + 0x22, *scriptTable);
     }
 }

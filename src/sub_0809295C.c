@@ -8,7 +8,7 @@ s32 sub_0809295C(void)
 }
 
 s32 playSound(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_08092704(void *arg0);
 s32 getTrackedSpriteBehaviorIndex(void);
 s32 sub_080160A0(s32, s32, s32, s32, void *);

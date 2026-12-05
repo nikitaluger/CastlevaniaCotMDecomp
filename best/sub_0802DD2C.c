@@ -1,5 +1,5 @@
 extern u8 gMainWorkspace[];
-extern u8 gMainObjTimerCallbacks[];
+extern u8 gScriptCmdCallbackTable[];
 extern void *spawnBudgetedEffect(void *, s32);
 extern s32 getSpriteFacingSign(void *);
 extern void sub_080C31E8(void *, void *, s32);
@@ -61,5 +61,5 @@ void sub_0802DD2C(void *self)
     idx = (s32)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2);
     stateEntry = (u8 *)((u32)idx + (u32)self);
     *(u8 *)(stateEntry + 0x19) = 0;
-    sub_080C31E8((u8 *)self + 0x18, (u8 *)self + 0x22, *(s32 *)gMainObjTimerCallbacks);
+    sub_080C31E8((u8 *)self + 0x18, (u8 *)self + 0x22, *(s32 *)gScriptCmdCallbackTable);
 }

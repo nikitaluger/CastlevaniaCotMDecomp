@@ -7,11 +7,11 @@ extern void *allocMotionTracker(void);
 extern void setAnimationFrame(s32, void *, u16, u8);
 extern s32 registerScriptObject(void *, u16);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern void sub_0804D744(void);
 extern u8 gSpriteAnimDataTable[];
 extern u16 D_080CF9CC[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 
 struct SpriteKindEntry { u16 baseTile; s16 active; u16 extra; u8 _6[0x14-6]; };
 extern struct SpriteKindEntry gSpriteKindTable[];
@@ -113,9 +113,9 @@ body:
     *(u16 *)((u8 *)entity + 2) |= 0x1000;
     *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = 0;
     {
-        void **callbacksPtr = &gMainObjTimerCallbacks;
+        void **callbacksPtr = &gScriptCmdCallbackTable;
         u8 *scriptBase = (u8 *)entity + 0x18;
-        sub_080C31E4(scriptBase, (u8 *)entity + 0x22, (s32)*callbacksPtr);
+        startScriptStep(scriptBase, (u8 *)entity + 0x22, (s32)*callbacksPtr);
         *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) += 1;
         {
             u8 *scriptPtr = scriptBase + *(s16 *)((u8 *)entity + 0x22) * 2;

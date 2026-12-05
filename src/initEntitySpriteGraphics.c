@@ -25,9 +25,9 @@ extern void initSpriteGraphics(void*, void*, void*);
 extern void setAnimationFrame(void*, void*, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void*, s32);       /* indirect cleanup callback */
-extern void sub_080C31E4(void*, void*, s32); /* indirect script handler */
+extern void startScriptStep(void*, void*, s32); /* indirect script handler */
 extern void updateEntitySprite(void);
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 /* Builds an entity's graphics from its definition: allocates a sprite, gfx
  * state and render layer, picks the start frame from the entity kind, places
@@ -91,9 +91,9 @@ body:
     }
     entity->flags = (u16)(entity->flags | ENTITY_SPRITE_READY);
     *(u8 *)((u8 *)entity + 0x19 + 2*entity->childIndex) = 0;
-    lit = gMainObjTimerCallbacks;
+    lit = gScriptCmdCallbackTable;
     work = (u8 *)entity + 0x18;
-    sub_080C31E4(work, &entity->childIndex, *lit);
+    startScriptStep(work, &entity->childIndex, *lit);
     *(u8 *)((u8 *)entity + 0x19 + 2*entity->childIndex) = (u8)(*(u8 *)((u8 *)entity + 0x19 + 2*entity->childIndex) + 1);
     work += entity->childIndex * 2;
     sub_080C31E0(entity, *(u32*)(entity->callbackTable + 4*(*work)));

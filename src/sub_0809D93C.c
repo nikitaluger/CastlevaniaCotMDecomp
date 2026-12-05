@@ -6,7 +6,7 @@ extern void copyPoseAttrs(void *, s32);
 extern void sub_0809856C(s32, void *, s32);
 extern void sub_0809E4F8(void *);
 extern s32 sub_080A041C(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_0809D93C(void *arg0)
 {
@@ -34,7 +34,7 @@ void sub_0809D93C(void *arg0)
       {
         s32 *animScript = (s32 *)0x08671BB0;
         u8 *animState = (u8 *)entity + 0x18;
-        sub_080C31E4(animState, (u8 *)entity + 0x22, *animScript);
+        startScriptStep(animState, (u8 *)entity + 0x22, *animScript);
       }
     }
   }

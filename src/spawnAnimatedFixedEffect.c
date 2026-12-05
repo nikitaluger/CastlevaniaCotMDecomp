@@ -7,7 +7,7 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void sub_08019ED4(u8 *, u8 *);
 extern void sub_08019E54(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 /* Small sub-effect allocated from the effect pool. */
 struct SubEffect { u8 _0; u8 f1; u8 f2; u8 f3; u16 f4; u16 f6; u16 f8; u16 fA; u16 fC; u16 fE; u32 f10; u16 f14; };
@@ -97,5 +97,5 @@ void spawnAnimatedFixedEffect(struct Entity *entity) {
     entity->flags |= 0x1000;
     *(u8 *)((u8 *)entity + 2 * entity->step + 0x19) = zero;
     stepTable = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *stepTable);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *stepTable);
 }

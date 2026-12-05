@@ -1,5 +1,5 @@
 /* Per-frame update of the player's action state: syncs the camera and shared
- * result flags, advances the action timer/physics from the gCountdownAdjustmentTable table,
+ * result flags, advances the action timer/physics from the gEnemyParamTable table,
  * runs the action, body and sprite handlers, then either plays the follow-up
  * (spawning effect 9) or dispatches the next state when the action timer or a
  * hit fires. */
@@ -9,7 +9,7 @@ struct ActionTiming            /* 0x58-byte per-action timing entry */
   s32 max;                     /* timer clamp */
   u8 rest[0x50];
 };
-extern struct ActionTiming gCountdownAdjustmentTable[];
+extern struct ActionTiming gEnemyParamTable[];
 struct PlayerActionWorkspace
 {
   u8 _0[0x24];

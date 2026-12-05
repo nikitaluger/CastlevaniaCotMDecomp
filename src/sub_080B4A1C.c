@@ -6,7 +6,7 @@
  */
 extern s32 setObjectAnimation(void *, void *, s32, s32);
 extern s32 advanceAnimTrack(void *, void *);
-extern s32 sub_080C31E4(void *, void *, u32);
+extern s32 startScriptStep(void *, void *, u32);
 
 /* Global game state in IWRAM; only the fields this step writes are named. */
 struct GameState {
@@ -48,6 +48,6 @@ void sub_080B4A1C(void *arg0) {
         gMainWorkspace.f10 = ACTION_STATE;
         *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0) + 0x19) = 0;
         callbackTable = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callbackTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callbackTable);
     }
 }

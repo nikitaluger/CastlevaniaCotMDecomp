@@ -6,7 +6,7 @@ struct EffectGfxEntry { u8 _0[0x04]; u16 gfxIndex; u16 palette; u8 _8[0x1E]; };
 extern struct EffectGfxEntry gEffectGfxTable[];
 extern u16 gScriptEffectAnimDefaults[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u32 gScriptEffectParams[];
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
@@ -18,7 +18,7 @@ extern void setSpriteFlipForDirection(void *, s32);
 extern void spawnChainedEffectObjects(void *, s32, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 /* Spawns a scripted kind-0x67 effect: allocates the actor and its work block,
@@ -85,9 +85,9 @@ ok:
     s16 idx = *(s16 *)(script + 0x22);
     *(u8 *)(script + (u32)idx * 2 + 0x19) = 0;
   }
-  cmdTable = &gMainObjTimerCallbacks;
+  cmdTable = &gScriptCmdCallbackTable;
   scriptPc = script + 0x18;
-  sub_080C31E4(scriptPc, script + 0x22, *cmdTable);
+  startScriptStep(scriptPc, script + 0x22, *cmdTable);
   {
     s16 idx = *(s16 *)(script + 0x22);
     *(u8 *)(script + (u32)idx * 2 + 0x19) += 1;

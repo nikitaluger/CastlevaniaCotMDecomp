@@ -9,7 +9,7 @@ extern void setObjectAnimation(u8 *, u8 *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080B5684(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 struct SpritePart { u8 unk0; u8 kind; u8 layer; u8 unk3; u16 tileStart; u16 frame0; u16 frame1; u16 frame2; u16 frame3; u16 tileEnd; u32 owner; u16 unk14; };
 struct SpriteWork { u8 unk0[0x1C]; s16 animType; u8 unk1E[0x22 - 0x1E]; s16 variant; u8 unk24[0x28 - 0x24]; struct SpritePart *render0; u8 unk2C[0x48 - 0x2C]; struct SpritePart *render1; };
@@ -20,7 +20,7 @@ struct SpriteTemplate { u8 unk0[8]; u16 tileStart; u16 tileEnd; u8 unkC[0x28 - 0
 extern struct SpriteTemplate gEffectGfxTable[];
 extern u16 D_08102BBC[];
 extern u8 D_08102CAC[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void scriptCmdSpawnThreePartSprite(struct ScriptedEntity *entity) {
     u8 *sprite;
@@ -115,10 +115,10 @@ success:
     entity->flags |= THREAD_FLAG_WAIT_SPRITE;
     zero = 0;
     *(u8 *)((u8 *)entity + 2 * entity->variant + 0x19) = zero;
-    scriptOps = &gMainObjTimerCallbacks;
+    scriptOps = &gScriptCmdCallbackTable;
     {
         u8 *scriptPtr = (u8 *)entity + 0x18;
-        _call_via_r2(scriptPtr, (u8 *)entity + 0x22, *scriptOps);
+        startScriptStep(scriptPtr, (u8 *)entity + 0x22, *scriptOps);
         *(u8 *)((u8 *)entity + 2 * entity->variant + 0x19) = *(u8 *)((u8 *)entity + 2 * entity->variant + 0x19) + 1;
         scriptPtr = scriptPtr + 2 * entity->variant;
         _call_via_r1((u8 *)entity, *(s32 *)((u32)(*(u32 **)((u8 *)entity + 0x14)) + 4 * (*scriptPtr)));

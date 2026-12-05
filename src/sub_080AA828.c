@@ -1,5 +1,5 @@
 extern void computePosePlacementOffset(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /*
  * Step: updates the attached object through the common helper, and once its
@@ -15,7 +15,7 @@ void sub_080AA828(void *entity) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+            startScriptStep(self + 0x18, self + 0x22, *scriptTable);
         }
     }
 }

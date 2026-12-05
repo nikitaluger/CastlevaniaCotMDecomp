@@ -58,13 +58,13 @@ extern u8 gCameraState[];
 extern u32 gGfxIdIndexTable[];                    /* parameter index table */
 extern u8 gSpriteGfxInfoTable[];                     /* animation entry table */
 extern u8 D_080D00A8[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 extern void *allocSpriteObject(void);            /* create the sprite object */
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void *allocEffectPart(void);            /* allocate a part object */
 extern void sub_0805E688(void);             /* entity cleanup callback */
 extern void sub_080C31E0(void *, s32);      /* cleanup callback */
-extern void sub_080C31E4(void *, void *, s32); /* run a script handler */
+extern void startScriptStep(void *, void *, s32); /* run a script handler */
 
 /* Creates an entity and sprite from the object's spawn parameters, positions the sprite
    relative to the scroll offset, then runs the object's first script step. */
@@ -145,9 +145,9 @@ void createEntityFromSpawnParams(struct InitObj *obj)
   }
   obj->f2 = (u16) (obj->f2 | 0x1000);
   *((u8 *) ((((u8 *) obj) + 0x19) + (byteScale * obj->f22))) = 0;
-  scriptOp = gMainObjTimerCallbacks;
+  scriptOp = gScriptCmdCallbackTable;
   stepPtr = ((u8 *) obj) + 0x18;
-  sub_080C31E4(stepPtr, &obj->f22, *scriptOp);
+  startScriptStep(stepPtr, &obj->f22, *scriptOp);
   *((u8 *) ((((u8 *) obj) + 0x19) + (byteScale * obj->f22))) = (u8) ((*((u8 *) ((((u8 *) obj) + 0x19) + (byteScale * obj->f22)))) + 1);
   stepPtr += obj->f22 * byteScale;
   sub_080C31E0(obj, *((u32 *) (((u8 *) obj->f14) + (4 * (*stepPtr)))));

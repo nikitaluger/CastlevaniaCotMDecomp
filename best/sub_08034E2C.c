@@ -72,13 +72,13 @@ extern void initSpriteGraphics(struct Unk7 *a, u8 *b, void *c);
 extern void setAnimationFrame(struct Unk7 *a, u8 *b, int c, int d);
 extern struct Unk9 *allocEffectPart(void);
 extern void sub_080C31E0(void *a, u32 b);
-extern void sub_080C31E4(u8 *a, s16 *b, u32 c);
+extern void startScriptStep(u8 *a, s16 *b, u32 c);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 D_080CEE08[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void sub_08034E2C(struct Big *arg0)
 {
   struct Unk6 *p6;
@@ -200,9 +200,9 @@ void sub_08034E2C(struct Big *arg0)
   zero = 0;
   U16(arg0, 0x02) = 0x1000 | U16(arg0, 0x02);
   U8(arg0, 0x19 + (((s16) U16(arg0, 0x22)) * 2)) = zero;
-  gp = &gMainObjTimerCallbacks;
+  gp = &gScriptCmdCallbackTable;
   entries = ((u8 *) arg0) + 0x18;
-  sub_080C31E4(entries, (s16 *) (((u8 *) arg0) + 0x22), *gp);
+  startScriptStep(entries, (s16 *) (((u8 *) arg0) + 0x22), *gp);
   U8(arg0, 0x19 + (((s16) U16(arg0, 0x22)) * 2)) = U8(arg0, 0x19 + (((s16) U16(arg0, 0x22)) * 2)) + 1;
   new_var = ((s16) U16(arg0, 0x22)) * 2;
   sub_080C31E0(arg0, *((u32 *) (((u8 *) U32(arg0, 0x14)) + (entries[new_var] * 4))));

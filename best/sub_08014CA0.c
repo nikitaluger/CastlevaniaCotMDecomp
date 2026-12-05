@@ -13,7 +13,7 @@ inline s32 inline_fn2(s32 arg0)
   return arg0 >> 31;
 }
 
-s32 sub_08014CA0(volatile unsigned int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, volatile unsigned int arg6, s32 arg7)
+s32 sub_08014CA0(volatile unsigned int arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, volatile unsigned int arg6, f32 unused_parameter, s32 arg7)
 {
   s32 new_var;
   s32 sp0;

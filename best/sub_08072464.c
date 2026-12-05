@@ -86,9 +86,9 @@ void sub_08072464(struct ActionActor *actor)
         sub_08072EBC();
         return;
       }
-      ((u8 *) part)[1] = 0;
       ((u8 *) part)[2] = 2;
       ((u8 *) part)[3] = 8;
+      ((u8 *) part)[1] = 0;
       *((u16 *) (((u8 *) part) + 4)) = gGameStatus[0x304];
       *((u16 *) (((u8 *) part) + 6)) = 1;
       *((u16 *) (((u8 *) part) + 8)) = 1;

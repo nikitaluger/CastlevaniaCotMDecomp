@@ -1,6 +1,6 @@
 extern void sub_08005E80(s32);
 extern void setObjectAnimationFrame(void *, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 struct FrameValue { s16 frame; u16 pad; };
 extern struct FrameValue D_081003AC[];
 
@@ -24,6 +24,6 @@ void sub_0808FA34(void *entity)
     sub_08005E80(0x72);
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zero;
     scriptTable = (u32 *) 0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+    startScriptStep(self + 0x18, self + 0x22, *scriptTable);
   }
 }

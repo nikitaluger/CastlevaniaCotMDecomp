@@ -13,7 +13,7 @@ extern void sub_080A01E0(u8 *, u8 *, s32);
 extern void sub_080A03C8(u8 *, u8 *, u8 *, u8);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 struct TBL2
 {
   u16 f0;
@@ -117,7 +117,7 @@ void sub_0809C930(u8 *arg0)
   *((u8 *) ((arg0 + ((*((s16 *) (arg0 + 0x22))) * 2)) + 0x19)) = 0;
   cbTable = (u32 *) 0x08671BB0;
   entries = arg0 + 0x18;
-  sub_080C31E4(entries, arg0 + 0x22, *cbTable);
+  startScriptStep(entries, arg0 + 0x22, *cbTable);
   {
     s16 slot = *((s16 *) (arg0 + 0x22));
     u8 *p19;

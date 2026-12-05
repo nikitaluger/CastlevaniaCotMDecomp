@@ -5,9 +5,9 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_0803F7CC(u8 *);
-extern void sub_0801D678(u8 *, u8 *);
+extern void copyEffectAffineParams(u8 *, u8 *);
 extern void _call_via_r1(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern void sub_080C31E0(u8 *, s32);
 extern void sub_0801D5F8(void);
 
@@ -78,27 +78,30 @@ void sub_0803F2B8(struct MainObj *obj) {
     animSlot = 0;
     if (sprite == NULL) {
         sub_0803F7CC((u8 *)obj);
-        goto tail;
+        _call_via_r1((u8 *)obj, *(s32 *)((u8 *)obj + 0x24));
+        return;
     }
-    obj->object = sprite;
+    do { obj->object = sprite;
     allocWorkSlot((u8 *)obj, 0, 0x48, 0);
     work = obj->effect;
     if (work == NULL) {
         sub_0803F7CC((u8 *)obj);
-        goto tail;
+        _call_via_r1((u8 *)obj, *(s32 *)((u8 *)obj + 0x24));
+        return;
     }
     anim = (u8 *)work + 0x34;
     work->updateCb = *(u32 *)((u8 *)obj + 0x24);
     *(u32 *)((u8 *)obj + 0x24) = (u32)sub_0801D5F8;
     work->kind = 0x57;
     zero = 0;
-    work->active = 1;
+    do { work->active = 1;
     work->worldX = obj->posX << 16;
     work->worldY = obj->posY << 16;
     animSlot = findKindIndex(0x57);
     work->slot = animSlot;
     if ((s32)(animSlot << 16) < 0) {
-        goto tail;
+        _call_via_r1((u8 *)obj, *(s32 *)((u8 *)obj + 0x24));
+        return;
     }
     initSpriteGraphics(sprite, anim, (s32)gSpriteAnimDataTable + work->kind * 0xC);
     layerBytes = allocEffectPart();
@@ -106,7 +109,7 @@ void sub_0803F2B8(struct MainObj *obj) {
     if (layerBytes == NULL) {
         sub_080C31E0((u8 *)obj, *(s32 *)((u8 *)obj + 0x24));
         return;
-    }
+    } } while (0); } while (0);
     work->gfx->type = zero;
     work->gfx->layer = 8;
     work->gfx->priority = 1;
@@ -130,12 +133,11 @@ void sub_0803F2B8(struct MainObj *obj) {
     work->extraA = 0;
     work->extraB = 0;
     setAnimationFrame(sprite, anim, 9, 0);
-    sub_0801D678((u8 *)obj, sprite);
+    copyEffectAffineParams((u8 *)obj, sprite);
     obj->flags |= 0x1000;
     *(u8 *)((u8 *)obj + 2 * obj->index + 0x19) = zero;
     callbackTable = (s32 *)0x08671BB0;
-    sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
+    startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
     return;
-tail:
     _call_via_r1((u8 *)obj, *(s32 *)((u8 *)obj + 0x24));
 }

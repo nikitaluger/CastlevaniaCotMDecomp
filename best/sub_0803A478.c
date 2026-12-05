@@ -26,14 +26,14 @@ extern s32 findKindIndex(s16 kind);
 extern void initSpriteGraphics(void *sprite, void *init, s32 desc);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(u8 *, void *);
-extern void sub_080C31E4(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 extern void registerScriptObject(void *, s32);
 extern struct EffectTemplate gEffectGfxTable[];
 extern u32 gSpriteAnimDataTable[];
 extern u16 gScriptedSpriteAffineParams[];
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 void sub_0803A478(u8 *arg0) {
 int __repair_literal;
@@ -44,6 +44,7 @@ int __repair_literal;
     u8 *cam;
     u8 *ws;
     u32 idx;
+    u32 idx_w1;
     u8 *scrollX;
     u8 *scrollY;
     u8 *scriptData;
@@ -52,21 +53,33 @@ int __repair_literal;
     u16 *affine2;
 
     sprite = allocSpriteObject();
-    if (sprite == 0) goto fail;
+    if (sprite == 0) {
+      sub_080C31E0(arg0, (void *)U32(arg0, 0x24));
+    return;
+    }
     U32(arg0, 0x38) = (u32)sprite;
     allocWorkSlot(arg0, 0, 0x4c, 0);
-    if (U32(arg0, 0x3c) == 0) goto fail;
+    if (U32(arg0, 0x3c) == 0) {
+      sub_080C31E0(arg0, (void *)U32(arg0, 0x24));
+    return;
+    }
     sprite->typeId = 0x8000000A;
     work = (struct Work *)U32(arg0, 0x3c);
     anim = (u8 *)work + 0x34;
     installUpdateHandler(arg0, work, sub_0803A9CC);
     work->kind = gSpriteAnimDataTable[U8(arg0, 0x4c)];
     work->slot = findKindIndex(work->kind);
-    if (work->slot < 0) goto fail;
+    if (work->slot < 0) {
+      sub_080C31E0(arg0, (void *)U32(arg0, 0x24));
+    return;
+    }
     initSpriteGraphics(sprite, anim, (s32)(u8 *)0x080CF190 + work->kind * 12);
     affine = gScriptedSpriteAffineParams;
     work->part1 = (struct Part *)allocEffectPart();
-    if (work->part1 == 0) goto fail;
+    if (work->part1 == 0) {
+      sub_080C31E0(arg0, (void *)U32(arg0, 0x24));
+    return;
+    }
     work->part1->kind = 0;
     work->part1->layer = 8;
     work->part1->priority = 1;
@@ -79,16 +92,16 @@ int __repair_literal;
     work->part1->object = (u32)sprite;
     affine2 = affine + 4;
     work->part2 = (struct Part *)allocEffectPart();
-    if (work->part2 == 0) goto fail;
-    goto body;
-fail:
-    sub_080C31E0(arg0, (void *)U32(arg0, 0x24));
+    do { if (work->part2 == 0) {
+      sub_080C31E0(arg0, (void *)U32(arg0, 0x24));
     return;
+    } } while (0);
+    goto body;
 body:
     work->part2->kind = 0;
     work->part2->layer = 8;
     work->part2->priority = 1;
-    work->part2->gfxIndex = gEffectGfxTable[work->kind].gfxIndex;
+    do { work->part2->gfxIndex = gEffectGfxTable[work->kind].gfxIndex;
     work->part2->anim0 = affine2[0];
     work->part2->anim1 = affine2[1];
     work->part2->anim2 = affine2[2];
@@ -96,12 +109,12 @@ body:
     work->part2->palette = gEffectGfxTable[work->kind].palette;
     work->part2->object = (u32)sprite;
     do { ws = gMainWorkspace + 0x18A8; } while (0);
-    idx = ((u32)*ws + 1) * 0x40;
     scrollX = (cam = gCameraState) + 0x1278;
+    idx = ((u32)*ws + 1) * 0x40; } while (0);
     *((u32 *)((u8 *)sprite + 0x14)) = (*((u32 *)((u8 *)work + 0x08))) - ((*((u32 *)(scrollX + idx)) + 0x8000) & 0xFFFF0000);
-    idx = ((u32)*ws + 1) * 0x40;
+    idx_w1 = ((u32)*ws + 1) * 0x40;
     scrollY = cam + 0x127C;
-    *((u32 *)((u8 *)sprite + 0x18)) = (*((u32 *)((u8 *)work + 0x0C))) - ((*((u32 *)(scrollY + idx)) + 0xFFFF8000) & 0xFFFF0000);
+    *((u32 *)((u8 *)sprite + 0x18)) = (*((u32 *)((u8 *)work + 0x0C))) - ((*((u32 *)(scrollY + idx_w1)) + 0xFFFF8000) & 0xFFFF0000);
     registerScriptObject(arg0, 0);
     {
         u16 flags = U16(arg0, 2);
@@ -110,9 +123,9 @@ body:
     }
     *(u8 *)((u32)(*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0 + 0x19) = 0;
     {
-        u32 *scriptCallback = (u32 *)gMainObjTimerCallbacks;
+        u32 *scriptCallback = (u32 *)gScriptCmdCallbackTable;
         u8 *scriptState = arg0 + 0x18;
-        sub_080C31E4(scriptState, arg0 + 0x22, *scriptCallback);
+        startScriptStep(scriptState, arg0 + 0x22, *scriptCallback);
         {
             u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0 + 0x19);
             *stepBytePtr = (u8)(*stepBytePtr + 1);

@@ -1,6 +1,6 @@
 void stepAnimationTrack(void *, void *);
 void setAnimationFrame(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Arms a hit reaction on the target once its hitbox reports contact: shows the
  * hit effect, resets the animation frame and runs the frame setup routine. */
@@ -23,6 +23,6 @@ void sub_08052680(void *self) {
         *((u8 *)*(void **)((u8 *)target + 0x28) + 3) = 1;
         *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self) + 0x19) = zero;
         frameRoutine = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *frameRoutine);
+        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *frameRoutine);
     }
 }

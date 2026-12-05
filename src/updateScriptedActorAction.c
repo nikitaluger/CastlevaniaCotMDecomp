@@ -11,7 +11,7 @@ struct Actor {
     u32 timerA; u32 timerB; u32 timerC;
 };
 struct ActorParam { u32 value; u32 limit; u8 _8[0x50]; };
-extern struct ActorParam gCountdownAdjustmentTable[];
+extern struct ActorParam gEnemyParamTable[];
 extern u32 gScriptStepCallbacks;
 extern u32 gMenuScriptCallback;
 
@@ -38,9 +38,9 @@ void updateScriptedActorAction(struct ActorUpdate *arg0) {
         u8 *stepPtr;
         s32 value, limit;
         resetActionResultState(arg0, parent, actor, actor);
-        value = actor->energy + gCountdownAdjustmentTable[actor->kind].value;
+        value = actor->energy + gEnemyParamTable[actor->kind].value;
         actor->energy = value;
-        limit = gCountdownAdjustmentTable[actor->kind].limit;
+        limit = gEnemyParamTable[actor->kind].limit;
         if (value > limit) actor->energy = limit;
         sub_0806AB04(arg0, parent, actor, actor);
         if (actor->mode == 1) {

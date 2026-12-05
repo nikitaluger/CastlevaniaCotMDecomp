@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK startScriptOnce(void *, s32, s32);
 M2C_UNK setFacingDirection(void *, s32);
 M2C_UNK sub_080BB940(void *, void *);
-M2C_UNK sub_080C31E4(void *, void *, s32);
+M2C_UNK startScriptStep(void *, void *, s32);
 /* Updates a linked entity's state/facing, clears a state field, and (when a flag
  * exceeds 0x10 and the entity is idle) applies a type change and fires a callback. */
 void sub_080BA8D8(void *obj)
@@ -46,7 +46,7 @@ void sub_080BA8D8(void *obj)
       startScriptOnce(entity, 4, 0);
       *((u8 *) (((s8 *) (((*((s16 *) (((s8 *) obj) + 0x22))) * 2) + obj)) + 0x19)) = entityType;
       callbackEntry = (s32 *) 0x08671BB0;
-      sub_080C31E4(obj + 0x18, obj + 0x22, *callbackEntry);
+      startScriptStep(obj + 0x18, obj + 0x22, *callbackEntry);
     }
   }
 }

@@ -1,5 +1,5 @@
 extern u8 gMainWorkspace[];
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Clears three words of the sub-object, sets the global flag bit 0x20000000,
  * clears the selected element's timer byte and fires the 0x08671BB0 callback. */
@@ -26,5 +26,5 @@ void sub_0808B33C(void *actor) {
     *flag |= 0x20000000;
     *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = (u8)zero;
     callbackTable = (s32 *)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *callbackTable);
+    startScriptStep(self + 0x18, self + 0x22, *callbackTable);
 }

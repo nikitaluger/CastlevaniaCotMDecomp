@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *a, void *b);
-extern void sub_080C31E4(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 extern void createChildObject(void *a, s32 b);
 extern void sub_08005E80(s32 a);
 extern void sub_0806D930(void *a);
@@ -32,7 +32,7 @@ struct S_02025368 {
 };
 extern struct S_02025368 gGameStatus;
 
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 extern u32 gLevelExpTable[];
 
 void sub_08071EDC(void *arg0)
@@ -48,8 +48,8 @@ void sub_08071EDC(void *arg0)
         sub_08072018(arg0);
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = 0;
         {
-            s32 *nv = gMainObjTimerCallbacks;
-            sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *nv);
+            s32 *nv = gScriptCmdCallbackTable;
+            startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *nv);
         }
     }
 }
@@ -82,9 +82,9 @@ void sub_08072140(void *arg0)
     *(u32 *)(self + 0x24) = (u32)sub_08072270;
 
     *(u8 *)(self + (s16)*(u16 *)(self + 0x22) * 2 + 0x19) = 0;
-    lit = gMainObjTimerCallbacks;
+    lit = gScriptCmdCallbackTable;
     base18 = self + 0x18;
-    sub_080C31E4(base18, self + 0x22, *lit);
+    startScriptStep(base18, self + 0x22, *lit);
 
     *(u8 *)(self + (s16)*(u16 *)(self + 0x22) * 2 + 0x19) += 1;
     base18 += (s16)*(u16 *)(self + 0x22) * 2;

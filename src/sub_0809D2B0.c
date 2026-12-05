@@ -2,7 +2,7 @@ void sub_08005E80(s32);
 void copyPoseAttrs(void *, s32);
 void sub_0809E300(void *, void *, void *);
 void sub_080A0340(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct GfxScale { u8 _pad[4]; u16 scale; };
 
@@ -35,6 +35,6 @@ void sub_0809D2B0(void *actor)
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zero;
   {
     s32 *handlerTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+    startScriptStep(self + 0x18, self + 0x22, *handlerTable);
   }
 }

@@ -1,7 +1,7 @@
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void setAnimationFrame(void *, void *, s32, s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Detach every child held in the owner's three slots at work+0x58: mark each one
  * for deletion (bit 1 of its flags at +0x6C) and clear the slot pointer. */
@@ -52,7 +52,7 @@ void sub_08020AB4(void *arg0) {
     *(u16 *)(pose + 0x1C) = 3;
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
     stepFnTable = (void **)0x08671BB0;
-    sub_080C31E4(obj + 0x18, obj + 0x22, (s32)*stepFnTable);
+    startScriptStep(obj + 0x18, obj + 0x22, (s32)*stepFnTable);
 }
 
 /* Reset the work block's velocity (+0x10/+0x14), play animation 0x2D and, when

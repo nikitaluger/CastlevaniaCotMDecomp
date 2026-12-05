@@ -1,5 +1,5 @@
 extern void sub_080C31E8(void *, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void advanceMotion(void *, s32);
 extern void stepAnimationTrack(s32, void *);
 extern void copyPoseAttrs(s32, s32);

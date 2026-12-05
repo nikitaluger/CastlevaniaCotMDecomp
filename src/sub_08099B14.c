@@ -1,6 +1,6 @@
 s32 sub_08005E80(s32);
 s32 setObjectAnimation(s32, s32, s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Script step: when the action byte is 0x14, play sound 0x164, set the sprite's
  * animation state, clear the action byte and advance the script. */
@@ -21,6 +21,6 @@ void sub_08099B14(void *self)
     stepIndex = *((s16 *) (((s8 *) self) + 0x22));
     *((s8 *) (((s8 *) ((stepIndex * 2) + self)) + 0x19)) = 0;
     scriptHandlers = (s32 *) 0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+    startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
   }
 }

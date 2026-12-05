@@ -1,5 +1,5 @@
 s32 stepDelayTimer(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0 { u8 pad[0x14AC]; s32 state14AC; };
 extern struct S_02025FF0 gMainWorkspace;
@@ -16,7 +16,7 @@ void sub_0808C564(void *arg0)
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         {
             s32 *stepTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stepTable);
+            startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stepTable);
         }
     }
 }

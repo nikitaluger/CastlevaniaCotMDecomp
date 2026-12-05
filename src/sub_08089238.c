@@ -1,7 +1,7 @@
 void stepDelayTimer(void *, void *);
 void startEffectTimer(void *, s32, void *);
 void sub_0806D588(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Update a falling object: mirror its Y into the game state, drop one pixel
  * per frame, and once it is low enough run the cutscene script and switch
@@ -24,7 +24,7 @@ void sub_08089238(void *arg0)
         *(s32 *)(game + 0x1C) = 2;
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
         litp = (s32 *)0x08671BB0;
-        sub_080C31E4(entity + 0x18, entity + 0x22, *litp);
+        startScriptStep(entity + 0x18, entity + 0x22, *litp);
     }
 
     stepDelayTimer(work + 0x20, obj);

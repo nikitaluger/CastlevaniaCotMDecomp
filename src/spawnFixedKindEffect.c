@@ -12,13 +12,13 @@ extern void *allocEffectPart(void);
 extern void updateFixedKindEffect(void);
 /* Indirect-call trampolines for saved handlers and the spawn-done callback. */
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct FixedEffectScroll gCameraState;
 extern u8 gSpriteAnimDataTable[];
 extern struct FixedAttackGfxEntry gEffectGfxTable[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 void spawnFixedKindEffect(struct FixedAttackEntity *entity) {
     u8 *sprite;
@@ -86,6 +86,6 @@ void spawnFixedKindEffect(struct FixedAttackEntity *entity) {
     work->paramB = entity->paramB;
     entity->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->stateIndex + 0x19) = 0;
-    callbackTable = gMainObjTimerCallbacks;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
+    callbackTable = gScriptCmdCallbackTable;
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
 }

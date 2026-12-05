@@ -1,10 +1,10 @@
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 s32 scaleByRandom(s32);
 s32 randomSignedOffset(s32);
 void spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
 void sub_08058D60(s32, s32, s32, s32, s32, s32);
-void sub_080C31E4(u8 *, u8 *, s32);
+void startScriptStep(u8 *, u8 *, s32);
 u8 sub_080C389C(u8, s32);
 
 /* Spawns an attack from the entity's hitbox sub-object according to its slot
@@ -50,8 +50,8 @@ void spawnHitboxAttackBySlot(u8 *self)
         if (*(slot + 0x19) > 0x3C)
         {
             *(slot + 0x19) = (u8)zero;
-            argTable = &gMainObjTimerCallbacks;
-            sub_080C31E4(self + 0x18, self + 0x22, *argTable);
+            argTable = &gScriptCmdCallbackTable;
+            startScriptStep(self + 0x18, self + 0x22, *argTable);
         }
     }
 }

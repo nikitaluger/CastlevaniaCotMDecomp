@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void setObjectAnimation(s32, void *, s32, s32);
 extern void advanceAnimTrack(s32, void *);
 extern void setSpriteFacingToTarget(s32, s32);
@@ -21,6 +21,6 @@ void sub_080B36F8(void *arg0) {
         s32 *lit;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *lit);
+        startScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

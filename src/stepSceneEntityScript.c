@@ -3,11 +3,11 @@ extern s32 updateObjectDisplayState(void *, void *);
 extern void sub_08013C8C(void *, void *);
 extern void uploadPendingSpriteGraphic(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void setGameStatusBit(s32);
 extern void sub_08097F88(s32, u16 *, u8 *, void *);
 extern void updateSceneObjectFromActor(u16 *, u8 *, s32);
-extern void sub_08098338(s32, u16 *);
+extern void updatePaletteBlocks(s32, u16 *);
 
 /* Per-frame update for an entity: recompute sprite graphics attributes from
  * its state, refresh its child objects, then either finish the current action
@@ -43,7 +43,7 @@ void stepSceneEntityScript(void *arg0) {
         scriptData = (s32 *)0x08671BB0;
         ctrlPtr = entity;
         ctrlPtr += 0x18;
-        sub_080C31E4(ctrlPtr, entity + 0x22, *scriptData);
+        startScriptStep(ctrlPtr, entity + 0x22, *scriptData);
         ctrlOffset = *(s16 *)(entity + 0x22) * 2;
         *(u8 *)((u32)ctrlOffset + (u32)entity + 0x19) = *(u8 *)((u32)ctrlOffset + (u32)entity + 0x19) + 1;
         ctrlOffset = *(s16 *)(entity + 0x22) * 2;
@@ -71,6 +71,6 @@ void stepSceneEntityScript(void *arg0) {
         *(u16 *)(entity + 0x22) = *(u16 *)(entity + 0x22) - 1;
     }
     updateSceneObjectFromActor((u16 *)sprite, actor, param4C);
-    sub_08098338(0x30, (u16 *)sprite);
+    updatePaletteBlocks(0x30, (u16 *)sprite);
     sub_08013C8C(entity, sprite);
 }

@@ -9,7 +9,7 @@ void resetMapRender(void);
 void setMapLayerParams(s32, s32, s32);
 void setScreenTransition(s32);
 void sub_08010250(void);
-void sub_080C31E4(u8 *, u8 *, u32);
+void startScriptStep(u8 *, u8 *, u32);
 void sub_080C31E0(u8 *, u32);
 extern u16 gCrossfadeGfxState;
 inline u8 *inline_fn(u8 *arg0, int arg1)
@@ -113,7 +113,7 @@ inline u8 *inline_fn(u8 *arg0, int arg1)
   *inline_fn(obj + (idx * 2), 0x19) = (u8) zero2;
   pp = (u32 *) 0x08671BB0;
   p = obj + 0x18;
-  sub_080C31E4(p, obj + 0x22, *pp);
+  startScriptStep(p, obj + 0x22, *pp);
   idx = *((s16 *) (obj + 0x22));
   *inline_fn(obj + (idx * 2), 0x19) += 1;
   idx = *((s16 *) (obj + 0x22));

@@ -1,6 +1,6 @@
 extern s32 stepAnimationTrack(s32, s32);
 extern s32 executeMoveCommand(void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Run one step of the entity's movement, merge its collision flags into the
  * motion state, animate the sprite, and when the animation has finished clear
@@ -23,6 +23,6 @@ void sub_08041D5C(void *arg0) {
     if (*(u8 *)anim & 2) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         handlerTable = (s32 *)0x08671BC0;
-        sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+        startScriptStep(self + 0x18, self + 0x22, *handlerTable);
     }
 }

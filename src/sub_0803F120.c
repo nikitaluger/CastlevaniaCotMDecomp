@@ -1,5 +1,5 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct Control { u8 pad[0xE]; u16 timer; };
 
@@ -23,6 +23,6 @@ void sub_0803F120(void *arg0)
     control->timer = 0x1E;
     *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0) + 0x19) = 0;
     stepHandler = (s32 *) 0x08671BB0;
-    sub_080C31E4(obj + 0x18, obj + 0x22, *stepHandler);
+    startScriptStep(obj + 0x18, obj + 0x22, *stepHandler);
   }
 }

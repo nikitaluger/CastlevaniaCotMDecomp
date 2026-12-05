@@ -10,9 +10,9 @@ extern void sub_0804B6E8(void *);
 extern void sub_080149A4(void *,  void *,  u16 *);
 extern s32 getSpriteFacingSign(u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 struct RefSpawnLayer {
     u8 unused;
@@ -96,7 +96,8 @@ void sub_0804ADC8(struct RefSpawnThread *thread)
     }
     thread->sprite = sprite;
     allocWorkSlot((u8 *)thread, 0, 0x4C, 0);
-    newWork = thread->state;
+    slot = thread->state;
+    newWork = slot;
     if (newWork == NULL) {
         _call_via_r1((u8 *)thread, *(s32 *)((u8 *)thread + 0x24));
         return;
@@ -118,7 +119,7 @@ void sub_0804ADC8(struct RefSpawnThread *thread)
     }
 _skip_kind:
     kindTable = (u8 *)gSpriteKindTable;
-    work->frameIndex = ((struct RefSpawnKindEntry *)kindTable)[work->kind].frame;
+    do { work->frameIndex = ((struct RefSpawnKindEntry *)kindTable)[work->kind].frame;
     work->x = refHolder->ref->value0 << 16;
     work->y = refHolder->ref->value1 << 16;
     slot = findKindIndex(work->kind);
@@ -127,13 +128,13 @@ _skip_kind:
     if ((s32)(slot << 16) < 0) {
         _call_via_r1((u8 *)thread, *(s32 *)((u8 *)thread + 0x24));
         return;
-    }
+    } } while (0);
     initSpriteGraphics(sprite, anim, (s32)gSpriteAnimDataTable + work->kind * 0xC);
     work->spriteLayer = (struct RefSpawnLayer *)allocEffectPart();
-    if (work->spriteLayer == NULL) {
+    do { if (work->spriteLayer == NULL) {
         _call_via_r1((u8 *)thread, *(s32 *)((u8 *)thread + 0x24));
         return;
-    }
+    } } while (0);
     work->spriteLayer->kind = 0;
     work->spriteLayer->subkind = 8;
     work->spriteLayer->state = 1;
@@ -168,8 +169,8 @@ _skip_kind:
     registerScriptObject((u8 *)thread, 0);
     thread->flags |= 0x1000;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
-    callbackSlot = (s32 *)gMainObjTimerCallbacks;
-    _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
+    callbackSlot = (s32 *)gScriptCmdCallbackTable;
+    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
     {
         u32 timerAddr = 2 * (u32)thread->stateIndex;
         u8 *timerByte;

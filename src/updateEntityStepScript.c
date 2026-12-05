@@ -3,7 +3,7 @@ s32 hitTestEntities(void *);
 s32 sub_08013B5C(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Advances an entity's step script: reacts to sprite/motion state changes,
  * dispatches the next script handler, then updates world coordinates. */
@@ -44,7 +44,7 @@ void sub_080C31E4(void *, void *, u32);
         }
         scriptTable = (u32 *)0x08671BB0;
         stepBase = (u8 *)entity + 0x18;
-        sub_080C31E4(stepBase, (u8 *)entity + 0x22, *scriptTable);
+        startScriptStep(stepBase, (u8 *)entity + 0x22, *scriptTable);
         {
             u8 *base;
             base = (u8 *)((u32)(*(s16 *)((u8 *)entity + 0x22)) * 2 + (u32)entity);

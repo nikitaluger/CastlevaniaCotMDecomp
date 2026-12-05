@@ -1,10 +1,10 @@
 s32 stepAnimationTrack(s32, void *);
 s32 setAnimationFrameAndRecord(s32, void *, void *, u16);
 s32 sub_08040B34(void *, s32, void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 extern u16 D_080CF478[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 /* Tick this enemy's animation; once it finishes, select the next shot animation
  * from the variant table, raise the part a pixel, optionally spawn a projectile
@@ -33,7 +33,7 @@ void sub_0803FD84(void *entity)
         }
         {
             s32 *scriptTable = (s32 *)0x08671BB0;
-            _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptTable);
+            startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptTable);
         }
     }
 }

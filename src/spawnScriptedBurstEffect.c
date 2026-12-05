@@ -3,12 +3,12 @@ extern void stepAnimationTrack(void *, void *);
 extern void *spawnBudgetedEffect(s32, s32);
 extern s32 randomSignedOffset(s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 
 struct S_02025FF0_1870 { u8 _0[0x1870]; u32 v; };
 extern struct S_02025FF0_1870 gMainWorkspace;
 extern s32 gActiveObjectId;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawns the entity's particle bursts: a directional one keyed to the script
  * counter, and, when state flags 5 are set, a two-particle burst plus a sound. */
@@ -67,8 +67,8 @@ extern u32 gMainObjTimerCallbacks;
 
         *(u8 *)(script + *(s16 *)(script + 0x22) * 2 + 0x19) = 0;
         {
-            u32 *callback = &gMainObjTimerCallbacks;
-            sub_080C31E4(scriptSteps, stepIdx, (void *)*callback);
+            u32 *callback = &gScriptCmdCallbackTable;
+            startScriptStep(scriptSteps, stepIdx, (void *)*callback);
         }
     }
 }

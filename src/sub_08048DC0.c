@@ -7,7 +7,7 @@ extern void initSpriteGraphics(void *, void *, void *);
 extern void sub_080492B8(void *, void *, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
@@ -15,7 +15,7 @@ extern u32 D_080CF8F8[];
 extern u16 D_080CF8F0[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 struct Entity {
     u8 _0[2];
@@ -150,10 +150,10 @@ cont:
   step = *((s16 *)(((u8 *)entity) + 0x22));
   *((((u8 *)entity) + (((s32)step) * 2)) + 0x19) = zero;
   {
-    u32 *gptr = &gMainObjTimerCallbacks;
+    u32 *gptr = &gScriptCmdCallbackTable;
     u8 *p18 = ((u8 *)entity) + 0x18;
     u8 *p22 = ((u8 *)entity) + 0x22;
-    sub_080C31E4(p18, p22, *gptr);
+    startScriptStep(p18, p22, *gptr);
     { s16 i2 = *((s16 *)p22); u8 *p19 = (u8 *)((((s32)i2) * 2) + (u32)entity); p19[0x19] = (u8)(p19[0x19] + 1); }
     { s16 i3 = *((s16 *)p22); u8 *q = p18 + (((s32)i3) * 2); sub_080C31E0(entity, *((u32 *)((((u32)(*q)) * 4) + entity->dispatch))); }
   }

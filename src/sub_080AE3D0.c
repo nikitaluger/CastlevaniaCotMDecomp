@@ -2,7 +2,7 @@ extern s32 getAngleFromDelta(s32, s32);
 extern void forceAnimationFrame(s32, void *, s32, s32);
 extern void advanceAnimTrack(s32, void *);
 extern void sub_0809856C(s32, void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0_174C { u8 pad[0x174C]; u32 targetX; u32 targetY; };
 extern struct S_02025FF0_174C gMainWorkspace;
@@ -31,6 +31,6 @@ void sub_080AE3D0(u8 *self) {
         *(s32 *)(actor + 0x48) = angle;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         funcSlot = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *funcSlot);
+        startScriptStep(self + 0x18, self + 0x22, *funcSlot);
     }
 }

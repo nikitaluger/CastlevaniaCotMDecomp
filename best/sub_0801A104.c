@@ -64,14 +64,17 @@ inline static u32 inline_fn(u8 *arg0, int arg1)
 
 void sub_0801A104(struct Entity *arg0)
 {
+    
+    u32 value_2;
+    u32 carry;
   struct Sprite *sprite = (struct Sprite *) arg0->sprite;
   struct GfxState *state = (struct GfxState *) arg0->gfxState;
   u8 *anim = ((u8 *) state) + 0x34;
   u8 *extra = ((u8 *) state) + 0x48;
-  s32 scaled;
   u32 animData;
   u32 *trigAddr;
   s32 ret;
+s32 __repair_phase_ret;
   u32 temp;
   arg0->callbackTable = (u32) D_0866D620;
   arg0->childIndex = arg0->childIndex + 1;
@@ -119,9 +122,9 @@ void sub_0801A104(struct Entity *arg0)
     {
       t = t - 0x4000;
     }
-    scaled = t >> 16;
-    ret = ((TrigFn) (*trigAddr))((s32) (*((u32 *) (extra + 0xC))));
-    state->x = state->posX + ((u32) (ret * scaled));
+    absolute = t >> 16;
+    __repair_phase_ret = ((TrigFn) (*trigAddr))((s32) (*((u32 *) (extra + 0xC))));
+    state->x = state->posX + ((u32) (__repair_phase_ret * absolute));
   }
   temp = *((u32 *) (extra + 0xC));
   animData = (temp + 0x800) & 0xFFFF;
@@ -154,13 +157,17 @@ void sub_0801A104(struct Entity *arg0)
     }
     while (0);
     {
-      adjX = inline_fn(coordBase + 0x1278, gMainWorkspace.f18A8 + 1);
+      carry = gMainWorkspace.f18A8 + 1;
+      carry = inline_fn(coordBase + 0x1278, carry);
+      adjX = carry;
     }
     adjX = (adjX + 0x8000) & 0xFFFF0000;
     sprite->screenX = state->x - adjX;
     {
       u32 adjY;
-      adjX_web = inline_fn(coordBase + 0x127C, gMainWorkspace.f18A8 + 1) + 0xFFFF8000; adjY = adjX_web & 0xFFFF0000;
+      carry = gMainWorkspace.f18A8 + 1;
+      value_2 = inline_fn(coordBase + 0x127C, carry) + 0xFFFF8000;
+      adjX_web = value_2; adjY = adjX_web & 0xFFFF0000;
       sprite->screenY = state->y - adjY;
     }
   }

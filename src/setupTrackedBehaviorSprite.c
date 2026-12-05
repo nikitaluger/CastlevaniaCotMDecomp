@@ -3,7 +3,7 @@ extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 sub_08094B84(s32);
 extern u8 *sub_08015914(void);
 extern void sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_08094B44(void);
 extern void sub_08094B65(void);
 extern u8 gMainWorkspace[];
@@ -143,7 +143,7 @@ main:
     *(u8 *)(a + 0x19 + zero * 2) = 0;
     callbacks = (s32 *)0x08671BB0;
     commandPtr = a + 0x18;
-    sub_080C31E4(commandPtr, a + 0x22, *callbacks);
+    startScriptStep(commandPtr, a + 0x22, *callbacks);
     ++*(u8 *)(a + *(s16 *)(a + 0x22) * 2 + 0x19);
     commandPtr += *(s16 *)(a + 0x22) * 2;
     sub_080C31E0((s32)a, *(u32 *)(*(u32 *)(a + 0x14) + *commandPtr * 4));

@@ -1,10 +1,10 @@
 extern void drawHudValue(u8 arg0, u16 arg1);
-extern void sub_080C31E4(void *arg0, void *arg1, s32 arg2);
+extern void startScriptStep(void *arg0, void *arg1, s32 arg2);
 extern void sub_080C31E0(void *arg0, void *arg1);
 extern u8 gCameraState[];
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 static inline u8 and0F(u8 b)
 {
@@ -127,7 +127,7 @@ void sub_0800C670(u8 *arg0)
             *(arg0 + idx * 2 + 0x19) = zero;
             fp = (s32 *)0x08671BB0;
             p18 = arg0 + 0x18;
-            sub_080C31E4(p18, arg0 + 0x22, *fp);
+            startScriptStep(p18, arg0 + 0x22, *fp);
             idx = *(s16 *)(arg0 + 0x22);
             *(arg0 + idx * 2 + 0x19) = *(arg0 + idx * 2 + 0x19) + 1;
             idx = *(s16 *)(arg0 + 0x22);

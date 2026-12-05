@@ -1,7 +1,7 @@
 s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void cleanupFailedEffectSpawn(void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
 
 struct GameState {
@@ -10,7 +10,7 @@ struct GameState {
 };
 extern struct GameState gMainWorkspace;
 
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /* Spawns a projectile effect: reserves a sprite slot, allocates and initializes
  * the effect object, then fires the end callback and advances the animation. */
@@ -48,7 +48,7 @@ void sub_08075770(void *entity)
     {
         const u32 *callback = (const u32 *)0x08671BB0;
         void *frameByte = self + 0x18;
-        sub_080C31E4(frameByte, self + 0x22, *callback);
+        startScriptStep(frameByte, self + 0x22, *callback);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         frameByte = (u8 *)frameByte + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(entity, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)frameByte * 4));

@@ -16,9 +16,9 @@ extern struct S02025FF0 gMainWorkspace;
 extern u8 gGameStatus[];
 extern u8 gCameraState[];
 extern u8 D_080E4E54[];
-extern u8 D_080E47E8[];
+extern u8 gRoomCounterAdjustTable[];
 extern u8 D_084E25C0[];
-extern u8 D_084E25D4[];
+extern u8 D_084E64DC[];
 s32 stepDelayTimer(void *, void *);
 void startEffectTimer(void *, u32, u32);
 void *spawnEntity(u32, u32, u32, u32);
@@ -103,7 +103,7 @@ void sub_0807D7FC(void *arg0)
       {
         timer = (*((u32 *) (p8 + 0x54))) - 1; goto dec;
       }
-      do { startEffectTimer(r6, 0, (u32) D_084E25D4); } while (0);
+      do { startEffectTimer(r6, 0, (u32) D_084E64DC); } while (0);
       *((u32 *) (p8 + 0x54)) = 0x20;
     }
     else
@@ -125,7 +125,7 @@ void sub_0807D7FC(void *arg0)
       {
         timer = (*((u32 *) (p8 + 0x54))) - 1; goto dec;
       }
-      startEffectTimer(r6, 0, (u32) D_084E25D4);
+      startEffectTimer(r6, 0, (u32) D_084E64DC);
       *((u32 *) (p8 + 0x54)) = 0x20;
     }
   }
@@ -149,8 +149,12 @@ dec:
       *((u32 *) (((u8 *) other_gc) + 0x7C)) = *new_var6;
       other = NULL;
       *((u32 *) inline_fn(((u8 *) other_gc) + 0x8C)) = *((u32 *) (p5 + 4));
-      timer_a1 = (((*((u8 *) (g + 0x304))) - 1) * 12) + ((idx = (*((u8 *) (g + 0x305))) - 1) * 120);
-      *((u32 *) (gGameStatus + 0x2CC)) -= *((u32 *) (inline_fn2(D_080E47E8) + timer_a1));
+      {
+        u32 *scorePtr = (u32 *)(g + 0x2CC);
+        u8 *effectTable = gRoomCounterAdjustTable;
+        timer_a1 = (((*((u8 *) (g + 0x304))) - 1) * 12) + ((idx = (*((u8 *) (g + 0x305))) - 1) * 120);
+        *scorePtr -= *((u32 *) (inline_fn2(effectTable) + timer_a1));
+      }
     }
   }
   skip:
@@ -169,7 +173,7 @@ dec:
   }
   new_var2 = (u32) s;
   setSpriteScreenPosition(v38, p5);
-  if ((*((u8 *) (dEnd + 0x14ED))) == 0x81)
+  if ((*((u8 *) (dEnd + 0x14ED))) == 0x85)
   {
     return;
   }

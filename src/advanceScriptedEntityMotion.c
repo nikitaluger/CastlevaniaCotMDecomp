@@ -1,5 +1,5 @@
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern u32 D_08671BFC;
 extern u32 gMainWorkspace;
 extern u8 D_0866D5F4[];

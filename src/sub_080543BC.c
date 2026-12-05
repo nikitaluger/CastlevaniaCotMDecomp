@@ -3,7 +3,7 @@ extern struct S_02025FF0 gMainWorkspace;
 extern s32 absXFromFocus(s32);
 extern s32 absYFromFocus(s32);
 extern s32 signOf(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Enemy idle check: when the player is in the same vertical cell band and
  * close enough on both axes, turn to face the player and run the next
@@ -26,7 +26,7 @@ void sub_080543BC(u8 *self) {
                 self[*(s16 *)(self + 0x22) * 2 + 0x19] = zero;
                 {
                     u32 *pTable = (u32 *)0x08671BB0;
-                    sub_080C31E4(self + 0x18, self + 0x22, *pTable);
+                    startScriptStep(self + 0x18, self + 0x22, *pTable);
                 }
             }
         }

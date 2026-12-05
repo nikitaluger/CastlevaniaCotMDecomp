@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_0805AE24(void);
 extern void sub_080C31E0(u8 *, void *);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern s16 sub_0805820(s32);
 extern s32 sub_08014990(u8 *);
 
@@ -129,7 +129,7 @@ void sub_0805A8F4(struct ScriptThread *thread)
     thread->flags |= 0x1000; } while (0);
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     lit = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *lit);
+    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *lit);
     {
         u32 idx2 = 2 * (u32)thread->stateIndex;
         u8 *stateBytePtr;

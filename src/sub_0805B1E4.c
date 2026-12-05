@@ -1,7 +1,7 @@
 extern s32 getAngleFromDelta(s32, s32);
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern void setPolarOffset(void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Large runtime state block: holds the player/target position near its end. */
 struct GameGlobals { u8 _0[0x174C]; u32 playerX; u32 playerY; };
@@ -49,6 +49,6 @@ void sub_0805B1E4(void *arg0) {
         setPolarOffset(state, result, 0xC000);
         ((struct SlotState *)(self + *(s16 *)(self + 0x22) * 2))->timer = 0;
         lit = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *lit);
+        startScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

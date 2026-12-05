@@ -1,7 +1,7 @@
 void stepAnimationTrack(s32, void *);
 void advanceMotion(void *, s32);
 void setPolarOffset(void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* One frame of a travelling object: advance its animation, shorten its step
  * length by 0x1000 (the length used by the polar-move helper), move it, and
@@ -24,6 +24,6 @@ void sub_080B59C0(void *self) {
         s32 *handlers;
         *(u8 *)((u8 *)self + slot * 2 + 0x19) = 0;
         handlers = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *handlers);
+        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *handlers);
     }
 }

@@ -7,7 +7,7 @@ extern s32 angleWithinRange(s32, s32, s32);
 extern void refreshMotionTrail(void *a, void *b);
 extern void decelerateTargetX(void *a, void *b);
 extern s32 _call_via_r1(s32, s32);
-extern void _call_via_r2(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 
 /* Shared player/camera position */
 struct GlobalPos {
@@ -71,8 +71,8 @@ void updateEnemyVelocityAndHeading(u8 *self) {
     if (angleWithinRange(heading, tolerance, getAngleFromDelta(dx, dy)) != 0) {
         state->stateFlags = (s32)ACTION(self) << 16;
         ACTION(self) = 0;
-        stepCallback = (s32 *)0x08671BB0; /* gMainObjTimerCallbacks */
-        _call_via_r2(self + 0x18, self + 0x22, *stepCallback);
+        stepCallback = (s32 *)0x08671BB0; /* gScriptCmdCallbackTable */
+        startScriptStep(self + 0x18, self + 0x22, *stepCallback);
     }
 
     if (ACTION(self) == 0x5A) {
@@ -81,7 +81,7 @@ void updateEnemyVelocityAndHeading(u8 *self) {
         zero = 0;
         *flagPtr = 1;
         ACTION(self) = zero;
-        stepCallback = (s32 *)0x08671BB0; /* gMainObjTimerCallbacks */
-        _call_via_r2(self + 0x18, self + 0x22, *stepCallback);
+        stepCallback = (s32 *)0x08671BB0; /* gScriptCmdCallbackTable */
+        startScriptStep(self + 0x18, self + 0x22, *stepCallback);
     }
 }

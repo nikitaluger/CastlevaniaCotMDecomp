@@ -7,7 +7,7 @@ s32 advanceAnimTrack(u16 *, void *);
 s32 moveEntityWithCollision(void *, s32);
 s32 spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
 s32 setEffectBehavior(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 extern s32 sub_080C0384;
 inline s8 *inline_fn(void *arg0) { return (s8 *) arg0; }
 
@@ -62,7 +62,7 @@ inline s8 *inline_fn(void *arg0) { return (s8 *) arg0; }
       callOnMatchingObjects(0, 0x186, 0x18, 0, &sub_080C0384);
       *inline_fn(inline_fn(((*((s16 *) (inline_fn(entity) + 0x22))) * 2) + entity) + 0x19) = 0;
       scriptHandlers = (s32 *)0x08671BB0;
-      sub_080C31E4(entity + 0x18, entity + 0x22, *scriptHandlers);
+      startScriptStep(entity + 0x18, entity + 0x22, *scriptHandlers);
       return;
     }
   }

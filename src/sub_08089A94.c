@@ -1,7 +1,7 @@
 extern void stepDelayTimer(void *timer, void *gfx);
 extern void sub_08005E80(s32 soundId);
 extern void sub_0806D588(void *gfx, void *state);
-extern void sub_080C31E4(void *scriptData, void *scriptIndex, s32 handler);
+extern void startScriptStep(void *scriptData, void *scriptIndex, s32 handler);
 
 struct S_02025FF0 { u8 _0[0x10]; u32 field10; u32 mode; u8 _1[0x1824]; };
 extern struct S_02025FF0 gMainWorkspace;
@@ -23,7 +23,7 @@ void sub_08089A94(void *arg0) {
         sub_08005E80(0x19A);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         handler = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *handler);
+        startScriptStep(self + 0x18, self + 0x22, *handler);
     }
     sub_0806D588(gfx, state);
 }

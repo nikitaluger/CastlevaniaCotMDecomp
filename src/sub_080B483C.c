@@ -1,7 +1,7 @@
 s32 setObjectAnimation(s32, s32, s32, s32);
 s32 advanceAnimTrack(s32, s32);
 s32 advanceMotion(void *, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Plays looping animation 0x65 on this effect and steps its 2D motion, then
  * subtracts 0x200/frame from its vertical velocity; once that velocity is no
@@ -26,6 +26,6 @@ void sub_080B483C(void *arg0)
   {
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
     scriptTable = 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *((s32 *) scriptTable));
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *((s32 *) scriptTable));
   }
 }

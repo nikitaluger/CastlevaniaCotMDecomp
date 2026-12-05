@@ -18,7 +18,7 @@ extern u8 D_06000304[];
 extern u8 D_06000344[];
 extern u8 D_06000384[];
 extern u8 D_060003C4[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void copyBytes(u16 *dst, u32 src, s32 size);
 void clearActorPool(void);
@@ -29,7 +29,7 @@ void setMapLayerParams(s32 a, s32 b, s32 c);
 void setScreenTransition(s32 a);
 void sub_0805FEC8(s32 a);
 void drawHudValue(u8 a, u8 b);
-void sub_080C31E4(u8 *a, u8 *b, u32 c);
+void startScriptStep(u8 *a, u8 *b, u32 c);
 void sub_080C31E0(void *a, u32 b);
 
 void initStatusHud(void *entity)
@@ -116,9 +116,9 @@ void initStatusHud(void *entity)
     stateIndex = *(s16 *)((u8 *)hudEntity + 0x22);
     *(u8 *)((u8 *)hudEntity + stateIndex * 2 + 0x19) = zero;
 
-    handlerTablePtr = &gMainObjTimerCallbacks;
+    handlerTablePtr = &gScriptCmdCallbackTable;
     scriptStatePtr = (u8 *)hudEntity + 0x18;
-    sub_080C31E4(scriptStatePtr, (u8 *)hudEntity + 0x22, *handlerTablePtr);
+    startScriptStep(scriptStatePtr, (u8 *)hudEntity + 0x22, *handlerTablePtr);
 
     stateIndex = *(s16 *)((u8 *)hudEntity + 0x22);
     *(u8 *)((u8 *)hudEntity + stateIndex * 2 + 0x19) += 1;

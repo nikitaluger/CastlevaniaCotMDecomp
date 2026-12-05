@@ -1,7 +1,7 @@
 extern void sub_08005E80(s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s16 D_080CF47C[];
 
 /* Starts a short-lived effect: plays sound 0x80, applies an animation to the
@@ -31,7 +31,7 @@ void sub_0803FF2C(void *self) {
     }
     cbTable = (s32 *)0x08671BB0;
     frameEntry = self + 0x18;
-    sub_080C31E4(frameEntry, self + 0x22, *cbTable);
+    startScriptStep(frameEntry, self + 0x22, *cbTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     frameEntry = frameEntry + *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)((u32)*frameEntry * 4 + *(u32 *)(self + 0x14)));

@@ -16,7 +16,7 @@ extern struct S02025FF0 gMainWorkspace;
 extern u8 gGameStatus[];
 extern u8 gCameraState[];
 extern u8 D_080E4E54[];
-extern u8 D_080E47E8[];
+extern u8 gRoomCounterAdjustTable[];
 extern u8 D_084E25C0[];
 extern u8 D_084E25D4[];
 s32 stepDelayTimer(void *, void *);
@@ -62,9 +62,9 @@ void sub_0807BD78(void *arg0)
   void *other_gc;
   s32 *temp;
   s = (u8 *) arg0;
-  other = *((u8 **) (s + 0x6C)); p4=(u8 *)other;
-  p8 = inline_fn2(p4);
-  do { v38 = *((u8 **) (s + 0x38)); } while (0);
+  other = *((u8 **) (s + 0x6C)); do { do { { p4=(u8 *)other; } } while (0); } while (0);
+  do { do { { p8 = inline_fn2(p4); } } while (0); } while (0);
+  { v38 = *((u8 **) (s + 0x38)); }
   p5 = p8;
   g = gGameStatus;
   if (applyAreaEffectBehavior(s, v38, p5) != 0)
@@ -80,7 +80,7 @@ void sub_0807BD78(void *arg0)
   {
     delta = -delta;
   }
-  __repair_timer_1 = ((*((s32 *) (&gMainWorkspace.f1728))) + delta) - (*((s32 *) inline_fn2(p4)));
+  { __repair_timer_1 = ((*((s32 *) (&gMainWorkspace.f1728))) + delta) - (*((s32 *) inline_fn2(p4))); }
   if (__repair_timer_1 < 0)
   {
     __repair_timer_1 += 31;
@@ -103,7 +103,7 @@ void sub_0807BD78(void *arg0)
       {
         timer = (*((u32 *) (p8 + 0x54))) - 1; goto dec;
       }
-      do { startEffectTimer(r6, 0, (u32) D_084E25D4); } while (0);
+      { startEffectTimer(r6, 0, (u32) D_084E25D4); }
       *((u32 *) (p8 + 0x54)) = 0x20;
     }
     else
@@ -150,7 +150,7 @@ dec:
       *((u32 *) (((u8 *) other_gc) + 0x7C)) = *new_var6;
       *((u32 *) inline_fn(((u8 *) other_gc) + 0x8C)) = *((u32 *) (p5 + 4));
       timer_a1 = (((*((u8 *) (g + 0x304))) - 1) * 12) + ((idx = (*((u8 *) (g + 0x305))) - 1) * 120);
-      *((u32 *) (gGameStatus + 0x2CC)) -= *((u32 *) (inline_fn2(D_080E47E8) + timer_a1));
+      *((u32 *) (gGameStatus + 0x2CC)) -= *((u32 *) (inline_fn2(gRoomCounterAdjustTable) + timer_a1));
     }
   }
   skip:

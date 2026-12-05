@@ -1,6 +1,6 @@
 extern s32 setObjectAnimationFrame(s32, s32, s32, s32); /* force animation frame */
 extern s32 setAnimationFrame(s32, s32, s32, s32); /* set animation frame if changed */
-extern s32 sub_080C31E4(void *, void *, s32); /* _call_via_r2 */
+extern s32 startScriptStep(void *, void *, s32); /* startScriptStep */
 
 /* Animation command: request frame 2; when the animation reports its finish
  * flag (bit 1), restart that frame, clear the current step's counter byte and
@@ -22,6 +22,6 @@ void sub_0804D5C4(void *arg0)
     setObjectAnimationFrame(sprite, anim, 2, 0);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + stepOff)) = 0;
     stream = (s32 *) 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *stream);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *stream);
   }
 }

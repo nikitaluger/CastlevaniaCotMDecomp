@@ -1,10 +1,10 @@
 s32 getAngleFromDelta(s32 dy, s32 dx);
 void setAnimationFrame(void *sprite, void *animTrack, s32 frame, s32 mode);
 void stepAnimationTrack(void *sprite, void *animTrack);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 
 extern u8 gMainWorkspace[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 
 /* Step a scripted object's animation; on the keyframe flag, switch to the
  * steering frame and aim its heading at the player, offset by a per-state
@@ -55,7 +55,7 @@ void updateSteerTowardPlayerStep(void *entity)
         layerB = *(u8 **)(work + 0x28);
         *(u8 *)(layerB + 3) = STEER_PRIORITY_VALUE;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
-        handlerSlot = &gMainObjTimerCallbacks;
-        sub_080C31E4(self + 0x18, self + 0x22, *handlerSlot);
+        handlerSlot = &gScriptCmdCallbackTable;
+        startScriptStep(self + 0x18, self + 0x22, *handlerSlot);
     }
 }

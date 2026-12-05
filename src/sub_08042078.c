@@ -3,7 +3,7 @@ extern void unlinkAndFreeObject(void);
 extern void sub_08016678(void *);
 extern void sub_080C31E0(void *, s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_08042130(void *, void *);
+extern void selectPoseParams(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Per-frame actor update: refresh the sprite animation from the work state and
@@ -16,7 +16,7 @@ void sub_08042078(void *actor) {
     void *state = (u8 *)work + 0x34;
     void *anim = (u8 *)work + 0x48;
     stepAnimationTrack(sprite, state);
-    sub_08042130(anim, sprite);
+    selectPoseParams(anim, sprite);
     if (2 & *(u8 *)state) {
         *(u8 *)((u8 *)*(void **)((u8 *)anim + 4) + 1) = 0;
         *(u8 *)((u8 *)actor + (*(s16 *)((u8 *)actor + 0x22)) * 2 + 0x19) = 0;

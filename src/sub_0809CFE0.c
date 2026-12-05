@@ -7,7 +7,7 @@ extern void setPolarOffset(void *, u16, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void sub_0809856C(s32, void *, s32);
 extern void sub_0809E278(s32, void *, void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_0809CFE0(u8 *entity) {
     s32 view;
@@ -31,7 +31,7 @@ void sub_0809CFE0(u8 *entity) {
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
         animScript = (s32 *)0x08671BB0;
         animState = entity + 0x18;
-        sub_080C31E4(animState, entity + 0x22, *animScript);
+        startScriptStep(animState, entity + 0x22, *animScript);
     }
     setPolarOffset(body, motion->angle, motion->countdown);
     advanceMotion(body, 0);

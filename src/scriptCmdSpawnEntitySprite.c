@@ -4,7 +4,7 @@ extern void initSpriteGraphics(void *, void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 findKindIndex(void);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct MainWorkspace { u8 _0[0x18C2]; u16 gfxFlags; };
 extern struct MainWorkspace gMainWorkspace;
 extern u8 gSpriteAnimDataTable[];
@@ -64,7 +64,7 @@ void scriptCmdSpawnEntitySprite(void *entity)
   }
   callbackTable = (void**)MAIN_OBJ_TIMER_CALLBACK_TABLE;
   stepStream = ((char*)entity)+0x18;
-  sub_080C31E4(stepStream, ((char*)entity)+0x22, (s32)(*callbackTable));
+  startScriptStep(stepStream, ((char*)entity)+0x22, (s32)(*callbackTable));
   {
     u8 *stepEntry = (u8*)((((s16)(*((s16*)(((char*)entity)+0x22))))*2) + ((u32)entity));
     stepEntry[0x19] = stepEntry[0x19] + 1;

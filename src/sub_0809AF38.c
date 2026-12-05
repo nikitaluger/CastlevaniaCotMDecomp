@@ -1,6 +1,6 @@
 void advanceMotion(void *, s32);
 void sub_0809C840(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_0809BEB0(void);
 struct S_0807B12C
 {
@@ -59,7 +59,7 @@ void sub_0809AF38(struct S_0807B12C *obj)
     base = obj;
     *((u8 *) ((((u8 *) base) + (obj->field_0x22 * 2)) + 0x19)) = 0;
     pTable = (u32 *) 0x08671BB0;
-    sub_080C31E4(((u8 *) obj) + 0x18, ((u8 *) obj) + 0x22, *pTable);
+    startScriptStep(((u8 *) obj) + 0x18, ((u8 *) obj) + 0x22, *pTable);
   }
 }
 

@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct Z0801
 {
   u16 w;
@@ -29,7 +29,7 @@ void sub_08017330(void *arg0)
       *((s32 *) (obj + 0x10)) = zeroWord;
       *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = z.b;
       advanceFunc = (s32 *) 0x08671BB0;
-      sub_080C31E4(self + 0x18, self + 0x22, *advanceFunc);
+      startScriptStep(self + 0x18, self + 0x22, *advanceFunc);
     }
   }
 }

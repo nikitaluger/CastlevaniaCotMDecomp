@@ -10,7 +10,7 @@ extern void updateRefSprite(void *);
 extern void sub_080149A4(void *, void *, u16 *, u16, s32);
 extern s32 getSpriteFacingSign(u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
 
 /* Render layer allocated by allocEffectPart for the spawned sprite. */
@@ -149,7 +149,7 @@ void scriptCmdSpawnReferencedSprite(struct RefSpawnThread *thread)
     thread->flags |= 0x1000;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     callbackSlot = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
+    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
     {
         u32 timerAddr = 2 * (u32)thread->stateIndex;
         u8 *timerByte;

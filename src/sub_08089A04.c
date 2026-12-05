@@ -1,7 +1,7 @@
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_0806D588(void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Starts the effect: point the handle at its data, initialise the object's
  * sub-structure and fields, position the handle, then run the setup callback
@@ -21,7 +21,7 @@ void sub_08089A04(void *arg0) {
     {
         const u32 *cbTable = (const u32 *)0x08671BB0;
         u8 *frameEntry = self + 0x18;
-        sub_080C31E4(frameEntry, self + 0x22, *cbTable);
+        startScriptStep(frameEntry, self + 0x22, *cbTable);
         *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         frameEntry = frameEntry + (s32)*(s16 *)(self + 0x22) * 2;
         sub_080C31E0(arg0, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)frameEntry * 4));

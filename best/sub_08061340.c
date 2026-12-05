@@ -1,7 +1,7 @@
 extern void sub_08061ED0(s32, void *, s32);
 extern u8 sub_08061CE8(s32, s32);
 extern s32 sub_08061D9C(s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 D_080D9AA0[];
 extern u8 D_080D9AB0[];
 extern u8 D_080D9AC0[];
@@ -30,8 +30,20 @@ struct S61340
   u32 f4C;
   u32 f50;
 };
+static __inline__ void sub_08061340_clampStore(u32 *out, u8 t2) {
+    s32 chosen;
+
+    if (t2 != 2) {
+        chosen = (2);
+    } else {
+        chosen = (3);
+    }
+    *out = chosen;
+}
+
 void sub_08061340(void *arg0)
 {
+    u8 *__base_D_080D9B3C;
     u8 *__base_D_080D9AA0;
     u8 *__base_D_080D9AC0;
     
@@ -49,6 +61,7 @@ void sub_08061340(void *arg0)
   int new_var3;
   int new_var10;
   u8 t2;
+  u8 t2_b3;
   
   u32 new_var;
   u8 *new_var7;
@@ -114,7 +127,7 @@ void sub_08061340(void *arg0)
       do
       {
         a = ((1 & s.f20) + s.f30) * (new_var3 = 0x2B);
-        new_var4 = (s.f20 >> 1); b = s.f14 + new_var4;
+        new_var4 = (s.f20 >> 1); do { b = s.f14 + new_var4; } while (0);
         t = *((u8 *) ((s.f40 + b) + a));
         s.f20 = *((u8 *) (((s.f40 + b) + a) + new_var3));
         new_var9 = (u8)(D_080D9AC0[0]);
@@ -124,22 +137,20 @@ void sub_08061340(void *arg0)
         c = s.f34 + (*((u32 *) (__base_D_080D9AB0 + s.f24)));
         switch (t)
         {
+          default:
+            t2 = new_var9;
+            break;
+          case 2:
+            __base_D_080D9B3C = D_080D9B3C;
+          t7_2 = (*((u8 *) (__base_D_080D9B3C + c))) >> 4;
+            t2 = *((u8 *) (D_080D9AC0 + (t7_2 * 4)));
+            break;
           case 1:
             t7_1 = (*((u8 *) (D_080DABDC + c))) >> 4;
             __index_D_080D9AC0 = t7_1 * 4;
             __base_D_080D9AA0 = D_080D9AC0;
             t2 = *((u8 *) (__base_D_080D9AA0 + __index_D_080D9AC0));
             break;
-
-          case 2:
-            t7_2 = (*((u8 *) (D_080D9B3C + c))) >> 4;
-            t2 = *((u8 *) (D_080D9AC0 + (t7_2 * 4)));
-            break;
-
-          default:
-            t2 = new_var9;
-            break;
-
         }
 
         t2 = (t2 | (t2 << 4)) & 0xFF;
@@ -154,26 +165,19 @@ void sub_08061340(void *arg0)
         *((u8 *) (&s.buf[d + 8])) = t2;
         *((u8 *) (&s.buf[d + 9])) = t2;
         *((u8 *) (&s.buf[d + 0xC])) = t2;
-        *((u8 *) (&s.buf[d + 0xD])) = t2;
         new_var2 = &s;
-        t7_3 = ((*((u8 *) (D_080D9B3C - (-c)))) >> 2) & 3;
+        *((u8 *) (&s.buf[d + 0xD])) = t2;
+        t7_3 = ((*((u8 *) (__base_D_080D9B3C - (-c)))) >> 2) & 3;
         if (t7_3 != 0)
         {
-          do { { if ((s.f20 == 2) || (t == 2))
-          {
-            v = 0x10;
-          }
-          else
-          {
-            v = 0x60;
-          }
+          do { { v = ((s.f20 == 2) || (t == 2)) ? 0x10 : 0x60;
           *((u8 *) (&s.buf[d + 1])) = ((*((u8 *) (&s.buf[d + 1]))) & new_var10) | v;
           *((u8 *) (&s.buf[d + 9])) = ((*((u8 *) (&s.buf[d + 9]))) & new_var10) | v;
           *((u8 *) (&s.buf[d + 0xD])) = ((*((u8 *) (&s.buf[d + 0xD]))) & new_var10) | v;
-          t2 = ((t + 1) < ((*new_var2).f20 + 1)) ? ((u8) s.f20) : (t);
-          if (t2 != 1)
+          t2_b3 = ((t + 1) < ((*new_var2).f20 + 1)) ? ((u8) s.f20) : (t);
+          if (t2_b3 != 1)
           {
-            s.f1C = (t2 == 2) ? (3) : (2);
+            s.f1C = (t2_b3 == 2) ? (3) : (2);
           }
           else
           {
@@ -187,7 +191,7 @@ void sub_08061340(void *arg0)
             }
             else
             {
-              *((u8 *) (&s.buf[d + 5])) = ((*((u8 *) (&s.buf[d + 5]))) & new_var10) | (s.f1C * 0x10);
+              *((u8 *) (&s.buf[d + 5])) = (s.f1C * 0x10) | ((*((u8 *) (&s.buf[d + 5]))) & new_var10);
             }
           }
           else
@@ -195,17 +199,10 @@ void sub_08061340(void *arg0)
             *((u8 *) (&s.buf[d + 5])) = ((*((u8 *) (&s.buf[d + 5]))) & new_var10) | ((*new_var2).f1C * 0x10);
           }
         }
-        t7_4 = (*((u8 *) (D_080D9B3C + c))) & 3;
+        t7_4 = (*((u8 *) (__base_D_080D9B3C + c))) & 3;
         if (t7_4 != 0)
         {
-          if (((*new_var2).f20 == 2) || (v == 2))
-          {
-            v = 1;
-          }
-          else
-          {
-            v = 6;
-          }
+          v = (((*new_var2).f20 == 2) || (v == 2)) ? 1 : 6;
           t2 = (t < s.f28) ? ((u8) (*new_var2).f28) : (t);
           { if (t2 == 1)
           {
@@ -213,25 +210,29 @@ void sub_08061340(void *arg0)
           }
           else
           {
-            s.f1C = (t2 == 2) ? (3) : (2);
+            {
+                sub_08061340_clampStore(&s.f1C, t2);
+            }
           } }
           {
-            u32 w = (v * 0x10) | v;
-            if (t7_4 != 2)
+            u32 w;
+            w = (v * 0x10) | v;
+            if (((*((u8 *) (__base_D_080D9B3C + c))) & 3) != 2)
             {
-              new_var4 = b;
+              do { do { do { new_var4 = b; } while (0); } while (0); } while (0);
               if (t7_4 == 3)
               {
                 if ((sub_08061D9C(a, new_var4, 1) != 0) || (t7_4 == 1))
                 {
                   w = ((*new_var2).f1C * 0x10) | v;
                 }
+                  do { *((u8 *) (&s.buf[d + 0xC])) = w; } while (0);
               }
               else
               {
-                w = (s.f1C * 0x10) | v;
+                do { w = (s.f1C * 0x10) | v; } while (0);
+                  { *((u8 *) (&s.buf[d + 0xC])) = w; }
               }
-              *((u8 *) (&s.buf[d + 0xC])) = w;
             }
             else
             {
@@ -253,6 +254,6 @@ void sub_08061340(void *arg0)
     *((u8 *) ((s.f0C + ((*((s16 *) (s.f0C + 0x22))) * 2)) + 0x19)) = 0;
   }
   while (new_var);
-  sub_080C31E4((void *) s.f48, (void *) (*new_var2).f4C, *((s32 *) 0x08671BB0));
+  startScriptStep((void *) s.f48, (void *) (*new_var2).f4C, *((s32 *) 0x08671BB0));
 }
 

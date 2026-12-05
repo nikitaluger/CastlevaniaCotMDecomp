@@ -1,7 +1,7 @@
 extern s32 isOutsideCameraBounds(s32, s32);
 extern void sub_08056DB0(void *, void *, void *, s32);
 extern void stepAnimationTimer(void *, void *, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 struct Entry_080CFBF8 { s32 value; u8 _rest[0x20]; };
 struct S_080CFBF8 { u8 _pad[0x18]; struct Entry_080CFBF8 entries[1]; };
@@ -27,7 +27,7 @@ void sub_08056930(void *entity) {
             *(u32 *)((u8 *)state + 0x10) = *(u32 *)((u8 *)work + 0xC);
             *(u8 *)((u8 *)entity + ((s32)*(s16 *)((u8 *)entity + 0x22) * 2) + 0x19) = 0;
             scriptTable = (u32 *)0x08671BB0;
-            sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptTable);
+            startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptTable);
         }
         stepAnimationTimer(sprite, anim, state, 0xC, 8);
     }

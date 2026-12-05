@@ -12,7 +12,7 @@ void setPolarOffset(void *, ...);
 s32 getAngleTurnDirection(s32, s32);
 void applyHomingContactRecoil(void *, void *, void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void sub_08048654(void *arg0)
 {
@@ -53,6 +53,6 @@ void sub_08048654(void *arg0)
         setPolarOffset(r6, *(s32 *)((u8 *)r7 + 0x08), 0);
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         pp = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *pp);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *pp);
     }
 }

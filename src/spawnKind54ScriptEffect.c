@@ -11,7 +11,7 @@ extern u8 gKind54VariantTable[];
 extern u32 gKind54SpawnPosTable[];
 extern s16 gKind54FrameTable[];
 extern u8 D_08101A84[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -19,7 +19,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 void spawnKind54ScriptEffect(u8 *actor) {
@@ -74,9 +74,9 @@ ok:
     work->f28->f10 = sprite;
     *(u16 *)(actor + 2) |= 0x1000;
     *(u8 *)(actor + (u32)*(s16 *)(actor + 0x22) * 2 + 0x19) = zero;
-    timerCallbacks = &gMainObjTimerCallbacks;
+    timerCallbacks = &gScriptCmdCallbackTable;
     scriptStream = actor + 0x18;
-    sub_080C31E4(scriptStream, actor + 0x22, (s32)*timerCallbacks);
+    startScriptStep(scriptStream, actor + 0x22, (s32)*timerCallbacks);
     *(u8 *)(actor + (u32)*(s16 *)(actor + 0x22) * 2 + 0x19) += 1;
     scriptStep = scriptStream + (u32)*(s16 *)(actor + 0x22) * 2;
     sub_080C31E0(actor, *(void **)(*(u8 **)(actor + 0x14) + *(u8 *)scriptStep * 4));

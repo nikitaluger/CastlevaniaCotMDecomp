@@ -1,5 +1,5 @@
-extern void sub_080C31E4(void *a, void *b, s32 c);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *a, void *b, s32 c);
+extern s32 gScriptCmdCallbackTable[];
 
 /*
  * Lowers the sprite's +4 halfword attribute by 0x80; once it reaches 0x80,
@@ -13,8 +13,8 @@ void sub_080721A0(void *entity) {
     if ((s16)sprite[2] == 0x80) {
         *(u8 *)(obj + (*(s16 *)(obj + 0x22)) * 2 + 0x19) = 0;
         {
-            s32 *scriptTable = gMainObjTimerCallbacks;
-            sub_080C31E4(obj + 0x18, obj + 0x22, *scriptTable);
+            s32 *scriptTable = gScriptCmdCallbackTable;
+            startScriptStep(obj + 0x18, obj + 0x22, *scriptTable);
         }
     }
 }

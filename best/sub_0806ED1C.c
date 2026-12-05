@@ -4,7 +4,7 @@ extern void setSpriteScreenPosition(void *, void *);
 extern void setDirectionVector(void *, u32);
 extern void *sub_08016A2C(s32, void *, void *);
 extern void playSound(s32);
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 extern void *gScriptStepCallbacks;
 struct GameWorkspace
 {
@@ -55,7 +55,7 @@ void sub_0806ED1C(void *arg0)
     ((void (*)(void *)) (*((void **) (a + 0x24))))(a);
     return;
   }
-  do { advanceRoomScroll(a, 0); } while (0);
+  { advanceRoomScroll(a, 0); }
   if ((*((u16 *) (a + 0x84))) == 2)
   {
  do { *((s32 *) work) = gMainWorkspace.f1744; } while (0);
@@ -85,10 +85,10 @@ void sub_0806ED1C(void *arg0)
   }
   *((u8 *) (work + 0x21)) = 0;
   *((s32 *) (work + 0x10)) = 0;
-  idx = *((u8 *) (work + 0x20));
+  do { do { idx = *((u8 *) (work + 0x20));
   setDirectionVector(work, idx);
   zero = 0;
-  extra = *((u8 **) (work + 0x3C));
+  extra = *((u8 **) (work + 0x3C)); } while (0); } while (0);
   *((u16 *) (sprite + 4)) = 0x100;
   *((u16 *) (sprite + 6)) = 0x100;
   status_web = 0x100 - inline_fn(work + 0x20);
@@ -109,7 +109,7 @@ void sub_0806ED1C(void *arg0)
     *((u8 *) (work + 0x44)) = inline_fn(result + 1);
     idx_b = *((s16 *) (work + 0x22));
     *((u8 *) ((a + (idx_b * 2)) + 0x19)) = zero;
-    ((void (*)(void *, void *)) (*((void **) gMainObjTimerCallbacks)))(a + 0x18, a + 0x22);
+    ((void (*)(void *, void *)) (*((void **) gScriptCmdCallbackTable)))(a + 0x18, a + 0x22);
   }
   playSound(0x8F);
 }

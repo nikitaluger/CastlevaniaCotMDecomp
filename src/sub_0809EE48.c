@@ -1,5 +1,5 @@
 void setAnimationFrame(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Shrinks the sprite's X/Y scale by 8 per frame; once this step's progress
  * counter passes 15 it restores the scale to 1.0, plays animation 9, flags the
@@ -28,6 +28,6 @@ void sub_0809EE48(void *arg0) {
         *(u8 *)(*(u32 *)((u8 *)work + 0x28) + 1) = 1;
         *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         stepTable = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stepTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stepTable);
     }
 }

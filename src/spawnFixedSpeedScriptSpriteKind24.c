@@ -13,9 +13,9 @@ extern void setAnimationFrame(struct SpawnSprite *a, u8 *b, int c, int d);
 extern void allocSpriteConfigPart(void *a, struct SpawnLogic *b, struct SpawnSprite *c);
 extern void initThreeSubObjects(void *a, struct SpawnLogic *b, struct SpawnSprite *c, void *d);
 extern void sub_080C31E0(void *a, u32 b);
-extern void sub_080C31E4(u8 *a, s16 *b, u32 c);
+extern void startScriptStep(u8 *a, s16 *b, u32 c);
 extern void registerScriptObject(void *a, u32 b);
-extern u8 gCameraState[]; extern u8 gMainWorkspace[]; extern u8 gSpriteAnimDataTable[]; extern u32 gMainObjTimerCallbacks;
+extern u8 gCameraState[]; extern u8 gMainWorkspace[]; extern u8 gSpriteAnimDataTable[]; extern u32 gScriptCmdCallbackTable;
 
 /* Spawn and initialise a scripted projectile/sprite with a fixed launch speed:
  * allocate the sprite, set up movement logic and animation, align its world
@@ -66,9 +66,9 @@ body:
     registerScriptObject(arg0, 0);
     U16(arg0, 0x02) = 0x1000 | U16(arg0, 0x02);
     U8(arg0, 0x19 + (s16)U16(arg0, 0x22) * 2) = zero;
-    audioCmd = &gMainObjTimerCallbacks;
+    audioCmd = &gScriptCmdCallbackTable;
     scriptData = (u8 *)arg0 + 0x18;
-    sub_080C31E4(scriptData, (s16 *)((u8 *)arg0 + 0x22), *audioCmd);
+    startScriptStep(scriptData, (s16 *)((u8 *)arg0 + 0x22), *audioCmd);
     stepSlot = (u8 *)((s16)U16(arg0, 0x22) * 2 + (u32)arg0);
     stepSlot[0x19] = (u8)(stepSlot[0x19] + 1);
     scriptEntry = scriptData + (s16)U16(arg0, 0x22) * 2;

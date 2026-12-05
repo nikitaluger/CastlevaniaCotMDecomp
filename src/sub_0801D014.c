@@ -1,5 +1,5 @@
 void setAnimationFrame(s32, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Play sprite animation 0x1A on the entity (animation state at work+0x34); if
  * the animation's finished flag (bit 1 of its state byte) is set, clear the
@@ -12,6 +12,6 @@ void sub_0801D014(void *arg0) {
         void **scriptTable;
         ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = 0;
         scriptTable = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*scriptTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*scriptTable);
     }
 }

@@ -1,4 +1,4 @@
-extern s32 sub_08014090(s16);
+extern s32 effectGfxAvailable(s16);
 extern s32 sub_080145D8(s32, s32, s32, s32);
 extern s32 sub_080144A4(s32);
 extern u32 scaleByRandom(u32);
@@ -44,7 +44,7 @@ s32 __repair_phase_stored1;
     s16 t1;
 
     t1 = *(s16 *)(table1 + (*((u8 *)arg0 + 0x40)) * 4);
-    if (sub_08014090(t1) == 0) {
+    if (effectGfxAvailable(t1) == 0) {
         r1p = *(void **)((u8 *)r6 + 4);
         cx = *(s16 *)r1p;
         cx <<= 16;
@@ -78,7 +78,7 @@ s32 __repair_phase_stored1;
                         r0_1 = (s32)scaleByRandom(0x00C00000);
                         frame = *(gw + 0x18A8);
                         off = (frame + 1) << 6;
-                        add = *(s32 *)(d1 + off);
+                        add = *(s32 *)(off + (s32) d1);
                         r0 = r0_1 + add;
                         r1 = r0 + 0x00188000;
                         *(s32 *)(o + 0x4c) = r1;
@@ -102,7 +102,7 @@ s32 __repair_phase_stored1;
                         r0_2 = (s32)scaleByRandom(0x00800000);
                         frame = *(r5 + 0x18A8);
                         off = (frame + 1) << 6;
-                        add = *(s32 *)(r7 + off);
+                        add = *(s32 *)(off + (s32) r7);
                         r0 = r0_2 + add;
                         r1 = r0 + 0x00108000;
                         *(s32 *)(o + 0x5c) = r1;

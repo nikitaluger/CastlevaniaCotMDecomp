@@ -1,6 +1,6 @@
 void setAnimationFrame(void *, void *, s32, s32);
 s32 divideInt(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Settle step: derive the sprite's countdown speed from the script step
  * (0xC00 / (step * 4)); once the speed drops to 0x20, clamp it, drop the actor
@@ -20,6 +20,6 @@ void sub_080A4A48(u8 *self) {
         setAnimationFrame(sprite, anim, 0x2A, 0);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptCb = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptCb);
+        startScriptStep(self + 0x18, self + 0x22, *scriptCb);
     }
 }

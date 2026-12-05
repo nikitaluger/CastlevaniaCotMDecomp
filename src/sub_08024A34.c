@@ -1,5 +1,5 @@
 s32 spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 u8 sub_080C389C(u8, s32);   /* unsigned remainder helper: value % divisor */
 
 /* Dust-trail variant that hangs in place: clear the effect body's velocity,
@@ -24,6 +24,6 @@ void sub_08024A34(void *entity)
   {
     *((u8 *) (((s8 *) (((*((s16 *) stepPtr)) * 2) + entity)) + 0x19)) = 0U;
     stepPtr = &(*((s32 *) 0x08671BB0));
-    sub_080C31E4(entity + 0x18, entity + 0x22, *stepPtr);
+    startScriptStep(entity + 0x18, entity + 0x22, *stepPtr);
   }
 }

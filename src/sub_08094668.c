@@ -1,5 +1,5 @@
 extern u8 D_08100860[];
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Animation-script step: set the sprite frame from the 10-byte-per-entry
  * table D_08100860 using the current frame index, reset the frame timer at
@@ -19,5 +19,5 @@ void sub_08094668(void *obj) {
     duration = *(u16 *)((u8 *)*(u32 *)(target + 4) + 6);
     *(u16 *)(frame + 0x0C) = (u16)(duration * 12 + 0x5A);
     *(u8 *)((u8 *)obj + (*(s16 *)((u8 *)obj + 0x22)) * 2 + 0x19) = zero;
-    { s32 *advanceFn = (s32 *)0x08671BB0; sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *advanceFn); }
+    { s32 *advanceFn = (s32 *)0x08671BB0; startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *advanceFn); }
 }

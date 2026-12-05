@@ -1,11 +1,11 @@
 extern void startEffectTimer(void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 extern u8 D_084FEB68[];
 extern u8 D_084FEBF8[];
-extern u8 gMainObjTimerCallbacks[];
+extern u8 gScriptCmdCallbackTable[];
 inline static s32 inline_fn(int arg0)
 {
   return (s32) arg0;
@@ -61,10 +61,10 @@ void sub_080883A0(void *arg0)
   *((s32 *) (childVec + 4)) = 0x800000;
   *((s32 *) (childVec + 0x14)) = 1;
   *((u8 *) inline_fn2(self + ((*((s16 *) (self + 0x22))) * 2), 0x19)) = 0;
-  msgPtr = (s32 *) gMainObjTimerCallbacks;
+  msgPtr = (s32 *) gScriptCmdCallbackTable;
   do
   {
-    sub_080C31E4(self + 0x18, self + 0x22, *msgPtr);
+    startScriptStep(self + 0x18, self + 0x22, *msgPtr);
   }
   while (0);
   *((u8 *) inline_fn2(self + ((*((s16 *) inline_fn2(self, 0x22))) * 2), 0x19)) = (*((u8 *) (inline_fn2(self, (*((s16 *) inline_fn2(self, 0x22))) * 2) + 0x19))) + 1;

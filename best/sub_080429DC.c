@@ -9,9 +9,9 @@ extern void registerScriptObject(u8 *, s32);
 extern void sub_08042FF8(void *);
 extern s32 signOf(s32);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 extern u16 gKindZeroLayerAttrs[];
 struct RefSpawnLayer
 {
@@ -171,8 +171,8 @@ void sub_080429DC(struct RefSpawnThread *thread)
   registerScriptObject((u8 *) thread, 0);
   thread->flags |= 0x1000;
   *((u8 *) ((((u8 *) thread) + (2 * thread->stateIndex)) + 0x19)) = 0;
-  callbackSlot = (s32 *) gMainObjTimerCallbacks;
-  _call_via_r2(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *callbackSlot);
+  callbackSlot = (s32 *) gScriptCmdCallbackTable;
+  startScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *callbackSlot);
   {
     u32 timerAddr = 2 * ((u32) thread->stateIndex);
     u8 *timerByte;

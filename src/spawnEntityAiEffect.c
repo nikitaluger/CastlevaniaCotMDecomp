@@ -6,12 +6,12 @@ extern void sub_0806D2D0(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void releaseEffectGroup(void);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u32 D_084737D4;
 extern u32 D_08473814;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 struct S_08070A5C { u8 _0[0x3C]; u8 * volatile work; };
 struct S_08070A5C_R7 { u16 f00; };
@@ -87,9 +87,9 @@ struct S_08070A5C_R7 { u16 f00; };
     }
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = zero;
     {
-        s32 *scriptTable = &gMainObjTimerCallbacks;
+        s32 *scriptTable = &gScriptCmdCallbackTable;
         u8 *scriptPtr = entity + 0x18;
-        sub_080C31E4(scriptPtr, entity + 0x22, *scriptTable);
+        startScriptStep(scriptPtr, entity + 0x22, *scriptTable);
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) + 1;
         scriptPtr += *(s16 *)(entity + 0x22) * 2;
         {

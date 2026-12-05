@@ -39,14 +39,14 @@ struct S_02021E90
 extern struct S_02025FF0 gMainWorkspace;
 extern struct S_02021E90 gCameraState;
 extern u8 gGameStatus[];
-extern u8 gCountdownAdjustmentTable[];
+extern u8 gEnemyParamTable[];
 extern void *gScriptStepCallbacks;
 extern void *D_084A67FC;
 extern void *D_084A6814;
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
 extern void sub_0806BA20(void *, void *, void *);
-extern void sub_08068704(void *, void *, void *);
+extern void computeFacingTableValue(void *, void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern void D_0806AB04(void *, void *, void *, void *);
 extern void sub_0806A884(void *, void *);
@@ -79,7 +79,7 @@ void sub_08067B10(struct Arg0 *arg0)
     u32 off;
     s32 cur;
     s32 lim;
-    tbl = gCountdownAdjustmentTable;
+    tbl = gEnemyParamTable;
     off = (*new_var2) * 0x58;
     do { do { g4->f0C = (cur = g4->f0C + (*((s32 *) (off + tbl)))); } while (0); } while (0);
     tbl += 4;
@@ -89,7 +89,7 @@ void sub_08067B10(struct Arg0 *arg0)
       g4->f0C = lim;
     }
   }
-  sub_08068704((void *) a, g4, g4);
+  computeFacingTableValue((void *) a, g4, g4);
   if (gMainWorkspace.f24 != 0)
   {
     if ((gMainWorkspace.f28 & (*((u16 *) (base + 0x3BC)))) != 0)

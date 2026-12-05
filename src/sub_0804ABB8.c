@@ -1,7 +1,7 @@
 extern void stepAnimationTrack(s32, void *);
 extern void advanceMotion(void *, s32);
 extern void sub_0804ACB0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Rise-and-fall object step: refresh the sprite animation and sound, integrate
  * the motion under gravity (-0xC00 per frame) plus the horizontal acceleration
@@ -28,6 +28,6 @@ void sub_0804ABB8(void *entity) {
         *(s32 *)(work + 0x14) = 0;
         ((u8 *)(self + (*(s16 *)(self + 0x22)) * 2))[0x19] = 0;
         callback = (void **)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, (s32)*callback);
+        startScriptStep(self + 0x18, self + 0x22, (s32)*callback);
     }
 }

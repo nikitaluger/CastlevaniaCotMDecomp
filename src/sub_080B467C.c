@@ -6,7 +6,7 @@
  */
 extern s32 setObjectAnimation(void *, void *, s32, s32);
 extern s32 advanceAnimTrack(void *, void *);
-extern s32 sub_080C31E4(void *, void *, s32);
+extern s32 startScriptStep(void *, void *, s32);
 
 #define ACTION_LOW_MAX  0x1D
 #define ACTION_HIGH_MIN 0x1E
@@ -35,6 +35,6 @@ void sub_080B467C(void *arg0)
     if ((*(u8 *)((s8 *)actionEntry + 0x19) > ACTION_HIGH_MIN) && (*(u8 *)(s8 *)animState & ANIM_FLAG_BUSY)) {
         *(u8 *)((s8 *)actionEntry + 0x19) = 0;
         stepCallback = &(*(s32 *)0x08671BB0);
-        sub_080C31E4((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *stepCallback);
+        startScriptStep((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *stepCallback);
     }
 }

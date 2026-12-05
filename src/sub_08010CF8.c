@@ -21,7 +21,7 @@ void sub_08010D50(void *arg0, void *arg1, void *arg2, u8 arg3) {
 
 extern void createChildObject(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script command: spawn a type-0x23 child actor attached to self, clear the
  * current step's progress byte (+0x19 + step*2), let the step runner advance the
@@ -35,7 +35,7 @@ void sub_08010CF8(void *arg0) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     stepFnTable = (s32 *)0x08671BB0;
     steps = self + 0x18;
-    sub_080C31E4(steps, self + 0x22, *stepFnTable);
+    startScriptStep(steps, self + 0x22, *stepFnTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     steps = steps + *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)steps * 4));
@@ -52,7 +52,7 @@ void sub_08010C58(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         stepFnTable = (s32 *)0x08671BB0;
         steps = self + 0x18;
-        sub_080C31E4(steps, self + 0x22, *stepFnTable);
+        startScriptStep(steps, self + 0x22, *stepFnTable);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         steps = steps + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(arg0, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)steps * 4));
@@ -69,6 +69,6 @@ void sub_08010C2C(void *arg0) {
         s32 *stepFnTable;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x17) = (u8)childCount;
         stepFnTable = (s32 *)0x08671BB4;
-        sub_080C31E4(self + 0x18, self + 0x22, *stepFnTable);
+        startScriptStep(self + 0x18, self + 0x22, *stepFnTable);
     }
 }

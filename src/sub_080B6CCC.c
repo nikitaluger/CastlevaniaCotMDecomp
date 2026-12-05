@@ -4,7 +4,7 @@ extern s32 moveEntityWithCollision(u8 *, s32);
 extern s32 copyPoseAttrs(s32, s32);
 extern s32 sub_0809856C(s32, u8 *, s32);
 extern s32 sub_080B72CC(u8 *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script-step callback: plays a periodic sound and updates companion/motion
  * state; when a control flag is set it copies a four-halfword data block onto a
@@ -31,6 +31,6 @@ void sub_080B6CCC(u8 *self) {
         *timerPtr = duration;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
         pHelperTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *pHelperTable);
+        startScriptStep(self + 0x18, self + 0x22, *pHelperTable);
     }
 }

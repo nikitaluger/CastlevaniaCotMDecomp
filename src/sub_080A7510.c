@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Typed views of status fields in the linked work object. */
 struct WorkFlags { u8 pad[0xEC]; u16 spriteFlags; };
@@ -35,7 +35,7 @@ void sub_080A7510(void *arg0) {
     lit = (s32 *)0x08671BB0;
     work = self;
     work += 0x18;
-    sub_080C31E4(work, self + 0x22, *lit);
+    startScriptStep(work, self + 0x22, *lit);
     *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     work += (s32)*(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)((u8 *)*(u32 *)(self + 0x14) + *(u8 *)work * 4));

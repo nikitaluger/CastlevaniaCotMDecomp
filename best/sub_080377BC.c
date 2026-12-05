@@ -9,14 +9,14 @@ extern void *allocSpriteConfigPart(void *, void *, void *);
 extern void sub_08037E34(void);
 extern void sub_08016664(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 D_080CEFF4[];
 extern u8 gEffectGfxTable[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 struct TwoLayerPart {
     u8 _0;
@@ -146,9 +146,9 @@ init_second:
     }
     *(u8 *)((u32)(*(s16 *)(obj + 0x22) * 2) + (u32)obj + 0x19) = (u8)zero;
     {
-        u32 *scriptCallback = gMainObjTimerCallbacks;
+        u32 *scriptCallback = gScriptCmdCallbackTable;
         u8 *scriptState = obj + 0x18;
-        sub_080C31E4(scriptState, obj + 0x22, *scriptCallback);
+        startScriptStep(scriptState, obj + 0x22, *scriptCallback);
         {
             u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(obj + 0x22) * 2) + (u32)obj + 0x19);
             *stepBytePtr = (u8)(*stepBytePtr + 1);

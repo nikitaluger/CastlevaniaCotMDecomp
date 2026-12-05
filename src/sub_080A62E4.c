@@ -1,5 +1,5 @@
 void sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 struct WorkState { u8 pad[0xEC]; u16 flipFlags; };
 
 /* Resets the work state's phase, flip flag and motion fields, then runs the
@@ -27,7 +27,7 @@ void sub_080A62E4(void *arg0) {
     {
         s32 *scriptTable = (s32 *)0x08671BB0;
         cursor = self + 0x18;
-        sub_080C31E4(cursor, self + 0x22, *scriptTable);
+        startScriptStep(cursor, self + 0x22, *scriptTable);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         cursor += *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(self, *(s32 *)(*(u32 *)(self + 0x14) + *(u8 *)cursor * 4));

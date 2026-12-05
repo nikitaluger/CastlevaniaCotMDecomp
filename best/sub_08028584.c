@@ -1,82 +1,121 @@
-extern void sub_08028918(void);
-extern void *sub_0800355C(void);
-extern s32 sub_0800168C(u8 *, s32, s32, s32);
-extern s32 sub_08013C2C(s32);
-extern void sub_0801131C(u8 *, u8 *, s32);
-extern void *sub_08016190(void);
-extern void sub_08011368(u8 *, u8 *, s32, s32);
-extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
-extern void sub_0801468C(u8 *);
-extern void sub_080146D0(u8 *, s32, s32);
-extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-struct E { u8 _0; u8 f1; u8 f2; u8 f3; u16 f4; u16 f6; u16 f8; u16 fA; u16 fC; u16 fE; u32 f10; u16 f14; };
-struct P { u8 _0[8]; s32 f8; s32 fC; u32 f10; u32 f14; u32 f18; s16 f1C; u8 _1E[4]; s16 f22; u32 f24; struct E *f28; u8 _2C[0x48-0x2C]; u32 f48; };
-struct Arg0 { u8 _0[2]; u16 f2; u8 _4[0x22-4]; s16 f22; u8 _24[0x38-0x24]; u8 *f38; struct P *f3C; u8 _40[0x4C-0x40]; s16 f4C; u8 _4E[6]; s16 f54; u8 _56[0x5C-0x56]; u32 f5C; u8 _60[0x6C-0x60]; u32 f6C; u8 _70[0x8C-0x70]; u16 f8C; };
-struct S_02025FF0 { u8 _0[0x18A8]; u8 f18A8; u8 _18A9[0x19]; u16 f18C2; };
-extern struct S_02025FF0 D_02025FF0;
-struct S_02021E90 { u8 _0[0x1278]; u32 f1278; u32 f127C; };
-extern struct S_02021E90 D_02021E90;
-struct TBL { u8 _0[4]; u16 f4; u16 f6; u8 _8[0x28-8]; };
-extern struct TBL D_080CBDD0[];
-extern u16 D_080CE948[];
-extern u8 D_080CD400[];
-extern u32 D_08671BB0[];
+M2C_UNK sub_0800168C(void *, s32, s32, s32);        /* extern */
+void *sub_0800355C();                               /* extern */
+M2C_UNK sub_0801131C(void *, s32, s32);             /* extern */
+M2C_UNK sub_08011368(void *, s32, s32, s32);        /* extern */
+s16 sub_08013C2C(s16);                              /* extern */
+M2C_UNK sub_0801468C(void *);                       /* extern */
+M2C_UNK sub_080146D0(void *, s32, s32);             /* extern */
+void *sub_08016190();                               /* extern */
+M2C_UNK sub_080C31E0(void *, M2C_UNK *);            /* extern */
+M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
+extern M2C_UNK sub_08028918;
 
-void sub_08028584(struct Arg0 *arg0) {
-    u8 *obj;
-    struct P *r5;
-    u8 *r8;
-    u8 *s;
-    s32 r0_3;
-    u32 tmp;
-    u32 zero;
-    u8 *base;
-    s32 *fp;
+typedef struct {
+    char pad0[0x2];
+    u16 m2;
+    char pad4[0x1E];
+    s16 m22;
+    void *m24;
+    char pad28[0x10];
+    void *m38;
+    void *m3C;
+    char pad40[0xC];
+    s16 m4C;
+    char pad4E[0x6];
+    s16 m54;
+    char pad56[0x6];
+    u16 m5C;
+    char pad5E[0xE];
+    s32 m6C;
+    char pad70[0x1C];
+    u16 m8C;
+} Rec_sub_08028584_arg0;
+typedef struct {
+    char pad0[0x8];
+    s32 m8;
+    s32 mC;
+    char pad10[0x8];
+    s32 m18;
+    u16 m1C;
+    char pad1E[0x4];
+    s16 m22;
+    void *m24;
+    void *m28;
+    char pad2C[0x1C];
+    s32 m48;
+} Rec_sub_08028584_temp_r5;
+typedef struct {
+    char pad0[0x1];
+    s8 m1;
+} Rec_sub_08028584_temp_r0_4;
+typedef struct {
+    char pad0[0x10];
+    void *m10;
+    s16 m14;
+} Rec_sub_08028584_temp_r1;
+typedef struct {
+    u16 m0;
+    char pad2[0x12];
+    s32 m14;
+    s32 m18;
+    s32 m1C;
+} Rec_sub_08028584_temp_r0;
 
-    obj = sub_0800355C();
-    r5 = NULL;
-    r8 = NULL;
-    r0_3 = 0;
-    if ((obj == NULL) ||
-        (arg0->f38 = obj, sub_0800168C((u8 *)arg0, 0, 0x4C, 0), r5 = arg0->f3C, r5 == NULL) ||
-        (r8 = (u8 *)r5 + 0x34, r5->f24 = *(u32 *)((u8 *)arg0 + 0x24), *(u32 *)((u8 *)arg0 + 0x24) = (u32)sub_08028918,
-         r5->f1C = arg0->f8C, r5->f18 = 1,
-         r5->f8 = arg0->f4C << 16, r5->fC = arg0->f54 << 16,
-         r0_3 = sub_08013C2C(r5->f1C), r5->f22 = r0_3, ((s32)(r0_3 << 16) < 0)) ||
-        (sub_0801131C(obj, r8, (s32)D_080CD400 + r5->f1C * 0xC), s = sub_08016190(), r5->f28 = (struct E *)s, s == NULL)) {
-        _call_via_r1((u8 *)arg0, *(s32 *)((u8 *)arg0 + 0x24));
+void sub_08028584(void *arg0) {
+    s16 temp_r0_3;
+    s32 temp_r0_2;
+    u16 temp_r2;
+    void *temp_r0;
+    void *temp_r0_4;
+    void *temp_r1;
+    void *temp_r5;
+
+    temp_r0 = sub_0800355C();
+    if ((temp_r0 == NULL) || ((((Rec_sub_08028584_arg0 *) arg0)->m38) = temp_r0, sub_0800168C(arg0, 0, 0x4C, 0), temp_r5 = (((Rec_sub_08028584_arg0 *) arg0)->m3C), (temp_r5 == NULL)) || (temp_r0_2 = temp_r5 + 0x34, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m24) = (M2C_UNK *) (((Rec_sub_08028584_arg0 *) arg0)->m24), (((Rec_sub_08028584_arg0 *) arg0)->m24) = &sub_08028918, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) = (u16) (((Rec_sub_08028584_arg0 *) arg0)->m8C), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m18) = 1, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m8) = (s32) ((((Rec_sub_08028584_arg0 *) arg0)->m4C) << 0x10), (((Rec_sub_08028584_temp_r5 *) temp_r5)->mC) = (s32) ((((Rec_sub_08028584_arg0 *) arg0)->m54) << 0x10), temp_r0_3 = sub_08013C2C((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C)), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) = temp_r0_3, ((s32) (temp_r0_3 << 0x10) < 0)) || (sub_0801131C(temp_r0, temp_r0_2, ((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0xC) + 0x080CD400), temp_r0_4 = sub_08016190(), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) = temp_r0_4, (temp_r0_4 == NULL))) {
+        sub_080C31E0(arg0, (((Rec_sub_08028584_arg0 *) arg0)->m24));
         return;
     }
-    zero = 0;
-    r5->f28->f1 = zero;
-    r5->f28->f2 = 8;
-    r5->f28->f3 = 1;
-    r5->f28->f4 = D_080CBDD0[r5->f1C].f4;
-    r5->f28->f6 = D_080CE948[0];
-    r5->f28->f8 = D_080CE948[1];
-    r5->f28->fA = D_080CE948[2];
-    r5->f28->fC = D_080CE948[3];
-    r5->f28->fE = D_080CBDD0[r5->f1C].f6;
-    r5->f28->f10 = (u32)obj;
-    r5->f28->f14 = zero;
-    tmp = (*(u16 *)obj & 0xC00) |
-          (((*(s16 *)((u8 *)r5 + 0x22) << 6) + 0x200) |
-           ((*(u16 *)((u8 *)r5 + 0x22) + 8) << 12));
-    *(u16 *)obj = tmp;
-    *(u16 *)obj = tmp | D_02025FF0.f18C2;
-    *(u32 *)(obj + 0x1C) = 0x8000000A;
-    base = (u8 *)&D_02021E90;
-    { u32 k = 0x1278; *(u32 *)(obj + 0x14) = r5->f8 - ((*(u32 *)(base + k + ((D_02025FF0.f18A8 + 1) << 6)) + 0x8000) & 0xFFFF0000); }
-    { u32 k = 0x127C; *(u32 *)(obj + 0x18) = r5->fC - ((*(u32 *)(base + k + ((D_02025FF0.f18A8 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
-    r5->f48 = *(u16 *)((u8 *)arg0 + 0x5C);
-    sub_0801468C(obj);
-    sub_08011368(obj, r8, 0x06, 0x01);
-    sub_080146D0((u8 *)r5, r5->f48, arg0->f6C);
-    *(u16 *)((u8 *)arg0 + 2) |= 0x1000;
-    *(u8 *)((u8 *)arg0 + 2 * arg0->f22 + 0x19) = zero;
-    fp = (s32 *)D_08671BB0;
-    _call_via_r2((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *fp);
+    (((Rec_sub_08028584_temp_r0_4 *) temp_r0_4)->m1) = 0;
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), s8 *, 2) = 8;
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), s8 *, 3) = 1;
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 4) = (u16) M2C_FIELD((((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0x28) + 0x080CBDD0), u16 *, 4);
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 6) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 0);
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 8) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 2);
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 0xA) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 4);
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 0xC) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 6);
+    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 0xE) = (u16) M2C_FIELD((((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0x28) + 0x080CBDD0), u16 *, 6);
+    temp_r1 = (((Rec_sub_08028584_temp_r5 *) temp_r5)->m28);
+    (((Rec_sub_08028584_temp_r1 *) temp_r1)->m10) = temp_r0;
+    (((Rec_sub_08028584_temp_r1 *) temp_r1)->m14) = 0;
+    temp_r2 = (0xC00 & (((Rec_sub_08028584_temp_r0 *) temp_r0)->m0)) | ((((((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) << 6) + 0x200) | (((u16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) + 8) << 0xC));
+    (((Rec_sub_08028584_temp_r0 *) temp_r0)->m0) = temp_r2;
+    (((Rec_sub_08028584_temp_r0 *) temp_r0)->m0) = (u16) (temp_r2 | *(u16 *)0x020278B2);
+    (((Rec_sub_08028584_temp_r0 *) temp_r0)->m1C) = 0x8000000A;
+    (((Rec_sub_08028584_temp_r0 *) temp_r0)->m14) = (s32) ((((Rec_sub_08028584_temp_r5 *) temp_r5)->m8) - ((*(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + 0x8000) & 0xFFFF0000));
+    (((Rec_sub_08028584_temp_r0 *) temp_r0)->m18) = (s32) ((((Rec_sub_08028584_temp_r5 *) temp_r5)->mC) - ((*(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000));
+    (((Rec_sub_08028584_temp_r5 *) temp_r5)->m48) = (s32) (((Rec_sub_08028584_arg0 *) arg0)->m5C);
+    sub_0801468C(temp_r0);
+    sub_08011368(temp_r0, temp_r0_2, 6, 1);
+    sub_080146D0(temp_r5, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m48), (((Rec_sub_08028584_arg0 *) arg0)->m6C));
+    (((Rec_sub_08028584_arg0 *) arg0)->m2) = (u16) ((((Rec_sub_08028584_arg0 *) arg0)->m2) | 0x1000);
+    M2C_FIELD((((((Rec_sub_08028584_arg0 *) arg0)->m22) * 2) + arg0), s8 *, 0x19) = 0;
+    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *(s32 *)0x08671BB0);
 }

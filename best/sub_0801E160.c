@@ -1,9 +1,9 @@
 extern void setAnimationFrame(s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void *spawnBudgetedEffect(s32, s32);
 extern s32 getSpriteFacingSign(s32);
 extern u8 D_02025FF0[];
-extern u32 *gMainObjTimerCallbacks;
+extern u32 *gScriptCmdCallbackTable;
 struct __rows_script_2
 {
   char pad[0x18];
@@ -36,30 +36,39 @@ typedef struct
 } __repair_record_obj;
 void sub_0801E160(void *arg0)
 {
+  int cmp;
   int flag;
   int __repair_phase_flag;
-  s16 __repair_narrow_0;
+  s32 __repair_narrow_0;
   u32 *pgMainObjTimerCallbacks;
   u32 *__repair_probe;
   s32 sum;
-  u8 *script = (u8 *) arg0;
-  s32 parent = *((s32 *) (script + 0x38));
-  u8 *motion = *((u8 **) (script + 0x3C));
-  u8 *anim = motion + 0x34;
-  u8 *state = motion + 0x48;
+  u8 *script;
+  s32 parent;
+  s32 parent_b1;
+  u8 *motion;
+  u8 *anim;
+  u8 *state;
+  script = (u8 *) arg0;
+  parent = *((s32 *) (script + 0x38));
+  motion = *((u8 **) (script + 0x3C));
+  anim = motion + 0x34;
+  state = motion + 0x48;
   setAnimationFrame(parent, anim);
   do
   {
     if (((*((s16 *) (state + 0x28))) <= 0) && ((*((s16 *) (state + 8))) <= 0))
     {
       u32 *__branch_pgMainObjTimerCallbacks;
-      void **slot = (void **) (motion + 0x58);
+      void **slot;
       s32 i;
+      slot = (void **) (motion + 0x58);
       for (i = 5; i >= 0; i--)
       {
         if ((*slot) != 0)
         {
-          u16 *p = (u16 *) (((u8 *) (*slot)) + 0x5C);
+          u16 *p;
+          p = (u16 *) (((u8 *) (*slot)) + 0x5C);
           *p |= 1;
           *slot = 0;
         }
@@ -68,20 +77,20 @@ void sub_0801E160(void *arg0)
 
       {
         __repair_narrow_0 = *((s16 *) (script + 0x22));
-        __branch_pgMainObjTimerCallbacks = gMainObjTimerCallbacks;
-        ((struct __rows_script_2 *) ((u8 *) arg0))->e[__repair_narrow_0].m1 = (__repair_probe = __branch_pgMainObjTimerCallbacks, 0);
+        __branch_pgMainObjTimerCallbacks = gScriptCmdCallbackTable;
+        ((struct __rows_script_2 *) ((u8 *) arg0))->e[((s16) __repair_narrow_0)].m1 = (__repair_probe = __branch_pgMainObjTimerCallbacks, 0);
       }
-      sub_080C31E4(script + 0x18, script + 0x22, (s32) (*__repair_probe));
+      startScriptStep(script + 0x18, script + 0x22, (s32) (*__repair_probe));
       return;
     }
   }
   while (0);
   {
-    s32 v;
+    
     void *obj;
     s32 r5;
-    v = *((s32 *) (D_02025FF0 + 0x189C));
-    if ((v / 2) & 1)
+    parent_b1 = *((s32 *) (D_02025FF0 + 0x189C));
+    if ((parent_b1 / 2) & 1)
     {
       *((s32 *) state) = 0x10000;
     }
@@ -108,32 +117,43 @@ void sub_0801E160(void *arg0)
     }
     if ((*((s16 *) (state + 0x2A))) == 0)
     {
-      s32 sign = getSpriteFacingSign((s32) script);
+      s32 sign;
+      sign = getSpriteFacingSign((s32) script);
       if (sign < 0)
       {
-        s32 x = *((s16 *) ((((u8 *) D_02025FF0) + 0x2C) + (r5 * 2)));
-        s32 y = (&((struct __rows_D_02025FF0_2 *) D_02025FF0)->e[r5])->m0;
-        s32 tmp = (x << 16) + 0x8000;
-        s32 tmp2 = ((0xF0 - y) << 16) + 0x8000;
+        s32 x;
+        s32 y;
+        s32 tmp;
+        s32 tmp2;
+        x = *((s16 *) ((((u8 *) D_02025FF0) + 0x2C) + (r5 * 2)));
+        y = (&((struct __rows_D_02025FF0_2 *) D_02025FF0)->e[r5])->m0;
+        do { do { do { do { do { flag = (x << 16); } while (0); } while (0); } while (0); } while (0); tmp = flag + 0x8000;
+        tmp2 = ((0xF0 - y) << 16) + 0x8000;
         flag = tmp < 0;
         if (flag)
         {
           tmp += 0xFFFF;
         }
         __repair_narrow_0 = (s16) (tmp >> 16);
-        ((__repair_record_obj *) obj)->field_4C = __repair_narrow_0;
-        if (tmp2 < 0)
+        ((__repair_record_obj *) obj)->field_4C = ((s16) __repair_narrow_0);
+        cmp = tmp2 < 0;
+        if (cmp)
         {
           tmp2 += 0xFFFF;
         }
-        ((__repair_record_obj *) obj)->field_54 = (s16) (tmp2 >> 16);
+        ((__repair_record_obj *) obj)->field_54 = (s16) (tmp2 >> 16); } while (0);
       }
       else
       {
-        s32 x = (*(&((struct __rows_D_02025FF0_2 *) D_02025FF0)->e[r5])).m0;
-        s32 y = *((s16 *) ((((u8 *) D_02025FF0) + 0x2C) + (r5 * 2)));
-        s32 tmp = (x << 16) + 0x8000;
-        s32 tmp2 = ((0xF0 - y) << 16) + 0x8000;
+        s32 x;
+        s32 y;
+        s32 tmp;
+        s32 tmp2;
+        x = (*(&((struct __rows_D_02025FF0_2 *) D_02025FF0)->e[r5])).m0;
+        cmp = *((s16 *) ((((u8 *) D_02025FF0) + 0x2C) + (r5 * 2)));
+        y = cmp;
+        do { do { do { tmp = (x << 16) + 0x8000; } while (0); } while (0); } while (0);
+        tmp2 = ((0xF0 - y) << 16) + 0x8000;
         if (tmp < 0)
         {
           tmp += 0xFFFF;
@@ -144,12 +164,13 @@ void sub_0801E160(void *arg0)
         {
           tmp2 += 0xFFFF;
         }
-        ((__repair_record_obj *) obj)->field_54 = (s16) (tmp2 >> 16);
+        ((__repair_record_obj *) obj)->field_54 = (s16) (tmp2 >>= 16);
       }
     }
     else
     {
-      s32 sign = getSpriteFacingSign((s32) script);
+      s32 sign;
+      sign = getSpriteFacingSign((s32) ((u8 *) arg0));
       (void) sign;
     }
     ((__repair_record_obj *) obj)->field_7C = (s16) r5;
@@ -159,14 +180,17 @@ void sub_0801E160(void *arg0)
     *((s16 *) (state + 0x28)) = (*((s16 *) (state + 0x28))) - 1;
     if ((*((s16 *) (state + 0x28))) == 0)
     {
+do {
       sum = state + 8;
       *((u16 *) sum) = 20;
-    }
+} while (0);
+}
     return;
     fail:
     {
-      void **slot = (void **) (motion + 0x58);
+      void **slot;
       s32 i;
+      slot = (void **) (motion + 0x58);
       for (i = 5; i >= 0; i--)
       {
         do
@@ -175,7 +199,8 @@ void sub_0801E160(void *arg0)
           {
             if ((*slot) != 0)
             {
-              u16 *p = (u16 *) (((u8 *) (*slot)) + 0x5C);
+              u16 *p;
+              p = (u16 *) (((u8 *) (*slot)) + 0x5C);
               *p |= 1;
               *slot = 0;
             }
@@ -187,11 +212,12 @@ void sub_0801E160(void *arg0)
       }
 
       {
-        s16 step = *((s16 *) (script + 0x22));
+        u16 step;
+        step = *((s16 *) (script + 0x22));
         ((struct __rows_script_2 *) script)->e[step].m1 = 0;
       }
-      pgMainObjTimerCallbacks = gMainObjTimerCallbacks;
-      sub_080C31E4(script + 0x18, script + 0x22, (s32) (*pgMainObjTimerCallbacks));
+      pgMainObjTimerCallbacks = gScriptCmdCallbackTable;
+      startScriptStep(script + 0x18, script + 0x22, (s32) (*pgMainObjTimerCallbacks));
     }
 
   }

@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 extern u16 gCrossfadeGfxState[4];
 struct S_D_18BC { u8 _0[0x18BC]; u16 v; };
 extern struct S_D_18BC gMainWorkspace;
@@ -20,6 +20,6 @@ void sub_080AEAF0(void *arg0) {
     if (*(u8 *)(step + 0x19) == 0xF0) {
         *(u8 *)(step + 0x19) = 0;
         eventPtr = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *eventPtr);
+        startScriptStep(self + 0x18, self + 0x22, *eventPtr);
     }
 }

@@ -10,7 +10,7 @@ extern struct S_02025FF0 gMainWorkspace;
 extern u8 gCameraState[];
 extern u8 D_081008BC[];
 extern s16 D_081008C8[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void*, s32, s32, s32);
 extern void initSpriteGraphics(void*, void*, void*);
@@ -21,7 +21,7 @@ extern struct S *getMotionData(void *);
 extern void releaseLinkedThenUpdate(void);
 extern void updateAimAtTrackedTarget(void);
 extern void sub_080C31E0(void*, s32);
-extern void sub_080C31E4(void*, void*, s32);
+extern void startScriptStep(void*, void*, s32);
 
 void sub_08094D20(struct A *arg0) {
     struct B8 *r8;
@@ -98,9 +98,9 @@ body:
     arg0->f2 = (u16)(arg0->f2 | 0x1000);
     *(u8 *)((u8 *)arg0 + 0x19 + 2 * arg0->f22) = 0;
     {
-        s32 *fp = gMainObjTimerCallbacks;
+        s32 *fp = gScriptCmdCallbackTable;
         u8 *q = (u8 *)arg0 + 0x18;
-        sub_080C31E4(q, &arg0->f22, fp[0]);
+        startScriptStep(q, &arg0->f22, fp[0]);
         *(u8 *)((u8 *)arg0 + 0x19 + 2 * arg0->f22) = (u8)(*(u8 *)((u8 *)arg0 + 0x19 + 2 * arg0->f22) + 1);
         q += arg0->f22 * 2;
         sub_080C31E0(arg0, *(u32 *)(arg0->f14 + 4 * (*q)));

@@ -3,7 +3,7 @@ struct Ws874 {
     s32 field;
 };
 extern struct Ws874 D_02025FF0;
-extern s32 sub_08014090(u16);
+extern s32 effectGfxAvailable(u16);
 extern void *spawnBudgetedEffect(s32, s32);
 extern u32 nextRandomWord(void);
 extern u32 scaleByRandom(u32);
@@ -39,7 +39,7 @@ s32 __repair_phase_y;
     i = 0;
     r3 = 0;
     do { ref = *(u8 **)(actor + 0xAC); } while (0);
-    if (sub_08014090(0x2D) != 0)
+    if (effectGfxAvailable(0x2D) != 0)
         return;
     p = *(u8 **)(ref + 4);
     a = (s32)*(s16 *)(p + 0);

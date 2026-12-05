@@ -14,7 +14,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 M2C_UNK spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
-M2C_UNK sub_080C31E4(void *, void *, s32);
+M2C_UNK startScriptStep(void *, void *, s32);
 u8 sub_080C389C(u8, s32); /* unsigned remainder */
 void sub_0804794C(void *arg0)
 {
@@ -34,6 +34,6 @@ void sub_0804794C(void *arg0)
   {
     *((u8 *) (((s8 *) (((*((s16 *) tmpPtr)) * 2) + arg0)) + 0x19)) = 0U;
     tmpPtr = &(*((s32 *) 0x08671BB0));
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *tmpPtr);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *tmpPtr);
   }
 }

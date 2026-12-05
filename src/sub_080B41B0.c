@@ -2,7 +2,7 @@ void sub_0809856C(s32, void *, s32);
 void advanceAnimTrack(void *, void *);
 void executeMoveCommand(void *, s32, s32);
 void sub_080B7288(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Object update: play its animation, apply gravity, then at frame 56 spawn a
  * projectile and at frame 60 reset the counter and run the next script
@@ -27,6 +27,6 @@ void sub_080B41B0(void *arg0)
         s32 *litp;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         litp = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *litp);
+        startScriptStep(self + 0x18, self + 0x22, *litp);
     }
 }

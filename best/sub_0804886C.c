@@ -6,7 +6,7 @@ extern s32 sub_08005910(s32, s32);
 extern void sub_08049180(void *, void *, void *, void *);
 extern void sub_08049160(void *, void *, void *, s32);
 extern void sub_080146D0(void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 struct HomingGamePos { u8 _0[0x174C]; s32 targetX; s32 targetY; };
@@ -65,13 +65,13 @@ void sub_0804886C(struct HomingEntity *entity)
         ((struct HomingState *)((u8 *)entity + entity->stateIndex * 2))->state = zero;
         {
           s32 *callback = &D_08671BB0;
-          sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+          startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
         }
       }
       else
       {
         t = sub_08005910(D_02025FF0.targetY - motion->y, D_02025FF0.targetX - motion->x);
-        steer->angle = (t + 0x8000) & 0xFFFF;
+        t = (t + 0x8000); steer->angle = t & 0xFFFF;
         steer->speed = 0x18000;
         sub_080146D0(motion);
         ((struct HomingState *)((u8 *)entity + entity->stateIndex * 2))->state = zero;

@@ -4,7 +4,7 @@ void stepAnimationTrack(s32, void *);
 void advanceMotion(void *, s32);
 void setPolarOffset(void *, s32, s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_B53B8 {
     u8 _00[0x14];
@@ -42,7 +42,7 @@ void sub_080B59C0(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x6C) == 0) {
         s32 idx = *(s16 *)((u8 *)arg0 + 0x22);
         *(u8 *)((u8 *)arg0 + idx * 2 + 0x19) = 0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *(s32 *)0x08671BB0);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *(s32 *)0x08671BB0);
     }
 }
 
@@ -55,7 +55,7 @@ void sub_080B5A20(void *arg0) {
     if (*(u8 *)(obj + (*(s16 *)(obj + 0x22) * 2) + 0x19) == 8) {
         *(u8 *)(obj + (*(s16 *)(obj + 0x22) * 2) + 0x19) = 0;
         lit = (s32 *)0x08671BB0;
-        sub_080C31E4(obj + 0x18, obj + 0x22, *lit);
+        startScriptStep(obj + 0x18, obj + 0x22, *lit);
     }
 }
 

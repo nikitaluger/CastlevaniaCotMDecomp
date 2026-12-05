@@ -11,7 +11,7 @@ extern void registerScriptObject(u8 *, s32);
 extern void updateAttackObject(void);
 extern void sub_08055990(u8 *, u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 struct SpriteDef {
   u8 _0;
@@ -152,7 +152,7 @@ void scriptCmdSpawnAttack(struct ScriptThread *thread)
     thread->flags |= THREAD_FLAG_WAIT_SPRITE;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     lit = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)thread + 0x18, (u8 *)thread + 0x22, *lit);
+    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *lit);
     {
         u32 idx2 = 2 * (u32)thread->stateIndex;
         u8 *stateBytePtr;

@@ -1,6 +1,6 @@
 void setAnimationFrame(s32, void *, s32, s32);
 void sub_080B9818(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
 
 void sub_080B80D4(void *arg0) {
@@ -34,7 +34,7 @@ void sub_080B7B28(void *entity) {
         *(u8 *)(self + (*(s16 *)(self + 0x22) * 2) + 0x19) = zero;
         {
             s32 *scriptCb = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *scriptCb);
+            startScriptStep(self + 0x18, self + 0x22, *scriptCb);
         }
     }
 }

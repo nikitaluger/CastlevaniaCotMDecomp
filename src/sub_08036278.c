@@ -4,7 +4,7 @@ s32 executeMoveCommand(void *, s32, s32);
 s32 setSpriteFlipForDirection(s32, s32);
 s32 sub_0803B0D8(void *, void *, s32);
 s32 sub_0803B0F8(void *, s32, void *, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Entity update: derive a facing-dependent displacement and pose (using the
  * table at 0x080CEF80), advance the physics step and apply the animation to
@@ -33,6 +33,6 @@ void sub_08036278(void *entity) {
         idx = *(s16 *)((u8 *)self + 0x22) * 2 + (s32)self;
         *(u8 *)(idx + 0x19) = 0;
         soundTable = (s32 *)0x08671BB0;
-        sub_080C31E4((void *)((u8 *)self + 0x18), (void *)((u8 *)self + 0x22), *soundTable);
+        startScriptStep((void *)((u8 *)self + 0x18), (void *)((u8 *)self + 0x22), *soundTable);
     }
 }

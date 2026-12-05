@@ -4,7 +4,7 @@ extern s32 sub_0808F040(s32);
 extern u8 *allocMotionTracker(void);
 extern u8 *allocEffectPart(void);
 extern s32 _call_via_r1(s32, s32);
-extern s32 _call_via_r2(s32, s32, s32);
+extern s32 startScriptStep(s32, s32, s32);
 extern void sub_0808EE90(void);
 extern void sub_0808EEC9(void);
 struct WS_FIELDS { u8 _0[0x18A8]; u8 roomIdx; u8 _pad[0x19]; u16 flags; };
@@ -14,7 +14,7 @@ struct CS_1278 { u8 _0[0x1278]; struct CamEntry cams[1]; };
 extern struct CS_1278 gCameraState;
 extern u32 D_0866F8E4[];
 extern u16 D_08100330[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 struct __rows_D_08100330_2 { struct { u16 m0; } e[1]; };
 void sub_0808EB08(u8 *entity)
 {
@@ -65,7 +65,7 @@ int __repair_constant = 8;
   flagPtr += 0x18C2;
   {
     u16 flags = *((u16 *) sprite);
-    flags |= *((u16 *) flagPtr);
+    slot_1 = *((u16 *) flagPtr); flags |= slot_1;
     zero = 0;
     *((u16 *) sprite) = flags;
   }
@@ -133,8 +133,8 @@ int __repair_constant = 8;
   *((u16 *) (entity + 2)) |= 0x1000;
   slot_1 = *((s16 *) (entity + 0x22));
   *((u8 *) ((entity + 0x19) + (slot_1 * 2))) = 0;
-  callbacks = &gMainObjTimerCallbacks;
-  _call_via_r2((s32) (entity + 0x18), (s32) (entity + 0x22), *callbacks);
+  callbacks = &gScriptCmdCallbackTable;
+  startScriptStep((s32) (entity + 0x18), (s32) (entity + 0x22), *callbacks);
   slot_2 = *((s16 *) (entity + 0x22));
   *((u8 *) ((entity + 0x19) + (slot_2 * 2))) += 1;
   slot_3 = *((s16 *) (entity + 0x22));

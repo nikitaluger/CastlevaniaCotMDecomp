@@ -18,12 +18,12 @@ extern struct RunState gGameStatus;
 extern void spawnEntity(s32, s32, s32, s32);
 extern s32 scalePercentSaturate16(s32, s32);
 extern void recordSpawnEvent(void);
-extern u8 D_080E47E8[];
+extern u8 gRoomCounterAdjustTable[];
 
 /* Configures an entity on entering a room. Room 0x58 spawns an extra object,
  * scales its stats, adjusts the run counter from the room table and marks the
  * room visited; all other rooms only scale one stat. */
-void setupEntityForRoomEntry(s32 spawnArg, u8 *entity) {
+/* Configures an entity on entering a room: room 0x58 spawns an extra object, scales stats, adjusts the run counter from the room table and marks the room visited; other rooms only scale one stat. */ void setupEntityForRoomEntry(s32 spawnArg, u8 *entity) {
     struct RunState *run = &gGameStatus;
 
     if (gMainWorkspace.sceneId == 0x58) {
@@ -32,7 +32,7 @@ void setupEntityForRoomEntry(s32 spawnArg, u8 *entity) {
         *(u16 *)(((u32 *)(entity + 0x130))[0] + 0x18) = 0x4F;
         {
             s32 *counterPtr = &run->counter;
-            u8 *roomTable = D_080E47E8;
+            u8 *roomTable = gRoomCounterAdjustTable;
             s32 col = run->cellX - 1;
             s32 colBytes = col * 12;
             s32 row = run->cellY - 1;

@@ -1,5 +1,5 @@
-extern void sub_0806D8E4(void *);
-extern void sub_0808B4C8(void);
+extern void recalcStats(void *);
+extern void applyStatEntry(void);
 
 inline u32 shl2(s32 x) { return (u32)x << 2; }
 
@@ -41,7 +41,7 @@ void sub_08007EF8(void) {
         off -= 1; base[off] = 1;
     }
     off -= 0x40;
-    sub_0806D8E4((z4 = 0, base + off));
+    recalcStats((z4 = 0, base + off));
 
     off = shl2(0xBA);
     base[off] = z4;
@@ -61,6 +61,6 @@ void sub_08007EF8(void) {
         }
     } } while (0);
     if (base[0x0C] != 0) {
-        sub_0808B4C8();
+        applyStatEntry();
     }
 }

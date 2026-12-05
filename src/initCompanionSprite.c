@@ -2,12 +2,12 @@ extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
 extern s16 findKindIndex(void);
-extern void sub_080B2FD4(void *, void *, s32, s32);
+extern void setupSpriteGraphics(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 struct S_02025FF0 {
     u8 _0x000[0x18C2];
@@ -50,7 +50,7 @@ fail:
 
 ready:
     *(u16 *)((u8 *)spriteObj + 0x00) |= gMainWorkspace.w;
-    sub_080B2FD4(spriteObj, stateData, 0x98, 2);
+    setupSpriteGraphics(spriteObj, stateData, 0x98, 2);
     setObjectAnimation(spriteObj, stateData, 0, 0);
 
     *(u16 *)((u8 *)spriteObj + 0x02) |= 0x0400;
@@ -63,11 +63,11 @@ ready:
     }
 
     {
-        s32 *handlerPtr = &gMainObjTimerCallbacks;
+        s32 *handlerPtr = &gScriptCmdCallbackTable;
         u8 *stepTable = (u8 *)actor + 0x18;
         s16 stepIndex;
 
-        sub_080C31E4(stepTable, (u8 *)actor + 0x22, *handlerPtr);
+        startScriptStep(stepTable, (u8 *)actor + 0x22, *handlerPtr);
 
         stepIndex = *(s16 *)((u8 *)actor + 0x22);
         *(u8 *)((u8 *)actor + stepIndex * 2 + 0x19) += 1;

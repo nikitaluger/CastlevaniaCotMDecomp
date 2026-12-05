@@ -8,9 +8,9 @@ void sub_0806A884(void *, void *);
 void stepDelayTimer(void *, void *);
 void sub_0806C6B0(void *, void *, void *, void *);
 void spawnRoom34Object(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 extern s32 gMenuScriptCallback;
 
 /* Advance a spawned effect's motion from its profile table at 0x080E03A0 and,
@@ -69,7 +69,7 @@ extern s32 gMenuScriptCallback;
             stepState = (u8 *)((u32)(*(s16 *)((u8 *)actor + 0x22)) * 2 + (u32)actor);
             stepState[0x19] = result;
             callbackTable = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)actor + 0x18, (u8 *)actor + 0x22, *callbackTable);
+            startScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *callbackTable);
             break;
         }
     }

@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void sub_0801F02C(void *);
 extern void sub_0803F228(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 struct ChildSprite { u8 unused0, active, kind, variant; u16 param4, param6, param8, paramA, paramC, paramE; u32 owner; u16 param14; };
 struct EntityState { u8 _0[8]; s32 x; s32 y; u32 _10, _14; u32 enabled; s16 animKind; u8 _1E[4]; s16 seqResult; u32 prevUpdate; struct ChildSprite *child; u8 _2C[0x48-0x2C]; u16 unk48, unk4A; };
 struct SrcObj { u8 _0[4]; s16 *coords; };
@@ -21,7 +21,7 @@ struct SpriteKindEntry { u16 baseTile; u16 other; u16 extra; u8 _[0xE]; };
 extern struct SpriteKindEntry gSpriteKindTable[];
 extern u16 D_080CF434[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 void sub_0803EAB4(struct Entity *entity)
 {
     u8 *obj;
@@ -97,6 +97,6 @@ void sub_0803EAB4(struct Entity *entity)
     entity->flags |= 0x2000;
     *(u8 *)((u8 *)entity + 2 * entity->ctrlIndex + 0x19) = zero;
     *(u16 *)(obj + 0x28) = 0x0100;
-    callbackSlot = (s32 *)gMainObjTimerCallbacks;
-    sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackSlot);
+    callbackSlot = (s32 *)gScriptCmdCallbackTable;
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackSlot);
 }

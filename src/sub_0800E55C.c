@@ -1,6 +1,6 @@
 void *createChildObject(void *, s32);
 void sub_0800F4D4(u8, u8, s32);
-void sub_0800F6BC(void);
+void loadRoomTilesOrClearVram(void);
 extern u8 gMenuState[];
 extern u8 gCameraState[];
 extern volatile u32 D_040000D4[3];
@@ -21,7 +21,7 @@ void sub_0800E55C(void *parent) {
     zero = 0;
     *(u8 *)object = 6;
     sub_0800F4D4(gMenuState[0xF9], gMenuState[0xFA], 0x84 << 2);
-    sub_0800F6BC();
+    loadRoomTilesOrClearVram();
     dmaFillWord = zero;
     D_040000D4[0] = (u32)&dmaFillWord;
     {

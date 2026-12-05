@@ -3,7 +3,7 @@ extern void advanceAnimTrack(s32, void *);
 extern void setEffectBehavior(s32, s32);
 extern s32 nextRandomWord(void);
 extern void sub_0809C5FC(void *, u8);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct FrameState { u8 flags; u8 indexOffset; u8 _2[6]; void *ptrTable; u8 _C[2]; s16 frameIndex; };
 struct ChoiceState { u8 _0[8]; s32 entity; u8 _C[0x11]; u8 choiceFlags[3]; u8 choice; };
 struct CodeEntry { u8 _0[2]; u16 code; };
@@ -60,6 +60,6 @@ struct CodeEntry { u8 _0[2]; u16 code; };
             *(u8 *)(linked + 0x19) = 0;
         }
         callbackEntry = (s32 *)0x08671BB0;
-        sub_080C31E4(obj + 0x18, obj + 0x22, *callbackEntry);
+        startScriptStep(obj + 0x18, obj + 0x22, *callbackEntry);
     }
 }

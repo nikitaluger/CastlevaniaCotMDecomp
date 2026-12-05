@@ -7,7 +7,7 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void setSpriteFlipForDirection(u8 *);
 extern void sub_08047FF0(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 /* Graphics/animation descriptor hung off the spawned effect object. */
 struct EffectGfx {
@@ -125,5 +125,5 @@ void spawnOwnedEffect(struct MainObj *arg0) {
     arg0->flags |= 0x1000;
     *(u8 *)((u8 *)arg0 + 2 * arg0->index + 0x19) = zero;
     audioCmd = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *audioCmd);
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *audioCmd);
 }

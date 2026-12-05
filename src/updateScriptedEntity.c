@@ -5,7 +5,7 @@ extern s32 isOutsideCameraBounds(s32, s32);
 extern s32 updateObjectDisplayState(void *, void *);
 extern void stepAnimationTrack(void *, void *);
 extern void advanceMotion(void *, s32);
-extern void sub_0801EF8C(void *, void *);
+extern void applyHitboxParams(void *, void *);
 extern s32 hitTestEntities(void *);
 extern void _call_via_r1(void *, s32);
 extern void _call_via_r3(void *, void *, s32, s32);
@@ -91,7 +91,7 @@ void updateScriptedEntity(u8 *self)
   stepAnimationTrack(sprite, gfxInit);
   advanceMotion(state, 0);
   common:
-  sub_0801EF8C(sprite, state);
+  applyHitboxParams(sprite, state);
 
   target = *((u8 **) (state + 0x28));
   *((u16 *) (target + 0x14)) = 0;

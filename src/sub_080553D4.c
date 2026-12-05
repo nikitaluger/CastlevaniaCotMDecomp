@@ -1,5 +1,5 @@
 void setAnimationFrame(s32, void *, s32, s32); /* set animation frame */
-void sub_080C31E4(void *, void *, s32); /* _call_via_r2 */
+void startScriptStep(void *, void *, s32); /* startScriptStep */
 struct WorkFlags { u8 pad[4]; u16 flags; };
 
 /* Idle-animation command: request frame 2; when the animation reports that it
@@ -18,6 +18,6 @@ void sub_080553D4(void *arg0)
     ((struct WorkFlags *)work)->flags |= 0x200;
     *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = zero;
     stream = (void **)0x08671BB0;
-    sub_080C31E4(actor + 0x18, actor + 0x22, (s32)*stream);
+    startScriptStep(actor + 0x18, actor + 0x22, (s32)*stream);
   }
 }

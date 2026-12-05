@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Script-step handler: if the entity's hold flag at +0x7C is set, clear bit
  * 0x40 of the target sprite's +0x2A byte and leave the script where it is;
@@ -13,6 +13,6 @@ void sub_080338B4(void *entity) {
     self[*(s16*)(self+0x22)*2 + 0x19] = 0;
     {
         void **advanceCb = (void**)0x08671BC0;
-        sub_080C31E4(self + 0x18, self + 0x22, (s32)*advanceCb);
+        startScriptStep(self + 0x18, self + 0x22, (s32)*advanceCb);
     }
 }

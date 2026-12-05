@@ -1,7 +1,7 @@
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
-extern void *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, void *);
+extern void *gScriptCmdCallbackTable;
 
 void sub_0805B808(void *arg0)
 {
@@ -26,9 +26,9 @@ void sub_0805B808(void *arg0)
     ((u8 *)arg0)[idx * 2 + 0x19] = zero;
 
     {
-        void **lit = &gMainObjTimerCallbacks;
+        void **lit = &gScriptCmdCallbackTable;
         base = (u8 *)arg0 + 0x18;
-        sub_080C31E4(base, (u8 *)arg0 + 0x22, *lit);
+        startScriptStep(base, (u8 *)arg0 + 0x22, *lit);
     }
 
     idx = *(s16 *)((u8 *)arg0 + 0x22);

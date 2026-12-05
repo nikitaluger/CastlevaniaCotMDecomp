@@ -1,7 +1,7 @@
 extern void sub_080A038C(void *);
 extern void sub_08005E80(s32);
 extern void sub_0808D0A4(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 
 /* Task step handler: signal related objects and play a sound, optionally run
@@ -22,7 +22,7 @@ void sub_0809DCF4(void *arg0) {
     *(u8 *)(task + *(s16 *)(task + 0x22) * 2 + 0x19) = 0;
     scriptHandlers = (s32 *)0x08671BB0;
     stepBase = task + 0x18;
-    sub_080C31E4(stepBase, task + 0x22, *scriptHandlers);
+    startScriptStep(stepBase, task + 0x22, *scriptHandlers);
 
     *(u8 *)(task + *(s16 *)(task + 0x22) * 2 + 0x19) += 1;
     stepBase = stepBase + *(s16 *)(task + 0x22) * 2;

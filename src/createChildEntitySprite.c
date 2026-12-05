@@ -7,7 +7,7 @@ extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void registerScriptObject(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_08014290(void);
 
 extern u8 gCameraState[];
@@ -15,7 +15,7 @@ extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 gChildSpriteKindTable[];
 extern u8 gChildSpriteLayerAttrs[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /* Effect layer allocated for the child sprite. */
 struct Extra {
@@ -117,9 +117,9 @@ body:
     }
     *(u8 *)((u32)(*(s16 *)(self + 0x22) * 2) + (u32)self + 0x19) = (u8)zeroByte;
     {
-        u32 *scriptOps = (u32 *)gMainObjTimerCallbacks;
+        u32 *scriptOps = (u32 *)gScriptCmdCallbackTable;
         u8 *scriptSlots = self + 0x18;
-        sub_080C31E4(scriptSlots, self + 0x22, *scriptOps);
+        startScriptStep(scriptSlots, self + 0x22, *scriptOps);
         {
             u8 *stepTimePtr = (u8 *)((u32)(*(s16 *)(self + 0x22) * 2) + (u32)self + 0x19);
             *stepTimePtr = (u8)(*stepTimePtr + 1);

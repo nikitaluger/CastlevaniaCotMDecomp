@@ -5,7 +5,7 @@ extern void advanceMotion(void *, s32);
 extern void sub_080A042C(void *, void *);
 extern void sub_080A040C(s32);
 extern u32 sub_080133A4(s32, s32);
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 typedef void (*callback_t)(void *, void *);
 
@@ -53,9 +53,9 @@ void sub_0809DA88(void *arg0) {
     if (v == 0) {
         sub_080A040C(*((s32 *)(((u8 *)motion) + 0x28)));
         *((s32 *)(motion + 8)) = *((s32 *)(((u8 *)body) + 0xC));
-        *((u8 *)(((u8 *)arg0) + ((*(s16 *)(((u8 *)arg0) + 0x22)) * 2) + 0x19)) = (u8)v;
         *((s32 *)(motion + 0x44)) = v;
-        msgPtr = &gMainObjTimerCallbacks;
+        *((u8 *)(((u8 *)arg0) + ((*(s16 *)(((u8 *)arg0) + 0x22)) * 2) + 0x19)) = (u8)v;
+        msgPtr = gScriptCmdCallbackTable;
         ((callback_t)(*msgPtr))(((u8 *)arg0) + 0x18, ((u8 *)arg0) + 0x22);
     }
 tail:

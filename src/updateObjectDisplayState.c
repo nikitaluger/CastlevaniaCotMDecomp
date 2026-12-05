@@ -18,15 +18,15 @@ struct S_02025FF0_189C
   u32 field189C;
 };
 extern struct S_02025FF0_189C gMainWorkspace;
-s32 sub_08014090(s16);
-void sub_08013FAC(struct Sub08013B5C *);
-void sub_08014060(struct Sub08013B5C *);
+s32 effectGfxAvailable(s16);
+void expireMotionClearFlag4(struct Sub08013B5C *);
+void expireMotionClearFlag8(struct Sub08013B5C *);
 
 /* Apply an object's display state to its sprite attributes: set the priority
  * or hidden top bits for a timed state, clear the sprite flag, drive the
  * state's countdown, and report whether the frame was handled so the caller
  * can skip its normal script step. */
-s32 updateObjectDisplayState(u16 *spriteAttrs, struct Sub08013B5C *state)
+/* Apply an object's display state to its sprite attributes: set the priority or hidden top bits for a timed state, clear the sprite flag, drive the state's countdown, and report whether the frame was handled so the caller can skip its normal script step. */ s32 updateObjectDisplayState(u16 *spriteAttrs, struct Sub08013B5C *state)
 {
   u16 stateFlags;
   stateFlags = state->unk0;
@@ -56,7 +56,7 @@ s32 updateObjectDisplayState(u16 *spriteAttrs, struct Sub08013B5C *state)
         state->unk28->unk1 &= 0xFE;
       }
     }
-    if (sub_08014090(state->unk1C) == 1)
+    if (effectGfxAvailable(state->unk1C) == 1)
     {
       return 1;
     }
@@ -64,11 +64,11 @@ s32 updateObjectDisplayState(u16 *spriteAttrs, struct Sub08013B5C *state)
     {
       if (state->unk0 & 4)
       {
-        sub_08013FAC(state);
+        expireMotionClearFlag4(state);
       }
       else
       {
-        sub_08014060(state);
+        expireMotionClearFlag8(state);
       }
       return 1;
     }

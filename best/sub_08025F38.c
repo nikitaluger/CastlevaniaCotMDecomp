@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 void sub_08025F38(u8 *arg0)
 {
   u8 *base;
@@ -58,7 +58,7 @@ void sub_08025F38(u8 *arg0)
   *((u8 *) ((arg0 + ((*((s16 *) (0x22 + arg0))) * 2)) + 0x19)) = 0;
   lit = (s32 *) 0x08671BB0;
   p18 = arg0 + 0x18;
-  sub_080C31E4(p18, arg0 + 0x22, *lit);
+  startScriptStep(p18, arg0 + 0x22, *lit);
   *((u8 *) ((arg0 + ((*((s16 *) (arg0 + 0x22))) * 2)) + 0x19)) += 1;
   p18 = p18 + ((*((s16 *) (arg0 + 0x22))) * 2);
   sub_080C31E0(arg0, *((void **) ((((u32) (*p18)) * 4) + (*((u32 *) (arg0 + 0x14))))));

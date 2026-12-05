@@ -60,6 +60,7 @@ void sub_0806E380(void *arg0)
   s32 *new_var27;
   u16 new_var26;
   s32 v;
+  s32 v_1;
   u8 *new_var13;
   u8 *new_var9;
   s32 cur;
@@ -155,13 +156,13 @@ void sub_0806E380(void *arg0)
         delta = inline_fn2345(delta);
       }
     }
-    v = e->f10;
+    v_1 = e->f10;
     cur += divInt32(((*((s32 *) (arg0 + 0x1728))) + delta) - cur, (*e).f4);
     new_var27 = &cur;
     *(r10 + 4) = *new_var27;
     idx = new_var;
     cur = idx;
-    cur += divInt32((new_var2 - v) - cur, e->f4);
+    cur += divInt32((new_var2 - v_1) - cur, e->f4);
     *new_var23 = cur;
   }
   ;

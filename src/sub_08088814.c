@@ -7,7 +7,7 @@ extern struct S_02025FF0 gMainWorkspace;
 void stepDelayTimer(void *, void *);
 void sub_0806D588(void *, void *);
 void spawnKind2CEntity(void *, s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Motion step: accelerate the Y velocity, move the object by its X velocity,
  * and when it falls past 0x7FFFFF spawn a child effect, latch global state 2,
@@ -36,7 +36,7 @@ void sub_08088814(void *self)
     gMainWorkspace.field1C = 2;
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) self) + 0x22))) * 2) + self)) + 0x19)) = 0;
     handlerTable = (s32 *)0x08671BB0;
-    sub_080C31E4(((s8 *) self) + 0x18, ((s8 *) self) + 0x22, *handlerTable);
+    startScriptStep(((s8 *) self) + 0x18, ((s8 *) self) + 0x22, *handlerTable);
   }
   stepDelayTimer(((s8 *) motion) + 0x20, sprite);
   sub_0806D588(sprite, pos);

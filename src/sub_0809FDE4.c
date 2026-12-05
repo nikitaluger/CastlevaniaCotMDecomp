@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct SpriteFx {
     u16 a;
@@ -31,7 +31,7 @@ void sub_0809FDE4(void *arg0) {
         *(u8 *)(task + *(s16 *)(task + 0x22) * 2 + 0x19) = zero;
         scriptHandlers = (s32 *)0x08671BB0;
         stepBase = task + 0x18;
-        sub_080C31E4(stepBase, task + 0x22, *scriptHandlers);
+        startScriptStep(stepBase, task + 0x22, *scriptHandlers);
 
         *(u8 *)(task + *(s16 *)(task + 0x22) * 2 + 0x19) += 1;
         stepBase = stepBase + *(s16 *)(task + 0x22) * 2;

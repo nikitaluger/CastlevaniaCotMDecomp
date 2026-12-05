@@ -1,7 +1,7 @@
 #define POSX (((s16 *)*(u32 *)(ctx + 4))[0])
 #define POSY (((s16 *)*(u32 *)(ctx + 4))[1])
 extern s32 isOutsideCameraBounds(s32, s32);
-extern s32 sub_08014090(s32);
+extern s32 effectGfxAvailable(s32);
 extern u32 scaleByRandom(u32);
 extern s32 sub_08016830(s32);
 extern s32 absYFromFocus(s32);
@@ -52,7 +52,7 @@ void sub_0802918C(u8 *obj)
     ((void (*)(void *)) (*((u32 *) (obj + 0x24))))(obj);
     return;
   }
-  if (sub_08014090(*((s16 *) (work + 0))) == 1)
+  if (effectGfxAvailable(*((s16 *) (work + 0))) == 1)
   {
     return;
   }

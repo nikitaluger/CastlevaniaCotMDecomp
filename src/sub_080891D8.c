@@ -1,6 +1,6 @@
 void startEffectTimer(s32, s32, s32);
 void stepDelayTimer(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_0806D588(s32, s32);
 
 struct S_02025FF0_891D8 { u8 _0[0x14]; s32 state; u8 _1[0x20]; s32 spriteRef; };
@@ -22,7 +22,7 @@ void sub_080891D8(void *arg0) {
         stepDelayTimer((s32)mover, sprite);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         callback = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *callback);
+        startScriptStep(self + 0x18, self + 0x22, *callback);
     }
     sub_0806D588(sprite, (s32)pos);
 }

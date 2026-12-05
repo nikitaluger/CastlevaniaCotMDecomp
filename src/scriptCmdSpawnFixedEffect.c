@@ -10,7 +10,7 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void registerScriptObject(u8 *, s32);
 extern s32 signOf(s32);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 /* Effect descriptor (0x34 bytes) allocated by allocEffectPart. */
 struct SpriteDef {
@@ -164,7 +164,7 @@ void scriptCmdSpawnFixedEffect(struct ScriptThread *thread) {
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     callbackPtr = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
     effectData = (u8 *)thread + 0x18;
-    _call_via_r2(effectData, (u8 *)thread + 0x22, *callbackPtr);
+    startScriptStep(effectData, (u8 *)thread + 0x22, *callbackPtr);
     {
         u32 idx2 = 2 * (u32)thread->stateIndex;
         u8 *stateBytePtr;

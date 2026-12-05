@@ -9,7 +9,7 @@ extern void registerScriptObject(u8 *, s32);
 extern s32 signOf(s32);
 extern void sub_080256F8(void);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct SpriteDef {
   u8 _0;
   u8 kind;
@@ -181,7 +181,7 @@ void scriptCmdSpawnKindedSprite(struct ScriptThread *thread)
   thread->flags |= 0x1000;
   *((u8 *) ((((u8 *) thread) + (2 * thread->menuIndex)) + 0x19)) = 0;
   lit = (s32 *) 0x08671BB0;
-  sub_080C31E4(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *lit);
+  startScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *lit);
   {
     u32 idx2 = 2 * ((u32) thread->menuIndex);
     u8 *stateBytePtr;

@@ -12,7 +12,7 @@ void sub_08098428(s32 arg0, s32 arg1)
       do { pA = (u16 *) 0x020214E0; } while (0);
       pB = pA + 0x40;
     }
-    if (arg0 & bit)
+    do { do { if (arg0 & bit)
     {
       u32 i;
       u32 m;
@@ -29,23 +29,25 @@ void sub_08098428(s32 arg0, s32 arg1)
         u32 lo;
         u32 mid;
         u32 hi;
+        int temp;
         v = *b;
+        temp = v & 0x1F;
         c = v << 16;
-        lo = v & 0x1F;
+        lo = temp;
         mid = (c >> 21) & m;
         hi = (c >> 26) & m;
-        lo = (lo * arg1) >> 16;
-        mid = (mid * arg1) >> 16;
         hi = (hi * arg1) >> 16;
+        do { mid = (mid * arg1) >> 16; } while (0);
+        lo = (lo * arg1) >> 16;
         *a = (lo | (mid << 5)) | (hi << 10);
         a++;
         b++;
         i++;
       }
       while (i <= 0x0F);
-    }
+    } } while (0); } while (0);
     do { pA = (u16 *) (((u8 *) pA) + 0x20); } while (0);
-    do { do { do { pB = (u16 *) (((u8 *) pB) + 0x20); } while (0); } while (0); } while (0);
+    do { pB = (u16 *) (((u8 *) pB) + 0x20); } while (0);
     bit <<= 1;
   }
   while (bit <= 0xFF);

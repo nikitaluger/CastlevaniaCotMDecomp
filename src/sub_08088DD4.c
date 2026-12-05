@@ -1,6 +1,6 @@
 s32 stepDelayTimer(void *, s32);
 s32 sub_0806D588(s32, void *);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Moves the effect's 16.16 x position by its per-frame delta; while it is still
  * within 14.0 the current script step is cleared and restarted, then the
@@ -21,7 +21,7 @@ void sub_08088DD4(void *arg0)
     {
         *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
         frameTable = 0x08671BB0;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *((s32 *) frameTable));
+        startScriptStep(arg0 + 0x18, arg0 + 0x22, *((s32 *) frameTable));
     }
     stepDelayTimer(motion + 0x20, sprite);
     sub_0806D588(sprite, pos);

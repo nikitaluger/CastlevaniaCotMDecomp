@@ -4,8 +4,8 @@
  * dispatch a step callback; success continues with the facing-dependent update. */
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
-extern s32 sub_0806865C(void *, void *, void *, void *);
-extern u32 sub_08068704(void *, void *, void *);
+extern s32 scriptSetupEnemyParam(void *, void *, void *, void *);
+extern u32 computeFacingTableValue(void *, void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
 extern void D_0806AB04(void *, void *, void *, void *);
@@ -52,10 +52,10 @@ block8:
     sequenceTimer = timerWork;
     goto tail;
 block9:
-    scenarioChoice = sub_0806865C(actor, (void *)contextHandle, state, stateAlias);
+    scenarioChoice = scriptSetupEnemyParam(actor, (void *)contextHandle, state, stateAlias);
     sequenceTimer = (u8 *)state + 0x28;
     if (scenarioChoice != 0) goto tail;
-    facing = sub_08068704((void *)contextHandle, state, stateAlias);
+    facing = computeFacingTableValue((void *)contextHandle, state, stateAlias);
     if (facing == 0) {
         startEffectTimer(sequenceTimer, 0, (void *)ACTION_ANIM_NO_DIR);
         *(u8 *)((u32)actor->stateIndex * 2 + (u32)actor + 0x19) = 0;

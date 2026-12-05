@@ -3,7 +3,7 @@ void setAnimationFrame(s32, void *, s32, s32);
 void executeMoveCommand(void *, s32, s32);
 void sub_080B72CC(void *);
 void sub_08005E80(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Projectile update: integrate its motion and, when it touches the ground or
  * any collision flag is set, stop it, play its burst animation and sound
@@ -24,6 +24,6 @@ void sub_080B6C4C(void *arg0) {
         sub_08005E80(0x18D);
         ((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2)[0x19] = 0;
         litp = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*litp);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*litp);
     }
 }

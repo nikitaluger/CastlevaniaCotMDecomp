@@ -28,10 +28,12 @@ void sub_08051CA0(void *arg0, void *arg1, void *arg2) {
     do {
         p = next;
         {
+            u32 __rise;
             u32 c;
             c = *(u32 *)(p + 0x2C);
+            __rise = *(u32 *)(src);
             next = (u8 *)c;
-            *(u32 *)(p + 0x4C) = *(u32 *)(src);
+            *(u32 *)(p + 0x4C) = __rise;
             do { *(u32 *)(p + 0x5C) = *(u32 *)(src + 0x24);
             src += 4; } while (0);
         }

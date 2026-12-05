@@ -15,13 +15,13 @@ extern struct GlobalData gMainWorkspace;
 extern u8 gCameraState[];      /* shared video state (BG scroll buffers) */
 extern u32 gVariantSpriteGfxDesc[];     /* shared gfx template descriptor */
 extern s16 gVariantSpriteFrames[];     /* animation frame per variant */
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 void *allocSpriteObject(void);                             /* alloc sprite */
 void allocWorkSlot(void *, int, int, int);             /* alloc + clear slot */
 void initSpriteGraphics(void *, void *, void *);            /* init sprite gfx */
 void setAnimationFrame(void *, void *, s16, int);          /* set animation frame */
 void sub_080C31E0(void *, void *);                    /* indirect call */
-void sub_080C31E4(void *, void *, s32);               /* indirect call */
+void startScriptStep(void *, void *, s32);               /* indirect call */
 
 /* Create the sprite object and 0x28-byte child state for a variant-selected entity animation, convert its world position to screen space against the camera scroll, then advance the parent's script. */ void initVariantSpriteObject(struct Entity *entity) {
     void *sprite;
@@ -74,10 +74,10 @@ fail:
     }
     *(u16 *)((u8 *)entity + 2) |= 0x1000;
     *(u8 *)((u32)(*(s16 *)((u8 *)entity + 0x22)) * 2 + (u32)entity + 0x19) = 0;
-    cmdTable = &gMainObjTimerCallbacks;
+    cmdTable = &gScriptCmdCallbackTable;
     script = (u8 *)entity;
     script += 0x18;
-    sub_080C31E4(script, (u8 *)entity + 0x22, (s32)*cmdTable);
+    startScriptStep(script, (u8 *)entity + 0x22, (s32)*cmdTable);
     *(u8 *)((u32)(*(s16 *)((u8 *)entity + 0x22)) * 2 + (u32)entity + 0x19) += 1;
     cmdPtr = script + (u32)(*(s16 *)((u8 *)entity + 0x22)) * 2;
     sub_080C31E0((u8 *)entity, *(void **)(*(u8 **)((u8 *)entity + 0x14) + *(u8 *)cmdPtr * 4));

@@ -24,8 +24,8 @@ static inline u8 or40(u8 b)
 void sub_0808F2C0(void *arg0)
 {
     void *v10;
-    void *v8;
     void *v6;
+    void *v8;
     u8 *v7;
     u8 *r9_var;
     s32 cond;
@@ -90,7 +90,7 @@ void sub_0808F2C0(void *arg0)
         }
 
         *(u32*)(arg0 + 0x14) = 0x0866F914;
-        (*(u16*)(arg0 + 0x22))++;
+        do { (*(u16*)(arg0 + 0x22))++;
         idx3 = *(s16*)(arg0 + 0x22);
         (idx3 * 2 + (u8*)arg0)[0x19] = (idx3 * 2 + (u8*)arg0)[0x19] + 1;
         b = r9_var[*(s16*)(arg0 + 0x22) * 2];
@@ -103,20 +103,18 @@ void sub_0808F2C0(void *arg0)
         if (!(tmp & 0x8000)) {
             do { do { do { tmp = *(u16*)(v6 + 0x02); } while (0); } while (0); } while (0);
             if (!(tmp & 4)) {
-                applyEntityMovementAndCollision(v6, 0x16C1, 0x001F0000, 0x00100000, 0x000F0000);
+                { void *__fence_v6; do { __fence_v6 = v6; } while (0); applyEntityMovementAndCollision(__fence_v6, 0x16C1, 0x001F0000, 0x00100000, 0x000F0000); }
             }
             do { q = *(u8**)(v7 + 4); } while (0);
             tmp_web = *(u16*)(v6 + 0x0A);
             *(u16*)(q + 4) = tmp_web;
             q2 = *(u8**)(v7 + 4);
-            valE = *(u16*)(v6 + 0x0E);
-            valE = valE - 0x0F;
-            *(u16*)(q2 + 6) = valE;
-
+            pt1 = (void *) (*(u16*)(v6 + 0x0E)); valE = (u32) pt1 - 0x0F;
             mask32 = 0xFFFF0000;
+
             pt = gCameraState;
-            pb = gMainWorkspace;
-            pb += 0x18A8;
+            pb = gMainWorkspace + 0x18A8;
+            *(u16*)(q2 + 6) = valE;
             idx4 = ((u32)*pb + 1) * 0x40;
             pt1 = pt + 0x1278;
             v1 = *(u32 *)(pt1 + idx4);
@@ -125,6 +123,6 @@ void sub_0808F2C0(void *arg0)
             pt += 0x127C;
             v2v = *(u32 *)(pt + idx4);
             *(u32 *)((u8 *)v10 + 0x18) = *(u32 *)(v6 + 0x0C) - ((v2v + 0xFFFF8000) & mask32);
-        }
+        } } while (0);
     }
 }

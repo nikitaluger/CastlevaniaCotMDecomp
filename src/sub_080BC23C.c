@@ -1,5 +1,5 @@
 s32 advanceAnimTrack(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Advance the object's sprite animation; when the animation reports its flip
  * flag (bit 1 at work+0x34), reset the held value at +0x5C, clear this step's
@@ -14,7 +14,7 @@ void sub_080BC23C(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *stepTable = (s32 *)0x08671BC0;
-            sub_080C31E4(self + 0x18, self + 0x22, *stepTable);
+            startScriptStep(self + 0x18, self + 0x22, *stepTable);
         }
     }
 }

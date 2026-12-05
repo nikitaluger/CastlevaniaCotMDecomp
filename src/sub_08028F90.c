@@ -1,9 +1,9 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 divInt32(s32, s32);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s32 gTrigFuncTable;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Set an oscillating velocity from a sine lookup of the step counter, choose
  * the direction sign from the sprite flag, start frame 0 and advance the script. */
@@ -42,7 +42,7 @@ void sub_08028F90(void *arg0)
   *((u32 *) (state + 0x0C)) = (*((u32 *) (extra + 4))) + sway;
   *((u32 *) (extra + 0x08)) = (*((u32 *) (extra + 0x08))) + 1;
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zero;
-  event = &gMainObjTimerCallbacks;
+  event = &gScriptCmdCallbackTable;
   global = event;
-  sub_080C31E4(self + 0x18, self + 0x22, *global);
+  startScriptStep(self + 0x18, self + 0x22, *global);
 }

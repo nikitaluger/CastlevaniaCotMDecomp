@@ -1,7 +1,7 @@
 extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void *allocSpriteObject(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0c
 {
   u8 _0[0x14EC];
@@ -90,6 +90,6 @@ void sub_08062828(u8 *arg0)
   gMainWorkspace.f1780[0] = (s32) arg0;
   *((u8 *) ((arg0 + ((*((s16 *) (arg0 + 0x22))) * 2)) + 0x19)) = 0;
   new_var = &g;
-  sub_080C31E4(new_var2[0], new_var2[1], *(*new_var));
+  startScriptStep(new_var2[0], new_var2[1], *(*new_var));
 }
 

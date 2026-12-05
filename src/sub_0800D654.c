@@ -1,12 +1,12 @@
 /* Script command: show the record screen. Loads all graphics banks, draws and
  * updates the record panel, loads the full graphic set, then advances the
  * script and dispatches the next command's handler. */
-extern void sub_0800ECF8(void);
+extern void drawRecordPanel(void);
 extern void sub_0800EDAC(s32);
 extern void loadMenuGfx(s32);
 extern void sub_0800F104(void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_0800D654(void *actor)
 {
@@ -15,7 +15,7 @@ void sub_0800D654(void *actor)
     s32 *scriptTable;
 
     sub_0800F104(actor);
-    sub_0800ECF8();
+    drawRecordPanel();
     sub_0800EDAC(1);
     loadMenuGfx(0xFF);
 
@@ -24,7 +24,7 @@ void sub_0800D654(void *actor)
 
     scriptTable = (s32 *)0x08671BB0;
     stepSlot = (u8 *)actor + 0x18;
-    sub_080C31E4(stepSlot, (u8 *)actor + 0x22, *scriptTable);
+    startScriptStep(stepSlot, (u8 *)actor + 0x22, *scriptTable);
 
     step = *(s16 *)((u8 *)actor + 0x22);
     *(u8 *)((u8 *)actor + step * 2 + 0x19) += 1;

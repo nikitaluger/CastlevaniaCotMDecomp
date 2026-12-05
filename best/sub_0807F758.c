@@ -8,7 +8,7 @@ void *spawnVariant2Effect(int, int, unsigned short);
 void sub_08003D40(void *, void *);
 int stepDelayTimer(void *, void *);
 void startEffectTimer(void *, int, void *);
-void _call_via_r2(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 volatile unsigned int sub_0807F758(void *entity)
 {
   unsigned char *ws;
@@ -81,7 +81,7 @@ volatile unsigned int sub_0807F758(void *entity)
     {
       short idx = *((short *) (((unsigned char *) entity) + 0x22));
       *((unsigned char *) ((((unsigned char *) entity) + (idx * 2)) + 0x19)) = 0;
-      _call_via_r2(((unsigned char *) entity) + 0x18, ((unsigned char *) entity) + 0x22, *((void **) 0x08671BB0));
+      do { do { startScriptStep(((unsigned char *) entity) + 0x18, ((unsigned char *) entity) + 0x22, *((void **) 0x08671BB0)); } while (0); } while (0);
     }
     goto lab_84a;
   }
@@ -134,7 +134,7 @@ volatile unsigned int sub_0807F758(void *entity)
     ((void (*)(void *, void *)) 0x08003D41)(sprite, ws);
     do
     {
-      setSpriteScreenPosition(sprite, state);
+      do { setSpriteScreenPosition(sprite, state); } while (0);
     }
     while (0);
     *((int *) (ws + 0x14FC)) = *((int *) state);
@@ -145,8 +145,8 @@ volatile unsigned int sub_0807F758(void *entity)
     spawnVariant2Effect(*((int *) state), *((int *) (state + 4)), 0);
   }
   {
-    void (*fn)(void *) = *((void (**)(void *)) (((unsigned char *) entity) + 0x24));
-    fn(entity);
+    do { do { do { void (*fn)(void *) = *((void (**)(void *)) (((unsigned char *) entity) + 0x24));
+    fn(entity); } while (0); } while (0); } while (0);
   }
   end:
   return;

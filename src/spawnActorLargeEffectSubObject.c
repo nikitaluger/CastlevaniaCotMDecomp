@@ -3,7 +3,7 @@ extern struct
   u8 _0[0x18C2];
   u16 w;
 } gMainWorkspace;
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 struct Half2
 {
   u8 _0[2];
@@ -14,7 +14,7 @@ extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, s32);
 extern s32 findKindIndex(void);
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 void spawnActorLargeEffectSubObject(u8 *arg0)
 {
   u8 *alloc = allocSpriteObject();
@@ -66,7 +66,7 @@ void spawnActorLargeEffectSubObject(u8 *arg0)
   *((u32 *) (r8 + 4)) = (*((u32 *) (arg0 + 0x4C))) - 1;
   *((u32 *) (alloc + 0x24)) = 0x0841EB04;
   i = 0;
-  r8 = (u8 *) (&gMainObjTimerCallbacks);
+  r8 = (u8 *) (&gScriptCmdCallbackTable);
   alloc = arg0 + 0x18;
   parg = arg0 + 0x22;
   {
@@ -81,7 +81,7 @@ void spawnActorLargeEffectSubObject(u8 *arg0)
   (*((struct Half2 *) arg0)).f |= 0x1000;
   q = (u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + ((u32) arg0));
   *((u8 *) (q + 0x19)) = 0;
-  _call_via_r2(alloc, parg, *((u32 *) r8));
+  startScriptStep(alloc, parg, *((u32 *) r8));
   ;
   *((u8 *) (((u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + ((u32) arg0))) + 0x19)) += 1;
   {

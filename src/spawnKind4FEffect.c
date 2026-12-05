@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void sub_08053658(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 /* Render layer allocated by allocEffectPart and hung off the effect's work state. */
 struct EffectGfx {
@@ -117,5 +117,5 @@ void spawnKind4FEffect(struct MainObj *entity) {
     entity->flags |= 0x1000;
     *(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19) = zero;
     timerCallbackWord = (s32 *)0x08671BB0;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
 }

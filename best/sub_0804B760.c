@@ -7,7 +7,7 @@ extern void *allocEffectPart(void);
 extern void sub_0804BB5C(void);
 extern void updateScriptedObjectHitbox(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 struct EffectGfx {
     u8 _0;
@@ -121,7 +121,7 @@ void sub_0804B760(struct MainObj *arg0) {
     *(u8 *)((u8 *)arg0 + 2 * arg0->index + 0x19) = zero;
     audioCmd = (u32 *)0x08671BB0;
     entries = (u8 *)arg0 + 0x18;
-    sub_080C31E4(entries, (u8 *)arg0 + 0x22, *audioCmd);
+    startScriptStep(entries, (u8 *)arg0 + 0x22, *audioCmd);
     idx = arg0->index;
     counterPtr = (u8 *)(((s32)idx * 2) + (u32)arg0);
     counterPtr[0x19] = (u8)(counterPtr[0x19] + 1);

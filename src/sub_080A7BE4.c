@@ -2,8 +2,8 @@
  * animation frame reaches its end marker, reset the accumulators and frame and
  * run the next animation command. */
 extern void refreshMotionTrail(void *, void *);
-extern void _call_via_r2(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable;
 
 void sub_080A7BE4(void *arg0) {
     u16 *viewFlags = *(u16 **)((u8 *)arg0 + 0x38);
@@ -22,8 +22,8 @@ void sub_080A7BE4(void *arg0) {
             *(s32 *)accumX = 0;
             *(u8 *)((u8 *)arg0 + animIndex[0x11] * 2 + 0x19) = 0;
             {
-                s32 *animScript = &gMainObjTimerCallbacks;
-                _call_via_r2((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *animScript);
+                s32 *animScript = &gScriptCmdCallbackTable;
+                startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *animScript);
             }
         }
     }

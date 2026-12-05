@@ -2,7 +2,7 @@ extern void sub_0803B194(void *);
 extern void sub_080113A8(void *, void *);
 extern void executeMoveCommand(void *, s32, s32);
 extern void sub_08012704(s32, s32, s32, s32, void *);
-extern s32 sub_08012A94(s32, s32, s32);
+extern s32 findFloorOffset(s32, s32, s32);
 extern void *spawnBudgetedEffect(s32, s32);
 extern void sub_080931E4(void *, void *, s32);
 extern void sub_0803B140(u32, void *, void *, void *);
@@ -51,7 +51,7 @@ void sub_08036304(void *entity) {
         sub_08012704(*(s32 *)(component + 8), *(s32 *)(component + 0xC), speed, 0, &res);
         if ((res.f0 & 1) != 0) goto set_state;
         if ((res.f0 & 2) != 0) goto set_state;
-        if (sub_08012A94(res.f4, res.f8, 2) != 0) goto set_state;
+        if (findFloorOffset(res.f4, res.f8, 2) != 0) goto set_state;
         __base_gMainWorkspace = gMainWorkspace;
         target = spawnBudgetedEffect(*(u32 *)(__base_gMainWorkspace + 0x1870), 0xE9);
         if (target == 0) goto set_state;

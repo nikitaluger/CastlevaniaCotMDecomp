@@ -4,7 +4,7 @@ extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 struct ScriptSpriteWork {
     u8 _0[8];
     s32 x;           /* 0x08: world X, 16.16 */
@@ -41,7 +41,7 @@ struct ScriptSpriteScroll { u8 _0[0x1278]; u32 scrollX; u32 scrollY; };
 extern struct ScriptSpriteScroll gCameraState;
 extern u8 gSpriteAnimDataTable[];
 extern s16 D_080CE8AC[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawns a kind-0x25 script sprite for an entity: allocates its sprite and 0x48-byte
  * work state, seeds kind, position and initial animation, places it against the
@@ -86,5 +86,5 @@ void spawnKind25ScriptSprite(struct ScriptSpriteEntity *entity) {
     entity->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->stateIndex + 0x19) = 0;
     callback = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
 }

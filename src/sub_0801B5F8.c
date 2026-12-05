@@ -1,5 +1,5 @@
 void setAnimationFrame(s32, s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 static inline u8 zeroU8(void) { u8 v = 0; return v; }
 static inline u16 zeroU16(void) { u16 v = 0; return v; }
 
@@ -22,6 +22,6 @@ void sub_0801B5F8(void *arg0) {
     *((u16 *) (pose + 0x18)) = z0;
     ((u8 *) (obj + ((*((s16 *) (obj + 0x22))) * 2)))[0x19] = z1;
     stepFnTable = (void **) 0x08671BB0;
-    sub_080C31E4(obj + 0x18, obj + 0x22, *stepFnTable);
+    startScriptStep(obj + 0x18, obj + 0x22, *stepFnTable);
   }
 }

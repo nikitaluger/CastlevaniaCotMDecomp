@@ -64,14 +64,14 @@ void initSpriteGraphics(void *, void *, void *);
 void setAnimationFrame(void *, void *, u32, u32);
 void *allocEffectPart(void);
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u32 gProjectileSpeedTable[];
 extern u16 D_080CEF98[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Create a sprite object and its effect part for an entity: pick the animation
  * from the variant table, attach an animation player and a small sub-effect,
@@ -146,10 +146,10 @@ cont:
   step = *((s16 *) (((u8 *) entity) + 0x22));
   *((((u8 *) entity) + (((s32) step) * 2)) + 0x19) = zero;
   {
-    u32 *gptr = &gMainObjTimerCallbacks;
+    u32 *gptr = &gScriptCmdCallbackTable;
     u8 *p18 = ((u8 *) entity) + 0x18;
     u8 *p22 = ((u8 *) entity) + 0x22;
-    sub_080C31E4(p18, p22, *gptr);
+    startScriptStep(p18, p22, *gptr);
     { s16 i2 = *((s16 *) p22); u8 *p19 = (u8 *)((((s32) i2) * 2) + (u32) entity); p19[0x19] = (u8) (p19[0x19] + 1); }
     { s16 i3 = *((s16 *) p22); u8 *q = p18 + (((s32) i3) * 2); sub_080C31E0(entity, *((u32 *) ((((u32) (*q)) * 4) + entity->dispatch))); }
   }

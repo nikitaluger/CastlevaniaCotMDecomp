@@ -2,8 +2,8 @@ extern void stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern s32 getTileAttrAtPos(void *, s32, s32);
 extern s32 getMapTileAttribute(void *, s32, s32);
-extern s32 sub_0806865C(void *, void *, void *, void *);
-extern s32 sub_08068704(void *, void *, void *);
+extern s32 scriptSetupEnemyParam(void *, void *, void *, void *);
+extern s32 computeFacingTableValue(void *, void *, void *);
 extern void sub_0806A884(void *, void *);
 extern void resetActorForm(void *, void *);
 extern s32 syncViewPosition(void *, void *);
@@ -152,7 +152,7 @@ void sub_08067CCC(u8 *arg0)
   else
   {
     block_20:
-    temp_r0_2 = sub_0806865C(arg0, r10, r7, r8);
+    temp_r0_2 = scriptSetupEnemyParam(arg0, r10, r7, r8);
 
     var_r4 = r7 + 0x28;
     if (temp_r0_2 != 0)
@@ -160,12 +160,13 @@ void sub_08067CCC(u8 *arg0)
       goto end;
     }
     else
-      if (sub_08068704(r10, r7, r8) != 0)
+      if (computeFacingTableValue(r10, r7, r8) != 0)
     {
       *((s32 *) (r7 + 0x68)) = 1;
       startEffectTimer(var_r4, 0, D_084A67AC);
       *(((u8 *) (((*((s16 *) ((s16 *) ((arg0) + 0x22)))) * 2) + ((u32) arg0))) + 0x19) = (u8) temp_r0_2;
       sub_080C31E8(arg0 + 0x18, arg0 + 0x22, 0x25, gScriptStepCallbacks);
+        var_r4 = r7 + 0x28;
     }
     else
     {
@@ -185,6 +186,7 @@ void sub_08067CCC(u8 *arg0)
         block_28:
         startScreenTransition();
 
+          var_r4 = r7 + 0x28;
       }
       else
       {
@@ -211,6 +213,7 @@ void sub_08067CCC(u8 *arg0)
             goto block_35;
           }
 
+            var_r4 = r7 + 0x28;
         }
         else
         {
@@ -237,17 +240,18 @@ void sub_08067CCC(u8 *arg0)
               goto block_42;
             }
 
+              var_r4 = r7 + 0x28;
           }
           else
           {
             block_42:
             *((u16 *) (r7 + 0xCC)) = 8 | (*((u16 *) (r7 + 0xCC)));
 
+              var_r4 = r7 + 0x28;
           }
         }
       }
     }
-    var_r4 = r7 + 0x28;
   }
   end:
   sub_0806AB04(arg0, r10, r7, r8);

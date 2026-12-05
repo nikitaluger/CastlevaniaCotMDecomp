@@ -3,7 +3,7 @@ extern s32 isGameStatusFlagSet(u32 flag);
 extern void sub_08000900(u8 *src, u8 *dst, u32 size);
 extern void decompressToVram(u32 *src, void *dst);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 
 extern u16 D_020279F0[];
 extern u16 D_020226EC[];
@@ -35,6 +35,7 @@ void sub_0805F31C(u8 *arg, u32 len) {
     u16 val;
     u8 *entry;
     u8 *p;
+    u8 *p_1;
     u8 *q;
     u16 a, b;
     u32 t;
@@ -80,8 +81,8 @@ skipCopy:
     p = (u8 *)gSpriteKindTable + (u32)v * 5;
     a = *(u16 *)(p + 0xC);
     b = *(u16 *)(p + 0x10);
-    p = (u8 *)gGfxIdIndexTable + (u32)a * 4;
-    t = (u32)*(u16 *)p << 3;
+    p_1 = (u8 *)gGfxIdIndexTable + (u32)a * 4;
+    t = (u32)*(u16 *)p_1 << 3;
     p = (u8 *)gSpriteGfxInfoTable + t;
     *(u32 *)buf = (u32)p;
     q = (u8 *)(u32)*(u16 *)((u8 *)D_040000D4 + (u32)b * 4);
@@ -135,7 +136,7 @@ afterDma2:
 callbacks:
     i = *(s16 *)(arg + 0x22);
     *(u8 *)(arg + i * 2 + 0x19) = 0;
-    sub_080C31E4(arg + 0x18, arg + 0x22, *(void **)D_06014000);
+    startScriptStep(arg + 0x18, arg + 0x22, *(void **)D_06014000);
     *(u8 *)(arg + i * 2 + 0x19) = 1;
     {
         u32 b2 = *(u8 *)(arg + 0x18 + i * 2);

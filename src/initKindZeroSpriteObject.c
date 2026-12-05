@@ -58,9 +58,9 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void registerScriptObject(u8 *, s32);
 extern s32 signOf(s32);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_08029098(void);
-extern u32 *gMainObjTimerCallbacks;
+extern u32 *gScriptCmdCallbackTable;
 extern u8 gSpriteAnimDataTable[];
 extern u16 gKindZeroLayerAttrs[];
 
@@ -130,7 +130,7 @@ void initKindZeroSpriteObject(struct Entity *entity) {
         u32 *timerTable;
         timerTable = (u32 *)0x08671BB0;
         scriptData = (u8 *)entity + 0x18;
-        sub_080C31E4(scriptData, (u8 *)entity + 0x22, *timerTable);
+        startScriptStep(scriptData, (u8 *)entity + 0x22, *timerTable);
         *(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19) = *(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19) + 1;
         scriptData = scriptData + 2 * entity->scriptStep;
         sub_080C31E0((u8 *)entity, *(u32 *)(*(u32 *)((u8 *)entity + 0x14) + 4 * *(u8 *)scriptData));

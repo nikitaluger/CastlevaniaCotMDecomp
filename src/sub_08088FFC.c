@@ -9,7 +9,7 @@ struct GameState {
 };
 extern struct GameState gMainWorkspace;
 
-void sub_080C31E4(void *, void *, s32); /* advance the actor's bytecode stream */
+void startScriptStep(void *, void *, s32); /* advance the actor's bytecode stream */
 
 /* Script command: while the global sub-state is 1, clear the actor's current
  * script step byte and run the next command from the bytecode stream. */
@@ -18,6 +18,6 @@ void sub_08088FFC(void *arg0) {
         void **streamTable;
         ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = 0;
         streamTable = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*streamTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*streamTable);
     }
 }

@@ -14,12 +14,12 @@ extern void *allocEffectPart(void);
 extern void updateScriptedEffectObject(void);
 /* Indirect-call trampolines used to run saved handlers and script commands. */
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct KindEffectGfxEntry gEffectGfxTable[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void spawnScriptedEffectObject(struct ScriptedSpawnEntity *entity)
 {
@@ -100,8 +100,8 @@ void spawnScriptedEffectObject(struct ScriptedSpawnEntity *entity)
     entity->flags |= EFFECT_SPRITE_READY;
     stepClear = (u8 *)(((u32)entity->stateIndex * 2) + (u32)entity);
     stepClear[0x19] = 0;
-    callbackTable = &gMainObjTimerCallbacks;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)(*callbackTable));
+    callbackTable = &gScriptCmdCallbackTable;
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)(*callbackTable));
     stepAdvance = (u8 *)(((u32)entity->stateIndex * 2) + (u32)entity);
     stepAdvance[0x19] = stepAdvance[0x19] + 1;
     {

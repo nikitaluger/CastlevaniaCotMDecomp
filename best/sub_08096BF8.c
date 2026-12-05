@@ -5,7 +5,7 @@ extern void sub_080C31E8(u8 *, u8 *, s32, u32);
 extern void sub_080C31E0(u8 *, u32);
 extern void setObjectAnimationFrame(u32, u32, s32, s32);
 extern void playSound(s32);
-extern void sub_080C31E4(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 extern u8 gGameStatus[];
 
 void sub_08096BF8(u8 *arg0) {
@@ -55,7 +55,7 @@ void sub_08096BF8(u8 *arg0) {
             playSound(0x1B7);
             *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = z;
             gBB0 = (u32 *)0x08671BB0;
-            sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *gBB0);
+            startScriptStep(arg0 + 0x18, arg0 + 0x22, *gBB0);
         }
     }
 }

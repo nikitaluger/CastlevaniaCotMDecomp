@@ -14,7 +14,7 @@ struct HitboxTarget
 };
 /* Select an attack hitbox by the source's action index and copy its four
  * 16-bit box edges into the target's hitbox. */
-void setAttackHitboxFromAction(void *arg0, void *arg1)
+/* Select an attack hitbox by the source's action index and copy its four 16-bit box edges into the target's hitbox. */ void setAttackHitboxFromAction(void *arg0, void *arg1)
 {
   u8 *src = arg0;
   u8 *dst = arg1;

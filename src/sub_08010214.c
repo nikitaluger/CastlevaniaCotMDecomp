@@ -1,4 +1,4 @@
-void sub_08010158(void);
+void initSaveData(void);
 void sub_080C3060(void *, s32, s32);
 extern s32 D_02021E80;
 
@@ -20,5 +20,5 @@ void sub_08010214(void)
     dma[2] = 0x85000004;
     (void)dma[2];
     sub_080C3060(buf, sramAddr, 0x10);
-    sub_08010158();
+    initSaveData();
 }

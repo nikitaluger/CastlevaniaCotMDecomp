@@ -9,7 +9,7 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void sub_08018C98(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct SpriteDesc { u8 _0; u8 enabled; u8 type; u8 subtype; u16 gfx0; u16 gfx1; u16 gfx2; u16 gfx3; u16 gfx4; u16 frame; u32 owner; u16 tail; };
 struct MoverState { u8 _0[8]; s32 x; s32 y; u32 velX; u32 velY; u32 flags18; s16 anim; u8 _1E[4]; s16 state; u32 prevCallback; struct SpriteDesc *desc; };
@@ -19,7 +19,7 @@ extern struct Globals gMainWorkspace;
 struct ScrollTable { u8 _0[0x1278]; u32 scrollX; u32 scrollY; };
 extern struct ScrollTable gCameraState;
 extern u8 gSpriteAnimDataTable[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 void spawnKind55SpriteOnlyEffect(struct Entity *entity) {
     u8 *sprite;
@@ -71,6 +71,6 @@ void spawnKind55SpriteOnlyEffect(struct Entity *entity) {
     setAnimationFrame(sprite, animState, 0x0F, 0);
     entity->flags |= 0x1000;
     *(u8 *)((u8 *)entity + 2 * entity->scriptIndex + 0x19) = 0;
-    timerCallbackWord = gMainObjTimerCallbacks;
-    sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
+    timerCallbackWord = gScriptCmdCallbackTable;
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
 }

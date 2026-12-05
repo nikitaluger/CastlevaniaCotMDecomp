@@ -3,7 +3,7 @@
 s32 scaleByRandom(s32);
 s32 randomSignedOffset(s32);
 void spawnType211Effect(s32, s32, s32, s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s16 signedRemainder(s32, s32);
 extern u8 gScriptedEffectAnimFrames[];
 
@@ -55,6 +55,6 @@ void updateScriptedEffectAnimStep(void *script) {
         stepIndex = *((s16 *)((u8 *)scriptCtx + 0x22)) * 2;
         *((u8 *)((u8 *)scriptCtx + stepIndex + 0x19)) = 0;
         callbackTable = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)scriptCtx + 0x18, (u8 *)scriptCtx + 0x22, *callbackTable);
+        startScriptStep((u8 *)scriptCtx + 0x18, (u8 *)scriptCtx + 0x22, *callbackTable);
     }
 }

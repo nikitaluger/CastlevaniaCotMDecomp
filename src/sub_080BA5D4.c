@@ -1,7 +1,7 @@
 void startScriptOnce(void *, s32, s32);
 void setFacingDirection(void *, s32);
 void sub_080BB940(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Clears a subject flag, syncs a linked partner to the subject's state and
  * facing, then on a late animation frame forces the partner into state 0. */
@@ -23,7 +23,7 @@ void sub_080BA5D4(u8 *self) {
             startScriptOnce(partner, 3, 0);
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = state;
             lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

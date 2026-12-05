@@ -2,7 +2,7 @@ extern void *allocSpriteObject(void);
 extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void dispatchSavedSpriteHandler(void);
 
 #define SPAWN_EFFECT_WORK_SLOT_SIZE 0x34
@@ -71,7 +71,7 @@ extern struct {
 
 extern u16 gSpawnEffectFrameIds[];
 extern u8 gSpawnEffectAnimData[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 /* Script command: build a parameter-driven effect sprite for the calling
  * script thread. Allocates the sprite and its work state, seeds the work
@@ -147,9 +147,9 @@ cont:
 
     *(u8 *)((u8 *)owner + owner->stepIndex * 2 + 0x19) = zero;
 
-    cmdTable = gMainObjTimerCallbacks;
+    cmdTable = gScriptCmdCallbackTable;
     stepLog = (u8 *)owner + 0x18;
-    sub_080C31E4(stepLog, &owner->stepIndex, *cmdTable);
+    startScriptStep(stepLog, &owner->stepIndex, *cmdTable);
 
     *(u8 *)((u8 *)owner + owner->stepIndex * 2 + 0x19) += 1;
 

@@ -6,7 +6,7 @@ struct FloatParts {
     u32 mantissa;
 };
 extern void sub_080C25B8(s32 *src, struct FloatParts *dst);
-extern s32 sub_080C2500(struct FloatParts *parts);
+extern s32 packFloatBits(struct FloatParts *parts);
 
 /* Negates a float bit pattern: unpack it into parts, flip the sign field and
  * pack the parts back into an IEEE-754 word. */
@@ -22,5 +22,5 @@ s32 sub_080C2DE4(s32 bits)
     if (parts.sign == 0)
         newSign = 1;
     parts.sign = newSign;
-    return sub_080C2500(&parts);
+    return packFloatBits(&parts);
 }

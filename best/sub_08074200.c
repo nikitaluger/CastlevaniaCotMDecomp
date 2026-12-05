@@ -8,10 +8,10 @@ extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 extern void releaseActorEffectParts(void);
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 struct E { u8 _0, f1, f2, f3; u16 f4, f6, f8, fA, fC, fE; u8 _10[6]; u16 f16, f18; };
 struct Q { s32 f0, f4, f8, fC; u8 _10[8]; void *f18; u8 _1C[0x10]; struct E *f2C; s32 f30, f34, f38, f3C; };
 static inline u8 and1(u8 b){ u32 m = 1; m &= b; return (u8)m; }
@@ -64,7 +64,7 @@ void sub_08074200(u8 *arg0) {
     *(u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0 + 0x19) = 0;
     { s32 *cmdTable = (s32 *)0x08671BB0;
       script = arg0 + 0x18;
-      sub_080C31E4(script, arg0 + 0x22, (s32)*cmdTable); }
+      startScriptStep(script, arg0 + 0x22, (s32)*cmdTable); }
     *(u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0 + 0x19) += 1;
     { u8 *p = script + (u32)(*(s16 *)(arg0 + 0x22)) * 2;
       sub_080C31E0(arg0, *(void **)(*(u8 **)(arg0 + 0x14) + *(u8 *)p * 4)); }

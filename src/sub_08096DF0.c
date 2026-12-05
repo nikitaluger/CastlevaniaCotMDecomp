@@ -1,5 +1,5 @@
 void sub_0805FBE4(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0_96DF0 {
     u8 pad0[0x1848];
@@ -20,5 +20,5 @@ void sub_08096DF0(void *arg0) {
     sub_0805FBE4(arg0, 0x8153);
     *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
     scriptCb = (s32 *)0x08671BB0;
-    sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptCb);
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptCb);
 }

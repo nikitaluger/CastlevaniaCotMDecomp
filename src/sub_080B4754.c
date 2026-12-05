@@ -8,7 +8,7 @@ extern s32 setObjectAnimation(void *, void *, s32, s32);
 extern void advanceAnimTrack(void *, void *);
 extern void advanceMotion(void *, s32);
 extern s32 sub_080B7290(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Frame-table entries are 4 bytes; the property word is at offset +2. */
 struct FrameProp { u8 _pad[2]; u16 value; };
@@ -45,7 +45,7 @@ void sub_080B4754(void *arg0)
     *((u8 *) ((actor + ((*((s16 *) (actor + 0x22))) * 2)) + 0x19)) = 0;
     {
       s32 *callbackTable = (s32 *) 0x08671BB0;
-      sub_080C31E4(actor + 0x18, actor + 0x22, *callbackTable);
+      startScriptStep(actor + 0x18, actor + 0x22, *callbackTable);
     }
   }
 }

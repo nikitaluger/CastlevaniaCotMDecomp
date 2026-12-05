@@ -3,11 +3,11 @@ extern void startEffectTimer(void *, s32, void *);
 extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern s32 D_02027718;
-extern u8 gMainObjTimerCallbacks[];
+extern u8 gScriptCmdCallbackTable[];
 
 static inline u32 bitOne(u8 v) {
     u32 m = 1;
@@ -71,7 +71,7 @@ void sub_0807F320(u8 *arg0) {
         *(u8 *)((u32)arg0 + idx * 2 + 0x19) = 0;
         a18 = arg0 + 0x18;
         *(u8 **)spbuf = a18;
-        { u8 *__fence_a18; do { __fence_a18 = a18; } while (0); sub_080C31E4(*(u8 **)spbuf, __fence_a18 + 0x0A, *(void **)0x08671BB0); }
+        { u8 *__fence_a18; do { __fence_a18 = a18; } while (0); startScriptStep(*(u8 **)spbuf, __fence_a18 + 0x0A, *(void **)0x08671BB0); }
         idx = *(s16 *)(arg0 + 0x22);
         *(u8 *)((u32)arg0 + idx * 2 + 0x19) += 1;
         idx = *(s16 *)(arg0 + 0x22);

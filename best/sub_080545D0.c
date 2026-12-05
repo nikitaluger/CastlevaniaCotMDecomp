@@ -1,6 +1,6 @@
 extern s32 absXFromFocus(s32);
 extern s32 absYFromFocus(s32);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void _call_via_r3(void *, void *, s32, void *);
 extern u8 gMainWorkspace[];
 
@@ -27,7 +27,7 @@ void sub_080545D0(u8 *actor) {
         {
             Callback **slot;
             slot = (Callback **)0x08671BD0;
-            do { _call_via_r2(actor + 0x18, actor + 0x22, *slot); } while (0);
+            do { startScriptStep(actor + 0x18, actor + 0x22, *slot); } while (0);
         }
         return;
     }

@@ -1,7 +1,7 @@
 extern u8 *allocSpriteObject(void);
 extern s32 allocWorkSlot(u8 *entity, s32 heapId, s32 size, s32 slot);
 extern void sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 *sub_08015914(void);
 extern void sub_0809324C(void *);
 extern void sub_08093274(void *);
@@ -125,10 +125,10 @@ void sub_08092CD4(u8 *a)
   *((u16 *) (work + 0x16)) = 0;
   *((u32 *) (a + 0x9C)) = (u32) sub_08093274;
   *((u16 *) (a + 2)) |= 0x1000;
-  entry = (u8 *) ((((u32) (*((s16 *) (a + 0x22)))) * 2) + ((u32) a));
+  entry = (u8 *) ((((u32) (*((s16 *) (a + 0x22)))) * 2) + ((u32) a)); do { } while (0);
   *((u8 *) (entry + 0x19)) = 0;
   callbacks = (u8 *) 0x08671BB0;
-  sub_080C31E4(a + 0x18, a + 0x22, *((s32 *) callbacks));
+  startScriptStep(a + 0x18, a + 0x22, *((s32 *) callbacks));
   entry_b1 = (u8 *) ((((u32) (*((s16 *) (a + 0x22)))) * 2) + ((u32) a));
   *((u8 *) (entry_b1 + 0x19)) = (*((u8 *) (entry_b1 + 0x19))) + 1;
   byteIdx = (*((s16 *) (a + 0x22))) * 2;

@@ -27,7 +27,7 @@ extern void sub_0806A884(void *, void *);
 extern s32 stepDelayTimer(void *, void *);
 extern u16 selectTileActionStep(void *, void *, void *, void *);
 extern void sub_080C31E8(void *, void *, u16, u32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_0806C6B0(void *, void *, void *, void *);
 
 void sub_08066A88(u8 *script)
@@ -58,7 +58,7 @@ void sub_08066A88(u8 *script)
     if (timer != 0)
     {
       *(u8 *)(script + *(s16 *)(script + 0x22) * 2 + 0x19) = 0;
-      { const u32 *D_08671BC0_ptr = &gPoseScriptCallbacks; sub_080C31E4(script + 0x18, script + 0x22, *D_08671BC0_ptr); }
+      { const u32 *D_08671BC0_ptr = &gPoseScriptCallbacks; startScriptStep(script + 0x18, script + 0x22, *D_08671BC0_ptr); }
     }
     else
     {

@@ -1,42 +1,38 @@
-extern void sub_08011528(void *a, void *b, void *c, void *d);
-struct Pair9E { u16 a; u16 b; };
-void sub_0809E32C(void *a0, void *a1, void *a2, void *a3)
-{
-  u8 *r1p;
-  s32 idx;
-  u32 p;
-  s32 v;
-  s32 old;
-  sub_08011528(a0, a1, a2, a3);
-  r1p = *((u8 **) (((u8 *) a1) + 8));
-  idx = *((s16 *) (((u8 *) a1) + 0x0E));
-  idx = idx + (*((u8 *) (((u8 *) a1) + 1)));
-  r1p = *((u8 **) r1p);
-  p = (u32)(idx * 4) + (u32)r1p;
-  v = ((struct Pair9E *)(p - 4))->b;
-  old = *((u16 *) (((u8 *) a3) + 0x3E));
-  if (v != old)
-  {
-    switch (v)
-    {
-      case 0x24:
-        *((s32 *) (((u8 *) a2) + 0x0C)) += 0x20000;
-        break;
-      case 0x2A:
-        *((s32 *) (((u8 *) a2) + 0x0C)) += (s32)0xFFFE0000;
-        break;
-      case 0x27:
-        if (old == 0x24)
-          *((s32 *) (((u8 *) a2) + 0x0C)) += (s32)0xFFFE0000;
-        else
-          *((s32 *) (((u8 *) a2) + 0x0C)) += 0x20000;
-        break;
+extern void sub_08011528(void);
+
+void sub_0809E32C(void *unused, u8 *arg1, u8 *arg2, u8 *arg3) {
+    u16 first;
+    u16 current;
+    u32 **slot;
+    u8 *base;
+    u8 *entry;
+    s32 idx;
+
+    sub_08011528();
+    slot = (u32 **)(arg1 + 8);
+    idx = (s16)*(u16 *)(arg1 + 0xE) + *(u8 *)(arg1 + 1);
+    base = (u8 *)*slot;
+    entry = base + idx * 4 - 4;
+    first = *(u16 *)(entry + 2);
+    current = *(u16 *)(arg3 + 0x3E);
+    if (first != current) {
+        if (first != 0x27) {
+            if ((s32)first <= 0x27) {
+                if (first == 0x24) {
+                    *(s32 *)(arg2 + 0xC) = *(s32 *)(arg2 + 0xC) + 0x20000;
+                }
+            } else if (first == 0x2A) {
+                *(s32 *)(arg2 + 0xC) = *(s32 *)(arg2 + 0xC) + 0xFFFE0000;
+            }
+        } else if (current == 0x24) {
+            *(s32 *)(arg2 + 0xC) = *(s32 *)(arg2 + 0xC) + 0xFFFE0000;
+        } else {
+            *(s32 *)(arg2 + 0xC) = *(s32 *)(arg2 + 0xC) + 0x20000;
+        }
+        slot = (u32 **)(arg1 + 8);
+        idx = (s16)*(u16 *)(arg1 + 0xE) + *(u8 *)(arg1 + 1);
+        base = (u8 *)*slot;
+        entry = base + idx * 4 - 4;
+        *(u16 *)(arg3 + 0x3E) = *(u16 *)(entry + 2);
     }
-    r1p = *((u8 **) (((u8 *) a1) + 8));
-    idx = *((s16 *) (((u8 *) a1) + 0x0E));
-    idx = idx + (*((u8 *) (((u8 *) a1) + 1)));
-    r1p = *((u8 **) r1p);
-    p = (u32)(idx * 4) + (u32)r1p;
-    *((u16 *) (((u8 *) a3) + 0x3E)) = ((struct Pair9E *)(p - 4))->b;
-  }
 }

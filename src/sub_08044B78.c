@@ -1,6 +1,6 @@
 s32 setAnimationFrame(s32, s32, s32, s32);
 s32 stepAnimationTrack(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Per-frame actor update: advance the sprite animation; when its state's bit 1
  * is set, set the work vertical speed to -1.75, switch the animation to 0x15,
@@ -21,6 +21,6 @@ void sub_08044B78(void *actor)
     setAnimationFrame(sprite, state, 0x15, 0);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) actor) + 0x22))) * 2) + actor)) + 0x19)) = 0;
     handlerTable = (s32 *) 0x08671BB0;
-    sub_080C31E4(actor + 0x18, actor + 0x22, *handlerTable);
+    startScriptStep(actor + 0x18, actor + 0x22, *handlerTable);
   }
 }

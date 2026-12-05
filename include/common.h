@@ -40,6 +40,10 @@ typedef int s32_bool;
 
 extern void *sub_080015E0(s32 mask, s32 object);
 
+/* Default pose/animation attribute record copied onto a render part when an
+ * actor is activated (0x080CF93C: halfwords 3, 14, 0, 0). */
+#define POSE_ATTR_DEFAULT ((void *)0x080CF93C)
+
 /* Flags in a spawn-state word (offset 0 of SpawnState). */
 #define SPAWN_STATE_ACTIVE          1       /* state has been initialised */
 #define SPAWN_STATE_CHILD_A         4       /* pending spawn uses the type-A helper */
@@ -1076,6 +1080,11 @@ extern u8 gEntitySpriteAnimTable[];
  * update path (updateScriptedProjectile). */
 #define MOVING_ENTITY_STEP_TABLE    0x0866D9BC
 #define SCRIPT_EVENT_CALLBACK_TABLE 0x08671BDC
+
+/* Script command handler table used by updateScriptedEntityStep: written to the
+ * entity's +0x14 slot when a step finishes, then indexed by the step opcode to
+ * fetch that command's handler. */
+#define gScriptCommandTable 0x0866E114
 
 #define ANGLE_EFFECT_KIND        0x5F      /* sprite kind written to state+0x1C */
 #define ANGLE_EFFECT_POS_SCALE   0x600     /* world-offset scale applied to the trig result */
@@ -3263,7 +3272,7 @@ struct CrossfadeColorTableMode2 {
  *   0x16/0x18 tail fields. Values come from the global status state at
  *   0x02025368: a display-active byte at +0x2D9, the mode at +0x8C and a
  *   percentage at +0x2DE scaled into the palette by scalePercentSaturate16.
- * gScriptStepCallbacks (0x08671BD0) and gMainObjTimerCallbacks (0x08671BB0)
+ * gScriptStepCallbacks (0x08671BD0) and gScriptCmdCallbackTable (0x08671BB0)
  * supply the callback passed to the indirect-call helpers on a step restart. */
 #define STATUS_MODE_ALTERNATE     1
 #define STATUS_SCALE_LIMIT_ALT    0x8D
@@ -3403,4 +3412,244 @@ struct EntityVariant {
     u8 *def;    /* variant definition: +6 = variant index, +8 = status flag id */
 };
 
+/* Actor used by updateActorActivation: a scripted object that waits until the
+ * camera is in range, then launches. */
+struct ActivationActor {
+    u8 _0[0x18];
+    void *script;      /* 0x18: script command stream */
+    s16 stepIndex;     /* 0x22: current script step (2-byte entries) */
+    u8 _24[0x14];
+    u16 *sprite;       /* 0x38: sprite object */
+    u8 *work;          /* 0x3C: activation work state */
+    u8 _40[0x2C];
+    u8 initFlag;       /* 0x6C: spawner requests the initialization path */
+    u8 speedPrm;       /* 0x70: signed horizontal speed parameter */
+};
 
+/* Activation work state at actor+0x3C. */
+struct ActivationWork {
+    u8 _0[8];
+    s32 worldX;        /* 0x08 */
+    s32 worldY;        /* 0x0C: copied to state->savedY at init, stepped on activate */
+    s32 velX;          /* 0x10 */
+    s32 velY;          /* 0x14 */
+    u8 _18[0x10];
+    void *part;        /* 0x28: render part posed at activation */
+    u8 _2C[8];
+    u8 *animTrack;     /* 0x34: animation track */
+    u8 _38[0x10];
+    struct ActivationState *state; /* 0x48 */
+};
+
+/* State record at work+0x48. */
+struct ActivationState {
+    u32 savedY;        /* 0x00 */
+    u16 randomVal;     /* 0x04 */
+    u8 _06[4];
+    u8 active;         /* 0x0A: set once the actor is active */
+};
+
+/* Pose attribute record copied onto the render part when the actor activates. */
+extern u16 D_080CF93C[4];
+
+/* Activation range, 16.16 fixed point: within 6.0 horizontally on the facing
+ * side, and between 2.5 below and 1.0 above the actor's height. */
+#define ACTOR_Y_BELOW 0x280000
+#define ACTOR_Y_ABOVE 0x100000
+#define ACTOR_X_RANGE 0x600000
+#define ACTOR_Y_STEP  0x100000
+#define ACTOR_SPEED_SCALE 0x6000
+
+/* Paired-pose step (updatePairedPoseStep): two render parts of a paired actor
+ * share one pose. The part struct holds the attribute word, pose value,
+ * current step, a flag byte and a +0x38 link to the source part. */
+struct PairedPosePart {
+    u16 attr;      /* 0x00: attribute word; the pose command selects its high nibble */
+    u16 pose;      /* 0x02: pose value, copied from the linked source part */
+    u8  pad4[0x24];
+    u16 step;      /* 0x28: current step of this part */
+    u8  flags;     /* 0x2A: flag byte */
+    u8  pad2B[0xD];
+    struct PairedPosePart *next; /* 0x38: linked source part */
+};
+
+/* Render layer of a paired actor: +1 is its active flag, +6..+0xC are the
+ * four anim words overwritten by copyPoseAttrs. */
+struct PoseLayer {
+    u8  mode;      /* 0x00 */
+    u8  active;    /* 0x01: 0 while the new pose is applied, 1 afterwards */
+    u8  pad2[4];
+    u16 anim0;     /* 0x06 */
+    u16 anim1;     /* 0x08 */
+    u16 anim2;     /* 0x0A */
+    u16 anim3;     /* 0x0C */
+};
+
+/* Paired actor: its two render-layer pointers sit at +0x28 and +0x48. */
+struct PairedPoseActor {
+    u8  pad0[0x28];
+    struct PoseLayer *layerA; /* 0x28 */
+    u8  pad30[0x18];
+    struct PoseLayer *layerB; /* 0x48 */
+};
+
+/* Entity running the paired-pose step: +0x22 step index, +0x28 work state
+ * (its +0x38 links the source part), +0x38 target part, +0x3C paired actor,
+ * +0x80/+0x84 gate flags. */
+struct PairedPoseEntity {
+    u8  pad0[0x22];
+    s16 stepIndex;   /* 0x22: index into the paired-pose command stream */
+    u8  pad24[0x4];
+    struct PairedPosePart *work;   /* 0x28 */
+    u8  pad2C[0xC];
+    struct PairedPosePart *target; /* 0x38 */
+    struct PairedPoseActor *paired; /* 0x3C */
+    u8  pad40[0x40];
+    u8  gateA;       /* 0x80 */
+    u8  pad81[3];
+    u8  gateB;       /* 0x84 */
+};
+
+/* Pose command variants 0..3: each selects the high nibble written to the
+ * target part's attribute word. */
+#define POSE_ATTR_0 0xD000
+#define POSE_ATTR_1 0xE000
+#define POSE_ATTR_2 0xC000
+#define POSE_ATTR_3 0xF000
+
+/* Paired-pose attribute records (ROM 0x080CF0C4): 16 bytes per pose, split
+ * into two 8-byte halves (one per actor, see PAIRED_POSE_ENTRY_SIZE /
+ * PAIRED_POSE_HALF_SIZE). Steps 0x1A/0x1E/0x22 use records 0/1/2 and advance
+ * the target part to steps 0x26/0x27/0x28. */
+#define POSE_STEP_0x1A 0x1A
+#define POSE_STEP_0x1E 0x1E
+#define POSE_STEP_0x22 0x22
+#define POSE_NEXT_STEP_0x1A 0x26
+#define POSE_NEXT_STEP_0x1E 0x27
+#define POSE_NEXT_STEP_0x22 0x28
+#define POSE_RECORD_0x1A ((u8 *)0x080CF0C4)
+#define POSE_RECORD_0x1E ((u8 *)0x080CF0D4)
+#define POSE_RECORD_0x22 ((u8 *)0x080CF0E4)
+
+/* updatePoseStep (updatePoseState): shared layouts for the pose-step handler.
+ * Offsets are byte offsets from the actor base (self). */
+#define POSE_ACTOR_STREAM   0x19   /* two-byte step-command stream: cmd byte at stream + 2 * stepIndex */
+#define POSE_ACTOR_STEP     0x22   /* current step index (s16) */
+#define POSE_ACTOR_LINK     0x28   /* u32 pointer to the linked pose actor */
+#define POSE_ACTOR_ACTIVE   0x2C   /* u32: pose is active while nonzero */
+#define POSE_ACTOR_SPRITE   0x38   /* u32 pointer to this actor's pose sprite block */
+#define POSE_ACTOR_WORK     0x3C   /* u32 pointer to the render-work block */
+#define POSE_ACTOR_BYTE     0x80   /* u8: pose active byte */
+#define POSE_WORK_PART_A    0x28   /* render-work block: pointer to the first render part */
+#define POSE_WORK_PART_B    0x48   /* render-work block: pointer to the second render part */
+#define POSE_SPRITE_STATE   0x28   /* pose sprite block: current pose state (s16) */
+
+/* Pose sprite block: attribute words at +0/+2, the pose state at +0x28 and flag
+ * bits at +0x2A (bit 0x40: pose attributes have been applied). */
+struct PoseSprite {
+    u16 attr0;        /* 0x00 */
+    u16 attr1;        /* 0x02 */
+    u8  pad4[0x24];   /* 0x04-0x27 */
+    u16 state;        /* 0x28 */
+    u8  flags;        /* 0x2A */
+};
+
+/* The linked actor reached at self+0x28: its +0x38 field points at its pose
+ * sprite block. */
+struct PoseActor {
+    u8  pad0[0x2];
+    u16 pad2;         /* 0x02 */
+    u8  pad4[0x34];   /* 0x04-0x37 */
+    void *poseBlock;  /* 0x38 */
+};
+
+/* Pose attribute records consumed by updatePoseStep. Each record is 16 bytes:
+ * four halfwords copied onto the first render part's anim0..anim3, then four
+ * halfwords from +8 onto the second render part. Indexed by the pose state
+ * (0x1A, 0x1E, 0x22), which advance to 0x26, 0x27, 0x28. */
+#define POSE_TABLE_0x1A ((u8 *)0x080CF190)
+#define POSE_TABLE_0x1E ((u8 *)0x080CF1A0)
+#define POSE_TABLE_0x22 ((u8 *)0x080CF1B0)
+
+/* Default script-command handler table: opcode -> Thumb handler entry,
+ * installed on a scripted actor when its custom command table is cleared. */
+extern u32 gDefaultScriptCmdTable;
+
+/* Work state of a scripted actor, hung off the actor at +0x3C: +0x00 are
+ * hit flags (bit 0 set when the actor contacted something this frame) and
+ * +0x28 is the entity it probed for contact. */
+struct ActorWork {
+    u16 flags;           /* 0x00: bit 0 = contact made this frame */
+    u8 _pad0[0x28 - 2];
+    void *target;        /* 0x28: entity probed for contact */
+};
+
+/* Entity probed by a scripted actor: +0x14 status, bit 0 = contact. */
+struct ContactTarget {
+    u8 _pad0[0x14];
+    u16 status;          /* 0x14: bit 0 = contact registered */
+};
+
+/* Scripted actor: +0x14 opcode -> command-handler table, +0x18 step stream
+ * of (opcode, timer) pairs, +0x22 current step index, +0x24 handler run
+ * while off-camera, +0x38 sprite, +0x3C work state. */
+struct ScriptedActor {
+    u8 _pad0[0x14];
+    u32 *commandTable;   /* 0x14: opcode -> Thumb command handler */
+    u8 *script;          /* 0x18: step stream of (opcode, timer) pairs */
+    u8 _pad1[0x22 - 0x1C];
+    s16 stepIndex;       /* 0x22: current step index */
+    u8 _pad2[2];
+    s32 offscreenHandler; /* 0x24: handler dispatched when off-camera */
+    u8 _pad3[0x38 - 0x28];
+    void *sprite;        /* 0x38 */
+    struct ActorWork *work; /* 0x3C */
+};
+
+/* Script command handlers dispatched by updateScriptedObject each frame:
+ * Thumb entries indexed by the step opcode byte (entry * 4); installed at
+ * entity+0x14 each tick (0x0866DA24). */
+extern u32 gScriptStepHandlerTable[];
+
+/* Attack-animation step (updateEntityAttackAnimStep): entity/work-state field
+ * offsets and spawn offsets. Fixed-point values are 16.16. */
+#define ENT_SPRITE      0x38  /* entity -> sprite object (void *) */
+#define ENT_WORK        0x3C  /* entity -> work state (u8 *) */
+#define ENT_STEP_INDEX  0x22  /* entity -> animation step index (s16) */
+#define ENT_CB_ARG      0x18  /* entity -> pointer passed to the finish callback */
+#define WORK_WORLD_X    0x08  /* work -> fixed-point world X (s32) */
+#define WORK_WORLD_Y    0x0C  /* work -> fixed-point world Y (s32) */
+#define WORK_KIND       0x1C  /* work -> spawn kind (s16) */
+#define WORK_ANIM_STATE 0x34  /* work -> animation state: [0] flags, [1] frame, +4 state word */
+
+/* Attack spawn offset from the entity's position (16.16 fixed point): applied
+ * ahead (+X) or behind (-X) by facing, and 0x40000 above in Y. */
+#define ATTACK_OFFSET_X 0x220000
+#define ATTACK_OFFSET_Y 0x40000
+/* Camera-focus distance past which a finished attack step takes the far branch. */
+#define ATTACK_FOCUS_DIST 0x500000
+
+/* ----- Ring-spawn update (updateRingSpawn) layouts ----- */
+#define RING_SPAWN_SLOT_COUNT 9
+#define RING_SPAWN_COOLDOWN_RELOAD 0x1E   /* 30 frames */
+#define RING_SPAWN_ANGLE_SHIFT 12         /* slot * 90 degrees */
+
+/* Entity+0x3C is the ring-spawn work state. Only the fields touched by
+ * updateRingSpawn are laid out; the rest is pad. */
+struct RingSpawnWork {
+    s32 worldX;      /* 0x08: base X for ring spawn offsets */
+    s32 worldY;      /* 0x0C: base Y for ring spawn offsets */
+    u8 pad10[0x34 - 0x10];
+    void *stateTail; /* 0x34 */
+    u8 pad38[0x48 - 0x38];
+    struct RingSpawnCtrl *ctrl; /* 0x48: spawn control block */
+    u8 pad4C[0x54 - 0x4C];
+    s32 slotFlags[RING_SPAWN_SLOT_COUNT]; /* 0x54: nonzero while a ring occupies the slot */
+};
+
+/* Spawn control block at work+0x48. */
+struct RingSpawnCtrl {
+    u8 pad0[0x30];
+    s32 spawnCount;  /* 0x30: rings spawned so far; the step message fires at 9 */
+    s32 cooldown;    /* 0x34: frames until the next ring may spawn */
+};

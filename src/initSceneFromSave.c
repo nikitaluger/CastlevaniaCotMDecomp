@@ -8,7 +8,7 @@ extern void clearActorPool(void);
 extern s32 sub_08006044(s32, s32, s32, s32, void *);
 extern s32 decompressToVram(void *, void *);
 extern s32 sub_080103F0(u8);
-extern s32 sub_080C31E4(void *, void *, s32);
+extern s32 startScriptStep(void *, void *, s32);
 struct S_02025FF0 { u8 pad[8]; u8 b8; };
 extern struct S_02025FF0 gMainWorkspace;
 /* Initialises a scene: clears the camera's BG scroll/tilemap registers and the crossfade word, DMA-loads the four graphics blocks into VRAM, validates the selected save slot and creates the parent's two child objects when valid, then clears a menu word, walks the object list with a callback and advances the parent's script step. */ void initSceneFromSave(u8 *parent)
@@ -80,5 +80,5 @@ extern struct S_02025FF0 gMainWorkspace;
   }
   *((u8 *) ((parent + ((*((s16 *) (parent + 0x22))) * 2)) + 0x19)) = 0;
   callback = &(*((u32 *) 0x08671BB0));
-  sub_080C31E4(parent + 0x18, parent + 0x22, *callback);
+  startScriptStep(parent + 0x18, parent + 0x22, *callback);
 }

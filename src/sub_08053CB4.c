@@ -1,6 +1,6 @@
 extern void setAnimationFrame(void *, void *, s32, s32); /* set animation frame */
 extern void _call_via_r1(void *, s32);
-extern void sub_080C31E4(void *, void *, u32); /* _call_via_r2 */
+extern void startScriptStep(void *, void *, u32); /* startScriptStep */
 
 /* Animation command: play animation 8 and count the u16 timer at work+0x4C
  * down; when it underflows, preset the work state word to 0x16C1, clear the
@@ -24,6 +24,6 @@ void sub_08053CB4(void *arg0) {
         *(u32 *)(work + 0x48) = 0x000016C1;
         *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0) + 0x19) = 0;
         stream = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stream);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stream);
     }
 }

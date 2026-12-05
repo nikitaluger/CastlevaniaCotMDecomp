@@ -1,5 +1,5 @@
 extern void sub_080C25B8(void *src, void *dst);
-extern s32 sub_080C2A60(void *a, void *b);
+extern s32 compareDecodedFloats(void *a, void *b);
 
 struct DecodedFloat { u32 type; u32 sign; u32 exponent; u32 mantissa; };
 
@@ -20,6 +20,6 @@ s32 sub_080C2CD4(s32 aBits, s32 bBits)
     if (aIsNaN != 0) return 1;
     bIsNaN = 0;
     if (decodedB.type <= 1) bIsNaN = 1;
-    if (bIsNaN == 0) return sub_080C2A60(&decodedA, &decodedB);
+    if (bIsNaN == 0) return compareDecodedFloats(&decodedA, &decodedB);
     return 1;
 }

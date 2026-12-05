@@ -1,5 +1,5 @@
 extern void stepAnimationTimer(s32, s32, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_0801165C(void *, s32);
 
 void scriptStepDiagonalPatrol(void *arg0)
@@ -64,7 +64,7 @@ void scriptStepDiagonalPatrol(void *arg0)
                 *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = 0;
                 {
                     s32 *cb = (s32 *)0x08671BB0;
-                    sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *cb);
+                    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *cb);
                 }
             }
         }

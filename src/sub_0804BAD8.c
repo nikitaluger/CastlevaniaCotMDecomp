@@ -1,5 +1,5 @@
 void setAnimationFrame(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Enemy AI script step: set animation frame 0x1F on the sprite and tick the
  * u16 move timer at work+0x48; when that timer underflows or the mover flag at
@@ -21,6 +21,6 @@ void sub_0804BAD8(void *self) {
     if (((timeLeft << 16) < 0) || (1 & *(u16 *)((u8 *)*(void **)((u8 *)work + 0x28) + 0x14))) {
         *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self) + 0x19) = 0;
         scriptTable = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *scriptTable);
+        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *scriptTable);
     }
 }

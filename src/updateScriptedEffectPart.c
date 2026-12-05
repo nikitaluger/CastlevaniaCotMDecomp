@@ -2,11 +2,11 @@ extern void stepAnimationTrack(s32, void *);
 extern void copyPoseAttrs(void *, void *);
 extern void moveEntityWithCollision(void *, s32);
 extern void spawnEffectSprites(s32, void *, void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void setAnimationFrame(s32, void *, u16, u8);
 extern void *terrainHasSolidFlags(s32, s32);
 extern u8 gScriptedEffectPartAttrs[];
-extern s32 gMainObjTimerCallbacks[];
+extern s32 gScriptCmdCallbackTable[];
 
 /* Update one scripted effect part: advance its animation track, choose pose and vertical offset from the parent effect type, copy the pose attributes, spawn effect sprites, move the part with collision, then cancel the effect's timer on solid terrain or refresh its animation frame. */ void updateScriptedEffectPart(u8 *effect) {
     s32 parentSprite = *(s32 *)(effect + 0x38);
@@ -47,8 +47,8 @@ extern s32 gMainObjTimerCallbacks[];
 fail:
     *(u8 *)(effect + *(s16 *)(effect + 0x22) * 2 + 0x19) = 0;
     {
-        s32 *callbacks = gMainObjTimerCallbacks;
-        _call_via_r2((u8 *)effect + 0x18, (u8 *)effect + 0x22, *callbacks);
+        s32 *callbacks = gScriptCmdCallbackTable;
+        startScriptStep((u8 *)effect + 0x18, (u8 *)effect + 0x22, *callbacks);
     }
     goto done;
 ok:

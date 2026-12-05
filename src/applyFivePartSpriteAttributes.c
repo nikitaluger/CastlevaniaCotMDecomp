@@ -6,7 +6,7 @@ extern u16 D_080CFE94[];
 
 /* Copies sprite-attribute groups from a base table or one of two style-specific
  * tables into the five attribute slots of an object's sprite set. */
-void applyFivePartSpriteAttributes(void *arg0, void *arg1) {
+/* Copies sprite-attribute groups from a base table or one of two style-specific tables into the five attribute slots of an object's sprite set. */ void applyFivePartSpriteAttributes(void *arg0, void *arg1) {
     struct SpriteSet *set = *(struct SpriteSet **)((u8*)arg0 + 0x3C);
     struct SpriteAttrs *dest = (struct SpriteAttrs *)((u8*)set + 0x48);
     u16 *attrs = D_080CFE3C;

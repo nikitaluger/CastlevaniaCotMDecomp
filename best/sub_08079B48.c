@@ -5,7 +5,7 @@ extern void cullOffscreenEntity(void *, void *);
 extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void setSpriteScreenPosition(void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0 {
   u8 _0[0x10];
   u32 f10;
@@ -19,7 +19,7 @@ struct S_02025FF0 {
 extern struct S_02025FF0 gMainWorkspace;
 extern u8 D_080E4DEC[];
 extern u8 D_084DE8B8[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 struct S_A0 {
   u8 _0[0x22];
   s16 f22;
@@ -81,8 +81,8 @@ skip:
     startEffectTimer(p7, 0, (s32)D_084DE8B8);
     ((struct Sub *)((u8 *)arg0 + arg0->f22 * 2))->f19 = (u8)v2;
     {
-      s32 *fn = &gMainObjTimerCallbacks;
-      sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *fn);
+      s32 *fn = &gScriptCmdCallbackTable;
+      startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *fn);
     }
   }
   sub_08003740(p7, p38);

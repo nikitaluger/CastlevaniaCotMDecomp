@@ -13,7 +13,7 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void releaseKind87Effect(void);
 extern void sub_0801D11C(u8 *);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 /* Builds a kind-0x87 effect sprite for an entity: allocates its sprite and work
  * state, fills a render part from the kind tables, places it against the camera
@@ -96,7 +96,7 @@ void spawnKind87EffectSprite(struct FixedEffectEntity *entity) {
     *(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19) = zero;
     callbackPtr = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
     scriptEntry = (u8 *)entity + 0x18;
-    sub_080C31E4(scriptEntry, (u8 *)entity + 0x22, *callbackPtr);
+    startScriptStep(scriptEntry, (u8 *)entity + 0x22, *callbackPtr);
     ++*(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19);
     scriptEntry += 2 * entity->scriptStep;
     sub_080C31E0((u8 *)entity, *(s32 *)(*(u32 *)((u8 *)entity + 0x14) + (u32)*scriptEntry * 4));

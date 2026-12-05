@@ -1,7 +1,7 @@
 s32 setObjectAnimation(s32, s32, s32, s32);
 s32 setSpriteFacingToTarget(s32, s32);
 s32 sub_080B7280(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Entity update: run animation 0x42 and set the gfx flip bit from signOf.
  * When local state reaches 0x1E, switch to animation 0x44, mark the sub-struct
@@ -33,6 +33,6 @@ void sub_080B411C(void *arg0) {
         stateSlot[0x19] = 0;
         funcSlot = (s32 *)0x08671BB0;
         stateBase = self + 0x18;
-        sub_080C31E4(stateBase, self + 0x22, *funcSlot);
+        startScriptStep(stateBase, self + 0x22, *funcSlot);
     }
 }

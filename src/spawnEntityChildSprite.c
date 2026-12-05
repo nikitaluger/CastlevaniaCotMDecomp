@@ -5,9 +5,9 @@ extern s16 findKindIndex(s32);
 extern void initSpriteFromTemplate(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 struct S_02025FF0 {
     u8 _0x000[0x18C2];
@@ -59,11 +59,11 @@ ok:
     *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = 0;
 
     {
-        s32 *scriptTable = &gMainObjTimerCallbacks;
+        s32 *scriptTable = &gScriptCmdCallbackTable;
         u8 *stepBase = (u8 *)entity + 0x18;
         s16 stepIndex;
 
-        sub_080C31E4(stepBase, (u8 *)entity + 0x22, *scriptTable);
+        startScriptStep(stepBase, (u8 *)entity + 0x22, *scriptTable);
 
         stepIndex = *(s16 *)((u8 *)entity + 0x22);
         *(u8 *)((u8 *)entity + stepIndex * 2 + 0x19) += 1;

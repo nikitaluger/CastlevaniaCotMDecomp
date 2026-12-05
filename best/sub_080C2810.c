@@ -1,4 +1,4 @@
-extern u32 sub_080C2500(void *p);
+extern u32 packFloatBits(void *p);
 extern s64 sub_080C37B4(u32 a, u32 b, u32 c, u32 d);
 extern void sub_080C25B8(s32 *a, void *b);
 void sub_080C2810(s32 arg0, s32 arg1)
@@ -246,6 +246,6 @@ void sub_080C2810(s32 arg0, s32 arg1)
   }
 
   L_END:
-  sub_080C2500(ptr0);
+  packFloatBits(ptr0);
 
 }

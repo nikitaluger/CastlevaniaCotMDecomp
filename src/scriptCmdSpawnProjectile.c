@@ -11,7 +11,7 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);             /* set animatio
 extern void registerScriptObject(u8 *, s32);                        /* attach registry data */
 extern s32 signOf(s32);                               /* sign(camera - x) */
 extern s32 _call_via_r1(u8 *, s32);                         /* indirect call */
-extern s32 _call_via_r2(u8 *, u8 *, s32);                   /* indirect call */
+extern s32 startScriptStep(u8 *, u8 *, s32);                   /* indirect call */
 
 /* Per-effect definition (0x34 bytes) allocated by allocEffectPart. */
 struct Effect {
@@ -177,7 +177,7 @@ void scriptCmdSpawnProjectile(struct Entity *entity)
     *((u8 *) ((((u8 *) entity) + (2 * entity->stateIndex)) + 0x19)) = 0;
     tablePtr = (s32 *) 0x08671BB0;
     stateData = ((u8 *) entity) + 0x18;
-    _call_via_r2(stateData, ((u8 *) entity) + 0x22, *tablePtr);
+    startScriptStep(stateData, ((u8 *) entity) + 0x22, *tablePtr);
     {
         u8 *p = (u8 *) ((2 * entity->stateIndex) + ((u32) entity));
         *((u8 *) (p + 0x19)) = (*((u8 *) (p + 0x19))) + 1;

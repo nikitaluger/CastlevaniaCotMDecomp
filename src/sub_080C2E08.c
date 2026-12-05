@@ -8,7 +8,7 @@ struct FloatParts {
     u32 mantissa;
 };
 
-s32 sub_080C2500(struct FloatParts *parts);
+s32 packFloatBits(struct FloatParts *parts);
 
 /* Pack the unpacked float parts into an IEEE-754 binary32 bit pattern. */
 s32 sub_080C2E08(u32 classCode, u32 sign, s32 exponent, u32 mantissa) {
@@ -17,5 +17,5 @@ s32 sub_080C2E08(u32 classCode, u32 sign, s32 exponent, u32 mantissa) {
     parts.sign = sign;
     parts.exponent = exponent;
     parts.mantissa = mantissa;
-    return sub_080C2500(&parts);
+    return packFloatBits(&parts);
 }

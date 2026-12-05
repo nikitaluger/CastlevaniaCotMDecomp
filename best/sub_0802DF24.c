@@ -5,7 +5,7 @@ extern void sub_0801131C(u8 *, u8 *, s32);
 extern void *sub_08016190(void);
 extern void sub_08014668(void *);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern void sub_0802E214(void);
 
 struct E { u8 _0; u8 f1; u8 f2; u8 f3; u16 f4; u16 f6; u16 f8; u16 fA; u16 fC; u16 fE; u32 f10; u16 f14; };
@@ -77,5 +77,5 @@ void sub_0802DF24(struct Arg0 *arg0) {
     arg0->f2 |= 0x1000;
     *(u8 *)((u8 *)arg0 + 2 * arg0->f22 + 0x19) = zero;
     fp = &D_08671BB0;
-    sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *fp);
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *fp);
 }

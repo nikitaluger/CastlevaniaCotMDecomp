@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 extern u8 gMainWorkspace[];
 
@@ -28,7 +28,7 @@ void sub_080AEA00(void *arg0) {
         *(u8 *)(self + stepIndex * 2 + 0x19) = zero;
         scriptTable = (s32 *)0x08671BB0;
         stepData = self + 0x18;
-        sub_080C31E4(stepData, self + 0x22, *scriptTable);
+        startScriptStep(stepData, self + 0x22, *scriptTable);
         stepIndex = *(s16 *)(self + 0x22);
         *(u8 *)(self + stepIndex * 2 + 0x19) += 1;
         stepIndex = *(s16 *)(self + 0x22);

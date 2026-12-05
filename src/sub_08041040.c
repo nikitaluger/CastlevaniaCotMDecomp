@@ -5,8 +5,8 @@ extern void setSpriteFlipForDirection(s32, s32);
 extern s32 applyFacingSign(s32, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void startEnemyAction(u8, s32, void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern u32 gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern u32 gScriptCmdCallbackTable;
 
 /* Update a falling enemy: integrate gravity, face the player, and when the
  * player is close enough, lunge toward them and play animation 1. */
@@ -26,8 +26,8 @@ void sub_08041040(void *arg0) {
         startEnemyAction(1, anim, motion, (s32)animDesc);
         *(u8 *)(entity + (*(s16 *)(entity + 0x22) * 2) + 0x19) = 0;
         {
-            s32 *litp = (s32 *)&gMainObjTimerCallbacks;
-            sub_080C31E4(entity + 0x18, entity + 0x22, *litp);
+            s32 *litp = (s32 *)&gScriptCmdCallbackTable;
+            startScriptStep(entity + 0x18, entity + 0x22, *litp);
         }
     }
 }

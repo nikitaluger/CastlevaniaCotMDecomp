@@ -2,9 +2,9 @@ extern void stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern s32 getTileAttrAtPos(void *, s32, s32);
 extern s32 getMapTileAttribute(void *, s32, s32);
-extern void sub_0806926C(void *);
+extern void selectEffectTableVariant(void *);
 extern s32 advanceEffectSpawnPhase(void *, void *, void *, void *);
-extern s32 sub_080694D8(void *, void *, void *);
+extern s32 setFacingTableValue(void *, void *, void *);
 extern void sub_0806A884(void *, void *);
 extern void resetActorForm(void *, void *);
 extern volatile char syncViewPosition(void *, void *);
@@ -103,7 +103,7 @@ void sub_08068978(u8 *arg0)
   if (gCameraState.f146C & temp_r0_2)
   {
     block_6:
-    sub_0806926C(r7);
+    selectEffectTableVariant(r7);
 
     *((s32 *) (r7 + 0xB8)) = 0;
     *(((u8 *) (((*((s16 *) (arg0 + 0x22))) * 2) + ((u32) arg0))) + 0x19) = 0;
@@ -187,7 +187,7 @@ void sub_08068978(u8 *arg0)
       goto block_43;
     }
     else
-      if (sub_080694D8(r10, inline_fn(new_var), r8) != 0)
+      if (setFacingTableValue(r10, inline_fn(new_var), r8) != 0)
     {
       *((s32 *) (r7 + 0x68)) = 1;
       startEffectTimer(var_r4, 0, D_084FCA60);

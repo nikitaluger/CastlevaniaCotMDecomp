@@ -14,7 +14,7 @@ extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 gSpriteKindTable[];
 extern u16 gAttackEffectAffineParams[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 struct KindEntry
 {
   u16 gfxA;
@@ -52,13 +52,13 @@ void sub_0803CA24(u8 *obj)
   sprite = allocSpriteObject();
   if (sprite == NULL)
   {
-    goto fail;
+    { _call_via_r1(obj, *((void **) (obj + 0x24))); return; }
   }
   *((u32 *) (obj + 0x38)) = (u32) sprite;
   allocWorkSlot(obj, 0, 0x58, 0);
   if ((*((u32 *) (obj + 0x3C))) == 0)
   {
-    goto fail;
+    { _call_via_r1(obj, *((void **) (obj + 0x24))); return; }
   }
   *((u32 *) (sprite + 0x1C)) = 0x8000000A;
   work = *((u8 **) (obj + 0x3C));
@@ -78,11 +78,11 @@ void sub_0803CA24(u8 *obj)
   *((u32 *) (work + 0x28)) = (u32) layer;
   if (layer == NULL)
   {
-    goto fail;
+    { _call_via_r1(obj, *((void **) (obj + 0x24))); return; }
   }
   layer->kind = 5;
   {
-    struct KindEntry *ke = (struct KindEntry *) (gSpriteKindTable + (kind * 0x14));
+    struct KindEntry *ke = (struct KindEntry *) (gSpriteKindTable + (((kind << 2) + kind) << 2));
     __repair_phase_param = 0;
     ((struct Layer *) (*((u32 *) (work + 0x28))))->layer = (u8) __repair_phase_param;
     ((struct Layer *) (*((u32 *) (work + 0x28))))->priority = (u8) __repair_phase_param;
@@ -115,7 +115,7 @@ void sub_0803CA24(u8 *obj)
   }
   *((u8 *) ((((u32) ((*((s16 *) (obj + 0x22))) * 2)) + ((u32) obj)) + 0x19)) = (u8) __repair_phase_param;
   {
-    u32 *scriptCallback = (u32 *) gMainObjTimerCallbacks;
+    u32 *scriptCallback = (u32 *) gScriptCmdCallbackTable;
     u8 *p18 = obj + 0x18;
     {
       {
@@ -138,7 +138,7 @@ void sub_0803CA24(u8 *obj)
     }
   }
   return;
-  fail:
+  
   _call_via_r1(obj, *((void **) (obj + 0x24)));
 
 }

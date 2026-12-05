@@ -38,7 +38,7 @@ extern void sub_0809C5C0(void *, s32, s32);
 extern void sub_0809C840(void *, void *);
 extern s32 sub_080C2F24(u8, s32);
 extern s32 sub_080C31E0(u16, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void *D_08671BB0;
 void sub_0809B05C(struct Arg0 *arg0)
 {
@@ -122,7 +122,7 @@ void sub_0809B05C(struct Arg0 *arg0)
     Q19 = 0;
     {
       void **fnaddr = &D_08671BB0;
-      sub_080C31E4(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, (s32) (*fnaddr));
+      startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, (s32) (*fnaddr));
     }
   }
 }

@@ -16,13 +16,13 @@ extern struct GameWorkspace gMainWorkspace;
 extern u8 gCameraState[];
 extern u32 gSmallVariantSpriteGfxDesc[];
 extern s16 gSmallVariantSpriteFrames[];
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 void *allocSpriteObject(void);
 void allocWorkSlot(void *, int, int, int);
 void initSpriteGraphics(void *, void *, void *);
 void setAnimationFrame(void *, void *, s16, int);
 void _call_via_r1(void *, void *);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void initVariantSpriteObjectSmall(struct MainObject *self) {
     void *sprite;
@@ -68,10 +68,10 @@ fail:
     }
     *(u16 *)((u8 *)self + 2) |= 0x1000;
     *(u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self + 0x19) = 0;
-    cbTable = &gMainObjTimerCallbacks;
+    cbTable = &gScriptCmdCallbackTable;
     scriptPtr = (u8 *)self;
     scriptPtr += 0x18;
-    _call_via_r2(scriptPtr, (u8 *)self + 0x22, (s32)*cbTable);
+    startScriptStep(scriptPtr, (u8 *)self + 0x22, (s32)*cbTable);
     *(u8 *)((u32)(*(s16 *)((u8 *)self + 0x22)) * 2 + (u32)self + 0x19) += 1;
     stepPtr = scriptPtr + (u32)(*(s16 *)((u8 *)self + 0x22)) * 2;
     _call_via_r1((u8 *)self, *(void **)(*(u8 **)((u8 *)self + 0x14) + *(u8 *)stepPtr * 4));

@@ -3,7 +3,7 @@ extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *, s32, void *);
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void releaseActorEffectParts(void);
 
 struct S_02025FF0 {
@@ -17,7 +17,7 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 extern u8 gGameStatus[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 struct SubObject {
     u8 _0;
@@ -108,9 +108,9 @@ void spawnActorChildEffectVariant(u8 *entity) {
 
     ((struct ScriptStep *)(entity + *(s16 *)(entity + 0x22) * 2))->counter = 0;
     {
-        s32 *cueTable = &gMainObjTimerCallbacks;
+        s32 *cueTable = &gScriptCmdCallbackTable;
         u8 *scriptPtr = entity + 0x18;
-        _call_via_r2(scriptPtr, entity + 0x22, *cueTable);
+        startScriptStep(scriptPtr, entity + 0x22, *cueTable);
         ((struct ScriptStep *)(entity + *(s16 *)(entity + 0x22) * 2))->counter++;
         stepOffset = *(s16 *)(entity + 0x22) * 2;
         _call_via_r1(entity, *(u32 *)(*(u32 *)(entity + 0x14) + *(u8 *)(scriptPtr + stepOffset) * 4));

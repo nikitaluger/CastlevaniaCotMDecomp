@@ -39,6 +39,7 @@ void sub_0804C0EC(u8 *obj)
   *((s16 *) (pose + 0x16)) = *((s16 *) (pose + 0x16));
   if (((s32) (((u16) (*((s16 *) (pose + 0x16)))) << 16)) < 0)
   {
+    u8 *__base_gMainWorkspace_a1;
     if (sub_08014114(*((s32 *) (work + 8)), *((s32 *) (work + 0xC)), 0, 0, 0) != 1)
     {
       *((u16 *) (pose + 0x16)) = 0x3C;
@@ -55,8 +56,8 @@ void sub_0804C0EC(u8 *obj)
       *((u16 *) (pose + 0x16)) = 0x3C;
       goto common;
     }
-    __base_gMainWorkspace = gMainWorkspace;
-    if ((*((s32 *) (work + 0xC))) >= (((*((s32 *) (__base_gMainWorkspace + 0x172C))) + (*((s32 *) (pose + 0x10)))) + ((s32) 0xFFB80000)))
+    __base_gMainWorkspace_a1 = gMainWorkspace;
+    if ((*((s32 *) (work + 0xC))) >= (((*((s32 *) (__base_gMainWorkspace_a1 + 0x172C))) + (*((s32 *) (pose + 0x10)))) + ((s32) 0xFFB80000)))
     {
       *((u16 *) (pose + 0x14)) = 1;
       *((u16 *) (pose + 0x16)) = 0x3C;
@@ -71,6 +72,7 @@ void sub_0804C0EC(u8 *obj)
     return;
   }
   common:
+  __base_gMainWorkspace = gMainWorkspace;
   a = (*((s32 *) (__base_gMainWorkspace + 0x1728))) + (*((s32 *) (pose + 0xC)));
 
   b = (*((s32 *) (__base_gMainWorkspace + 0x172C))) + (*((s32 *) (pose + 0x10)));

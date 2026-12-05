@@ -4,7 +4,7 @@ extern void callOnMatchingObjects(s32, s32, s32, s32, void *);
 extern void spawnVariant2Effect(s32, s32, s32);     /* spawn a particle at x, y */
 extern void sub_08098428(s32, s32);          /* scale OBJ palettes by arg1/0x10000 */
 extern s32 sub_080C31E0(s32, s32);           /* call the sine table entry */
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern s32 sub_080C0384;
 
 /* Shared game state block: a state request at 0x10 and the current mode at 0x40. */
@@ -50,6 +50,6 @@ void updateFadingParticleEffect(void *effect) {
         *childAnimFlag = 1;
         *((u8*)effect + *(s16*)((u8*)effect+0x22)*2 + 0x19) = zero;
         callbackSlot = (s32*)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        sub_080C31E4((u8*)effect+0x18, (u8*)effect+0x22, *callbackSlot);
+        startScriptStep((u8*)effect+0x18, (u8*)effect+0x22, *callbackSlot);
     }
 }

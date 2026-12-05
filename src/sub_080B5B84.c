@@ -7,7 +7,7 @@
 extern s32 stepAnimationTrack(void *, void *);
 extern void advanceMotion(void *, s32);
 extern u16 divideInt(s32, u8);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct Sprite {
     u8 _pad[4];
@@ -30,7 +30,7 @@ void sub_080B5B84(void *arg0) {
         *(s32 *)((s8 *)arg0 + 0x8C) = *(s32 *)((s8 *)work + 0xC);
         *(u8 *)((s8 *)arg0 + *(s16 *)((s8 *)arg0 + 0x22) * 2 + 0x19) = 0;
         stepCallback = &(*(s32 *)0x08671BB0);
-        sub_080C31E4((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *stepCallback);
+        startScriptStep((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *stepCallback);
     }
     sprite->frameTimer = sprite->frameDelay;
 }

@@ -3,7 +3,7 @@ void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
 void stepAnimationTrack(void *, void *);
 void advanceMotion(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 extern u32 gMainWorkspace[];
 
 struct S_0807B12C
@@ -53,7 +53,7 @@ void sub_080B935C(void *arg0) {
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(obj + 0x18, obj + 0x22, *lit);
+            startScriptStep(obj + 0x18, obj + 0x22, *lit);
         }
     }
 }

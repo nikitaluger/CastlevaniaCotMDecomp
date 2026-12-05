@@ -1,7 +1,7 @@
 void advanceMotion(void *, s32);
 u16 divideInt(s32, s32);
 void setAnimationFrame(void *, void *, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Pulsating effect update: integrates its position and drives the sprite's Y
  * scale with a triangle wave over its 30-frame lifetime; after that it switches
@@ -26,6 +26,6 @@ void sub_080AE77C(void *arg0) {
         setAnimationFrame(sprite, anim, 0x0B, 0);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptHandlers = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+        startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
     }
 }

@@ -4,7 +4,7 @@ extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *, s32, void *);
 extern s32 stepDelayTimer(void *, s32);
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void releaseActorEffectParts(void);
 
 struct ActorChildWorkspace {
@@ -48,6 +48,7 @@ struct ActorChildState {
 };
 
 void sub_0807FE70(u8 *entity) {
+  s32 wide_1;
     u8 *parent = *(u8 **)(entity + 0x6C);
     u8 *sprite = *(u8 **)(entity + 0x38);
     struct ActorChildState *state = (struct ActorChildState *)(parent + 4);
@@ -74,7 +75,8 @@ void sub_0807FE70(u8 *entity) {
     state->part->layer = 8;
     state->part->gfxIndex = dataTable[0xC1 << 2];
     state->part->affine0 = 1;
-    state->part->affine1 = 1;
+    wide_1 = 1;
+    state->part->affine1 = wide_1;
     state->part->affine2 = 0;
     state->part->affine3 = 0;
     state->part->affine4 = scalePercentSaturate16(*(u16 *)(dataTable + 0x2E2), 0x2D);
@@ -95,12 +97,20 @@ void sub_0807FE70(u8 *entity) {
     startEffectTimer(parent + 0x20, 0, (void *)0x084EC160);
     stepDelayTimer(parent + 0x20, (s32)sprite);
 
-    v = *(u16 *)(sprite + 2); flag = v & 0x10;
-    v = 0x100000;
-    if (flag != 0) {
-        v = 0xFFF00000;
-    }
-    *(u32 *)((u8 *)state + 0) = *(u32 *)(entity + 0x7C) + v;
+    v = *(u16 *)(sprite + 2); do { flag = v & 0x10;
+    do { if (flag != 0) {
+        u32 v_a1;
+        s32 wide_1_a1;
+        v_a1 = 0xFFF00000;
+        do { wide_1_a1 = *(u32 *)(entity + 0x7C); } while (0);
+        *(u32 *)((u8 *)state + 0) = wide_1_a1 + v_a1;
+    } else {
+        u32 v_a2;
+        s32 wide_1_a2;
+        v_a2 = 0x100000;
+        do { wide_1_a2 = *(u32 *)(entity + 0x7C); } while (0);
+        *(u32 *)((u8 *)state + 0) = wide_1_a2 + v_a2;
+    } } while (0);
 
     *(u32 *)((u8 *)state + 4) = *(u32 *)(entity + 0x8C);
 
@@ -108,14 +118,14 @@ void sub_0807FE70(u8 *entity) {
     v = 0xA0000;
     if (flag != 0) {
         v = 0xFFF60000;
-    }
+    } } while (0);
     *(u32 *)((u8 *)state + 8) = v;
     *(u32 *)((u8 *)state + 0x10) = 0x20;
 
     *((u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity) + 0x19) = 0;
     callbackSlot = (u32 *)0x08671BB0;
     ctrlBase = entity + 0x18;
-    _call_via_r2(ctrlBase, entity + 0x22, *callbackSlot);
+    startScriptStep(ctrlBase, entity + 0x22, *callbackSlot);
     {
         u8 *desc = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
         *(u8 *)(desc + 0x19) = (u8)(*(u8 *)(desc + 0x19) + 1);

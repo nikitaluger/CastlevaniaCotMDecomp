@@ -1,10 +1,10 @@
 extern void sub_08005E80(s32);
 extern void playSoundAndLoadTiles(s32, s32, s32);
 extern void scanSaveSlotFlags(void *, s32);
-extern void sub_0800B9A8(s8, s32, s32);
+extern void redrawMenuEntry(s8, s32, s32);
 extern void sub_080103A0(u8, u8);
 extern s32 sub_080103F0(u8);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Global input state; the two key-input words live at +0x146C and +0x1470. */
@@ -24,7 +24,7 @@ struct SaveCopyMenuEntity {
     u8 _51[3];
     s8 destSlot;
 };
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 extern u32 gPoseScriptCallbacks[];
 extern u32 gScriptStepCallbacks[];
 
@@ -84,17 +84,17 @@ void updateSaveCopyMenu(struct SaveCopyMenuEntity *menu)
     {
         sub_08005E80(0x159);
         menu->destSlot = -1;
-        sub_0800B9A8(menu->destSlot, 2, dataPtr);
+        redrawMenuEntry(menu->destSlot, 2, dataPtr);
         playSoundAndLoadTiles(0x81D6, 0x270, 0x600);
         *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = 0;
         {
             u32 *tbl = &gPoseScriptCallbacks;
-            sub_080C31E4((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
+            startScriptStep((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
         }
         return;
     }
     if (oldSlot != menu->destSlot)
-        sub_0800B9A8(menu->destSlot, 2, dataPtr);
+        redrawMenuEntry(menu->destSlot, 2, dataPtr);
     if ((1 & gCameraState.buttons) != 0)
     {
         saveStatus = sub_080103F0((u8)menu->destSlot);
@@ -104,14 +104,14 @@ void updateSaveCopyMenu(struct SaveCopyMenuEntity *menu)
             playSoundAndLoadTiles(0x81D8, 0x270, 0x600);
             *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = cancelPressed;
             {
-                u32 *tbl = &gMainObjTimerCallbacks;
-                sub_080C31E4((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
+                u32 *tbl = &gScriptCmdCallbackTable;
+                startScriptStep((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
             }
             return;
         }
         sub_08005E80(0x15B);
         sub_080103A0(*(u8 *)((u8 *)menu + 0x50), (u8)menu->destSlot);
-        sub_0800B9A8(menu->destSlot, 2, dataPtr);
+        redrawMenuEntry(menu->destSlot, 2, dataPtr);
         scanSaveSlotFlags(menu, dataPtr);
         playSoundAndLoadTiles(0x81D9, 0x270, 0x600);
         *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = saveStatus;

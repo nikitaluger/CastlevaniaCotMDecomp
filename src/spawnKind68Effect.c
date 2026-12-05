@@ -6,7 +6,7 @@ extern struct FixedEffectWorkspace gMainWorkspace;
 extern u8 gEffectGfxTable[];
 extern u16 gKind68EffectAffineParams[];
 extern void _call_via_r1(void *, void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -81,7 +81,7 @@ cont:
     *((u8 *) (((((u32) (*((s16 *) (entity + 0x22)))) * 2) + ((u32) entity)) + 0x19)) = zero2;
     stateTable = (s32 *) MAIN_OBJ_TIMER_CALLBACK_TABLE;
     gfxInit = entity + 0x18;
-    _call_via_r2(gfxInit, entity + 0x22, *stateTable);
+    startScriptStep(gfxInit, entity + 0x22, *stateTable);
     *((u8 *) (((((u32) (*((s16 *) (entity + 0x22)))) * 2) + ((u32) entity)) + 0x19)) += 1;
     gfxInit += ((u32) (*((s16 *) (entity + 0x22)))) * 2;
     {

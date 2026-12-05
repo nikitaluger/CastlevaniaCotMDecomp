@@ -4,11 +4,11 @@ extern void cleanupFailedEffectSpawn(void *);
 extern u16 scalePercentSaturate16(u16, s32);
 extern void releaseActorEffectParts(void);
 extern void _call_via_r1(void *, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gGameStatus[];
 extern u8 gActorEffectVariantAnimSequence[];
 extern u8 gActorEffectVariantTimerData[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Main workspace: the byte at 0x1510 holds the player's mirror flag. */
 struct ActorEffectWorkspace
@@ -110,9 +110,9 @@ void spawnActorEffectPartVariant(u8 *actor)
   state->spawnParam = *((u32 *) (((u8 *) (&gMainWorkspace)) + 0x1750));
   state->effectParam = *((u32 *) (actor + 0x7C));
   *((u8 *) ((actor + ((*((s16 *) (actor + 0x22))) * 2)) + 0x19)) = slotZero;
-  stepCallbacks = (u32 *) &gMainObjTimerCallbacks;
+  stepCallbacks = (u32 *) &gScriptCmdCallbackTable;
   scriptState = actor + 0x18;
-  _call_via_r2(scriptState, actor + 0x22, *stepCallbacks);
+  startScriptStep(scriptState, actor + 0x22, *stepCallbacks);
   stepSlot = (u8 *) ((s16) *((s16 *) (actor + 0x22)) * 2 + (u32) actor);
   *((u8 *) (stepSlot + 0x19)) = (u8) (*((u8 *) (stepSlot + 0x19)) + 1);
   stepParam = scriptState + (s16) *((s16 *) (actor + 0x22)) * 2;

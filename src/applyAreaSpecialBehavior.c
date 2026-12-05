@@ -8,7 +8,7 @@ void _call_via_r1(void *, void *);
  * position vector and snaps it back to the grid through sub_0806D588, or invokes
  * the entity's callback. Returns a code for the action taken (0 none, 1 held,
  * 2 repositioned, -3/-4 callback). */
-s32 applyAreaSpecialBehavior(void *entity, void *obj, void *vec)
+/* Reads the special-behavior flag word for the current area and, depending on which high bit is set, applies signed byte deltas plus a flat offset to a position vector and snaps it back to the grid, or invokes the entity's callback. Returns a code for the action taken (0 none, 1 held, 2 repositioned, -3/-4 callback). */ s32 applyAreaSpecialBehavior(void *entity, void *obj, void *vec)
 {
     u8 *state = gMainWorkspace;
     u32 flags = *(u32 *)(state + 0x14B8);

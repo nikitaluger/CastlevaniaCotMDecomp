@@ -1,7 +1,7 @@
 void sub_08097EF4(s32, void *, s32, s32);
 void sub_080B08C8(void);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Attack-step script callback: write two global parameters, destroy two child
  * objects, clear that entity type from the global list, load a palette via DMA,
@@ -29,5 +29,5 @@ void sub_080ABB04(u8 *self) {
     sub_08097EF4(1, paletteSrc, 0, 1);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x17) = zero;
     dispatchArg = (s32 *)0x08671BB4;
-    sub_080C31E4(self + 0x18, self + 0x22, *dispatchArg);
+    startScriptStep(self + 0x18, self + 0x22, *dispatchArg);
 }

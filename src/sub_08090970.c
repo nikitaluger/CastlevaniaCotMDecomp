@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Landing step: when the object's y position reaches the height stored at
  * body = work+0x48, snap it to that height, stop its vertical motion, clear
@@ -18,7 +18,7 @@ void sub_08090970(void *entity) {
         {
             s32 *scriptTable;
             scriptTable = (s32 *)0x08671BB0;
-            sub_080C31E4(entity + 0x18, entity + 0x22, *scriptTable);
+            startScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
         }
     }
 }

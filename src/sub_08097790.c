@@ -1,6 +1,6 @@
 extern void setObjectAnimationFrame(void *, void *, s32, s32);
 extern s64 sub_080979EC(void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern s16 D_08100B98[][2];
 
 /* AI script step: clear the sprite highlight, then, only while the status flags are
@@ -40,6 +40,6 @@ void sub_08097790(void *self) {
     *(u8 *)((u8 *)self + *(s16 *)((u8 *)self + 0x22) * 2 + 0x19) = zero;
     {
         u32 *litp = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *litp);
+        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *litp);
     }
 }

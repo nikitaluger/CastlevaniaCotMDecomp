@@ -2,12 +2,12 @@ extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void _call_via_r1(void *, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct GlobalState { u8 _0[0x1510]; u8 flags; };
 extern struct GlobalState gMainWorkspace;
 extern u8 gGameStatus[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Render layer for the moving-attack effect: the first 0x14 bytes are the
  * shared sprite-layer layout, 0x16/0x18 are extra timers. */
@@ -109,9 +109,9 @@ void setupMovingAttackEffect(struct ScriptOwner *entity)
     work->f10 = zero;
     *(u8 *)((u8 *)entity + entity->scriptIndex * 2 + 0x19) = zero2;
     {
-        s32 *fn = &gMainObjTimerCallbacks;
+        s32 *fn = &gScriptCmdCallbackTable;
         u8 *scriptPtr = (u8 *)entity + 0x18;
-        _call_via_r2(scriptPtr, &entity->scriptIndex, *fn);
+        startScriptStep(scriptPtr, &entity->scriptIndex, *fn);
         (*(u8 *)((u8 *)entity + entity->scriptIndex * 2 + 0x19))++;
         scriptPtr += entity->scriptIndex * 2;
         _call_via_r1(entity, *(s32 *)((u8 *)entity->handlerTable + *scriptPtr * 4));

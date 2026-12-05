@@ -2,7 +2,7 @@ extern void setAnimationFrame(void *, void *, s32, s32);
 extern void advanceMotion(void *, s32);
 extern void setPolarOffset(void *, s32, s32);
 extern void applyHomingContactRecoil(void *, void *, void *, void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 /* Steering block at motion+0x48: +4 is the speed counter, +8 the travel angle. */
 struct HomingSteer { u8 _0[4]; s32 speed; u32 angle; };
@@ -32,6 +32,6 @@ void sub_08048B0C(void *entity) {
         setAnimationFrame(sprite, collision, 0xA, 0);
         *(u8 *)((u8 *)entity + ((s32)*(s16 *)((u8 *)entity + 0x22) * 2) + 0x19) = 0;
         callback = (u32 *)0x08671BB0;
-        sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
     }
 }

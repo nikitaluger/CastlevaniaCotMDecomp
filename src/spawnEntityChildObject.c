@@ -3,7 +3,7 @@ extern void cleanupFailedEffectSpawn(void *a);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *a, s32 b, s32 c);
 extern void _call_via_r1(void *a, s32 b);
-extern void _call_via_r2(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 extern void releaseActorEffectParts(void);
 struct MainWorkspaceFrameFlag { u8 _0[0x1510]; u8 frameToggle; };
 extern struct MainWorkspaceFrameFlag gMainWorkspace;
@@ -92,7 +92,7 @@ void spawnEntityChildObject(u8 *entity) {
     *((u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity) + 0x19) = 0;
     timerCallbacks = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
     stepBase = entity + 0x18;
-    _call_via_r2(stepBase, entity + 0x22, *timerCallbacks);
+    startScriptStep(stepBase, entity + 0x22, *timerCallbacks);
     {
         u8 *stepData = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
         *(u8 *)(stepData + 0x19) = (u8)(*(u8 *)(stepData + 0x19) + 1);

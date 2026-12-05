@@ -1,6 +1,6 @@
 void sub_08002D7C(void);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 struct S_02025FF0 { u8 _0[0x18C0]; u16 w; };
 extern struct S_02025FF0 gMainWorkspace;
@@ -56,7 +56,7 @@ void sub_08097C88(void *obj) {
         {
             u32 *tokenTable;
             tokenTable = (u32 *)0x08671BB0;
-            sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *tokenTable);
+            startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *tokenTable);
         }
     }
 }

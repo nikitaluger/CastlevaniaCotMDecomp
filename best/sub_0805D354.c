@@ -5,11 +5,11 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern u8 *allocEffectPart(void);
 extern void sub_0805D90C(u8 *);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern u8 gParamEffectAnimData[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 struct EffectPart {
     u8 f0;
@@ -125,8 +125,8 @@ main:
     *(u16 *)(entity + 2) |= 0x1000;
     slot = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + slot * 2) = zero;
-    callbacks = gMainObjTimerCallbacks;
-    do { do { _call_via_r2(entity + 0x18, entity + 0x22, *callbacks); } while (0); } while (0);
+    callbacks = gScriptCmdCallbackTable;
+    do { do { startScriptStep(entity + 0x18, entity + 0x22, *callbacks); } while (0); } while (0);
     slot_w1 = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + slot_w1 * 2) += 1;
     slot_w2 = *(s16 *)(entity + 0x22);

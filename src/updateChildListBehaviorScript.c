@@ -7,7 +7,7 @@ void updateActorWorldPosition(void *);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void sub_08056BD8(void *, void *);
 void sub_08056BF0(void *, void *);
 
@@ -46,7 +46,7 @@ void updateChildListBehaviorScript(void *entity)
       *((u8 *) (stepPtr + 0x19)) = 0;
     }
     argAddr = 0x08671BB0;
-    sub_080C31E4(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *((u32 *) argAddr));
+    startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *((u32 *) argAddr));
     {
       u8 *stepPtr;
       stepPtr = (u8 *) ((((u32) (*((s16 *) (((u8 *) entity) + 0x22)))) * 2) + ((u32) entity));

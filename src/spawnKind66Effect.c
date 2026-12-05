@@ -12,7 +12,7 @@ struct MoveParam { s32 velX; s32 velY; };
 extern struct FrameDef gEffectGfxTable[];
 extern struct MoveParam gKind66Velocities[];
 extern u16 gKind66GfxParams[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -21,7 +21,7 @@ extern void initSharedSpriteGraphics(void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void _call_via_r1(u8 *, u32);
-extern void _call_via_r2(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 extern void updateActorEffectSubObject(void);
 
 void spawnKind66Effect(u8 *entity) {
@@ -71,9 +71,9 @@ cont:
     mover->desc->owner = (u32)sprite;
     *(u16 *)(entity + 2) |= 0x1000;
     *(u8 *)(entity + (u32)(*(s16 *)(entity + 0x22)) * 2 + 0x19) = 0;
-    callbackTable = &gMainObjTimerCallbacks;
+    callbackTable = &gScriptCmdCallbackTable;
     scriptPtr = entity + 0x18;
-    _call_via_r2(scriptPtr, entity + 0x22, *callbackTable);
+    startScriptStep(scriptPtr, entity + 0x22, *callbackTable);
     *(u8 *)(entity + (u32)(*(s16 *)(entity + 0x22)) * 2 + 0x19) += 1;
     stepPtr = scriptPtr + (u32)(*(s16 *)(entity + 0x22)) * 2;
     _call_via_r1(entity, *(u32 *)(*(u32 *)(entity + 0x14) + *(u8 *)stepPtr * 4));

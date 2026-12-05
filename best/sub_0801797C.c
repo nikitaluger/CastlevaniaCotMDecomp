@@ -2,7 +2,7 @@ void setAnimationFrame(s32, void *, u16, u8);
 s32 getSpriteFacingSign(s32);
 s32 divInt32(s32, s32);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 void sub_0801797C(void *arg0) {
     s32 r0_a1;
@@ -73,6 +73,6 @@ if (0) goto __repair_rows; r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
         *(u16 *)(r5 + 0x24) = r0_a1;
         *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         t2 = (u32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, (s32)*t2);
+        startScriptStep(self + 0x18, self + 0x22, (s32)*t2);
     }
 }

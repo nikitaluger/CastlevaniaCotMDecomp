@@ -1,6 +1,6 @@
 void sub_080144D8(void *, void *);
 void sub_080144FC(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 s32 getSpriteFacingSign(void *);
 void sub_080C31E0(void *, void *);
 

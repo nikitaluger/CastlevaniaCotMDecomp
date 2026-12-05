@@ -6,7 +6,7 @@ typedef struct {
 
 void sub_080126B4(s32, s32, s32 *, s32 *);
 void sub_08012704(s32, s32, s32, s32, MoveResult *);
-s32 sub_08012A94(s32, s32, s32);
+s32 findFloorOffset(s32, s32, s32);
 s32 terrainHasSolidFlags(s32, s32);
 
 /* Move a fixed-point (x, y) by a signed distance along a cardinal direction,
@@ -22,7 +22,7 @@ void sub_0801235C(s32 distance, s32 *dir, s32 *x, s32 *y)
     sub_080126B4(distance, *dir, &dx, &dy);
     if (distance > 0) {
         if (dy > 0) {
-            clearance = sub_08012A94(*x, *y, 2);
+            clearance = findFloorOffset(*x, *y, 2);
             if (clearance <= dy) {
                 *y = *y + clearance;
                 *dir = 0xC000;
@@ -89,7 +89,7 @@ void sub_0801235C(s32 distance, s32 *dir, s32 *x, s32 *y)
         return;
     }
     if (dy > 0) {
-        clearance = sub_08012A94(*x, *y, 2);
+        clearance = findFloorOffset(*x, *y, 2);
         if (clearance <= dy) {
             *y = *y + clearance;
             *dir = 0xC000;

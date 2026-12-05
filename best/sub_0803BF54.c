@@ -4,7 +4,7 @@ extern void sub_080113A8(void *, void *);
 extern void sub_0803C5F4(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void sub_08011368(void *, void *, s32, s32);
 extern void sub_08014588(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void spawnEffectSprites(void *, void *, void *);
 
 extern s32 D_08671BB0[];
@@ -53,7 +53,7 @@ void sub_0803BF54(void *obj)
         *(s32 *)((u8 *)work + 0x10) = zero;
         *(u8 *)((u8 *)obj + *(s16 *)((u8 *)obj + 0x22) * 2 + 0x19) = 0;
         handlerTable = (s32 *)D_08671BB0;
-        sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *handlerTable);
+        startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *handlerTable);
     } else {
         spawnEffectSprites(owner, work, eff);
     }

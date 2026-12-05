@@ -9,7 +9,7 @@ struct AttrEntry { u8 _0[4]; u16 f4; u16 f6; u8 _8[0x20]; };
 extern struct AttrEntry gEffectGfxTable[];
 extern u16 gAngleEffectLayerAttrs[];
 extern s32 gTrigFuncTable;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
@@ -20,7 +20,7 @@ extern void setObjectAnimation(void *, void *, s32, s32);
 extern struct SpriteLayer *allocEffectPart(void);
 extern u16 divideInt(s32, s32);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
 
 /* Builds an entity's graphics: allocates a sprite and gfx state, sets their
@@ -80,10 +80,10 @@ cont:
     }
     *(u16 *)(entity + 2) |= EFFECT_SPRITE_READY;
     *(u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity + 0x19) = 0;
-    lit = &gMainObjTimerCallbacks;
+    lit = &gScriptCmdCallbackTable;
     childArray = entity;
     childArray += 0x18;
-    sub_080C31E4(childArray, entity + 0x22, *lit);
+    startScriptStep(childArray, entity + 0x22, *lit);
     *(u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity + 0x19) += 1;
     child = childArray + (u32)(*(s16 *)(entity + 0x22)) * 2;
     sub_080C31E0((s32)entity, *(s32 *)(*(u8 **)(entity + 0x14) + *(u8 *)child * 4));

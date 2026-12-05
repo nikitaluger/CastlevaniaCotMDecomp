@@ -3,7 +3,7 @@ void *isGameStatusFlagSet(u32);
 void playSound(u32);
 void startEffectTimer(void *, u32, void *);
 void _call_via_r3(void *, void *, u32, u32);
-void _call_via_r2(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void _call_via_r1(void *, void *);
 
 /* Spawn step for a scripted prop: point the sprite at its animation data, set
@@ -68,7 +68,7 @@ void setupScriptedPropEffectStep(void *entity)
         *(u8 *)(self + idx * 2 + 0x19) = zero;
         interpreter = (u32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
         stepBase = self + 0x18;
-        _call_via_r2(stepBase, self + 0x22, *interpreter);
+        startScriptStep(stepBase, self + 0x22, *interpreter);
 
         idx = *(s16 *)(self + 0x22);
         *(u8 *)(self + idx * 2 + 0x19) += 1;

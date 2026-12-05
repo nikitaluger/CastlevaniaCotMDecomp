@@ -3,7 +3,7 @@ extern void setEffectBehavior(void *, u8);
 extern s32 divideInt(s32, s32);
 extern void setSpriteFlipForDirection(s32, s32);
 extern void playSound(u16);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
 
@@ -91,7 +91,7 @@ do_high:
         *(u8 *)(entity + 0x19 + slot * 2) = (u8)zero;
         pBB0 = (s32 *)0x08671BB0;
         stepStream = entity + 0x18;
-        sub_080C31E4(stepStream, entity + 0x22, *pBB0);
+        startScriptStep(stepStream, entity + 0x22, *pBB0);
         slot_web = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + 0x19 + slot_web * 2) += 1;
         stepStream += *(s16 *)(entity + 0x22) * 2;

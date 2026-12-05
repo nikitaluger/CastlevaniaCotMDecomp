@@ -2,7 +2,7 @@ extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
 extern s32 sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0b {
     u8 _0[0x10];
@@ -32,7 +32,7 @@ void sub_080800A0(u8 *self) {
                 *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
                 {
                     s32 *effectData = (s32 *)0x08671BB0;
-                    sub_080C31E4(self + 0x18, self + 0x22, *effectData);
+                    startScriptStep(self + 0x18, self + 0x22, *effectData);
                 }
             }
         }

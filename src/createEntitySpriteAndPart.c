@@ -7,14 +7,14 @@ extern void setAnimationFrame(void *, void *, s32, s32); /* set animation/frame 
 extern void *allocEffectPart(void);            /* allocate a part object */
 extern void sub_080C31E0(void *, void *);   /* cleanup callback */
 extern void registerScriptObject(void *, s32);
-extern void sub_080C31E4(void *, void *, u32); /* run a script handler */
+extern void startScriptStep(void *, void *, u32); /* run a script handler */
 extern void sub_08014290(void);
 
 extern u8 gCameraState[];                     /* scroll-offset table */
 extern u8 gMainWorkspace[];                     /* global game state */
 extern u8 gSpriteAnimDataTable[];                     /* frame-control data */
 extern u8 D_080CF968[];                     /* part parameter table */
-extern u32 gMainObjTimerCallbacks[];                    /* step-script operation */
+extern u32 gScriptCmdCallbackTable[];                    /* step-script operation */
 
 struct Part {
     u8 _0; u8 f1; u8 f2; u8 f3;
@@ -104,9 +104,9 @@ body:
     }
     *(u8 *)((u32)(*(s16 *)(obj + 0x22) * 2) + (u32)obj + 0x19) = (u8)param;
     {
-        u32 *scriptCallback = (u32 *)gMainObjTimerCallbacks;
+        u32 *scriptCallback = (u32 *)gScriptCmdCallbackTable;
         u8 *scriptState = obj + 0x18;
-        sub_080C31E4(scriptState, obj + 0x22, *scriptCallback);
+        startScriptStep(scriptState, obj + 0x22, *scriptCallback);
         {
             u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(obj + 0x22) * 2) + (u32)obj + 0x19);
             *stepBytePtr = (u8)(*stepBytePtr + 1);

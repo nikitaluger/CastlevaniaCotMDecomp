@@ -4,10 +4,10 @@ extern s32 findKindIndex(void);
 extern void initSpriteGraphics(void *, void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 palette; };
 extern struct S_02025FF0 gMainWorkspace;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 struct Entity {
   u8 _0[2]; u16 flags; u8 _1[0x14 - 4]; u32 stepHandlers; u8 _2[0x22 - 0x18];
   s16 stepIndex; u32 failHandler; u8 _3[0x38 - 0x28]; u32 sprite; u32 motion;
@@ -68,9 +68,9 @@ Lcont:
   words = (u16 *)entity;
   ((u8 *)(&words[stepIndex]))[0x19] = 0;
   {
-    u32 *scriptTable = &gMainObjTimerCallbacks;
+    u32 *scriptTable = &gScriptCmdCallbackTable;
     scriptSteps = ((u8 *)entity) + 0x18;
-    sub_080C31E4(scriptSteps, ((u8 *)entity) + 0x22, *scriptTable);
+    startScriptStep(scriptSteps, ((u8 *)entity) + 0x22, *scriptTable);
   }
   stepIndex = entity->stepIndex;
   words = (u16 *)entity;

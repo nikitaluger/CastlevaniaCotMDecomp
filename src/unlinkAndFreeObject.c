@@ -1,10 +1,10 @@
-extern void *D_020202A8;
+extern void *gEntityListHead;
 void sub_080008A0(void *, s32);
 
 /* Unlink the given object from the global object list and free it. */
 void unlinkAndFreeObject(void *arg0) {
     void *entry = arg0;
-    void *cur = D_020202A8;
+    void *cur = gEntityListHead;
     void *prev = NULL;
 
     if (cur != NULL) {
@@ -18,7 +18,7 @@ void unlinkAndFreeObject(void *arg0) {
 found:
     *(u8 *)cur &= 0x7F;
     if (prev == NULL) {
-        D_020202A8 = *(void **)((u8 *)cur + 0x20);
+        gEntityListHead = *(void **)((u8 *)cur + 0x20);
     } else {
         *(void **)((u8 *)prev + 0x20) = *(void **)((u8 *)cur + 0x20);
     }

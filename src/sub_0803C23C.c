@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080144D8(void *, void *);
 extern void sub_080144FC(void *, void *);
 extern void spawnEffectSprites(u32, u32, u32);
@@ -12,7 +12,7 @@ void sub_0803C818(void *arg0) {
     *(u8 *)((u8 *)arg0 + (s32)*(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = z;
     lit = (void **)0x08671BB0;
     r5 = (u8 *)arg0 + 0x18;
-    sub_080C31E4(r5, (u8 *)arg0 + 0x22, (s32)*lit);
+    startScriptStep(r5, (u8 *)arg0 + 0x22, (s32)*lit);
     *(u8 *)((u8 *)arg0 + (s32)*(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) += 1;
     r5 += (s32)*(s16 *)((u8 *)arg0 + 0x22) * 2;
     sub_080C31E0(arg0, *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 0x14) + *(u8 *)r5 * 4));

@@ -7,12 +7,12 @@ extern s32 findKindIndex(s32);
 extern void setSpriteFlipForDirection(void *, s32);
 extern void initSpriteGraphics(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /* Spawn an attack at a randomized offset from its owner: allocate a sprite and
  * work state, pick the animation slot, set graphics/world position relative to
@@ -97,9 +97,9 @@ cont:
     *(u8 *)((u32)(*(s16 *)(owner + 0x22) * 2) + (u32)owner + 0x19) = 0;
 
     {
-        u32 *scriptTable = (u32 *)gMainObjTimerCallbacks;
+        u32 *scriptTable = (u32 *)gScriptCmdCallbackTable;
         u8 *scriptSteps = owner + 0x18;
-        sub_080C31E4(scriptSteps, owner + 0x22, *scriptTable);
+        startScriptStep(scriptSteps, owner + 0x22, *scriptTable);
 
         {
             u8 *stepCounter = (u8 *)((u32)(*(s16 *)(owner + 0x22) * 2) + (u32)owner + 0x19);

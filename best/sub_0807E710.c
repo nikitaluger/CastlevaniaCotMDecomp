@@ -8,8 +8,8 @@ void startEffectTimer(void *a, s32 b, void *c);
 void setDirectionVector(void *a, u8 b);
 void *sub_08016A2C(void);
 void sub_080C31E0(void *a, void *b);
-void sub_080C31E4(void *a, void *b, s32 c);
-extern s32 gMainObjTimerCallbacks[];
+void startScriptStep(void *a, void *b, s32 c);
+extern s32 gScriptCmdCallbackTable[];
 void sub_0807E710(void *arg0)
 {
   u8 new_var3;
@@ -17,8 +17,8 @@ void sub_0807E710(void *arg0)
   unsigned int new_var;
   u8 *p = base + 4;
   u8 *new_var2;
-  u8 *dff0 = gMainWorkspace;
   u8 *cbase = gGameStatus;
+  u8 *dff0 = gMainWorkspace;
   u8 *pcopy = base + 4;
   void *a;
   u8 *temp;
@@ -28,27 +28,26 @@ void sub_0807E710(void *arg0)
   *((void **) (temp + 0x2C)) = a;
   if (0 == a)
   {
-    cleanupFailedEffectSpawn(arg0);
+    do { cleanupFailedEffectSpawn(arg0); } while (0);
     return;
   }
   *((u32 *) ((base + 4) + 0x30)) = (*((u32 *) ((base + 4) + 0x38)) = 0);
   *((u32 *) ((base + 4) + 0x34)) = 0;
-  temp2 = (*((u8 *) (dff0 + 0x1510))) & 1;
   *((u32 *) ((base + 4) + 0x3C)) = 0;
+  temp2 = (*((u8 *) (dff0 + 0x1510))) & 1;
   *((u8 *) ((*((u8 **) ((base + 4) + 0x2C))) + 1)) = temp2;
   *((u8 *) ((*((u8 **) ((base + 4) + 0x2C))) + 2)) = 2;
   *((u8 *) ((*((u8 **) ((base + 4) + 0x2C))) + 3)) = 8;
-  *((u16 *) ((*((u8 **) (p + 0x2C))) + 4)) = *((u8 *) (cbase + 0x304));
+  do { *((u16 *) ((*((u8 **) (p + 0x2C))) + 4)) = *((u8 *) (cbase + 0x304));
   new_var2 = (*((u8 **) (p + 0x2C))) + 6;
-  *((u16 *) ((*((u8 **) (p + 0x2C))) + 8)) = 4;
-  *((u16 *) new_var2) = 4;
+  *((u16 *) ((*((u8 **) (p + 0x2C))) + 8)) = *((u16 *) new_var2) = 4;
   *((u16 *) ((*((u8 **) (p + 0x2C))) + 0xA)) = 0;
   *((u16 *) ((*((u8 **) (p + 0x2C))) + 0xC)) = 0;
   *((u16 *) ((*((u8 **) (p + 0x2C))) + 0xE)) = scalePercentSaturate16(*((u16 *) (cbase + 0x2E2)), 0x47);
   *((u16 *) ((*((u8 **) (p + 0x2C))) + 0x16)) = 0x0F;
   *((u16 *) ((*((u8 **) (p + 0x2C))) + 0x18)) = 0x65;
   arg0 = p;
-  arg0 = arg0 + 0x44;
+  arg0 = arg0 + 0x44; } while (0);
   *((void **) ((*((u8 **) (p + 0x2C))) + 0x10)) = a;
   *((void **) (p + 0x18)) = *((void **) (((u8 *) arg0) + 0x24));
   *((void **) (((u8 *) arg0) + 0x24)) = (void *) 0x0808449D;
@@ -98,12 +97,12 @@ void sub_0807E710(void *arg0)
     }
   }
   *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) = 0;
-  new_var2 = (u32 *) gMainObjTimerCallbacks;
+  new_var2 = (u32 *) gScriptCmdCallbackTable;
   {
     u8 *p18 = ((u8 *) arg0) + 0x18;
     u32 *wp = new_var2;
     new_var = 2;
-    sub_080C31E4(p18, ((u8 *) arg0) + 0x22, *wp);
+    startScriptStep(p18, ((u8 *) arg0) + 0x22, *wp);
     {
       u8 *q = (u8 *) ((((u32) ((*((s16 *) (((u8 *) arg0) + 0x22))) * new_var)) + ((u32) arg0)) + 0x19);
       *q = (u8) ((*q) + 1);

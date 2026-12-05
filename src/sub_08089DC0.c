@@ -1,10 +1,10 @@
 extern u32 gMainWorkspace[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void stepDelayTimer(void *, void *);
 void sub_0806D588(void *, void *);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Refresh an entity's display: redraw it from its sprite in the normal mode,
  * or update only its render object's screen position in the special mode. */
@@ -35,7 +35,7 @@ void sub_08089630(void *entity)
         *(u16 *)(screenObj + 2) |= 0x10;
         gMainWorkspace[7] = 4;
         *(u8 *)(e + *(s16 *)(e + 0x22) * 2 + 0x19) = zero;
-        sub_080C31E4(e + 0x18, e + 0x22, gMainObjTimerCallbacks);
+        startScriptStep(e + 0x18, e + 0x22, gScriptCmdCallbackTable);
     }
     stepDelayTimer(animState + 0x20, screenObj);
     sub_0806D588(screenObj, pos);
@@ -53,7 +53,7 @@ void sub_080897EC(void *entity)
     {
         gMainWorkspace[7] = 4;
         *(u8 *)(e + *(s16 *)(e + 0x22) * 2 + 0x19) = 0;
-        sub_080C31E4(e + 0x18, e + 0x22, gMainObjTimerCallbacks);
+        startScriptStep(e + 0x18, e + 0x22, gScriptCmdCallbackTable);
     }
     sub_0806D588(screenObj, pos);
 }

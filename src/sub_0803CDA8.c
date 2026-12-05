@@ -1,7 +1,7 @@
 s32 setAnimationFrame(s32, s32, s32, s32);
 s32 stepAnimationTrack(s32, s32);
 s32 setSpriteFacingToTarget(s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Script step: refresh the sprite's facing flag and animation from the work
  * object; when the animator's done bit is set, switch to frame 0xC, clear this
@@ -24,6 +24,6 @@ void sub_0803CDA8(void *self) {
         setAnimationFrame(sprite, animator, 0xC, 0);
         *(((s8 *)(((*((s16 *)(((s8 *)self) + 0x22))) * 2) + self)) + 0x19) = 0;
         advanceCmd = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *advanceCmd);
+        startScriptStep(self + 0x18, self + 0x22, *advanceCmd);
     }
 }

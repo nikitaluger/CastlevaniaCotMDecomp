@@ -6,7 +6,7 @@ extern u8 gCameraState[];                    /* scroll rows and input state */
 extern u8 gMainWorkspace[];                  /* shared game-work buffer */
 extern void startEffectTimer(void *, u32, void *);
 extern void queuePaletteEffect(s32, s32, s32);
-extern void _call_via_r2(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void _call_via_r1(void *, s32);
 
 void initActorEffectParts(struct AttachedEffectEntity *entity)
@@ -54,7 +54,7 @@ void initActorEffectParts(struct AttachedEffectEntity *entity)
     }
     timerCallbacks = (u32 *) MAIN_OBJ_TIMER_CALLBACK_TABLE;
     parts = entityBytes + 0x18; /* reused as the animation-step cursor */
-    _call_via_r2(parts, entityBytes + 0x22, *timerCallbacks);
+    startScriptStep(parts, entityBytes + 0x22, *timerCallbacks);
     {
         u8 *frame = (u8 *) ((((s16) (*((s16 *) (((char *) entityBytes) + 0x22)))) * 2) + ((u32) entityBytes));
         frame[0x19] = frame[0x19] + 1;

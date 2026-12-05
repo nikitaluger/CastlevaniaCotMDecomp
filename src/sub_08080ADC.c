@@ -3,7 +3,7 @@ void *allocEffectPart(void *);
 void cleanupFailedEffectSpawn(void *);
 s16 scalePercentSaturate16(u16, u16);
 void sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 struct R7 {
     u8 _0[0x18];
@@ -104,7 +104,7 @@ void sub_08080ADC(u8 *arg0) {
         u8 *b;
         u32 *slot = (u32 *)0x08671BB0;
         p18 = arg0 + 0x18;
-        sub_080C31E4(p18, arg0 + 0x22, *slot);
+        startScriptStep(p18, arg0 + 0x22, *slot);
         b = (u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0);
         *(u8 *)(b + 0x19) = *(u8 *)(b + 0x19) + 1;
     }

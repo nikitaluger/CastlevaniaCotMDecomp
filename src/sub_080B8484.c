@@ -12,7 +12,7 @@ extern struct GameState gMainWorkspace;
 extern void setSpriteFacingToTarget(s32, s32);
 extern void sub_0808E9EC(void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080B8484(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -27,7 +27,7 @@ void sub_080B8484(void *arg0) {
         {
             s32 *stepCallback = (s32 *)0x08671BB0;
             scriptEntry = self + 0x18;
-            sub_080C31E4(scriptEntry, self + 0x22, *stepCallback);
+            startScriptStep(scriptEntry, self + 0x22, *stepCallback);
         }
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         scriptEntry = scriptEntry + *(s16 *)(self + 0x22) * 2;

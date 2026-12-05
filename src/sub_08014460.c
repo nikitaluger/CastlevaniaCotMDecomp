@@ -39,4 +39,4 @@ void sub_08014460(void *arg0)
 }
 
 extern void freeMotionTracker(void);
-void sub_08014060(void *arg0);
+void expireMotionClearFlag8(void *arg0);

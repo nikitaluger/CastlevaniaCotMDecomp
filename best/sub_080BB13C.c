@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_08098684(void *, u8, s8);
 extern u8 gMainWorkspace[];
 
@@ -38,7 +38,7 @@ void sub_080BB13C(void *entity)
     {
         s32 *dispatchArg = (s32 *)0x08671BB0;
         stepBase = self + 0x18;
-        do { sub_080C31E4(stepBase, self + 0x22, *dispatchArg); } while (0);
+        do { startScriptStep(stepBase, self + 0x22, *dispatchArg); } while (0);
     }
     *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) += 1;
     stepBase += (*(s16 *)(self + 0x22)) * 2;

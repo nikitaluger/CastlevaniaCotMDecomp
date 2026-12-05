@@ -1,7 +1,7 @@
 s32 setObjectAnimation(s32, s32, s32, s32);
 s32 advanceAnimTrack(s32, s32);
 s32 executeMoveCommand(void *, s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Sprite-step script callback: switch the companion sprite to animation 0x33
  * and refresh it, advance the work state's movement, clear a field when flags
@@ -27,6 +27,6 @@ void sub_080B49AC(void *entity)
   {
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) entity) + 0x22))) * 2) + entity)) + 0x19)) = 0;
     dispatchArg = 0x08671BB0;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *((s32 *) dispatchArg));
+    startScriptStep(entity + 0x18, entity + 0x22, *((s32 *) dispatchArg));
   }
 }

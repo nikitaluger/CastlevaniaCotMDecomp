@@ -1,14 +1,14 @@
 extern void stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_08005E80(s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct S_D {
     u8 _0[0x14];
     s32 state14;
 };
 extern struct S_D gMainWorkspace;
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 extern u8 D_0850D638;
 
 /* Actor tick: when the global state (+0x14) is 6, play the animation at
@@ -25,8 +25,8 @@ void sub_0808AA78(void *arg0) {
         sub_08005E80(0x199);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
-            s32 *advanceTable = &gMainObjTimerCallbacks;
-            sub_080C31E4(self + 0x18, self + 0x22, *advanceTable);
+            s32 *advanceTable = &gScriptCmdCallbackTable;
+            startScriptStep(self + 0x18, self + 0x22, *advanceTable);
         }
     }
 }

@@ -25,12 +25,12 @@ extern void setAnimationFrame(struct SpawnSprite *a, u8 *b, int c, int d);
 extern void setSpriteFacingToTarget(struct SpawnSprite *a, u32 b);
 extern struct SpawnEntity *allocEffectPart(void);
 extern void sub_080C31E0(void *a, u32 b);
-extern void sub_080C31E4(u8 *a, s16 *b, u32 c);
+extern void startScriptStep(u8 *a, s16 *b, u32 c);
 extern void registerScriptObject(void *a, u32 b);
 extern u8 gCameraState[]; extern u8 gMainWorkspace[]; extern struct GfxDef40 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[]; extern struct SpeedEntry gEffectKindBySelector[];
 extern s16 D_080CF858[]; extern u16 gSpriteKindTable[]; extern struct GfxDef20 D_080CF5D8[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void sub_08045BC4(void *owner) {
     struct EffectLogic *logic; struct SpawnSprite *sprite;
@@ -99,8 +99,8 @@ void sub_08045BC4(void *owner) {
     do { do { registerScriptObject(owner, 0); } while (0); } while (0);
     do { do { U16(owner, 0x02) = 0x1000 | U16(owner, 0x02); } while (0); } while (0);
     U8(owner, 0x19 + (s16)U16(owner, 0x22) * 2) = zero;
-    animData = (u8 *)owner + 0x18; cmdTable = &gMainObjTimerCallbacks;
-    do { do { sub_080C31E4(animData, (s16 *)((u8 *)owner + 0x22), *cmdTable); } while (0); } while (0);
+    animData = (u8 *)owner + 0x18; cmdTable = gScriptCmdCallbackTable;
+    do { do { startScriptStep(animData, (s16 *)((u8 *)owner + 0x22), *cmdTable); } while (0); } while (0);
     { s16 slot = *((s16 *)((u8 *)owner + 0x22)); u8 *counterPtr = (u8 *)((((s32)slot)*2)+(u32)owner); counterPtr[0x19] = (u8)(counterPtr[0x19]+1); }
     { s16 slot2 = *((s16 *)((u8 *)owner + 0x22)); u8 *entry = animData + (((s32)slot2)*2); do { do { sub_080C31E0(owner, *(u32 *)((((u32)(*entry))*4)+U32(owner,0x14))); } while (0); } while (0); }
 }

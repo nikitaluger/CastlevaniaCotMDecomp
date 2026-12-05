@@ -21,7 +21,8 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
     u16 spCv;
     struct Entry *e0;
     struct Entry *e1;
-    s32 g2f8;
+    s32 g2f8_1;
+    s32 g2f8_2;
     s32 v1, v2, rnd;
     s32 t0, t1;
     s32 tmp;
@@ -49,14 +50,14 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
 
     t0 = e1->unk0E;
     tmp = *(s16 *)(sp0 + 0x2F8);
-    g2f8 = tmp - 100;
-    v1 = divInt32(t0 * g2f8, 200);
+    g2f8_1 = tmp - 100;
+    v1 = divInt32(t0 * g2f8_1, 200);
     v1 += t0;
     if (v1 > 0x1388)
         v1 = 0x1388;
 
     t1 = e1->unk12;
-    v2 = divInt32(t1 * g2f8, 200);
+    v2 = divInt32(t1 * g2f8_1, 200);
     v2 += t1;
     if (v2 > 0x9C4)
         v2 = 0x9C4;
@@ -70,15 +71,19 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
         }
         else
         {
-            u16 t = r10v - 0x37;
-            u16 a = sub_080C389C(t, 10);
-            u16 b = sub_080C3824(t, 10);
+            u16 t;
+            u16 a;
+            u16 b;
+            t = r10v - 0x37;
+            a = sub_080C389C(t, 10);
+            b = sub_080C3824(t, 10);
             {
-                u8 *bp = sp0;
+                u8 *bp;
+                bp = sp0;
                 
-                g2f8 = b * 10;
+                g2f8_2 = b * 10;
                 temp = 0x30C + a;
-                if (*(u8 *)((bp + temp) + g2f8) == 1 || *(s16 *)(bp + 0x8C) == 3)
+                if (*(u8 *)((bp + temp) + g2f8_2) == 1 || *(s16 *)(bp + 0x8C) == 3)
                 {
                     sub_0805D92C(r8, r9, 6);
                     r10v = 0x4B;
@@ -89,7 +94,8 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
                 }
             }
         }
-        { u8 *g = gMainWorkspace; *(u16 *)(g + 0x1506) = r10v; }
+        { u8 *g;
+ g = gMainWorkspace; *(u16 *)(g + 0x1506) = r10v; }
     }
     else if (sp4v != 0)
     {
@@ -97,16 +103,21 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
         {
             if (sp4v <= 0x36)
             {
-                s32 tmp4 = ((s32)sp8v << 16) | 0x10000;
-                sub_0805E6A8(r8, r9, sp4v, (s16)(tmp4 >> 16));
+                
+                g2f8_2 = ((s32)sp8v << 16) | 0x10000;
+                sub_0805E6A8(r8, r9, sp4v, (s16)(g2f8_2 >> 16));
             }
             else
             {
-                u16 t = sp4v - 0x37;
-                u16 a = sub_080C389C(t, 10);
-                u16 b = sub_080C3824(t, 10);
+                u16 t;
+                u16 a;
+                u16 b;
+                t = sp4v - 0x37;
+                a = sub_080C389C(t, 10);
+                b = sub_080C3824(t, 10);
                 {
-                    u8 *bp = sp0;
+                    u8 *bp;
+                    bp = sp0;
                     if (*(u8 *)((bp + b * 10) + (0x30C + a)) == 1 || *(s16 *)(bp + 0x8C) == 3)
                     {
                         sub_0805D92C(r8, r9, 6);
@@ -118,7 +129,8 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
                     }
                 }
             }
-            { u8 *g = gMainWorkspace; *(u16 *)(g + 0x1506) = sp4v; }
+            { u8 *g;
+ g = gMainWorkspace; *(u16 *)(g + 0x1506) = sp4v; }
         }
     }
 }

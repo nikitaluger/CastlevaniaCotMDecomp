@@ -2,9 +2,9 @@ extern s32 sub_08014938(s32);
 extern s32 sub_08014900(s32);
 extern void sub_080114DC(s32, void *, s32, s32);
 extern void setSpriteFacingToTarget(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 extern s32 gScriptStepCallbacks;
 
 struct S_02025FF0 {
@@ -55,8 +55,8 @@ fail:
     *(u8 *)(self + slot * 2 + 0x19) = 0;
 call3:
     {
-        s32 *timerSlot = &gMainObjTimerCallbacks;
-        sub_080C31E4(self + 0x18, self + 0x22, *timerSlot);
+        s32 *timerSlot = &gScriptCmdCallbackTable;
+        startScriptStep(self + 0x18, self + 0x22, *timerSlot);
     }
     return;
 call4:

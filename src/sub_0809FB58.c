@@ -4,7 +4,7 @@ u16 getAngleFromDelta(s32, s32);
 void advanceMotion(void *, s32);
 void setPolarOffset(void *, s32, s32);
 s32 getAngleTurnDirection(s32, u16);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Homing actor step: advance a thrust accumulator, aim at the camera by
  * comparing the current heading to the target angle, turn toward it, compute
@@ -37,6 +37,6 @@ void sub_0809FB58(void *actor) {
     if (scriptEntry[0x19] == 0x3C) {
         scriptEntry[0x19] = 0;
         handlerTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+        startScriptStep(self + 0x18, self + 0x22, *handlerTable);
     }
 }

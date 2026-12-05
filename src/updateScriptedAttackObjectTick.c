@@ -5,7 +5,7 @@ extern void updateActorWorldPosition(void *);
 extern s32 updateObjectDisplayState(void *, void *);
 extern void applySpritePaletteVariant(void *, void *);
 extern void syncSpriteToWorldPosition(void *, void *);
-extern s32 sub_08014090(s16);
+extern s32 effectGfxAvailable(s16);
 extern s32 checkActorViewBounds(void *, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern s32 _call_via_r1(s32, s32);
@@ -82,7 +82,7 @@ void updateScriptedAttackObjectTick(void *entity)
     }
     else
     {
-        if (sub_08014090(*(s16 *)((u8 *)work + 0x1C)) == 0)
+        if (effectGfxAvailable(*(s16 *)((u8 *)work + 0x1C)) == 0)
         {
             ((struct ScriptAttackContactTarget *)*(u8 **)contactTargets)->flags |= SCRIPT_TARGET_BLOCKED_FLAG;
             ((struct ScriptAttackContactTarget *)*(u8 **)(contactTargets + 4))->flags |= SCRIPT_TARGET_BLOCKED_FLAG;

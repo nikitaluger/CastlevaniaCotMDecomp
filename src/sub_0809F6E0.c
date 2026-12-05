@@ -1,5 +1,5 @@
 void sub_080A0244(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* When this object is in mode 2 or higher, put its six attached objects into
  * mode 2, clear their flags, and run the next script command. */
@@ -36,6 +36,6 @@ void sub_0809F6E0(void *arg0)
         *flag96 = 0;
         *flag95 = 0;
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
-        sub_080C31E4(scriptBase, scriptIdx, *(s32 *)0x08671BB0);
+        startScriptStep(scriptBase, scriptIdx, *(s32 *)0x08671BB0);
     }
 }

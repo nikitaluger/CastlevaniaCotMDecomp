@@ -1,6 +1,6 @@
 extern s32 scaleByRandom(s32);
 void sub_080C31E0(void *, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 struct WorkState { u8 pad[0xEC]; u16 flipFlags; };
 
 /* AI script step: reset the work state's phase and sprite-flip flag, pick a small
@@ -28,7 +28,7 @@ void sub_080A5FD0(void *arg0) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     scriptTable = (s32 *)0x08671BB0;
     stepBase = self + 0x18;
-    sub_080C31E4(stepBase, self + 0x22, *scriptTable);
+    startScriptStep(stepBase, self + 0x22, *scriptTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     stepBase += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(s32 *)(*(u32 *)(self + 0x14) + *(u8 *)stepBase * 4));

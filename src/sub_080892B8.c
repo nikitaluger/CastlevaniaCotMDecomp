@@ -4,7 +4,7 @@
 extern void startEffectTimer(void *, s32, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 void sub_080892B8(void *entity) {
     u8 *self;
@@ -25,7 +25,7 @@ void sub_080892B8(void *entity) {
         stepDelayTimer(gfxReq, sprite);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         cbTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *cbTable);
+        startScriptStep(self + 0x18, self + 0x22, *cbTable);
     }
     sub_0806D588(sprite, position);
 }

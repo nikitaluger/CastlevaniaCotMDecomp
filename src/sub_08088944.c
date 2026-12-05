@@ -3,7 +3,7 @@ struct S_02025FF0_14B8 { u8 _0[0x14B8]; u32 activeFlag; };
 extern struct S_02025FF0_14B8 D_02025FF0_14B8;
 s32 stepDelayTimer(void *, void *);
 void sub_0806D588(void *, void *);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void sub_080C31E0(void *, void *);
 void startEffectTimer(void *, u32, u32);
 
@@ -20,7 +20,7 @@ void sub_080888F4(void *arg0) {
         gMainWorkspace[7] = 2;
         *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) = result;
         callback = (u32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *callback);
+        startScriptStep(self + 0x18, self + 0x22, *callback);
     }
     sub_0806D588(sprite, pos);
 }
@@ -38,7 +38,7 @@ void sub_08088944(void *arg0) {
         startEffectTimer(mover + 0x20, 0, 0x08500D8C);
         *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) = 0;
         callback = (u32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *callback);
+        startScriptStep(self + 0x18, self + 0x22, *callback);
     }
     stepDelayTimer(mover + 0x20, sprite);
     sub_0806D588(sprite, pos);
@@ -57,7 +57,7 @@ void sub_08088894(void *arg0) {
         startEffectTimer(mover + 0x20, 0, 0x08500D3C);
         *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) = 0;
         callback = (u32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *callback);
+        startScriptStep(self + 0x18, self + 0x22, *callback);
     }
     stepDelayTimer(mover + 0x20, sprite);
     sub_0806D588(sprite, pos);

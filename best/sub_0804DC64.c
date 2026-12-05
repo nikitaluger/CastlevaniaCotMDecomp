@@ -59,20 +59,20 @@ extern u8 D_080CF9DC[];
 extern u8 D_080CF9FC[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, u32, u32, u32);
 extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, void *);
 extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *,  u8 *);
-extern void sub_0804E470(u8 *, u8 *);
+extern void copyParamGroupsFromTable(u8 *, u8 *);
 extern void sub_08013C8C(u8 *, s32);
 extern void updateFacingFlipTimer(u8 *, u8 *, u16 *, s32, s32);
 extern s32 getSpriteFacingSign(u8 *);
 extern void sub_0804E410(void *);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 struct __rows_ext_4
 {
   char pad[0x8];
@@ -93,6 +93,8 @@ struct __rows_D_080CF9FC_8
 };
 void sub_0804DC64(struct E5B *entity)
 {
+int __repair_constant = 8;
+
     u8 *__base_gMainWorkspace;
   char *__repair_addr;
   unsigned char *__repair_loop_constant;
@@ -102,7 +104,6 @@ void sub_0804DC64(struct E5B *entity)
   struct Coord5B *coord;
   u8 *gfxInit;
   u8 *ext;
-  u8 *part;
   u8 *part_1;
   u8 *part_2;
   u8 *gfxAttrs;
@@ -154,7 +155,7 @@ void sub_0804DC64(struct E5B *entity)
     goto fail;
   }
   part_1[1] = 0;
-  part_1[2] = 8;
+  part_1[2] = __repair_constant;
   part_1[3] = 1;
   *((u16 *) (part_1 + 4)) = (unsigned short) (*((u16 *) gfxAttrs));
   *((u16 *) (part_1 + 6)) = *((u16 *) __base_D_080CF9DC);
@@ -165,11 +166,11 @@ void sub_0804DC64(struct E5B *entity)
   *((u32 *) (part_1 + 0x10)) = (u32) sprite;
   *((u16 *) (part_1 + 0x14)) = 0;
   attr = (((*((u16 *) sprite)) & 0xC00) | ((((s32) ((s16) state->animSlot)) << 6) + 0x200)) | ((((u32) ((u16) state->animSlot)) + 8) << 12);
-  *((u16 *) sprite) = (u16) attr;
   sprite->gfxId = 0x8000000A;
+  *((u16 *) sprite) = (u16) attr;
   __base_gMainWorkspace = gMainWorkspace;
   *((u16 *) sprite) = (u16) (attr | (*((u16 *) (__base_gMainWorkspace + 0x18C2))));
-  camera = gCameraState;
+  do { do { do { camera = gCameraState; } while (0); } while (0); } while (0);
   ws = __base_gMainWorkspace + 0x18A8;
   scrollIdx = (((u32) (*ws)) + 1) * 0x40;
   sprite->sx = state->x - (((*((u32 *) ((gCameraState + 0x1278) + scrollIdx))) + 0x8000) & 0xFFFF0000);
@@ -189,36 +190,36 @@ void sub_0804DC64(struct E5B *entity)
       goto fail;
     }
     part_2[1] = 0;
-    part_2[2] = 8;
     part_2[3] = 1;
+    part_2[2] = 8;
     *((u16 *) (part_2 + 4)) = *((u16 *) ((__repair_loop_constant + (0x5B * 40)) + 4));
     *((u16 *) (part_2 + 6)) = ((struct __rows_D_080CF9FC_8 *) D_080CF9FC)->e[i].m0;
     *((u16 *) (part_2 + 8)) = ((struct __rows_D_080CF9FC_8 *) D_080CF9FC)->e[i].m2;
     *((u16 *) (part_2 + 0xA)) = ((struct __rows_D_080CF9FC_8 *) D_080CF9FC)->e[i].m4;
     *((u16 *) (part_2 + 0xC)) = ((struct __rows_D_080CF9FC_8 *) D_080CF9FC)->e[i].m6;
+    i++;
     *((u16 *) (part_2 + 0xE)) = *((u16 *) ((__repair_loop_constant + (0x5B * 40)) + 6));
     *((u32 *) (part_2 + 0x10)) = (u32) sprite;
     *((u16 *) (part_2 + 0x14)) = 0;
-    i++;
   }
   while ((i - 1) <= (1 - 1));
-  part = (u8 *) allocEffectPart();
-  *((u32 *) (ext + 0x10)) = (u32) part;
-  if (part == 0)
+  part_2 = (u8 *) allocEffectPart();
+  *((u32 *) (ext + 0x10)) = (u32) part_2;
+  if (part_2 == 0)
   {
     goto fail;
   }
-  part[1] = 0;
-  part[3] = 1;
-  part[2] = 8;
-  *((u16 *) (part + 4)) = *((u16 *) (D_080CB2B8 + (0x5B * 20)));
-  *((u16 *) (part + 6)) = *((u16 *) (D_080CF9FC + 0x10));
-  *((u16 *) (part + 8)) = *((u16 *) (D_080CF9FC + 0x12));
-  *((u16 *) (part + 0xA)) = *((u16 *) (D_080CF9FC + 0x14));
-  *((u16 *) (part + 0xC)) = *((u16 *) (D_080CF9FC + 0x16));
-  *((u16 *) (part + 0xE)) = *((u16 *) ((D_080CB2B8 + (0x5B * 20)) + 6));
-  *((u32 *) (part + 0x10)) = (u32) sprite;
-  *((u16 *) (part + 0x14)) = 0;
+  do { part_2[3] = 1;
+  part_2[1] = 0;
+  part_2[2] = __repair_constant;
+  *((u16 *) (part_2 + 4)) = *((u16 *) (D_080CB2B8 + (0x5B * 20)));
+  *((u16 *) (part_2 + 6)) = *((u16 *) (D_080CF9FC + 0x10));
+  *((u16 *) (part_2 + 8)) = *((u16 *) (D_080CF9FC + 0x12));
+  *((u16 *) (part_2 + 0xA)) = *((u16 *) (D_080CF9FC + 0x14));
+  *((u16 *) (part_2 + 0xC)) = *((u16 *) (D_080CF9FC + 0x16));
+  *((u16 *) (part_2 + 0xE)) = *((u16 *) ((D_080CB2B8 + (0x5B * 20)) + 6)); } while (0);
+  *((u32 *) (part_2 + 0x10)) = (u32) sprite;
+  *((u16 *) (part_2 + 0x14)) = 0;
   updateFacingFlipTimer((u8 *) sprite, (u8 *) state, (u16 *) ext, 0x5A, 0x78);
   facing = (u32) getSpriteFacingSign((u8 *) sprite);
   if (((s32) facing) > 0)
@@ -230,12 +231,12 @@ void sub_0804DC64(struct E5B *entity)
     state->f10 = 0xFFFFA000;
   }
   setAnimationFrame((u8 *) sprite,  gfxInit);
-  sub_0804E470(ext, (u8 *) sprite);
+  copyParamGroupsFromTable(ext, (u8 *) sprite);
   sub_08013C8C(ext, 0);
   entity->flags |= 0x1000;
   ext = (u8 *) (((u32) entity) + (((u32) entity->step) * 2));
   ext[0x19] = 0;
-  sub_080C31E4(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, gMainObjTimerCallbacks[0]);
+  startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, gScriptCmdCallbackTable[0]);
   ext[0x19] = (u8) (ext[0x19] + 1);
   ext = (((u8 *) entity) + (((u32) entity->step) * 2)) + 0x18;
   do

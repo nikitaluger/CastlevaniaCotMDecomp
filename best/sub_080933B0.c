@@ -1,6 +1,6 @@
 extern u8 *allocSpriteObject(void);
 extern s32 allocWorkSlot(u8 *, s32, s32, s32);
-extern s32 sub_08093B10(void);
+extern s32 sub_08093B10(s32);
 extern u8 *allocMotionTracker(void);
 extern s32 _call_via_r1(s32, s32);
 extern s32 _call_via_r2(s32, s32, s32);
@@ -11,9 +11,14 @@ extern u8 gCameraState[];
 extern u8 D_0866FA24[];
 extern u8 D_081007D0[];
 extern s32 gMainObjTimerCallbacks;
+inline static int inline_fn(u32 arg0, s32 arg1)
+{
+  return arg0 + ((u32) (arg1 * 2));
+}
+
 void sub_080933B0(u8 *a)
 {
-  s8 *source;
+  u8 *source;
   u8 *sprite;
   u8 *work;
   u8 *stateTail;
@@ -44,8 +49,15 @@ void sub_080933B0(u8 *a)
   u8 *temp;
   temp = a + 0xAC;
   xAdj = temp;
-  __repair_rows: { source = *((u8 **) xAdj); }
-if (0) goto __repair_rows;
+  __repair_rows:
+  {
+    source = *((u8 **) xAdj);
+  }
+
+  if (0)
+  {
+    goto __repair_rows;
+  }
   sprite = allocSpriteObject();
   if (sprite == 0)
   {
@@ -67,9 +79,7 @@ if (0) goto __repair_rows;
   off1 = 0x18C2;
   {
     u16 flags;
-    int temp2;
-    temp2 = (*((u16 *) sprite)) | (*((u16 *) (ws + off1)));
-    flags = temp2;
+    flags = (*((u16 *) sprite)) | (*((u16 *) (ws + off1)));
     zero = 0;
     *((u16 *) sprite) = flags;
   }
@@ -95,8 +105,45 @@ if (0) goto __repair_rows;
   yAdj = *((u32 *) (coordTable + tableIdx_copy));
   *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
   stateTail = work + 0x34;
-  check = sub_08093B10();
- { *((u32 *) (work + 0x34)) = (u32) check; if (check < 0) { goto fail; } obj = allocMotionTracker(); checkVal = (u32) obj; *((u32 *) (stateTail + 4)) = checkVal; if (obj == 0) { goto fail; } goto main; fail: _call_via_r1((s32) a, *((u32 *) (a + 0x24))); return; main: *((u8 *) ((*((volatile u32 *) (stateTail + 4))) + 1)) = 7; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 2)) = (u16) zero; do { do { params_1 = *((s16 **) (source + 4)); } while (0); } while (0); *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 4)) = (u16) params_1[0]; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 6)) = (u16) (params_1[1] + 1); *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 8)) = 0x10; *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 0xA)) = 8; *((u32 *) ((*((volatile u32 *) (stateTail + 4))) + 0xC)) = (u32) a; *((u32 *) (stateTail + 8)) = 0; *((u16 *) (work + 4)) = 0x10; }
+  check = sub_08093B10(*((s32 *) (sprite + 0x18)));
+  {
+    *((u32 *) (work + 0x34)) = (u32) check;
+    if (check < 0)
+    {
+      goto fail;
+    }
+    checkVal = (u32) allocMotionTracker();
+    *((u32 *) (stateTail + 4)) = checkVal;
+    if (checkVal == 0)
+    {
+      goto fail;
+    }
+    goto main;
+    fail:
+    _call_via_r1((s32) a, *((u32 *) (a + 0x24)));
+
+    return;
+    main:
+    *((u8 *) ((*((volatile u32 *) (stateTail + 4))) + 1)) = 7;
+
+    *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 2)) = (u16) zero;
+    do
+    {
+      do
+      {
+        params_1 = *((s16 **) (source + 4));
+      }
+      while (0);
+    }
+    while (0);
+    *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 4)) = (u16) params_1[0];
+    *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 6)) = (u16) (params_1[1] + 1);
+    *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 8)) = 0x10;
+    *((u16 *) ((*((volatile u32 *) (stateTail + 4))) + 0xA)) = 8;
+    *((u32 *) ((*((volatile u32 *) (stateTail + 4))) + 0xC)) = (u32) a;
+    *((u32 *) (stateTail + 8)) = 0;
+    *((u16 *) (work + 4)) = 0x10;
+  }
   {
     u8 *tableA;
     tableA = D_0866FA24;
@@ -120,6 +167,7 @@ if (0) goto __repair_rows;
   __repair_slot_1 = *((s16 *) (a + 0x22));
   *((u8 *) ((a + 0x19) + (__repair_slot_1 * 2))) += 1;
   slot = *((s16 *) (a + 0x22));
-  command = *((u8 *) ((u32) p18 + (u32) (slot * 2)));
+  command = *((u8 *) inline_fn((u32) p18, slot));
   _call_via_r1((s32) a, *((u32 *) ((*((u32 *) (a + 0x14))) + (command * 4))));
 }
+

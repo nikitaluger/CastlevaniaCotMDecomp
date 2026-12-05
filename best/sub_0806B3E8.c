@@ -7,7 +7,7 @@ extern u32 gScriptStepCallbacks;
 s32 sub_08084500(void *a, void *b, void *c, void *d);
 void sub_080C31E8(void *a, void *b, s32 c, u32 d);
 void *sub_0806D24C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
-void sub_08084AD0(void *a);
+void spawnCompanionObject(void *a);
 void setEntityForm(void *a, void *b, s32 c);
 void sub_08085440(void *a, void *b, void *c, s32 d);
 s32 sub_0806B3E8(void *a, void *b, void *c, void *d)
@@ -77,7 +77,7 @@ s32 sub_0806B3E8(void *a, void *b, void *c, void *d)
             *((u16 *) (((u8 *) res) + 0x84)) = new_var2;
             new_var3 = (new_var = r5);
             new_var5 = r6;
-            sub_08084AD0(r5);
+            spawnCompanionObject(r5);
             setEntityForm(r10, new_var5, 0x18);
             *((u32 *) (((u8 *) d) + 8)) = 0;
             {

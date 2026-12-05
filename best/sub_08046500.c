@@ -7,11 +7,11 @@ extern void setAnimationFrame(s32, void *, u16, u8);
 extern void *allocEffectPart(void);
 extern void setSpriteFlipForDirection(void *, s32);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_08046A40(void);
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 #define SETUP_LAYER(SLOT_PTR, OFF) do {                                          \
     u8 *layerAttrs = attrs + (OFF);                                             \
@@ -89,7 +89,7 @@ void sub_08046500(u8 *entity)
     spriteAttr = *(s16 *)(entity + 0x22);
     *(u16 *)(entity + 0x22) = spriteAttr + 1;
     *(u8 *)(entity + spriteAttr * 2 + 0x19) += 1;
-    do { do { sub_080C31E4(entity + 0x18, entity + 0x22, *(u32 *)gMainObjTimerCallbacks); } while (0); } while (0);
+    do { do { startScriptStep(entity + 0x18, entity + 0x22, *(u32 *)gScriptCmdCallbackTable); } while (0); } while (0);
     spriteAttr = *(s16 *)(entity + 0x22);
     *(u16 *)(entity + 0x22) = spriteAttr - 1;
     cmd = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19);

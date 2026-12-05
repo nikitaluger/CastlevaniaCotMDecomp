@@ -2,7 +2,7 @@ extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 extern u8 gSpriteAnimDataTable[];
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 inline static short __repair_store_halfword(int x)
 {
   x = ((unsigned int) x) << 16;
@@ -76,14 +76,15 @@ void sub_08039830(void *arg0)
   sprite = (u8 *) allocSpriteObject();
   if (sprite == 0)
   {
-    goto fail;
+    { ((void (*)(u8 *, u32)) 0x080C32E0)(self, *((u32 *) (self + 0x24))); return; }
   }
-  *((u32 *) (self + 0x38)) = (u32) sprite;
+  work = self + 0x38;
+  *((u32 *) work) = (u32) sprite;
   work = (u8 *) allocWorkSlot(self, 0, 0x4C, 0);
   *((u32 *) (self + 0x3C)) = (u32) work;
   if (work == 0)
   {
-    goto fail;
+    { ((void (*)(u8 *, u32)) 0x080C32E0)(self, *((u32 *) (self + 0x24))); return; }
   }
   *((u32 *) (sprite + 0x1C)) = 0x80000009;
   do
@@ -109,7 +110,8 @@ void sub_08039830(void *arg0)
     {
       *((u16 *) (sprite + 2)) &= 0xFFEF;
     }
-    temp = *((u32 *) (self + 0x5C));
+    work = self + 0x5C;
+    temp = *((u32 *) work);
     *((u32 *) (work + 8)) = temp - ((u32 *) 0x080CF140)[variant];
     *((u32 *) (work + 0xC)) = (*((u32 *) (self + 0x6C))) + ((struct __rows_tbl_8 *) ((u32 *) 0x080CF140))->e[variant].m4;
     *((u32 *) (work + 0x10)) = 0;
@@ -124,11 +126,13 @@ void sub_08039830(void *arg0)
     t2 = (u32 *) 0x080CF158;
     if (self[0x80])
     {
+do {
       *((u32 *) (work + 0x10)) = -t1[variant];
       *((u32 *) (work + 8)) = (*((u32 *) (self + 0x5C))) - t2[variant];
       *((u32 *) (work + 0xC)) = (*((u32 *) (self + 0x6C))) + ((struct __rows_t2_8 *) t2)->e[variant].m4;
       *((u32 *) (work + 0x14)) = ((struct __rows_t1_8 *) t1)->e[variant].m4;
-    }
+} while (0);
+}
     else
     {
       *((u32 *) (work + 0x10)) = t1[variant];
@@ -147,7 +151,7 @@ void sub_08039830(void *arg0)
   *((u16 *) (work + 0x22)) = slot;
   if ((*((u16 *) (work + 0x22))) < 0)
   {
-    goto fail;
+    { ((void (*)(u8 *, u32)) 0x080C32E0)(self, *((u32 *) (self + 0x24))); return; }
   }
   attrs = (u16) (((slot << 6) + 0x200) + ((slot + 8) << 12));
   attrs |= *((u16 *) (gMainWorkspace + 0x18C2));
@@ -172,53 +176,53 @@ void sub_08039830(void *arg0)
   *((u32 *) (work + 0x28)) = (u32) layer;
   if (layer == 0)
   {
-    goto fail;
+    { ((void (*)(u8 *, u32)) 0x080C32E0)(self, *((u32 *) (self + 0x24))); return; }
   }
   do
   {
-    layer[2] = 8;
     layer[1] = 1;
+    layer[2] = 8;
     layer[3] = 1;
     gtbl = (u8 *) 0x080CBDD0;
   }
   while (0);
+  frame = (float) (gMainWorkspace[0x18A8] + 1);
   {
-    u32 gi;
+s32 __repair_web_y;
+
     u32 pi;
-    y = *((s16 *) (work + 0x1C));
-    gi = (((u32) y) * 40) + 4;
-    *((u16 *) (layer + 4)) = *((u16 *) (gtbl + gi));
+    __repair_web_y = *((s16 *) (work + 0x1C));
+    *((u16 *) (layer + 4)) = *((u16 *) (gtbl + ((((u32) __repair_web_y) * 40) + 4)));
     ptbl = (mode) ? ((u8 *) 0x080CF134) : ((u8 *) 0x080CF0F4);
     *((u16 *) (layer + 6)) = *((u16 *) (ptbl + 2));
     *((u16 *) (layer + 8)) = *((u16 *) (ptbl + 4));
     *((u16 *) (layer + 10)) = *((u16 *) (ptbl + 6));
     *((u16 *) (layer + 12)) = *((u16 *) (ptbl + 8));
-    frame = (((u32) (*((u16 *) (ptbl + 8)))) * 4) + ((u32) y); pi = frame * 8;
+    frame = (((u32) (*((u16 *) (ptbl + 8)))) * 4) + ((u32) __repair_web_y); pi = frame * 8;
     *((u16 *) (layer + 14)) = *((u16 *) ((gtbl + pi) + 0xC));
   }
   *((u32 *) (layer + 0x10)) = (u32) sprite;
-  frame = (float) (gMainWorkspace[0x18A8] + 1);
   x = (*((s32 *) (work + 8))) - ((((struct __rows_gCameraState_40 *) gCameraState)->e[frame].m38 + 0x8000) & 0xFFFF0000);
   *((u32 *) (work + 0x14)) = (u32) x;
   y = (*((s32 *) (work + 0x10))) - ((((struct __rows_gCameraState_40 *) gCameraState)->e[frame].m3c - 0x8000) & 0xFFFF0000);
   *((u32 *) (work + 0x18)) = (u32) y;
   *((u16 *) (self + 2)) |= 0x1000;
   {
-    s32 step;
+    
     s32 step_web1;
     u8 cmd;
-    step = *((s16 *) (self + 0x22));
-    *((u16 *) (self + 0x22)) = step + 1;
-    ((struct __rows_self_2 *) self)->e[step].m1 += 1;
-    sub_080C31E4((void *) self, (void *) (self + 0x22), *((void **) 0x08671BB0));
-    step = *((s16 *) (self + 0x22));
-    *((u16 *) (self + 0x22)) = step - 1;
+    frame = *((s16 *) (self + 0x22));
+    *((u16 *) (self + 0x22)) = frame + 1;
+    ((struct __rows_self_2 *) self)->e[frame].m1 += 1;
+    startScriptStep((void *) self, (void *) (self + 0x22), *((void **) 0x08671BB0));
+    frame = *((s16 *) (self + 0x22));
+    *((u16 *) (self + 0x22)) = frame - 1;
     step_web1 = *((s16 *) (self + 0x22));
     cmd = ((struct __rows_self_2 *) self)->e[step_web1].m0;
     sub_080C31E0((void *) self, *((void **) ((*((u32 *) (self + 0x14))) + (((u32) cmd) * 4))));
   }
   return;
-  fail:
+  
   ((void (*)(u8 *, u32)) 0x080C32E0)(self, *((u32 *) (self + 0x24)));
 
 }

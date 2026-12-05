@@ -1,5 +1,5 @@
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_03000830 { u8 pad[8]; u16 counter; };
 extern struct S_03000830 gCrossfadeGfxState;
@@ -20,7 +20,7 @@ void sub_080025BC(void *obj) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = clearValue;
         callbackEntry = (s32 *)0x08671BB0;
         entry = self + 0x18;
-        sub_080C31E4(entry, self + 0x22, *callbackEntry);
+        startScriptStep(entry, self + 0x22, *callbackEntry);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         entry += *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(obj, *(void **)((u8 *)*(u32 *)(self + 0x14) + *(u8 *)entry * 4));

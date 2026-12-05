@@ -1,12 +1,12 @@
 /* identical to sub_08018694 (matched), with its names changed by decompdecomp */
-void sub_080186C0(u16 *a, s16 b)
+void addWithCap(u16 *a, s16 b)
 {
     *a += b;
     if ((s16)*a > 0x2328)
         *a = 0x2328;
 }
 
-void sub_080186DC(u16 *a, s16 b)
+void subWithFloor(u16 *a, s16 b)
 {
     *a -= b;
     if ((s32)((u16)*a << 16) <= 0x03E70000)

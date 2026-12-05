@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void sub_080C31E8(void *, void *, void *, void *);
 static inline u8 zero_b(void) { u8 v = 0; return v; }
 static inline u16 zero_h(void) { u16 v = 0; return v; }
@@ -21,7 +21,7 @@ void sub_080180A0(void *arg0)
     *((u16 *) (state + 0x18)) = zeroHalf;
     ((u8 *) (script + ((*((s16 *) (script + 0x22))) * 2)))[0x19] = zeroByte;
     advanceFunc = (void **) 0x08671BB0;
-    sub_080C31E4(script + 0x18, script + 0x22, *advanceFunc);
+    startScriptStep(script + 0x18, script + 0x22, *advanceFunc);
   }
 }
 

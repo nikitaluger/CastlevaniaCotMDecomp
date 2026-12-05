@@ -4,13 +4,13 @@ extern s32 findKindIndex(s16);
 extern void initSpriteGraphics(void *a, void *b, void *c);
 extern void setAnimationFrame(void *a, void *b, s32 c, s32 d);
 extern void sub_080C31E0(void *a, s32 b);
-extern void sub_080C31E4(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 
 extern struct FixedEffectWorkspace gMainWorkspace;
 extern u8 gCameraState[];
 extern u32 gSpriteAnimDataTable[];
 extern s16 gProjectileFrameTable[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /* Work state allocated at the projectile entity's +0x3C. */
 struct ProjectileWork {
@@ -88,6 +88,6 @@ void createProjectileEntity(u8 *projectile) {
     *(u16 *)(projectile + 2) |= 0x1000;
     *((u8 *)((s16)*(s16 *)(projectile + 0x22) * 2 + (u32)projectile) + 0x19) = 0;
 
-    scriptCallbacks = (s32 *)gMainObjTimerCallbacks;
-    sub_080C31E4(projectile + 0x18, projectile + 0x22, *scriptCallbacks);
+    scriptCallbacks = (s32 *)gScriptCmdCallbackTable;
+    startScriptStep(projectile + 0x18, projectile + 0x22, *scriptCallbacks);
 }

@@ -10,7 +10,7 @@ extern volatile u8 gMenuState[];
 int postDisplaySprite(void *a, void *b, void *c, u32 d, u32 e);
 void decompressToVram(u32, u32);
 void sub_0806D930(void *);
-int sub_080C31E4(void *, void *, s32);
+int startScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, void *);
 struct Arg0 { u8 _0[0x14]; void *f14; u8 _18[0xA]; s16 f22; u8 _24[4]; void *f2C; };
 
@@ -89,7 +89,7 @@ void sub_0800C8AC(void *arg0) {
     sub_0806D930((void *)(0x02025368 + 0x2C4));
     *(u8 *)((u8 *)a0 + 0x22 + a0->f22 * 2 + 0x19 - 0x22) = bz;
     temp = (u8 *)a0 + 0x18;
-    sub_080C31E4(temp, (u8 *)a0 + 0x22, *fp);
+    startScriptStep(temp, (u8 *)a0 + 0x22, *fp);
     *(u8 *)((u8 *)a0 + 0x22 + a0->f22 * 2 + 0x19 - 0x22) += 1;
     v = *(u8 *)(temp + a0->f22 * 2);
     sub_080C31E0(arg0, *(void **)((u8 *)a0->f14 + v * 4));

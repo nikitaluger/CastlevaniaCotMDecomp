@@ -6,7 +6,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void setSpriteFlipForDirection(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
@@ -92,7 +92,7 @@ cont:
     {
         u32 *scriptTable = (u32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
         u8 *scriptSteps = entity + 0x18;
-        sub_080C31E4(scriptSteps, entity + 0x22, *scriptTable);
+        startScriptStep(scriptSteps, entity + 0x22, *scriptTable);
 
         {
             u8 *stepCounter = (u8 *)((u32)(*(s16 *)(entity + 0x22) * KIND_TABLE_EFFECT_STEP_STRIDE) + (u32)entity + 0x19);

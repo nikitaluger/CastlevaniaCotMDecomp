@@ -2,7 +2,7 @@ extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct ScriptedEffectKindEntry gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 gKind4CActorLayerAttrs[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -11,7 +11,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 /* Spawns a kind-0x4C actor effect: allocates a sprite and work state, builds its OAM attributes and animation from the kind tables, fills the render layer from default attributes, then advances the actor's script step; a failed allocation runs the actor's saved cleanup callback. */
@@ -70,9 +70,9 @@ ok:
         s16 stepIndex = actor->step;
         *((u8 *)(((u32)stepIndex * 2) + (u32)actor + 0x19)) = 0;
     }
-    scriptCallbacks = &gMainObjTimerCallbacks;
+    scriptCallbacks = &gScriptCmdCallbackTable;
     scriptSteps = ((u8 *)actor) + 0x18;
-    sub_080C31E4(scriptSteps, ((u8 *)actor) + 0x22, (s32)(*scriptCallbacks));
+    startScriptStep(scriptSteps, ((u8 *)actor) + 0x22, (s32)(*scriptCallbacks));
     {
         s16 stepIndex = actor->step;
         *((u8 *)(((u32)stepIndex * 2) + (u32)actor + 0x19)) += 1;

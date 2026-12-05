@@ -61,16 +61,20 @@ int __repair_literal;
     *((u32 *) (state + 8)) = *((u32 *) (entity + 0x24));
     *((u32 *) (entity + 0x24)) = ((u32) sub_080979A4) + 1;
     {
-        s16 *p = *((s16 **) (src + 4));
-        s16 *q = p + 1;
+        s16 *p;
+        s16 *q;
+        p = *((s16 **) (src + 4));
+        q = p + 1;
         *((u32 *) (state + 0xC)) = (u32)((s32)*p << 16);
         *((u32 *) (state + 0x10)) = (u32)((s32)*q << 16);
     }
     workspace = gMainWorkspace;
     offset = 0x18C2;
     {
-        u8 *flagPtr = workspace + offset;
-        u16 flags = *(u16 *)sprite | *(u16 *)flagPtr;
+        u8 *flagPtr;
+        u16 flags;
+        flagPtr = workspace + offset;
+        coordIdx = *(u16 *)sprite; flags = coordIdx | *(u16 *)flagPtr;
         zero = 0;
         *(u16 *)sprite = flags;
     }
@@ -78,10 +82,12 @@ int __repair_literal;
     coordTable = gCameraState;
     offset -= 0x1A;
     {
-        u8 *roomIndex = workspace + offset;
+        u8 *roomIndex;
+        roomIndex = workspace + offset;
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         {
-            u8 *coordXPtr = coordTable + 0x1278;
+            u8 *coordXPtr;
+            coordXPtr = coordTable + 0x1278;
             offset = *(u32 *)(coordXPtr + coordIdx);
             *((u32 *) (sprite + 0x14)) = *((u32 *) (state + 0xC)) - ((offset + 0x8000) & 0xFFFF0000);
         }
@@ -105,7 +111,8 @@ int __repair_literal;
         return;
     }
     {
-        u8 *obj = (u8 *)effectResult;
+        u8 *obj;
+        obj = (u8 *)effectResult;
         ((struct TrackerFields2 *)obj)->f1 = 7;
         ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->f2 = (u16)zero;
         ((struct TrackerFields2 *)(*(u32 *)(state + 4)))->f4 = (u16)((s16 **)(src + 4))[0][0];

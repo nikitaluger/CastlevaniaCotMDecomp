@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void setSpriteFlipForDirection(u8 *);
 extern void sub_08031F04(void);
 extern void sub_080C31E0(u8 *, void *);
-extern void sub_080C31E4(u8 *, u8 *, void *);
+extern void startScriptStep(u8 *, u8 *, void *);
 
 struct E { u8 _0; u8 f1; u8 f2; u8 f3; u16 f4; u16 f6; u16 f8; u16 fA; u16 fC; u16 fE; u32 f10; u16 f14; };
 struct P { u8 _0[8]; s32 f8; s32 fC; u32 f10; u32 f14; u32 f18; s16 f1C; u8 _1E[4]; s16 f22; u32 f24; struct E *f28; };
@@ -19,7 +19,7 @@ struct TBL { u8 _0[4]; u16 f4; u16 f6; u8 _8[0x28-8]; };
 extern struct TBL gEffectGfxTable[];
 extern u16 gStateEffectAffineParams[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void sub_08031B60(struct Arg0 *arg0) {
     u8 *obj;
@@ -91,7 +91,7 @@ body:
     *(u8 *)((u8 *)arg0 + 2 * arg0->f22 + 0x19) = zero;
     fp = (void **)0x08671BB0;
     a18 = (u8 *)arg0 + 0x18;
-    sub_080C31E4(a18, (u8 *)arg0 + 0x22, *fp);
+    startScriptStep(a18, (u8 *)arg0 + 0x22, *fp);
     *(u8 *)((u8 *)arg0 + 2 * arg0->f22 + 0x19) += 1;
     {
         s16 idx = arg0->f22;

@@ -11,15 +11,15 @@ extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
 extern void sub_0806AB04(void *, void *, void *, void *);
 extern void sub_0806A884(void *, void *);
-extern void sub_0806A800(void *, s32);
+extern void loadActorDefinition(void *, s32);
 extern u16 sub_0806BCD8(void *, void *, void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void sub_080C31E4(void *, void *, s32);
-extern void *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern void *gScriptCmdCallbackTable;
 extern void *gMenuScriptCallback;
-extern struct S32Table gCountdownAdjustmentTable;
+extern struct S32Table gEnemyParamTable;
 
 /* Updates one actor for the current frame: picks a target position, resets its
  * contact state, applies the camera-relative position fix, runs the special
@@ -41,15 +41,15 @@ void updateActorFrame(struct ActorUpdate *entity) {
     if (entity->kind == 0x14) {
         switch (actor->action) {
         case 2:
-            sub_0806A800(actor, 0x86);
+            loadActorDefinition(actor, 0x86);
             break;
         case 3:
-            sub_0806A800(actor, 0x87);
-            adjust = gCountdownAdjustmentTable.values[0x16 * *(s32 *)((u8 *)actor + 0x44)];
+            loadActorDefinition(actor, 0x87);
+            adjust = gEnemyParamTable.values[0x16 * *(s32 *)((u8 *)actor + 0x44)];
             if (*(u16 *)((u8 *)parent + 2) & 0x10) adjust = -adjust;
             *(s32 *)((u8 *)actor + 8) = adjust;
             *(u8 *)((u32)entity->step * 2 + (u32)entity + 0x19) = posMode;
-            { void **fnaddr = &gMainObjTimerCallbacks; sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)*fnaddr); }
+            { void **fnaddr = &gScriptCmdCallbackTable; startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)*fnaddr); }
             break;
         }
     }

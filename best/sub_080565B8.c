@@ -57,13 +57,13 @@ extern void initSpriteGraphics(struct SpawnSprite *a, u8 *b, u8 *desc);
 extern void setAnimationFrame(s32 obj, void *anim, s16 frame, u8 mode);
 extern struct SpawnEntity *allocEffectPart(void);
 extern void sub_08056B30(void *anim, s8 lastFrame, void *durations, u8 minDelay, u8 maxDelay);
-extern void sub_080C31E4(u8 *a, s16 *b, u32 c);
+extern void startScriptStep(u8 *a, s16 *b, u32 c);
 extern void updateScriptedEffectObject(void);
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u16 D_080CFBF8[];
 void sub_080565B8(void *owner)
 {
@@ -77,7 +77,6 @@ void sub_080565B8(void *owner)
   struct LogicEntityRef *entityRef;
   u16 *attrTable;
   u32 *cmdTable;
-  u8 *spriteTable;
   u8 *gfxTable;
   u8 *temp;
   u8 *temp2;
@@ -126,13 +125,12 @@ void sub_080565B8(void *owner)
   logic->entity->active = 5; logic->entity->kind = 8; logic->entity->variant = 1;
   temp3 = logic->entity;
   attrTable = D_080CFBF8;
-  spriteTable = gEffectGfxTable;
-  temp3->gfxId = ((struct SpawnSpriteDef *) (spriteTable + (((s32) logic->cfgIndex) * 40)))->gfxId;
+  temp3->gfxId = ((struct SpawnSpriteDef *) (gEffectGfxTable + (((s32) logic->cfgIndex) * 40)))->gfxId;
   logic->entity->extra0 = attrTable[0];
   logic->entity->extra1 = attrTable[1];
   logic->entity->extra2 = attrTable[2];
   logic->entity->extra3 = attrTable[3];
-  logic->entity->gfxId2 = ((struct SpawnSpriteDef *) (spriteTable + (((s32) logic->cfgIndex) * 40)))->gfxId2;
+  logic->entity->gfxId2 = ((struct SpawnSpriteDef *) (gEffectGfxTable + (((s32) logic->cfgIndex) * 40)))->gfxId2;
   logic->entity->sprite = (u32) sprite;
   {
     s32 idx = ((s32) (*((u8 *) (((u8 *) entityRef) + 9)))) * 0x24;
@@ -151,8 +149,8 @@ void sub_080565B8(void *owner)
   }
   *((u16 *) (((u8 *) owner) + 0x02)) = 0x1000 | (*((u16 *) (((u8 *) owner) + 0x02)));
   *((u8 *) (((u8 *) owner) + (0x19 + (((s16) (*((u16 *) (((u8 *) owner) + 0x22)))) * 2)))) = zero;
-  cmdTable = &gMainObjTimerCallbacks; __repair_phase_animData = ((u8 *) owner) + 0x18;
-  sub_080C31E4(__repair_phase_animData, (s16 *) (((u8 *) owner) + 0x22), *cmdTable);
+  cmdTable = &gScriptCmdCallbackTable; __repair_phase_animData = ((u8 *) owner) + 0x18;
+  startScriptStep(__repair_phase_animData, (s16 *) (((u8 *) owner) + 0x22), *cmdTable);
   {
     s16 slot = *((s16 *) (((u8 *) owner) + 0x22));
     u8 *counterPtr = (u8 *) ((((s32) slot) * 2) + ((u32) owner));

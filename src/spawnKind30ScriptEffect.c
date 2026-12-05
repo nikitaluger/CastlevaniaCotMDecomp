@@ -7,7 +7,7 @@ extern void *allocEffectPart(void);
 extern void installUpdateHandler(u8 *, u8 *, void *);
 extern void updateScriptedEffectObject(void);
 extern void sub_080C31E0(u8 *, void *);
-extern void sub_080C31E4(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 
 struct EffectPart
 {
@@ -81,7 +81,7 @@ struct EffectTemplate
 extern struct EffectTemplate gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 D_080CF460[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /* Build the kind-0x30 scripted effect: allocate its sprite and work state,
  * install its graphics and animation, attach one render layer, align the
@@ -171,9 +171,9 @@ main:
   arg0->flags |= 0x1000;
   scriptBytePtr = (u8 *) ((u32) (2 * arg0->index) + (u32) arg0) + 0x19;
   *scriptBytePtr = (u8) zero;
-  scriptOps = (u32 *) gMainObjTimerCallbacks;
+  scriptOps = (u32 *) gScriptCmdCallbackTable;
   scriptPtr = ((u8 *) arg0) + 0x18;
-  sub_080C31E4(scriptPtr, ((u8 *) arg0) + 0x22, *scriptOps);
+  startScriptStep(scriptPtr, ((u8 *) arg0) + 0x22, *scriptOps);
   scriptBytePtr = (u8 *) ((u32) (2 * arg0->index) + (u32) arg0) + 0x19;
   *scriptBytePtr = (u8) ((*scriptBytePtr) + 1);
   scriptPtr += (u32) (2 * arg0->index);

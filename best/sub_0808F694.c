@@ -1,7 +1,7 @@
 extern u8 *allocSpriteObject(void);
 extern s32 allocWorkSlot(u8 *entity, s32 heapId, s32 size, s32 slot);
 extern void sub_080C31E0(s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 *sub_08015914(void);
 extern void sub_0808FB6C(void *);
 extern void sub_0808FB8C(void *);
@@ -39,7 +39,7 @@ void sub_0808F694(u8 *a)
 u32 __repair_phase_coordIdx;
     
     u32 yAdj;
-    s32 diffY;
+    
     u8 command;
     u8 *callbacks;
     u8 *entry;
@@ -64,15 +64,18 @@ u32 __repair_phase_coordIdx;
     *(u32 *)(work + 8) = *(u32 *)(a + 0x24);
     *(u32 *)(a + 0x24) = (u32)sub_0808FB6C;
     {
-        s16 *p = *(s16 **)(src + 4);
+        s16 *p;
+        p = *(s16 **)(src + 4);
         *(u32 *)(work + 0xC) = (u32)((s32)p[0] << 16);
         *(u32 *)(work + 0x10) = (u32)((s32)p[1] << 16);
     }
     workspace = gMainWorkspace;
     offset = 0x18C2;
     {
-        u8 *flagPtr = workspace + offset;
-        u16 flags = *(u16 *)sprite | *(u16 *)flagPtr;
+        u8 *flagPtr;
+        u16 flags;
+        flagPtr = workspace + offset;
+        coordIdx = *(u16 *)sprite; flags = coordIdx | *(u16 *)flagPtr;
         zero = 0;
         *(u16 *)sprite = flags;
     }
@@ -80,7 +83,8 @@ u32 __repair_phase_coordIdx;
     coordTable = gCameraState;
     offset -= 0x1A;
     {
-        u8 *roomIndex = workspace + offset;
+        u8 *roomIndex;
+        roomIndex = workspace + offset;
         coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordXPtr = coordTable + 0x1278;
         offset = *(u32 *)(coordXPtr + coordIdx);
@@ -88,10 +92,10 @@ u32 __repair_phase_coordIdx;
         __repair_phase_coordIdx = ((u32)*roomIndex + 1) * 0x40;
         coordTable += 0x127C;
         yAdj = *(u32 *)(coordTable + __repair_phase_coordIdx);
-        diffY = *(u32 *)(work + 0x10) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
-        *(u32 *)(sprite + 0x18) = diffY;
+        __repair_phase_coordIdx = *(u32 *)(work + 0x10) - ((yAdj + 0xFFFF8000) & 0xFFFF0000);
+        *(u32 *)(sprite + 0x18) = __repair_phase_coordIdx;
     }
-    check = sub_0808FC10(diffY);
+    check = sub_0808FC10(__repair_phase_coordIdx);
     *(u32 *)work = (u32)check;
     if (check < 0) {
         sub_080C31E0((s32)a, *(u32 *)(a + 0x24));
@@ -121,7 +125,7 @@ u32 __repair_phase_coordIdx;
     entry = (u8 *)((u32)(*(s16 *)(a + 0x22)) * 2 + (u32)a);
     *(u8 *)(entry + 0x19) = 0;
     callbacks = (u8 *)0x08671BB0;
-    sub_080C31E4(a + 0x18, a + 0x22, *(s32 *)callbacks);
+    startScriptStep(a + 0x18, a + 0x22, *(s32 *)callbacks);
     entry_b1 = (u8 *)((u32)(*(s16 *)(a + 0x22)) * 2 + (u32)a);
     *(u8 *)(entry_b1 + 0x19) = *(u8 *)(entry_b1 + 0x19) + 1;
     byteIdx = *(s16 *)(a + 0x22) * 2;

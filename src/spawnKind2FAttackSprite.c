@@ -9,7 +9,7 @@ extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 struct Kind2FAttackState {
     u8 _0[8];
     s32 worldX;
@@ -48,7 +48,7 @@ struct Kind2FCameraState { u8 _0[0x1278]; u32 scrollX; u32 scrollY; };
 extern struct Kind2FCameraState gCameraState;
 extern u8 gSpriteAnimDataTable[];
 extern s16 gKind2FPoseFrameTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void spawnKind2FAttackSprite(struct Kind2FAttackParent *arg0) {
     u8 *sprite;
@@ -89,6 +89,6 @@ void spawnKind2FAttackSprite(struct Kind2FAttackParent *arg0) {
     { u32 coordOff = 0x127C; *(u32 *)(sprite + 0x18) = state->worldY - ((*(u32 *)(coordBase + coordOff + ((gMainWorkspace.frameCounter + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
     arg0->flags |= 0x1000;
     *(u8 *)((u8 *)arg0 + 2 * arg0->stepIndex + 0x19) = 0;
-    callback = (s32 *)&gMainObjTimerCallbacks;
-    _call_via_r2((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callback);
+    callback = (s32 *)&gScriptCmdCallbackTable;
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *callback);
 }

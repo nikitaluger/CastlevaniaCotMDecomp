@@ -1,11 +1,11 @@
 extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 isGameStatusFlagSet(u16);
-extern void sub_0800479C(void *, s32, s32, u16);
-extern void sub_080C31E4(void *, void *, s32);
+extern void spawnTilemapEffect(void *, s32, s32, u16);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 extern u8 gMainWorkspace[];
 extern u8 gTilemapPages[];
-extern u8 gMainObjTimerCallbacks[];
+extern u8 gScriptCmdCallbackTable[];
 extern u8 D_08100AC8[];
 
 void sub_08095D4C(void *entity) {
@@ -35,11 +35,11 @@ void sub_08095D4C(void *entity) {
         *(u8 **)(motion + 8) = D_08100AC8 + (*(u16 *)(sprite + 6) << 3);
 
         while (isGameStatusFlagSet(*(u16 *)(*(u8 **)(motion + 8) + 4))) {
-            sub_0800479C(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
+            spawnTilemapEffect(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
                          (*(s32 *)motion - 0x100000) >> 21,
                          *(s32 *)(motion + 4) >> 21,
                          *(u16 *)(*(u8 **)(motion + 8)));
-            sub_0800479C(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
+            spawnTilemapEffect(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
                          (*(s32 *)motion + 0x100000) >> 21,
                          *(s32 *)(motion + 4) >> 21,
                          *(u16 *)(*(u8 **)(motion + 8) + 2));
@@ -57,9 +57,9 @@ callAndReturn:
         slot = *(s16 *)(self + 0x22);
         *(u8 *)(self + slot * 2 + 0x19) = zero;
     }
-    msgPtr = (s32 *)gMainObjTimerCallbacks;
+    msgPtr = (s32 *)gScriptCmdCallbackTable;
     do { do { do { script = self + 0x18; } while (0); } while (0); } while (0);
-    do { do { do { sub_080C31E4(script, self + 0x22, *msgPtr); } while (0); } while (0); } while (0);
+    do { do { do { startScriptStep(script, self + 0x22, *msgPtr); } while (0); } while (0); } while (0);
 
     slot = *(s16 *)(self + 0x22);
     *(u8 *)(self + slot * 2 + 0x19) += 1;

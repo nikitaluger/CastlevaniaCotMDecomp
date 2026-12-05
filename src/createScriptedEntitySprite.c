@@ -9,7 +9,7 @@ extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 extern struct ScriptEntityWorkspace gMainWorkspace;
 extern struct ScriptEntityCamera gCameraState;
 extern u8 gSpriteAnimDataTable[];
@@ -55,5 +55,5 @@ void createScriptedEntitySprite(struct ScriptEntitySpriteOwner *owner) {
     owner->flags |= SCRIPT_ENTITY_SPRITE_READY;
     *(u8 *)((u8 *)owner + 2 * owner->stepIndex + 0x19) = 0;
     callbackEntry = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    _call_via_r2((u8 *)owner + 0x18, (u8 *)owner + 0x22, *callbackEntry);
+    startScriptStep((u8 *)owner + 0x18, (u8 *)owner + 0x22, *callbackEntry);
 }

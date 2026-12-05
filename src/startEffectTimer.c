@@ -2,7 +2,7 @@ extern u32 D_020230F0;
 extern u32 D_040000D4;
 extern u32 D_00004770;
 extern u32 D_0866CA14;
-s32 sub_080C31E4(void *, s32, s32);
+s32 startScriptStep(void *, s32, s32);
 
 /* Timed-action record: handler index +0, frames left +2, elapsed frames +4,
  * user data pointer +8, finished flag +0xC. */
@@ -47,6 +47,6 @@ s32 stepDelayTimer(void *timer, s32 sprite)
   v--;
   *(u16 *)((u8 *)timer + 0x02) = v;
   if (((u32)v << 16) == 0)
-    return sub_080C31E4(timer, sprite, *(s32 *)(*(u8 *)timer * 4 + (s32)&D_0866CA14));
+    return startScriptStep(timer, sprite, *(s32 *)(*(u8 *)timer * 4 + (s32)&D_0866CA14));
   return 1;
 }

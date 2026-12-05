@@ -10,7 +10,7 @@ extern void *allocEffectPart(void);                            /* alloc effect p
 extern void initSpriteGfx(u8 *, u8 *, s32, s32);             /* init sprite graphics */
 extern void destroyMultiPartObject(void);                             /* per-frame update */
 extern s32 _call_via_r1(u8 *, s32);                         /* indirect call */
-extern s32 _call_via_r2(u8 *, u8 *, s32);                   /* indirect call */
+extern s32 startScriptStep(u8 *, u8 *, s32);                   /* indirect call */
 
 /* Render part definition (0x34 bytes) allocated by allocEffectPart. */
 struct Effect {
@@ -72,7 +72,7 @@ struct EffectDesc {
 };
 extern struct EffectDesc gEffectGfxTable[];
 extern u16 gEffectPartParams[];  /* per-part affine/offset parameters, 4 per part */
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Build and register the three render parts, then hand control to the object's
  * destruction handler and step the script forward. */
@@ -171,10 +171,10 @@ success:
     entity->flags |= THREAD_FLAG_WAIT_SPRITE;
     zeroByte = 0;
     *(u8 *)((u8 *)entity + 2 * entity->stateIndex + 0x19) = zeroByte;
-    callbackTable = &gMainObjTimerCallbacks;
+    callbackTable = &gScriptCmdCallbackTable;
     {
         u8 *scriptByte = (u8 *)entity + 0x18;
-        _call_via_r2(scriptByte, (u8 *)entity + 0x22, *callbackTable);
+        startScriptStep(scriptByte, (u8 *)entity + 0x22, *callbackTable);
         *(u8 *)((u8 *)entity + 2 * entity->stateIndex + 0x19) = *(u8 *)((u8 *)entity + 2 * entity->stateIndex + 0x19) + 1;
         scriptByte = scriptByte + 2 * entity->stateIndex;
         _call_via_r1((u8 *)entity, *(s32 *)((u32)(*(u32 **)((u8 *)entity + 0x14)) + 4 * (*scriptByte)));

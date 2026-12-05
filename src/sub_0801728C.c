@@ -1,6 +1,6 @@
 extern u8 D_0866D550[];
 
-void sub_080184E0(void *);
+void updatePositionHistory(void *);
 void sub_080C31E0(void *, void *);
 
 /* Push a script level: install the handler table at D_0866D550, bump the
@@ -25,5 +25,5 @@ void sub_0801728C(void *arg0)
     }
 
     *(u16 *)(obj + 0x22) = *(u16 *)(obj + 0x22) - 1;
-    sub_080184E0(arg0);
+    updatePositionHistory(arg0);
 }

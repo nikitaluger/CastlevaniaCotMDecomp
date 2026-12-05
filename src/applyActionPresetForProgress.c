@@ -1,4 +1,4 @@
-extern void sub_0806A800(void *, s32);
+extern void loadActorDefinition(void *, s32);
 struct S_08086D58
 {
   u8 _0[0x14EE];
@@ -8,7 +8,7 @@ extern struct S_08086D58 gMainWorkspace;
 
 /* Gate on a global progress byte, then apply a preset from the preset table to
  * the object, choosing its variant from the object's state word. */
-void applyActionPresetForProgress(u8 *object, s32 selector)
+/* Gate on a global progress byte, then apply a preset from the preset table to the object, choosing its variant from the object's state word. */ void applyActionPresetForProgress(u8 *object, s32 selector)
 {
   int new_var;
   s32 progress;
@@ -48,15 +48,15 @@ void applyActionPresetForProgress(u8 *object, s32 selector)
     case 9:
       if ((*((u16 *) (object + 0x2C))) == 5)
       {
-        sub_0806A800(object, 0x83);
+        loadActorDefinition(object, 0x83);
       }
       if ((*((u16 *) (object + 0x2C))) == 6)
       {
-        sub_0806A800(object, 0x80);
+        loadActorDefinition(object, 0x80);
       }
       if ((*((u16 *) (object + 0x2C))) == 0xA)
       {
-        sub_0806A800(object, 0);
+        loadActorDefinition(object, 0);
         return;
       }
       break;
@@ -66,15 +66,15 @@ void applyActionPresetForProgress(u8 *object, s32 selector)
     case 12:
       if ((*((u16 *) (object + 0x2C))) == 6)
       {
-        sub_0806A800(object, 0x84);
+        loadActorDefinition(object, 0x84);
       }
       if ((*((u16 *) (object + 0x2C))) == 7)
       {
-        sub_0806A800(object, 0x81);
+        loadActorDefinition(object, 0x81);
       }
       if ((*((u16 *) (object + 0x2C))) == 0xB)
       {
-        sub_0806A800(object, 5);
+        loadActorDefinition(object, 5);
         return;
       }
       break;
@@ -82,16 +82,16 @@ void applyActionPresetForProgress(u8 *object, s32 selector)
     case 11:
       if ((*((u16 *) (object + 0x2C))) == 5)
       {
-        sub_0806A800(object, 0x85);
+        loadActorDefinition(object, 0x85);
       }
       new_var = 6;
       if ((*((u16 *) (object + 0x2C))) == new_var)
       {
-        sub_0806A800(object, 0x82);
+        loadActorDefinition(object, 0x82);
       }
       if ((*((u16 *) (object + 0x2C))) == 0xA)
       {
-        sub_0806A800(object, 0xA);
+        loadActorDefinition(object, 0xA);
       }
       break;
 

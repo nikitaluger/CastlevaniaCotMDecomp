@@ -1,6 +1,6 @@
 s32 setAnimationFrame(s32, s32, s32, s32);
 s32 setPolarOffset(void *, s32, s32);
-s32 sub_080C31E4(void *, void *, s32);
+s32 startScriptStep(void *, void *, s32);
 
 /* Update an effect's animation, then, when flag bit 0 of self+0x5C is set,
  * set its target position via setPolarOffset using an angle chosen by bit 0x10,
@@ -41,7 +41,7 @@ void sub_0801FE44(void *arg0)
     *((u8 *)(self + ((*((s16 *)(self + 0x22))) * 2) + 0x19)) = 0;
     {
       s32 *lit = (s32 *)0x08671BB0;
-      sub_080C31E4(self + 0x18, self + 0x22, *lit);
+      startScriptStep(self + 0x18, self + 0x22, *lit);
     }
   }
 }

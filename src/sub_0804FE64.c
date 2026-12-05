@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 extern u32 D_08671BB4[];
 
 /* Command step: decrement the work-state timer at +0x48; when it expires,
@@ -11,7 +11,7 @@ void sub_0804FE64(void *obj) {
         {
             u32 *callback;
             callback = D_08671BB4;
-            sub_080C31E4((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callback);
+            startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callback);
         }
     }
 }

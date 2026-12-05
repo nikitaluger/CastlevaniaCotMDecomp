@@ -1,5 +1,5 @@
 extern s32 checkGlobalStateChange(void *self, void *sprite, void *pos);
-extern s32 sub_0806D6B4(void *pos);
+extern s32 resolveHorizontalMove(void *pos);
 extern void sub_0806D588(void *sprite, void *pos);
 extern void *spawnEntity(s32 kind, s32 param1, s32 param2, s32 param3);
 extern void cullOffscreenEntity(void *self, void *sprite);
@@ -32,7 +32,7 @@ void sub_08076CD8(void *self) {
 
     if (checkGlobalStateChange(self, sprite, pos) != 0)
         goto end;
-    if (sub_0806D6B4(pos) != 0)
+    if (resolveHorizontalMove(pos) != 0)
         goto block_9;
     sub_0806D588(sprite, pos);
     timer = *(u32 *)((u8 *)pos + 0x54) - 1;

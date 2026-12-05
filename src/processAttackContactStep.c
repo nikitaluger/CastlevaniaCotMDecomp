@@ -2,7 +2,7 @@
  * the parent's hit flag, spawns contact effects along the entity's body, plays
  * a sound and starts a script step; then dispatches the current step handler. */
 extern s32 isGameStatusFlagSet(u16);
-extern void sub_0800479C(void *, s32, s32, u16);
+extern void spawnTilemapEffect(void *, s32, s32, u16);
 extern void sub_08005E80(s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
@@ -31,12 +31,12 @@ extern u8 gMainWorkspace[];
             newFlags |= oldFlags;
             *flags = (u16)newFlags;
 
-            sub_0800479C(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
+            spawnTilemapEffect(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
                          *(s32 *)motion >> 0x15,
                          (*(s32 *)((u8 *)motion + 4) - 0x100000) >> 0x15,
                          *(u16 *)((u8 *)*(void **)((u8 *)motion + 0x08) + 0));
 
-            sub_0800479C(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
+            spawnTilemapEffect(gTilemapPages + (gMainWorkspace[0x18A8] << 6),
                          *(s32 *)motion >> 0x15,
                          (*(s32 *)((u8 *)motion + 4) + 0x100000) >> 0x15,
                          *(u16 *)((u8 *)*(void **)((u8 *)motion + 0x08) + 2));

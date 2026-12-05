@@ -7,7 +7,7 @@ extern struct GameState gMainWorkspace;
 extern struct ScriptedAngleGfxEntry gEffectGfxTable[];
 extern u16 gAngleEffectAltLayerAttrs[];
 extern u32 gTrigFuncTable;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
@@ -16,7 +16,7 @@ extern s32 findKindIndex(s32);
 extern void *allocEffectPart(void);
 extern s32 divideInt(s32, s32);
 extern s32 sub_080C31E0(s32, u32);
-extern void sub_080C31E4(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 extern void updateActorEffectSubObject(void);
 
 void spawnScriptedAngleEffect(u8 *script)
@@ -90,11 +90,11 @@ void spawnScriptedAngleEffect(u8 *script)
 
     *(u16 *)(script + 2) |= EFFECT_SPRITE_READY;
     *(u8 *)(script + (s16)*(u16 *)(script + SCRIPT_STEP_INDEX_OFFSET) * 2 + 0x19) = 0;
-    cmdTable = &gMainObjTimerCallbacks;
+    cmdTable = &gScriptCmdCallbackTable;
     scriptPc = script + SCRIPT_STEP_BASE_OFFSET;
     scriptIdx = script + SCRIPT_STEP_INDEX_OFFSET;
     firstCmd = *cmdTable;
-    sub_080C31E4(scriptPc, scriptIdx, firstCmd);
+    startScriptStep(scriptPc, scriptIdx, firstCmd);
     *(u8 *)(script + (s16)*(u16 *)(script + SCRIPT_STEP_INDEX_OFFSET) * 2 + 0x19) += 1;
     scriptState = scriptPc + (s16)*(u16 *)(script + SCRIPT_STEP_INDEX_OFFSET) * 2;
     sub_080C31E0((s32)script, *(u32 *)(*(u32 *)(script + SCRIPT_STEP_TABLE_OFFSET) + *(u8 *)scriptState * 4));

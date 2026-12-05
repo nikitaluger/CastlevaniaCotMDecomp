@@ -1,7 +1,7 @@
 extern void stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_0806D588(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Low part of the main game state; mode at 0x14. */
 struct S_02025FF0_14
@@ -34,7 +34,7 @@ void sub_08088208(void *arg0)
     *(u32 *)(actorPos + 0x14) = 1;
     *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = zero;
     scriptHandlers = (s32 *)0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+    startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
   }
   stepDelayTimer(actor + 0x20, sprite);
   sub_0806D588(sprite, actorPos);

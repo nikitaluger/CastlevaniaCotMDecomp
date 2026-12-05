@@ -7,7 +7,7 @@ s32 sub_0805FEC8(u16);
 /* Zero-fill a VRAM tile block with DMA3: derive the source address from the
  * tile row and the VRAM bank bits, mirror it to the opposite 32K bank, then
  * record the address, set the palette colour and schedule the copy. */
-void loadTileGfx(u16 color, s32 tileRow, u32 size) {
+/* Zero-fill a VRAM tile block with DMA3: derive the source address from the tile row and the VRAM bank bits, mirror it to the opposite 32K bank, then record the address, set the palette colour and schedule the copy. */ void loadTileGfx(u16 color, s32 tileRow, u32 size) {
     u8 *base;
     volatile u32 *dma;
     s16 zeroWord;

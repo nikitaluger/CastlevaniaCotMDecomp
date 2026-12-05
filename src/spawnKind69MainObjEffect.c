@@ -4,7 +4,7 @@ extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void _call_via_r1(u8 *, s32);
-extern void _call_via_r2(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 /* Work state hung off the main object's +0x3C pointer. */
 struct Kind69Work {
@@ -39,7 +39,7 @@ extern struct Kind69Workspace gMainWorkspace;
 struct Kind69Scroll { u8 _0[0x1278]; u32 scrollX; u32 scrollY; };
 extern struct Kind69Scroll gCameraState;
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawns a kind-0x69 effect for a main object: allocates the sprite and its
  * 0x48-byte work state, seeds the kind and fixed-point position from the object,
@@ -78,5 +78,5 @@ void spawnKind69MainObjEffect(struct Kind69MainObj *obj) {
     obj->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)obj + 2 * obj->index + 0x19) = 0;
     callback = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    do { _call_via_r2((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callback); } while (0);
+    do { startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callback); } while (0);
 }

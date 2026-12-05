@@ -5,7 +5,7 @@ extern void initSpriteGraphics(void *, void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 findKindIndex(s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 w; };
 extern struct S_02025FF0 gMainWorkspace;
 extern u8 gSpriteAnimDataTable[];
@@ -68,7 +68,7 @@ void spawnEntitySpriteKind59(void *entity)
   }
   callbackTable = (void **) 0x08671BB0;
   stepStream = ((char *) entity) + 0x18;
-  sub_080C31E4(stepStream, ((char *) entity) + 0x22, (s32) (*callbackTable));
+  startScriptStep(stepStream, ((char *) entity) + 0x22, (s32) (*callbackTable));
   {
     u8 *stepState = (u8 *) ((((s16) (*((s16 *) (((char *) entity) + 0x22)))) * 2) + ((u32) entity));
     stepState[0x19] = stepState[0x19] + 1;

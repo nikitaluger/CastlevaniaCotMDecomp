@@ -3,7 +3,7 @@ void clearActorPool(void);
 void decompressToVram(u32 src, u32 dst);
 void copyBytes(u8 *p, u32 src, s32 n);
 void postDisplaySprite(s32 a, u32 b, u32 c, s32 d, s32 e);
-void sub_080C31E4(u8 *a, u8 *b, u32 c);
+void startScriptStep(u8 *a, u8 *b, u32 c);
 void sub_080C31E0(u8 *a, u32 b);
 
 extern u16 gCrossfadeGfxState;
@@ -71,7 +71,7 @@ void sub_0800807C(u8 *obj)
     *(u8 *)(obj + idx * 2 + 0x19) = (u8)zero2;
     pp = (u32 *)0x08671BB0;
     p = obj + 0x18;
-    sub_080C31E4(p, obj + 0x22, *pp);
+    startScriptStep(p, obj + 0x22, *pp);
     idx = *(s16 *)(obj + 0x22);
     *(u8 *)(obj + idx * 2 + 0x19) += 1;
     idx = *(s16 *)(obj + 0x22);

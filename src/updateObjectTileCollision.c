@@ -6,7 +6,7 @@ extern void cullOffscreenEntity(void *, s32);
 extern s32 checkGlobalStateChange(void *, s32, void *);
 extern void setSpriteScreenPosition(s32, void *);
 extern void spawnKind2CEntity(s32, s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern struct TilePageWorkspace gMainWorkspace;
 
 /* Advance a moving actor one frame: once the global-state guard allows it,
@@ -37,7 +37,7 @@ void updateObjectTileCollision(u8 *actor) {
         stepByte = (u8 *)((u32)(*(s16 *)(actor + 0x22)) * 2 + (u32)actor);
         *(u8 *)(stepByte + 0x19) = guard;
         callback = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        sub_080C31E4(actor + 0x18, actor + 0x22, *callback);
+        startScriptStep(actor + 0x18, actor + 0x22, *callback);
     } else {
         s32 zero;
         ((struct TileCollisionScene *)scene)->coordX = ((struct TileCollisionScene *)scene)->coordX + ((struct TileCollisionBody *)body)->offsetX;
@@ -58,7 +58,7 @@ void updateObjectTileCollision(u8 *actor) {
             stepByte = (u8 *)((u32)(*(s16 *)(actor + 0x22)) * 2 + (u32)actor);
             *(u8 *)(stepByte + 0x19) = zero;
             callback = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-            sub_080C31E4(actor + 0x18, actor + 0x22, *callback);
+            startScriptStep(actor + 0x18, actor + 0x22, *callback);
         }
     }
     setSpriteScreenPosition(sprite, bodyKeep);

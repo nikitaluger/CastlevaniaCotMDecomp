@@ -2,9 +2,9 @@ extern void sub_080BE578(void);
 extern void clearAttachedObjectAnimFlags(void *);
 extern void setAttachedObjectMode(s32, s32, void *);
 extern void setObjectModeWord(s32, s32);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void *gMainObjTimerCallbacks;
+extern void *gScriptCmdCallbackTable;
 
 /* Actor script step: reset the actor and its linked work state, load the
  * resource at 0x08440AA8, clear the work's pointer flags, configure two
@@ -32,9 +32,9 @@ void sub_080BA17C(void *arg0)
     setObjectModeWord(*(s32 *)(work + 0x1C), 1);
 
     *(s8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = (s8)zero;
-    scriptTable = &gMainObjTimerCallbacks;
+    scriptTable = &gScriptCmdCallbackTable;
     stepData = self + 0x18;
-    sub_080C31E4(stepData, self + 0x22, *scriptTable);
+    startScriptStep(stepData, self + 0x22, *scriptTable);
 
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     stepData = stepData + *(s16 *)(self + 0x22) * 2;

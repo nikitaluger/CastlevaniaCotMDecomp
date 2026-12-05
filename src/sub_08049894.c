@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_08005E80(s32);
 extern void spawnVariant2Effect(s32, s32, s32);
 
@@ -58,7 +58,7 @@ void sub_08049894(void *obj)
     *(u8 *)(obj + (s32)*(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
     frameRoutine = (const u32 *)0x08671BB0;
     slot = obj + 0x18;
-    sub_080C31E4(slot, obj + 0x22, *frameRoutine);
+    startScriptStep(slot, obj + 0x22, *frameRoutine);
     *(u8 *)(obj + (s32)*(s16 *)(obj + 0x22) * 2 + 0x19) += 1;
     slot += (s32)*(s16 *)(obj + 0x22) * 2;
     sub_080C31E0(obj, *(u32 *)((u8 *)*(u32 *)((u8 *)obj + 0x14) + *(u8 *)slot * 4));

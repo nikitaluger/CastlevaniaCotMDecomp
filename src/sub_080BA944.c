@@ -2,11 +2,11 @@ void sub_080BB940(void *, void *);
 s32 sub_08098754(void *);
 void setFacingDirection(void *, s32);
 void _call_via_r3(void *, void *, s32, s32);
-void sub_080BB984(void *, void *);
+void updateProjectileOffset(void *, void *);
 void sub_080BB9C8(void *);
 void positionAttachedParts(void *);
 void sub_080BBA08(void *);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Track the mover's direction; when it finishes, reset the step byte and
  * advance the script through the alternate callback table. */
@@ -42,7 +42,7 @@ void sub_080BA944(void *arg0) {
         {
             s32 *advanceCb;
             advanceCb = (s32 *)0x08671BB0;
-            _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+            startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
         }
     }
 }
@@ -52,7 +52,7 @@ void sub_080BA944(void *arg0) {
 void sub_080BA998(void *arg0) {
     u8 *actor = (u8 *)arg0;
     void *work = *(void **)(actor + 0x3C);
-    sub_080BB984(work, (u8 *)work + 0x48);
+    updateProjectileOffset(work, (u8 *)work + 0x48);
     sub_080BB9C8(arg0);
     if (*(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) == 0x0C) {
         positionAttachedParts(arg0);
@@ -62,7 +62,7 @@ void sub_080BA998(void *arg0) {
         {
             s32 *advanceCb;
             advanceCb = (s32 *)0x08671BB0;
-            _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+            startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
         }
     }
 }
@@ -72,14 +72,14 @@ void sub_080BA998(void *arg0) {
 void sub_080BACB0(void *arg0) {
     u8 *actor = (u8 *)arg0;
     void *work = *(void **)(actor + 0x3C);
-    sub_080BB984(work, (u8 *)work + 0x48);
+    updateProjectileOffset(work, (u8 *)work + 0x48);
     sub_080BBA08(arg0);
     if (*(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) == 0x18) {
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
         {
             s32 *advanceCb;
             advanceCb = (s32 *)0x08671BB0;
-            _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+            startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
         }
     }
 }

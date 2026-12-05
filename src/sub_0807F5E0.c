@@ -1,7 +1,7 @@
 s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void cleanupFailedEffectSpawn(void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
 
 struct S_02025FF0 {
@@ -10,7 +10,7 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 void sub_0807F5E0(void *arg0)
 {
@@ -46,7 +46,7 @@ void sub_0807F5E0(void *arg0)
     {
         const u32 *lit = (const u32 *)0x08671BB0;
         void *r4 = self + 0x18;
-        sub_080C31E4(r4, self + 0x22, *lit);
+        startScriptStep(r4, self + 0x22, *lit);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         r4 = (u8 *)r4 + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(arg0, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)r4 * 4));

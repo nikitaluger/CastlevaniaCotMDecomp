@@ -2,7 +2,7 @@ extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern s32 allocSpriteObject(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Spawns the entity's sprite: allocates its work slot and the visual object
  * (releasing the slot and aborting the script if that fails), then clears the
@@ -33,7 +33,7 @@ void sub_080706CC(void *arg0)
 
     scriptHandlers = (s32 *)0x08671BB0;
     stepBase = (u8 *)arg0 + 0x18;
-    sub_080C31E4(stepBase, (u8 *)arg0 + 0x22, *scriptHandlers);
+    startScriptStep(stepBase, (u8 *)arg0 + 0x22, *scriptHandlers);
 
     stepIndex = *(s16 *)((u8 *)arg0 + 0x22);
     *(u8 *)((u8 *)arg0 + stepIndex * 2 + 0x19) += 1;

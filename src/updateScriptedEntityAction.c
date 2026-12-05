@@ -39,7 +39,7 @@ struct CountdownEntry {
     u8 _8[0x50];
 };
 
-extern struct CountdownEntry gCountdownAdjustmentTable[];
+extern struct CountdownEntry gEnemyParamTable[];
 extern u32 gScriptStepCallbacks;
 extern u32 gMenuScriptCallback;
 
@@ -60,7 +60,7 @@ extern void sub_0806C6B0(void *, void *, void *, void *);
  * one is active, advances the countdown, spawns the child on the spawn frame,
  * and queues a follow-up event when the action timer expires.
  */
-/* Runs one frame of a scripted entity: syncs view position, advances the countdown from gCountdownAdjustmentTable, spawns its child on the spawn frame, and queues a follow-up event when the action timer expires. */ void updateScriptedEntityAction(struct UpdateCtx *ctx) {
+/* Runs one frame of a scripted entity: syncs view position, advances the countdown from gEnemyParamTable, spawns its child on the spawn frame, and queues a follow-up event when the action timer expires. */ void updateScriptedEntityAction(struct UpdateCtx *ctx) {
     struct StateBlock *blk = (struct StateBlock *)ctx->state;
     struct ScriptEntity *ent = (struct ScriptEntity *)((u8 *)blk + 4);
     u8 *work = ctx->work;
@@ -69,9 +69,9 @@ extern void sub_0806C6B0(void *, void *, void *, void *);
         u8 *step;
         s32 timer, limit;
         resetActionResultState(ctx, work, ent, ent);
-        timer = ent->countdown + gCountdownAdjustmentTable[ent->timingIndex].delta;
+        timer = ent->countdown + gEnemyParamTable[ent->timingIndex].delta;
         ent->countdown = timer;
-        limit = gCountdownAdjustmentTable[ent->timingIndex].limit;
+        limit = gEnemyParamTable[ent->timingIndex].limit;
         if (timer > limit) ent->countdown = limit;
         sub_0806AB04(ctx, work, ent, ent);
         if (ent->spawnFlag == 1) {

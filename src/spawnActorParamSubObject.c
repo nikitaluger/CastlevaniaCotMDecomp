@@ -5,13 +5,13 @@ s16 scalePercentSaturate16(u16, s32);
 void sub_08003A6C(void *, s32, void *);
 void setDirectionVector(void *, u8);
 void sub_0808449C(void);
-void sub_080C31E4(void *, void *, void *);
+void startScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u8 D_080E4D84[];
 extern u8 D_080E4DE4[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /*
  * Spawn a sub-object using the actor's 12-byte spawn parameter entry: allocate
@@ -85,9 +85,9 @@ void spawnActorParamSubObject(void *arg0)
     u32 *scriptTableArg;
     scriptIdx = *((s16 *) (actorPtr + 0x22));
     *((u8 *) ((actorPtr + (scriptIdx * 2)) + 0x19)) = 0;
-    scriptTableArg = gMainObjTimerCallbacks;
+    scriptTableArg = gScriptCmdCallbackTable;
     scriptPtr = actorPtr + 0x18;
-    sub_080C31E4(scriptPtr, actorPtr + 0x22, (void *) (*scriptTableArg));
+    startScriptStep(scriptPtr, actorPtr + 0x22, (void *) (*scriptTableArg));
     scriptIdx = *((s16 *) (actorPtr + 0x22));
     *((u8 *) ((actorPtr + (scriptIdx * 2)) + 0x19)) += 1;
     scriptIdx = *((s16 *) (actorPtr + 0x22));

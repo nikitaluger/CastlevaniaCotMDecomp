@@ -1,43 +1,39 @@
-extern u8 D_020227EC[];
-s32 sub_08006680(s32, s32);
+typedef struct {
+    s32 x;
+    s32 y;
+    u8 pad[0x40];
+} Node;
 
 s32 sub_080067B8(s32 arg0, s32 arg1)
 {
-    u8 *p;
-    s32 r4, r5;
-    s32 a, b, c, v;
-    s32 z;
+    Node *p;
+    s32 i;
+    s32 count;
+    s32 a;
+    s32 b;
+    s32 s;
 
-    r4 = arg1 - arg0 + 1;
-    r5 = arg0;
+    count = arg1 - arg0 + 1;
     if (arg0 <= arg1) {
-        u8 *base = D_020227EC;
-        u32 off = arg0 * 0x48 + 0x40;
-        p = base + off;
-        z = 0;
-        do {
-            a = *(s32 *)p;
-            b = *(s32 *)(p + 4);
-            c = a + b;
-            *(s32 *)p = c;
+        p = (Node *)((u8 *)0x020227EC + (arg0 * 9) * 8 + 0x40);
+        for (i = arg0; i <= arg1; i++) {
+            a = p->x;
+            b = p->y;
+            s = a + b;
+            p->x = s;
             if (b < 0) {
-                if (c > 0) goto tail;
-                v = z;
-                goto store;
-            } else {
-                v = 0x00FFFFFF;
-                if (c <= v) goto tail;
-                v = v + 1;
+                if (s <= 0) {
+                    p->x = 0;
+                }
+            } else if (s > 0x00FFFFFF) {
+                p->x = 0x01000000;
             }
-        store:
-            *(s32 *)p = v;
-            r4 -= 1;
-        tail:
-            p += 0x48;
-            r5 += 1;
-        } while (r5 <= arg1);
+            p = (Node *)((u8 *)p + 0x48);
+        }
     }
     sub_08006680(arg0, arg1);
-    if (r4 != 0) return 0;
-    return 1;
+    if (count == 0) {
+        return 1;
+    }
+    return 0;
 }

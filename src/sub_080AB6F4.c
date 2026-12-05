@@ -1,7 +1,7 @@
 s32 scaleByRandom(s32);
 void sub_080AAC20(s32, s32, s32);
 void setObjectAnimation(s32, s32, s32, s32);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void _call_via_r3(void *, void *, s32, s32);
 s32 getAngleTurnDirection(s32, s32);
 s32 sub_080A857C(s32, void *);
@@ -34,7 +34,7 @@ void sub_080AB320(void *arg0) {
     *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
     {
         s32 *advanceCb = (s32 *)0x08671BB0;
-        _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+        startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
     }
 }
 

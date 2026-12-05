@@ -2,7 +2,7 @@ extern s32 checkActorViewBounds(void *, void *);
 extern void sub_0803B0F8(void *, void *, void *, void *);
 extern void executeMoveCommand(void *, s32, s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* When the sprite/work hit-test is not active, refresh the pose from the
  * action table, play sound 0x16C1, start the animation, and — if the sprite's
@@ -26,7 +26,7 @@ void sub_080327E0(void *entity) {
         if (*(u16 *)((u8 *)sprite + 0x28) == 8) {
             *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = 0;
             scriptFn = (s32 *)0x08671BB0;
-            sub_080C31E4((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptFn);
+            startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *scriptFn);
         }
     }
 }

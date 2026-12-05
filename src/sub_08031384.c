@@ -1,6 +1,6 @@
 s32 absXFromFocus(s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Script-step setup with a distance gate: when the owner requests it and the
  * entity is within range of the camera target, give it a forward speed; then
@@ -30,7 +30,7 @@ void sub_08031384(void *arg0)
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptHandlers = (s32 *)0x08671BB0;
         stepBase = self + 0x18;
-        sub_080C31E4(stepBase, self + 0x22, *scriptHandlers);
+        startScriptStep(stepBase, self + 0x22, *scriptHandlers);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         stepBase = stepBase + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(arg0, *(void **)((u32)*stepBase * 4 + *(u32 *)(self + 0x14)));

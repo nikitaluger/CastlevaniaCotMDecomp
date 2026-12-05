@@ -31,7 +31,6 @@ u64 sub_080C1764(const SoftFloatWork *work)
   u32 r0;
   u32 r1;
   u32 r1_1;
-  u32 r3;
   u32 temp;
   r4 = work->mantissa.part.lo;
   r5 = work->mantissa.part.hi;
@@ -51,9 +50,9 @@ u64 sub_080C1764(const SoftFloatWork *work)
   do { r6 = 0x7FF; } while (0);
   r0 = r4;
   r2 = 0;
-  r3 = 0x80000;
+  r6 = 0x80000;
   r1 = r5;
-  r1 |= r3;
+  r1 |= r6;
   goto loc_80C1854;
   loc_80C179C:
   if (r0 == 4)
@@ -146,8 +145,10 @@ u64 sub_080C1764(const SoftFloatWork *work)
   loc_80C1858:
   if (temp)
   {
+    u32 temp2;
+    temp2 = (r4 & 1) << 31;
     r5 >>= 1;
-    r5 |= (r4 & 1) << 31;
+    r5 |= temp2;
     r4 >>= 1;
     do { r6 += 1; } while (0);
   }

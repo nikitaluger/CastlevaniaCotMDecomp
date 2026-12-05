@@ -10,7 +10,7 @@ extern void setEffectPartState(s32 a, s32 b);
 extern void startScriptOnce(void *a, s32 b, s32 c);
 extern void sub_0808D0A4(s32 a);
 extern void sub_080C31E0(void *a, s32 b);
-extern void sub_080C31E4(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 extern u16 gCrossfadeGfxState[];
 
 /* Actor script step: tear down a scripted multi-part object — release its
@@ -72,7 +72,7 @@ void teardownScriptedMultiPartObject(u8 *entity) {
         {
             u32 *callbackTable = (u32 *)0x08671BB0;
             u8 *scriptStream = entity + 0x18;
-            sub_080C31E4(scriptStream, entity + 0x22, *callbackTable);
+            startScriptStep(scriptStream, entity + 0x22, *callbackTable);
         }
         {
             u8 *stepAddr = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
@@ -88,7 +88,7 @@ void teardownScriptedMultiPartObject(u8 *entity) {
         {
             u32 *callbackTable = (u32 *)0x08671BB0;
             u8 *scriptStream = entity + 0x18;
-            sub_080C31E4(scriptStream, entity + 0x22, *callbackTable);
+            startScriptStep(scriptStream, entity + 0x22, *callbackTable);
         }
         {
             u8 *stepAddr = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);

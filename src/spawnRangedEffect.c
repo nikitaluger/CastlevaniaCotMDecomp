@@ -3,7 +3,7 @@ struct Ws521 {
     s32 field;
 };
 extern struct Ws521 D_02025FF0;
-extern s32 sub_08014090(u16);
+extern s32 effectGfxAvailable(u16);
 extern void *sub_0805FAEC(s32, s32);
 extern u32 nextRandomWord(void);
 extern u32 scaleByRandom(u32);
@@ -38,7 +38,7 @@ s32 __repair_phase_y;
     i = 0;
     r3 = 0;
     { ref = *(u8 **)(actor + 0xAC); }
-    if (sub_08014090(0x33) != 0)
+    if (effectGfxAvailable(0x33) != 0)
         return;
     p = *(u8 **)(ref + 4);
     a = (s32)*(s16 *)(p + 0);

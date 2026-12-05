@@ -1,7 +1,7 @@
 extern void startScriptOnce(s32, s32, s32);
 extern void sub_080B3148(void *);
-extern void sub_080C31E4(void *, void *, void *);
-extern void *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, void *);
+extern void *gScriptCmdCallbackTable;
 struct S_02025FF0_b11c4
 {
   u8 _0[0x1750];
@@ -41,8 +41,8 @@ void sub_080B11C4(void *entity)
     }
     *((s8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
     {
-      void **scriptTable = &gMainObjTimerCallbacks;
-      sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+      void **scriptTable = &gScriptCmdCallbackTable;
+      startScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
   }
 }

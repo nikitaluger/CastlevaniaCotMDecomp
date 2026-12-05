@@ -6,8 +6,8 @@ void sub_08010FA4(s32 arg0, u8 *arg1, u16 *arg2, s32 arg3, s32 arg4, s32 arg5, u
     if (!(p[0] & 0x8000)) {
         u16 mask = 0x8000;
         do {
-            p += 2;
             i++;
+            p += 2;
         } while (!(p[0] & mask));
     }
     if (i > 0) {

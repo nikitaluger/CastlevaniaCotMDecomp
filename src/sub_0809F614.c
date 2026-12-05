@@ -2,7 +2,7 @@
  * object, then advance to the next script step's handler. */
 void *sub_080A0210(void);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct SpawnWork { u8 pad[0x48]; u32 children[6]; };
 
@@ -24,7 +24,7 @@ void sub_0809F614(u8 *self) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     stepCallback = (s32 *)0x08671BB0;
     scriptEntry = self + 0x18;
-    sub_080C31E4(scriptEntry, self + 0x22, *stepCallback);
+    startScriptStep(scriptEntry, self + 0x22, *stepCallback);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     scriptEntry += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)((u8 *)*(u32 *)(self + 0x14) + *(u8 *)scriptEntry * 4));

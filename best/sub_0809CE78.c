@@ -9,7 +9,7 @@ extern void sub_0809E278(s32, void *, void *, void *);
 extern void sub_080A0204(s32, s32);
 extern s32 sub_080A0274(s32);
 extern s32 sub_080A02AC(void);
-extern void _call_via_r2(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern u32 D_08671BB0;
 struct AimGameState
 {
@@ -113,7 +113,7 @@ void sub_0809CE78(u8 *entity)
     {
       STATE = 0;
       cb = &D_08671BB0;
-      _call_via_r2(entity + 0x18, entity + 0x22, (void *) (*cb));
+      startScriptStep(entity + 0x18, entity + 0x22, (void *) (*cb));
       return;
     }
   }

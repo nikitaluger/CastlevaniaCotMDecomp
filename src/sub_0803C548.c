@@ -1,7 +1,7 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void copyBytes(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 // Applies a frame id to this entity's animation state, then advances and dispatches its step callbacks.
 void sub_0803C548(void *obj)
@@ -18,7 +18,7 @@ void sub_0803C548(void *obj)
     *(u8 *)((s16)*(u16 *)(self + 0x22) * 2 + self + 0x19) = 0;
     stepFunc = (s32 *)0x08671BB0;
     stepData = self + 0x18;
-    sub_080C31E4(stepData, self + 0x22, *stepFunc);
+    startScriptStep(stepData, self + 0x22, *stepFunc);
     *(u8 *)((s16)*(u16 *)(self + 0x22) * 2 + self + 0x19) += 1;
     stepData += (s16)*(u16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)stepData * 4));

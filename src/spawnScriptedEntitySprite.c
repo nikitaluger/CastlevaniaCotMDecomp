@@ -4,7 +4,7 @@ extern s32 findKindIndex(s16);
 extern void initSpriteGraphics(void *a, void *b, s32 c);
 extern void setAnimationFrame(void *a, void *b, s32 c, s32 d);
 extern void _call_via_r1(void *a, s32 b);
-extern void _call_via_r2(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 
 struct ScriptedSpriteWorkspace {
     u8 _0[0x18A8];
@@ -15,7 +15,7 @@ struct ScriptedSpriteWorkspace {
 extern struct ScriptedSpriteWorkspace gMainWorkspace;
 extern u8 gCameraState[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* State block allocated at entity+0x3C. */
 struct SpawnedEntityState {
@@ -31,7 +31,7 @@ struct SpawnedEntityState {
 
 /* Spawn the sprite and work state for one scripted entity, seed its animation
  * and camera-relative screen position, clear its current script-step action
- * byte, then re-dispatch the script through gMainObjTimerCallbacks. */
+ * byte, then re-dispatch the script through gScriptCmdCallbackTable. */
 void spawnScriptedEntitySprite(u8 *entity) {
     u8 *sprite = allocSpriteObject();
     struct SpawnedEntityState *state;
@@ -74,6 +74,6 @@ main:
     setAnimationFrame(sprite, animState, 7, 0);
     *(u16 *)(entity + 2) |= 0x1000;
     *(u8 *)(entity + (s16)*(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
-    callbackSlot = &gMainObjTimerCallbacks;
-    _call_via_r2(entity + 0x18, entity + 0x22, *callbackSlot);
+    callbackSlot = &gScriptCmdCallbackTable;
+    startScriptStep(entity + 0x18, entity + 0x22, *callbackSlot);
 }

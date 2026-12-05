@@ -3,7 +3,7 @@ extern void setObjectAnimation(s32, s32, s32, s32);
 extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFacingToTarget(s32, s32);
 extern void sub_080A17B0(s32, s32, void *);
-extern s32 sub_080A17DC(s32, void *, s32, void *, s32);
+extern s32 updateFacingFromTrack(s32, void *, s32, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gScriptStepCallbacks[];
 extern u32 gMenuScriptCallback[];
@@ -38,7 +38,7 @@ void sub_080A0FB0(void *arg0)
   tp48 = (void *)(((u8 *)temp_r5) + 0x48);
   temp_r0_2 = *((s32 *)(a + 0x04));
   if (temp_r0_2 != 0) { *((s32 *)(a + 0x04)) = temp_r0_2 - 1; }
-  if (sub_080A17DC(temp_r7, temp_r5, tp34, tp48, 0x6000) != 0)
+  if (updateFacingFromTrack(temp_r7, temp_r5, tp34, tp48, 0x6000) != 0)
   {
     temp_r1 = *((s32 *)(a + 0x04));
     if (temp_r1 == 0)

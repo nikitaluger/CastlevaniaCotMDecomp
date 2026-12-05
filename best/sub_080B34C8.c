@@ -6,12 +6,12 @@ s32 setGameStatusBit(s32);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void sub_080C31E8(void *, void *, s32, u32);
 void scriptSetPairedActorPose(u8 *, u8 *, u8 *);
 void restoreSpriteAttrNibbleOffset(void *);
 extern u32 gScriptEventCallbackTable;
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void sub_080B34C8(u8 *entity) {
     void *sprite;
@@ -57,9 +57,9 @@ void sub_080B34C8(u8 *entity) {
             u8 *stepData = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
             *(u8 *)(stepData + 0x19) = 0;
         }
-        timerCallback = (u32 *)&gMainObjTimerCallbacks;
+        timerCallback = (u32 *)&gScriptCmdCallbackTable;
         stepStream = entity + 0x18;
-        sub_080C31E4(stepStream, entity + 0x22, *timerCallback);
+        startScriptStep(stepStream, entity + 0x22, *timerCallback);
         {
             u8 *stepData = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
             *(u8 *)(stepData + 0x19) = *(u8 *)(stepData + 0x19) + 1;

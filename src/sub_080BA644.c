@@ -1,5 +1,5 @@
 void sub_080BB940(void *ctrl, void *obj);
-void sub_080C31E4(void *base, void *index, s32 table);
+void startScriptStep(void *base, void *index, s32 table);
 
 /* Script-step callback: let the companion update its shared control block, then
  * once the companion's state reaches 2, clear the block's counter and advance
@@ -16,7 +16,7 @@ void sub_080BA644(void *arg0) {
         {
             s32 *stepTable;
             stepTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *stepTable);
+            startScriptStep(self + 0x18, self + 0x22, *stepTable);
         }
     }
 }

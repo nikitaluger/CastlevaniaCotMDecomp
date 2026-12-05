@@ -3,7 +3,7 @@ extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void setDirectionVector(void *, u8);
 extern void playSound(s32);
 
@@ -117,7 +117,7 @@ void sub_0807CD70(u8 *entity) {
     *((u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity) + 0x19) = 0;
     cmdTable = (s32 *)0x08671BB0;
     script = entity + 0x18;
-    sub_080C31E4(script, entity + 0x22, *cmdTable);
+    startScriptStep(script, entity + 0x22, *cmdTable);
     {
         u8 *p = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
         *(u8 *)(p + 0x19) = (u8)(*(u8 *)(p + 0x19) + 1);

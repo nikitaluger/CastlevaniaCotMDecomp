@@ -1,6 +1,6 @@
 void sub_0809C840(void *, void *);
 void setAnimationFrame(void *, s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Shrinks the actor's sprite by 0x40 (0x100 = 1.0) on each axis per frame;
  * when the horizontal scale reaches 0xC0, marks the shrink transition done in
@@ -27,6 +27,6 @@ void sub_0809AF80(void *arg0) {
         setAnimationFrame(sprite, (s32)anim, 2, 0);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+        startScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
 }

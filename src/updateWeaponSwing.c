@@ -6,7 +6,7 @@ extern s32 signOf(s32);
 extern s32 fixedPointDistance(s32, s32);
 extern s32 getAngleFromDelta(s32, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void sub_08051E94(void *, void *, s32, s32);
+extern void buildTrailPath(void *, void *, s32, s32);
 extern void sub_08051F98(void *, void *, s32, s16, s32);
 
 /* Weapon-swing step: rebuilds the swinging arc trail, spawns a scaled effect,
@@ -53,12 +53,12 @@ extern void sub_08051F98(void *, void *, s32, s16, s32);
     if (fixedPointDistance(deltaX, deltaY) <= 0x3FFFFF)
     {
       *((s32 *) (body + 0x0C)) = getAngleFromDelta(gMainWorkspace.v1 - (*((s32 *) (body + 0x84))), gMainWorkspace.v0 - (*((s32 *) (body + 0x60))));
-      sub_08051E94(self, arcTrail, 0xC000 - (((s8) (*((u8 *) (selfBytes + 0x6C)))) * 0x1800), 0);
+      buildTrailPath(self, arcTrail, 0xC000 - (((s8) (*((u8 *) (selfBytes + 0x6C)))) * 0x1800), 0);
       sub_08051F98(self, body, 0x3C, 1, 0);
       return;
     }
     setAnimationFrame(sprite, anim, 2, 0);
-    sub_08051E94(self, arcTrail, 0xC000 - (((s8) (*((u8 *) (selfBytes + 0x6C)))) * 0x3800), 0x800);
+    buildTrailPath(self, arcTrail, 0xC000 - (((s8) (*((u8 *) (selfBytes + 0x6C)))) * 0x3800), 0x800);
     trail = NULL;
     sub_08051F98(self, body, 0x3C, (float) 3, (s32) trail);
   }

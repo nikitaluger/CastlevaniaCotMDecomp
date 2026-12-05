@@ -1,6 +1,6 @@
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 
 /* Spawn the entity's work object, program its initial animation frame and
  * coordinates, then clear the current script step, advance the script and
@@ -31,7 +31,7 @@ void sub_0809F9F8(u8 *self) {
 
     scriptCbAddr = (u32)0x08671BB0;
     stepPtr = self + 0x18;
-    sub_080C31E4(stepPtr, self + 0x22, *(u32 *)scriptCbAddr);
+    startScriptStep(stepPtr, self + 0x22, *(u32 *)scriptCbAddr);
 
     stepIndex = *(s16 *)(self + 0x22);
     self[stepIndex * 2 + 0x19]++;

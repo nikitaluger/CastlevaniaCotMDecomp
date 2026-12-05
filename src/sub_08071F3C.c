@@ -1,6 +1,6 @@
 extern void sub_08071FDC(void);
 extern void sub_08072018(void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void *gPoseScriptCallbacks;
 extern u8 gGameStatus[];
 extern u32 gLevelExpTable[];
@@ -24,7 +24,7 @@ void sub_08071F3C(void *arg0) {
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
             {
                 void **fnPtr = &gPoseScriptCallbacks;
-                sub_080C31E4(self + 0x18, self + 0x22, *fnPtr);
+                startScriptStep(self + 0x18, self + 0x22, *fnPtr);
             }
         } else {
             sub_08072018(arg0);

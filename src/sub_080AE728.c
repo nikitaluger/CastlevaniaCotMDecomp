@@ -1,7 +1,7 @@
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 void _call_via_r1(void *, void *);
-void _call_via_r2(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void setAnimationFrame(void *, void *, s32, s32);
 void advanceMotion(void *, s32);
 extern u16 gCrossfadeGfxState[4];
@@ -51,7 +51,7 @@ void sub_080AE728(void *arg0) {
         *(u32 *)(work + 0x14) = 0xFFFC0000;
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
         advanceCb = (s32 *)0x08671BB0;
-        _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+        startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
     }
 }
 
@@ -69,7 +69,7 @@ void sub_080AEAF0(void *arg0) {
     if (*(u8 *)(stepBase + 0x19) == 0xF0) {
         *(u8 *)(stepBase + 0x19) = 0;
         advanceCb = (s32 *)0x08671BB0;
-        _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);
+        startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
     }
 }
 

@@ -18,12 +18,12 @@ extern void setAnimationFrame(u8 *, u8 *, s16, s32);
 extern void *allocEffectPart(void);
 extern void sub_08014290(void);
 extern void _call_via_r1(u8 *, u32);
-extern void _call_via_r2(u8 *, u8 *, u32);
+extern void startScriptStep(u8 *, u8 *, u32);
 extern u8 D_080CF0B4[], D_080CF0AC[], D_080CF060[], D_080CF068[];
 extern u8 gSpriteAnimDataTable[], gCameraState[];
 extern struct WsFlags385EC gMainWorkspace;
 extern struct GfxAttr385EC gEffectGfxTable[];
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 void sub_080385EC(u8 *entity) {
     u16 tbl[4];
@@ -116,9 +116,9 @@ common:
         U16(entity, 2) |= 0x1000;
         U8(entity + S16(entity, 0x22) * 2, 0x19) = (u8)zero;
         {
-            u32 *scriptOps = gMainObjTimerCallbacks;
+            u32 *scriptOps = gScriptCmdCallbackTable;
             u8 *scriptSlots = entity + 0x18;
-            _call_via_r2(scriptSlots, entity + 0x22, *scriptOps);
+            startScriptStep(scriptSlots, entity + 0x22, *scriptOps);
             stepPtr = (u8 *)((u32)(S16(entity, 0x22) * 2) + (u32)entity) + 0x19;
             *stepPtr = (u8)(*stepPtr + 1);
             stepPtr = scriptSlots + S16(entity, 0x22) * 2;

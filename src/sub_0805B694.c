@@ -5,7 +5,7 @@
  */
 void allocWorkSlot(void *, s32, s32, s32);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct Work {
     u8 pad[0x48];
@@ -28,7 +28,7 @@ void sub_0805B694(void *arg0) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     stepCallback = (s32 *)0x08671BB0;
     scriptEntry = self + 0x18;
-    sub_080C31E4(scriptEntry, self + 0x22, *stepCallback);
+    startScriptStep(scriptEntry, self + 0x22, *stepCallback);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     scriptEntry += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(arg0, *(void **)((u8 *)*(u32 *)(self + 0x14) + *(u8 *)scriptEntry * 4));

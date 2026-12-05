@@ -13,7 +13,7 @@ void sub_080A2E84(void *arg0, s32 arg1)
     }
 }
 
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 
 /* Reset the work's two state words at +0x48/+0x4C to 2, advance the entity's
@@ -28,7 +28,7 @@ void sub_080A3560(void *arg0)
     *(u8 *)((u8 *)arg0 + ((s32)*(s16 *)((u8 *)arg0 + 0x22) * 2) + 0x19) = 0;
     callback = (u32 *)0x08671BB0;
     script = (u8 *)arg0 + 0x18;
-    sub_080C31E4(script, (u8 *)arg0 + 0x22, *callback);
+    startScriptStep(script, (u8 *)arg0 + 0x22, *callback);
     *(u8 *)((u8 *)arg0 + ((s32)*(s16 *)((u8 *)arg0 + 0x22) * 2) + 0x19) += 1;
     script = (u8 *)script + ((s32)*(s16 *)((u8 *)arg0 + 0x22) * 2);
     sub_080C31E0(arg0, *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 0x14) + *(u8 *)script * 4));

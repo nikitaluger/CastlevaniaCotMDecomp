@@ -1,7 +1,7 @@
 extern void sub_080B1960(void *, void *);
 extern s32 sub_080B318C(void *);
 extern void sub_080B317C(s32);
-extern void sub_080B2FFC(s32, s32);
+extern void sub_080B2FFC(s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gMenuScriptCallback[];
 
@@ -16,10 +16,9 @@ void sub_080B1350(void *actor) {
     sub_080B1960(state, script);
     if (sub_080B318C(actor) != 0) sub_080B317C((s32)actor);
     p48[5] = (u8)(p48[5] + 1);
-    temp = (u8)p48[5];
-    if (temp == 100) {
+    if ((temp = (u8)p48[5]) == 100) {
         p48[5] = 0;
-        sub_080B2FFC((s32)actor, flag);
+        sub_080B2FFC((s32)actor);
     }
 
     *(s32 *)(state + 0x10) = (s32)((s8)script[0x35]) << 15;

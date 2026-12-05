@@ -1,5 +1,5 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Advance the actor's model animation by 0x1C frames; if its restart flag is
  * set, reload the 0xB4 timer, clear this step's action byte at +0x19 and run
@@ -17,6 +17,6 @@ void sub_0804BA88(void *arg0)
         *timer = 0xB4;
         ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = zero;
         handlerTable = (void **)0x08671BB0;
-        sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*handlerTable);
+        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*handlerTable);
     }
 }

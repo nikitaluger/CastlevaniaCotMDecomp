@@ -6,7 +6,7 @@ extern s32 isOutsideCameraBounds(s32, s32);
 extern s32 updateObjectDisplayState(void *, void *);
 extern void stepAnimationTrack(void *, void *);
 extern void advanceMotion(void *, s32);
-extern void sub_0801EF8C(void *, void *);
+extern void applyHitboxParams(void *, void *);
 extern s32 sub_080C31E0(s32, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gScriptEventCallbackTable[];
@@ -74,7 +74,7 @@ void updatePlayerActorIntro(u8 *self) {
     advanceMotion(state, 0);
 
 common:
-    sub_0801EF8C(sprite, state);
+    applyHitboxParams(sprite, state);
     cameraBase = (u8 *)&gCameraState;
     scrollOffset = 0x1278;
     *(u32 *)(sprite + 0x14) = *(u32 *)(state + 8) - ((*(u32 *)(cameraBase + scrollOffset + ((gMainWorkspace.frameCounter + 1) << 6)) + 0x8000) & 0xFFFF0000);

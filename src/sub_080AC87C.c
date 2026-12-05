@@ -1,5 +1,5 @@
 void spawnTimedRandomEffect(u8, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void queuePaletteEffect(s32, s32, s32);
 void _0808D0A4(s32);
 void sub_08005E80(s32);
@@ -13,7 +13,7 @@ void sub_080AC278(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }
@@ -26,7 +26,7 @@ void sub_080AC334(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }
@@ -39,7 +39,7 @@ void sub_080AC428(void *arg0) {
     sub_08005E80(0x17E);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
     new_var = (s32 *) 0x08671BB0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *new_var);
+    startScriptStep(arg0 + 0x18, arg0 + 0x22, *new_var);
 }
 
 /* On script action 0x1E: flag the work's linked object, enable all sound
@@ -55,7 +55,7 @@ void sub_080AC87C(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

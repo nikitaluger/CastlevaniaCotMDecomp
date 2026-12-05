@@ -1,6 +1,6 @@
 void setAnimationFrame(s32, s32, s32, s32);
 void stepAnimationTrack(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Advances the actor's animation and, once its status byte reports completion
  * (bit 1), switches to animation 0x52 with sound 1, clears the script action
@@ -19,6 +19,6 @@ void sub_080B23AC(void *self) {
         setAnimationFrame(animController, animState, 0x52, 1);
         *(s8 *)((s8 *)((*(s16 *)((u8 *)self + 0x22) * 2) + self) + 0x19) = 0;
         handlerTable = (s32 *)0x08671BB0;
-        sub_080C31E4((u8 *)self + 0x18, (u8 *)self + 0x22, *handlerTable);
+        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *handlerTable);
     }
 }

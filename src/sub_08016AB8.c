@@ -1,8 +1,8 @@
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u8 D_020279D0[];
 extern u8 D_020207C0[];
 
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void *sub_08016AB8(void);
 
 void sub_08016B88(void)

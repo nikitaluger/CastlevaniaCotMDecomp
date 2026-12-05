@@ -3,7 +3,7 @@ extern void sub_0806D2D0(void *);           /* abort/cleanup this object */
 extern s16 scalePercentSaturate16(u16, s32);          /* compute a 16-bit scaled value */
 extern void sub_08003A6C(s32, s32, s32);    /* initialise a small control struct */
 extern s32 _call_via_r1(u8 *, s32);         /* call the handler in r1 */
-extern s32 _call_via_r2(u8 *, u8 *, s32);   /* call the handler in r2 */
+extern s32 startScriptStep(u8 *, u8 *, s32);   /* call the handler in r2 */
 
 struct S02564A { u16 f0; };
 extern struct S02564A D_0202564A;
@@ -11,7 +11,7 @@ extern u8 D_0202566C;
 struct S25FF0 { u8 _0[0x1510]; u8 f1510; };
 extern struct S25FF0 gMainWorkspace;
 extern u32 D_080E5E18;                      /* 16-entry fixed-point value table */
-extern u32 gMainObjTimerCallbacks;                      /* step-script operation */
+extern u32 gScriptCmdCallbackTable;                      /* step-script operation */
 
 struct Part {                               /* one of the two sub-objects */
     u8 _0, f1, f2, f3;
@@ -115,7 +115,7 @@ void initTwoPartEffectObject(struct InitObj *obj) {
     ((struct StepByte *)((u8*)obj + stepIndex*2))->f19 = 0;
     callbackTable = (u32*)0x08671BB0;
     stepBase = (u8*)obj + 0x18;
-    _call_via_r2(stepBase, (u8*)obj + 0x22, *callbackTable);
+    startScriptStep(stepBase, (u8*)obj + 0x22, *callbackTable);
     stepIndex = *(s16 *)((u8*)obj + 0x22);
     ((struct StepByte *)((u8*)obj + stepIndex*2))->f19 += 1;
     stepIndex = *(s16 *)((u8*)obj + 0x22);

@@ -7,11 +7,11 @@ extern void setObjectAnimation(u8 *, u8 *, s32, s32);
 extern void loadEffectPalette(void *);
 extern void *allocEffectPart(void);
 extern s32 spawnBudgetedEffect(void *, s32);
-extern void sub_080A5750(void);
+extern void loadCompressedGraphicsAndSetupSpriteData(void);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080A3D34(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 struct E
 {
   u8 _0;
@@ -64,7 +64,6 @@ inline static u8 *inline_fn(u8 *arg0, s16 arg1)
 
 void sub_080A3044(struct Arg0 *a)
 {
-  struct Arg0 *arg0;
   u8 *obj;
   u8 *p;
   u8 *r4;
@@ -75,40 +74,48 @@ void sub_080A3044(struct Arg0 *a)
   u16 *data1;
   u16 *data2;
   tbl = gSpriteKindTable;
-  arg0 = a;
-  h = arg0->fAC;
+  h = a->fAC;
   obj = allocSpriteObject();
   if (obj == NULL)
   {
-    goto fail0;
+    {
+sub_080C31E0((u8 *) a, *((s32 *) (((u8 *) a) + 0x24)));
+return;
+}
   }
   goto ok0;
-  fail0:
-  sub_080C31E0((u8 *) arg0, *((s32 *) (((u8 *) arg0) + 0x24)));
+
+  sub_080C31E0((u8 *) a, *((s32 *) (((u8 *) a) + 0x24)));
 
   return;
   ok0:
-  arg0->f38 = obj;
+  a->f38 = obj;
 
-  allocWorkSlot((u8 *) arg0, 0, 0xB8, 0);
-  if ((*((volatile u32 *) (((u8 *) arg0) + 0x3C))) == 0)
+  allocWorkSlot((u8 *) a, 0, 0xB8, 0);
+  if ((*((volatile u32 *) (((u8 *) a) + 0x3C))) == 0)
   {
-    goto fail;
+    {
+sub_080C31E0((u8 *) a, *((s32 *) (((u8 *) a) + 0x24)));
+return;
+}
   }
   *((u32 *) (obj + 0x1C)) = 0x8000000A;
-  p = arg0->f3C;
+  p = a->f3C;
   r4 = p + 0x34;
   r5 = p + 0x48;
-  installUpdateHandler((u8 *) arg0, p, (void *) sub_080A3D34);
-  initSpawnedObject((u8 *) arg0, obj, p, h, 0x59);
+  installUpdateHandler((u8 *) a, p, (void *) sub_080A3D34);
+  initSpawnedObject((u8 *) a, obj, p, h, 0x59);
   sub_080A5498(obj, r4, 0x70, 8);
   setObjectAnimation(obj, r4, 4, 1);
   loadEffectPalette(D_083DC89C);
   data1 = D_08101C20;
-  *((void **) (p + 0x28)) = allocEffectPart();
+  *((void **) ((a->f3C) + 0x28)) = allocEffectPart();
   if ((*((void **) (p + 0x28))) == NULL)
   {
-    goto fail;
+    {
+sub_080C31E0((u8 *) a, *((s32 *) (((u8 *) a) + 0x24)));
+return;
+}
   }
   ((struct E *) (*((void **) (p + 0x28))))->f1 = 5;
   ((struct E *) (*((void **) (p + 0x28))))->f2 = 8;
@@ -123,7 +130,10 @@ void sub_080A3044(struct Arg0 *a)
   *((void **) (r5 + 0x50)) = allocEffectPart();
   if ((*((void **) (r5 + 0x50))) == NULL)
   {
-    goto fail;
+    {
+sub_080C31E0((u8 *) a, *((s32 *) (((u8 *) a) + 0x24)));
+return;
+}
   }
   ((struct E *) (*((void **) (r5 + 0x50))))->f1 = 5;
   ((struct E *) (*((void **) (r5 + 0x50))))->f2 = 8;
@@ -135,11 +145,14 @@ void sub_080A3044(struct Arg0 *a)
   ((struct E *) (*((void **) (r5 + 0x50))))->fC = data1[7];
   ((struct E *) (*((void **) (r5 + 0x50))))->fE = tbl[*((s16 *) (p + 0x1C))].f4;
   ((struct E *) (*((void **) (r5 + 0x50))))->f10 = (u32) obj;
-  data2 = D_08101C50;
+  data2 = D_08101C50; do { } while (0);
   *((void **) (r5 + 0x54)) = allocEffectPart();
   if ((*((void **) (r5 + 0x54))) == NULL)
   {
-    goto fail;
+    {
+sub_080C31E0((u8 *) a, *((s32 *) (((u8 *) a) + 0x24)));
+return;
+}
   }
   ((struct E *) (*((void **) (r5 + 0x54))))->f1 = 0;
   ((struct E *) (*((void **) (r5 + 0x54))))->f2 = 8;
@@ -156,8 +169,8 @@ void sub_080A3044(struct Arg0 *a)
   {
     goto body;
   }
-  fail:
-  sub_080C31E0((u8 *) arg0, *((s32 *) (((u8 *) arg0) + 0x24)));
+
+  sub_080C31E0((u8 *) a, *((s32 *) (((u8 *) a) + 0x24)));
 
   return;
   body:
@@ -173,26 +186,26 @@ void sub_080A3044(struct Arg0 *a)
   ((struct E *) (*((void **) (r5 + 0x58))))->fE = tbl[*((s16 *) (p + 0x1C))].f4;
   ((struct E *) (*((void **) (r5 + 0x58))))->f10 = (u32) obj;
   *((s32 *) (r5 + 0x48)) = spawnBudgetedEffect((void *) gMainWorkspace.v, 0x196);
-  *((s32 *) (r5 + 0x4C)) = spawnBudgetedEffect(arg0, 0x198);
+  *((s32 *) (r5 + 0x4C)) = spawnBudgetedEffect(a, 0x198);
   *((s32 *) (r5 + 0x60)) = 1;
-  sub_080A5750();
+  loadCompressedGraphicsAndSetupSpriteData();
   *((u16 *) (p + 4)) |= 0x100;
-  registerScriptObject((u8 *) arg0, 0);
-  arg0->f2 |= 0x1000;
-  *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) = 0;
+  registerScriptObject((u8 *) a, 0);
+  a->f2 |= 0x1000;
+  *((u8 *) ((((u8 *) a) + (2 * a->f22)) + 0x19)) = 0;
   {
     s32 *st = (s32 *) 0x08671BB0;
-    p18 = ((u8 *) arg0) + 0x18;
-    sub_080C31E4(p18, ((u8 *) arg0) + 0x22, *st);
+    p18 = ((u8 *) a) + 0x18;
+    startScriptStep(p18, ((u8 *) a) + 0x22, *st);
   }
-  *((u8 *) ((((u8 *) arg0) + ((char) (2 * arg0->f22))) + 0x19)) += 1;
+  *((u8 *) ((((u8 *) a) + ((char) (2 * a->f22))) + 0x19)) += 1;
   do
   {
     do
     {
       do
       {
-        sub_080C31E0((u8 *) arg0, *((s32 *) (arg0->f14 + ((*inline_fn(p18, arg0->f22)) * 4))));
+        sub_080C31E0((u8 *) a, *((s32 *) (a->f14 + ((*inline_fn(p18, a->f22)) * 4))));
       }
       while (0);
     }

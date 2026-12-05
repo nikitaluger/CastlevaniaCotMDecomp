@@ -7,7 +7,7 @@ extern struct GlobalState gMainWorkspace;
 extern void stepAnimationTrack(void *, void *);
 extern s32 getAngleFromDelta(s32, s32);
 extern void setPolarOffset(void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Advances the actor's animation; when its current script action is 8, aims
  * the work state toward the player at fixed speed, stores a mirrored heading
@@ -33,7 +33,7 @@ void sub_080A476C(void *arg0)
         *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
         {
             u32 base = (u32) 0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *((s32 *) base));
+            startScriptStep(self + 0x18, self + 0x22, *((s32 *) base));
         }
     }
 }

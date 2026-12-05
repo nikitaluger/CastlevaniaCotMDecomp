@@ -3,8 +3,8 @@ extern void sub_08035DB4(void *, void *, void *);
 extern void sub_0803B140(s32, void *, void *, s32);
 extern void sub_0803B194(void *);
 extern void spawnBudgetedEffect(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks[];
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable[];
 
 /* Enemy step: advance animation, spawn a one-shot effect under a state
  * condition, run the next script step when the animation flag is set, then
@@ -26,7 +26,7 @@ void sub_08035824(void *arg0) {
     if (*(u8 *)animState & 2) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+        startScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
     sub_0803B140(7, sprite, moveState + 0xC, 0x080CEF12);
 }

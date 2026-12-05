@@ -1,11 +1,11 @@
 extern s32 getSpriteFacingSign(void *);
 extern void sub_0808DBB4(s32, s32, s32);
 extern void setAnimationFrame(s32, s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 D_080CEA40[];
 extern u8 D_080CEAA8[];
 extern u8 D_080CEAE0[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 void sub_0802C6D4(void *arg0, void *arg1, s32 arg2) {
     u8 *base;
@@ -73,6 +73,6 @@ void sub_0802A4E0(void *arg0) {
         }
         *(u8 *)(p + *(s16 *)(p + 0x22) * 2 + 0x19) = 0;
         pp = (void **)0x08671BB0;
-        sub_080C31E4(p + 0x18, p + 0x22, (s32)*pp);
+        startScriptStep(p + 0x18, p + 0x22, (s32)*pp);
     }
 }

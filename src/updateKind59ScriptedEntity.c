@@ -3,7 +3,7 @@ void sub_08005E80(s32);
 s32 sub_08013B5C(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct F0 { u16 f0; };
 
@@ -36,7 +36,7 @@ void updateKind59ScriptedEntity(void *arg0) {
         argTable = (s32 *)0x08671BB0;
         slots = self;
         slots += 0x18;
-        sub_080C31E4(slots, self + 0x22, *argTable);
+        startScriptStep(slots, self + 0x22, *argTable);
         slotOff = *(s16 *)(self + 0x22) * 2;
         *(u8 *)((u32)slotOff + (u32)self + 0x19) = *(u8 *)((u32)slotOff + (u32)self + 0x19) + 1;
         slotOff = *(s16 *)(self + 0x22) * 2;

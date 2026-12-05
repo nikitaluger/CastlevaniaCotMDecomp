@@ -1,4 +1,4 @@
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080A860C(void *, void *);
 
 /* Script-step callback: update the control block shared with the companion,
@@ -12,6 +12,6 @@ void sub_080A68D8(void *arg0) {
         s32 *stepTable;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         stepTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *stepTable);
+        startScriptStep(self + 0x18, self + 0x22, *stepTable);
     }
 }

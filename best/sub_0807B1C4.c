@@ -3,12 +3,12 @@ extern void unlinkAndFreeObject(void *);
 extern void cleanupFailedEffectSpawn(void *);
 extern u32 scalePercentSaturate16(u32, u32);
 extern void startEffectTimer(void *, u32, void *);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_080C31E0(void *, u32);
 extern void releaseActorEffectParts(void);
 extern u8 gGameStatus[];
 extern u8 D_084DFF10[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 struct Sprite
 {
   u8 pad0;
@@ -119,11 +119,10 @@ void sub_0807B1C4(struct Obj *arg0)
   r7->sprite0->fE = scalePercentSaturate16(*((u16 *) r8), 0x64);
   r7->sprite0->f16 = 5;
   r7->sprite0->f18 = 0x5D;
-  do
   {
-    r7->sprite0->f10 = (u32) r9;
+    do { r7->sprite0->f10 = (u32) r9;
     r7->sprite1->f1 = 0;
-    r7->sprite1->f2 = 2;
+    r7->sprite1->f2 = 2; } while (0);
     r7->sprite1->f3 = 8;
     r7->sprite1->f4 = *(r8 - 0x22);
     r7->sprite1->f6 = 7;
@@ -131,7 +130,6 @@ void sub_0807B1C4(struct Obj *arg0)
     r7->sprite1->fA = 3;
     r7->sprite1->fC = 0xFFF2;
   }
-  while (0);
   r7->sprite1->fE = scalePercentSaturate16(*((u16 *) r8), 0x47);
   r7->sprite1->f16 = 5;
   r7->sprite1->f18 = 0x5D;
@@ -139,11 +137,11 @@ void sub_0807B1C4(struct Obj *arg0)
     do
     {
       r7->sprite1->f10 = (u32) r9;
-      r7->f34 = 0;
+      do { r7->f34 = 0;
       r7->f38 = 0;
       r7->f3C = 0;
       r10->f18 = r6->callback;
-      r6->callback = (u32) releaseActorEffectParts;
+      r6->callback = (u32) releaseActorEffectParts; } while (0);
     }
     while (0);
     *((u32 *) (((u8 *) r9) + 0x24)) = 0x084DFEF8;
@@ -160,8 +158,8 @@ void sub_0807B1C4(struct Obj *arg0)
   ;
   *((((u8 *) r6) + (r6->idx * 2)) + 0x19) = 0;
   {
-    const u32 *D_08671BB0_ptr = &gMainObjTimerCallbacks;
-    sub_080C31E4(inline_fn(r6), (void *) (&r6->idx), *D_08671BB0_ptr);
+    const u32 *D_08671BB0_ptr = &gScriptCmdCallbackTable;
+    startScriptStep(inline_fn(r6), (void *) (&r6->idx), *D_08671BB0_ptr);
   }
   new_var = r6->idx;
   *((((u8 *) r6) + (new_var * 2)) + 0x19) = (*((((u8 *) r6) + (new_var * 2)) + 0x19)) + 1;

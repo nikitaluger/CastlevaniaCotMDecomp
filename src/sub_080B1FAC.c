@@ -2,7 +2,7 @@ extern void stepAnimationTrack(void *a, void *b);
 extern void setPolarOffset(void *a, s32 b, s32 c);
 extern void advanceMotion(void *a, s32 b);
 extern s32 getAngleFromDelta(s32 a, s32 b);
-extern void sub_080C31E4(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 
 /* Shared globals at 0x02025FF0: a target world position used by movement
  * script steps (x at 0x174C, y at 0x1750). */
@@ -38,7 +38,7 @@ void sub_080B1FAC(u8 *arg0)
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *lit);
+            startScriptStep(arg0 + 0x18, arg0 + 0x22, *lit);
         }
     }
 }

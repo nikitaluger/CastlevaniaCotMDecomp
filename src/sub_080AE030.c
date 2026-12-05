@@ -1,6 +1,6 @@
 extern s32 getAngleFromDelta(s32, s32);
 extern void setPolarOffset(void *, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 struct GameState { u8 _pad[0x174C]; u32 targetX; u32 targetY; };
 extern struct GameState gMainWorkspace;
@@ -21,6 +21,6 @@ void sub_080AE030(u8 *self) {
         setPolarOffset(work, heading, 0x14000);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptCb = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptCb);
+        startScriptStep(self + 0x18, self + 0x22, *scriptCb);
     }
 }

@@ -5,12 +5,12 @@ void setGameStatusBit(s32);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void sub_080A0154(s32, void *, void *, u8);
 void sub_080A0194(s32, void *, void *, s32);
 void sub_080A01E0(s32, void *, s32);
 void sub_080A03C8(s32, void *, void *, u8);
-void sub_08098338(s32, void *);
+void updatePaletteBlocks(s32, void *);
 
 /*
  * Updates an enemy entity: sets sprite attributes from the motion step, runs
@@ -50,7 +50,7 @@ void updateEnemyMotionEntity(u8 *entity) {
         }
         scriptFn = (u32 *)0x08671BB0;
         stepTable = entity + 0x18;
-        sub_080C31E4(stepTable, entity + 0x22, *scriptFn);
+        startScriptStep(stepTable, entity + 0x22, *scriptFn);
         {
             u8 *stepData;
             stepData = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
@@ -87,6 +87,6 @@ void updateEnemyMotionEntity(u8 *entity) {
     sub_080A0194(*(s32 *)((u8 *)motionEx + 0x1C), sprite, motion, -*(s32 *)((u8 *)motionEx + 0x38));
     sub_080A01E0(*(s32 *)((u8 *)motionEx + 0x24), motion, -*(s32 *)((u8 *)motionEx + 0x38));
     sub_080A03C8(*(s32 *)((u8 *)motionEx + 0x28), sprite, motion, *(u8 *)((u8 *)motionEx + 0x0D));
-    sub_08098338(1, sprite);
+    updatePaletteBlocks(1, sprite);
     sub_08013C8C(entity, sprite);
 }

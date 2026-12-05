@@ -1,5 +1,5 @@
 void spawnTimedRandomEffect(u8, void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Script step: update the voice state from the data block, then advance the
  * current command once its marker reaches 0x78. */
@@ -11,7 +11,7 @@ void sub_080AC334(void *obj) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *lit);
+            startScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

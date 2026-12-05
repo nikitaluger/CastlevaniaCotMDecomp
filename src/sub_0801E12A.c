@@ -1,4 +1,4 @@
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void *sub_0805FAEC(s32, s32);
 
 struct S_02025FF0 { u8 _p[0x1870]; u32 v; };
@@ -12,7 +12,7 @@ void sub_0801E12A(void *arg0) {
     *(u16 *)(p + 0x28) = 6;
     ((u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2))[0x19] = zero;
     pp = (void **)0x08671BB0;
-    sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
+    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, (s32)*pp);
 }
 
 struct R_1DAB4 {

@@ -1,7 +1,7 @@
 void setAnimationFrame(u32, void *, u32, u32);
 void sub_08018694(void *, s32);
 s32 sub_080C31E0(s32, s32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 s32 divInt32(s32, s32);
 
 /* Drive a timed script step: turn the 60-frame tick counter into a phase,
@@ -45,6 +45,6 @@ void sub_08017F58(void *arg0)
     *((u16 *) (((u8 *) ctl) + 0x24)) = zero16;
     *((u8 *) (((u8 *) ((((u32) (*((s16 *) (((u8 *) arg0) + 0x22)))) * 2) + ((u32) arg0))) + 0x19)) = 0;
     handlerTable = (u32 *) 0x08671BB0;
-    sub_080C31E4(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *handlerTable);
+    startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *handlerTable);
   }
 }

@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void sub_08019254(u8 *, u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern void sub_080191DC(void *);
 
 /* Render layer allocated by allocEffectPart and hung off the effect's work state. */
@@ -110,6 +110,6 @@ void spawnKind55Effect(struct MainObj *entity) {
     *(u8 *)((u8 *)entity + 2 * entity->index + 0x19) = zero;
     {
         s32 *timerCallbackWord = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
+        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
     }
 }

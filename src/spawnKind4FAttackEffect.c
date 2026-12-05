@@ -12,7 +12,7 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080530FC(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 extern struct ScriptedEffectWorkspace gMainWorkspace;
 extern struct ScriptedEffectScroll gCameraState;
@@ -79,7 +79,7 @@ void spawnKind4FAttackEffect(struct AttackEffectThread *thread) {
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     callbackPtr = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
     cmdPtr = (u8 *)thread + 0x18;
-    _call_via_r2(cmdPtr, (u8 *)thread + 0x22, *callbackPtr);
+    startScriptStep(cmdPtr, (u8 *)thread + 0x22, *callbackPtr);
     {
         u32 idx2 = 2 * (u32)thread->stateIndex;
         u8 *stateBytePtr;

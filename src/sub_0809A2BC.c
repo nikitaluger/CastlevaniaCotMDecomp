@@ -1,8 +1,8 @@
 extern s32 nextRandomWord(void);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void setPartsPeriodicSignalFlag(s32);
-extern void sub_080C31E4(void *, void *, void *);
-extern void *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, void *);
+extern void *gScriptCmdCallbackTable;
 
 /* Advance the actor's work offset by +-1.0 from its script flag, periodically
  * signal its parts object, and on trigger start an animation, clear the current
@@ -34,8 +34,8 @@ void sub_0809A2BC(void *arg0)
     scriptIndex = *((s16 *) (((u8 *) arg0) + 0x22));
     ((u8 *) arg0)[(scriptIndex * 2) + 0x19] = 0;
     {
-      void **scriptCb = &gMainObjTimerCallbacks;
-      sub_080C31E4(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *scriptCb);
+      void **scriptCb = &gScriptCmdCallbackTable;
+      startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *scriptCb);
     }
   }
 }

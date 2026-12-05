@@ -7,7 +7,7 @@ extern void *createChildObject(void *, s32);
 extern void sub_080014D0(s32, s32);
 extern void sub_0808BBE0(void *, s32);
 extern void sub_0808C238(void *, u32);
-extern void _call_via_r2(void *, void *);
+extern void startScriptStep(void *, void *);
 void sub_0808B688(void *arg)
 {
   u8 *obj = (u8 *) arg;
@@ -116,6 +116,6 @@ void sub_0808B688(void *arg)
   *((u32 *) (ws + 0x1890)) += 1;
   do { { s32 andMask = ~0x400000; andMask &= *((u32 *) (ws + 0x1844)); *((u32 *) (ws + 0x1844)) = andMask; } } while (0);
   *((u8 *) ((((u8 *) arg) + ((*((u32 *) (((u8 *) arg) + 0x68))) << 1)) + 0x19)) = 0;
-  _call_via_r2((void *) (obj + 0x18), (void *) (((u8 *) arg) + 0x22));
+  startScriptStep((void *) (obj + 0x18), (void *) (((u8 *) arg) + 0x22));
 }
 

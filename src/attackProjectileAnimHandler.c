@@ -2,7 +2,7 @@ extern void setAnimationFrame(s32, void *, s32, s32);
 extern s32 getSpriteFacingSign(void *);
 extern s32 signOf(s32);
 extern s32 absXFromFocus(s32);
-extern void *sub_0804BBB4(s32, s32, s16, s16);
+extern void *spawnAttackObject(s32, s32, s16, s16);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Plays attack animation 0x13, spawns a type-0x135 projectile on trigger frames, and advances script state when animation ends. */ void attackProjectileAnimHandler(void *arg0) {
@@ -29,7 +29,7 @@ spawn:
     else
         tx = *(s32 *)(work + 8) + 0x220000;
     ty = *(s32 *)(work + 0xC) - 0x40000;
-    sub_0804BBB4(tx, ty, *(s16 *)(work + 0x1C), (s16)facing);
+    spawnAttackObject(tx, ty, *(s16 *)(work + 0x1C), (s16)facing);
 
 finish:
     if (!(animState[0] & 2)) return;

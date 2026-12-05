@@ -1,10 +1,10 @@
 extern vu32 gMainWorkspace;
-extern vu32 gMainObjTimerCallbacks;
+extern vu32 gScriptCmdCallbackTable;
 
 void *spawnBudgetedEffect(s32, s32);
 void unlinkAndFreeObject(void);
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 void setAnimationFrame(u32, void *, u32, u32);
 
 struct MainObj {

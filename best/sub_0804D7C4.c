@@ -6,8 +6,8 @@ extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void setSpriteFlipForDirection(u8 *);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, u32);
-extern u32 *gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, u32);
+extern u32 *gScriptCmdCallbackTable;
 extern u8 gSpriteAnimDataTable[];
 struct E
 {
@@ -134,7 +134,7 @@ void sub_0804D7C4(struct Arg0 *arg0)
   {
     u32 *fp = (u32 *) 0x08671BB0;
     p18 = ((u8 *) arg0) + 0x18;
-    sub_080C31E4(p18, ((u8 *) arg0) + 0x22, *fp);
+    startScriptStep(p18, ((u8 *) arg0) + 0x22, *fp);
   }
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) = (*((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19))) + 1;
   new_var = (u8 *) arg0;

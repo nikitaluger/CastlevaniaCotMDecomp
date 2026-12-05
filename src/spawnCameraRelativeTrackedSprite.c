@@ -8,14 +8,14 @@ extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 getTrackedSpriteBehaviorIndex(s32);
 extern u8 *sub_08015914(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_08094324(void);
 extern void releaseTrackerAndDispatch(void);
 extern void sub_08092374(void);
 extern void sub_0801131C(void *, void *, void *);
 extern u32 gTrackedSpriteMotionTable[];
 extern u8 gTrackedSpriteInitTable[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 struct TrackerFields { u8 f0; u8 f1; u16 f2; u16 f4; u16 f6; u16 f8; u16 fA; u32 fC; };
 
@@ -116,10 +116,10 @@ main:
     *(u16 *)(entity + 2) |= 0x1000;
     scratch = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + scratch * 2) = 0;
-    callbackTable = &gMainObjTimerCallbacks;
+    callbackTable = &gScriptCmdCallbackTable;
     scratch = *(s16 *)(entity + 0x22);
     stepPtr = entity + 0x18;
-    sub_080C31E4(stepPtr, entity + 0x22, *callbackTable);
+    startScriptStep(stepPtr, entity + 0x22, *callbackTable);
     __repair_slot_2 = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + __repair_slot_2 * 2) += 1;
     __repair_phase_zero = *(s16 *)(entity + 0x22);

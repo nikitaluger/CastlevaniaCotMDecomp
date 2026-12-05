@@ -3,7 +3,7 @@ extern void cleanupFailedEffectSpawn(void *);    /* bail out / release entity */
 extern s16 scalePercentSaturate16(u16, s32);     /* scale value by percent */
 extern void startEffectTimer(void *, s32, void *); /* start one-frame timer record */
 extern void sub_080C31E0(void *, void *);        /* indirect call */
-extern void sub_080C31E4(void *, void *, s32);   /* indirect call */
+extern void startScriptStep(void *, void *, s32);   /* indirect call */
 extern void releaseActorEffectParts(void);       /* effect release handler */
 extern void setDirectionVector(void *, u8);      /* angle -> direction vector */
 extern void playSound(s32);                      /* play sound */
@@ -141,7 +141,7 @@ void initSpinningEffectGroup(u8 *entity) {
     *((u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity) + 0x19) = 0;
     cmdTable = (s32 *)0x08671BB0;
     script = entity + 0x18;
-    sub_080C31E4(script, entity + 0x22, *cmdTable);
+    startScriptStep(script, entity + 0x22, *cmdTable);
     {
         u8 *p = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
         *(u8 *)(p + 0x19) = (u8)(*(u8 *)(p + 0x19) + 1);

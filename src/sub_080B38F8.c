@@ -2,7 +2,7 @@ s32 setObjectAnimation(s32, s32, s32, s32);
 s32 advanceAnimTrack(s32, s32);
 s32 setSpriteFacingToTarget(s32, s32);
 s32 absXFromFocus(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Enemy idle update: play its animation, face the player, and every 20
  * frames record whether the player is close (flag 0) or far (flag 1) before
@@ -28,6 +28,6 @@ void sub_080B38F8(void *arg0)
         }
         *((s8 *)((s8 *)arg0 + *((s16 *)((s8 *)arg0 + 0x22)) * 2 + 0x19)) = 0;
         litp = (s32 *)0x08671BB0;
-        sub_080C31E4((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *litp);
+        startScriptStep((s8 *)arg0 + 0x18, (s8 *)arg0 + 0x22, *litp);
     }
 }

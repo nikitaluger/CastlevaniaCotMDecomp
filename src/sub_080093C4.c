@@ -2,7 +2,7 @@ s32 sub_08005F1C(s32);
 void stopAllSounds(void);
 void sub_080C08D0(s32);
 void sub_08000F50(void);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 extern u8 D_083FC00[];
 
 struct GameStateBlock { u8 b[0x20]; };
@@ -13,7 +13,7 @@ extern struct GameStateBlock gCameraState[];
  * stops all music tracks (stopAllSounds), resets the sound engine's reverb
  * (mode 3 = 0x30000), clears the global ending flag (bit 0x20000000 of
  * gCameraState) and the state byte at offset 0x1360, clears the step flag and
- * advances the script via sub_080C31E4. */
+ * advances the script via startScriptStep. */
 void sub_080093C4(void *actor) {
     u8 *self = (u8 *)actor;
     s32 active;
@@ -29,7 +29,7 @@ void sub_080093C4(void *actor) {
             {
                 s32 *scriptTable;
                 scriptTable = (s32 *)0x08671BB0;
-                sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+                startScriptStep(self + 0x18, self + 0x22, *scriptTable);
             }
         }
     }

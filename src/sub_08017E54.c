@@ -1,5 +1,5 @@
 void setAnimationFrame(s32, s32, s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 static inline u8 zero_b(void) { u8 v = 0; return v; }
 static inline u16 zero_h(void) { u16 v = 0; return v; }
 
@@ -22,6 +22,6 @@ void sub_08017E54(void *actor) {
     *((u16 *) (attack + 0x18)) = zeroHalf;
     ((u8 *) (self + ((*((s16 *) (self + 0x22))) * 2)))[0x19] = zeroByte;
     scriptTable = (void **) 0x08671BB0;
-    sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+    startScriptStep(self + 0x18, self + 0x22, *scriptTable);
   }
 }

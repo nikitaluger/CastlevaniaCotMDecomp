@@ -66,7 +66,7 @@ void sub_08005258(void)
   s32 h0;
   s32 h1;
   s32 h2;
-  Fn *pf = &D_08671BFC[0];
+  Fn *pf;
   s32 temp;
   s32 temp2;
   s32 __repair_phase_temp2;
@@ -77,13 +77,14 @@ void sub_08005258(void)
   s32 temp7;
   s32 temp8;
   s32 temp9;
+  pf = &D_08671BFC[0];
   v0 = (*pf)((*((u16 *) 0x0300269C)) + 0x4000);
-  v1 = (*pf)((*((u16 *) 0x030026A8)) + 0x4000);
+  f0 = (*pf)((*((u16 *) 0x030026A8)) + 0x4000);
   v2 = (*pf)(*((u16 *) 0x03002914));
   v3 = (*pf)(*((u16 *) 0x0300269C));
   v4 = (*pf)(*((u16 *) 0x030026A8));
   temp4 = v0 / 0x100;
-  __repair_phase_temp2 = temp4; temp = __repair_phase_temp2 * v1;
+  __repair_phase_temp2 = temp4; temp = __repair_phase_temp2 * f0;
   p0 = temp;
   if (p0 < 0)
   {
@@ -215,7 +216,7 @@ void sub_08005258(void)
     }
     while (0);
   }
-  *((s32 *) 0x02025FE0) = inline_fn(bp0, bp2);
+  do { *((s32 *) 0x02025FE0) = inline_fn(bp0, bp2);
   c0 = (*pf)((*((u16 *) 0x0300269C)) + 0x4000);
   c1 = (*pf)(*((u16 *) 0x030026A8));
   c2 = (*pf)(*((u16 *) 0x03002914));
@@ -238,7 +239,7 @@ void sub_08005258(void)
       cp0 += 0xFFFF;
     }
     while (0);
-  }
+  } } while (0);
   cx = c2;
   if (cx < 0)
   {
@@ -295,7 +296,7 @@ void sub_08005258(void)
     }
     while (0);
   }
-  temp6 = d2 >> 0x10;
+  do { temp6 = d2 >> 0x10;
   *((s32 *) 0x02025B98) = temp6;
   e0 = (*pf)(*((u16 *) 0x0300269C));
   e1 = (*pf)(*((u16 *) 0x030026A8));
@@ -318,7 +319,7 @@ void sub_08005258(void)
       ep0 += 0xFFFF;
     }
     while (0);
-  }
+  } } while (0);
   ex = e2;
   if (ex < 0)
   {
@@ -410,11 +411,11 @@ void sub_08005258(void)
   {
     do
     {
-      h2 += 0xFFFF;
+      do { h2 += 0xFFFF; } while (0);
     }
     while (0);
   }
-  temp9 = h2 >> 0x10;
+  do { do { temp9 = h2 >> 0x10; } while (0); } while (0);
   *((s32 *) 0x02025FD4) = temp9;
 }
 

@@ -2,7 +2,7 @@ extern s32 getSpriteFacingSign(void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *sub_0801C454(void *, s32, s32);
 extern void *allocEffectPart(void);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 
 struct GfxLayer {
     u8 mode;
@@ -64,6 +64,6 @@ void sub_0801B02C(void *arg0) {
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     {
         s32 *cb = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *cb);
+        startScriptStep(self + 0x18, self + 0x22, *cb);
     }
 }

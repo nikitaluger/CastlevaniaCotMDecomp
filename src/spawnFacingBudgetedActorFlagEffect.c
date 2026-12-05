@@ -1,6 +1,6 @@
 extern void *spawnBudgetedEffect(u32, s32);
 extern s32 getSpriteFacingSign(void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
 
 /* Spawns a facing-aware budgeted effect for the actor, adjusts its offsets from actor state, sets effect kind, resets the timer, then runs the timer callback. */
@@ -51,5 +51,5 @@ void spawnFacingBudgetedActorFlagEffect(void *actor) {
     }
     { s32 zero = 0; *(u16 *)(timerField + 4) = 0x28; ((u8 *)actor)[(*(s16 *)((u8 *)actor + 0x22) * 2) + 0x19] = (u8)zero; }
     timerCallback = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    sub_080C31E4((u8 *)actor + 0x18, (u8 *)actor + 0x22, *timerCallback);
+    startScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *timerCallback);
 }

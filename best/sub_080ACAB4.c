@@ -69,7 +69,10 @@ s32 __repair_phase_x1;
       }
       else
       {
-        delta = (tmp_a1 - 0x1000) - (*(struct E **)((u8 *) arg1 + (4 + j * 4)))->f5C;
+        {
+            __repair_phase_x1 = tmp_a1 - 0x1000;
+            delta = __repair_phase_x1 - (*(struct E **)((u8 *) arg1 + (4 + j * 4)))->f5C;
+        }
       }
       goto check;
     }
@@ -87,7 +90,10 @@ s32 __repair_phase_x1;
       tmp = __repair_phase_x1 - 0x1000;
       if (tmp >= 0)
       {
-        delta = (delta - 0x1000) + __repair_phase_x1;
+        {
+            s32 span = delta - 0x1000;
+            delta = span + __repair_phase_x1;
+        }
       }
       else
       {

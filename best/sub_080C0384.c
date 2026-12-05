@@ -1,16 +1,20 @@
-struct S_080C0384 {
-    u8 _0[0x24];
-    u16 f24;
-    u16 f26;
-    u16 f28;
-    u8 _2A[0x34 - 0x2A];
-    u32 f34;
-};
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
+typedef struct {
+    char pad0[0x24];
+    u16 m24;
+    u16 m26;
+    s16 m28;
+    char pad2A[0xA];
+    s32 m34;
+} Rec_sub_080C0384_arg0;
 
-void sub_080C0384(struct S_080C0384 *arg, u16 v) {
-    if (arg->f34 == 0x68736D53) {
-        arg->f26 = v;
-        arg->f24 = v;
-        arg->f28 = 0x100;
+void sub_080C0384(void *arg0, u16 arg1) {
+    u16 temp_r1;
+
+    temp_r1 = arg1;
+    if ((((Rec_sub_080C0384_arg0 *) arg0)->m34) == 0x68736D53) {
+        (((Rec_sub_080C0384_arg0 *) arg0)->m26) = temp_r1;
+        (((Rec_sub_080C0384_arg0 *) arg0)->m24) = temp_r1;
+        (((Rec_sub_080C0384_arg0 *) arg0)->m28) = 0x100;
     }
 }

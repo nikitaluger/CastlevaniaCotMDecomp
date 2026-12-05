@@ -1,6 +1,6 @@
 extern void *spawnBudgetedEffect(u32, s32);
 extern s32 getSpriteFacingSign(void *);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
 
 /* Spawns a budgeted effect offset in the actor's facing direction, copies the
@@ -57,5 +57,5 @@ void spawnFacingBudgetedActorEffect(void *entity) {
     }
     { s32 zero = 0; *(u16 *)(stepBase + 4) = 0x14; ((u8 *)entity)[(*(s16 *)((u8 *)entity + 0x22) * 2) + 0x19] = (u8)zero; }
     callbackTable = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
 }

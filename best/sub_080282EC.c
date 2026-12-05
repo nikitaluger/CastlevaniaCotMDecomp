@@ -1,7 +1,7 @@
 extern s32 getSpriteFacingSign(void *);
 extern void *sub_08028938(s32, s32, s32, s32, s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern s32 gMainObjTimerCallbacks;
+extern void startScriptStep(void *, void *, s32);
+extern s32 gScriptCmdCallbackTable;
 void sub_080282EC(u8 *obj)
 {
   u8 *sprite;
@@ -78,8 +78,8 @@ void sub_080282EC(u8 *obj)
     s16 slot;
     slot = *((s16 *) (obj + 0x22));
     *((u8 *) ((obj + (slot * 2)) + 0x19)) = 0;
-    lit = &gMainObjTimerCallbacks;
-    sub_080C31E4(obj + 0x18, obj + 0x22, *lit);
+    lit = &gScriptCmdCallbackTable;
+    startScriptStep(obj + 0x18, obj + 0x22, *lit);
   }
   return;
   inc12:

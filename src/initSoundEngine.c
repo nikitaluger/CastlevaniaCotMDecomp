@@ -11,7 +11,7 @@ extern void sub_080C0BB0(void);
 extern void sub_080C0C30(void);
 extern void sub_080C0E58(void);
 extern void sub_080C0DA0(void);
-extern void sub_080C0CF8(void);
+extern void interpolateSoundTable(void);
 extern u8 D_00000000[];
 
 /* Initialize the sound engine: program the GBA sound registers, verify the
@@ -67,7 +67,7 @@ void initSoundEngine(void *player)
         engine[0x1C/4] = (u32)player;
         engine[0x28/4] = (u32)sub_080C0E58;
         engine[0x2C/4] = (u32)sub_080C0DA0;
-        engine[0x30/4] = (u32)sub_080C0CF8;
+        engine[0x30/4] = (u32)interpolateSoundTable;
         engine[0x34/4] = (u32)work;
 
         zeroAddr = (u32)D_00000000;

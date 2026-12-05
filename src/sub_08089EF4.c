@@ -3,7 +3,7 @@ extern u32 gMainWorkspace[];
 void stepDelayTimer(void *, void *);
 void startEffectTimer(void *, u32, u32);
 void sub_0806D588(void *, void *);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 
 /* Actor step while the global state gMainWorkspace[7] is 1: start animation set
  * 0x0850436C (advancing the script), then tick the animation and copy the
@@ -18,7 +18,7 @@ void sub_08089EF4(void *arg0) {
         startEffectTimer(mover + 0x20, 0, 0x0850436C);
         *(u8*)(self + *(s16*)(self + 0x22) * 2 + 0x19) = 0;
         callback = (u32*)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *callback);
+        startScriptStep(self + 0x18, self + 0x22, *callback);
     }
     stepDelayTimer(mover + 0x20, sprite);
     sub_0806D588(sprite, pos);

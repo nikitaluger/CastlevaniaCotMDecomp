@@ -1,6 +1,6 @@
 /* identical to sub_080C2BFC (matched), with its names changed by decompdecomp */
 extern void sub_080C25B8(s32 *src, u32 *dst);
-extern s32 sub_080C2A60(u32 *a, u32 *b);
+extern s32 compareDecodedFloats(u32 *a, u32 *b);
 
 /* Decode two float bit patterns and compare them; a NaN or zero operand
  * (decoded type <= 1) makes this return -1 without comparing. */
@@ -27,6 +27,6 @@ s32 sub_080C2C44(s32 aBits, s32 bBits) {
     if (bParts[0] <= 1)
         bInvalid = 1;
     if (bInvalid == 0)
-        return sub_080C2A60(aParts, bParts);
+        return compareDecodedFloats(aParts, bParts);
     return -1;
 }

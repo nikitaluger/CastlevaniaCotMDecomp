@@ -1,10 +1,10 @@
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 s32 scaleByRandom(s32);
 void stepAnimationTrack(s32, void *);
 void advanceMotion(void *, s32);
 void setSpriteFacingToTarget(s32, s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 /* Steps the work object's physics and animation and flips the sprite with its
  * depth; when it falls below the bounce height limit it records the bounce
@@ -32,8 +32,8 @@ void sub_08044810(u8 *arg0) {
             *(u8 *)(part + 4) = timer;
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
             {
-                u32 *scriptHandlers = gMainObjTimerCallbacks;
-                sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+                u32 *scriptHandlers = gScriptCmdCallbackTable;
+                startScriptStep(self + 0x18, self + 0x22, *scriptHandlers);
             }
         }
     }

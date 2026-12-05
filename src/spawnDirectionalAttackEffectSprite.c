@@ -60,13 +60,13 @@ void initSpriteGraphics(void *, void *, void *);
 void setAnimationFrame(void *, void *, u32, u32);
 void *allocEffectPart(void);
 void sub_080C31E0(void *, u32);
-void sub_080C31E4(void *, void *, u32);
+void startScriptStep(void *, void *, u32);
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 D_080CEDF4[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 
 /* Spawns a direction-aware attack effect for its owner: allocates the sprite
  * and work slot, fills the animation slot and render layer from the kind and
@@ -154,10 +154,10 @@ cont:
   stepIndex = *((s16 *) (((u8 *) owner) + 0x22));
   *((((u8 *) owner) + (((s32) stepIndex) * 2)) + 0x19) = 0;
   {
-    u32 *timerCallback = &gMainObjTimerCallbacks;
+    u32 *timerCallback = &gScriptCmdCallbackTable;
     u8 *steps = ((u8 *) owner) + 0x18;
     u8 *stepIndexPtr = ((u8 *) owner) + 0x22;
-    sub_080C31E4(steps, stepIndexPtr, *timerCallback);
+    startScriptStep(steps, stepIndexPtr, *timerCallback);
     { s16 stepA = *((s16 *) stepIndexPtr); u8 *stepByte = (u8 *)((((s32) stepA) * 2) + (u32) owner); stepByte[0x19] = (u8) (stepByte[0x19] + 1); }
     { s16 stepB = *((s16 *) stepIndexPtr); u8 *handler = steps + (((s32) stepB) * 2); sub_080C31E0(owner, *((u32 *) ((((u32) (*handler)) * 4) + owner->dispatch))); }
   }

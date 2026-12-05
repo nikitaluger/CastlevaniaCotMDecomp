@@ -73,7 +73,7 @@ void startEffectTimer(u32, u32, u32);
 void *allocEffectPart(void);
 void cleanupFailedEffectSpawn(void *);
 u16 scalePercentSaturate16(u16, u32);
-void _call_via_r2(u32, u32, u32);
+void startScriptStep(u32, u32, u32);
 void _call_via_r1(u32, u32);
 extern void releaseActorEffectParts(void);
 
@@ -132,7 +132,7 @@ void spawnScaledMainObjectEffect(struct MainObj *obj) {
     *(u8 *)((u8 *)obj + (s16)obj->index * 2 + 0x19) = zero;
     cmdTable = (u32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
     scriptPtr = (u8 *)obj + 0x18;
-    _call_via_r2((u32)scriptPtr, (u32)((u8 *)obj + 0x22), *cmdTable);
+    startScriptStep((u32)scriptPtr, (u32)((u8 *)obj + 0x22), *cmdTable);
     {
         u8 *bytePtr = (u8 *)((s16)obj->index * 2 + (u32)obj) + 0x19;
         *bytePtr = *bytePtr + 1;

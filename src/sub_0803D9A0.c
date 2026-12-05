@@ -1,7 +1,7 @@
 extern s32 scaleByRandom(s32);
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Play sprite animation 0xB on the entity; if work+2 flag bit 2 is set, clear
@@ -16,6 +16,6 @@ void sub_0803D9A0(void *arg0) {
         s32 *scriptTable;
         *(u8 *)(self + step * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+        startScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
 }

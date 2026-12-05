@@ -3,7 +3,7 @@ extern void cleanupFailedEffectSpawn(void *entity);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *timer, s32 handler, s32 data);
 extern void sub_080C31E0(void *a, s32 b);
-extern void sub_080C31E4(void *a, void *b, s32 c);
+extern void startScriptStep(void *a, void *b, s32 c);
 extern void releaseActorEffectParts(void);
 
 #define SINGLE_PART_ANIM_DATA  0x084D24D8
@@ -124,7 +124,7 @@ void initSinglePartSpriteGroup(u8 *entity) {
     {
         s32 *cmdTable = (s32 *)0x08671BB0;
         script = entity + 0x18;
-        sub_080C31E4(script, entity + 0x22, *cmdTable);
+        startScriptStep(script, entity + 0x22, *cmdTable);
     }
     {
         u8 *entryPtr = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);

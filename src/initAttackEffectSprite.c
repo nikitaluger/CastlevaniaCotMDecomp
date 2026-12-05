@@ -5,7 +5,7 @@ extern void sub_08011368(void *, void *, s32, s32);
 extern s32 sub_08013C2C(void);
 extern void sub_08014288(void *, void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void sub_08097DC8(void);
 struct S_02025FF0
 {
@@ -69,7 +69,7 @@ void initAttackEffectSprite(void *entity)
   }
   scriptTable = (void **) 0x08671BB0;
   stepBase = ((char *) entity) + 0x18;
-  sub_080C31E4(stepBase, ((char *) entity) + 0x22, (s32) (*scriptTable));
+  startScriptStep(stepBase, ((char *) entity) + 0x22, (s32) (*scriptTable));
   {
     u8 *stepPtr;
     stepPtr = (u8 *) ((((s16) (*((s16 *) (((char *) entity) + 0x22)))) * 2) + ((u32) entity));

@@ -7,7 +7,7 @@ struct GameState {
 };
 extern struct GameState gMainWorkspace;
 
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void startEffectTimer(void *, s32, s32);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
@@ -29,7 +29,7 @@ void sub_080880CC(void *entity) {
         *(s32 *)(pos + 0xC) = 0;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *scriptTable);
+        startScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
     stepDelayTimer(mover + 0x20, sprite);
     sub_0806D588(sprite, pos);

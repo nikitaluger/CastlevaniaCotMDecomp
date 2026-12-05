@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void sub_0805B298(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 
 /* Render layer allocated by allocEffectPart and hung off the effect's work state. */
 struct EffectGfx {
@@ -117,5 +117,5 @@ void spawnKind51Effect(struct MainObj *entity) {
     entity->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->scriptStep + 0x19) = zero;
     timerCallbackWord = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    _call_via_r2((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
+    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
 }

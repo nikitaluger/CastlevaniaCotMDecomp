@@ -1,7 +1,7 @@
 void sub_08005E80(s32);
 s32 checkAngularMotionHit(void *, void *);
 void sub_080AAC58(void);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 
 struct S_02025FF0 { u8 _0[0x1754]; s32 phase; };
 extern struct S_02025FF0 gMainWorkspace;
@@ -29,7 +29,7 @@ void sub_080A69D8(u8 *self) {
         *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *handlerTable = (s32 *)0x08671BB0;
-            sub_080C31E4(self + 0x18, self + 0x22, *handlerTable);
+            startScriptStep(self + 0x18, self + 0x22, *handlerTable);
         }
     }
 }

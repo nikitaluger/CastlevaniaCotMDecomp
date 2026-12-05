@@ -1,7 +1,7 @@
 s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void cleanupFailedEffectSpawn(void *);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
 
 struct S_02025FF0 {
@@ -10,7 +10,7 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 
-extern u32 gMainObjTimerCallbacks[];
+extern u32 gScriptCmdCallbackTable[];
 
 /* Spawn-time setup for an entity: allocate its motion object and sprite view,
  * seed the sprite index and clear the animation-frame slot, run the first
@@ -49,7 +49,7 @@ void sub_08080248(void *entity)
     {
         const u32 *animScript = (const u32 *)0x08671BB0;
         void *animState = self + 0x18;
-        sub_080C31E4(animState, self + 0x22, *animScript);
+        startScriptStep(animState, self + 0x22, *animScript);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         animState = (u8 *)animState + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(entity, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)animState * 4));

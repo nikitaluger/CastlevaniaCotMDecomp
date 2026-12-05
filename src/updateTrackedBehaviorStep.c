@@ -6,11 +6,11 @@ extern s32 signOf(s32);
 extern s32 absXFromFocus(s32);
 extern s32 objectWithinFocusRadius(u8 *, u32);
 extern void sub_080C31E8(void *, void *, s32, u32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern s16 gBehaviorAnimKinds[];
 extern u32 gBehaviorSpeeds[];
 extern u32 gBehaviorRanges[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern u32 gScriptStepCallbacks;
 extern u32 gMenuScriptCallback;
 
@@ -64,8 +64,8 @@ void updateTrackedBehaviorStep(u8 *entity) {
         if (absXFromFocus(*(u32 *)(work + 8)) > (s32)gBehaviorRanges[*(u8 *)(behavior + 0x20)]) {
             u32 *callback;
             (entity + *(s16 *)(entity + 0x22) * 2)[0x19] = 0;
-            callback = &gMainObjTimerCallbacks;
-            sub_080C31E4(entity + 0x18, entity + 0x22, *callback);
+            callback = &gScriptCmdCallbackTable;
+            startScriptStep(entity + 0x18, entity + 0x22, *callback);
             return;
         }
     }

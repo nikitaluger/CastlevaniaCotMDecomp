@@ -7,7 +7,7 @@
 extern void setSpriteFacingToTarget(void *, void *);
 extern s32 sub_080B9824(s32);
 extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 #define ATTR_FLAG  0x40
 #define PART_VALUE 5
@@ -34,7 +34,7 @@ void sub_080B7C18(void *arg0) {
         {
             s32 *callbackTable = (s32 *)0x08671BB0;
             work = self + 0x18;
-            sub_080C31E4(work, self + 0x22, *callbackTable);
+            startScriptStep(work, self + 0x22, *callbackTable);
         }
         ((u8 *)(self + (*(s16 *)(self + 0x22)) * 2))[0x19]++;
         work += (*(s16 *)(self + 0x22)) * 2;

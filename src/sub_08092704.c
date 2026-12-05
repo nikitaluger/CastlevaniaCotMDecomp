@@ -6,7 +6,7 @@ s32 sub_0809295C(void) {
 }
 
 s32 sub_08005E80(s32);
-void sub_080C31E4(void *, void *, s32);
+void startScriptStep(void *, void *, s32);
 /* When the work area's state flag is 1, play sound 0x1B5, copy the flag into
  * the adjacent field, clear the entity's script-step counter and advance its
  * command script via the shared advance callback. */
@@ -24,7 +24,7 @@ void sub_08092704(void *entity) {
         {
             s32 *advanceCb;
             advanceCb = (s32 *)0x08671BB0;
-            sub_080C31E4(entity + 0x18, entity + 0x22, *advanceCb);
+            startScriptStep(entity + 0x18, entity + 0x22, *advanceCb);
         }
     }
 }

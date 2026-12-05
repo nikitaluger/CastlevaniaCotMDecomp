@@ -8,7 +8,7 @@ extern struct S_02025FF0_1870 gMainWorkspace;
 /* Allocate a type-0x90 result object owned by the current world state and set
  * its two screen coordinates from 16.16 fixed-point arguments (negatives are
  * rounded up by 0xFFFF before the >>16). */
-void *sub_0801C9A0(s32 arg0, s32 arg1)
+void *spawnResultObject(s32 arg0, s32 arg1)
 {
     void *result = spawnBudgetedEffect(gMainWorkspace.v, 0x90);
     s32 x16;

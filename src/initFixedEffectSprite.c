@@ -4,7 +4,7 @@ extern u8 gSpriteAnimDataTable[];
 extern u8 *allocSpriteObject(void);
 extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 findKindIndex(s32);
-extern void sub_08018868(void *);
+extern void updateSpritePositionFromEntity(void *);
 extern void sub_080C31E0(u8 *, s32);
 
 /* Address of the 32-bit parameter word in the per-kind animation table. */
@@ -78,5 +78,5 @@ void initFixedEffectSprite(struct FixedEffectEntity *entity)
   entity->flags |= 0x1000;
   entity->flags |= 0x800;
   entity->scriptStep = 0;
-  *((u32 *) (((u8 *) entity) + 0x14)) = (u32) sub_08018868;
+  *((u32 *) (((u8 *) entity) + 0x14)) = (u32) updateSpritePositionFromEntity;
 }

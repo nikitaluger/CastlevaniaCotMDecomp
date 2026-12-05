@@ -1,5 +1,5 @@
 extern u8 gGameStatus[];                    /* level/enemy data block */
-extern u8 gCountdownAdjustmentTable[];                     /* per-state value/clamp table (0x58-byte rows) */
+extern u8 gEnemyParamTable[];                     /* per-state value/clamp table (0x58-byte rows) */
 extern void *gPoseScriptCallbacks;
 extern void *gScriptStepCallbacks;
 extern void *gMenuScriptCallback;
@@ -23,7 +23,7 @@ extern void sub_0806A884(void *, void *);   /* clamp/adjust sprite position */
 extern s32 stepDelayTimer(void *, void *);    /* decrement a counter, dispatch when zero */
 extern void sub_0806A7AC(void *, void *, s32); /* switch the state block to a new mode */
 extern void sub_0806C6B0(void *, void *, void *, void *); /* main per-frame update */
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
 
 /* Updates a multi-part boss/effect: applies a state-table value to the part, handles
@@ -70,7 +70,7 @@ void updateMultiPartBossEffect(u8 *obj) {
         *stepCounterPtr = result;
         if (result != 0) {
             *(u8 *)((u32)(*(s16 *)(obj + 0x22)) * 2 + (u32)obj + 0x19) = (u8)delayResult;
-            { s32 *callback = (s32 *)0x08671BC0; sub_080C31E4(obj + 0x18, obj + 0x22, *callback); }
+            { s32 *callback = (s32 *)0x08671BC0; startScriptStep(obj + 0x18, obj + 0x22, *callback); }
         } else {
             sub_0806A7AC(sprite, state, 0x10);
             stepDelayTimer(counter, sprite);

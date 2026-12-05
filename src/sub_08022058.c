@@ -1,9 +1,9 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void updateFollowPath(void *, void *, s32, s32);
 
-extern u8 gMainObjTimerCallbacks[];
+extern u8 gScriptCmdCallbackTable[];
 extern u8 D_0866D868[];
 
 struct S_02025FF0_174C { u8 _0[0x174C]; u32 a; u32 b; };
@@ -38,12 +38,12 @@ void sub_08021D90(void *arg0)
     u8 *obj = (u8 *)arg0;
     u8 *pose = *(u8 **)(obj + 0x3C) + 0x48;
     u8 zero = 0;
-    void **stepFnTable = (void **)gMainObjTimerCallbacks;
+    void **stepFnTable = (void **)gScriptCmdCallbackTable;
 
     *(u16 *)(pose + 8) = 0x14;
     *(u16 *)(pose + 0x1C) = 3;
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
-    sub_080C31E4(obj + 0x18, obj + 0x22, (s32)*stepFnTable);
+    startScriptStep(obj + 0x18, obj + 0x22, (s32)*stepFnTable);
 }
 
 /* Restart the actor on command table D_0866D868: play animation 0, install the

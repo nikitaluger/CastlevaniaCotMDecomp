@@ -7,7 +7,7 @@ struct Kind66AltWorkspace { u8 _0[0x18C2]; u16 gfxFlags; };
 struct Kind66AltGfxEntry { u8 _0[0xC]; u16 gfxIndex; u16 palette; u8 _10[0x16]; };
 extern struct Kind66AltWorkspace gMainWorkspace;
 extern struct Kind66AltGfxEntry gEffectGfxTable[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -16,7 +16,7 @@ extern void initThreePartSpriteGfx(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, u32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
 
 void spawnKind66ThreePartEffectAlt(u8 *obj) {
@@ -78,9 +78,9 @@ success:
     *((u16 *)(obj + 2)) = objAttrNew;
   } while (0);
   *((u8 *)((obj + (((u32)(*((s16 *)(obj + 0x22)))) * 2)) + 0x19)) = 0;
-  scriptCallbacks = &gMainObjTimerCallbacks;
+  scriptCallbacks = &gScriptCmdCallbackTable;
   scriptSteps = obj + 0x18;
-  sub_080C31E4(scriptSteps, obj + 0x22, *scriptCallbacks);
+  startScriptStep(scriptSteps, obj + 0x22, *scriptCallbacks);
   *((u8 *)((obj + (((u32)(*((s16 *)(obj + 0x22)))) * 2)) + 0x19)) += 1;
   scriptCommand = scriptSteps + (((u32)(*((s16 *)(obj + 0x22)))) * 2);
   sub_080C31E0(obj, *((u32 *)((*((u32 *)(obj + 0x14))) + ((*((u8 *)scriptCommand)) * 4))));

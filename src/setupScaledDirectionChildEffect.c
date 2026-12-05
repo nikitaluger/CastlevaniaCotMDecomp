@@ -3,11 +3,11 @@ extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void _call_via_r1(void *, s32);
-extern void _call_via_r2(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 extern u8 gGameStatus[];
 extern u8 gScaledDirectionChildAnimTable[];
 extern u8 gScaledDirectionChildTimerScript[];
-extern s32 gMainObjTimerCallbacks;
+extern s32 gScriptCmdCallbackTable;
 
 /* Render layer allocated for the scaled-direction child effect. The first
  * 0x14 bytes are the shared sprite-layer layout (mode/active/layer/priority,
@@ -121,9 +121,9 @@ void setupScaledDirectionChildEffect(struct ScriptOwner *self)
   work->f10 = self->f9C;
   ((struct ScriptStep *)((u8 *)self + self->f22 * 2))->done = zero;
   {
-    s32 *callbackTable = &gMainObjTimerCallbacks;
+    s32 *callbackTable = &gScriptCmdCallbackTable;
     u8 *stepBase = (u8 *)self + 0x18;
-    _call_via_r2(stepBase, (u8 *)self + 0x22, *callbackTable);
+    startScriptStep(stepBase, (u8 *)self + 0x22, *callbackTable);
     ((struct ScriptStep *)((u8 *)self + self->f22 * 2))->done++;
     stepOffset = self->f22 * 2;
     _call_via_r1(self, *(s32 *)((u8 *)self->f14 + *(u8 *)((u32)stepBase + stepOffset) * 4));

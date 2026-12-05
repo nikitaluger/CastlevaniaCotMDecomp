@@ -1,5 +1,5 @@
 extern s32 sub_08014114(s32, s32, s32, s32, s32, s32);
-extern void sub_080C31E4(void *, void *, s32);
+extern void startScriptStep(void *, void *, s32);
 
 /* Deactivate this entity once it is on screen: if its sub-object is active
  * and its +/-0x30 box overlaps the visible area, clear its state word, hide
@@ -19,7 +19,7 @@ void sub_08022DD4(void *arg0)
       *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zero;
       {
         void **animTable = (void **) 0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, (s32) (*animTable));
+        startScriptStep(self + 0x18, self + 0x22, (s32) (*animTable));
       }
     }
   }

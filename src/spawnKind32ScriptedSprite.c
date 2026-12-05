@@ -6,7 +6,7 @@ extern void setAnimationFrame(u8 *, u8 *, s16, s32);
 extern void *allocEffectPart(void);
 extern void updateScriptedObjectAndCleanup(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void sub_080C31E4(u8 *, u8 *, s32);
+extern void startScriptStep(u8 *, u8 *, s32);
 
 struct EffectPart { u8 unk0; u8 kind; u8 layer; u8 priority; u16 gfxIndex; u16 anim0; u16 anim1; u16 anim2; u16 anim3; u16 palette; u32 object; u16 tail; };
 struct EffectWork { u8 unk0[8]; s32 worldX; s32 worldY; u32 radiusA; u32 radiusB; u32 state; s16 kind; u8 unk1E[4]; s16 slot; u32 updateCb; struct EffectPart *gfx; };
@@ -86,5 +86,5 @@ void spawnKind32ScriptedSprite(u8 *entity) {
     *(u16 *)(entity + 2) = *(u16 *)(entity + 2) | 0x1000;
     *(u8 *)(entity + 2 * *(s16 *)(entity + 0x22) + 0x19) = (u8)zeroByte;
     scriptOps = (s32 *)0x08671BB0;
-    sub_080C31E4(entity + 0x18, entity + 0x22, *scriptOps);
+    startScriptStep(entity + 0x18, entity + 0x22, *scriptOps);
 }

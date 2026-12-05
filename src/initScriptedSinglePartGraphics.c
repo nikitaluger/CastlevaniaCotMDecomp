@@ -10,7 +10,7 @@ extern void *allocEffectPart(void);
 extern void installUpdateHandler(u8 *, u8 *, void *);
 extern void sub_08014290(void);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 _call_via_r2(u8 *, u8 *, s32);
+extern s32 startScriptStep(u8 *, u8 *, s32);
 extern struct ScriptedEffectWorkspace gMainWorkspace;
 extern struct ScriptedEffectScroll gCameraState;
 extern struct ScriptedEffectKindEntry gEffectGfxTable[];
@@ -138,7 +138,7 @@ void initScriptedSinglePartGraphics(struct ScriptedEffectEntity *entity)
   handlerTablePtr = ((u8 *) entity) + 0x14;
   variantPtr = ((u8 *) entity) + 0x18;
   highWord = 4;
-  _call_via_r2(variantPtr, ((u8 *) entity) + 0x22, *timerCallback);
+  startScriptStep(variantPtr, ((u8 *) entity) + 0x22, *timerCallback);
   *((u8 *) ((((u8 *) entity) + (2 * entity->scriptStep)) + 0x19)) += 1;
   variantPtr = variantPtr + (2 * entity->scriptStep);
   {

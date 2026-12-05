@@ -13,12 +13,12 @@ struct S_02025FF0_7B01C
 };
 extern struct S_02025FF0_7B01C gMainWorkspace;
 extern u8 gTilemapPages[];
-extern u32 gMainObjTimerCallbacks;
+extern u32 gScriptCmdCallbackTable;
 extern s32 checkGlobalStateChange(void *, void *, void *);
 extern s32 getTileTerrainB(s32, s32);
 extern void startEffectTimer(void *, s32, void *);
 extern void playSound(s32);
-extern void sub_080C31E4(void *, void *, u32);
+extern void startScriptStep(void *, void *, u32);
 extern void sub_080C31E0(void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void setSpriteScreenPosition(void *, void *);
@@ -68,8 +68,8 @@ label_0808429A:
   playSound(0x88);
   i = *((s16 *) (((u8 *) self) + 0x22));
   *((u8 *) (((u8 *) self) + i * 2 + 0x19)) = zero;
-  pp = &gMainObjTimerCallbacks;
-  sub_080C31E4(((u8 *) self) + 0x18, ((u8 *) self) + 0x22, *pp);
+  pp = &gScriptCmdCallbackTable;
+  startScriptStep(((u8 *) self) + 0x18, ((u8 *) self) + 0x22, *pp);
 label_080842D2:
   *((u16 *) p38) = gMainWorkspace.f18C2;
   stepDelayTimer(p8 + 0x1C, p38);
