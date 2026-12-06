@@ -23,13 +23,13 @@ void sub_080A331C(u8 *arg0) {
     u8 *p48;
     s32 funcptr;
 
-    zero = 0;
     p38 = *(void **)(arg0 + 0x38);
     p3C = *(void **)(arg0 + 0x3C);
     p34 = (u8 *)p3C + 0x34;
     p48 = (u8 *)p3C + 0x48;
     v = (*(u16 *)p38 & 0x0FFF) | ((u16)((*(u16 *)((u8 *)p3C + 0x22) + 8) << 12));
     *(u16 *)p38 = v;
+    zero = 0;
     sub_08097F88(0, p38, p3C, *(void **)((u8 *)p3C + 0x28));
     sub_08097F88(2, p38, p3C, *(void **)(p48 + 0x50));
     sub_080142C0(arg0, *(void **)((u8 *)p3C + 0x28));
@@ -98,3 +98,4 @@ void sub_080A331C(u8 *arg0) {
     sub_08098338(1, p38);
     sub_08013C8C(arg0, p38);
 }
+

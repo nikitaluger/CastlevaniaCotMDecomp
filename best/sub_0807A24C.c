@@ -1,130 +1,111 @@
-extern void sub_08003740(void *a);
-extern void sub_08005E80(s32 a);
-extern void sub_080168C4(void);
-extern void *sub_080168F8(void);
-extern void sub_0806D330(void *a, void *b);
-extern s32 sub_0806D518(void *a, void *b, void *c);
-extern void sub_0806D588(void *a, void *b);
-extern void sub_080C31E0(void *a, s32 b);
-extern void sub_080C31E4(void *a, void *b, s32 c);
-extern u8 D_02025FF0[];
-extern u8 D_000018C2[];
-extern u8 D_0000173A[];
-extern u8 D_000014ED[];
-struct MainObj
-{
-  u8 _00[0x14];
-  u32 scriptTable;
-  u8 _18[0x0A];
-  s16 index;
-  u32 updateCb;
-  u8 _28[0x10];
-  u32 target;
-  u8 _3C[0x30];
-  u32 state;
-};
-struct EffectHeader
-{
-  u8 _00[0x04];
-  s32 f04;
-  u8 _08[0x18];
-  u32 f20;
-};
-struct GfxDesc
-{
-  u8 _00[0x16];
-  u16 f16;
-};
-struct EffectState
-{
-  u8 _00[0x04];
-  s32 f04;
-  s32 f08;
-  s32 f0C;
-  s32 f10;
-  s32 f14;
-  u8 _18[0x14];
-  struct GfxDesc *gfx;
-  u8 _30[0x1C];
-  void *f4C;
-  u8 f50;
-};
-struct Target
-{
-  u16 f00;
-};
-void sub_0807A24C(struct MainObj *arg0)
-{
-  struct EffectHeader *x;
-  struct EffectState *y;
-  struct Target *z;
-  struct EffectState *w;
-  u8 *v;
-  void *t;
-  u8 b;
-  s32 *g;
-  x = (struct EffectHeader *) arg0->state;
-  y = (struct EffectState *) (((u8 *) x) + 4);
-  z = (struct Target *) arg0->target;
-  w = y;
-  if (sub_0806D518(arg0, z, w) != 0)
-  {
-    return;
-  }
-  w->f0C = w->f0C + 0x4000;
-  if (w->f0C > 0x80000)
-  {
-    w->f0C = 0x80000;
-  }
-  x->f04 = x->f04 + w->f08;
-  w->f04 = w->f04 + w->f0C;
-  w->f14 = w->f14 - 1;
-  if (w->f14 == 0)
-  {
-    sub_08005E80(0x14C);
-    w->f14 = 0x1E;
-  }
-  sub_080168C4();
-  v = ((u8 *) x) + 0x20;
-  while ((t = sub_080168F8()) != 0)
-  {
-    if ((*((void **) (((u8 *) t) + 8))) == ((void *) y->gfx))
-    {
-      goto found;
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK sub_08003740(void *);                       /* extern */
+M2C_UNK sub_08005E80(s32);                          /* extern */
+M2C_UNK sub_080168C4();                             /* extern */
+void *sub_080168F8();                               /* extern */
+M2C_UNK sub_0806D330(void *, u16 *);                /* extern */
+s32 sub_0806D518(void *, u16 *, void *);            /* extern */
+M2C_UNK sub_0806D588(u16 *, void *);                /* extern */
+M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
+M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
+
+typedef struct {
+    char pad0[0x22];
+    s16 m22;
+    s32 m24;
+    char pad28[0x10];
+    void *m38;
+    char pad3C[0x30];
+    void *m6C;
+} Rec_sub_0807A24C_arg0;
+typedef struct {
+    char pad0[0x4];
+    s32 m4;
+    s32 m8;
+    s32 mC;
+    s32 m10;
+    s32 m14;
+    char pad18[0x14];
+    void *m2C;
+    char pad30[0x1C];
+    void *m4C;
+    u8 m50;
+} Rec_sub_0807A24C_temp_r7;
+typedef struct {
+    char pad0[0x4];
+    s32 m4;
+} Rec_sub_0807A24C_temp_r6;
+typedef struct {
+    char pad0[0x1];
+    u8 m1;
+    char pad2[0x6];
+    s32 m8;
+} Rec_sub_0807A24C_temp_r0_4;
+
+void sub_0807A24C(void *arg0) {
+    s32 temp_r0_2;
+    s32 temp_r0_3;
+    u16 *temp_r0;
+    void *temp_r0_4;
+    void *temp_r6;
+    void *temp_r7;
+
+    temp_r6 = (((Rec_sub_0807A24C_arg0 *) arg0)->m6C);
+    temp_r7 = temp_r6 + 4;
+    temp_r0 = (((Rec_sub_0807A24C_arg0 *) arg0)->m38);
+    if (sub_0806D518(arg0, temp_r0, temp_r7) == 0) {
+        temp_r0_2 = (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC) + 0x4000;
+        (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC) = temp_r0_2;
+        if (temp_r0_2 > 0x80000) {
+            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC) = 0x80000;
+        }
+        (((Rec_sub_0807A24C_temp_r6 *) temp_r6)->m4) = (s32) ((((Rec_sub_0807A24C_temp_r6 *) temp_r6)->m4) + (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m8));
+        (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m4) = (s32) ((((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m4) + (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC));
+        temp_r0_3 = (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) - 1;
+        (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) = temp_r0_3;
+        if (temp_r0_3 == 0) {
+            sub_08005E80(0x14C);
+            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) = 0x1E;
+        }
+        sub_080168C4();
+loop_7:
+        temp_r0_4 = sub_080168F8();
+        if (temp_r0_4 != NULL) {
+            if ((((Rec_sub_0807A24C_temp_r0_4 *) temp_r0_4)->m8) != (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m2C)) {
+                goto loop_7;
+            }
+            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m4C) = temp_r0_4;
+            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m50) = (u8) (((Rec_sub_0807A24C_temp_r0_4 *) temp_r0_4)->m1);
+            M2C_FIELD((((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m2C), s16 *, 0x16) = 5;
+            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m10) = 0x12C;
+            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) = 1;
+            M2C_FIELD((((((Rec_sub_0807A24C_arg0 *) arg0)->m22) * 2) + arg0), s8 *, 0x19) = 0;
+            sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *(s32 *)0x08671BB0);
+        }
+        *temp_r0 = *(u16 *)0x020278B2;
+        sub_08003740(temp_r6 + 0x20);
+        sub_0806D588(temp_r0, temp_r7);
+        if ((*(u8 *)0x0202772A == 0x1C) || ((*(u8 *)0x020274DD == 0) && (M2C_FIELD((void *)0x02025FF0, s32 *, 0x10) != 0))) {
+            sub_080C31E0(arg0, (((Rec_sub_0807A24C_arg0 *) arg0)->m24));
+            return;
+        }
+        sub_0806D330(arg0, temp_r0);
     }
-  }
-
-  common:
-  x = (struct EffectHeader *) D_02025FF0;
-
-  z->f00 = *((u16 *) (((u8 *) x) + ((u32) D_000018C2)));
-  sub_08003740(v);
-  sub_0806D588(z, w);
-  if ((*((u8 *) (((u32) D_0000173A) + ((u8 *) x)))) == 0x1C)
-  {
-    goto fail;
-  }
-  if (((*((u8 *) (((u8 *) x) + ((u32) D_000014ED)))) != 0) || ((*((s32 *) (((u8 *) x) + 0x10))) == 0))
-  {
-    goto ok;
-  }
-  fail:
-  sub_080C31E0(arg0, arg0->updateCb);
-
-  return;
-  found:
-  y->f4C = t;
-
-  b = *((u8 *) (((u8 *) t) + 1));
-  y->f50 = b;
-  y->gfx->f16 = 5;
-  w->f10 = 0x12C;
-  w->f14 = 1;
-  *((u8 *) ((((u8 *) arg0) + (arg0->index * 2)) + 0x19)) = 0;
-  g = (s32 *) 0x08671BB0;
-  sub_080C31E4(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *g);
-  goto common;
-  ok:
-  sub_0806D330(arg0, z);
-
 }

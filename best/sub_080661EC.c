@@ -38,13 +38,13 @@ void sub_080661EC(void *arg0)
     }
 
 L_do:
-    {
+    do {
         s32 x = *(s32 *)((u8 *)r4 + 0x10);
         s32 low = x & 3;
         *(s32 *)((u8 *)r4 + 0x10) = x + 1;
         if (low == 0)
             sub_0806E114(arg0, 9, *(s32 *)r4, *(s32 *)((u8 *)r4 + 4));
-    }
+    } while (0);
 
     r8 = (void *)sub_08003740((u8 *)r9 + 0x28, r10);
     if (r8 != 0) goto L300;
@@ -90,3 +90,4 @@ L300:
     }
     sub_0806C6B0(arg0, r10, r9, r4);
 }
+

@@ -815,6 +815,84 @@
    "unit": "local_source_8589934605",
    "mode": "rom"
   },
+  "sub_08000C0C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796571840.4889543,
+   "attempt_id": 8591417483,
+   "source_sha256": "0c750ad6b57dbc6b80e7edc027a229b939fd2b3ed5c58fbf45b29576d6a64612",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 531,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O1",
+     "-fprologue-bugfix",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O1",
+      "-fprologue-bugfix",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O1",
+     "-fprologue-bugfix",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589934606",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "1573d144115db6448918f62978be7fa0986148e87b50e9ed127ded722a143b53",
+   "relocations_sha256": "661dbcade7661460f094488ba67bd4bf3c8d7ce903a18ec8e8e347314b4bac93",
+   "vram": 134220812,
+   "unit": "local_source_8589934606",
+   "mode": "rom"
+  },
   "sub_08000C38": {
    "format": 1,
    "verdict": "exact",
@@ -976,8 +1054,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796561862.4889388,
-   "attempt_id": 8591412558,
+   "recorded_at": 1796567759.4723477,
+   "attempt_id": 8591415490,
    "source_sha256": "d24ddb5c7512298587e6133a175f2156bbae651fd27d13b7b6e8dba32c4b7651",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 527,
@@ -2272,8 +2350,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796562287.2650633,
-   "attempt_id": 8591412774,
+   "recorded_at": 1796567759.640241,
+   "attempt_id": 8591415491,
    "source_sha256": "7bee145f3eb3f1d6ee669be45d8f770981bf0372e1f5cafa4f185395285e83a6",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 528,
@@ -3556,8 +3634,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796564974.7399995,
-   "attempt_id": 8591414782,
+   "recorded_at": 1796567802.1979284,
+   "attempt_id": 8591415583,
    "source_sha256": "54bab510e5deedea093b3729b4bcecbba009f6b1f1cb8766ac33ce4f5499d13b",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 529,
@@ -89147,6 +89225,81 @@
    "target_sha256": "f886c7cd81a397d1fd5329345355ef89832bf01af2b77dc545e67559cdfc1013",
    "relocations_sha256": "37ed0336ae788f77cf38d4af6b7b35597855119e7c6d285df54fcd7d6abd7960",
    "vram": 134444424,
+   "unit": "rom",
+   "mode": "rom"
+  },
+  "sub_08037724": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796567766.3276994,
+   "attempt_id": 8591415506,
+   "source_sha256": "7584b56d6ca0de6266fc2621b4e4172358e6bc5da0e1e573fa08512a106b5285",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 475,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "ef55b245828beb753f85d8f850bfe9670efa3adbaa7aff2196b748eb40591255",
+   "relocations_sha256": "849bf9e94cbcfa27f86a29ec67d8876add41e2fa5b1d230c3e06bb6003d5b48a",
+   "vram": 134444836,
    "unit": "rom",
    "mode": "rom"
   },
@@ -200204,6 +200357,84 @@
    "unit": "local_source_8589937587",
    "mode": "rom"
   },
+  "sub_0808B470": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796567802.3839638,
+   "attempt_id": 8591415584,
+   "source_sha256": "c94440e5272f35aac59e82c6b7b898dc772733e34ea8714e008e55d68ee8959f",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 530,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce",
+     "-fprologue-bugfix"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "0b7f3edbe892a41a7496de7a2d59d16e9eaa8e5c4875313cd2127c81e4493261",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce",
+      "-fprologue-bugfix"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce",
+     "-fprologue-bugfix"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589937588",
+    "scoring_revision": "0777d0bf4cef7fb77962d235fbfd3d924bbe7933308ff9eed84c84e264f2ea05",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "7d1e9cce109aae2b99539f216633fa33d55cdfdb5ea36fed5028eff644f6d208",
+   "relocations_sha256": "c001ba16b0da908dda628dacbc0a148f8d338225803d5a1e23ad143e10358948",
+   "vram": 134788208,
+   "unit": "local_source_8589937588",
+   "mode": "rom"
+  },
   "applyStatEntry": {
    "format": 1,
    "verdict": "exact",
@@ -310934,6 +311165,7 @@
   "7e93485e5b4b7d0586c44ae5bf7d48909b2b4c798b9b80dc0ff4abffb51d5592": "/* Trim the allocated block whose header sits at data-4 down to `requested`\n * bytes (rounded up to a whole word) and leave the leftover tail as a new free\n * block. Returns the block's resulting size in bytes, or -1 if it is too small. */\ns32 sub_08000BA4(u8 *data, u32 requested) {\n    u32 words, bytes;\n    u8 *hdr;\n    s32 blockSize, remain, tmp;\n    requested += 3;\n    words = requested >> 2;\n    bytes = words << 2;\n    hdr = data - 4;\n    blockSize = *(s32 *)hdr >> 8;\n    if ((u32)blockSize < bytes)\n        return -1;\n    tmp = blockSize - bytes;\n    remain = tmp - 4;\n    if (remain > 0) {\n        u8 *next = hdr + (bytes + 4);\n        *(volatile u8 *)next = 0;\n        *(u32 *)next = ((u32)remain << 8) | *(volatile u8 *)next;\n        *(u32 *)hdr = (words << 10) | *(volatile u8 *)hdr;\n    }\n    return *(s32 *)hdr >> 8;\n}\n",
   "0a1aacf8d6bbcc4e076f49d9152ca3074ace4fa4bd402979ae04d4aedf4d9fa2": "/* Marks a heap block free by clearing the low flags byte of its header word,\n * which sits immediately before the block's data pointer. */\nvoid sub_08000BE8(u8 *block)\n{\n    *(block - 4) = 0;\n}\n\nextern u32 D_02004060[];\n\nvoid sub_08000BF0(void)\n{\n    u32 *p = D_02004060;\n    u32 *end = D_02004060 + 0x100;\n    if (p < end)\n    {\n        do\n        {\n            p[1] = 0;\n            p += 2;\n        } while (p < end);\n    }\n}\n\nvoid *sub_08000C0C(void *arg0)\n{\n    u32 *p = D_02004060;\n    u32 *end = D_02004060 + 0x100;\n    while (p < end)\n    {\n        if (p[1] == 0)\n        {\n            p[1] = (u32)arg0;\n            p[0] = 0;\n            return p;\n        }\n        p += 2;\n    }\n    return 0;\n}\n\ns32 sub_08000BA4(u8 *arg0, u32 arg1)\n{\n    u32 words = (arg1 + 3) >> 2;\n    u32 bytes = words << 2;\n    u32 *hdr = (u32 *)(arg0 - 4);\n    s32 size = *hdr >> 8;\n    if ((u32)size < bytes)\n        return -1;\n    {\n        s32 remain = size - bytes - 4;\n        if (remain > 0)\n        {\n            u8 *next = (u8 *)hdr + bytes + 4;\n            *next = 0;\n            *(u32 *)next |= (u32)remain << 8;\n            *hdr = (*hdr & 0xFF) | (words << 10);\n        }\n    }\n    return (s32)(*hdr >> 8);\n}\n",
   "bbed85439fa18775ce7e3b9b7e369576a06a58d31f4e8dff4199617b14b488b2": "extern u32 D_02004060[];\nvoid sub_08000BF0(void)\n{\n  u32 *p = D_02004060;\n  u32 *end = D_02004060 + 0x100;\n  while (p < end)\n  {\n    p[1] = 0;\n    p += 2;\n  }\n}\n\n",
+  "0c750ad6b57dbc6b80e7edc027a229b939fd2b3ed5c58fbf45b29576d6a64612": "typedef struct {\n    void *f0;\n    void *f4;\n} Slot;\n\nvoid *sub_08000C0C(void *arg0)\n{\n    void *a;\n    Slot *p;\n    Slot *end;\n    Slot *limit;\n\n    p = (Slot *)0x02004060;\n    if (p == 0)\n        p = (Slot *)0x02004060;\n    end = p + 0x80;\n    if (p < end) {\n        limit = end;\n        a = arg0;\n        do {\n            if (p->f4 == 0) {\n                p->f4 = a;\n                p->f0 = 0;\n                return p;\n            }\n            p++;\n        } while (p < limit);\n    }\n    return 0;\n}\n",
   "82fdf3e1870bc1cfd88619ee5bb175b6a53cca511e3ea1156488acaa08ea3e7e": "s32 *sub_08000C0C(s32);                         /* extern */\n\n/* Push a node grabbed from the object pool onto the front of a singly-linked\n * list: the node's next pointer is set to the current head, then the head is\n * advanced to the new node. */\nvoid sub_08000C38(s32 **pList, s32 value) {\n    s32 *node;\n\n    node = sub_08000C0C(value);\n    if (node != NULL) {\n        *node = *pList;\n        *pList = node;\n    }\n}\n",
   "8064db3e86f6c31ebad14e79ef2186970c5652ec3c807f556c9a6e6dc024a43f": "void *sub_08000C84(void **arg0)\n{\n    void *r2 = *arg0;\n    void *ret;\n    if (r2 == 0) {\n        ret = 0;\n    } else {\n        ret = *(void **)((u8 *)r2 + 4);\n        *(void **)((u8 *)r2 + 4) = 0;\n        *arg0 = *(void **)r2;\n    }\n    return ret;\n}\n\nvoid *sub_08000CA0(void **arg0)\n{\n    void *r1 = *arg0;\n    void *r3;\n    void *r2;\n    if (r1 == 0) {\n        return 0;\n    }\n    r3 = arg0;\n    r2 = r1;\n    if (*(void **)r2 != 0) {\n        do {\n            r3 = *(void **)r2;\n            r2 = r3;\n        } while (*(void **)r3 != 0);\n    }\n    {\n        void *ret = *(void **)((u8 *)r2 + 4);\n        *(void **)((u8 *)r2 + 4) = 0;\n        *(void **)r3 = 0;\n        return ret;\n    }\n}\n\nvoid *sub_08000C0C(void *);\n\n/* Allocates a node holding `payload` and appends it to the tail of the list\n * headed by *listHead; nodes link through +0 and carry their value at +4. */\nvoid sub_08000C54(void **listHead, void *payload)\n{\n    void *node = sub_08000C0C(payload);\n    if (node != 0) {\n        void *head = *listHead;\n        if (head != 0) {\n            void *last = head;\n            while (*(void **)last != 0) {\n                last = *(void **)last;\n            }\n            *(void **)last = node;\n        } else {\n            *listHead = node;\n        }\n    }\n}\n\ns32 sub_08000CC8(void **arg0, void *arg1)\n{\n    void *r2 = *arg0;\n    if (r2 != 0) {\n        do {\n            if (*(void **)((u8 *)r2 + 4) == arg1) {\n                return 1;\n            }\n            r2 = *(void **)r2;\n        } while (r2 != 0);\n    }\n    return 0;\n}\n",
   "d24ddb5c7512298587e6133a175f2156bbae651fd27d13b7b6e8dba32c4b7651": "void *sub_08000C84(void **list)\n{\n    void *head = *list;\n    if (head == 0)\n        return 0;\n    {\n        void *r = *(void **)((u8 *)head + 4);\n        *(void **)((u8 *)head + 4) = 0;\n        *list = *(void **)*list;\n        return r;\n    }\n}\n",
@@ -312120,6 +312352,7 @@
   "7fcaf311265ad9eb01ff48dcfc6376715d474de68973eb972f2a151ed304bcd5": "s32 updateObjectDisplayState(void *, void *);\nvoid syncSpriteToWorldPosition(void *, s32);\ns32 checkActorViewBounds(void *, void *);\nvoid sub_080C31E0(void *, void *);\n\n/* Run one step of an actor's bytecode script using this area's command table,\n * then refresh its sprite position. If a display/state override claims the\n * frame, switch the actor to its default handler instead. */\nvoid sub_080373B0(void *actor)\n{\n    u8 *actorBytes = actor;\n    s32 sprite = *(s32 *)(actorBytes + 0x38);\n    s32 work = *(s32 *)(actorBytes + 0x3C);\n\n    if (checkActorViewBounds(sprite, work) == 1) {\n        sub_080C31E0(actor, *(void **)(actorBytes + 0x24));\n        return;\n    }\n    if (updateObjectDisplayState(sprite, work) == 0) {\n        int scriptOffset = 0x18;\n        s32 scriptIndex;\n        s32 indexOffset;\n\n        *(u32 *)(actorBytes + 0x14) = 0x0866DE40;\n        *(u16 *)(actorBytes + 0x22) += 1;\n        ((u8 *)(actorBytes + (*(s16 *)(actorBytes + 0x22)) * 2))[0x19]++;\n        scriptIndex = *(s16 *)(actorBytes + 0x22);\n        indexOffset = scriptIndex << 1;\n        sub_080C31E0(actor, *(void **)(*(u32 *)(actorBytes + 0x14) + *(u8 *)(actorBytes + scriptOffset + indexOffset) * 4));\n        *(u16 *)(actorBytes + 0x22) -= 1;\n    }\n    syncSpriteToWorldPosition(actor, sprite);\n}\n",
   "bc06eef068b765f2dce701321527913469ff532c951c7850357a901ade8f6dfa": "extern void sub_080C31E4(void *, void *, s32);\nextern void sub_080C31E0(void *, s32);\n\n/* Start callback for a scripted projectile: aim it with the angle stored at\n * +0x7C, give it a fresh speed budget, advance the entity's script, then call\n * the handler selected by the current script byte. */\nvoid sub_08037428(void *arg0)\n{\n    u32 *callback;\n    void *script;\n    void *work = *(void **)((u8 *)arg0 + 0x3C);\n    *(s32 *)((u8 *)work + 0x4C) = *(s32 *)((u8 *)arg0 + 0x7C);\n    *(s32 *)((u8 *)work + 0x48) = 0x40000;\n    *(u8 *)((u8 *)arg0 + ((s32)*(s16 *)((u8 *)arg0 + 0x22) * 2) + 0x19) = 0;\n    callback = (u32 *)0x08671BB0;\n    script = (u8 *)arg0 + 0x18;\n    sub_080C31E4(script, (u8 *)arg0 + 0x22, *callback);\n    *(u8 *)((u8 *)arg0 + ((s32)*(s16 *)((u8 *)arg0 + 0x22) * 2) + 0x19) += 1;\n    script = (u8 *)script + ((s32)*(s16 *)((u8 *)arg0 + 0x22) * 2);\n    sub_080C31E0(arg0, *(u32 *)((u8 *)*(u32 *)((u8 *)arg0 + 0x14) + *(u8 *)script * 4));\n}\n",
   "d8ce56c0a36df8e556afbdfaae5b7fdf7badce37e2deba488d90622656d9209c": "struct S_02025FF0_37588 { u8 _0x000[0x174C]; u32 targetX; u32 targetY; };\nextern struct S_02025FF0_37588 gMainWorkspace;\ns32 getAngleFromDelta(s32, s32);\ns32 stepAnimationTrack(s32, void *);\ns32 sub_08037724(s32, void *);\nvoid sub_080C31E4(void *, void *, s32);\n\n/* Advances the entity's animation and its part; when the current script step\n * reaches value 8 it aims the part at the room's target point, clears the\n * step byte and restarts the script step. */\nvoid sub_08037588(void *arg0) {\n    s32 sprite = *(s32 *)((u8 *)arg0 + 0x38);\n    u8 *work = *(u8 **)((u8 *)arg0 + 0x3C);\n    u8 *animator;\n    u8 *part;\n    animator = work + 0x34;\n    part = work + 0x48;\n    stepAnimationTrack(sprite, animator);\n    sub_08037724(sprite, part);\n    if (*(u8 *)(((s16 *)((u8 *)arg0 + 0x22))[0] * 2 + (u8 *)arg0 + 0x19) == 8) {\n        s32 dy = (s32)gMainWorkspace.targetY - *(s32 *)(work + 0xC);\n        s32 dx = (s32)gMainWorkspace.targetX - *(s32 *)(work + 8);\n        *(s32 *)(part + 4) = getAngleFromDelta(dy, dx);\n        *((s8 *)(((s16 *)((u8 *)arg0 + 0x22))[0] * 2 + (u8 *)arg0 + 0x19)) = 0;\n        {\n            s32 *scriptHandler = (s32 *)0x08671BB0;\n            sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptHandler);\n        }\n    }\n}\n",
+  "7584b56d6ca0de6266fc2621b4e4172358e6bc5da0e1e573fa08512a106b5285": "extern void copyBytes(void *, void *, u32);\nextern u16 D_080CEFD4[];\n\nvoid sub_08037724(void *arg0, void *arg1)\n{\n    u16 buf[16];\n    u8 frame;\n\n    copyBytes(buf, D_080CEFD4, 0x20);\n    frame = ++*(u8 *)((u8 *)arg1 + 8);\n    *(s16 *)((u8 *)arg0 + 4) = buf[(frame >> 1) & 0xF] + 0x100;\n    *(s16 *)((u8 *)arg0 + 6) = buf[((frame >> 1) + 8) & 0xF] + 0x100;\n}\n",
   "8d7909c729a8177454c1df7ed410fbe0e74b97c34bc08d2128fc47ac6f7488af": "extern u32 D_0866DE50[];\n\n/* Command-script step dispatcher: installs the handler table this object is\n * moving to, ticks the current command slot's counter, and calls the handler\n * registered for that command. */\nvoid sub_08037774(void *a)\n{\n    u8 *obj = (u8 *)a;\n    s16 slot;\n    u8 command;\n\n    *(u32 *)(obj + 0x14) = (u32)D_0866DE50;\n    *(u16 *)(obj + 0x22) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    *(u8 *)(obj + 0x19 + slot * 2) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    {\n        s32 off = slot * 2;\n        u8 *addr = obj;\n        addr += 0x18;\n        addr = addr + off;\n        command = *addr;\n    }\n\n    ((void (**)(void *))*(u32 *)(obj + 0x14))[command](a);\n\n    *(u16 *)(obj + 0x22) -= 1;\n}\n",
   "82f0f8b9fb5ee1cde579e9a868f940ce442f390f8e550e5f1544cbfbc530aef1": "/* Main-object script updater: apply the entity's palette/variant, cull it when\n * it leaves the camera view, resolve a contact hit and flush pending sprite\n * graphics, then either run the finished-step callback path or advance the\n * script step (falling back to a render-part/world-position refresh). */\nvoid applySpritePaletteVariant(void *, void *);\ns32 checkActorViewBounds(void *, void *);\ns32 detectActorHit(void *, void *, void *);\nvoid spawnContactEffectOnHit(void *, void *);\nvoid updateActorWorldPosition(void *);\ns32 updateObjectDisplayState(void *, void *);\nvoid syncSpriteToWorldPosition(void *, void *);\nvoid uploadPendingSpriteGraphic(void *, void *);\nvoid clearMotionSpriteOverride(void *, void *);\ns32 _call_via_r1(s32, s32);\nvoid _call_via_r2(void *, void *, u32);\n\nextern u32 gMainObjectStepHandlers;\nextern u32 gMainObjTimerCallbacks;\n\nvoid updateMainObject(void *entity) {\n    void *sprite;\n    void *work;\n    struct MainObjectParts *parts;\n    s32 stepHandler;\n\n    sprite = *(void **)((u8 *)entity + 0x38);\n    work = *(void **)((u8 *)entity + 0x3C);\n    parts = (struct MainObjectParts *)((u8 *)work + 0x48);\n    applySpritePaletteVariant(entity, sprite);\n    if (checkActorViewBounds(sprite, work) == 1) {\n        ((u8 *)parts->partA)[1] = 0;\n        ((u8 *)parts->partB)[1] = 0;\n        return;\n    }\n    if (detectActorHit(sprite, work, *(void **)((u8 *)work + 0x28)) != 0)\n        spawnContactEffectOnHit(entity, *(void **)((u8 *)work + 0x28));\n    uploadPendingSpriteGraphic(entity, *(void **)((u8 *)work + 0x28));\n    uploadPendingSpriteGraphic(entity, parts->partA);\n    uploadPendingSpriteGraphic(entity, parts->partB);\n    if (*(u16 *)work & 1) {\n        u32 *timerCallback;\n        u8 *steps;\n        u8 opcode;\n        u32 handlers;\n        s32 stepOffset;\n        updateActorWorldPosition(entity);\n        ((u8 *)parts->partA)[1] = 0;\n        ((u8 *)parts->partB)[1] = 0;\n        {\n            u8 *stepData;\n            stepData = (u8 *)((u32)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)entity);\n            *(u8 *)(stepData + 0x19) = 0;\n        }\n        timerCallback = (u32 *)&gMainObjTimerCallbacks;\n        steps = (u8 *)entity + SCRIPT_STEP_BASE_OFFSET;\n        _call_via_r2(steps, (u8 *)entity + SCRIPT_STEP_INDEX_OFFSET, *timerCallback);\n        {\n            u8 *stepData;\n            stepData = (u8 *)((u32)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)entity);\n            *(u8 *)(stepData + 0x19) = *(u8 *)(stepData + 0x19) + 1;\n        }\n        stepOffset = (s32)(s16)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2;\n        steps += stepOffset;\n        opcode = *steps;\n        handlers = *(u32 *)((u8 *)entity + SCRIPT_STEP_TABLE_OFFSET);\n        stepHandler = *(s32 *)((u32)(opcode * 4) + handlers);\n        _call_via_r1((s32)entity, stepHandler);\n        return;\n    } else {\n        if (updateObjectDisplayState(sprite, work) == 0) {\n            u8 *stepData;\n            u8 *steps;\n            u8 opcode;\n            u32 handlers;\n            s32 stepOffset;\n            *(u32 *)((u8 *)entity + SCRIPT_STEP_TABLE_OFFSET) = (u32)&gMainObjectStepHandlers;\n            *(u16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET) = *(u16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET) + 1;\n            stepData = (u8 *)((u32)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)entity);\n            *(u8 *)(stepData + 0x19) = *(u8 *)(stepData + 0x19) + 1;\n            stepOffset = (s32)(s16)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2;\n            steps = (u8 *)entity;\n            steps += SCRIPT_STEP_BASE_OFFSET;\n            steps += stepOffset;\n            opcode = *steps;\n            handlers = *(u32 *)((u8 *)entity + SCRIPT_STEP_TABLE_OFFSET);\n            _call_via_r1((s32)entity, *(s32 *)((u32)(opcode * 4) + handlers));\n            *(u16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET) = *(u16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET) - 1;\n        } else {\n            clearMotionSpriteOverride(work, parts->partA);\n            clearMotionSpriteOverride(work, parts->partB);\n        }\n        syncSpriteToWorldPosition(entity, sprite);\n    }\n}\n",
   "82e6adce90d16c0ffc07166e12c833647bbc0e7e80320623182a1cce01ace0b1": "void sub_080144D8(void *, void *);\nvoid sub_080144FC(void *, void *);\nvoid sub_080C31E0(void *, void *);\nvoid stepAnimationTrack(void *, void *);\nvoid executeMoveCommand(void *, s32, s32);\n\n/* Advance to the next script step (state table 0x0866DE68): stamp the step on\n * the sprite, bump and mark the step counter, dispatch the step's handler, then\n * reposition the sprite on screen. */\nvoid sub_08037B28(void *arg0) {\n    void *sprite = *(void **)((u8 *)arg0 + 0x38);\n    sub_080144D8(arg0, sprite);\n    *(void **)((u8 *)arg0 + 0x14) = (void *)0x0866DE68;\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) + 1);\n    {\n        u8 *stepByte = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);\n        stepByte[0x19] = (u8)(stepByte[0x19] + 1);\n        {\n            s32 stepOffset = (*(s16 *)((u8 *)arg0 + 0x22)) * 2;\n            u8 *steps = (u8 *)arg0 + 0x18;\n            u8 cmd = *(steps + stepOffset);\n            u8 **table = *(u8 **)((u8 *)arg0 + 0x14);\n            void *handler = table[cmd];\n            sub_080C31E0(arg0, handler);\n        }\n    }\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) - 1);\n    sub_080144FC(arg0, sprite);\n}\n\n/* Advance to the next script step (state table 0x0866DE98): stamp the step on\n * the sprite, bump and mark the step counter, dispatch the step's handler, then\n * reposition the sprite on screen. */\nvoid sub_080382AC(void *arg0) {\n    void *sprite = *(void **)((u8 *)arg0 + 0x38);\n    sub_080144D8(arg0, sprite);\n    *(void **)((u8 *)arg0 + 0x14) = (void *)0x0866DE98;\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) + 1);\n    {\n        u8 *stepByte = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);\n        stepByte[0x19] = (u8)(stepByte[0x19] + 1);\n        {\n            s32 stepOffset = (*(s16 *)((u8 *)arg0 + 0x22)) * 2;\n            u8 *steps = (u8 *)arg0 + 0x18;\n            u8 cmd = *(steps + stepOffset);\n            u8 **table = *(u8 **)((u8 *)arg0 + 0x14);\n            void *handler = table[cmd];\n            sub_080C31E0(arg0, handler);\n        }\n    }\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) - 1);\n    sub_080144FC(arg0, sprite);\n}\n\n/* Animation step: advance the sub-object's animator, then run its movement and\n * collision update with flags 0x16C1 and gravity 0xE<<12. */\nvoid sub_0803895C(void *arg0) {\n    s32 work = *(s32 *)((u8 *)arg0 + 0x3C);\n    stepAnimationTrack(*(void **)((u8 *)arg0 + 0x38), (u8 *)work + 0x34);\n    executeMoveCommand((void *)work, 0x16C1, 0xE0 << 12);\n}\n\n/* Advance to the next script step (state table 0x0866DEE0): stamp the step on\n * the sprite, bump and mark the step counter, dispatch the step's handler, then\n * reposition the sprite on screen. */\nvoid sub_08038F44(void *arg0) {\n    void *sprite = *(void **)((u8 *)arg0 + 0x38);\n    sub_080144D8(arg0, sprite);\n    *(void **)((u8 *)arg0 + 0x14) = (void *)0x0866DEE0;\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) + 1);\n    {\n        u8 *stepByte = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);\n        stepByte[0x19] = (u8)(stepByte[0x19] + 1);\n        {\n            s32 stepOffset = (*(s16 *)((u8 *)arg0 + 0x22)) * 2;\n            u8 *steps = (u8 *)arg0 + 0x18;\n            u8 cmd = *(steps + stepOffset);\n            u8 **table = *(u8 **)((u8 *)arg0 + 0x14);\n            void *handler = table[cmd];\n            sub_080C31E0(arg0, handler);\n        }\n    }\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) - 1);\n    sub_080144FC(arg0, sprite);\n}\n",
@@ -313616,6 +313849,7 @@
   "3afdb07ad7223084b1be4235beb0cdd2025ccd87856e68859228cd7029ef7371": "struct DemoState { u8 pad[0xC]; u8 flags; };   /* +0xC: bit 7 = recording, low nibble = demo track+1 */\nextern struct DemoState D_02025358;\n\nstruct InputState { u8 pad[0x10]; s32 scriptedInput; u8 pad2[0x10]; s32 useDemoInput; };\nextern struct InputState gMainWorkspace;\n\nextern u32 sub_0808B3EC(u8 *recording);\nextern u32 sub_0808B470(u8 *playback);\nextern void sub_0808B5D8(void);\n\n/* Per-frame demo input handler: while recording is enabled the current keys are\n * recorded; otherwise, when demo data exists, they are played back. Then the\n * global \"demo input in use\" flag is published and the pressed/held key state\n * is refreshed. */\nvoid sub_0808B388(u8 *arg0) {\n    struct DemoState *demo = &D_02025358;\n    u8 *inputState = *(u8 **)((u8 *)arg0 + 0x6C) + 4;\n    s32 useDemo;\n    if ((!(demo->flags & 0x80)) || (sub_0808B3EC(inputState), ((demo->flags & 0x80) == 0))) {\n        if (demo->flags != 0) {\n            sub_0808B470(inputState);\n        }\n    }\n    if ((gMainWorkspace.scriptedInput != 0) || (((demo->flags & 0x80) == 0) && (demo->flags != 0))) {\n        useDemo = 1;\n    } else {\n        useDemo = 0;\n    }\n    gMainWorkspace.useDemoInput = useDemo;\n    sub_0808B5D8();\n}\n",
   "033313510c2d7d20aae498a35eaef699dfdfbb90cedefb9a0b15cd207962a4cc": "extern void sub_0808B458(void *);\nextern u8 gCameraState[];\n\n/* Demo/attract-mode input recorder: called once per frame with the recording\n * work block (entry index at +0, active flag at +8, {keys, frames} entries at\n * +0xC). Unless Start was just pressed it stores the current raw key state\n * (keyState+0x149C) into the current entry and counts consecutive frames of the\n * same keys; when the keys change it moves on to the next entry, starting a\n * fresh entry in the following slot when the index rolls over. */\nvoid sub_0808B3EC(void *arg0) {\n    u8 *keyState = gCameraState;\n    if (*(u16 *)(keyState + 0x146C) & 8) {\n        sub_0808B458(arg0);\n    } else {\n        u8 *recording = (u8 *)arg0;\n        s32 entryIndex = *(s32 *)recording;\n        u16 *entry = (u16 *)(recording + 0x0C + entryIndex * 4);\n        u16 keys = *(u16 *)(keyState + 0x149C);\n        if (*(s32 *)(recording + 8) == 0) {\n            s32 one;\n            entry[0] = keys;\n            one = 1;\n            entry[1] = (u16)one;\n            *(s32 *)(recording + 8) = one;\n        } else if (entry[0] == keys) {\n            entry[1] = entry[1] + 1;\n        } else {\n            s32 next = entryIndex + 1;\n            *(s32 *)recording = next;\n            if (next <= 0) {\n                entry += 2;\n                entry[0] = keys;\n                entry[1] = 1;\n            }\n        }\n    }\n}\n",
   "dd396b8c534c16e3d45570505fce0a27f11bee24a2a04b308f5bc23cc4db1fa4": "/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid sub_0808B458(s32 arg0) {\n    s32 var_r2;\n    void *var_r1;\n\n    var_r2 = 0;\n    var_r1 = arg0 + 0xC;\nloop_1:\n    if (M2C_FIELD(var_r1, u16 *, 0xE) != 0) {\n        var_r1 += 0x10;\n        var_r2 += 4;\n        if (var_r2 <= 0) {\n            goto loop_1;\n        }\n    }\n}\n",
+  "c94440e5272f35aac59e82c6b7b898dc772733e34ea8714e008e55d68ee8959f": "struct PlaybackState {\n    s32 entry;\n    s32 timer;\n    s32 started;\n};\n\nstruct FrameEntry {\n    u16 h0;\n    u16 h2;\n    u16 h4;\n    u16 h6;\n};\n\nextern u8 D_02025358[];\nextern u8 *D_0866F824[];\nextern u8 gMainWorkspace[];\n\nvoid sub_0808B470(struct PlaybackState *arg0) {\n    u8 *demo = D_02025358;\n    struct FrameEntry *entry = (struct FrameEntry *)(D_0866F824[(demo[0xC] & 0xF) - 1] + arg0->entry * 4);\n    u8 *ws;\n    if (arg0->started == 0) {\n        arg0->timer = entry->h2;\n        arg0->started = 1;\n    }\n    ws = gMainWorkspace;\n    *(u16 *)(ws + 0x34) = entry->h0;\n    arg0->timer -= 1;\n    if (arg0->timer == 0) {\n        arg0->entry += 1;\n        arg0->timer = entry->h6;\n        if (arg0->timer == 0) {\n            *(s32 *)(ws + 0xC) = 1;\n        }\n    }\n}",
   "a37d4b0754f17c6919c8f20215bbce5e44a8ba7c1823f90db765d21d4896db21": "extern void seedRng(s32);\nextern void recalcStats(void *);\n\nstruct Entry {\n  u8 b0, b1;\n  u8 pad2[0xA];\n  u8 bC, bD, bE, bF, b10, b11, b12, b13, b14, b15;\n  u16 h16;\n  u8 b18;\n};\nextern u8 gStatEntries[];\n\nstruct S25368 {\n  u8 _0[0x94];\n  u8 f94, f95;\n  u8 _96[0x2D8 - 0x96];\n  u8 f2D8;\n  u8 _2D9[0x2FC - 0x2D9];\n  u16 f2FC;\n  u8 _2FE[0x304 - 0x2FE];\n  u8 f304, f305;\n  u8 _306[0x3C7 - 0x306];\n  u8 f3C7, f3C8, f3C9, f3CA, f3CB, f3CC, f3CD, f3CE;\n};\nextern struct S25368 gGameStatus;\n\nstruct S_02025FF0 { u8 _0[0x0A]; u8 bA; u8 _B[5]; s32 w10; };\nextern struct S_02025FF0 gMainWorkspace;\n\n/* Copies the parameter entry selected by a 4-bit index in the word just before\n * the stat block from gStatEntries into the player's stats, recomputes derived\n * stats, then sets global flags and seeds a global value. */\n/* Copies the stat entry selected by the 4-bit index in the byte before the stat block from gStatEntries into gGameStatus, recomputes derived stats, then sets a flag and seeds RNG. */ void applyStatEntry(void)\n{\n  struct S25368 *gameStatus = &gGameStatus;\n  u8 *statusHeader = (u8 *)gameStatus - 0x10;\n  s32 entryIndex = statusHeader[0xC] & 0xF;\n  struct Entry *entry = (struct Entry *)(gStatEntries + entryIndex * 7 * 4);\n\n  gameStatus->f94 = entry->b0;\n  gameStatus->f95 = entry->b1;\n  gameStatus->f3C7 = entry->bC;\n  gameStatus->f3C8 = entry->bD;\n  gameStatus->f3C9 = entry->bE;\n  gameStatus->f3CA = entry->bF;\n  gameStatus->f3CB = entry->b10;\n  gameStatus->f3CC = entry->b11;\n  gameStatus->f3CD = entry->b12;\n  gameStatus->f3CE = entry->b13;\n  gameStatus->f304 = entry->b14;\n  gameStatus->f305 = entry->b15;\n  gameStatus->f2FC = entry->h16;\n  gameStatus->f2D8 = entry->b18;\n\n  recalcStats((u8 *)gameStatus + 0x2C4);\n  gMainWorkspace.bA = 1;\n  seedRng(0x36F);\n  gMainWorkspace.w10 = 0;\n}\n",
   "78e421303121f5a398e6eb57f768fe60a12276b4c0e1f580a384d1b2912d350e": "/* Copies the current demo track's two configuration words from the static table\n * into the sprite setup data, then sets a 20-byte region of demo state to 1. */\nvoid sub_0808B584(u32 *spriteData)\n{\n    u8 *demoState = (u8 *)0x02025358;\n    s32 i;\n    u32 *entry;\n    u8 *fillBase;\n    s32 fillValue;\n\n    i = (demoState[0x0C] & 0x0F) * 0x1C;\n    entry = (u32 *)0x080E6988 + (i >> 2);\n    spriteData[0] = entry[1];\n    spriteData[1] = entry[2];\n\n    i = 0;\n    fillBase = demoState + (0xC7 << 2);\n    fillValue = 1;\n    do\n    {\n        s32 offset = i << 2;\n        s32 nextI = i + 1;\n        s32 count;\n        u8 *p;\n        offset = offset + i;\n        offset = offset << 1;\n        count = 9;\n        offset = offset + (s32)fillBase;\n        p = (u8 *)(offset + 9);\n        do\n        {\n            *p = (u8)fillValue;\n            p--;\n            count--;\n        } while (count >= 0);\n        i = nextI;\n    } while (i <= 1);\n}\n",
   "ac3e9b29e47e449c2016d505a4486f65f57dd431cd6a71cb588927701125ad48": "struct InputButtonState {\n    u8 pad[0x28];\n    u16 pressed;      /* +0x28: buttons newly pressed this frame */\n    u16 prevKeys;     /* +0x2A: button state on the previous frame */\n    u16 activeKeys;   /* +0x2C: buttons to act on (fresh press or auto-repeat) */\n    u16 heldKeys;     /* +0x2E: buttons currently held */\n    u8 repeatTimer;   /* +0x30: frames the held buttons have been stable */\n    u8 pad2[3];\n    u16 currentKeys;  /* +0x34: current button state (from demo playback) */\n};\nextern struct InputButtonState gMainWorkspace;\n\n/* Refresh the button state: publish the buttons pressed this frame and re-emit\n * the held buttons as an auto-repeat once they have been stable for 30 frames. */\nvoid sub_0808B5D8(void)\n{\n    struct InputButtonState *in = &gMainWorkspace;\n    u16 keys = in->currentKeys;\n    u16 prevKeys = in->prevKeys;\n    u16 pressed;\n    u16 newButtons;\n    u32 zero = 0;\n    pressed = keys;\n    pressed &= ~prevKeys;\n    in->pressed = pressed;\n    in->prevKeys = keys;\n    in->activeKeys = pressed;\n    {\n        u16 mask = 0x3FF;\n        newButtons = mask;\n        newButtons &= pressed;\n        if (newButtons == 0)\n        {\n            mask &= keys;\n            if (in->heldKeys == mask)\n            {\n                u32 count = in->repeatTimer + 1;\n                in->repeatTimer = count;\n                if ((u8)count == 0x1E)\n                {\n                    in->activeKeys = mask;\n                    in->heldKeys = mask;\n                    in->repeatTimer = 0x1B;\n                }\n            }\n            else\n            {\n                in->repeatTimer = zero;\n                in->heldKeys = newButtons;\n            }\n        }\n        else\n        {\n            in->heldKeys = keys & mask;\n            in->repeatTimer = zero;\n        }\n    }\n}\n",

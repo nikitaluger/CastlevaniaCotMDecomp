@@ -1,15 +1,17 @@
-extern u32 D_02025B74;
+extern s32 D_02025B74;
 
-void *sub_08001588(s32 arg0, s32 arg1, s32 arg2) {
-    s32 b = arg1 & 0x3FFF;
-    s32 a = arg0 & 0x3FFF;
-    u16 *p = (u16 *)((u32)arg2 + 0xBC);
-    u32 end = D_02025B74;
-    while ((u32)p < end) {
-        s32 v = *p & 0x3FFF;
-        if (a > v) { p = (u16 *)((u32)p + 0xBC); continue; }
-        if (v > b) { p = (u16 *)((u32)p + 0xBC); continue; }
-        return (void *)p;
+s32 sub_08001588(s32 loId, s32 hiId, s32 base) {
+    s32 lo = loId & 0x3FFF;
+    s32 hi = hiId & 0x3FFF;
+    u8 *p = (u8 *)(base + 0xBC);
+    u8 *end = *(u8 **)0x02025B74;
+    if (p < end) {
+        do {
+            s32 v = *(u16 *)p & 0x3FFF;
+            if (lo <= v && v <= hi)
+                return (s32)p;
+            p += 0xBC;
+        } while (p < end);
     }
-    return 0;
+    return NULL;
 }

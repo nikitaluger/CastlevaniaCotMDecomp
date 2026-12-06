@@ -1,55 +1,81 @@
-extern u32 D_08670760[];
-void sub_0800168C(void *a, u32 b, u32 c, u32 d);
-void sub_080C31E0(void *a, u32 b);
+typedef struct Actor Actor;
+
+struct Actor {
+    u16 f0;
+    u16 f2;
+    u8 pad04[0x10];
+    void *f14;
+    u8 pad18[0x08];
+    u16 f20;
+    u16 f22;
+    void *f24;
+    u8 pad28[0x14];
+    u8 *f3C;
+};
+
+extern u8 *D_08670760[];
+
+void sub_0800168C(void *a, s32 b, s32 c, s32 d);
+void sub_080C31E0(void *a, void *b);
 void sub_080C31E8(void *a);
 
-struct ArgBE { u8 _0[2]; u16 f2; u8 _1[0x10]; u32 f14; u8 _2[0x0A]; u16 f22; };
-
-void sub_080BE23C(void *arg0)
+void sub_080BE23C(Actor *arg0)
 {
-    u32 *obj;
-    u32 baseArr[2];
-    u32 arrA[2];
-    u32 arrB[2];
-    u32 arrC[2];
-    u32 i;
-    u32 next;
-    u32 j;
-    u32 k;
-    u32 idx;
-    u32 sp28;
+    u8 *src[2];
+    u32 rr[2];
+    u32 gg[2];
+    u32 bb[2];
+    u8 **pSrc;
+    u32 *pR;
+    u32 *pG;
+    u32 *pB;
+    s32 off;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 m;
+    s32 idx;
+    u8 *obj;
+    u16 h;
+    u32 t;
 
-    sub_0800168C(arg0, 0, 0x0F8C, 0);
-    obj = *(u32 **)((u8 *)arg0 + 0x3C);
-    if (obj == NULL) {
-        sub_080C31E0(arg0, *(u32 *)((u8 *)arg0 + 0x24));
+    sub_0800168C(arg0, 0, 0xF8C, 0);
+    obj = arg0->f3C;
+    if (obj == 0) {
+        sub_080C31E0(arg0, arg0->f24);
         return;
     }
-    obj[1] = 3;
-    obj[2] = 1;
-
-    for (i = 0; i < 4; i++) {
-        next = i + 1;
-        if (next == 4) next = 0;
-        baseArr[0] = D_08670760[i];
-        baseArr[1] = D_08670760[next];
-        sp28 = (i * 3) << 8;
-        for (j = 0; j < 0x40; j++) {
-            u32 r4 = j * 2;
-            for (k = 0; k < 2; k++) {
-                u16 val = *(u16 *)(baseArr[k] + r4);
-                arrA[k] = (u32)(val & 0x1F) << 16;
-                arrB[k] = (u32)((val >> 5) & 0x1F) << 16;
-                arrC[k] = (u32)((val >> 10) & 0x1F) << 16;
+    *(s32 *)(obj + 4) = 3;
+    *(s32 *)(obj + 8) = 1;
+    pSrc = src;
+    pR = rr;
+    pG = gg;
+    pB = bb;
+    for (i = 0; i <= 3; i++) {
+        j = i + 1;
+        if (j == 4) {
+            j = 0;
+        }
+        src[0] = D_08670760[i];
+        src[1] = D_08670760[j];
+        off = i * 0x300;
+        for (k = 0; k <= 0x3F; k++) {
+            u32 *qR = pR;
+            u32 *qG = pG;
+            for (m = 0; m <= 1; m++) {
+                h = *(u16 *)(pSrc[m] + k * 2);
+                t = h << 16;
+                *qR++ = (h & 0x1F) << 16;
+                *qG++ = ((t >> 21) & 0x1F) << 16;
+                bb[m] = ((t >> 26) & 0x1F) << 16;
             }
-            idx = j * 12 + sp28;
-            obj[0x38C / 4 + idx / 4] = (arrA[1] - arrA[0]) >> 5;
-            obj[0x390 / 4 + idx / 4] = (arrB[1] - arrB[0]) >> 5;
-            obj[0x394 / 4 + idx / 4] = (arrC[1] - arrC[0]) >> 5;
+            *(u32 *)(obj + 0x38C + off + k * 12) = (rr[1] - rr[0]) >> 5;
+            *(u32 *)(obj + 0x390 + off + k * 12) = (gg[1] - gg[0]) >> 5;
+            *(u32 *)(obj + 0x394 + off + k * 12) = (pB[1] - pB[0]) >> 5;
         }
     }
-    ((struct ArgBE *)arg0)->f2 |= 0x0800;
-    ((struct ArgBE *)arg0)->f14 = 0x080BE388;
-    ((struct ArgBE *)arg0)->f22 = 1;
+    arg0->f2 = 0x800 | arg0->f2;
+    arg0->f14 = (void *)0x080BE389;
+    arg0->f22 = 1;
     sub_080C31E8(arg0);
 }
