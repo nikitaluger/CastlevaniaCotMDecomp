@@ -1,37 +1,14 @@
-struct A1
-{
-  u8 f0;
-  u8 f1;
-  u16 f2;
-  u32 f4;
-};
-struct A0
-{
-  u8 pad[0x28];
-  u16 f28;
-};
+struct A1 { u8 f0; u8 f1; u16 f2; u32 f4; };
+struct A0 { u8 pad[0x28]; u16 f28; };
 void sub_08010D84(struct A0 *a0, struct A1 *a1, u16 *arg2, u32 arg3)
 {
-  s32 i;
-  u16 *q;
-  u16 *q_b1;
-  u16 mask;
-  u8 b;
-  u8 temp;
+  s32 i; u16 *q; u16 *q_b1; u16 mask; u8 b; u8 temp; u32 c;
   do { q = arg2; } while (0);
-  temp = (u8) arg3;
-  b = temp;
-  i = 0;
+  temp = (u8) arg3; b = temp; i = 0;
   if ((arg2[0] & 0x8000) == 0)
   {
-    i = 0x8000;
-    mask = i;
-    do
-    {
-      q += 2;
-      i++;
-    }
-    while ((q[0] & mask) == 0);
+    c = 0x8000; mask = c; q = arg2;
+    do { q += 2; i++; } while ((mask & *(volatile u16 *)q) == 0);
   }
   if (i > 0)
   {
@@ -53,4 +30,3 @@ void sub_08010D84(struct A0 *a0, struct A1 *a1, u16 *arg2, u32 arg3)
     a0->f28 = 0;
   }
 }
-

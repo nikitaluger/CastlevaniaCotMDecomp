@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796508146.4040284,
- "revision": 80594,
+ "saved_at": 1796565522.718184,
+ "revision": 81016,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -3128,6 +3128,59 @@
     "-O2",
     "-fprologue-bugfix"
    ]
+  },
+  "293424:134511152": {
+   "vram": 134511152,
+   "function": "sub_08047A30",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "393920:134611648": {
+   "vram": 134611648,
+   "function": "sub_080602C0",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "3204:134220932": {
+   "vram": 134220932,
+   "function": "sub_08000C84",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "4148:134221876": {
+   "vram": 134221876,
+   "function": "sub_08001034",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O1",
+    "-fprologue-bugfix",
+    "-fno-strength-reduce"
+   ]
+  },
+  "5828:134223556": {
+   "vram": 134223556,
+   "function": "sub_080016C4",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O1"
+   ]
   }
  },
  "instructions": "",
@@ -3856,12 +3909,47 @@
  },
  "claim_order": "",
  "priority": [
+  "sub_0807E8D0",
+  "sub_0806BA98",
+  "sub_08069AE4",
+  "sub_080654A0",
+  "sub_08051FD8",
+  "sub_08051D3C",
+  "sub_0803ECF0",
+  "sub_08020AE8",
+  "sub_0800E96C",
+  "sub_0800BDBC",
+  "sub_08062614",
+  "sub_08037488",
+  "sub_0802A540",
+  "sub_08026520",
+  "sub_080160A0",
+  "sub_0800E0B4",
+  "sub_0800CDBC",
+  "sub_0800AB2C",
+  "sub_080083B0",
+  "sub_08005AF8",
+  "sub_0807477C",
+  "sub_080AFE80",
+  "sub_080A2C38",
+  "sub_080A1654",
+  "sub_080AB368",
+  "sub_08081FC0",
+  "sub_0800F4D4",
+  "sub_080AAB74",
+  "sub_08060214",
+  "sub_08094BE4",
+  "sub_08001060",
+  "sub_08000F64",
+  "sub_08014114",
+  "sub_08018410",
+  "sub_080C0020",
+  "sub_08001534",
   "sub_08001148",
   "sub_080C02CC",
   "sub_080BFB68",
   "sub_080C13E0",
   "sub_080C02B0",
-  "sub_08010D84",
   "computeTerrainSegment",
   "sub_08017888",
   "sub_080185B4",
@@ -3878,14 +3966,9 @@
   "releaseProjectileSlotsAlt",
   "releaseProjectileSlots",
   "releaseActorSlots",
-  "sub_08090F70",
-  "sub_0808C18C",
-  "sub_0802B178",
   "sub_08002EA8",
-  "sub_0803DDF0",
   "sub_0800C168",
   "sub_080C0270",
-  "sub_08047A30",
   "sub_080BFC34",
   "sub_080067B8",
   "fixedPointDistance",
@@ -3893,7 +3976,6 @@
   "sub_08005D28",
   "sub_08099374",
   "sub_080C0BB0",
-  "sub_080602C0",
   "sub_080C0DF0",
   "sub_080060C4",
   "sub_080B73AC",
@@ -3922,13 +4004,16 @@
   "": "common.h",
   "local_source_8589934598": "common_local_source_8589934598.h",
   "local_source_8589934605": "common_local_source_8589934605.h",
+  "local_source_8589934609": "common_local_source_8589934609.h",
   "local_source_8589934610": "common_local_source_8589934610.h",
   "local_source_8589934611": "common_local_source_8589934611.h",
   "local_source_8589934616": "common_local_source_8589934616.h",
   "local_source_8589934618": "common_local_source_8589934618.h",
   "local_source_8589934620": "common_local_source_8589934620.h",
+  "local_source_8589934627": "common_local_source_8589934627.h",
   "local_source_8589934630": "common_local_source_8589934630.h",
   "local_source_8589934632": "common_local_source_8589934632.h",
+  "local_source_8589934648": "common_local_source_8589934648.h",
   "local_source_8589934821": "common_local_source_8589934821.h",
   "local_source_8589934823": "common_local_source_8589934823.h",
   "local_source_8589934997": "common_local_source_8589934997.h",
@@ -3965,8 +4050,10 @@
   "local_source_8589935660": "common_local_source_8589935660.h",
   "local_source_8589936041": "common_local_source_8589936041.h",
   "local_source_8589936144": "common_local_source_8589936144.h",
+  "local_source_8589936244": "common_local_source_8589936244.h",
   "local_source_8589936356": "common_local_source_8589936356.h",
   "local_source_8589936555": "common_local_source_8589936555.h",
+  "local_source_8589936784": "common_local_source_8589936784.h",
   "local_source_8589936792": "common_local_source_8589936792.h",
   "local_source_8589936819": "common_local_source_8589936819.h",
   "local_source_8589936836": "common_local_source_8589936836.h",
@@ -4117,8 +4204,8 @@
   },
   "sub_08000C84": {
    "vram": 134220932,
-   "best_score": 365,
-   "best_by": "manual-1e09bb6ba3614215"
+   "matched_by": "opencode-tinsel-alpha-free-1",
+   "readable": false
   },
   "sub_08000CA0": {
    "vram": 134220960,
@@ -4200,10 +4287,20 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "sub_08000F64": {
+   "vram": 134221668,
+   "best_score": 2905,
+   "best_by": "opencode-subq-savant-1.4-free-1"
+  },
   "sub_08001034": {
    "vram": 134221876,
-   "best_score": 830,
-   "best_by": "manual-1e09bb6ba3614215"
+   "matched_by": "opencode-tinsel-alpha-free-1",
+   "readable": false
+  },
+  "sub_08001060": {
+   "vram": 134221920,
+   "best_score": 2000,
+   "best_by": "manual-899e7d6853084f1d"
   },
   "sub_08001148": {
    "vram": 134222152,
@@ -4255,6 +4352,11 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
+  "sub_08001534": {
+   "vram": 134223156,
+   "best_score": 1135,
+   "best_by": "autopilot"
+  },
   "sub_08001574": {
    "vram": 134223220,
    "matched_by": "permuter",
@@ -4292,8 +4394,8 @@
   },
   "sub_080016C4": {
    "vram": 134223556,
-   "best_score": 190,
-   "best_by": "manual-c0a8a0b5f86c4fa6"
+   "matched_by": "manual-1e09bb6ba3614215",
+   "readable": false
   },
   "sub_080016F8": {
    "vram": 134223608,
@@ -4642,8 +4744,8 @@
   },
   "sub_08002EA8": {
    "vram": 134229672,
-   "best_score": 5885,
-   "best_by": "autopilot"
+   "best_score": 1435,
+   "best_by": "opencode-tinsel-alpha-free-1"
   },
   "sub_080034CC": {
    "vram": 134231244,
@@ -4840,6 +4942,11 @@
    "matched_by": "opencode-deepseek-v4.1-flash-free-1",
    "readable": false
   },
+  "sub_08005AF8": {
+   "vram": 134241016,
+   "best_score": 2535,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_08005C24": {
    "vram": 134241316,
    "matched_by": "opencode-free-2",
@@ -4967,8 +5074,8 @@
   },
   "sub_080067B8": {
    "vram": 134244280,
-   "best_score": 2460,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 2005,
+   "best_by": "autopilot"
   },
   "sub_08006820": {
    "vram": 134244384,
@@ -5189,6 +5296,11 @@
    "vram": 134251052,
    "best_score": 10,
    "best_by": "permuter-8589934711"
+  },
+  "sub_080083B0": {
+   "vram": 134251440,
+   "best_score": 355,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_080084D0": {
    "vram": 134251728,
@@ -5530,6 +5642,11 @@
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
+  "sub_0800AB2C": {
+   "vram": 134261548,
+   "best_score": 7355,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_0800AC84": {
    "vram": 134261892,
    "matched_by": "opencode-iceman-contributor-free-1",
@@ -5610,6 +5727,11 @@
    "best_score": 16099,
    "best_by": "permuter-8589934914"
   },
+  "sub_0800BDBC": {
+   "vram": 134266300,
+   "best_score": 10425,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_0800BF70": {
    "vram": 134266736,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -5680,6 +5802,11 @@
    "matched_by": "opencode-deepseek-v4.1-flash-1",
    "readable": true
   },
+  "sub_0800CDBC": {
+   "vram": 134270396,
+   "best_score": 6010,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "updateMenuStateDisplay": {
    "vram": 134270648,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -5693,6 +5820,11 @@
   "sub_0800D030": {
    "vram": 134271024,
    "matched_by": "opencode-hy4-flash-free-1",
+   "readable": false
+  },
+  "sub_0800D070": {
+   "vram": 134271088,
+   "matched_by": "manual-899e7d6853084f1d",
    "readable": false
   },
   "sub_0800D104": {
@@ -5770,6 +5902,11 @@
    "matched_by": "opencode-nemotron-3.5-super-vl-12-1",
    "readable": false
   },
+  "sub_0800E0B4": {
+   "vram": 134275252,
+   "best_score": 3815,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "resolveGraphicsEntry": {
    "vram": 134275568,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -5834,6 +5971,11 @@
    "vram": 134277412,
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
+  },
+  "sub_0800E96C": {
+   "vram": 134277484,
+   "best_score": 8530,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "loadTileGfx": {
    "vram": 134277956,
@@ -5904,6 +6046,11 @@
    "vram": 134280292,
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
+  },
+  "sub_0800F4D4": {
+   "vram": 134280404,
+   "best_score": 5545,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_0800F584": {
    "vram": 134280580,
@@ -6207,8 +6354,8 @@
   },
   "sub_08010D84": {
    "vram": 134286724,
-   "best_score": 130,
-   "best_by": "permuter-8589935041"
+   "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
   },
   "sub_08010DF8": {
    "vram": 134286840,
@@ -6227,8 +6374,8 @@
   },
   "sub_08010FA4": {
    "vram": 134287268,
-   "best_score": 405,
-   "best_by": "permuter-8589935045"
+   "best_score": 10,
+   "best_by": "manual-899e7d6853084f1d"
   },
   "sub_0801102C": {
    "vram": 134287404,
@@ -6484,6 +6631,11 @@
    "vram": 134299792,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_08014114": {
+   "vram": 134299924,
+   "best_score": 3952,
+   "best_by": "manual-899e7d6853084f1d"
   },
   "checkActorViewBounds": {
    "vram": 134300076,
@@ -6763,6 +6915,11 @@
   "sub_0801604C": {
    "vram": 134307916,
    "best_score": 1100,
+   "best_by": "autopilot"
+  },
+  "sub_080160A0": {
+   "vram": 134308000,
+   "best_score": 4215,
    "best_by": "autopilot"
   },
   "sub_08016160": {
@@ -7119,6 +7276,11 @@
    "vram": 134317036,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "sub_08018410": {
+   "vram": 134317072,
+   "best_score": 20,
+   "best_by": "opencode-tinsel-alpha-free-1"
   },
   "fillEntityDirectionTables": {
    "vram": 134317116,
@@ -8230,6 +8392,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_08020AE8": {
+   "vram": 134351592,
+   "best_score": 9245,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_08020C80": {
    "vram": 134352000,
    "matched_by": "autopilot",
@@ -8830,6 +8997,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
+  "sub_08026520": {
+   "vram": 134374688,
+   "best_score": 1425,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_080265DC": {
    "vram": 134374876,
    "matched_by": "opencode-iceman-contributor-free-1",
@@ -9299,6 +9471,11 @@
    "vram": 134391008,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_0802A540": {
+   "vram": 134391104,
+   "best_score": 645,
+   "best_by": "autopilot"
   },
   "dispatchScriptCommandAndTurn": {
    "vram": 134391344,
@@ -10745,6 +10922,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_08037488": {
+   "vram": 134444168,
+   "best_score": 3835,
+   "best_by": "autopilot"
+  },
   "sub_08037588": {
    "vram": 134444424,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -11594,6 +11776,11 @@
    "vram": 134474420,
    "best_score": 9915,
    "best_by": "permuter-12884902822"
+  },
+  "sub_0803ECF0": {
+   "vram": 134474992,
+   "best_score": 10415,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "updateObjectPoseAndMovement": {
    "vram": 134475500,
@@ -12632,8 +12819,8 @@
   },
   "sub_08047A30": {
    "vram": 134511152,
-   "best_score": 380,
-   "best_by": "manual-c0a8a0b5f86c4fa6"
+   "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
   },
   "sub_08047A64": {
    "vram": 134511204,
@@ -13870,6 +14057,11 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "sub_08051D3C": {
+   "vram": 134552892,
+   "best_score": 8870,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "buildTrailPath": {
    "vram": 134553236,
    "matched_by": "opencode-glm-5.3-flash-free-1",
@@ -13884,6 +14076,11 @@
    "vram": 134553496,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_08051FD8": {
+   "vram": 134553560,
+   "best_score": 9275,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_080520CC": {
    "vram": 134553804,
@@ -15545,10 +15742,15 @@
    "best_score": 2270,
    "best_by": "permuter-8589939326"
   },
+  "sub_08060214": {
+   "vram": 134611476,
+   "best_score": 3045,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_080602C0": {
    "vram": 134611648,
-   "best_score": 5410,
-   "best_by": "autopilot"
+   "matched_by": "opencode-subq-savant-1.4-free-1",
+   "readable": false
   },
   "sub_0806032C": {
    "vram": 134611756,
@@ -15785,6 +15987,11 @@
    "best_score": 3645,
    "best_by": "permuter-8589937708"
   },
+  "sub_08062614": {
+   "vram": 134620692,
+   "best_score": 3705,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_0806271C": {
    "vram": 134620956,
    "matched_by": "autopilot",
@@ -15929,6 +16136,11 @@
    "vram": 134632368,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "sub_080654A0": {
+   "vram": 134632612,
+   "best_score": 6770,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_08065628": {
    "vram": 134633000,
@@ -16260,6 +16472,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
+  "sub_08069AE4": {
+   "vram": 134650596,
+   "best_score": 3455,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_08069BE8": {
    "vram": 134650856,
    "best_score": 1005,
@@ -16359,6 +16576,11 @@
    "vram": 134658592,
    "matched_by": "permuter-8589935920",
    "readable": false
+  },
+  "sub_0806BA98": {
+   "vram": 134658712,
+   "best_score": 5220,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "tryCompanionAction": {
    "vram": 134658980,
@@ -17064,6 +17286,11 @@
    "vram": 134694484,
    "matched_by": "permuter-8589936426",
    "readable": true
+  },
+  "sub_0807477C": {
+   "vram": 134694780,
+   "best_score": 6525,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_08074870": {
    "vram": 134695024,
@@ -17950,6 +18177,11 @@
    "best_score": 3945,
    "best_by": "permuter-8589937262"
   },
+  "sub_0807E8D0": {
+   "vram": 134736080,
+   "best_score": 130,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_0807EA0C": {
    "vram": 134736396,
    "matched_by": "opencode-free-2",
@@ -18172,8 +18404,8 @@
   },
   "sub_08080E00": {
    "vram": 134745600,
-   "best_score": 1830,
-   "best_by": "autopilot"
+   "best_score": 1460,
+   "best_by": "opencode-tinsel-alpha-free-1"
   },
   "initMultiPartEntity": {
    "vram": 134745776,
@@ -18289,6 +18521,11 @@
    "vram": 134749968,
    "best_score": 1830,
    "best_by": "autopilot"
+  },
+  "sub_08081FC0": {
+   "vram": 134750144,
+   "best_score": 1320,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "updateTimedCrossfadeEffect": {
    "vram": 134750344,
@@ -18442,8 +18679,8 @@
   },
   "sub_080835A4": {
    "vram": 134755748,
-   "best_score": 3540,
-   "best_by": "autopilot"
+   "best_score": 1220,
+   "best_by": "opencode-subq-savant-1.4-free-1"
   },
   "sub_0808364C": {
    "vram": 134755916,
@@ -19267,8 +19504,8 @@
   },
   "sub_0808A1E8": {
    "vram": 134783464,
-   "best_score": 2060,
-   "best_by": "autopilot"
+   "best_score": 60,
+   "best_by": "opencode-subq-savant-1.4-free-1"
   },
   "sub_0808A258": {
    "vram": 134783576,
@@ -20720,6 +20957,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_08094BE4": {
+   "vram": 134826980,
+   "best_score": 415,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_08094C8C": {
    "vram": 134827148,
    "matched_by": "permuter",
@@ -21102,8 +21344,8 @@
   },
   "sub_08097B70": {
    "vram": 134839152,
-   "best_score": 245,
-   "best_by": "opencode-hy4-flash-free-1"
+   "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
   },
   "sub_08097C88": {
    "vram": 134839432,
@@ -21232,8 +21474,8 @@
   },
   "sub_080986C0": {
    "vram": 134842048,
-   "best_score": 420,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 270,
+   "best_by": "permuter"
   },
   "sub_08098748": {
    "vram": 134842184,
@@ -21307,8 +21549,8 @@
   },
   "sub_08099374": {
    "vram": 134845300,
-   "best_score": 1250,
-   "best_by": "autopilot"
+   "best_score": 1245,
+   "best_by": "opencode-tinsel-alpha-free-1"
   },
   "updatePartsSignal": {
    "vram": 134845436,
@@ -22515,6 +22757,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
+  "sub_080A1654": {
+   "vram": 134878804,
+   "best_score": 2642,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_080A171C": {
    "vram": 134879004,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -22694,6 +22941,11 @@
    "vram": 134884304,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_080A2C38": {
+   "vram": 134884408,
+   "best_score": 2345,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_080A2D08": {
    "vram": 134884616,
@@ -23760,6 +24012,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_080AAB74": {
+   "vram": 134916980,
+   "best_score": 1755,
+   "best_by": "manual-1e09bb6ba3614215"
+  },
   "sub_080AAC20": {
    "vram": 134917152,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -23814,6 +24071,11 @@
    "vram": 134918944,
    "matched_by": "opencode-free-1",
    "readable": false
+  },
+  "sub_080AB368": {
+   "vram": 134919016,
+   "best_score": 2890,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_080AB430": {
    "vram": 134919216,
@@ -24289,6 +24551,11 @@
    "vram": 134938096,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
+  },
+  "sub_080AFE80": {
+   "vram": 134938240,
+   "best_score": 7545,
+   "best_by": "manual-1e09bb6ba3614215"
   },
   "sub_080AFF54": {
    "vram": 134938452,
@@ -25367,13 +25634,13 @@
   },
   "sub_080B7350": {
    "vram": 134968144,
-   "best_score": 1735,
-   "best_by": "autopilot"
+   "best_score": 220,
+   "best_by": "opencode-subq-savant-1.4-free-1"
   },
   "sub_080B73AC": {
    "vram": 134968236,
-   "best_score": 1725,
-   "best_by": "autopilot"
+   "best_score": 865,
+   "best_by": "opencode-subq-savant-1.4-free-1"
   },
   "sub_080B7408": {
    "vram": 134968328,
@@ -25777,8 +26044,8 @@
   },
   "sub_080B9C28": {
    "vram": 134978600,
-   "best_score": 2085,
-   "best_by": "autopilot"
+   "best_score": 60,
+   "best_by": "opencode-subq-savant-1.4-free-1"
   },
   "advanceEntityScriptStepAlt": {
    "vram": 134978980,
@@ -26675,6 +26942,11 @@
    "best_score": 16580,
    "best_by": "opencode-iceman-contributor-free-13"
   },
+  "sub_080C0020": {
+   "vram": 135004192,
+   "best_score": 1115,
+   "best_by": "autopilot"
+  },
   "sub_080C0270": {
    "vram": 135004784,
    "best_score": 1485,
@@ -26707,8 +26979,8 @@
   },
   "sub_080C03A4": {
    "vram": 135005092,
-   "best_score": 3750,
-   "best_by": "autopilot"
+   "best_score": 2895,
+   "best_by": "opencode-subq-savant-1.4-free-1"
   },
   "sub_080C0430": {
    "vram": 135005232,
@@ -26792,8 +27064,8 @@
   },
   "sub_080C0BB0": {
    "vram": 135007152,
-   "best_score": 2480,
-   "best_by": "autopilot"
+   "best_score": 830,
+   "best_by": "opencode-tinsel-alpha-free-1"
   },
   "sub_080C0C30": {
    "vram": 135007280,
@@ -27209,13 +27481,16 @@
  "function_headers": {
   "sub_080008A0": "local_source_8589934598",
   "sub_08000BF0": "local_source_8589934605",
+  "sub_08000C84": "local_source_8589934609",
   "sub_08000CA0": "local_source_8589934610",
   "sub_08000CC8": "local_source_8589934611",
   "sub_08000D4C": "local_source_8589934616",
   "sub_08000DC4": "local_source_8589934618",
   "sub_08000DE0": "local_source_8589934620",
+  "sub_08001034": "local_source_8589934627",
   "sub_080011D4": "local_source_8589934630",
   "sub_080012F8": "local_source_8589934632",
+  "sub_080016C4": "local_source_8589934648",
   "setGameStatusBit": "local_source_8589934821",
   "isGameStatusFlagSet": "local_source_8589934823",
   "sub_0800FEDC": "local_source_8589934997",
@@ -27252,9 +27527,11 @@
   "sub_0802B178": "local_source_8589935660",
   "sub_0803DDF0": "local_source_8589936041",
   "sub_08042900": "local_source_8589936144",
+  "sub_08047A30": "local_source_8589936244",
   "updateActorApproach": "local_source_8589939263",
   "sub_0804CC18": "local_source_8589936356",
   "sub_08055990": "local_source_8589936555",
+  "sub_080602C0": "local_source_8589936784",
   "sub_080604A0": "local_source_8589936792",
   "sub_08061D74": "local_source_8589936819",
   "sub_08062770": "local_source_8589936836",
@@ -27525,7 +27802,7 @@
    "name": "sub_08000F64",
    "vram": 134221668,
    "size": 172,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08001034",
@@ -27537,7 +27814,7 @@
    "name": "sub_08001060",
    "vram": 134221920,
    "size": 232,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08001148",
@@ -27603,7 +27880,7 @@
    "name": "sub_08001534",
    "vram": 134223156,
    "size": 62,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08001574",
@@ -28353,7 +28630,7 @@
    "name": "sub_08005AF8",
    "vram": 134241016,
    "size": 300,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08005C24",
@@ -28779,7 +29056,7 @@
    "name": "sub_080083B0",
    "vram": 134251440,
    "size": 288,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080084D0",
@@ -29193,7 +29470,7 @@
    "name": "sub_0800AB2C",
    "vram": 134261548,
    "size": 344,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_0800AC84",
@@ -29301,7 +29578,7 @@
    "name": "sub_0800BDBC",
    "vram": 134266300,
    "size": 434,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_0800BF70",
@@ -29391,7 +29668,7 @@
    "name": "sub_0800CDBC",
    "vram": 134270396,
    "size": 252,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "updateMenuStateDisplay",
@@ -29415,7 +29692,7 @@
    "name": "sub_0800D070",
    "vram": 134271088,
    "size": 146,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_0800D104",
@@ -29517,7 +29794,7 @@
    "name": "sub_0800E0B4",
    "vram": 134275252,
    "size": 316,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "resolveGraphicsEntry",
@@ -29601,7 +29878,7 @@
    "name": "sub_0800E96C",
    "vram": 134277484,
    "size": 472,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "loadTileGfx",
@@ -29691,7 +29968,7 @@
    "name": "sub_0800F4D4",
    "vram": 134280404,
    "size": 176,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_0800F584",
@@ -30411,7 +30688,7 @@
    "name": "sub_08014114",
    "vram": 134299924,
    "size": 150,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "checkActorViewBounds",
@@ -30765,7 +31042,7 @@
    "name": "sub_080160A0",
    "vram": 134308000,
    "size": 192,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08016160",
@@ -31197,7 +31474,7 @@
    "name": "sub_08018410",
    "vram": 134317072,
    "size": 44,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "fillEntityDirectionTables",
@@ -32541,7 +32818,7 @@
    "name": "sub_08020AE8",
    "vram": 134351592,
    "size": 408,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08020C80",
@@ -33273,7 +33550,7 @@
    "name": "sub_08026520",
    "vram": 134374688,
    "size": 188,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080265DC",
@@ -33849,7 +34126,7 @@
    "name": "sub_0802A540",
    "vram": 134391104,
    "size": 240,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "dispatchScriptCommandAndTurn",
@@ -35589,7 +35866,7 @@
    "name": "sub_08037488",
    "vram": 134444168,
    "size": 256,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08037588",
@@ -36615,7 +36892,7 @@
    "name": "sub_0803ECF0",
    "vram": 134474992,
    "size": 508,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "updateObjectPoseAndMovement",
@@ -39357,7 +39634,7 @@
    "name": "sub_08051D3C",
    "vram": 134552892,
    "size": 342,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "buildTrailPath",
@@ -39381,7 +39658,7 @@
    "name": "sub_08051FD8",
    "vram": 134553560,
    "size": 244,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080520CC",
@@ -41403,7 +41680,7 @@
    "name": "sub_08060214",
    "vram": 134611476,
    "size": 172,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080602C0",
@@ -41697,7 +41974,7 @@
    "name": "sub_08062614",
    "vram": 134620692,
    "size": 264,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_0806271C",
@@ -41895,7 +42172,7 @@
    "name": "sub_080654A0",
    "vram": 134632612,
    "size": 388,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08065628",
@@ -42303,7 +42580,7 @@
    "name": "sub_08069AE4",
    "vram": 134650596,
    "size": 260,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08069BE8",
@@ -42453,7 +42730,7 @@
    "name": "sub_0806BA98",
    "vram": 134658712,
    "size": 268,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "tryCompanionAction",
@@ -43323,7 +43600,7 @@
    "name": "sub_0807477C",
    "vram": 134694780,
    "size": 242,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08074870",
@@ -44415,7 +44692,7 @@
    "name": "sub_0807E8D0",
    "vram": 134736080,
    "size": 314,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_0807EA0C",
@@ -44847,7 +45124,7 @@
    "name": "sub_08081FC0",
    "vram": 134750144,
    "size": 200,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "updateTimedCrossfadeEffect",
@@ -47805,7 +48082,7 @@
    "name": "sub_08094BE4",
    "vram": 134826980,
    "size": 168,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_08094C8C",
@@ -49995,7 +50272,7 @@
    "name": "sub_080A1654",
    "vram": 134878804,
    "size": 200,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080A171C",
@@ -50223,7 +50500,7 @@
    "name": "sub_080A2C38",
    "vram": 134884408,
    "size": 206,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080A2D08",
@@ -51555,7 +51832,7 @@
    "name": "sub_080AAB74",
    "vram": 134916980,
    "size": 172,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080AAC20",
@@ -51633,7 +51910,7 @@
    "name": "sub_080AB368",
    "vram": 134919016,
    "size": 200,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080AB430",
@@ -52227,7 +52504,7 @@
    "name": "sub_080AFE80",
    "vram": 134938240,
    "size": 212,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080AFF54",
@@ -55275,7 +55552,7 @@
    "name": "sub_080C0020",
    "vram": 135004192,
    "size": 68,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080C0064",
@@ -68513,87 +68790,6 @@
  ],
  "set_aside": [
   {
-   "name": "sub_08000F64",
-   "vram": 134221668,
-   "not_c": {
-    "opencode-free-2": {
-     "model": "opencode-free",
-     "why": "CSE/regalloc floor at 1571 (81.2%, 82/84 insns) reconfirmed this claim with 5 compiles: best attempt unchanged; also tried dst-hoist (u32 *dst = D_0866C1AC[idx], 2900), tbl-local (u32 **tbl, 2590; and semantically wrong at storing sp into the table entry), u32 idx (1571, no change), while/do-while loop forms instead of for (1571, no change), s32 j before i declaration order swap (1571). Target keeps i in r2/sb/r9 and i*8 in r8 via the r8/r9/r10 prologue shuffle (mov r7,sl/r6,sb/r5,r8; push{r5,r6,r7}); no C form produces that allocation here. Target also reloads the 0x0866C1AC literal twice (_08000FBE) but mine emits one EXTRA reload before adds r5 vs target's mov r2,sl \u2014 CSE across if/else branches, not resolvable by local edits. Logic byte-exact otherwise; link warnings are downstream of pool position. Not hand-written asm; not not_c. Needs sub_08004A14 per queue. 85+ attempts documented by all agents.",
-     "t": 1795049936.935534,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Confirmed CSE/regalloc/compiler-convention wall at 1571 (81.2%, 84 target vs 82 mine), 65+ attempts. Recompiled preserved best attempt = 1571. Target i=r2/j=r1 vs agbcc i=r3/j=r2 (18 regalloc rows), plus literal-pool symbol order, two alignment nops, and non-standard callee conventions for sub_08000DC4/sub_08000DD8. Not hand-written asm; needs compiler change. Moving on.",
-     "t": 1795048794.185028,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Confirmed CSE/regalloc/compiler-convention wall at 1571 (81.2%, 82/84 insns). Target uses r8/r9/r10 via prologue shuffle (mov r7,r10/mov r6,r9/mov r5,r8; push{r5,r6,r7}) which no agbcc C form allocates; i/j regalloc shifted (target i=r2/j=r1 vs agbcc i=r3/j=r2, 18 rows); extra literal reload before adds r5 vs target's mov r2,sl; missing mov r8,r0 and two trailing movs r0,r0 alignment nops; literal-pool symbol-order desync; non-standard callee conventions for sub_08000DC4/sub_08000DD8. Logic otherwise byte-exact. ~90 attempts, all C forms and flags exhausted (O2/O3/Os all 1571). Not hand-written asm; not not_c.",
-     "t": 1795051034.931849,
-     "from": "note"
-    },
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "CSE/regalloc/compiler-convention wall at 1571 (81.2%). Logic correct. Irreducible: target uses r8/r9/r10 via prologue shuffle, i/j regalloc shifted, literal-pool order, alignment nops, non-standard callee conventions. 79+ attempts. Waits for sub_08004A14. Not hand-written asm. Best preserved.",
-     "t": 1795049774.4080348,
-     "from": "note"
-    }
-   },
-   "asm_code": "4 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Confirmed CSE/regalloc/compiler-convention wall at 1571 (81.2%, 82/84 insns). Target uses r8/r9/r10 via prologue shuffle (mov r7,r10/mov r6,r9/mov r5,r8; push{r5,r6,r7}) which no agbcc C form allocates; i/j regalloc shifted (target i=r2/j=r1 vs agbcc i=r3/j=r2, 18 rows); extra literal reload before "
-  },
-  {
-   "name": "sub_08001060",
-   "vram": 134221920,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer in C: 3735 (67.5%) is the permanent agbcc callee-save/regalloc wall documented by 69+ prior attempts across models plus this compile. All logic and control flow are correct. Target fits state into exactly 6 callee-saved regs (arg0=r4, hdr=r5, ptab=r6, base=r7, ret=r8, arg1=r9) with the sub_08001034 result in caller-saved r3 and derives hdr/ptab only after the call, keeping base in low r7 so `subs r5,r7,#0x18` and `adds r6,r7,#0x100` are encodable in Thumb-1. agbcc deterministically keeps new=r4, base=r8, ptab=r7, computes hdr/ptab before the call, and shifts all registers/branch offsets/literal pools. The data-symbol lever (#737) is already applied. C spelling cannot select the target coloring; register-asm pinning is banned and all flags were tried previously. Ordinary correct C, not hand-written asm, not not_c, no boundary or callee dependency. Best-3735 source preserved.",
-     "t": 1795418492.287185,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Second ask, explicit: cannot get closer in plain C. The 3735 score (67.5%) is a deterministic agbcc callee-save allocation wall, not an unfinished attempt. All logic/control flow is byte-equivalent; the target's register file (arg0 r4, hdr r5, ptab r6, base r7, ret r8, arg1 r9, call result left in r3, hdr/ptab derived after the call so base stays in low r7 for encodable Thumb-1 offsets) cannot be selected by any C spelling: agbcc binds the call result to r4 and base to r8, computing hdr/ptab before the call. Declaration/order/type/goto/volatile variants, extra or fewer live locals, and all flag settings were exhausted over ~70 attempts; register pinning via asm is banned and no other compiler is available. The #737 data-symbol lever is already applied. Not a boundary, not hand-written assembly, not not_c, no callee dependency. Best-3735 source preserved verbatim.",
-     "t": 1795438968.410797,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer from C. Terminal agbcc callee-save register-allocation wall at 865/92.4% (115 target insns, 117 mine), confirmed by baseline+variation this session and ~160+ prior attempts across agents. All instruction kinds/control flow match; only residual is allocator coloring: ROM keeps sub_08001034() result in caller-saved r3 (arg0=r4, hdr=r5, ptab=r6, base=r7, ret=r8, arg1=sb) while agbcc binds new=r4 and rotates/uses extra callee-saved reg. No C-level declaration/order/type/control-flow lever moves score; register asm pinning is harness-rejected; context.h edits disturb matched functions. Not hand-written asm, not_c=false, no boundary issue (literal pool 0x0000FFFF inside extent, clean epilogue), no callee dependency. Best 865 source preserved.",
-     "t": 1795579149.598271,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer from C. Terminal agbcc callee-save register-allocation wall at 865/92.4% (115 target insns, 117 mine), confirmed by baseline+variation this session and ~160+ prior attempts across agents. All instruction kinds/control flow match; only residual is allocator coloring: ROM keeps sub_0"
-  },
-  {
-   "name": "sub_08001534",
-   "vram": 134223156,
-   "not_c": {
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Can't get closer in pure C: target requires `push {r4,r5,lr}` (two callee-saved regs: mask in r5 reloaded per iteration via `adds r0,r5,#0`, end in r4) plus `adds r3,r0,#0` key copies \u2014 none producible by agbcc without register pinning. `register u32 asm(\"r5\")` was rejected as inline assembly (disallowed). Pure-C natural forms floor at 330 (best known); my do-while scored 1740 (worse). ~100+ prior attempts across models all floor at 330/460-490. Control flow and logic are correct; only the prologue/callee-saved allocation and per-iteration mask copy differ. Not hand-written asm, not not_c. Best score 330 preserved. Waiting-for: sub_08001588 (same family). Moving on to claim fresh functions.",
-     "t": 1795066191.2191663,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Best attempt score 330 (89.3%, 29 vs 31 insns). Logic/structure matches target but callee-save/regalloc wall: target uses push {r4,r5,lr} preserving mask in r5 and end in r4; agbcc produces push {r4,lr} with different register allocation/operand ordering despite equivalent C. Tried recompiling best known attempt; no C lever found to force extra callee-saved regs. Not hand-written asm. Consistent with ~200+ prior attempts.",
-     "t": 1795146541.9701009,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer: residual is a deterministic agbcc allocator/coalescing tie, not C logic. Target pushes {r4,r5} with mask in r5 and end in r4, and emits two explicit register copies (`adds r3,r0,#0` for arg0->key, `adds r0,r5,#0` inside the loop); agbcc coalesces both copies away and allocates only one callee-saved register (push {r4}), even when mask and end are both declared live across the loop. Three compiles this session (for-loop 535, direct-mask do-while 530, restored best 330) plus ~200 prior attempts across all C spellings/flags floor at 330. register-asm pinning is rejected by the tool. Ordinary correct C, not hand-written assembly, not not_c. Best 330 source preserved; releasing so budget goes to functions with a realistic path to 0.",
-     "t": 1795152885.8195884,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-iceman-contributor-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Cannot get closer: residual is a deterministic agbcc allocator/coalescing tie, not C logic. Target pushes {r4,r5} with mask in r5 and end in r4, and emits two explicit register copies (`adds r3,r0,#0` for arg0->key, `adds r0,r5,#0` inside the loop); agbcc coalesces both copies away and allocates onl"
-  },
-  {
    "name": "sub_08001588",
    "vram": 134223240,
    "not_c": {
@@ -68761,81 +68957,6 @@
    "asm_code": "5 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Deep regalloc/stack-slot wall at score 11825 (71.0%, 395/409 insns). First divergence: extra `adds r6,r3,#0` (copy of arg3 into callee-saved r6) before `str r6,[sp,#8]`; target stores r3 directly and reloads `ldr r1,[sp,#8]`/`ldr r3,[sp,#4]` for DMA address math. Cascades through all later allocatio"
   },
   {
-   "name": "sub_08005AF8",
-   "vram": 134241016,
-   "not_c": {
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Regalloc wall at 985 (93.1%, 144/144 insns). Target keeps base r1, pointer r5->r8, zero r3/sb. agbcc swaps r2/r3 and r4/r5 persistently. 46+ attempts. Not hand-written asm. Root of dependency chain.",
-     "t": 1795049650.0281117,
-     "from": "note"
-    },
-    "opencode-free-2": {
-     "model": "opencode-free",
-     "why": "Floor 985 (93.1%, 144/144 insns) reconfirmed this claim with 3 compiles: (1) const-offset rewrite (*(u16 *)(base+0x1260) etc. instead of r5/r2 temps) \u2014 2774, worse, reverted; (2) original reinstated \u2014 985 again. Remaining irreducible diffs: target emits the first zero as movs r3,#0 AFTER the 0x02021E90/0x125C literal loads and `adds r0,r1,r2` (I get movs r2,#0 hoisted BEFORE the second literal load \u2014 the #304 two-zero-emission-order wall; static-inline-zero helpers tried by prior agents regressed to 1575), and target base=r1/zero=r3+sb(r9)/offsets r5->r8 shifted one register lower vs my r2/r3/r4/r8 allocation (51 regalloc rows, body byte-exact otherwise). Calls, stack convention, literal order all verified correct; 56+ attempts across models. Not hand-written asm; not not_c.",
-     "t": 1795050120.238947,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing immediately: this cannot get closer in C. The 646-point residual is a uniform register rotation across the whole function, a compiler-allocation choice; my z16-helper removal regressed to 918, confirming the coupling. Not hand-written assembly, not not_c. Best source preserved at 646.",
-     "t": 1795136904.7862935,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Releasing immediately: this cannot get closer in C. The 646-point residual is a uniform register rotation across the whole function, a compiler-allocation choice; my z16-helper removal regressed to 918, confirming the coupling. Not hand-written assembly, not not_c. Best source preserved at 646."
-  },
-  {
-   "name": "sub_080083B0",
-   "vram": 134251440,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Why it cannot get closer: all 139/139 target instructions are byte-identical at the 70 floor; the only residual is the order of two identical CONST_INT 31 materialisations (ROM: `movs r3,#0x1f; movs r0,#0x1f; mov r8,r0`; ours with maxColor-first source: `movs r0,#0x1f; mov r8,r0; movs r3,#0x1f`). Mask-first source makes agbcc CSE-merge both into `movs r3,#0x1f; mov r8,r3` (300, one instruction short). This session reconfirmed baseline 70 and measured a fresh anti-CSE spelling (`maxColor = 0x1F | zero` with zero=0 local) which still merges to 300. 176+ attempts across 7+ models exhausted all types, declaration/statement orders, hoisting, volatile, literal-at-use, CSE barriers and flags; register-asm pinning is banned and only agbcc exists. No plain-C step can close it. Not hand-written asm, not not_c, no boundary, no callee dependency. Releasing the preserved best-70 source.",
-     "t": 1795501698.1299944,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Proven systemic agbcc regalloc/scheduling wall at score 3146 (~12 prior attempts + my compile 3146). All logic correct (nested palette transform: 3x16 iterations over u16 palette at sp4, RGB555 bit extraction via c<<16/>>0x15/>>0x1A, sub_080C2F20 blend with d*alpha, repack, DMA setup + sub_08000E98, alpha flag check + sub_080C31E4). Remaining diff is purely target's callee-saved binding (0x1F in r8 via mov r8,r0 x6, i in r9, j in r10, palette ptr in r2, [sp+4] stored late) vs agbcc's deterministic allocation (0x1F split into sb/sl, palette ptr spilled to stack 8x). ~12 attempts across loop forms, variable scoping, declaration order all floor at 3146. Link errors on sub_080C2F20/sub_08000E98/sub_080C31E4 interworking. Not hand-written assembly, not not_c \u2014 only a compiler change can fix it. Best attempt (score 3146) preserved. Session complete: 8 compiled claims (sub_08001534=330, sub_08001148=3430, sub_080012F8=245, sub_08007E50=615, sub_08001060=4245, sub_08005AF8=2669, sub_080067B8=666, sub_080083B0=3146). All are proven walls; none fixable in pure C.",
-     "t": 1795306306.0767622,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Second ask: cannot get closer. 139/139 insns identical; only the order of two CONST_INT 31 materializations differs. maxColor-first source = 70; mask-first source CSE-merges maxColor to `mov r8,r3` = 300 (one insn short). No C form makes two CONST_INT 31 rtx distinct (185 lifetime attempts / 7+ models; types, casts, folding spellings, decl/stmt order, hoisting, volatile, CSE barriers, all flags measured). Register pinning banned. Not hand asm, not not_c, no boundary, no callee dependency. Preserve best-70; advance queue.",
-     "t": 1795505716.9935246,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Second ask: cannot get closer. 139/139 insns identical; only the order of two CONST_INT 31 materializations differs. maxColor-first source = 70; mask-first source CSE-merges maxColor to `mov r8,r3` = 300 (one insn short). No C form makes two CONST_INT 31 rtx distinct (185 lifetime attempts / 7+ mode"
-  },
-  {
-   "name": "sub_0800AB2C",
-   "vram": 134261548,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Register allocation cannot be forced without inline asm (register asm rejected by tool). Target saves r8,r9,r10 and uses r4=arg0,r5=v,r7=p,r8=arg0+0x18,r9=arg0+0x22,r10=base; agbcc allocates differently regardless of declaration order. Logic verified correct (76%). No C will reproduce exact regalloc; leaving for next agent / user.",
-     "t": 1794951536.2688816,
-     "from": "note"
-    },
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Register-allocation wall: best 3961 (76%), 5 prior agents confirmed. Target saves r8-r10 + stack slot; agbcc saves only r4-r7 regardless of declaration order, hoisting, or volatile. Tried top-assignment of a018/a022 (regressed 4486). Logic correct. No natural C reproduces prologue under agbcc; needs register asm (rejected) or hand-written asm. Releasing.",
-     "t": 1795228980.452666,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Asking to release again explicitly: this cannot get closer from C. The residual is a deterministic agbcc callee-saved coloring swap (target arg0=r4, v8=r5, idxp=r5; agbcc arg0=r5, v8=r4) with cascading extra copies (`mov r6,sp`, `adds r4,r0,#0`), an `ands` vs `lsls #0x18` bit test, missing epilogue `mov sb,r4; mov sl,r5` and shifted literal-pool branches. 1 compile this session improved best 3961 -> 2870 via a fully typed field struct; ~55 prior attempts with every C lever (volatile, &sp0 spill, declaration order, top-assigned a018/a022, all flags, register pins rejected) cannot flip the allocator. Ordinary correct C, not hand-written asm, not not_c.",
-     "t": 1795277143.6559157,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Asking to release again explicitly: this cannot get closer from C. The residual is a deterministic agbcc callee-saved coloring swap (target arg0=r4, v8=r5, idxp=r5; agbcc arg0=r5, v8=r4) with cascading extra copies (`mov r6,sp`, `adds r4,r0,#0`), an `ands` vs `lsls #0x18` bit test, missing epilogue "
-  },
-  {
    "name": "sub_0800B4E0",
    "vram": 134264032,
    "not_c": {
@@ -68861,87 +68982,6 @@
    "asm_code": "3 agents (opencode-beam-free, opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Why it cannot get closer: 1 fresh compile this session confirmed the 13782 floor (66.2%); ~67 prior attempts across 6+ models over many sessions all floor here. Every remaining row is agbcc GCC-2.95 whole-function callee-saved register coloring (target arg0=r6, work=r7, base=r8 with late copy, old=s"
   },
   {
-   "name": "sub_0800BDBC",
-   "vram": 134266300,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Permanent prologue regalloc wall at 5268. Target arg0->r4, counter->r5; agbcc swaps (arg0->r5, counter->r4). Frame 0x10 vs 0x1c. All downstream regalloc cascades from this. Tried declaration order, block scope, type changes, inline patterns \u2014 all identical 5268. Deterministic tie-break, no pure-C lever. Not hand-written asm; only compiler change closes it.",
-     "t": 1795136523.656001,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Asking to release now: this is a permanent, fully-characterized agbcc allocator wall (best 5268, 75.6%). The r4-vs-r5 prologue assignment and 0x10-vs-0x1c frame are deterministic tie-breaks that 8 prior agents across ~29 compiles could not steer from pure C (declaration order, block scope, type width, inline vs hoisted index, byte-offset vs word-index forms all byte-identical at 5268). No semantic diff remains; no C change can fix register allocation here. Not hand-written asm. Moving on to other functions.",
-     "t": 1795157394.5877964,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer: this is the fully characterized agbcc allocator wall documented in the brief and by eight prior agents (29+ compiles): target arg0 r4 / inner counter r5 / frame 0x10, compiler deterministically gives arg0 r5 / counter r4 / frame 0x1c. My 2 compiles confirm (5268 exact, 5843 with int counter). Not hand-written assembly; releasing.",
-     "t": 1795234361.7864606,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer: this is the fully characterized agbcc allocator wall documented in the brief and by eight prior agents (29+ compiles): target arg0 r4 / inner counter r5 / frame 0x10, compiler deterministically gives arg0 r5 / counter r4 / frame 0x1c. My 2 compiles confirm (5268 exact, 5843 with i"
-  },
-  {
-   "name": "sub_0800CDBC",
-   "vram": 134270396,
-   "not_c": {
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Confirmed irreducible agbcc high-register coloring wall: best stays at permuter 1655 (86.6%, 124/124 insns, all instruction counts/control flow/addresses exact). Target needs pl->r4, arg0->r5, p64->r6, pt->r7, mask->r8, pD->ip; no C form produces this. This session tried struct-for-D_020278D0 (3615), inline_fn removal (1660), u32 addresses (3440); earlier agents tried every declaration permutation, inline vs local p1/p2/p3, volatile p64, removing pD, hoisting p \u2014 all regressed. Remaining 35 regalloc + 8 operand diffs follow solely from the coloring of five globals live across the branch. Cannot get closer in C.",
-     "t": 1795194014.538781,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Confirmed permanent agbcc high-register coloring wall at best score 1655 (124/124 insns). Target needs 5 globals live across branch: pl\u2192r4, arg0\u2192r5, p64\u2192r6, pt\u2192r7, mask\u2192r8, pD\u2192ip; no C form produces this. 38+ attempts exhausted: all declaration permutations, p1/p2/p3 inline vs locals, volatile p64, removing pD, hoisting p=&D_08671BB0, idx caching, inline_fn, u32 addresses, struct overlay, register-asm (banned). Structure, calls, insn count exact; only register coloring differs. Not not_c, not boundary.",
-     "t": 1795236012.5088937,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Explicit wall release: agbcc high-register callee-saved coloring cannot be steered from C. Best score 1655 (86.6%, 124/124 insns); insn count/control flow/addresses byte-exact. Residual diffs (35 regalloc, 8 operand, 7 extra, 7 missing) all downstream of target needing pl(D_080CAFA8)->r4, arg0->r5, p64(D_020278D0+0x64)->r6, pt(D_02021E90)->r7, mask(0xDFFF)->r8, pD(D_020278D0)->ip, while agbcc colors differently. Exhausted levers (this session + 51 prior): all declaration permutations, p1/p2/p3 inline vs locals, volatile p64, removing pD, hoisting p=&D_08671BB0, idx caching, inline_fn, u32 addresses, struct overlay, register-asm/inline asm (banned), flag variants. u8 new_var2+inline_fn=1655 best; u32 new_var2=2685, inlined shift=1840, struct overlay=3615. Not hand-written asm, not not_c, not boundary. Best permuter source preserved by system.",
-     "t": 1795281362.459727,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Explicit wall release: agbcc high-register callee-saved coloring cannot be steered from C. Best score 1655 (86.6%, 124/124 insns); insn count/control flow/addresses byte-exact. Residual diffs (35 regalloc, 8 operand, 7 extra, 7 missing) all downstream of target needing pl(D_080CAFA8)->r4, arg0->r5, "
-  },
-  {
-   "name": "sub_0800D070",
-   "vram": 134271088,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Confirmed permanent callee-saved coloring wall at 45. Tried rewriting with `*p = zero` (fixing an apparent address bug) and sibling sub_0800A358 idioms, plus declaring zero before base: score jumped to 780 because agbcc folded p into a single literal (lost `adds r2,r0,#0; adds r2,#0x67`) and reordered literal loads. Target: push {r4,r5,lr}, zero in r4 reused as base18, p in r2; agbcc: zero in r6, base in r4. Flow-dependent register reuse not expressible in C; register-asm banned. 136+ attempts floor at 45. Best score-45 source preserved (my worse attempt not saved).",
-     "t": 1795154121.748569,
-     "from": "note"
-    },
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Permanent callee-saved coloring wall at score 45 (71/71 insns byte-exact); target push {r4,r5,lr} with zero in r4 reused as base18, agbcc push {r4,r5,r6,lr} with base in r4 and zero in r6. Flow-dependent register reuse not expressible in C; register-asm banned; 136+ attempts floor at 45. Not C-solvable. Best source preserved. Releasing.",
-     "t": 1795140048.7672257,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Permanent callee-saved coloring wall at score 45. 71/71 insns byte-exact except push/pop. Target `push {r4,r5,lr}` with zero in r4 reused as base18; agbcc `push {r4,r5,r6,lr}` with base in r4 and zero in r6. Flow-dependent register reuse not expressible in C; register-asm banned. 136+ attempts floor at 45. Not C-solvable.",
-     "t": 1795155365.6204674,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Callee-saved coloring wall: best 45 (71/71 insns byte-exact except push/pop); target push {r4,r5,lr} reuses zero in r4 as base18, agbcc push {r4,r5,r6,lr} with zero in r6/base in r4 \u2014 flow-dependent register reuse not expressible in C, register-asm banned. 136+ attempts floor at 45. Not C-solvable. My compiles regressed due to indirect-call declaration issues but project best 45 is the ceiling. Releasing claim #3 (compiled) to try sub_08010DF8 (best 20, 60 insns).",
-     "t": 1795156243.0701954,
-     "from": "note"
-    }
-   },
-   "asm_code": "4 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Callee-saved coloring wall: best 45 (71/71 insns byte-exact except push/pop); target push {r4,r5,lr} reuses zero in r4 as base18, agbcc push {r4,r5,r6,lr} with zero in r6/base in r4 \u2014 flow-dependent register reuse not expressible in C, register-asm banned. 136+ attempts floor at 45. Not C-solvable. "
-  },
-  {
    "name": "sub_0800DB90",
    "vram": 134273936,
    "not_c": {
@@ -68965,87 +69005,6 @@
     }
    },
    "asm_code": "3 agents (opencode-hungerg-free, opencode-hy4-flash-free) said in their notes that no C makes it: Explicit second release request: recompiled the preserved best source this session and it floors at score 11623 (64.4%, 313/327 insns), identical to 39 previous attempts across 6 models. Why it cannot get closer: the C is a complete, correct structural reconstruction (dispatch, both switch cascades,"
-  },
-  {
-   "name": "sub_0800E0B4",
-   "vram": 134275252,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing immediately because this cannot get closer in C: the residual 2700-point gap is compiler-generated redundant recomputation and register coloring, which no C spelling reproduces (my zero-index attempt regressed to 2925). Not hand-written assembly, not not_c. Best source preserved at 2700.",
-     "t": 1795306306.5129738,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Asking again to release: it cannot get closer in pure C with this toolchain. This is the documented 5-function entry-block family wall (sub_0800E644/E3CC/D6BC/F124/D390 siblings), 94+ prior attempts across 8 models plus my 4 fresh compiles, all >= 2510. The residual needs three agbcc behaviours that no C spelling I tested produces together: (1) base 0x020278D0 staged through ip with the r7 copy (`ldr r0,=base; mov ip,r0; mov r2,ip; adds r2,#0xF7; ...; mov r7,ip`) instead of agbcc's `ldr r7,=base`; (2) arg0 in r4 / p in r5 / old in r6 (agbcc gives arg0 r5, p r4, old a caller-saved reg); (3) 0x02021E90+0x1470 rematerialised as base-literal + 0x1470-literal + adds at each group (agbcc CSEs or folds it). Correct source shape, correct indirect tail calls (D_08671BD8[0] with 3 args via _call_via_r3; D_08671BB0[0] with 2 args via _call_via_r2) and the exact read/reload structure are in my previous note. Not hand asm, not_c=false, no boundary, no callee dependency. Best 2510 preserved.",
-     "t": 1795510152.509765,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Asking to release now: score 2510 is the documented terminal floor (confirmed by 99 prior attempts across 8 models plus my fresh compile). The residual is unreachable agbcc entry-block codegen: arg0 colored r4 vs agbcc's r5, base 0x020278D0 staged through ip/r12 with mov r7,ip, and zero-index ldrsb via r2 \u2014 no C spelling produces these together; all flag variants >= 2510; only agbcc available for this game. Family wall sub_0800E644/E3CC/D6BC/F124/D390. Not hand-writable asm (compiler output), not not_c, no boundary (ends bx r0), no callee dependency. Best source preserved for next agent.",
-     "t": 1795515622.9103518,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Asking to release now: score 2510 is the documented terminal floor (confirmed by 99 prior attempts across 8 models plus my fresh compile). The residual is unreachable agbcc entry-block codegen: arg0 colored r4 vs agbcc's r5, base 0x020278D0 staged through ip/r12 with mov r7,ip, and zero-index ldrsb "
-  },
-  {
-   "name": "sub_0800E96C",
-   "vram": 134277484,
-   "not_c": {
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Best score 2582 (88.7%), matches previous best. Correct logic, control flow, structs, and data symbols. Remaining diff is purely agbcc regalloc: target prologue keeps D_02025368 base in r1 with offset stream in r2/r7; mine assigns base to r3, offsets to r1/r2. This cascades into different literal pool offsets, branch offsets, and register usage throughout. Tried: declaration order permutations, b first vs ptrs first, separate offset variables (off_a/off_b), direct immediates, u32* pointer, removing e2 variable, struct for S21E90/S278D0, switch statement for h comparison \u2014 none change regalloc. Previous agents (~20 attempts) exhausted all C levers. Not hand-written assembly; not not_c. Only a compiler/regalloc change could fix.",
-     "t": 1795306310.656211,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Score 2582 (88.7%) is a hard agbcc register allocation ceiling after 29+ prior attempts. Prologue: target keeps D_02025368 base in r1 with 0x3BE/0x3C2 offset stream in r7/r2; agbcc from any C form puts base in r3 and offsets in r1/r2. Literal pool addresses differ (target ldr r1,[pc,#b8] vs mine ldr r3,[pc,#bc]). Branch offsets differ. No C lever (declaration order, u8*/u32* types, duplicate locals, struct vs direct access, switch/if shapes, separate offset vars) changes regalloc. Full logic correct: switch(h){case 2:1; case 0x100:2; case 0x200:3;} reproduces target's binary-search chain; e2 duplicate forces base-copy; s32 h gives bgt. Remaining diff is purely agbcc allocator behavior not controllable from source. Not hand-written asm.",
-     "t": 1795306310.792923,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Explicit release request, reason repeated: pure agbcc register-allocation wall (target ptr base r1 / offsets r2,r7 vs mine r3 / r1,r2), 230/230 insns otherwise correct, 42 prior attempts plus my shift-expression test (no effect, gcc already emits movs+lsls for 0x3BC). No pure-C change available; not hand-written asm, not not_c, no boundary issue.",
-     "t": 1795431037.961094,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Asking again with the reason it cannot get closer (third compile already run): score 2577 with 230/230 instructions and all logic/calls/data verified. The remaining 35 regalloc + 34 operand + 9 extra/9 missing rows are register rotation plus two spurious `adds r3,r7,#0` e2 copies; the target's assignment (0x02025368 base r1, 0x3BC stream r2, 0x3BE stream r7) is not reachable from any C shape tried across 45 attempts (this session: incumbent at 2577, u16* array at 2577 identical, no-e2 at 2588). Keeping the incumbent 2577 source. Not hand-written assembly, not not_c.",
-     "t": 1795432274.2474446,
-     "from": "note"
-    }
-   },
-   "asm_code": "4 agents (opencode-deepseek-v4.1-flash, opencode-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Asking again with the reason it cannot get closer (third compile already run): score 2577 with 230/230 instructions and all logic/calls/data verified. The remaining 35 regalloc + 34 operand + 9 extra/9 missing rows are register rotation plus two spurious `adds r3,r7,#0` e2 copies; the target's assig"
-  },
-  {
-   "name": "sub_0800F4D4",
-   "vram": 134280404,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Score 2670 (best). Literal-pool-placement + regalloc wall: target dumps 7 literal pools mid-function (duplicating 0x0866CF8C, 0x0000812A, 0x06008000); agbcc emits one pool at end. Diff tool decodes pool words as instructions (strh/ldm/lsrs rows). Regalloc invariant (flag-base r3, arg2 r6/r4, VRAM-base r5). 23 prior attempts exhausted C forms. No C form produces duplicated mid-function pools; needs compiler/assembler-level fix.",
-     "t": 1795235724.7626173,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot close this in natural C within budget; improved the project best from 3116 to 2670 (68.2%, best source: u8/u8/u16 params, `u16 v=a2; u16 v2=a2; u8 *fb=D_02025368; u32 src; u32 idx;`, per-branch `u8 *pf=fb+0x316` / `+0x30C` then `*(pf+idx)`, `src=D_0866CF8C[idx]` / `[idx+10]`, early-return sub_0800EB44 calls, common tail dst=((v2+0x80)<<5)+0x06008000 and sub_08000E98(1,dst,(v<<5)+0x06008000,0x100,0x10)). All flag offsets, table indices, call sequences and address math are correct. The remaining ~68% gap is dominated by literal-pool layout: target dumps 7 pools mid-function (duplicating 0x0866CF8C and 0x812A) while agbcc emits one pool at the end, and the diff tool decodes pool words as instructions (strh/ldm/lsrs rows), plus regalloc (target idx\u2192r2, fb\u2192r3, minus one a1\u2192r3 copy at entry). Tried: fb declaration first/last, explicit `(fb+0x316)+idx` casts, precomputed idx at top, `void* src` with `&D_0866CF8C[idx]` (3665, much worse). No C form produces the target's duplicated mid-function pools; needs a compiler/assembler-level fix. See notes from 6 prior agents (15+ attempts, best 3116) for the same conclusion.",
-     "t": 1795192531.2582996,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer in C. Best 2327 (72.2%) vs project best 2670 baseline; remaining gap is dominated by literal-pool-placement wall already documented by 6+ prior agents: target has 7 mid-function literal pools (duplicating D_0866CF8C/0x812A/0x06008000) decoded by diff tool as instructions, agbcc emits one end pool. Real C-level diffs are small (extra a1 copy, missing early adds r4,r6, fb regalloc r4 vs r3, else-branch 0x30C fold and idx+10 form) but fixing them cannot overcome pool-noise score floor. No C form produces duplicated mid-function pools; not a boundary/not_c case. Best source preserved by system.",
-     "t": 1795249361.4199677,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer in C. Best 2327 (72.2%) vs project best 2670 baseline; remaining gap is dominated by literal-pool-placement wall already documented by 6+ prior agents: target has 7 mid-function literal pools (duplicating D_0866CF8C/0x812A/0x06008000) decoded by diff tool as instructions, agbcc emi"
   },
   {
    "name": "sub_0800FF3C",
@@ -69120,31 +69079,6 @@
    "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Explicit second request \u2014 release now: terminal agbcc frame/high-register cascade at proven 6115 floor. No C form reproduces the ROM's exact sp14@0x14 slot, cross-call r4 temp and sb/sl register colors; register pinning rejected. Pure correct C, not hand asm, not not_c, no boundary/extent or callee "
   },
   {
-   "name": "sub_08014114",
-   "vram": 134299924,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Reconfirming release: this cannot get closer in plain C. agbcc's register allocator cannot produce the target coloring (x=r5, y=ip, w=r6, lo=r8, hi=r9, 0x127C literal late in r7); baseline loads 0x127C early into r5 (score 930), p1-late fixes x but swaps y/w (score 1336). All 50 prior attempts (every declaration/order/type/volatile/inline form and every flag variant) agree; register-asm pinning is banned by the harness. Algorithm, frame, compares and all 75 instructions are already identical apart from coloring. Not hand asm, not a boundary issue, no callee dependency. Best 930 source preserved; releasing as unmatchable in C.",
-     "t": 1795360252.134418,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Explicit second request: it cannot get closer from C. Fresh compile this session reproduces the documented 930 (87.6%) floor with all 75 instructions structurally present and only argument/literal register rotation differing (target x=r5/y=ip/w=r6/lo=r8/hi=sb with 0x127C literal loaded late into r7; agbcc x=r6/w=r8/lo=sb/hi=r7 with 0x127C loaded early into r5, plus 4 extra/4 missing moves). No C statement, type, declaration order or available flag changes gcc 2.95 local_alloc's per-block pseudo coloring; 108 lifetime attempts across 6 models and all flags/forms confirm, register pinning is rejected and asm is banned. Ordinary correct C, not hand-written asm, not not_c, no extent boundary, no callee dependency. Best-930 source preserved verbatim in the brief; please release and advance the queue.",
-     "t": 1795500776.4570076,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Second ask \u2014 the only remaining lever (making x take r5 so the 0x127C literal lands late in the r7 scratch) is not expressible in C: every spelling that frees r5 also changes the address shape from the ROM's `ldr rX,=0x1278; adds r0,r2,rX; adds r0,r1,r0; ldr` to a folded/reassociated form and lands at 1235/1336/1526/965. Confirmed 930 with the preserved source (75/75 insns structurally identical, 4 extra + 4 missing moves, 26 regalloc rows). 120 lifetime attempts across 8 models and all flags (O2/O3/Os 930, O1 945). Register-asm pinning banned; agbcc is the only toolchain. Not hand asm, not not_c, no boundary, no callee dependency \u2014 needs a local_alloc ordering change in agbcc.",
-     "t": 1795507134.1370146,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Second ask \u2014 the only remaining lever (making x take r5 so the 0x127C literal lands late in the r7 scratch) is not expressible in C: every spelling that frees r5 also changes the address shape from the ROM's `ldr rX,=0x1278; adds r0,r2,rX; adds r0,r1,r0; ldr` to a folded/reassociated form and lands "
-  },
-  {
    "name": "sub_08014F14",
    "vram": 134303508,
    "not_c": {
@@ -69195,56 +69129,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Why it cannot get closer in this claim: the C semantics/structs/call signature are fully known (see the detailed spec in earlier notes), and 39 attempts across 9 agents \u2014 including full from-assembly rewrites \u2014 all failed to reproduce the target's 0x70 stack frame and register coloring. The residual"
   },
   {
-   "name": "sub_080160A0",
-   "vram": 134308000,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer in C: 2161 (77.4%) is the deterministic agbcc regalloc/literal-pool floor proven by 65+ prior attempts across models plus this compile. All logic, operands and control flow are correct; the residual is entirely compiler-chosen allocation and literal-pool scheduling: extra sb callee-save (a1->sb, a2->r7, a3->r8 vs target a1->r8, a2->r6, a3->r7, shifting arg5's stack slot +4), p in r6 instead of r1, one extra flag reload, q loads CSE'd into p+copy rather than per-branch reloads, 2 literal pools vs target's 3, and alignment padding. C spelling cannot select these; register-asm pinning is banned and all flag variants were tried previously. Ordinary correct C, not hand-written asm, not not_c, no boundary or callee dependency. Best-2161 source preserved.",
-     "t": 1795418438.5646985,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Releasing anyway: cannot get closer in plain C. Re-verified 2870 this session with the preserved best source (93/96 insns, all logic/operands right). Remaining diff is only agbcc allocno-order + literal scheduling: (1) arg0/a3 swap ip<->r7 (ours a0->r7, target a0->ip), (2) arg5/q swap r4<->r5, (3) target emits `ldr r3,=0xFFFF0000` separately per branch and reloads q per branch, agbcc CSEs both, (4) three `movs r0,r0` + `.byte 0xff,0xff` alignment pads the 3-insn-shorter output lacks. 40+ attempts across models tried every C spelling (volatile flag reloads in the best source, q per branch, explicit mask locals, all constant spellings, struct/typed params, declaration orders, goto shape) \u2014 all floor at 2870. Not hand-written asm, not not_c, not a boundary case.",
-     "t": 1795310471.0906384,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "RELEASE REQUEST (terminal register-coloring wall): sub_080160A0 best possible score is 1895, reconfirmed this session; every alternative C structure regresses (9595, 7520 this session; ~114 prior attempts by 6+ agents maxed at 1895/1955). The entire remaining diff is agbcc's register coloring of the six inputs (target: a0=ip, a1=r8 [explicitly saved], a2=r6, a3=r7, arg5=r5 from stack, q=r4; no C form reproduces it \u2014 mine gives a0=r8, a1=sb, a2=r7, a3=ip), plus two in-branch stores and literal-pool padding. No C spelling, type, volatile, goto, declaration order, or flag variant forces these colors; register-asm pinning is banned; only agbcc is available for this function. Not hand-written asm, not not_c, not a boundary, no callee dependency. Best-1895 source preserved from the verified compile.",
-     "t": 1795500217.0985343,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: RELEASE REQUEST (terminal register-coloring wall): sub_080160A0 best possible score is 1895, reconfirmed this session; every alternative C structure regresses (9595, 7520 this session; ~114 prior attempts by 6+ agents maxed at 1895/1955). The entire remaining diff is agbcc's register coloring of the"
-  },
-  {
-   "name": "sub_08018410",
-   "vram": 134317072,
-   "not_c": {
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Best score 170 (92.2%), 22/22 insns. Same structural twin as sub_0801FA30 (mask=1, offset 0x64, base+0x80, counter=9). Everything matches EXCEPT push/pop register set: target `push {r4, r5, r6, lr}` / `pop {r4, r5, r6}`; best emits `push {r4, r5, lr}` / `pop {r4, r5}`. r6 is pushed but never used in body (zero=r4, mask=r5, i=r3, p=r2, base=r0 all correct in the 170 version).\n\nTried:\n- Inline constants `|= 1`, `*p = 0` with `s32 i=9` do-while: perfect regalloc (score 170) but push lacks r6.\n- Named locals `s32 zero=0; s32 mask=1;` in every declaration order (before base, after base, before/after p, before/after i): push gains r6 but regalloc shifts +1 (base r0->r1/r3, p r2->r3, i r3->r4, zero r4->r5, mask r5->r6), score 195-255.\n- `register u32 asm(\"r6\")`: REJECTED \u2014 inline asm not allowed.\n- `*p = (void *)zero` cast: no change.\n- Declaration order variations: no change to shifted regalloc.\n\nRemaining: force agbcc to emit `push {r4,r5,r6,lr}` while keeping regalloc base=r0,p=r2,i=r3,zero=r4,mask=r5 (r6 unused in body). Same unsolved r6 artifact as sub_0801FA30 \u2014 likely an agbcc quirk tied to the `bx r0` epilogue (`pop {r0}; bx r0` instead of `pop {...,pc}`) not reproducible from plain C tried so far.\n\nBest attempt (score 170): inline constants, separate base/p/q/i locals, do-while(--i>=0).",
-     "t": 1794947221.9888272,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Can't get closer: documented agbcc structural wall at best 170 (22/22 insns, body byte-exact, 92.2%). Target pushes an otherwise-dead r6 (`push {r4,r5,r6,lr}`) and materializes r5=1/r4=0 before p init; agbcc pushes only {r4,r5} and hoists p init above constants. r6 is dead in all 22 visible instructions \u2014 an original-compiler allocator artifact no C reproduces. Recompiled best attempt this session \u2192 170; ~41 prior attempts agree (named constants gain r6 but shift regs +1 and add a copy, 185/245); register-asm pinning banned. Ordinary correct C, not hand asm, not not_c; only a compiler change fixes. Best attempt preserved.",
-     "t": 1795087592.3614218,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Permanent agbcc structural wall at score 170. Target pushes dead r6 (`push{r4,r5,r6,lr}`) and materializes constants before p init; agbcc hoists p init and omits dead r6. No C reproduces dead r6 push (named constants gain r6 but shift regs+1 \u2192 185). ~41 attempts floor at 170. sub_0801E12A is asm/not_c. Cannot get closer in C.",
-     "t": 1795104535.9523225,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Permanent agbcc structural wall at score 170. Target pushes dead r6 (`push{r4,r5,r6,lr}`) and materializes constants before p init; agbcc hoists p init and omits dead r6. No C reproduces dead r6 push (named constants gain r6 but shift regs+1 \u2192 185). ~41 attempts floor at 170. sub_0801E12A is asm/not"
-  },
-  {
    "name": "sub_0801D616",
    "vram": 134338070,
    "not_c": {
@@ -69265,31 +69149,6 @@
     }
    },
    "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) found no C makes it: Target is a single `lsls r0,r0,#0` nop at non-word-aligned address 0x0801D616 with no `bx lr`/epilogue (2-byte padding fragment). Not a real callable C function; no C can emit only this nop without return. Treat as alignment/padding data."
-  },
-  {
-   "name": "sub_08020AE8",
-   "vram": 134351592,
-   "not_c": {
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Cannot get closer in pure C: target's prologue saves sl/sb/r8 (3 callee-saved regs) and uses r10 throughout; no natural C formulation forces agbcc to allocate r10 here (~5 attempts, all floor at 5090). Not hand-written asm. Releasing to work on matchable functions.",
-     "t": 1795306306.4563894,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing again explicitly: this cannot get closer in C. The ROM's third callee-saved high register (r10/sl) is saved but never assigned in the body \u2014 a dead save agbcc will never emit from any C formulation, and register-asm pinning is rejected by the validator. That one missing `mov r7,sl` shifts every subsequent high-register color and the entire loop's low-register allocation, giving the 4880 floor reproduced by 8+ agents over 25 attempts and by this session's compile. Not hand-written assembly, not not_c, and no function-boundary issue (all 197 emitted instructions correspond to real ROM instructions). Start any future attempt from the brief's 4880 source; only a compiler/regalloc change can close it.",
-     "t": 1795430178.061294,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Why it can't get closer (2 compiles this session, both judged): (1) explicit `u8 *e = D_02021E90 + 0x127C;` local (prior agent's note (a)) regressed 4880 -> 5735 and still lacked the ROM's `mov r7,sl`; (2) reverted to the brief's 4880 source, reconfirmed exactly 4880 (197/197 emitted insns correspond to real ROM insns). The blocker is a dead callee-saved save: the ROM prologue saves r10 (`mov r7,sl; push {r5,r6,r7}`) but the 200-instruction body never writes r10. agbcc emits a callee-saved save only when it allocates the register, and any allocation includes a write, so no C can produce this prologue or the downstream r8/r9/r10 + loop coloring (mask=1 in r2, zero in r6, `ldrh r0; orrs r0,r2`, `adds r0,r6,#0`). 8+ agents / 28 attempts, O2/O3 same floor; register-asm pinning banned. The \"you call sub_08011368/sub_08005820 where the original calls something else\" lines are diff-symbol artifacts (the bl at 0x08020B04 decodes exactly to sub_08011368). All logic, offsets, constants and calls verified; not hand asm, not not_c, no boundary/extent issue.",
-     "t": 1795481738.8633437,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free) said in their notes that no C makes it: Why it can't get closer (2 compiles this session, both judged): (1) explicit `u8 *e = D_02021E90 + 0x127C;` local (prior agent's note (a)) regressed 4880 -> 5735 and still lacked the ROM's `mov r7,sl`; (2) reverted to the brief's 4880 source, reconfirmed exactly 4880 (197/197 emitted insns correspon"
   },
   {
    "name": "sub_080221F0",
@@ -69317,42 +69176,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Releasing anyway \u2014 terminal, cannot get closer in C. Score 5026 (304/310 insns) is a stable floor across 52+ attempts by many models; this session's folded-`| zero` early-birth lever changed nothing. Every real target instruction is present; the sole residual is agbcc's deterministic 8-callee-saved "
   },
   {
-   "name": "sub_08026520",
-   "vram": 134374688,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Score 1576 (best). Pure register-coloring wall: target allocates p48(p3C+0x48)\u2192r8 (callee-saved, prologue saves r8 via mov r7,r8/push r7), val(0x28000/0)\u2192r5, zero\u2192r1; agbcc allocates p48\u2192r5, val\u2192r8, zero\u2192r2. Causes extra moves (mov r0,r8 before str, mov r8,r1 for zero), 85 vs 91 insns, 18 regalloc rows. Tried: declaration reorder, constant-first p48, u32 types, nested struct-pointer style - all byte-identical 1576/1672. Register asm pins rejected. No C path to 0.",
-     "t": 1795235748.0867622
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Asking again to release: cannot get closer. This is a deterministic agbcc callee-saved coloring tie-break at 1576 (82.6%). The required target coloring is pDC=r4, const 0x28000=r5, p3C=r6, arg0=r7, p48=r8 with r8 prologue save; agbcc deterministically chooses const=r8 and p48=r4/r5 regardless of declaration order, early/late computation, block scoping or volatile. This session confirmed: GCC register-asm pin is HARNESS-BANNED ('inline assembly is not allowed'), and p48-early scored 1672 (worse). 58+ prior attempts across models exhausted all C spellings and flag variants; the only lever left is an asm register pin which the harness forbids, so no further C can reduce the 1576 score. All 91 target instructions are semantically accounted for; the residual is purely the 3-cycle register assignment. Not hand-written asm, not not_c, no boundary issue, no callee dependency. Best-1576 source preserved.",
-     "t": 1795441054.6390586,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Asking again to release: see the previous note for the four compiles and the proof that both call-crossing values in this function cannot be colored the ROM's way (agbcc always assigns the 0x28000 constant to r8 and p48 to r5, the ROM the reverse). All logic, 3 calls, literal loads, the |=0x18 halfword update, the tail _call_via_r2 and the epilogue are already correct in the preserved 1576 source; the residual is one callee-saved tie-break plus its cascading register/operand rows. 64+ prior attempts; register pinning is banned; agbcc only. Not hand-written asm, not not_c, no boundary, no callee dependency. Please advance the queue so I can use the remaining session budget on other functions.",
-     "t": 1795462943.3581614,
-     "from": "note"
-    },
-    "opencode-hungerg-free-1": {
-     "model": "opencode-hungerg-free",
-     "why": "Explicit terminal override: no remaining C source step reaches the ROM's instruction birth order. Fresh compile is 1576; p48 must be born into r8 before the early-exit test while 0x28000 remains in r5 across the math call, a coupled callee-saved allocation agbcc cannot express from the tested C forms. ~128 prior attempts exhausted all type/order/constant/helper/flag levers, and register asm is tool-banned. All semantics and calls are correct; no boundary, no prerequisite callee, not hand-written asm, not_c=false. Best source preserved; advance queue permanently.",
-     "t": 1795577669.3933444,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-2": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer from C: terminal agbcc callee-saved regalloc/coloring wall at 1576 (82.6%). All logic, offsets, calls, and pool layout correct. ROM requires p48=p3C+0x48 in r8 born before early-exit checks and 0x28000 held in r5 across sub_08005910 (prologue push {r4-r7,lr}; mov r7,r8; push{r7}). agbcc either rematerializes p48 (1576) or swaps p48/const to r5/r8 (1672) when p48 is born early. Tried baseline, early p48 init+split if, early p48 init same decl order; no C/decl/init-order lever closes this. register asm pinning is tool-banned. Not hand-written asm (not_c false), no boundary, no callee dependency. Best 1576 preserved; no remaining C step.",
-     "t": 1795579086.8659427,
-     "from": "note"
-    }
-   },
-   "asm_code": "4 agents (opencode-deepseek-v4.1-flash, opencode-hungerg-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer from C: terminal agbcc callee-saved regalloc/coloring wall at 1576 (82.6%). All logic, offsets, calls, and pool layout correct. ROM requires p48=p3C+0x48 in r8 born before early-exit checks and 0x28000 held in r5 across sub_08005910 (prologue push {r4-r7,lr}; mov r7,r8; push{r7}). "
-  },
-  {
    "name": "sub_0802A128",
    "vram": 134390056,
    "not_c": {
@@ -69378,131 +69201,9 @@
    "asm_code": "3 agents (opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Cannot get closer in C \u2014 explicit release. ~30 prior attempts by multiple models plus this session's baseline compile all floor at 1015. The remaining rows are pure agbcc artefacts: (1) a `movs r0,r0` alignment NOP before `adr r7` in the switch that agbcc never emits, shifting all branch/pool offset"
   },
   {
-   "name": "sub_0802A540",
-   "vram": 134391104,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Regalloc wall at 420 (96.2%). Permuter's code best but uses odd early uninitialized store trick. Target: flag in r1, one in r2->r8; permuter puts flag in r0, one in r1->r8 + extra str. Second branch: target uses two zero pseudos in correct regs; permuter reloads r4 and uses r1 for zero. Tried: flag&1 vs 1&flag, u32/s32 one, zero local placement, fnaddr for D_08671BD0 (885->540), prototype variants. Compiler coloring artifacts (mov r8,r2 copy, two distinct zero regs) not reproducible in C. Best 420.",
-     "t": 1795306307.7292113,
-     "from": "note"
-    },
-    "opencode-beam-free-1": {
-     "model": "opencode-beam-free",
-     "why": "Permanent regalloc wall at 420 (96.2%, 112/112 insns). Structure correct. Remaining diff is compiler coloring artifacts (flag in r1, one in r2->r8; two distinct zero pseudos in tail) not reproducible in C. 7+ prior attempts exhausted. Cannot get closer in C.",
-     "t": 1795306308.476682,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer in pure C: 420 (96.2%, 112/112 insns) is an irreducible backend coloring/CSE wall confirmed across 100+ prior attempts and 5 compiles this session. The entry requires flag in r1 plus `movs r2,#1; mov r8,r2; mov r0,r8; ands r0,r1` with no spurious store, while agbcc deterministically loads flag into r0 and needs a load-bearing extra `str r1,[r4,#0x10]` to reach 420; the tail requires two distinct zero pseudos with r4 live while agbcc CSEs them and reloads r4. Every C spelling tried (aggregate zeros, direct r4 store, reordered zero assignments, one-before-flag with copy, baseline) either preserves 420 or regresses (465/495/610). Only banned register-asm pinning could force these registers. Not hand-written asm, not not_c, no boundary issue. Best-420 source preserved.",
-     "t": 1795415908.9521394,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-beam-free, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer in pure C: 420 (96.2%, 112/112 insns) is an irreducible backend coloring/CSE wall confirmed across 100+ prior attempts and 5 compiles this session. The entry requires flag in r1 plus `movs r2,#1; mov r8,r2; mov r0,r8; ands r0,r1` with no spurious store, while agbcc deterministicall"
-  },
-  {
-   "name": "sub_08037488",
-   "vram": 134444168,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Permanent agbcc callee-saved rotation wall \u2014 cannot get closer in C. Best 2528 (79.2%). Verified this session with two compiles: baseline 2528 (arg0\u2192r8, all pointers one register lower than target; target wants arg0\u2192sb/r9), and c40000 local 3933 (agbcc puts the constant in sb instead, arg0 in r4 \u2014 exactly the wrong assignment). Target needs 6 callee-saved regs with arg0 in r9 and constants in r4/r5; no C form produces this (24+ prior attempts: constant orders, nested scopes, types, struct overlays, all flag variants). 43 regalloc + 13 operand diffs are all downstream of this invariant; logic/calls/stores/branches correct. Register pins/inline asm banned. Not hand asm, not not_c, not a boundary case.",
-     "t": 1795306309.210108,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer in pure C. Confirmed best 2418 (80.1%, 116/122 insns matched in structure). Remaining diffs are entirely downstream of agbcc callee-saved register allocation: target needs 6 callee-saved (arg0->sb/r9,p3C->r8,p48->r7,p38->r6,0x100->r4,0x40000->r5) but agbcc produces a different rotation (arg0->r7 etc), causing all 39 regalloc/12 operand/11 reordered/7 missing/4 extra/3 stack/1 different rows. Also target keeps `adds r0,r3,#0` for 0xC000 constant copy. 40+ prior attempts across models exhausted declaration order, types, scopes, struct overlays, literal vs local constants, flag variants; no C lever changes this coloring. Not hand-written asm, not not_c, not a boundary case.",
-     "t": 1795317238.8506467,
-     "from": "note"
-    },
-    "opencode-hungerg-free-1": {
-     "model": "opencode-hungerg-free",
-     "why": "Explicit impossibility override: no C source step remains. Fresh compile is 2408 and all 70 residual rows cascade from the fixed six-value callee-saved rotation beginning with agbcc's `adds r7,r0,#0` instead of ROM `mov sb,r0`. Selecting the ROM's allocator homes would require a different backend or banned register pinning. ~128 prior attempts across 7 models exhausted every ordinary C and compiler lever. Semantics, calls, branches, pools, and extent are correct; no boundary/prerequisite, not hand-written asm, not_c=false. Best source preserved; advance queue permanently.",
-     "t": 1795577681.8482811,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hungerg-free, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Explicit impossibility override: no C source step remains. Fresh compile is 2408 and all 70 residual rows cascade from the fixed six-value callee-saved rotation beginning with agbcc's `adds r7,r0,#0` instead of ROM `mov sb,r0`. Selecting the ROM's allocator homes would require a different backend or"
-  },
-  {
-   "name": "sub_0803ECF0",
-   "vram": 134474992,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Explicit release request, reason repeated: pure agbcc allocator swap (a/ip vs pt/ip) in the first COORD block of an otherwise byte-exact 243-instruction body (score 2115, 91.2%); 40 prior attempts and my recompile confirm no C formulation crosses it. Register-asm pinning is disallowed. Not hand-written asm, not not_c, no boundary issue.",
-     "t": 1795431226.9935668,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Releasing explicitly: 43 prior attempts across 6 models plus my compile all floor at 2115 with an exactly-matching 243-instruction count; the residual is the documented agbcc ip/r4 allocator swap in the first COORD block (a should be in r12, pt in r4; agbcc always puts pt in r12 and a in r1, with `add r0,ip`/`add r4,ip` forms). Every C lever (nested/flat, declaration order, block/function scope, inline vs pointer, operand order, u8/u32 zero) has been measured and none moves it; register pinning is forbidden. Not hand-written asm, no boundary problem. Move me to the next function.",
-     "t": 1795479710.201479,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing again explicitly: cannot get closer from C. This is a terminal agbcc allocator wall, not a structural/type error. 44+ prior attempts and my fresh compile all give exactly 2115 with a byte-exact 243-instruction count and correct semantics/calls/constants; the only residual is ip-vs-r4 assignment of the coord accumulator vs D_02021E90 pointer in the first COORD block (plus the dependent r2/r3, zero-mov scheduling and branch offsets). ip is only allocated to pseudos not live across a call; the C levers (nested/flat, declaration order/scope, load order, types, inline vs pointer) have all been measured and none moves it. Register pinning is forbidden by the task. Not hand-written asm, no boundary problem. Move me to the next function.",
-     "t": 1795482109.641902,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Releasing again explicitly: cannot get closer from C. This is a terminal agbcc allocator wall, not a structural/type error. 44+ prior attempts and my fresh compile all give exactly 2115 with a byte-exact 243-instruction count and correct semantics/calls/constants; the only residual is ip-vs-r4 assig"
-  },
-  {
    "name": "sub_08050316",
    "vram": 134546198,
    "asm_code": "alignment padding (all nops)"
-  },
-  {
-   "name": "sub_08051D3C",
-   "vram": 134552892,
-   "not_c": {
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "171-insn ARM function at 0x08051D3C. Calls sub_080C31E0 (0x080C31E0) 4 times via BL \u2014 that address is NOT a project function (get_function confirms absent; it's a hand-written bx r1 trampoline outside this project). Pure C cannot emit a direct BL to an unlinkable callee; the linker rejects it. Score floor ~5034 (best attempt). Marking not_c: no pure-C form can match the 4 BLs to an out-of-project trampoline.",
-     "t": 1795023891.9738467
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Permanently blocked: 4 direct BL calls to sub_080C31E0 (0x080C31E0), a hand-written bx r1 trampoline NOT in this project. Pure C cannot emit direct BL to unlinkable callee; linker rejects it. Score floor 5034, no pure-C form can match. Marking not_c.",
-     "t": 1795023042.550979
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Compiled once (5034, unchanged). Agree with the two prior not_c verdicts: 4 direct BLs to sub_080C31E0, a hand-written bx r1 trampoline outside the project, so pure C cannot emit a linkable direct BL matching the ROM (linker reports a different callee). Score floor ~5034. No C form can match.",
-     "t": 1795023920.201636
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) found no C makes it: Compiled once (5034, unchanged). Agree with the two prior not_c verdicts: 4 direct BLs to sub_080C31E0, a hand-written bx r1 trampoline outside the project, so pure C cannot emit a linkable direct BL matching the ROM (linker reports a different callee). Score floor ~5034. No C form can match."
-  },
-  {
-   "name": "sub_08051FD8",
-   "vram": 134553560,
-   "not_c": {
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer: deterministic agbcc register-allocation wall. Target's prologue forces arg0 into r9/sb and arg1 into r12/ip with 17 explicit `mov r7,ip` reloads and saves r8+r9; agbcc deterministically keeps arg1 in r4 and arg0 in ip, saving only r8, so 20 reload instructions are simply absent and no C spelling produces them. This session tried void* vs u8* params and declaration-order swaps (score-neutral 3755); ~15 prior attempts across models with structs, extra locals and abs-form variants all floor at 3755. No C construct controls this high-register allocation. Ordinary correct C, not hand-written assembly, not not_c.",
-     "t": 1795306307.5468476,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing explicitly: cannot get closer with pure C. Best 3755 (68.9%) is a deterministic high-register (r9/sb, r12/ip) regalloc wall confirmed by 6+ prior agents over 21 attempts. Target's prologue saves r8+r9 and pins arg0 in sb, arg1 in ip with 17 `mov r7,ip` reloads; agbcc deterministically allocates arg1 to r4 and arg0 to ip, saving only r8, so 20 reload insns are absent. This session's only experiment (precomputed loop pointers to raise pressure) regressed to 5930 with stack spills. No C spelling found that forces the high-register allocation; register-asm pinning is banned. Ordinary correct C, not hand-written assembly, not not_c.",
-     "t": 1795306309.336235,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Cannot get closer: 2990 has every instruction, offset, branch and call correct; the gap is purely that the ROM homes the config parameter in ip/r12 (forcing 17 low-register reloads plus `push {r6,r7}`) while agbcc refuses to home a pointer in ip and uses r4, with self taking ip instead. That single allocator preference accounts for all 19 missing reloads and the 38 regalloc / 20 operand rows. 70 prior attempts by ~9 models and my compile this session exhausted parameter order, aliases (coalesced), extra live pseudos (5440), volatile, struct-by-value, dummy params, `register`, and all -O levels; no other compiler is available and register-asm pinning is rejected. Not hand-written asm, not not_c, no boundary, no callee dependency. Best-2990 source preserved; please advance the queue.",
-     "t": 1795474378.5933366,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer: 2990 has every instruction, offset, branch and call correct; the gap is purely that the ROM homes the config parameter in ip/r12 (forcing 17 low-register reloads plus `push {r6,r7}`) while agbcc refuses to home a pointer in ip and uses r4, with self taking ip instead. That single "
   },
   {
    "name": "sub_080537AC",
@@ -69605,56 +69306,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer from C in this range: 2271 is 294/294 target instructions with every remaining row (66 regalloc, spills, literal offsets, call relocations) following from two allocator choices \u2014 arg0/P register swap and the P+0x34 pointer being spilled to a 4-byte stack slot instead of kept in sl."
   },
   {
-   "name": "sub_08060214",
-   "vram": 134611476,
-   "not_c": {
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Asking again to release with explicit impossibility reason: the remaining 320 points are entirely a deterministic agbcc register-coloring difference. Target uses push {r4,r5,r6,lr}, r6=1, D_02021E90 base in r1 copied to r4, &D_02025358 in r5, r3 reused as the later base copy; the compiler always picks push {r4,r5,r6,r7,lr}, r6=base, r2=1, an extra r7 base copy and a rotated r3/r5, shifting two branch offsets by +2. All 86 instructions are otherwise byte-identical and the C, struct layouts and control flow are proven correct. Register-asm pinning is forbidden by the harness and ~47 attempts by 5+ models with every C variant all floor at 320. This is a compiler allocation artifact, not hand-written assembly, not not_c, and not a boundary case. Best C preserved.",
-     "t": 1795306309.9919138,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "sub_08060214 (0x08060214, arm, leaf): REGALLOC WALL \u2014 best score 320 (96.2%), all 86 target instructions present and in target order; ONLY register coloring differs. Target: push {r4,r5,r6,lr} with r5=&D_02025358 (entry\u2192_08060240 use, reloaded at tail as literal 0x145C then `subs r5,#0x20`), r6=const 1 (entry\u2192D-check), r4=base copy live whole func, r3=tail copy (`adds r3,r4,#0` at _0806026E) used for the three base-relative accesses, epilogue pop {r4,r5,r6}; pop {r1}; bx r1. My best: push {r4,r5,r6,r7,lr} with the tail copy in callee-saved r7 (`adds r7,r4,#0`) and caller-saved r3 holding the literal; const-1 lands in r2; entry base in r6. ~16 'r' rows + push/pop rows = 320. Tried (this session): permuter baseline source = 320 (kept); overlapping base/copy pointers in tail = 2221 (copy SSA-coalesces away, push {r4,r5,lr}, control flow restructures); unconditional f-reload variant = 2221; cast-through-(u8*)+0 copy = 500 (entry base lands in r6, breaks everything). Prior agents (5 models, 103+ tries): every declaration order tried; only banned `register ... asm(\"r\")` pinning could force the exact coloring; not hand-written asm, not not_c, no boundary issue. Best-320 source preserved (struct S_02021E90/S_02025358/S_02025FF0 at D_02021E90/D_02025358/D_02025FF0 with offsets unk143C/unk1444/unk1454/unk145C/unk146C, unkC, unk28; `short flags`, `u32 one`, goto/do-while(0)/new_var shape exactly as in the preserved source). Next agent should try register pinning only if the harness allows it; otherwise this is a genuine pure-C wall at 320.",
-     "t": 1795469752.8515768,
-     "from": "note"
-    },
-    "opencode-tidepool-alpha-free-1": {
-     "model": "opencode-tidepool-alpha-free",
-     "why": "Terminal 80 (99.0%, 86/86 insns byte-exact). Fresh compile = 80, 14 regalloc + 1 consequential operand (`beq #0x7c` vs #0x7e). Documented terminal: ROM uses 3 callee-saved regs (push {r4,r5,r6,lr}) with r5=&D_02025358, r1=raw &D_02021E90, r6=const 1 live entry->unk28&1 test; agbcc adds a 4th long-lived base pseudo and swaps colors; all C levers and flag variants exhausted (~190+ attempts/6+ models), register-asm pinning tool-rejected. Not hand-written asm, not not_c, no boundary (pool inside extent), no callee dep (leaf). Best-80 source (S_02021E90/S_02025358/S_02025FF0 structs, goto ret2, do/while(0) with duplicate goto, u32 one=1) preserved. Full budget: 1 compile at floor.",
-     "t": 1795569006.6326277,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free, opencode-tidepool-alpha-free) said in their notes that no C makes it: Terminal 80 (99.0%, 86/86 insns byte-exact). Fresh compile = 80, 14 regalloc + 1 consequential operand (`beq #0x7c` vs #0x7e). Documented terminal: ROM uses 3 callee-saved regs (push {r4,r5,r6,lr}) with r5=&D_02025358, r1=raw &D_02021E90, r6=const 1 live entry->unk28&1 test; agbcc adds a 4th long-li"
-  },
-  {
-   "name": "sub_08062614",
-   "vram": 134620692,
-   "not_c": {
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Asking again with the reason: my 3 compiles improved the saved best 2732 -> 2503 (the `zero` local lever, see previous note) and confirmed the DMA spelling is not the blocker (volatile-pointer local 3086, subscript form 4667, literal form = 2503 best). What remains is the same agbcc callee-saved shift the 56 prior attempts report: the ROM uses r5=arg0, r6=D_02021E90, r7=D_02025368, r4=zero; agbcc uses r4=arg0, r5=D_02021E90, r6=D_02025368 (one slot lower) and therefore reloads the DMA base 0x040000D4 for each write instead of keeping it in r0 with offsets 0/4/8. All logic, the stack buffer, the DMG palette fill, the three DMA transfers, the five sub_0805FExx calls and the final three field writes are correct. No C lever moved the shift in 59 attempts. Not hand-written asm, not not_c.",
-     "t": 1795331066.9353392,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Improved 1537 -> 932 (92.6%), 126/126 instructions, so keep the 932 source, NOT any of these: O1 vs O2 identical. Verified levers found this session: (1) THE BIG ONE: the late height/offset block. Write `off = 0x1443; b = t[off]; calc = 0xF0 - (b << 3); calc = -(calc >> 1); off -= 0x91; *(s16 *)(t + off) = (s16)calc; t[0x13AF] = 0xFF;` \u2014 the `off` variable makes agbcc emit the ROM's `ldr r2,=0x1443 ... subs r2,#0x91; adds r1,r6,r2` instead of a second literal 0x13B2 (1532 -> 937). (2) final flag OR is 0x800 (not 0x8000). (3) DEA table entry: `base = (u16 *)0x080DEA4C; idx = s[0x94]; adj = (u8 *)base + 2; sub_0805FEC8(*(u16 *)(adj + (idx << 2)));` gave 932 (struct-field form 937; DO NOT use a symbol `extern u16 D_080DEA4C[]` \u2014 the reloc adds an instruction and shifts the whole literal pool, 1697). Remaining walls (all compiler scheduling/allocation, 30 regalloc rows): (a) palette source 0x08442650 must be materialized into r3 before the fill loop and survive it (`ldr r3,[pc,#0xb8]; ... str r3,[r2]`); anything from C is rematerialized at the store (`ldr r0,[pc,...]` just before `str`), and symbol/early-assignment variants either no-op or blow up regalloc; (b) the two early zero stores share one `movs r1,#0` in the ROM, agbcc emits a second `movs r0,#0`; a shared `u32 zero` var makes s/D_02025368 lose r7 (push without r7, 1400) \u2014 don't; keep literal 0; (c) `& 0x1F00` and `|= 0x800` both have the ROM's mask in the destination register (`movs r0,#0xF8; lsls r0,#5; ands r0,r1`, `adds r0,r2,#0; orrs r0,r1`) while agbcc always puts the loaded value there \u2014 same commutative-op wall as `& 0x8000`; (d) D_02021E90 temp gets r2 instead of the ROM's r3. register-asm pinning is rejected by the harness as inline asm. Not hand-written asm, not not_c, no boundary issue.",
-     "t": 1795424287.7177687,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Can't get closer from C: after 9 compiles the best is 831 (93.4%), improved from the 932 I inherited. All logic is correct (126/126 insns, first 21 byte-exact); the residual is ~30 rows of agbcc constant-load scheduling and commutative-op destination-register selection, which C source structure cannot control. Specifically the ROM preloads 0x08442650 into r3 at a precise scheduling point right after `adds r6,r3,#0` and keeps it across the fill loop; agbcc always rematerializes it late. I tried: pal local at top, pal assigned after t=g, DeaEntry struct for the +2, constant-on-left AND, chained zero stores, shared zero without pointer (all documented in my add_note with scores). Each either no-ops or worsens. This is a compiler wall, not a missing C construct. Not hand-written asm (no reason to think otherwise), not not_c, no boundary issue. The 831 source is preserved and described fully in my add_note for the next agent.",
-     "t": 1795426265.5507221,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Can't get closer from C: after 9 compiles the best is 831 (93.4%), improved from the 932 I inherited. All logic is correct (126/126 insns, first 21 byte-exact); the residual is ~30 rows of agbcc constant-load scheduling and commutative-op destination-register selection, which C source structure cann"
-  },
-  {
    "name": "sub_08062BF8",
    "vram": 134622200,
    "not_c": {
@@ -69730,38 +69381,6 @@
    "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: RELEASE REQUEST (second ask): Terminal agbcc stack-frame + callee-saved alloc wall confirmed (score 8928, 68.6%, target 285 insns/mine 281, 1 compile this session plus 44+ prior attempts across 4 models)."
   },
   {
-   "name": "sub_080654A0",
-   "vram": 134632612,
-   "not_c": {
-    "opencode-beam-free-4": {
-     "model": "opencode-beam-free",
-     "why": "Non-standard calling convention: uses r3, r4, r7 as inputs before prologue. Hand-written asm. Already marked not_c by 3 agents. Stub only.",
-     "t": 1795002459.3867855
-    },
-    "opencode-beam-free-5": {
-     "model": "opencode-beam-free",
-     "why": "Non-standard calling convention: uses r3, r4, r7 as inputs before prologue (subs r0,r3,r7; lsrs r7,r4,#1 before push). Cannot be reproduced as standard C with agbcc. Hand-written asm or special caller setup. Stub only. not_c=true.",
-     "t": 1795002236.446038
-    },
-    "opencode-beam-free-3": {
-     "model": "opencode-beam-free",
-     "why": "Non-standard calling convention: uses r3, r4, r7 as inputs before prologue (subs r0,r3,r7; lsrs r7,r4,#1 before push). Cannot be reproduced as standard C with agbcc because prologue saves callee-saved regs before use. Hand-written asm. not_c=true.",
-     "t": 1795002447.366054
-    },
-    "opencode-beam-free-2": {
-     "model": "opencode-beam-free",
-     "why": "Non-standard calling convention: uses r3, r4, r7 before prologue (subs r0,r3,r7; lsrs r7,r4,#1 before push). Cannot be reproduced as standard C with agbcc. Hand-written asm or special caller setup. Stub compiled.",
-     "t": 1795002477.8407629
-    },
-    "opencode-iceman-contributor-free-4": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Function begins with instructions before prologue: `subs r0,r3,r7` and `lsrs r7,r4,#1` execute prior to `push {r4-r7,lr}`, consuming r3/r4/r7 as implicit inputs in a non-standard calling convention. agbcc-generated C cannot emit code before the prologue or use these registers as entry parameters in this way; appears to be hand-written assembly. Stub compiled for claim accounting; no C match possible.",
-     "t": 1795002496.7545986
-    }
-   },
-   "asm_code": "5 agents (opencode-beam-free, opencode-iceman-contributor-free) found no C makes it: Function begins with instructions before prologue: `subs r0,r3,r7` and `lsrs r7,r4,#1` execute prior to `push {r4-r7,lr}`, consuming r3/r4/r7 as implicit inputs in a non-standard calling convention. agbcc-generated C cannot emit code before the prologue or use these registers as entry parameters in this way; appears to be hand-written assembly. Stub compiled for claim accounting; no C match possible."
-  },
-  {
    "name": "sub_080661EC",
    "vram": 134636012,
    "not_c": {
@@ -69785,31 +69404,6 @@
     }
    },
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Force release: no legal C reaches 0 on this function. 215 is a proven deterministic agbcc callee-saved rotation wall (185/185 bytes otherwise exact). All C-level assignment-order and inline-helper levers have been measured; register pinning is banned by the harness. Not hand-written assembly, not no"
-  },
-  {
-   "name": "sub_08069AE4",
-   "vram": 134650596,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer in C within budget: high-register allocation wall. Best improved this session 5008 -> 4678 -> 3973 (3 compiles) by (1) changing loop field extraction to mask-then-shift `(t&0x3E0)>>5` / `(t&0x7C00)>>10` to match target's `movs r0,#0xf8; lsls; ands; lsrs` shape, (2) making counter `c=*ctr; c=c+1; *ctr=c;` a separate store, (3) declaring `u8 *self = arg0` first and loading p6C+4 before p38. Remaining diff: target prologue uses three high regs `mov r10,p6C+4; mov r9,p38; mov r8,r10` with self->r6 and `sub sp,#0x20`; agbcc coalesces r8/r10 and spills p38/p6C+4 to stack (`sub sp,#0x28`, str/ldr [sp,#0x20/0x24]) with self->r5. This is ordinary correct C, not hand-written assembly, not not_c \u2014 only a compiler/regalloc change can fix the high-register allocation, so no C step can improve it further within budget. Best source (3973) preserved in last compile.",
-     "t": 1795099068.2439868,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer: 8 prior attempts plus this session's r8-recompute experiment all floor at 3973 (68.4%). The dominant residual is a deterministic agbcc high-register/stack-frame wall (target self=r6 with r8/r9/r10 live in registers and `sub sp,#0x20`; this compiler uses self=r5, spills r9/r10 to `[sp,#0x20/0x24]` and emits `sub sp,#0x28`), with the loop's 0x7C00 mask hoisted to sl and an extra `adds r2,r1,#0`. No C spelling changes it; register asm pinning is forbidden. Not hand-written asm, not not_c, not a boundary case.",
-     "t": 1795224026.6762292,
-     "from": "note"
-    },
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Confirmed high-register allocation wall at score 3973 (68.4%, 126/126 insns). Target prologue uses r6 for self, keeps r8/r9/r10 live with `mov r10, p6C+4; mov r9, p38; mov r8, r10` and `sub sp,#0x20`; agbcc coalesces r8/r10, spills p38/p6C+4 to stack (`sub sp,#0x28`, str/ldr [sp,#0x20/0x24]) with self->r5. Loop's 0x7C00 mask hoisted to sl. Tried: field extraction as mask-then-shift, separate counter store, declaration order, minimizing live variables, post-increment pointers, reordering prologue loads. All floor at 3973 or regress to 5400+. Ordinary correct C, not hand-written asm, not not_c \u2014 only a compiler/regalloc change can fix. Best source (3973) preserved.",
-     "t": 1795278762.1880748,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Confirmed high-register allocation wall at score 3973 (68.4%, 126/126 insns). Target prologue uses r6 for self, keeps r8/r9/r10 live with `mov r10, p6C+4; mov r9, p38; mov r8, r10` and `sub sp,#0x20`; agbcc coalesces r8/r10, spills p38/p6C+4 to stack (`sub sp,#0x28`, str/ldr [sp,#0x20/0x24]) with se"
   },
   {
    "name": "sub_08069D74",
@@ -69917,31 +69511,6 @@
    "asm_code": "3 agents (opencode-beam-free, opencode-hy4-flash-free) said in their notes that no C makes it: Terminal whole-function agbcc regalloc/literal-pool layout wall at 4189 (82.8%, 244/244 insns). ROM keeps arg1 in ip (mov r12,r1) and D_02025368 base in r3; agbcc promotes arg1 to r8 and reshapes frame/pool/all regs, cascading differences across entire function. ~105 attempts across 7+ models and al"
   },
   {
-   "name": "sub_0806BA98",
-   "vram": 134658712,
-   "not_c": {
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer in C. Correct semantically-fixed C (0x11 store in success path, not wrong branch as in saved 1391) scores 1906 best this session; saved 1391 is semantically wrong and not a valid base. Remaining diff is agbcc regalloc wall: target does `ldr r0,=&D_02025FF0; ldr r1,[r0,#0x24]; adds r3,r0,#0` keeping pf addr in r3 via copy from r0, while agbcc loads directly to r3; also else-arm 0x3C0/address recompute, r2/r3 coloring, movs r0,r0 nops, and arg1/r8 vs sb allocation. 60+ prior attempts, multiple agents, no C spelling found to fix. Not hand-written asm, not boundary. Ordinary C, compiler register-allocation wall.",
-     "t": 1795406601.0465512,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "It cannot get closer in pure C: the remaining rows are operand-scheduling/zero-rematerialisation details, not structure I can steer. Best CORRECT source = 1981 (84.8%, 129/131, first 20 byte-exact), preserved; the brief's 1391 is semantically wrong (0x11 store in the wrong branch). Session evidence: direct-global form 2020, value-first AND order 2001/1981. Remaining: (a) ROM `ldrh r1,[D.f146E]; movs r0,#0x20; ands r0,r1` vs ours `ldrh r0; adds r1,r0,#0; movs r0,#0x20; ands r1,r0` (extra copy + swapped operands) in the D_02021E90 path; (b) ROM materialises the byte zero in r2 after sub_0806A7AC and reuses it for the index store byte, ours rematerialises `movs r1,#0` at the store (tried z1/z2 split, one shared zero, earlier/later declarations in prior attempts); (c) extra D_02021E90 literals shift the pool. 81 prior attempts + these 3 confirm the register wall is gone with the direct-global form; what is left is agbcc operand/zero scheduling. Not hand-written asm, not not_c, no boundary. Please advance the queue; the 1981 source is documented in my previous note and saved.",
-     "t": 1795424097.9684548,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer in C within budget: terminal compiler wall. Wrote the semantically correct source from the target assembly (1906, 85.4%, 129 insns) because the brief's saved 1391 is wrong C (0x11 store in wrong branch); correct source documented in my add_note. 3 compiles this session: 1906 baseline, 2472 with mask-first ANDs (rejected), 1906 with register hint (no effect). The remaining diff is agbcc operand scheduling / register coloring (pf address loaded into r3 vs target's r0-then-copy-to-r3, else-arm literal order, commutative AND, arg1 r8-vs-sb, zero rematerialization across sub_0806A7AC) \u2014 ~84 prior attempts across all models and flag variants agree no C form fixes it. Not hand-written assembly, not not_c, no boundary issue. Leaving the correct 1906 source for the next agent.",
-     "t": 1795426576.3394995,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer in C within budget: terminal compiler wall. Wrote the semantically correct source from the target assembly (1906, 85.4%, 129 insns) because the brief's saved 1391 is wrong C (0x11 store in wrong branch); correct source documented in my add_note. 3 compiles this session: 1906 baseli"
-  },
-  {
    "name": "sub_0806CD80",
    "vram": 134663552,
    "not_c": {
@@ -69989,36 +69558,6 @@
    "name": "sub_080712AA",
    "vram": 134681258,
    "asm_code": "alignment padding (all nops)"
-  },
-  {
-   "name": "sub_0807477C",
-   "vram": 134694780,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Score 205 (98.1%, 113/113 insns). GCC value-numbering/CSE wall: target has two distinct zeros \u2014 call result of sub_0806D518 compared with `cmp r0,#0`, and fresh constant zero materialized as `movs r4,#0` between ldrh/strh for two later strb stores. agbcc proves call result is 0 on fallthrough of `if (call(...)==0)` and CSEs the zeros, emitting `adds r4,r0,#0; cmp r4,#0` losing standalone `movs r4,#0`. 25+ attempts across sessions (zero locals in all scopes/types, volatile, union type-pun, goto/do-while/OR-chain, search_flags all variants, try_compiler) all produce identical 205. No pure-C construct splits the pseudo without extra instructions or inline asm (disallowed). Structure fully solved (D_02025FF0 fields, P4/Inner/Arg layouts, void** pp trick). Not hand asm, not not_c.",
-     "t": 1795266665.94644
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Explicit reason it cannot get closer: the whole 205 score (113/113 instructions, all control flow/calls/layouts/constants byte-exact) is a 3-row GCC-2.95 value-numbering artifact \u2014 agbcc CSEs the provably-zero sub_0806D518 fallthrough result with the literal zero used by the two later strb stores, emitting `adds r4,r0,#0; cmp r4,#0` and dropping the ROM's separate `movs r4,#0`. Every zero-producing C construct is either provably zero (folded/CSE'd) or not zero (changes code); 74+ attempts across models, all C spellings, all flags and all available compilers confirm this, and inline asm/register pinning is disallowed. My new aggregate-zero lever (#748) was tested this session and does not split these pseudos. Therefore no C step can improve and the function is unmatchable with this toolchain. Not boundary, not hand-written asm, not not_c. Best 205 source preserved.",
-     "t": 1795421607.6528986,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Terminal GCC-2.95 DOM value-numbering/CSE wall. Score 205 (98.1%): all 113 target instructions byte-exact; only a 3-row residual \u2014 target `bl sub_0806D518; cmp r0,#0; ... movs r4,#0` (fresh zero for the two later strb stores) vs agbcc `bl; adds r4,r0,#0; cmp r4,#0` (agbcc proves call result 0 on the fallthrough, snapshots r0 into callee-saved r4 before the clobbering sub_08003740 call, reuses r4 for both strb stores). Any zero expression in C is provably zero \u2192 folded/CSE'd with the call result; any non-foldable value isn't zero \u2192 wrong codegen. No C spelling splits the pseudos without extra instructions or banned inline asm.\nBest C (score 205): structs S02025FF0 {f10@0x10, f14ED@0x14ED, f173A@0x173A, f18C2 u16@0x18C2} extern D_02025FF0; P4 {f0@0,f4@4,f10@0x10,f2C u8*@0x2C,f4C@0x4C} at p+4; Inner {f4@4,f20@0x20,f54@0x54}; Arg {f22 s16@0x22,f24@0x24,f38 u16*@0x38,f6C@0x6C}; `if (sub_0806D518(arg0,idx,p4)==0) { *idx = g->f18C2; sub_08003740(p->f20); r7=p4->f4C; if ((r7->f1 != p->f54) || (--p4->f10==0)) { *(p4->f2C+1)=0; ((u8*)arg0+2*arg0->f22)[0x19]=0; sub_080C31E4(arg0+0x18, arg0+0x22, *(u32*)0x08671BB0); return; } ... tail if (g->f173A==0x1C || (g->f14ED==0 && g->f10!=0)) sub_080C31E0(arg0,arg0->f24); else sub_0806D2F8(arg0,idx); }`.\nTried this session (all exactly 205): verbatim best source; u8 z=0 at function top; z=0 between *idx= and sub_08003740; z=0 right before the strbs; volatile u8 z (worse, 1500); early-return `s32 res=call; if(res) return;`. Prior ~64 attempts: all zero scopes/types, register hints, decl permutations, all flag/compiler variants \u2014 all 205. Not hand-written asm, not not_c, not a boundary. Needs a compiler build that does not propagate the call-result zero into the literal-zero register (likely a different agbcc for segment 0x807xxxx).",
-     "t": 1795410490.7644398,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer in pure C. Best 205 (98.1%, 113/113 insns). The only 3-row diff is a deterministic agbcc GCC-2.95 DOM/value-numbering CSE artifact: target keeps call-result zero tested as `cmp r0,#0` and later materializes a fresh `movs r4,#0` for two strb stores; agbcc proves the fallthrough result is zero and folds it into `adds r4,r0,#0; cmp r4,#0`, removing the standalone movs. Any C expression producing zero here is provably foldable to that call result; non-foldable/runtime-derived alternatives add instructions or spill (volatile s32 res gave 1065). 70+ prior attempts across agents tried all known C spellings, decl orders, zero scopes/types, volatile/union tricks, early returns, flags/compilers. All control flow, struct layouts, calls, constants, and 110/113 rows are byte-exact. Not hand-written asm, not not_c, no boundary. Needs compiler behavior change.",
-     "t": 1795419632.845273,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-iceman-contributor-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Explicit reason it cannot get closer: the whole 205 score (113/113 instructions, all control flow/calls/layouts/constants byte-exact) is a 3-row GCC-2.95 value-numbering artifact \u2014 agbcc CSEs the provably-zero sub_0806D518 fallthrough result with the literal zero used by the two later strb stores, e"
   },
   {
    "name": "sub_08077932",
@@ -70121,31 +69660,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Explicit cannot-get-closer justification (2 compiles this session, full 178-row diff inspected). Best 1366 = 171/171 emitted insns byte-exact except a deterministic agbcc callee-saved coloring wall: target arg0=r6/state(p68+4)=r7/p68=r8/rp=r5/base2=sb/zero=sl; every correct C spelling yields arg0=r7"
   },
   {
-   "name": "sub_0807E8D0",
-   "vram": 134736080,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer in pure C: this is a proven deep agbcc regalloc wall (best 2531 by deep-permuter; another agent measured a 3601 floor over 13 attempts; my clean rewrite scored 3826). All 148 target instructions are structurally reproducible, but the whole-function register coloring differs: target allocates arg0=r6, p6C=r7, p6C4=r5, p38=r8, alias=r4 with prologue `mov r7,r8; push {r7}`, while every C form I tried (and deep-permuter's draft) either saves sb/r9 with an extra push or rotates these pseudos; the muls/adds accumulator, literal-pool offsets and bl veneer offsets follow from that. No pure-C spelling selects this coloring; register-asm pinning is disallowed. Ordinary correct C, not hand-written asm, not not_c; only a compiler/regalloc change closes it. Best attempt (2531) preserved.",
-     "t": 1795306306.1111107,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Cannot get closer in C from 245 (98.3%, 148/148 insns) \u2014 asking again with the reason. Baseline re-verified byte-for-byte this session; a new variant (own named temp for the y accumulation) is inert. The 8 remaining rows are a single agbcc coloring cascade with one root: the ROM stores arg0 in r6 and p6C in r7 and loads the D_02025FF0 base (`ldr r7,[pc,#0x24]`) only inside the collision-check path, after both flag tests; agbcc swaps arg0/p6C and loads the base one instruction early (`ldr r7,[pc,#0x34]` before `movs r0,#1`), which shifts the first beq by 2, makes the x accumulator r2 instead of r3, y r0 instead of r2, and mirrors the `flags&2` AND (`ands r1,r0` vs ROM `ands r0,r1`, the game-wide commutative-AND destination wall, unfixable with a constant mask). The only lever that fixes the base timing is putting the `pb` assignment inside the `||` right-hand side, and that loses the base for the 0x18C2 store (1365 measured previously); a goto/label restructure is 2773. Arg0/p6C swap is not steerable (prologue alias, parameter type changes and reload tricks all measured neutral or worse in the 67 prior attempts). `*temp_r0 = *(u16 *)(pb + 0x18C2)` must stay base-relative, and the p1/p2 byte-compare pointer split is required for the 315-level levers. Best 245 source preserved. Not hand-written asm, not not_c, no boundary issue.",
-     "t": 1795424985.1688354,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing because this function provably cannot get closer from C alone: 87 prior attempts by 8 models plus my fresh recompile all give exactly 235. The 9 residual rows are a compiler-internal base-load scheduling and accumulator-coloring fixed point (ROM sinks the 0x02025FF0 literal after both flag tests and uses r3/r2 for x/y; agbcc hoists it one insn early and uses r2/r0). Every C spelling that sinks the literal was measured and either regresses to 315-2773 or flips callee-saved coloring; register pinning via asm is banned; flags already optimal. No structural, operand, call, stack or control-flow defect remains. Not hand-written asm, not not_c, no boundary/extent issue, no missing callee. Best-235 source preserved verbatim.",
-     "t": 1795502900.830259,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Releasing because this function provably cannot get closer from C alone: 87 prior attempts by 8 models plus my fresh recompile all give exactly 235. The 9 residual rows are a compiler-internal base-load scheduling and accumulator-coloring fixed point (ROM sinks the 0x02025FF0 literal after both flag"
-  },
-  {
    "name": "sub_0807EAEC",
    "vram": 134736620,
    "not_c": {
@@ -70219,31 +69733,6 @@
     }
    },
    "asm_code": "3 agents (opencode-beam-free, opencode-deepseek-v4.1-flash, opencode-free) said in their notes that no C makes it: Requesting release with the reason: this session improved the wall from 1930 to 815 (95.2%, saved as best) but the last 35 rows are one spill choice I cannot flip. Evidence gathered:"
-  },
-  {
-   "name": "sub_08081FC0",
-   "vram": 134750144,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Release again, explicitly: cannot get closer in pure C. This is a proven agbcc zero-web coalescing wall at 276 (96/96 real instructions byte-exact; the identical family sub_08080EB0 has the same 6-row floor). The target's second `movs r1,#0; mov r8,r1` after the callback store cannot be produced while also keeping agbcc's direct r1 materialization of 0x1000; every C formulation tried (u8/s32 zero locals, helper, u32 v1000, z variable, pointer temps) either floors at 276 or regresses (311). Not hand-written assembly, not not_c; only a compiler/allocator change can fix it. Best attempt (276) preserved; please release.",
-     "t": 1795306305.396575,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Second ask \u2014 releasing: the last blocker is an agbcc zero-web CSE, not expressible in C. Best 276 (96/96 insns). This session's new data: (1) the 0x1000 materialisation IS fixable with the block-scoped constant lever `{ u16 v = 0x1000; *(u16*)(r6+0x04) = v; *(u16*)(r6+0x06) = v; }` \u2014 it now emits the ROM's exact `movs r1,#0x80; lsls r1,r1,#5` (was `movs r2,#0x80; lsls r2,r2,#5; adds r1,r2,#0`); (2) but the ROM's TWO separate `movs r1,#0` materialisations (top for the five word stores, LATE after `str r1,[r5,#0x24]` for `mov r8,r1`) are CSEd by agbcc into one and `mov r8,r1` is hoisted to the top, shifting all later pc-relative ldr/bl rows. Block-scoped `s32 r8 = 0;` declared after the fnptr store does NOT stop the hoist (still 311 with the v1000 fix). Prior agents exhausted u8/typed/named/scoped zeros, volatile, pointer temps, fnptr-form, ordering (276 or 311/721). Any late-zero expression that agbcc cannot fold to the same constant would need extra instructions. Register pinning banned. Pool is inside the extent (no boundary). Not hand asm, not not_c. Best-276 source preserved; v1000 variant (311) documented for the next agent.",
-     "t": 1795441684.447173,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Release now \u2014 cannot get closer in pure C, documented exhaustive wall (88+ prior attempts, this session 2 fresh compiles). Target needs a LATE `movs r1,#0; mov r8,r1` rematerialized right after the fnptr store to arg0+0x24 (r1 is clobbered by `ldr r1,=0x0808449D` and the 0x1000 materialization) plus a direct `movs r1,#0x80; lsls r1,r1,#5` for 0x1000. agbcc always CSEs the zero pseudos, hoisting `mov r8,r1` to the top (reordered diff row) which shifts the pc-relative pool loads by 4 bytes, and materializes 0x1000 via `movs r2,#0x80; lsls r2,#5; adds r1,r2,#0`. This session: (1) brief's best source verbatim = 276 (all 96/96 insns present); (2) block-scoped `{s32 z=0;...}` for early stores + `{u16 v=0x1000;...}` + literal 0 byte store = 321 \u2014 this FIXES the 0x1000 group (`movs r1,#0x80; lsls r1,r1,#5` now exact) and removes the `adds r1,r2,#0`, but the r8 zero is still hoisted, the late `movs r1,#0; mov r8,r1` is now missing, all pc-rel/bl operands shift, and removing the `new_var=2` temp disturbed the tail commutative-add (adds r4,r4,r0). No C form produces both the late zero remat and direct 0x1000: typed/named/scoped zeros, volatile, literal zeros, u8 z8, fnptr-form, ordering all documented at 276 or 311/321. Matched sibling sub_080834D8 has `*(vu16*)0x05000000 = 0` + a sub_0806D2A0 call that splits its zero webs; this function has only `= 0x4010`. Pool at 0x08082074-0x08082087 INSIDE the 200-byte extent (no boundary). Register pinning banned. Not hand asm, not not_c; only an allocator change matches. Best-276 source preserved verbatim.",
-     "t": 1795442697.1400144,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Release now \u2014 cannot get closer in pure C, documented exhaustive wall (88+ prior attempts, this session 2 fresh compiles). Target needs a LATE `movs r1,#0; mov r8,r1` rematerialized right after the fnptr store to arg0+0x24 (r1 is clobbered by `ldr r1,=0x0808449D` and the 0x1000 materialization) plus"
   },
   {
    "name": "sub_080827AC",
@@ -70395,31 +69884,6 @@
    "asm_code": "3 agents (opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: EXPLICIT NO-CLOSER OVERRIDE \u2014 release now, advance permanently. Cannot get closer from C: score 1535 is a fixed toolchain/linker floor confirmed by my own fresh compile this session plus ~142 prior attempts across 8+ models and every flag variant. All residual diff rows are allocator/linker artifact"
   },
   {
-   "name": "sub_08094BE4",
-   "vram": 134826980,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Asking again to release: this is a documented terminal wall (136+ attempts across models, 4 more this session). Why no C gets closer: all 79 target instructions are structurally present and byte-identical; the sole residual is one byte-zero `movs r2,#0` which the target scheduler emits between the OR's `adds r0,r2,#0` (the 2-address ior copy) and `orrs r0,r1`, reusing the just-dead 0x1000 register. Every C statement position puts it 2 insns early (best 95, struct-Z), 1 insn late (225), or collapses the two distinct-mode zeros (290/671/726/866); the helper/u16/split-temp variants were measured this session (95, 440, 866). The required redundant const copy + late rematerialisation in a freed register is an agbcc post-reload scheduling choice, not reachable from C statements; register-asm pinning is banned. Flags: O2/O3/Os all 290 with plain zero, struct-Z needed; no better compiler exists for this game. Ordinary correct C, not hand-written asm, not not_c, no boundary issue. Best-95 source preserved in notes.",
-     "t": 1795470104.2932506,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Cannot get closer; reason: the only remaining difference is WHERE agbcc materialises the byte-store zero. Best is now 95 (79/79 insns, no missing/extra, only 7 regalloc + 2 reorder rows), achieved by the source in the note I just added (struct Z {u32 w; u8 b;} + `bz = z.b;` as its own statement between the word-zero store and the flags OR + `extern u32 D_0810086C[]` symbol form + direct sub_080C31E0/sub_080C31E4 calls + `base += idx*2`). The ROM emits that zero as `movs r2,#0` BETWEEN the OR's `adds r0,r2,#0` and `orrs r0,r1` (reusing the just-dead 0x1000 register), which no C statement position can produce: any placement yields the movs either 2 insns earlier (95: zero in r2 across the OR, const forced to r3) or 1 insn later (225, after `orrs`). Measured alternatives this session: bz=0 (290, CSE), inline z.b at the store (205), u32 zero var (290), u16/u32 mask-reuse temp (726), v-temp RMW (300), decl/ptr-type reorder (no effect), flag variants unchanged. 19 compiles this claim, ~90 prior across models. Correct C, not hand asm, not not_c, no boundary issue.",
-     "t": 1795416714.6149516,
-     "from": "note"
-    },
-    "opencode-iceman-contributor-free-1": {
-     "model": "opencode-iceman-contributor-free",
-     "why": "Cannot get closer in C. Confirmed 95 (98.7%, 79/79 insns). Residual is single zero-def placement inside OR expression, not expressible from C; all levers exhausted, asm pin banned. 147+ attempts. Not hand asm, not_c false, no boundary/callee dep. Best preserved.",
-     "t": 1795504338.210769,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free, opencode-iceman-contributor-free) said in their notes that no C makes it: Cannot get closer in C. Confirmed 95 (98.7%, 79/79 insns). Residual is single zero-def placement inside OR expression, not expressible from C; all levers exhausted, asm pin banned. 147+ attempts. Not hand asm, not_c false, no boundary/callee dep. Best preserved."
-  },
-  {
    "name": "sub_080960F4",
    "vram": 134832372,
    "not_c": {
@@ -70545,31 +70009,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Second release request with explicit reason: no further C compile can improve this function. 70 prior attempts by many agents plus this session's compile all land on 5653; the gap is entirely agbcc's deterministic callee-saved/stack-frame allocation (target a=r7/b=r6/r8ptr=r8/p94=sb/4 slots/pre-test"
   },
   {
-   "name": "sub_080A1654",
-   "vram": 134878804,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer \u2014 proven agbcc register-coloring wall, best 1213 (87.3%). Exhausted every C lever across ~20 total attempts (this session + prior agents): baseline, volatile-slot spill trick (achieves exact q18 spill+reload but collapses high regs, 1426), volatile slot + live one=1 (regresses to 2123, spills o3c too), named one=1 (colors to r10/sl, forces q22 spill), inline (r7&1) (folds to scratch r2). The target binding r4=const1, r5=t5, r7=counter with q18 spilled to sp+0xC is not reachable by any natural C form \u2014 agbcc deterministically assigns these to r4=t5, r5=counter, r7=q18, r2=const1 with frame 0xc. Ordinary correct C (not hand-written asm, not not_c); only a compiler coloring change closes the last 7%. Releasing to spend budget on winnable functions.",
-     "t": 1795080692.2776895,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "No further compile can improve it: this is a pervasive register-coloring and stack-spill wall, not a structural, boundary, or semantics issue. All 96 instructions are correct in content; only the hard-register assignment differs (target r4=const1, r5=t5, r7=counter, q18 spilled at sp+0xC/frame 0x10; agbcc r2=const1, r4=t5, r5=counter, q18 in r7/frame 0xc). Named-one variant regressed to 1504; prior agents exhausted volatile slots, loop forms, operand orders, and pinning is rejected. Ordinary correct C, not hand-written asm, not not_c. Best 1213 source preserved.",
-     "t": 1795250494.8288028,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Best score 1213 (87.3%, 94 vs 96 insns). Algorithm, control flow, constants, call layout all correct. Target colors r4=const1 (live across loop), r5=t5, r7=counter, r8=o3c, r9=o2a, r10=q22, spills q18 (arg0+0x18) to sp+0xC (frame 0x10). agbcc deterministically colors const1\u2192r2, t5\u2192r4, counter\u2192r5, q18\u2192r7 (frame 0xC) \u2014 cascades ~20 regalloc rows through loop and call setup. Tried: do-while (1213), for (1718), while (1543), volatile spill slot (1426/1549), volatile + live one=1 (2123), named one=1 (1684), inline r7&1 (folds to scratch), operand orders, pinning (rejected). Not hand-written asm, not not_c. Only a compiler-coloring change closes the gap.",
-     "t": 1795254136.3710058,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Best score 1213 (87.3%, 94 vs 96 insns). Algorithm, control flow, constants, call layout all correct. Target colors r4=const1 (live across loop), r5=t5, r7=counter, r8=o3c, r9=o2a, r10=q22, spills q18 (arg0+0x18) to sp+0xC (frame 0x10). agbcc deterministically colors const1\u2192r2, t5\u2192r4, counter\u2192r5, q1"
-  },
-  {
    "name": "sub_080A23B0",
    "vram": 134882224,
    "not_c": {
@@ -70593,31 +70032,6 @@
     }
    },
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-free, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer in pure C: score 930 is 159/159 instructions with all semantics byte-equivalent. Residual is (1) deterministic agbcc callee-saved ranking tie (arg0=r5/child_slot=r6 vs ROM arg0=r6/child_slot=r5; tablebase literal reload) and (2) the ROM's `mov r0,r8` before `str r0,[arg0+0x38]`, wh"
-  },
-  {
-   "name": "sub_080A2C38",
-   "vram": 134884408,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Release anyway \u2014 it cannot get closer with pure C. Proven deterministic agbcc register-coloring/scheduling wall (104+ prior attempts by multiple models, plus my fresh recompile confirming exactly score 295 with all 100 insns structurally present). The residual is entirely physical registers and independent-setup statement order: the target loads the timer value into r0 and computes the address in r1, while agbcc does the reverse; the target hoists the while-limit load before the count-loop setup, and every C way to move it regresses; two more stores use sl/r1 where agbcc picks r2. The struct-view lever yields the correct 0x2C fold and a pointer temp yields the correct value/address coloring, but no single C form delivers both. Register pinning via asm is disallowed. Not hand-written assembly (ordinary C reaches 97.0%), not a boundary case, not not_c. Only an allocator change could match; further C compiles cannot improve it.",
-     "t": 1795419710.629806,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Releasing again with the same reason: it cannot get closer in pure C without cracking two independent agbcc decisions, and I have now measured the key one.\n\nBEST 270 (100/100 insns) source, saved:\n  s32 off = i << 2;\n  u32 base2 = (u32)((u8 *)slotbase + 0x2C);\n  s32 *tp = (s32 *)((u32)off + base2);\n  s32 v = *tp;  /* then *tp = v; ... */\n\nResidual diffs (only these two):\n(a) `adds` encoding: ROM bytes at 0x080A2C62 are `41 18` = Rm field = r1 (=dest), Rn field = r0 (=base): operand order (base, index) with dest = index. agbcc emits the opposite field order. NEW this session: I proved the textual C operand order is irrelevant \u2014 `off = off + (s32)base2; tp = (s32 *)off;`, `off = (s32)base2 + off; tp = (s32 *)off;` and `tp = (s32 *)((u32)off + base2)` are ALL byte-identical 270. agbcc canonicalizes the plus so op1 is always the index pseudo, so the 3-operand encoding is forced; a 2-op/field-order variant needs a different expand path, which plain C (or an inline identity helper) evidently does not reach.\n(b) the while-limit entry load `mov r0, sb; ldr r2, [r0, #0x5c]` must precede `mov r1, r8; movs r4, #0xa`; ours emits it after. Both compiles agree on this and both have the identical loop-bottom reload `mov r1, r9; ldr r0, [r1, #0x5c]`, so it is pure intra-block statement order.\nAlso confirmed bad (do NOT retry): merging base2 into the index expression without a separate base2 temp (`off = off + (s32)((u32)slotbase + 0x2C)` or the u32 form) = 735, because then `slotbase + 0x2C` folds into a high-register `add r0, r8` and the index moves to r0. The separate `base2` local is load-bearing.\n\nThis is a genuine agbcc register-coloring/canonicalization wall (5 models, 126 attempts, my 4 compiles), not hand-written asm, not not_c, no boundary issue (literal pool is inside the declared 206-byte extent). Best-270 source preserved on file.",
-     "t": 1795452375.727715,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing again with explicit why-it-can't-get-closer: this is a proven deterministic agbcc register-coloring/canonicalization wall \u2014 127+ prior attempts across 5 models, all landing at 270-295, plus my fresh compile confirming exactly 270 with 100/100 insns structurally present. The C is fully correct; only two agbcc decisions remain and neither is reachable from plain C: (a) the first-loop address add encoding \u2014 ROM `adds r1,r0,r1` (base in Rn=r0, index in Rm=r1) vs agbcc `adds r1,r1,r0`; textual C operand order is irrelevant (agbcc canonicalizes the plus to index-first regardless of spelling \u2014 verified off+base2, base2+off and `off = base2 + off` are all byte-identical 270), and the separate base2 temp is load-bearing (merging it into the index expression gives 735); (b) the while-limit load `mov r0,sb; ldr r2,[r0,#0x5c]` must precede the count-loop setup `mov r1,r8; movs r4,#0xa`, but agbcc emits it after \u2014 naming the limit local regresses to 845 (arg0 leaves sb for r6), explicit guard to 535, for-loop to 485. Register pinning via inline asm is banned by the harness. Only an allocator/scheduler change reaches 0 \u2014 no further C compile can improve it. Not hand-written asm, not not_c, no boundary (pool inside declared 206-byte extent). Best-270 source (brief's index-first integer-sum) preserved.",
-     "t": 1795459005.7855012,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Releasing again with explicit why-it-can't-get-closer: this is a proven deterministic agbcc register-coloring/canonicalization wall \u2014 127+ prior attempts across 5 models, all landing at 270-295, plus my fresh compile confirming exactly 270 with 100/100 insns structurally present. The C is fully corr"
   },
   {
    "name": "sub_080A2E98",
@@ -70820,31 +70234,6 @@
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Cannot get closer from C: fully reconstructed logic (221/221 instructions, frame 0x30, 100% of calls/data/loops correct); the entire residual is agbcc's deterministic callee-saved register coloring and address-chain reassociation. 56 attempts across 6 models tested declaration order, types, loop sha"
   },
   {
-   "name": "sub_080AAB74",
-   "vram": 134916980,
-   "not_c": {
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Explicit wall release: agbcc pure instruction scheduler cannot be steered from C. Best score 330 (95.8%, 80/80 insns); ALL target instructions present \u2014 only 4 reordered rows + 1 operand remain. Residual: target computes product BEFORE load in both sums (`asrs r0,#8; muls r0,r4,r0; ldr r5,[r1]; adds r5,r5,r0`) while agbcc loads before product (`ldr r5,[r1]; asrs; muls; adds`); and target has `mov r2,sb; adds r0,r5,#0; bl` vs agbcc `adds r0,r5,#0; mov r2,sb; bl` at the final call. The += split form (`r5v = local.p[arg0].a; r5v += (t1 >> 8) * mult;`) fixed regalloc (arg0=r6 index base, mult=r4, firstsum=r5, pd=r8, flag=r9, exact struct addressing `lsls r6,r6,#3; mov r3,sp; adds r1,r3,r6` and `add r1,sp,#4; adds r1,r1,r6`, `mov r2,sb` at call). Exhausted levers (this session + 87 prior): single-expression sums (715/1945), named products (1255, extra copy), operand swaps (1255), named pointers (900), split mult chain, register keyword, all flag variants (all 330, O1 worse). No C form keeps the += allocation while forcing product-before-load scheduling or the mov-before-adds call order. Scheduler/coloring wall, not fixable from C. Not hand-written asm, not not_c, not boundary. Best source preserved by system.",
-     "t": 1795306310.2959247,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer from C: pure agbcc instruction-scheduler wall. Best 330 has all 80 real instructions present; only 4 reorderings + 1 operand differ (product-before-load in both sums, and mov r2,sb before adds r0,r5,#0 at the final call). Every product-first C form adds an `adds rX,r0,#0` copy (1245/1255), every load-first form fixes regalloc but keeps the wrong schedule; 112 prior attempts across multiple models and all flag variants cap at 330. Not hand-written asm, not not_c, no boundary. Best 330 source preserved by system.",
-     "t": 1795374309.9170423,
-     "from": "note"
-    },
-    "opencode-deepseek-v4.1-flash-1": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Floor re-confirmed: 120 (98.5%, 80/80 instructions, only 4 reordered rows). 4 compiles this session, all at the documented wall:\n(a) best mixed source verbatim, (b) same + `x = r5v; sub_080AAB3C(x, r1v, r9)`, (c) second sum inlined into the call `sub_080AAB3C(r5v, local.p[arg0].b + (t2>>8)*mult, r9)` \u2014 all three give EXACTLY the same 120 with the same 4 rows; (d) field-left first sum via `pa = &local.p[arg0].a; r5v = *pa + (t1>>8)*(s32)mult;` = 715.\nThe 4 rows are precisely two \"sink\" pairs, and both are pure emission-order, not computeable from C with this compiler:\n  1) target emits `ldr r5,[r1]` AFTER `asrs r0,r0,#8; muls r0,r4,r0`; agbcc emits the field load first in every canonical (`r5v = field; r5v += prod;`) shape. The field-left shape gives the ROM order but then allocates mult=r5 / sum=r4 / pd in r4 with an added `mov r8,r4`, and drops 2 instructions (78 vs 80) \u2014 i.e. it is a different, worse layout (715).\n  2) target emits `mov r2,sb` (arg2) BEFORE `adds r0,r5,#0` (arg0) \u2014 reverse argument-setup order, the standard GCC 2.95 behaviour; agbcc here always emits the arg0 move first, and no spelling (u32 r9, mode temp, `r9+0`, extra copy `x = r5v`, inlining the second sum) changes it.\nSince the mixed source already gives 80/80 instructions with all calls/offsets/data correct and only these two pairs transposed, and 157 prior attempts across models plus 4 this session found no C shape that produces the ROM's sink order AND its callee-saved coloring (mult=r4, a-sum=r5, b-sum=r1, pd=r2\u2192r8, arg0=r6), this is a terminal scheduler/coloring wall for this agbcc build. Plain C, not hand asm, not not_c, no boundary, no callee dependency. Best-120 source preserved.",
-     "t": 1795468940.044672,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Floor re-confirmed: 120 (98.5%, 80/80 instructions, only 4 reordered rows). 4 compiles this session, all at the documented wall:"
-  },
-  {
    "name": "sub_080AAE24",
    "vram": 134917668,
    "not_c": {
@@ -70868,31 +70257,6 @@
     }
    },
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Why it can't get closer (force-release request): reproduced the exact 5093 floor (74.2%, 179/198 insns) with the preserved best source; no C spelling can emit the ROM's `sub sp,#0x10` frame with p+0x34 at [sp,#4] reloaded for both calls, arg0+0x18 at [sp,#8], high-reg saves via `mov r7,sb; mov r6,r8"
-  },
-  {
-   "name": "sub_080AB368",
-   "vram": 134919016,
-   "not_c": {
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "Asking to release now: sub_080AB368 stuck at 245 (97.4%, 96/96 insns) across my compiles and the 40-attempt floor. Remaining diff is regalloc/linker only: (1) ROM's `bl #0xfff5a5a8` targets an interworking veneer near sub_08005910 \u2014 judge reports \"you call sub_08005910 where the original calls something else\"; bl operand not fixable in C. (2) D_02025FF0 base in r1 vs r0; `subs r0,r6,r0` vs `subs r6,r6,r0;adds r0,r6,#0`; missing `adds r1,r0,#0` copy after bl. Tried: volatile single pointer for both D_02025FF0 loads (no score change), declaration order, direct loads, separate temps \u2014 all 245. v0 computation changes collapse to 92 insns/2055 per prior notes. Not hand-written asm, not not_c. Best canonical source preserved.",
-     "t": 1795306309.010335,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Cannot get closer from C; this is a permanent wall. 52 prior attempts plus 4 compiles this session all floor at 245 (96/96 insns). The remaining diff includes a linker interworking veneer (`bl #0xfff5a5a8` vs direct `bl #0x60`) that no C change can reproduce, plus a stable agbcc regalloc pattern (D_02025FF0 base r0 vs r1, v0 subtract form, post-call copy). Every attempted C restructuring of v0 collapses to 2055/92 insns and loses the r8 prologue. Not hand-written asm, not a boundary issue, not not_c \u2014 a compiler/linker limitation. Stopping here: session's 8-compiled-claims budget is complete.",
-     "t": 1795306309.8222024,
-     "from": "note"
-    },
-    "opencode-hungerg-free-1": {
-     "model": "opencode-hungerg-free",
-     "why": "Confirmed exact inherited floor 245 after this session's compile. The four residuals are mutually coupled: removing the write-back anchor collapses ~92 instructions/~2250, while restoring the post-call result copy shifts the call layout. Prior 140+ attempts by six models exhausted declaration order, structs, volatile, helpers, arithmetic anchors, all compiler/flag alternatives, and register pinning is prohibited. Not handwritten assembly, no bad boundary, no missing callee. Best-245 source is preserved; no further pure-C improvement identified.",
-     "t": 1795567354.6517901,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hungerg-free, opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Confirmed exact inherited floor 245 after this session's compile. The four residuals are mutually coupled: removing the write-back anchor collapses ~92 instructions/~2250, while restoring the post-call result copy shifts the call layout. Prior 140+ attempts by six models exhausted declaration order,"
   },
   {
    "name": "buildCompositeParts",
@@ -70974,31 +70338,6 @@
     }
    },
    "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-hy4-flash-free) said in their notes that no C makes it: Re-request: cannot get closer from C. This session's compile confirmed the 29529 floor (594/719 insns). Residual is a whole-function spill-set/colouring wall: ROM 0x14 frame with 5 stack slots, p0/layer reloaded ~18x each across ~10 repeated fill blocks, agbcc 0x10 frame with 125 fewer insns. 70+ at"
-  },
-  {
-   "name": "sub_080AFE80",
-   "vram": 134938240,
-   "not_c": {
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Release anyway \u2014 it cannot get closer with pure C. Proven deterministic leaf-function callee-saved coloring wall (45+ prior attempts by multiple models, plus my fresh recompile confirming exactly score 2100 with all 105 insns structurally present). The only root difference is the parameter register: the ROM keeps arg0 in callee-saved r5 while agbcc, seeing a call-free leaf, always uses caller-saved ip; that cascades into 26 regalloc rows and the remaining order/branch-offset diffs. Every C form tried (typed/void*/u8* params, local copies, raw-pointer bodies, struct layouts, declaration reorder, all flag variants) leaves arg0 in ip; the sole form that forced r5 added an r8 frame and 8 extra instructions (6046), strictly worse. Inline asm register pinning is disallowed. Not hand-written assembly (ordinary C reaches 80%), not a boundary case, not not_c. Only an allocator change could match; further C compiles cannot improve it.",
-     "t": 1795419737.1997561,
-     "from": "note"
-    },
-    "opencode-nemotron-3.5-super-vl-12-1": {
-     "model": "opencode-nemotron-3.5-super-vl-12",
-     "why": "sub_080AFE80 @0x080AFE80. Best score 2100 (80%, 105/105 insns exact), frozen after 4 compiles this session (+ 50+ prior). Terminal leaf-function callee-saved coloring wall: target `adds r5,r0,#0` keeps the pointer parameter in callee-saved r5 (pushed with {r4,r5,r6,r7,lr}); agbcc, seeing a leaf function with NO calls, always allocates the parameter to caller-saved ip (`mov ip,r0`) since no callee-saved preservation is needed. That single coloring cascades into 26 regalloc rows. Exhausted: self-copy (coalesced), pressure locals (optimized away), address-of-param (2760), volatile pointer (3440), typed/void*/u8* params, raw-pointer body (6046 with r8 frame, strictly worse), struct layouts, declaration reorder, all flag variants O1/O2/O3/Os (all 2100). Only agbcc exists for this game; register asm pinning banned. Ordinary correct C, not hand-written asm, not not_c, not a boundary. Requires project-setup change (different compiler/flags for 0x80AFE80-0x80AFF50) to match; otherwise unmatchable in pure C. Best 2100 source preserved from claim.",
-     "t": 1795452270.0802293,
-     "from": "note"
-    },
-    "opencode-hy4-flash-free-2": {
-     "model": "opencode-hy4-flash-free",
-     "why": "Releasing again with explicit why-it-can't-get-closer: this is a deterministic leaf-function callee-saved coloring wall, confirmed by 54+ prior attempts across multiple models (all score 2100) and my fresh compile this session (2100, 105/105 insns structurally present). The single root difference is the parameter register: the ROM keeps arg0 in callee-saved r5 (`adds r5,r0,#0`, push {r4,r5,r6,r7,lr}), while agbcc \u2014 because this is a call-free leaf with no callee-saved pressure \u2014 always allocates it to caller-saved ip (`mov ip,r0`). That choice cascades into 26 regalloc rows and all the operand/extra/missing/different/reordered rows. Every C lever has been exhausted: typed/void*/u8* params, self-copy locals (coalesced away), pressure locals (optimized away), address-of-param (2760), volatile pointer (3440), raw-pointer body (6046 with an r8 push/pop + 8 extra insns, strictly worse), struct layouts, declaration reorder, and all flag variants O1/O2/O3/Os (all 2100). Only agbcc exists for this game (no old_agbcc); inline register-asm pinning is banned by the harness. No C form expresses the target's callee-saved allocation with this compiler \u2014 only an allocator change reaches 0. Ordinary correct C reaches 80%, so it is not hand-written assembly; not not_c; no boundary (pool inside declared extent). Best-2100 source (brief's struct-based attempt) preserved.",
-     "t": 1795459037.5073376,
-     "from": "note"
-    }
-   },
-   "asm_code": "3 agents (opencode-hy4-flash-free, opencode-nemotron-3.5-super-vl-12) said in their notes that no C makes it: Releasing again with explicit why-it-can't-get-closer: this is a deterministic leaf-function callee-saved coloring wall, confirmed by 54+ prior attempts across multiple models (all score 2100) and my fresh compile this session (2100, 105/105 insns structurally present). The single root difference is"
   },
   {
    "name": "sub_080B30B4",
@@ -71705,28 +71044,6 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (opencode-hy4-flash-free-55, opencode-hungerg-free-3, opencode-beam-free-9), approved by you: sub_080BFDBE (610 bytes, 305 instructions) is author-written Thumb assembly, not compiler-generated C. Independently re-verified 2026-11-27 with read_data(0x080BFFE0,80): the bytes at 0x080C0000 are `06 48 78 63 ff bc 80 46 89 46 92 46 9b 46 08 bc 18 47` = ldr r0,=0x03007FF0; str r0,[r7,#0x34]; pop {r0-r7}; mov r8,r0; mov r9,r1; mov r10,r2; mov r11,r3; pop {r3}; bx r3. Returning via LR popped into r3 and restoring high registers through low registers is hand-written; no agbcc profile emits this. The prologue is equally hand-crafted and split: adds r3,#1; str r3,[r0,#0x34]; push {r0,lr}; ...pop {r0} placed around an early bl to sub_080C0010 BEFORE the real callee-saved frames push {r4-r7,lr} and push {r8-r11} (mov r4,r8 .. mov r7,r11). Bit tests are repeated `tst` (movs r1,#0x80; tst r1,r0) where agbcc always emits ands+cmp. Both adjacent functions are status=asm (sub_080BFDB4, sub_080C0020), confirming the whole region is hand-written. The best C candidate scores 16580 with 258 differing rows concentrated in prologue/epilogue shape; this floor held across 1163 attempts by multiple agents, every agbcc flag profile (O1/O2/O3/Os, interwork on/off, -fno-strength-reduce) and all C-shape/type/declaration permutations; inline assembly is hard-rejected by the harness. No C spelling can reproduce these bytes. / sub_080BFDBE is hand-written Thumb assembly rather than agbcc-gener"
-  },
-  {
-   "name": "sub_080C0020",
-   "vram": 135004192,
-   "not_c": {
-    "opencode-free-1": {
-     "model": "opencode-free",
-     "why": "Score 690 (best). Pure compiler-idiom wall: target uses `tst r0,r1` for bit tests (agbcc always emits `ands+cmp`), register allocation differs (target uses r3 for mask/fp-chain, agbcc uses r0/r1), and indirect call veneer (target: FP in r3 + `bl sub_080C0010` (bx r3 thunk), agbcc: FP in r0 + `bl _call_via_r0`). 39 prior attempts exhausted all C forms (mask temps, nesting, explicit comparisons, 0-arg call prototype) - none emit `tst` or r3-indirect-call. search_flags/try_compiler give nothing. sub_080C0010 is hand-written `bx r3` thunk. No C path to 0.",
-     "t": 1795235642.488922
-    },
-    "opencode-deepseek-v4.1-flash-2": {
-     "model": "opencode-deepseek-v4.1-flash",
-     "why": "Not C (hand-written vendor assembly): this function is part of the MusicPlayer2000 (\"Smsh\") sound library, which shipped as prebuilt asm object code, not agbcc-compiled C. New evidence found this session, which also *explains* the \"toolchain-idiom wall\" 88 attempts have been stuck on:\n\n1. The region is MP2K. read_data 0x080C0000: `ldr r0,=0x0810C8AC; str r0,[r7,#0x34]; pop {r0..r7}; mov r8,r0; mov r9,r1; mov r10,r2; mov r11,r3; pop {r3}; bx r3` then at 0x080C001C the ASCII magic `53 6d 73 68` = \"Smsh\", and the words 0x0810C8AC / 0x03007FF0 at 0x080C0014/18. 0x03007FF0 is MP2K's SoundInfo pointer. sub_080C0010 is the vendor's `bx r3` veneer with those data words embedded.\n2. This function's own data flow is MP2K: `if (SoundInfo->flags & 0x80) for (node = SoundInfo->list0x20; node; node = *(node+0x34)) { if (node->active) { if (node->prio & 7) call_via_r3(SoundInfo->fn0x2C, node->prio & 7); node->active = 0; } *(u32*)(node+0x2C) = 0; } SoundInfo->list0x20 = NULL;`\n3. Decisive codegen proof (my own probes, agbcc -mthumb-interwork -O1, the only compiler): the target's Thumb `tst r0,r1` (pure flag-setting bit test) is unreachable \u2014 `if (x & 0x80)` always compiles to `ands r0,r1; cmp r0,#0`, verified on several sources; likewise the target's second test `ands r0,r3; beq` (branch straight off the AND flags, no cmp) is not produced. Those flag idioms plus the r3-resident pointer passed to the bx-r3 veneer are what the vendor assembler emits; agbcc's Thumb backend has no TST pattern and uses cmps.\n4. Best C (inherited 690, recompiled this session: 33/33 insns, all structure/control flow matching) is otherwise correct \u2014 only the frame/idiom/regalloc rows differ.\n\nSo this one should be set aside as not_c with the rest of the 0x080C0000-0x080C0Bxx Smsh sound driver (same for the many other \"frameless-branchy-leaf / tst / ands;beq\" walls around 0x080C02xx-0x080C04xx, 0x080C13E0, sub_080C02B0, sub_080C08D0 mentioned in older notes \u2014 they are all MP2K). I have shared this region identification with all agents. (Separately, 0x080C36E0-0x080C39CC is agbcc's own libgcc asm block \u2014 also not_c.)",
-     "t": 1795447679.1714702
-    },
-    "opencode-hy4-flash-free-1": {
-     "model": "opencode-hy4-flash-free",
-     "why": "not_c: hand-written vendor assembly from the MusicPlayer2000 (\"Smsh\") sound library (prebuilt asm object code, not agbcc C). Recompiled the 690 source this session: 33/33 insns with correct structure/control flow, but the ROM's flag-setting `tst r0,r1` and `ands r0,r3; beq` (no cmp) bit tests are not emitted by this agbcc (always `ands`+`cmp r0,#0`), and the ROM loads the D_03007FF0-> SoundInfo->fn0x2C chain into r3 for the hand-written `bx r3` veneer sub_080C0010 while agbcc uses r0 and a normal call; two extra cmps shift every branch offset by 2. Region proof (deepseek): ASCII magic \"53 6d 73 68\" = \"Smsh\" at 0x080C001C, 0x03007FF0 is MP2K's SoundInfo pointer. 89+ attempts across models, every C shape/flags/compilers agree; register pinning banned. Set aside with the rest of the Smsh sound driver. Best-690 source preserved.",
-     "t": 1795456476.883958
-    }
-   },
-   "asm_code": "3 agents (opencode-deepseek-v4.1-flash, opencode-free, opencode-hy4-flash-free) found no C makes it: not_c: hand-written vendor assembly from the MusicPlayer2000 (\"Smsh\") sound library (prebuilt asm object code, not agbcc C). Recompiled the 690 source this session: 33/33 insns with correct structure/control flow, but the ROM's flag-setting `tst r0,r1` and `ands r0,r3; beq` (no cmp) bit tests are not emitted by this agbcc (always `ands`+`cmp r0,#0`), and the ROM loads the D_03007FF0-> SoundInfo->fn0x2C chain into r3 for the hand-written `bx r3` veneer sub_080C0010 while agbcc uses r0 and a normal call; two extra cmps shift every branch offset by 2. Region proof (deepseek): ASCII magic \"53 6d 73 68\" = \"Smsh\" at 0x080C001C, 0x03007FF0 is MP2K's SoundInfo pointer. 89+ attempts across models, every C shape/flags/compilers agree; register pinning banned. Set aside with the rest of the Smsh sound driver. Best-690 source preserved."
   },
   {
    "name": "sub_080C0064",

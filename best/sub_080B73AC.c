@@ -1,38 +1,43 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern u8 gMainWorkspace[];
 
-void *sub_0805FAEC(s32, s32);                       /* extern */
+typedef struct {
+    u8 pad0[0x38];
+    u8 *m38;
+    u8 *m3C;
+} Arg0;
 
-void sub_080B73AC(void *arg0, s8 arg1) {
-    s8 var_r1;
-    void *temp_r0;
-    void *temp_r4;
+typedef struct {
+    u8 pad0[8];
+    s32 m8;
+    s32 mC;
+} Sub;
 
-    temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 0x3C);
-    temp_r0 = sub_0805FAEC(*(s32 *)0x02027860, 0x1C8);
-    if (temp_r0 != NULL) {
-        M2C_FIELD(temp_r0, s32 *, 0x4C) = (s32) M2C_FIELD(temp_r4, s32 *, 8);
-        M2C_FIELD(temp_r0, s32 *, 0x5C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0xC) + 0xFFEA0000);
-        var_r1 = -1;
-        if (0x10 & M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), u16 *, 2)) {
-            var_r1 = 1;
-        }
-        M2C_FIELD(temp_r0, s8 *, 0x6C) = var_r1;
-        M2C_FIELD((temp_r0 + 0x6C), s8 *, 4) = arg1;
+typedef struct {
+    u8 pad0[0x4C];
+    s32 m4C;
+    u8 pad50[0x0C];
+    s32 m5C;
+    u8 pad60[0x0C];
+    u8 m6C;
+    u8 pad6D[3];
+    u8 m70;
+} Obj;
+
+void sub_080B73AC(void *arg0, s32 arg1) {
+    Sub *r4;
+    Obj *obj;
+    s32 v;
+    u32 off;
+
+    r4 = (Sub *)((Arg0 *)arg0)->m3C;
+    off = 0x1870;
+    if (off == 0) off = 0;
+    obj = (Obj *)spawnBudgetedEffect(*(s32 *)(gMainWorkspace + off), 0x1C8);
+    if (obj != NULL) {
+        obj->m4C = r4->m8;
+        obj->m5C = r4->mC + 0xFFEA0000;
+        v = (*(u16 *)(((Arg0 *)arg0)->m38 + 2) & 0x10) ? 1 : -1;
+        obj->m6C = v;
+        obj->m70 = arg1;
     }
 }

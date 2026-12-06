@@ -1,87 +1,79 @@
-extern void sub_0805FDF0(void);
+extern void sub_0805FDF0(s32);
 extern void sub_0805FE28(s32, s32);
 extern void sub_0805FE8C(s32, s32, s32);
 extern void sub_0805FEB4(s32);
 extern void sub_0805FEC8(u16);
-extern u8 D_02021E90[];
-extern u8 D_02025368[];
-
-typedef struct {
-    vu32 src;
-    vu32 dst;
-    vu32 cnt;
-} Dma3;
-#define DMA3 ((Dma3 *)0x040000D4)
+extern void sub_0806271C(void);
 
 void sub_08062614(void *arg0)
 {
-    u8 stack[0x144];
-    u8 *s = D_02025368;
-    u8 *g = D_02021E90;
-    u8 *t;
-    u8 *p;
-    u16 *fill;
-    u16 *base;
-    u8 *adj;
+    u8 sp0[0xC0];
+    s16 spC0[0x40];
+    s32 sp140;
+    u8 *self;
+    u8 *g;
+    u8 *base;
+    u8 *baseCopy;
+    u8 *p1360;
+    volatile u32 *dma;
+    s16 *pal;
     u32 i;
-    u32 idx;
+    u32 off1262;
+    u32 rgb;
+    s32 zero;
     u32 off;
-    u32 zero;
-    u16 val;
-    u8 b;
-    u8 z;
+    u32 v;
     s32 calc;
-    u32 mask;
+    u32 off13AF;
+    u32 songOff;
+    u8 *songBase;
 
-    p = g + 0x1360;
-    z = 0;
-    *p = z;
-    *(u32 *)(stack + 0x140) = z;
-    DMA3->src = (u32)(stack + 0x140);
-    DMA3->dst = (u32)stack;
-    DMA3->cnt = 0x85000050;
-    (void)DMA3->cnt;
-
+    self = (u8 *)arg0;
+    g = (u8 *)0x02025368;
+    base = (u8 *)0x02021E90;
+    p1360 = base + (0x9B << 5);
+    zero = 0;
+    *p1360 = (u8)zero;
+    sp140 = zero;
+    dma = (volatile u32 *)0x040000D4;
+    dma[0] = (u32)&sp140;
+    dma[1] = (u32)sp0;
+    dma[2] = 0x85000050;
+    (void)dma[2];
+    baseCopy = base;
+    pal = spC0;
     i = 0;
-    t = g;
-    fill = (u16 *)(stack + 0xC0);
     do {
-        *fill = (u16)(i + 0x41);
-        fill++;
+        *pal = (s16)(i + 0x41);
+        pal++;
         i++;
     } while (i <= 0x1F);
-
-    zero = 0;
-    DMA3->src = (u32)stack;
-    val = *(u16 *)(t + 0x1262);
-    mask = 0xF8 << 5;
-    mask &= val;
-    DMA3->dst = (mask << 3) + 0x06000500;
-    DMA3->cnt = 0x800000A0;
-    (void)DMA3->cnt;
-
-    DMA3->src = 0x08442650;
-    DMA3->dst = 0x05000000;
-    DMA3->cnt = 0x80000010;
-    (void)DMA3->cnt;
-
-    sub_0805FDF0();
+    dma[0] = (u32)sp0;
+    off1262 = 0x1262;
+    rgb = (*(u16 *)(baseCopy + off1262) & (0xF8 << 5)) << 3;
+    dma[1] = rgb + 0x06000500;
+    dma[2] = 0x800000A0;
+    (void)dma[2];
+    dma[0] = 0x08442650;
+    dma[1] = 0xA0 << 0x13;
+    dma[2] = 0x80000010;
+    (void)dma[2];
+    sub_0805FDF0(dma[2]);
     sub_0805FE28(0, 0x41);
     sub_0805FE8C(0, 1, 1);
     sub_0805FEB4(0);
-    base = (u16 *)0x080DEA4C;
-    idx = s[0x94];
-    adj = (u8 *)base + 2;
-    sub_0805FEC8(*(u16 *)(adj + (idx << 2)));
-
+    songBase = (u8 *)0x080DEA4C;
+    songOff = *(u8 *)(g + 0x94) * 4;
+    sub_0805FEC8(*(u16 *)(songBase + 2 + songOff));
     off = 0x1443;
-    b = t[off];
-    calc = 0xF0 - (b << 3);
+    v = *(u8 *)(baseCopy + off);
+    calc = 0xF0 - (v << 3);
     calc = -(calc >> 1);
     off -= 0x91;
-    *(s16 *)(t + off) = (s16)calc;
-    t[0x13AF] = 0xFF;
-    *(u16 *)((u8 *)arg0 + 2) |= 0x800;
-    *(u16 *)((u8 *)arg0 + 0x22) = zero;
-    *(u32 *)((u8 *)arg0 + 0x14) = 0x0806271D;
+    *(s16 *)(baseCopy + off) = (s16)calc;
+    off13AF = 0x13AF;
+    *(u8 *)(baseCopy + off13AF) = 0xFF;
+    *(u16 *)(self + 0x02) = *(u16 *)(self + 0x02) | (0x80 << 4);
+    *(s16 *)(self + 0x22) = 0;
+    *(void **)(self + 0x14) = (void *)sub_0806271C;
 }

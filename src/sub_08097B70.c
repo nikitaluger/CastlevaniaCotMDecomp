@@ -6,18 +6,8 @@ extern s32 gActiveObjectId;
 extern u16 D_020213DC;
 extern s32 gScriptCmdCallbackTable;
 extern u8 sub_08097CF4[];
-
-typedef struct {
-    u32 ptr;
-    u32 pad;
-} Slot;
-
-typedef struct {
-    u8 _0[0xC];
-    Slot slots[31];
-    u8 _104[4];
-    s16 count;
-} Main;
+typedef struct { u32 ptr; u32 pad; } Slot;
+typedef struct { u8 _0[0xC]; Slot slots[31]; u8 _104[4]; s16 count; } Main;
 
 void sub_08097B70(void *arg0)
 {
@@ -27,21 +17,24 @@ void sub_08097B70(void *arg0)
     Main *m = (Main *)*(u8 **)(self + 0x3C);
     s32 i = 0;
     u8 *node = *(u8 **)(*(u8 **)m);
-
+    u16 mask;
+    u32 c;
+    u32 eight;
+    u8 *walker;
     if (!(*(u16 *)(node + 0x0A) & 0x8000)) {
-        u32 eight = 8;
-        u8 *walker = (u8 *)m;
+        c = 0x8000;
+        eight = 8;
+        mask = ((u32)c << 16) >> 16;
+        walker = (u8 *)m;
         do {
             *(u16 *)(walker + 8) = eight;
             *(u8 **)(walker + 0x0C) = node;
             walker += 8;
             i++;
             node += 0x0C;
-        } while (!(*(u16 *)(node + 0x0A) & 0x8000));
+        } while ((mask & *(volatile u16 *)(node + 0x0A)) == 0);
     }
-
     m->count = (s16)i;
-
     for (i = 0; i < m->count; i++) {
         void *obj;
         g0 = &gActiveObjectId;
@@ -64,7 +57,6 @@ void sub_08097B70(void *arg0)
             }
         }
     }
-
     {
         u8 *p18;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;

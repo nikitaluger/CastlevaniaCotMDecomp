@@ -3,12 +3,16 @@ void sub_080111D0(s32, s32, s32, s32);
 void sub_08010FA4(s32 arg0, u8 *arg1, u16 *arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
     s32 i = 0;
     u16 *p = arg2;
+    u32 c;
+    u16 mask;
     if (!(p[0] & 0x8000)) {
-        u16 mask = 0x8000;
+        c = 0x8000;
+        mask = c;
+        p = arg2;
         do {
-            i++;
             p += 2;
-        } while (!(p[0] & mask));
+            i++;
+        } while ((mask & *(volatile u16 *)p) == 0);
     }
     if (i > 0) {
         u16 *entry;

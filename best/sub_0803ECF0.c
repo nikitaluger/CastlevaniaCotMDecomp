@@ -3,96 +3,102 @@ extern s32 sub_08013558(void *, void *, void *);
 extern void sub_080142FC(void *, void *);
 extern void sub_08013CF4(void *, s32, s32);
 extern void sub_08013EEC(void *);
+extern void sub_0803F24C(void *);
 extern s32 sub_08013B5C(void *, void *);
 extern void sub_080113A8(void *, void *);
 extern void sub_0801165C(void *, s32);
 extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
-extern void sub_0803F24C(void *);
-struct S28 { u8 a; u8 flag; u8 pad[0x12]; u16 flag2; };
-extern u8 D_02021E90[];
-extern u8 D_02025FF0[];
 
-void sub_0803ECF0(void *arg0)
+void sub_0803ECF0(u8 *self)
 {
-    void *p38; void *vAC; void *p3C; void *p34; void *p48;
-    struct S28 *t;
-    u8 *pt; u8 *pb; u32 idx; u8 *p1; u8 *p2;
+    u8 *sprite;
+    u16 *attr;
+    u8 *work;
+    u8 *p34;
+    u8 *p48;
+    u8 *p28;
+    u16 flags;
+    s32 result;
+    s32 idxSelf;
+    u8 *slot;
+    u8 *base;
+    u8 *cam;
+    u32 off18A8;
+    u32 idx;
+    s32 coord1;
+    s32 coord2;
+    s32 *handlers;
+    u32 *callback;
 
-    p38 = *(void **)((u8 *)arg0 + 0x38);
-    vAC = *(void **)((u8 *)arg0 + 0xAC);
-    p3C = *(void **)((u8 *)arg0 + 0x3C);
-    p34 = (u8 *)p3C + 0x34;
-    p48 = (u8 *)p3C + 0x48;
-
-    if (sub_080141AC(p38, p3C) == 1) return;
-
-    *(u16 *)((u8 *)p38 + 0) = (*(u16 *)((u8 *)p38 + 0) & 0xFFF) | ((*(u16 *)((u8 *)p3C + 0x22) + 8) << 12);
-
-    if (*(u16 *)((u8 *)p3C + 0) & 1)
-        (*(struct S28 **)((u8 *)p3C + 0x28))->flag = 0;
-    else
-        (*(struct S28 **)((u8 *)p3C + 0x28))->flag |= 5;
-
-    if (sub_08013558(p38, p3C, *(void **)((u8 *)p3C + 0x28)) != 0) {
-        if (*(u16 *)((u8 *)p3C + 0) & 0xC)
-            *(u16 *)((u8 *)p3C + 0) = (0xFFF3 & *(u16 *)((u8 *)p3C + 0)) | 1;
+    sprite = *(u8 **)(self + 0x38);
+    work = *(u8 **)(self + 0x3C);
+    p48 = work + 0x48;
+    attr = *(u16 **)(self + 0xAC);
+    p34 = work + 0x34;
+    if (sub_080141AC(sprite, work) == 1) {
+        return;
     }
-
-    sub_080142FC(arg0, *(void **)((u8 *)p3C + 0x28));
-
-    if ((*(u16 *)((u8 *)p3C + 0) & 1) && ((u8*)((u8*)arg0 + *(s16*)((u8*)arg0+0x22)*2))[0x1A] != 5) {
-        t = *(struct S28 **)((u8 *)p3C + 0x28);
-        {
-            s32 a = (*(s16 *)((u8 *)t + 0x30) << 16) + 0x8000;
-            pt = D_02021E90; pb = D_02025FF0; pb += 0x18A8;
-            idx = ((u32)*pb + 1) * 0x40;
-            p1 = pt + 0x1278;
-            a += *(s32 *)(p1 + idx);
-            {
-                s32 b = (*(s16 *)((u8 *)t + 0x32) << 16) + (s32)0xFFFF8000;
-                p2 = pt + 0x127C;
-                b += *(s32 *)(p2 + idx);
-                sub_08013CF4(p3C, a, b);
-            }
-        }
-        sub_08013EEC(p3C);
-        {
-            u32 zero = 0;
-            *(u16 *)vAC |= 4;
-            sub_0803F24C(arg0);
-            *((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x1B) = zero;
-            {
-                s32 *p = (s32 *)0x08671BDC;
-                sub_080C31E8((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, 5, *p);
-            }
+    *(u16 *)sprite = (*(u16 *)sprite & 0xFFF) | ((*(u16 *)(work + 0x22) + 8) << 0xC);
+    if ((*(u16 *)work & 1) != 0) {
+        *(u8 *)(*(u8 **)(work + 0x28) + 1) = 0;
+    } else {
+        p28 = *(u8 **)(work + 0x28);
+        *(u8 *)(p28 + 1) = *(u8 *)(p28 + 1) | 5;
+    }
+    p28 = *(u8 **)(work + 0x28);
+    if (sub_08013558(sprite, work, p28) != 0) {
+        flags = *(u16 *)work;
+        if ((flags & 0xC) != 0) {
+            *(u16 *)work = (flags & 0xFFF3) | 1;
         }
     }
-
-    if (sub_08013B5C(p38, p3C) != 0) goto coord_end;
-    *(u32 *)((u8 *)arg0 + 0x14) = 0x0866E060;
-    *(u16 *)((u8 *)arg0 + 0x22) = *(u16 *)((u8 *)arg0 + 0x22) + 1;
-    {
-        u8 *p = (u8 *)((s16)(*(u16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);
-        p[0x19] = p[0x19] + 1;
+    sub_080142FC(self, *(u8 **)(work + 0x28));
+    idxSelf = (*(s16 *)(self + 0x22)) * 2;
+    if ((*(u16 *)work & 1) != 0 && *(u8 *)(self + idxSelf + 0x1A) != 5) {
+        p28 = *(u8 **)(work + 0x28);
+        base = (u8 *)0x02025FF0;
+        off18A8 = 0x18A8;
+        idx = (*(u8 *)(base + off18A8) + 1) << 6;
+        cam = (u8 *)0x02021E90;
+        coord1 = *(s32 *)(cam + 0x1278 + idx);
+        coord1 += (((s32)*(s16 *)(p28 + 0x30)) << 0x10) + 0x8000;
+        coord2 = *(s32 *)(cam + 0x127C + idx);
+        coord2 += (((s32)*(s16 *)(p28 + 0x32)) << 0x10) + (s32)0xFFFF8000;
+        sub_08013CF4(work, coord1, coord2);
+        sub_08013EEC(work);
+        *attr |= 4;
+        sub_0803F24C(self);
+        *(u8 *)(self + idxSelf + 0x1B) = 0;
+        callback = (u32 *)0x08671BDC;
+        sub_080C31E8(self + 0x18, self + 0x22, 5, (s32)*callback);
     }
-    {
-        s32 idx2 = (s16)(*(u16 *)((u8 *)arg0 + 0x22)) * 2;
-        u8 *q = (u8 *)arg0; u8 val;
-        q += 0x18; q += idx2; val = *q;
-        sub_080C31E0(arg0, *(s32 *)(*(u32 *)((u8 *)arg0 + 0x14) + (u32)(val * 4)));
+    if (sub_08013B5C(sprite, work) == 0) {
+        *(s32 **)(self + 0x14) = (s32 *)0x0866E060;
+        *(u16 *)(self + 0x22) = *(u16 *)(self + 0x22) + 1;
+        idxSelf = (*(s16 *)(self + 0x22)) * 2;
+        slot = self + 0x18 + idxSelf;
+        *(u8 *)(slot + 0x19) = *(u8 *)(slot + 0x19) + 1;
+        handlers = *(s32 **)(self + 0x14);
+        result = *(u8 *)slot;
+        sub_080C31E0(self, handlers[result]);
+        *(u16 *)(self + 0x22) = *(u16 *)(self + 0x22) - 1;
+        if ((*(u16 *)(self + 2) & 0x8000) == 0) {
+            sub_080113A8(sprite, p34);
+            sub_0801165C(work, 0);
+            goto tail;
+        }
     }
-    *(u16 *)((u8 *)arg0 + 0x22) = *(u16 *)((u8 *)arg0 + 0x22) - 1;
-    if (*(u16 *)((u8 *)arg0 + 2) & 0x8000) return;
-    sub_080113A8(p38, p34);
-    sub_0801165C(p3C, 0);
-
-coord_end:
-    pt = D_02021E90; pb = D_02025FF0; pb += 0x18A8;
-    idx = ((u32)*pb + 1) * 0x40;
-    p1 = pt + 0x1278;
-    *(u32 *)((u8 *)p38 + 0x14) = *(u32 *)((u8 *)p3C + 8) - ((*(s32 *)(p1 + idx) + 0x8000) & 0xFFFF0000);
-    idx = ((u32)*pb + 1) * 0x40;
-    p2 = pt + 0x127C;
-    *(u32 *)((u8 *)p38 + 0x18) = (*(u32 *)((u8 *)p3C + 0xC) + *(u32 *)((u8 *)p48 + 8)) - ((*(s32 *)(p2 + idx) + 0xFFFF8000) & 0xFFFF0000);
+    goto tail;
+tail:
+    base = (u8 *)0x02025FF0;
+    off18A8 = 0x18A8;
+    idx = (*(u8 *)(base + off18A8) + 1) << 6;
+    cam = (u8 *)0x02021E90;
+    coord1 = *(s32 *)(cam + 0x1278 + idx) + 0x8000;
+    coord1 &= (s32)0xFFFF0000;
+    *(s32 *)(sprite + 0x14) = *(s32 *)(work + 8) - coord1;
+    coord2 = *(s32 *)(cam + 0x127C + idx) + (s32)0xFFFF8000;
+    coord2 &= (s32)0xFFFF0000;
+    *(s32 *)(sprite + 0x18) = (*(s32 *)(work + 0xC) + *(s32 *)(p48 + 8)) - coord2;
 }

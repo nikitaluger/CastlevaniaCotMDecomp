@@ -2,6 +2,7 @@ s32 spawnSceneObjectTableEntries(void *arg0);
 
 void sub_080986C0(void *arg0)
 {
+    u8 __repair_narrow_0;
     u8 *self;
     s8 *p35;
     s8 *p29;
@@ -39,7 +40,8 @@ void sub_080986C0(void *arg0)
                 *p27 = 2;
                 return;
             }
-            self[0x25] = (u8)t;
+            __repair_narrow_0 = (u8) t;
+            self[0x25] = __repair_narrow_0;
         } else {
             self[0x25] = idx;
         }

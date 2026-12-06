@@ -1,27 +1,17 @@
-extern u8 D_02025FF0[];
-extern u8 D_02021E90[];
+extern u8 gCameraState[];
+extern u8 gMainWorkspace[];
 
-s32 sub_08014114(s32 x, s32 y, u16 w, u16 h, u16 lo, u16 hi) {
-    u8 *base = D_02021E90;
-    u8 *state = D_02025FF0;
-    u8 *p0;
-    u8 *p1;
-    u32 off;
-    s32 v0;
-    s32 v1;
-    s32 xmax;
-    s32 ymax;
-
-    off = (u32)(state[0x18A8] + 1) << 6;
-    p0 = base + 0x1278;
-    p1 = base + 0x127C;
-    v0 = *(s32 *)(p0 + off);
-    xmax = v0 + 0xF00000;
-    v1 = *(s32 *)(p1 + off);
-    ymax = v1 + 0xA00000;
-    if (x + ((s32)h << 16) < v0) return 0;
-    if (x + ((s32)w << 16) > xmax) return 0;
-    if (y + ((s32)hi << 16) < v1) return 0;
-    if (y + ((s32)lo << 16) <= ymax) return 1;
-    return 0;
+s32 sub_08014114(s32 arg0, s32 arg1, u16 arg2, s32 arg3, u16 arg4, u16 arg5) {
+    s32 x = arg0;
+    s32 y = arg1;
+    u8 *cam = gCameraState;
+    u8 *g = gMainWorkspace;
+    u32 off = ((*(u8 *)(g + 0x18A8) + 1) << 6);
+    s32 camX = *(s32 *)(cam + 0x1278 + off);
+    s32 camY = *(s32 *)((u8 *)gCameraState + 0x127C + off);
+    if (x + (arg3 << 16) < camX) return 0;
+    if (x + (arg2 << 16) > camX + 0xF00000) return 0;
+    if (y + (arg5 << 16) < camY) return 0;
+    if (y + (arg4 << 16) > camY + 0xA00000) return 0;
+    return 1;
 }

@@ -1,69 +1,62 @@
-s32 sub_08005820(s32);
-s32 sub_080A2E38(s32);
-void sub_080A2E74(void);
+extern s32 sub_080A2E38(s32);
+extern s32 sub_08005820(s32);
+extern void sub_080A2E74(void);
 
-void sub_080A2C38(void *arg0) {
-    u8 *p = *(u8 **)((u8 *)arg0 + 0x3C);
-    s32 *slotbase;
-    s32 *timerbase;
-    s32 *slotp;
+void sub_080A2C38(u8 *self)
+{
+    u8 *slotbase;
+    s32 *p;
+    s32 *q;
     s32 i;
+    s32 j;
+    s32 off;
+    u32 base2;
+    s32 *tp;
+    u8 *flagp;
+    s32 cnt;
+    s32 max;
+    s32 pick;
+    s32 seen;
 
-    slotbase = (s32 *)(p + 0x48);
-    i = 0;
-    timerbase = (s32 *)(p + 0x74);
-    slotp = slotbase;
-
-    for (; i <= 10; i++) {
-        s32 off = i << 2;
-        u32 base2 = (u32)((u8 *)slotbase + 0x2C);
-        s32 *tp = (s32 *)((u32)off + base2);
-        s32 v = *tp;
-        if (v != 0) {
-            v--;
-            *tp = v;
-            if (v == 0) {
-                *slotp = sub_080A2E38(i);
+    slotbase = *(u8 **)(self + 0x3C);
+    p = (s32 *)(slotbase + 0x48);
+    q = (s32 *)(slotbase + 0x74);
+    for (i = 0; i <= 10; i++) {
+        off = i << 2;
+        base2 = (u32)((u8 *)p + 0x2C);
+        tp = (s32 *)(off + base2);
+        if (*tp != 0) {
+            (*tp)--;
+            if (*tp == 0) {
+                p[i] = sub_080A2E38(i);
             }
         }
-        slotp++;
     }
-
-    if (*(u8 *)((u8 *)arg0 + 0x4C) != 0) {
-        s32 count = 0;
-        s32 *cp;
-        u32 j;
-
-        cp = slotbase;
-        i = 10;
-        do {
-            if (*cp != 0)
-                count++;
-            cp++;
-        } while (--i >= 0);
-
-        j = 0;
-        while (j < *(u32 *)((u8 *)arg0 + 0x5C)) {
-            s32 r = sub_08005820(count);
-            s32 k = -1;
-            s32 m = 0;
-            s32 jp1 = j + 1;
-            s32 cm1 = count - 1;
-            for (; m <= 10; m++) {
-                if (*((s32 *)((m << 2) + (u8 *)slotbase)) != 0) {
-                    k++;
-                    if (r == k) {
+    flagp = self + 0x4C;
+    if (*flagp != 0) {
+        cnt = 0;
+        max = *(s32 *)(self + 0x5C);
+        for (i = 10; i >= 0; i--) {
+            if (p[i] != 0) {
+                cnt++;
+            }
+        }
+        for (i = 0; i < max; i++) {
+            pick = sub_08005820(cnt);
+            seen = -1;
+            for (j = 0; j <= 10; j++) {
+                if (p[j] != 0) {
+                    seen++;
+                    if (seen == pick) {
                         sub_080A2E74();
-                        *((s32 *)((m << 2) + (u8 *)slotbase)) = 0;
-                        *((s32 *)((m << 2) + (u8 *)timerbase)) = 0x5A;
+                        p[j] = 0;
+                        q[j] = 0x5A;
                         break;
                     }
                 }
             }
-            count = cm1;
-            j = jp1;
+            cnt--;
         }
-
-        *(u8 *)((u8 *)arg0 + 0x4C) = 0;
+        *flagp = 0;
     }
 }

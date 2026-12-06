@@ -1,54 +1,72 @@
-extern void sub_08010320(u8);
 extern void sub_0806C5EC(void *, void *, void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
+extern void sub_08010320(u8);
 extern void sub_080C31E4(void *, void *, s32);
 
-void sub_08069AE4(u8 *arg0) {
-    u8 *self = arg0;
-    u8 *r10 = *(u8 **)(self + 0x6C) + 4;
-    u8 *r9 = *(u8 **)(self + 0x38);
-    u8 *r8 = r10;
-    u32 *ctr;
-    u32 c;
-    u16 sp[16];
-    u16 *r5;
-    u16 *r12;
-    s32 r7;
+void sub_08069AE4(u8 *self)
+{
+    u8 *source;
+    u8 *work;
+    u8 *sprite;
+    u8 *workCopy;
+    u8 *g;
     volatile u32 *dma;
+    s16 palette[16];
+    s16 *pal;
+    u16 *table;
+    u32 off;
+    u32 counter;
+    s32 i;
+    u32 r;
+    u32 gch;
+    u32 b;
+    s32 idx;
+    u32 *callback;
 
-    sub_0806C5EC(self, r9, r8, r8);
-    ctr = (u32 *)(0x02025FF0 + 0x14A8);
-    c = *ctr;
-    c = c + 1;
-    *ctr = c;
-    r5 = sp;
-    r12 = (u16 *)0x08521F10;
-    r7 = 0x0F;
-    do {
-        u16 t = *r12;
-        u32 a = t & 0x1F;
-        u32 b = (t & 0x3E0) >> 5;
-        u32 d = (t & 0x7C00) >> 10;
-        u32 r2 = a * c >> 4;
-        u32 r3 = b * c >> 4;
-        u32 r1 = d * c >> 4;
-        if (r2 > 0x1F) r2 = 0x1F;
-        if (r3 > 0x1F) r3 = 0x1F;
-        if (r1 > 0x1F) r1 = 0x1F;
-        *r5 = (u16)(r2 + (r3 << 5) + (r1 << 10));
-        r5++;
-        r12++;
-        r7--;
-    } while (r7 >= 0);
+    work = source + 4;
+    source = *(u8 **)(self + 0x6C);
+    sprite = *(u8 **)(self + 0x38);
+    workCopy = work;
+    sub_0806C5EC(self, sprite, work, workCopy);
+
+    g = (u8 *)0x02025FF0;
+    off = 0x14A8;
+    counter = *(u32 *)(g + off) + 1;
+    *(u32 *)(g + off) = counter;
+
+    pal = palette;
+    table = (u16 *)0x08521F10;
+    for (i = 15; i >= 0; i--) {
+        i = *table;
+        r = (((u16)i & 0x1F) * counter) >> 4;
+        gch = ((((u16)i & 0x3E0) >> 5) * counter) >> 4;
+        b = ((((u16)i & 0x7C00) >> 0xA) * counter) >> 4;
+        if (r > 0x1F) {
+            r = 0x1F;
+        }
+        if (gch > 0x1F) {
+            gch = 0x1F;
+        }
+        if (b > 0x1F) {
+            b = 0x1F;
+        }
+        *pal = (s16)(r | (gch << 5) | (b << 0xA));
+        pal++;
+        table++;
+    }
+
     dma = (volatile u32 *)0x040000D4;
-    dma[0] = (u32)sp;
+    dma[0] = (u32)palette;
     dma[1] = 0x05000140;
     dma[2] = 0x80000010;
     (void)dma[2];
-    if (*ctr > 0x80) {
-        sub_08010320(*(u8 *)0x02025FF8);
-        *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
-        sub_080C31E4(self + 0x18, self + 0x22, *(u32 *)0x08671BB0);
+
+    if (counter > 0x80) {
+        sub_08010320(*(u8 *)(g + 8));
+        idx = (*(s16 *)(self + 0x22)) * 2;
+        *(u8 *)(self + idx + 0x19) = 0;
+        callback = (u32 *)0x08671BB0;
+        sub_080C31E4(self + 0x18, self + 0x22, (s32)*callback);
     }
-    sub_0806C6B0(self, r9, r10, r8);
+    sub_0806C6B0(self, sprite, work, workCopy);
 }

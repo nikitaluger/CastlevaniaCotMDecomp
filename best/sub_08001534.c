@@ -1,24 +1,21 @@
-void *sub_08001534(u32 arg0, u8 *arg1)
-{
-    u32 mask;
-    u32 key;
-    u8 *p;
-    u8 *end;
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
+u16 *sub_08001534(s32 arg0, s32 arg1) {
+    u32 temp_r0;
+    u32 var_r2;
 
-    mask = 0x3FFF;
-    key = arg0 & mask;
-    p = arg1 + 0xBC;
-    end = *(u8 **)0x02025B74;
-    if (p < end)
-    {
-        u32 m = mask;
-        u8 *e = end;
-        do
-        {
-            if ((*(u16 *)p & m) == key)
-                return p;
-            p += 0xBC;
-        } while (p < e);
+    var_r2 = arg1 + 0xBC;
+    temp_r0 = *(u32 *)0x02025B74;
+    if (var_r2 < temp_r0) {
+loop_2:
+        if ((0x3FFF & *(s32 *)var_r2) == (arg0 & 0x3FFF)) {
+            return (u16 *) var_r2;
+        }
+        var_r2 += 0xBC;
+        if (var_r2 >= temp_r0) {
+            goto block_5;
+        }
+        goto loop_2;
     }
-    return 0;
+block_5:
+    return NULL;
 }

@@ -1,79 +1,64 @@
-extern void sub_08005E80(s32);
+extern u8 gGameStatus[];
+extern u8 gCameraState[];
+extern void playSound(s32);
 extern s32 sub_0800B8C4(void *, s32);
 extern s32 sub_080103F0(u8);
 extern void sub_080C31E8(void *, void *, s32, s32);
-struct S_02021E90 { u8 _0[0x146C]; u16 flags; };
-extern struct S_02021E90 D_02021E90;
-extern u8 D_02025368[];
-extern u32 D_08671BD8;
 
-struct P {
-    u8 _0[0x600];
-    u8 tab[0x35];
-    u8 f635;
-    u8 _636[2];
-    u8 f638;
-};
-
-void sub_0800AB2C(u8 *arg0) {
-    u8 *sp0;
-    u8 **psp = &sp0;
-    u8 *idxp;
-    u8 temp0;
+void sub_0800AB2C(void *arg0)
+{
+    u8 *gameStatus;
+    u8 *camera;
+    u8 *state;
     u8 v8;
-    u8 *p;
-    u8 *base;
-    u32 i;
-    u8 *src;
-    u8 *a018;
-    u8 *a022;
-    u8 *q;
-    s32 *g;
-    s32 sv;
+    s32 result;
+    u8 *slot;
+    u8 *buf;
+    u8 *a18;
+    u8 *a22;
+    s32 i;
+    s32 idx;
+    u32 *callback;
 
-    base = D_02025368;
-    p = *(u8 **)(arg0 + 0x3C);
-    v8 = ((struct P *)p)->f638;
+    gameStatus = gGameStatus;
+    state = *(u8 **)((u8 *)arg0 + 0x3C);
+    v8 = *(u8 *)(state + 0x638);
     if (v8 != 0) {
-        sv = sub_0800B8C4(arg0, 0);
-        if (sv != 0) return;
-        if ((D_02021E90.flags & 1) && (sub_080103F0(*(u8 *)(arg0 + 0x50)) != 0)) {
-            sub_08005E80(0x157);
-            idxp = (u8 *)(arg0 + 0x5C);
-            *idxp = (u8)sv;
-            idxp -= 4;
-            *idxp = (u8)sv;
-            i = 0;
-            a018 = arg0 + 0x18;
-            a022 = arg0 + 0x22;
-            *psp = p + 0x600;
-            src = base + 1;
-            do {
-                temp0 = src[i];
-                (*psp)[i] = temp0;
-                if ((temp0 & 0x80) != 0) *idxp = (u8)i;
-                i++;
-            } while (i <= 7);
-            sv = *(s8 *)idxp;
-            if ((*psp)[sv] != 0) {
-                *idxp = *idxp + 1;
+        result = sub_0800B8C4(arg0, 0);
+        if (result != 0) goto done;
+        camera = gCameraState;
+        if (((*(u16 *)(camera + 0x146C)) & 1) != 0 &&
+            sub_080103F0(*(u8 *)((u8 *)arg0 + 0x50)) != 0) {
+            playSound(0x157);
+            *(s8 *)((u8 *)arg0 + 0x5C) = (s8)result;
+            slot = (u8 *)((u8 *)arg0 + 0x5C - 4);
+            *slot = (u8)result;
+            a18 = (u8 *)arg0 + 0x18;
+            a22 = (u8 *)arg0 + 0x22;
+            buf = state + 0x600;
+            for (i = 0; i <= 7; i++) {
+                u8 b = *(u8 *)(gameStatus + 1 + i);
+                *(buf + i) = b;
+                if ((b << 24) != 0) *slot = (u8)i;
             }
-            if (*(s8 *)idxp == 8) {
-                *idxp = *idxp - 1;
-            }
-            ((struct P *)p)->f635 = 4;
-            q = (u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0);
-            *(u8 *)(q + 0x17) = 0;
-            g = (s32 *)0x08671BD8;
-            sub_080C31E8(a018, a022, 0x10, *g);
-            return;
+            if (*(u8 *)(buf + *slot) != 0) *slot = (u8)(*slot + 1);
+            if ((s8)*slot == 8) *slot = (u8)(*slot - 1);
+            *(u8 *)(state + 0x635) = 4;
+            idx = (*(s16 *)a22) * 2;
+            *(u8 *)((u8 *)arg0 + idx + 0x17) = 0;
+            callback = (u32 *)0x08671BD8;
+            sub_080C31E8(a18, a22, 0x10, *callback);
         }
-    } else if (D_02021E90.flags & 3) {
-        sub_08005E80(0x159);
-        ((struct P *)p)->f635 = v8;
-        q = (u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0);
-        *(u8 *)(q + 0x17) = v8;
-        g = (s32 *)0x08671BD8;
-        sub_080C31E8(arg0 + 0x18, arg0 + 0x22, 0x10, *g);
+    } else {
+        camera = gCameraState;
+        if ((*(u16 *)(camera + 0x146C) & 3) != 0) {
+            playSound(0x159);
+            *(u8 *)(state + 0x635) = v8;
+            idx = (*(s16 *)((u8 *)arg0 + 0x22)) * 2;
+            *(u8 *)((u8 *)arg0 + idx + 0x17) = v8;
+            callback = (u32 *)0x08671BD8;
+            sub_080C31E8((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, 0x10, *callback);
+        }
     }
+done:;
 }

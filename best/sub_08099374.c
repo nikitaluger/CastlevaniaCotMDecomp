@@ -26,6 +26,7 @@ void sub_08099374(void *arg0) {
     void *temp_r5;
     void *temp_r5_2;
     void *temp_r6;
+    s32 t;
 
     temp_r6 = M2C_FIELD(arg0, M2C_UNK **, 0x3C);
     temp_r5 = temp_r6 + 0x48;
@@ -34,7 +35,8 @@ void sub_08099374(void *arg0) {
     M2C_FIELD(temp_r5, s8 *, 0x1D) = 1;
     M2C_FIELD(temp_r6, s8 *, 0x69) = 0;
     M2C_FIELD((temp_r6 + 0x69), s8 *, 1) = 0;
-    M2C_FIELD(temp_r6, u16 *, 4) = (u16) (4 | M2C_FIELD(temp_r6, u16 *, 4));
+    t = 4 | M2C_FIELD(temp_r6, u16 *, 4);
+    M2C_FIELD(temp_r6, u16 *, 4) = (u16)t;
     M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
     temp_r5_2 = arg0 + 0x18;
     sub_080C31E4(temp_r5_2, arg0 + 0x22, *(s32 *)0x08671BB0);
