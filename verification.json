@@ -294872,6 +294872,81 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_080C0440": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796580813.6874187,
+   "attempt_id": 8591418015,
+   "source_sha256": "a7e3ff6ebe10f06d03f9b1ec43fe144970dee6307bce2fb58ea42932460d726b",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 532,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589939003",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "e183e5cf3d512459575cb3b93375ba9ce3a4104ff3d4d0bb4804bdb2e1ebf445",
+   "relocations_sha256": "5058d727a1390972fbfff1aa5d48a047ad275bd112deb721be1fe82245f955ac",
+   "vram": 135005248,
+   "unit": "local_source_8589939003",
+   "mode": "rom"
+  },
   "sub_080C04B8": {
    "format": 1,
    "verdict": "exact",
@@ -294945,6 +295020,81 @@
    "relocations_sha256": "d0e672fc4b0932fd04f7f266ee8985f4f0c0d329df678ff41c9c723c09836577",
    "vram": 135005368,
    "unit": "rom",
+   "mode": "rom"
+  },
+  "sub_080C050C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796580874.0110133,
+   "attempt_id": 8591418017,
+   "source_sha256": "7797e7492bf2836e1e4158772af8bf9f2845fda209babf0cef7ddcfd81155c3b",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 533,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589939005",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "45a9ac000d793ad08d62f2324121b9184f832c33f75d4a34d08e7dd8a766d5b9",
+   "relocations_sha256": "ff4da144c33b83b8c8939e52bcae86b28459490ac359a137534fbe0eb45c8144",
+   "vram": 135005452,
+   "unit": "local_source_8589939005",
    "mode": "rom"
   },
   "stopAllSounds": {
@@ -295759,6 +295909,81 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_080C0C30": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796581230.3487506,
+   "attempt_id": 8591418021,
+   "source_sha256": "037cc3ab6099ec644db719809996e1c21f3851995076aa1d36ca76be0522b9e3",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 535,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589939019",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "6d01d6d2ac48739c122328d3201215afeaaa7c401f54639e1204338eee1b5bdf",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 135007280,
+   "unit": "local_source_8589939019",
+   "mode": "rom"
+  },
   "interpolateSoundTable": {
    "format": 1,
    "verdict": "exact",
@@ -295972,6 +296197,81 @@
    "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "vram": 135008924,
    "unit": "rom",
+   "mode": "rom"
+  },
+  "sub_080C1400": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796580948.652463,
+   "attempt_id": 8591418019,
+   "source_sha256": "17be2810b9fb4f9573ceca17eb185874ba7fe6001385f756cf72a316c6b56ced",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 534,
+   "compiler": {
+    "toolchain": "old_agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "old_agbcc",
+    "registry_sha256": "8831e09348ed4e05e5155dd885b91a707b09c16ade0a5d09402028e60d0cbe64",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "old_agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/old_agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589939027",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "dac152ed89b9d0674f40796e3f58bcc27d58511da3a0fb9f680c488c04dd9bf5",
+   "relocations_sha256": "863c7bd72c708dac14fdcbbe76f34f84d5c41667be88ea918b5bd2561c2b1ad8",
+   "vram": 135009280,
+   "unit": "local_source_8589939027",
    "mode": "rom"
   },
   "sub_080C1640": {
@@ -315134,7 +315434,9 @@
   "0eb5be8c879490d865e859fe1be0a2d04b098f488b2afbe99c79110dc84bf70d": "struct MusicPlayerInfo {\n    u8 _0[4];\n    u32 status;\n    u8 _8[0x2C];\n    u32 ident;\n};\n\nvoid sub_080C0368(struct MusicPlayerInfo *mplayInfo)\n{\n    if (mplayInfo->ident == 0x68736D53)\n    {\n        mplayInfo->ident++;\n        mplayInfo->status &= ~0x80000000;\n        mplayInfo->ident = 0x68736D53;\n    }\n}\n",
   "eeb757e528d55f77a4a24de9bde82f84318358af139593d42de2fcc3dad10240": "struct MusicPlayerInfo {\n    u8 _0[4];\n    u32 status;\n    u8 _8[0x14];\n    u16 tempoD;\n    u16 tempoU;\n    u16 tempoI;\n    u16 tempoC;\n    u16 fadeOI;\n    u16 fadeOC;\n    u16 fadeOV;\n    u8 _2A[0xA];\n    u32 ident;\n};\n\nvoid sub_080C0384(struct MusicPlayerInfo *mplayInfo, u16 speed)\n{\n    if (mplayInfo->ident == 0x68736D53)\n    {\n        mplayInfo->ident++;\n        mplayInfo->fadeOC = speed;\n        mplayInfo->fadeOI = speed;\n        mplayInfo->fadeOV = (64 << 2);\n        mplayInfo->ident = 0x68736D53;\n    }\n}\n",
   "5db91a415e963d4c2e0de58f7d452ffde2dd7116c8d4dd7f3a957e359f37f415": "/* Dispatch to the IWRAM-resident sound routine whose Thumb entry point is\n * 0x030041D0 (the caller has already stopped timer 1). */\nvoid sub_080C0430(void) {\n    ((void (*)(void))0x030041D1)();\n}\n",
+  "a7e3ff6ebe10f06d03f9b1ec43fe144970dee6307bce2fb58ea42932460d726b": "extern u8 D_08106DCC[];\nextern u8 D_08106E38[];\nextern void sub_080C0ABC(s32, s32);\n\nvoid sub_080C0440(u32 arg0)\n{\n  u32 off;\n  u8 *t;\n  u8 *e;\n  s32 new_var;\n  off = arg0 << 16;\n  t = D_08106DCC;\n  e = D_08106E38;\n  off >>= 13;\n  new_var = *(u16 *)((off + e) + 4);\n  new_var = *(s32 *)(t + new_var * 12);\n  sub_080C0ABC(new_var, *(s32 *)(e + off));\n}\n\n",
   "493fceb4e7978090e5c3f6ba2ae21fd8e8a9f81962f8c9543b396b7d032d4bf1": "extern u8 D_08106DCC[];\nextern u8 D_08106E38[];\nextern void sub_080C0ABC(s32, s32);\nextern void sub_080C0368(void *);\n\ninline u8 *inline_fn(u8 **arg0, u32 arg1) { return (*arg0) + arg1; }\n\n/* Sound-record dispatcher: resolve a 16-bit ID through the entry table\n * (D_08106E38) and record table (D_08106DCC); start the record with\n * sub_080C0ABC when its value differs from the entry (or its second word is\n * zero), otherwise release it via sub_080C0368 when that word is negative. */\nvoid sub_080C04B8(u32 soundId) {\n    u32 entryOff;\n    u8 *records;\n    u8 *entries;\n    u8 **entriesPtr;\n    s32 *record;\n    s32 value;\n    s32 secondWord;\n    entryOff = soundId << 16;\n    records = D_08106DCC;\n    entries = D_08106E38;\n    entryOff >>= 13;\n    value = *(u16 *)((entryOff + entries) + 4);\n    record = *(s32 **)(records + (value * 12));\n    value = *record;\n    entriesPtr = &entries;\n    if (value != *(s32 *)inline_fn(entriesPtr, entryOff)) {\n        sub_080C0ABC((s32)record, *(s32 *)inline_fn(entriesPtr, entryOff));\n    } else {\n        secondWord = *(s32 *)((u8 *)record + 4);\n        if (*(u16 *)((u8 *)record + 4) == 0) {\n            sub_080C0ABC((s32)record, value);\n        } else if (secondWord < 0) {\n            sub_080C0368(record);\n        }\n    }\n}\n",
+  "7797e7492bf2836e1e4158772af8bf9f2845fda209babf0cef7ddcfd81155c3b": "extern u8 D_08106DCC[];\nextern u8 D_08106E38[];\nextern void sub_080C0B70(s32 *);\n\nvoid sub_080C050C(u32 arg0)\n{\n  u32 off;\n  u8 *t;\n  u8 *e;\n  s32 new_var;\n  off = arg0 << 16;\n  t = D_08106DCC;\n  e = D_08106E38;\n  off >>= 13;\n  new_var = *(u16 *)((off + e) + 4);\n  new_var = *(s32 *)(t + new_var * 12);\n  if (*(s32 *)new_var == *(s32 *)(e + off))\n    sub_080C0B70((s32 *)new_var);\n}\n\n",
   "b51052c06773411133581e3b5a7d7dcf0702dc77870dd9da33d88b50fc0e4ea4": "extern void sub_080C0B70(u32);\nextern u8 D_00000009;\n\n/* Stop every sound player in the nine-entry player table. */\nvoid stopAllSounds(void)\n{\n    u16 count = (u16)((u32)&D_00000009);\n    if (count != 0) {\n        u32 *player = (u32 *)0x08106DCC;\n        u32 remaining = count;\n        do {\n            sub_080C0B70(*player);\n            player = (u32 *)((u8 *)player + 12);\n            remaining--;\n        } while (remaining != 0);\n    }\n}\n",
   "89bcce93035e6e5ac9ecabb8dcee4db9c7aba499f0ac715110242bcf4e5d922f": "extern void sub_080BFBB8(void *);\nextern void sub_080C2F1C(s32 *, void *, u32);\nextern void sub_080C14E8(void);\nextern void sub_080C02D8(void);\nextern void sub_080C02EC(void);\nextern void sub_080C1640(void);\nextern void sub_080C0270(void);\nextern void sub_080C082C(void);\nextern void sub_080C0020(void);\nextern void sub_080C0BB0(void);\nextern void sub_080C0C30(void);\nextern void sub_080C0E58(void);\nextern void sub_080C0DA0(void);\nextern void sub_080C0CF8(void);\nextern u8 D_00000000[];\n\n/* Initialize the sound engine: program the GBA sound registers, verify the\n * engine magic at [0x03007FF0], build the callback table in its IWRAM work\n * area at 0x03004040, set up the player through sub_080C2F1C, and seed its\n * per-player state bytes. */\nvoid initSoundEngine(void *player)\n{\n    volatile u32 *engine;\n    u32 magic;\n    u8 *work;\n    u8 *table;\n    s32 setupResult;\n    volatile u8 *reg;\n    u32 zeroAddr;\n    s32 zero;\n\n    *(volatile u16 *)0x04000084 = 0x8F;\n    *(volatile u16 *)0x04000080 = 0x77;\n\n    reg = (volatile u8 *)0x04000063;\n    *reg = 8;\n    reg += 6;\n    *reg = 8;\n    reg += 0x10;\n    *reg = 8;\n    reg -= 0x14;\n    *reg = 0x80;\n    reg += 8;\n    *reg = 0x80;\n    reg += 0x10;\n    *reg = 0x80;\n    *(volatile u8 *)0x04000070 = 0;\n    *(volatile u16 *)0x04000080 = 0xFF77;\n\n    engine = *(volatile u32 **)0x03007FF0;\n    magic = *engine;\n    if (magic == 0x68736D53) {\n        *engine = magic + 1;\n        work = (u8 *)0x03004040;\n        sub_080BFBB8(work);\n        table = work;\n        *(u32 *)(table + 0x20) = (u32)sub_080C14E8;\n        *(u32 *)(table + 0x44) = (u32)sub_080C02D8;\n        *(u32 *)(table + 0x4C) = (u32)sub_080C02EC;\n        *(u32 *)(table + 0x70) = (u32)sub_080C1640;\n        *(u32 *)(table + 0x74) = (u32)sub_080C0270;\n        *(u32 *)(table + 0x78) = (u32)sub_080C082C;\n        *(u32 *)(table + 0x7C) = (u32)sub_080C0020;\n        *(u32 *)(table + 0x80) = (u32)sub_080C0BB0;\n        *(u32 *)(table + 0x84) = (u32)sub_080C0C30;\n\n        engine[0x1C/4] = (u32)player;\n        engine[0x28/4] = (u32)sub_080C0E58;\n        engine[0x2C/4] = (u32)sub_080C0DA0;\n        engine[0x30/4] = (u32)sub_080C0CF8;\n        engine[0x34/4] = (u32)work;\n\n        zeroAddr = (u32)D_00000000;\n        zero = 0;\n        ((volatile u8 *)engine)[0x0C] = zeroAddr;\n        setupResult = zero;\n        sub_080C2F1C(&setupResult, player, 0x05000040);\n\n        ((u8 *)player)[1] = 1;\n        ((u8 *)player)[0x1C] = 0x11;\n        ((u8 *)player)[0x41] = 2;\n        ((u8 *)player)[0x5C] = 0x22;\n        ((u8 *)player)[0x81] = 3;\n        ((u8 *)player)[0x9C] = 0x44;\n        {\n            u8 *q = (u8 *)player + 0xC0;\n            q[1] = 4;\n            q[0x1C] = 0x88;\n        }\n\n        *engine = magic;\n    }\n}\n",
   "1ce55034e863fee18a3a313d0435d4851d598e0782e868089a32823e80e51c09": "void sub_080C31E0(void *obj, u32 handler);\n\n/* Call the sound engine's per-channel callback registered at 0x030040C8. */\nvoid sub_080C0744(void *chan) {\n    sub_080C31E0(chan, *(s32 *)0x030040C8);\n}\n",
@@ -315146,9 +315448,11 @@
   "18e6b0653df429190521c893daa905711d86451ca84f5453e8a68458421c97f9": "/* If the multiboot handshake structure pointed to by 0x03007FF0 is valid,\n * write 0xB600 to two I/O registers, clear its flag byte and decrement its\n * magic word. */\nvoid sub_080C0A08(void)\n{\n  u32 *mbInfo = *((u32 **) 0x03007FF0);\n  u32 magic = mbInfo[0];\n  if (magic != 0x68736D53)\n  {\n    vu16 *ioReg = (vu16 *) 0x040000C6;\n    u32 val = 0xB600;\n    ioReg[0] = (u16) 0xB600;\n    ioReg = ioReg + 6;\n    ioReg[0] = (u16) 0xB600;\n    (void) ((vu8 *) mbInfo)[4];\n    ((vu8 *) mbInfo)[4] = 0;\n    mbInfo[0] = magic - 10;\n  }\n}\n",
   "1a3f356a3730bf2ad4d8114e5c94f28baa994f644de55b3924753455a092e865": "s32 sub_080C0758(void *);\nvoid sub_080BFDB4(void *);   /* per-frame music player update */\n\nstruct MusicPlayerInfo;\n\n/* Sound engine work area; ident 0x68736D53 marks it as running. */\nstruct SoundEngine {\n    u32 ident;                          /* 0x00 */\n    u8 _4[0x1C];\n    void (*mplayMain)(void *);          /* 0x20 */\n    struct MusicPlayerInfo *mplayInfo;  /* 0x24 */\n};\n\n/* A music player, linked into the sound engine's active player. */\nstruct MusicPlayerInfo {\n    u8 _0[4];\n    u32 status;                            /* 0x04, 0x80000000 while active */\n    u8 trackCount;                         /* 0x08 */\n    u8 _9[0x23];\n    s8 *tracks;                            /* 0x2C */\n    void *tone;                            /* 0x30 */\n    u32 ident;                             /* 0x34 */\n    void (*prevMplayMain)(void *);         /* 0x38 */\n    struct MusicPlayerInfo *prevMplayInfo; /* 0x3C */\n};\n\n/* Open up to 16 tracks on a music player and link it into the sound engine:\n * initialise the player, clear the first byte of each 0x50-byte track, save\n * the engine's current player link and install this player together with the\n * per-frame update callback. */\nvoid sub_080C0A44(struct MusicPlayerInfo *arg0, s8 *arg1, int arg2)\n{\n    void (*temp_r0)(void *);\n    s32 temp_r1;\n    s8 *var_r6;\n    u8 var_r4;\n    struct SoundEngine *temp_r5;\n\n    var_r6 = arg1;\n    var_r4 = arg2;\n    if (var_r4 != 0)\n    {\n        if (((u32) var_r4) > 0x10U)\n        {\n            var_r4 = 0x10;\n        }\n        temp_r5 = *(struct SoundEngine **) 0x03007FF0;\n        temp_r1 = temp_r5->ident;\n        if (temp_r1 == 0x68736D53)\n        {\n            temp_r5->ident = temp_r1 + 1;\n            sub_080C0758(arg0);\n            arg0->tracks = var_r6;\n            arg0->trackCount = var_r4;\n            arg0->status = 0x80000000;\n            if (var_r4 != 0)\n            {\n                do\n                {\n                    *var_r6 = 0;\n                    var_r4 -= 1;\n                    var_r6 += 0x50;\n                }\n                while (var_r4 != 0);\n            }\n            temp_r0 = temp_r5->mplayMain;\n            if (temp_r0 != NULL)\n            {\n                arg0->prevMplayMain = temp_r0;\n                arg0->prevMplayInfo = temp_r5->mplayInfo;\n                temp_r5->mplayMain = NULL;\n            }\n            temp_r5->mplayInfo = arg0;\n            temp_r5->mplayMain = sub_080BFDB4;\n            temp_r5->ident = 0x68736D53;\n            arg0->ident = 0x68736D53;\n        }\n    }\n}\n",
   "66151f85a527a7cc228fe5ece9ed8e475a4e58bab14565e9c62fb3cacc87cee7": "extern void sub_080C0020(void *, s32);\n\n/* Sound player stop: set the player's stop flag and silence the note chains of\n * every track (0x50 bytes apart), then re-arm the 0x68736D53 magic that marks\n * a valid, initialised player. */\nvoid sub_080C0B70(void *arg0) {\n    s32 ident = *(s32 *)((u8 *)arg0 + 0x34);\n    if (ident == 0x68736D53) {\n        s32 tracksLeft;\n        s32 track;\n        *(s32 *)((u8 *)arg0 + 0x34) = ident + 1;\n        *(s32 *)((u8 *)arg0 + 4) |= 0x80000000;\n        tracksLeft = *(u8 *)((u8 *)arg0 + 8);\n        track = *(s32 *)((u8 *)arg0 + 0x2C);\n        if (tracksLeft > 0) {\n            do {\n                sub_080C0020(arg0, track);\n                tracksLeft--;\n                track += 0x50;\n            } while (tracksLeft > 0);\n        }\n        *(s32 *)((u8 *)arg0 + 0x34) = 0x68736D53;\n    }\n}\n",
+  "037cc3ab6099ec644db719809996e1c21f3851995076aa1d36ca76be0522b9e3": "void sub_080C0C30(u32 dummy1, u8 *arg1, u32 dummy2)\n{\n  u32 mask = 1;\n  u32 t = arg1[0] & mask;\n  u32 mult;\n  u32 tmp;\n  u32 tmp2;\n  s32 clamp;\n  u32 r0;\n  u32 r3;\n  u32 r0b;\n  u32 r0x;\n  s32 r1x_1;\n  s32 r1x_2;\n  s32 r1x_3;\n  s32 r1x_4;\n  s32 r1x_5;\n  s32 r1x_6;\n  u32 r0y;\n  u32 r0z;\n  u32 r0final;\n  u32 b13;\n  u32 b12;\n  u32 b0;\n  if (t == 0)\n  {\n    goto part2;\n  }\n  b12 = arg1[0x12];\n  b13 = arg1[0x13];\n  mult = ((u32) (b13 * b12)) >> 5;\n  if (arg1[0x18] == 1)\n  {\n    tmp = (u32) (((s32) ((s8) arg1[0x16])) + 0x80);\n    tmp = tmp * mult;\n    mult = tmp >> 7;\n  }\n  tmp2 = (u32) (((s8) arg1[0x14]) * 2);\n  clamp = ((s32) tmp2) + ((s32) ((s8) arg1[0x15]));\n  if (arg1[0x18] == 2)\n  {\n    clamp += (s32) ((s8) arg1[0x16]);\n  }\n  if (clamp < (-0x80))\n  {\n    clamp = -0x80;\n  }\n  else\n    if (clamp > 0x7F)\n  {\n    clamp = 0x7F;\n  }\n  r0 = ((u32) (clamp + 0x80)) * mult;\n  r0 = r0 >> 8;\n  r0 = (r0 << 24) >> 24;\n  if (r0 > 0xFF)\n  {\n    r0 = 0xFF;\n  }\n  arg1[0x10] = (u8) r0;\n  r0 = ((u32) (0x7F - clamp)) * mult;\n  r0 = r0 >> 8;\n  r0 = (r0 << 24) >> 24;\n  if (r0 > 0xFF)\n  {\n    r0 = 0xFF;\n  }\n  arg1[0x11] = (u8) r0;\n  part2:\n  if (arg1[0] & 4)\n  {\n    r0x = (u32) (((s32) ((s8) arg1[0x0E])) * ((s32) arg1[0x0F]));\n    r1x_1 = (s32) ((s8) arg1[0x0C]);\n    r1x_2 = r1x_1 + ((s32) r0x);\n    r1x_3 = r1x_2 << 2;\n    r0y = (u32) (((s32) ((s8) arg1[0x0A])) << 8);\n    r1x_4 = r1x_3 + ((s32) r0y);\n    r0z = (u32) (((s32) ((s8) arg1[0x0B])) << 8);\n    r1x_5 = r1x_4 + ((s32) r0z);\n    r1x_6 = r1x_5 + ((s32) arg1[0x0D]);\n    if (arg1[0x18] == 0)\n    {\n      r1x_6 += (s32) (((s32) ((s8) arg1[0x16])) << 4);\n    }\n    arg1[0x08] = (u8) (((s32) r1x_6) >> 8);\n    arg1[0x09] = (u8) r1x_6;\n  }\n  arg1[0] = arg1[0] & 0xFA;\n}\n",
   "6873b2b24e626dbc9a2e6356b04ffc6b96ab614eff474b147053037f086b2086": "extern u8 D_0810C8F6[];\nextern s16 D_0810C97A[];\nextern u8 D_0810C992[];\n\n/* Sound-driver callback: mode 4 is a direct byte lookup, other modes clamp an\n * index and interpolate between two shifted table entries, biased by 0x800. */\n/* Sound-driver callback: mode 4 is a direct byte lookup, other modes clamp an index and interpolate between two shifted table entries, biased by 0x800. */ s32 interpolateSoundTable(u8 mode, u8 index, u8 fraction)\n{\n  u8 frac = fraction;\n  s32 lower;\n  s32 upper;\n  s32 span;\n  s32 scaled;\n  s32 result;\n  if (mode == 4)\n  {\n    if (((u32) index) <= 0x14U)\n    {\n      index = 0;\n    }\n    else\n    {\n      index = index - 0x15;\n      if (((u32) index) > 0x3BU)\n      {\n        index = 0x3B;\n      }\n    }\n    return D_0810C992[index];\n  }\n  if (((u32) index) <= 0x23U)\n  {\n    frac = 0;\n    index = 0;\n  }\n  else\n  {\n    index = index - 0x24;\n    if (((u32) index) > 0x82U)\n    {\n      index = 0x82;\n      frac = 0xFF;\n    }\n  }\n  lower = D_0810C8F6[index];\n  lower = D_0810C97A[lower & 0xF] >> (lower >> 4);\n  upper = D_0810C8F6[index + 1];\n  upper = D_0810C97A[upper & 0xF] >> (upper >> 4);\n  span = upper - lower;\n  scaled = ((s32) frac) * span;\n  result = lower + ((scaled >> 7) >> 1);\n  result = result + 0x800;\n  return result;\n}\n",
   "ec85310b1ab546f9010fb2146e6783c919fabd89f0b83ed2e1bc00476132c4a0": "s32 sub_08000BA4(u8 *arg0, u32 arg1) ;\n                                \n                           \n                       \n                                \n               \n                          \n                  \n                                \n                     \n                                     \n                                 \n                                                                 \n                                                          \n     \n                            \n \n\nextern void sub_080C0020(void *, s32);\n\nvoid sub_080C0B70(void *arg0) ;\n                                        \n                          \n             \n              \n                                            \n                                               \n                                    \n                                        \n                         \n                \n                                      \n                    \n                          \n                                 \n         \n                                                 \n     \n \n\nvoid sub_080C0DA0(u8 arg0) {\n    u8 *r1;\n    u8 v;\n    switch (arg0) {\n    case 1:\n        r1 = (u8 *)0x04000063;\n        *r1 = 8;\n        r1 += 2;\n        v = 0x80;\n        break;\n    case 2:\n        r1 = (u8 *)0x04000069;\n        *r1 = 8;\n        r1 += 4;\n        v = 0x80;\n        break;\n    case 3:\n        r1 = (u8 *)0x04000070;\n        v = 0;\n        break;\n    default:\n        r1 = (u8 *)0x04000079;\n        *r1 = 8;\n        r1 += 4;\n        v = 0x80;\n        break;\n    }\n    *r1 = v;\n}\n\nvoid sub_080C1274(void *arg0, u16 arg1) ;\n                                                    \n                 \n                                           \n                                                            \n                                                \n     \n \n",
   "2892c227497c8c515d533b3f0006a07bfbbd6544719a8c2587c319b2a074d03e": "/* m4a sound engine: \"Smsh\" magic guards a reentrancy-sensitive update. */\n#define SOUND_MAGIC 0x68736D53\n#define TRACK_ACTIVE 0x80\n\nstruct MusicPlayerTrack {\n    u8 flags;\n    u8 pad1[0x12];\n    u8 vol;\n    u8 pad14[0x3C];\n};\n\nstruct MusicPlayerInfo {\n    u8 pad0[8];\n    u8 trackCount;\n    u8 pad9[0x23];\n    struct MusicPlayerTrack *tracks;\n    u8 pad30[4];\n    u32 magic;\n};\n\n/* Sets the volume (arg2 >> 2) of every active track selected by the bit mask. */\nvoid sub_080C129C(struct MusicPlayerInfo *arg0, u16 arg1, u16 arg2)\n{\n  if (arg0->magic == SOUND_MAGIC)\n  {\n    s32 count;\n    struct MusicPlayerTrack *p;\n    u32 mask;\n    arg0->magic++;\n    count = arg0->trackCount;\n    p = arg0->tracks;\n    mask = 1;\n    if (count > 0)\n    {\n      u16 val;\n      do\n      {\n        if (arg1 & mask)\n        {\n          if (p->flags & TRACK_ACTIVE)\n          {\n            p->vol = arg2 >> 2;\n            p->flags |= 3;\n          }\n        }\n        count--;\n        p++;\n        mask <<= 1;\n      }\n      while (count > 0);\n    }\n    arg0->magic = SOUND_MAGIC;\n  }\n}\n",
+  "17be2810b9fb4f9573ceca17eb185874ba7fe6001385f756cf72a316c6b56ced": "extern void sub_080C13E0(void *);\n\nstruct Entry {\n    u8 flags;\n    u8 pad[0x16];\n    u8 field_17;\n    u8 pad2[0x38];\n};\nstruct S {\n    u8 pad0[8];\n    u8 count;\n    u8 pad9[0x23];\n    struct Entry *ptr;\n    u8 pad30[4];\n    u32 magic;\n};\n\nvoid sub_080C1400(struct S *arg0, u16 arg1, u8 arg2)\n{\n    if (arg0->magic == 0x68736D53) {\n        s32 count;\n        struct Entry *p;\n        u32 mask;\n        arg0->magic++;\n        count = arg0->count;\n        p = arg0->ptr;\n        mask = 1;\n        if (count > 0) {\n            u8 v = arg2;\n            do {\n                if (arg1 & mask) {\n                    u32 bit = 0x80;\n                    bit &= p->flags;\n                    if (bit != 0) {\n                        p->field_17 = arg2;\n                        if (v == 0)\n                            sub_080C13E0(p);\n                    }\n                }\n                count--;\n                p++;\n                mask <<= 1;\n            } while (count > 0);\n        }\n        arg0->magic = 0x68736D53;\n    }\n}\n\n",
   "361f88259cbf53c793e5e65427a0746a4d3b337c4f151aee64718dbe2f4743ff": "extern u32 D_0810C9E0[];\n\n/* Script-step dispatcher: take the command byte at the cursor stored in the\n * task at +0x40, advance the cursor, then run the handler selected from the\n * D_0810C9E0 table. */\nvoid sub_080C1640(void *owner, void *task) {\n    u32 *p = (u32 *)task;\n    u8 *cursor;\n    u8 command;\n    u32 handler;\n    cursor = (u8 *)p[0x40 / 4];\n    command = cursor[0];\n    p[0x40 / 4] = (u32)(cursor + 1);\n    handler = D_0810C9E0[command];\n    sub_080C31E4(owner, task, handler);\n}\n",
   "82d26e4f70b254ce97a9396dba5429eb13f583bd9814d27e62b051fccdad6499": "void sub_080C31E4(void *owner, void *task, u32 handler);\n\n/* Run the sound-engine handler (function pointer stored at 0x03004040) on\n * this owner/task pair. */\nvoid sub_080C1660(void *owner, void *task) {\n    sub_080C31E4(owner, task, *(s32 *)0x03004040);\n}\n",
   "56038e127de686dff5e8f72be70e39697e18997be7fa805de23dd3fd52c23a1f": "/* Script reader: copy the next byte from the stream pointer at +0x40 into the\n * byte field at +0x24, then advance the pointer. */\nstruct ScriptReader {\n    u8 pad[0x24];\n    u8 cmd;\n    u8 pad2[0x40 - 0x25];\n    u8 *data;\n};\n\nvoid sub_080C16BC(void *unused, struct ScriptReader *state)\n{\n    u8 byte = *state->data;\n    state->cmd = byte;\n    state->data++;\n}\n",

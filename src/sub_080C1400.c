@@ -45,3 +45,4 @@ void sub_080C1400(struct S *arg0, u16 arg1, u8 arg2)
         arg0->magic = 0x68736D53;
     }
 }
+

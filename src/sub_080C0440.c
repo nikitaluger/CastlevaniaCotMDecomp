@@ -2,8 +2,6 @@ extern u8 D_08106DCC[];
 extern u8 D_08106E38[];
 extern void sub_080C0ABC(s32, s32);
 
-inline u8 *inline_fn(u8 **arg0, u32 arg1) { return (*arg0) + arg1; }
-
 void sub_080C0440(u32 arg0)
 {
   u32 off;
@@ -16,5 +14,6 @@ void sub_080C0440(u32 arg0)
   off >>= 13;
   new_var = *(u16 *)((off + e) + 4);
   new_var = *(s32 *)(t + new_var * 12);
-  sub_080C0ABC(new_var, *(s32 *)inline_fn(&e, off));
+  sub_080C0ABC(new_var, *(s32 *)(e + off));
 }
+

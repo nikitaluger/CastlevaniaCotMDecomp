@@ -26,8 +26,8 @@ void sub_080C0C30(u32 dummy1, u8 *arg1, u32 dummy2)
   {
     goto part2;
   }
-  b13 = arg1[0x13];
   b12 = arg1[0x12];
+  b13 = arg1[0x13];
   mult = ((u32) (b13 * b12)) >> 5;
   if (arg1[0x18] == 1)
   {

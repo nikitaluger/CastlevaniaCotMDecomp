@@ -27,7 +27,7 @@ struct Data_02025FF0 { u8 pad[0x174C]; u32 f174C; u32 f1750; };
 extern u32 sub_08005910(u32, u32);
 extern void sub_080A0668(u32, u32, u32, u32);
 extern s32 sub_080C31E0(u32, u32);
-extern void sub_080C31E4(u32, u32, u32);
+extern void sub_080C31E4(u32, u32);
 extern u32 D_08671BFC;
 extern u32 D_08671BB0;
 extern struct Data_02025FF0 D_02025FF0;
@@ -94,7 +94,7 @@ check:
     p94 = (u8 *)b + 0x94;
     if (*p94 == 2) {
         *((u8 *)a + a->f22 * 2 + 0x19) = 0;
-        sub_080C31E4((u32)((u8 *)a + 0x18), (u32)((u8 *)a + 0x22), D_08671BB0);
+        sub_080C31E4((u32)((u8 *)a + 0x18), (u32)((u8 *)a + 0x22));
     }
 end:
     ;
