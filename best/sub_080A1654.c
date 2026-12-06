@@ -35,11 +35,12 @@ void sub_080A1654(void *arg0) {
     }
     var_r7 = 0;
     spC = arg0 + 0x18;
-    do {
+    __repair_rows: {
         temp_r5 = sub_0800583C(0x18000);
         sub_0808E348(M2C_FIELD(temp_r8, s32 *, 8), M2C_FIELD(temp_r8, s32 *, 0xC) + 0xFFE00000, temp_r5, 0 - sub_08005820(0x50000), 0x16C1, var_r7 & 1, 8);
         var_r7 += 1;
-    } while (var_r7 <= 0x1FU);
+    }
+if (var_r7 <= 0x1FU) goto __repair_rows;
     M2C_FIELD(temp_r2, u8 *, 0x2A) = (u8) (0xBF & M2C_FIELD(temp_r2, u8 *, 0x2A));
     M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
     sub_080C31E4(spC, arg0 + 0x22, *(s32 *)0x08671BB0);

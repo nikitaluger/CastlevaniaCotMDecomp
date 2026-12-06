@@ -6,8 +6,6 @@ struct Idx { u8 pad[2]; u16 val; };
 
 void sub_080A2E98(void *arg0, void *arg1, u8 *arg2)
 {
-    void *a1;
-    u8 *a2;
     s32 r4;
     s32 r5;
     s32 r6;
@@ -19,11 +17,7 @@ void sub_080A2E98(void *arg0, void *arg1, u8 *arg2)
     u16 val;
     struct Idx *e;
 
-    a1 = arg1;
-    a2 = arg2;
-    r4 = 0;
-    r5 = 0;
-    r6 = 0;
+    r4 = r5 = r6 = 0;
 
     p = *(u32 **)((u8 *)arg0 + 8);
     idx = *(s16 *)((u8 *)arg0 + 0x0E) + *(u8 *)((u8 *)arg0 + 1);
@@ -52,7 +46,7 @@ void sub_080A2E98(void *arg0, void *arg1, u8 *arg2)
     case 42: r4 = 10; break;
     }
 
-    sub_08014588(a1, D_08101B70 + r4 * 8);
-    sub_08014588(a2, D_08101BC8 + r5 * 8);
-    a2[1] = r6;
+    sub_08014588(arg1, D_08101B70 + r4 * 8);
+    sub_08014588(arg2, D_08101BC8 + r5 * 8);
+    arg2[1] = r6;
 }

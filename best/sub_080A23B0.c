@@ -62,7 +62,7 @@ main:
     *(s32 *)(p + 0x0C) = zero32;
     r3 = 0;
     tablebase = D_080CBDD0;
-loop:
+do {
     r4 = (u8 *)D_08101A70 + r3 * 8;
     res = sub_08016190();
     *child_slot = (u32)res;
@@ -82,7 +82,7 @@ loop:
         *(u32 *)((u8 *)child + 0x10) = (u32)r8res;
     }
     r3 = r3 + 1;
-    if (r3 == 0) goto loop;
+    } while (r3 == 0);
 
     fieldPtr = arg0 + 0x4C;
     *fieldPtr = zero8;

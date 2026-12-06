@@ -399282,5 +399282,122 @@
   "created_at": 1796581515.9398987,
   "score_before": 220,
   "score_after": 220
+ },
+ {
+  "function": "sub_080C1674",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Skill-guided retest: residual is byte-2 shift/mask qty tie only (3 seqdiffs locally at agbcc default profile; app best 20). Target: ldrb r0,[r2,#2]; lsls r3,r0,#16; ldr r0,mask; ands r4,r0; orrs r4,r3. Ours: lsls r0,r0,#16 in-place, mask in r3. Tried locally: mirror byte1 wrapper structure for byte2 (breaks byte1 load dest, 6 diffs), distinct b2 load temp (7), distinct s2 shift temp (6), mask variable before byte2 block (5, load order wrong), mask var at top (22). Prior agents: 47 patches + 36 repairs, val-init UB fix regresses - preserve saved-best form. Needs instrumented local-alloc qty trace or patched build immediate. Best 20 preserved; no app compiles burned.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796583054.3480046,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "sub_080C02CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] EDS dump-proven wall (score 15 = 3 regalloc rows). Local -da dumps: pseudos 25 (p+1 temp) and 26 (byte load) tie priority 1 (refs2/live2), allocate first, both take r0; arg0 has no pseudo. Target r3 for both implies a pseudo X claimed r0 first in ROM build, live across insn15-20, emitting no code. Tried locally (agbcc/old_agbcc/agbcc_arm/agbcp, -O0/-O1/-Os/-O2, bugfix on/off): named inc temp, q=p copy, q[-1] load, slot-pointer var, post-inc expr (order wrong), load-first (order+alloc wrong), arg0 keepalives (x&0, comma, x-x forms, u16 arg, ternary/if duplicate returns) - all fold/collapse pre-flow to identical r0 code. Needs instrumented find_reg trace or patched build. Best source preserved; no app compiles burned (local screens + one diagnostic try_compiler).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796584399.6892319,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "sub_080A820C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 100; 3 differing rows (3 register; advisory).\nTarget: mov r0, r8\nCandidate: mov r1, r8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = movs r0, r0\n  = vaddl.u32 q8, d15, d0\nr T: mov r0, r8 | C: mov r1, r8\nr T: ldrh r1, [r0, #2] | C: ldrh r0, [r1, #2]\nr T: movs r0, #0x10 | C: movs r1, #0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796584450.1169586,
+  "score_before": 2795,
+  "score_after": 0,
+  "handoff_inputs": "bceadeea9b4804ecd9609be463615d34701ddee74d7208ba27986ffd71cefb8f:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:4ed2e599abfbc1780c3efdf19c7b27c49dca7c7c0b9a9feb4a14e1159b456a60"
+ },
+ {
+  "function": "sub_080C0ABC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked this session: agbcc-own-82b6c64c also scores 40 (8 regalloc rows only, sequence exact). Agrees with prior terminal local-allocator coloring wall (28 patches + permuter). Remaining lever is a patched/instrumented agbcc find_reg/local-alloc trace, or a per-function profile that does not yet exist. Best 40 preserved.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796584487.390953,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "sub_080A2E98",
+  "text": "Regalloc wall, best 2670. Target saves r8 and uses arg1=r3, arg2=r8, results r4/r5/r6; agbcc uses arg1=ip, arg2=r6, results r3/r5/r4, shifting the jump table -4. Tried this session: baseline 2670, old_agbcc 2675, agbcc-own 2670, agbcc_arm wrong mode, agbcp fails. Semantics/table correct.",
+  "by": "opencode-subq-savant-1.4-free-1",
+  "created_at": 1796584641.7865992,
+  "score_before": 2670,
+  "score_after": 2670,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:aa6d1b2fb76eb9fbdebcf7b8a6b5eebf6e3316b65c23a0ce71515ba6ceceb97f"
+ },
+ {
+  "function": "sub_0807FA20",
+  "text": "Regalloc rotation wall, best 3325 this session (76.9%, 142/144). Target: arg0=r7, f6C=sl, f38=r8, sp0=r5, D_02025368=sb, res2=r6; agbcc: arg0=r6, f6C=sb, sp0=r7, D=sl, res2=r5 (3-cycle + sb/sl swap). Tried this session: baseline, try_local_repairs variants (global_pointer_local/inferred_record_layout equal 3325, call_arity worse 3910). Linker diagnostics also hint the D_02025FF0 accesses may really be gGameStatus (0x02025368) based - worth checking offsets before trusting the struct.",
+  "by": "opencode-subq-savant-1.4-free-1",
+  "created_at": 1796584979.1380239,
+  "score_before": 3325,
+  "score_after": 3325,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:d308ae89eed89ae7d8e240a247d0aea16a501a320ce6901b2ed44a3ab129e390"
+ },
+ {
+  "function": "sub_080C14E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under app old_agbcc the saved candidate scores 30 (only first window differs: p+1 temp r0 vs target r2; ptr r3 vs r0; bl operand artifact). NOTE: local toolchain old_agbcc/f2003/profile builds all give 79 seqdiffs locally - app old_agbcc build/context differs, so screen hypotheses via app try_compiler(source=...), not local binaries. Tested faithful head rewrite (named q=p+1, ptr declared first, q+1/q[1]/q+2 stores) via try_compiler old_agbcc: score 200 (p->r0 cascade, last store adds #3 vs target chained #1). The candidates uninitialized-p1 reg-sharing hack is load-bearing. Prior agents: 103+ attempts under agbcc, 171/171 insns exact, coloring wall. Residual is first-window allocator tie (temp vs ptr priority). Needs instrumented tie-break trace. Best preserved (190 own profile / 30 old_agbcc).",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796585190.5379992,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "scanSaveSlotFlags",
+  "text": "7-row regalloc-only diff, best 35. Target prefix: r2=zero, r3=0xC7<<3 temp, r0=p; agbcc always: r0=zero, r2=const, r1=p (p coalesces with arg1). Loop body (r4=i, r6=one, r7=flagByte) already exact. Tried this session: literal 0 instead of zero var, u8 zero, zero declared last, store before/after p assignment, local repair families (loop_weight_scope, allocation_schedule_bridge) - all equal 35 except p-before-store (230). Reordering p before the store changes the instruction order, so source order is fixed. Next: prevent p/arg1 coalescing or raise p's priority above the constant pseudo.",
+  "by": "opencode-subq-savant-1.4-free-1",
+  "created_at": 1796585232.1304836,
+  "score_before": 35,
+  "score_after": 35,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:6613f9003308c23c5ec12f19bd697034e8c3a9df9d94e27ba3055322eb4f2a4d"
+ },
+ {
+  "function": "sub_080BFC34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Local screens: old_agbcc gives exact instruction sequence, registers serial r0 vs target n=r2/addr=r3 (same phantom-pseudo allocator tie as sub_080C02CC). Tried under old_agbcc: u32 n, p-declared-first, function-scope decls, field-reload form, byte-offset addressing, u8 intermediate - all identical output. agbcc/agbcp/agbcc-own add push{lr} frame (score 255). agbcc_arm garbage. Needs instrumented allocator trace or patched build. Best 255 preserved; no app compiles burned.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796585293.4349551,
+  "score_before": 235,
+  "score_after": 235
+ },
+ {
+  "function": "sub_0806A884",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inadvertent fallback claim (requested sub_080C13E0, held by another agent). No new hypothesis tested this claim; prior terminal allocator-tie handoff stands. Released immediately.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796585325.6526043,
+  "score_before": 1595,
+  "score_after": 1595
+ },
+ {
+  "function": "sub_08051CE8",
+  "text": "Small linked-list walk (+0x70 flag, next +0x2C). Best valid attempt 630; saved 80 is UB m2c draft. Target: head=r4 (pushed), loop ptr=r3, load temp=r0, addr temp=r1, loop const=1 in r4 after head dies, with two adds r3,r0 copies. agbcc always coalesces the copies and puts head/loop ptr in r2/r1 with no r4 push. Tried: single vs two vars, for/while/do-while, struct Node, u32*, u8*, one var, flags (all profiles 630), old_agbcc (840, leaf style - wrong), agbcc-own (630). No calls inside, so r4 use is a pure local-alloc choice. Matched donor sub_080B06A4 has the same list-walk shape but a do-while with a type check.\nloop forms, var count, types, flags, other compilers\nall 630 (old_agbcc 840)",
+  "by": "opencode-subq-savant-1.4-free-1",
+  "created_at": 1796585478.9224234,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:1870ca39190e4719870610fa14ebca37fae4e9aa1d37dedd7360b4464e4d7cde"
+ },
+ {
+  "function": "sub_080BFB68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Dump-proven allocator priority wall (150 under agbcc -fprologue-bugfix and old_agbcc; 365 own profile). .greg: arg0 pseudo22 refs5/live16 priority0 allocated after temp_r1 pseudo23 refs5/live10 priority1 -> entry copy adds r2,r0,#0 and temps shift r0/r1 vs target r1/r2. Target allocation is pure pseudo-number order (22->r0,23->r1,24->r2,25->r3). Tried locally: struct-pointer version (identical), duplicate arg0 loads (CSEd pre-count, no effect), trailing dead uses of temp_r1 (eliminated pre-count), extra arg0 reload at end (CSEd), patched reg-v4/v5/v6 + profile-v3 builds (identical). Agrees with prior 400-compile wall. Needs patched global-alloc sort (pseudo-order) build. Best preserved; no app compiles burned.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796585553.882894,
+  "score_before": 365,
+  "score_after": 365
+ },
+ {
+  "function": "sub_0806A884",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inadvertent fallback claim again (requested sub_080C13E0, held by another agent). Released immediately, no compiles.",
+  "by": "manual-899e7d6853084f1d",
+  "created_at": 1796585627.8799012,
+  "score_before": 1595,
+  "score_after": 1595
+ },
+ {
+  "function": "sub_080C02B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 220 on project profile; with -fprologue-bugfix the same C scores 15, remaining diff is exactly 3 regalloc rows on the final OR: target ldrb r3,[r1]; orrs r3,r2; strb r3,[r1] (result tied to the loaded value), agbcc gives ldrb r0,[r1]; orrs r2,r0; strb r2,[r1] (tied to the mask). All source forms tried (operand order, u8/u32 temps, t|=v, ternary inside OR, explicit casts, volatile-style forms) keep the same 15; search_flags confirms only -fprologue-bugfix helps (all other profiles 220). No EXACT trial, so no suggest. This is a regmove operand-tie wall under the prologue-bugfix profile.",
+  "by": "opencode-subq-savant-1.4-free-1",
+  "created_at": 1796585921.9603717,
+  "score_before": 220,
+  "score_after": 220
  }
 ]

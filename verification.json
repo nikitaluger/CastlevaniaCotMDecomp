@@ -250644,6 +250644,78 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_080A820C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796584489.8266392,
+   "attempt_id": 8591418873,
+   "source_sha256": "859d8f4cd5ed4939810cc24f91e6d8fe2364a445b62964c58a9b5f1dd7a71db9",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 475,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "09bfda41bf07ccb2b98e5f0498e9e27941defeee346d09512cce81ce9911c880",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "5bb9260dfa54124ea8a5fe7c01f8e021be79103975816e9fdf417b7a288e77a5",
+   "relocations_sha256": "caa045af33b8a62e9fd3f1666f4c2e42c458fe5e3d5e528a4b2f49e5cf7e2a48",
+   "vram": 134906380,
+   "unit": "rom",
+   "mode": "rom"
+  },
   "refreshMotionTrail": {
    "format": 1,
    "verdict": "exact",
@@ -258620,6 +258692,84 @@
    "relocations_sha256": "d4e93e548c585462abb2c7367b9d4c6705fe03fcaac5e07efbd4042c42bbd2f1",
    "vram": 134924724,
    "unit": "rom",
+   "mode": "rom"
+  },
+  "buildCompositeParts": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
+   "recorded_at": 1796583611.551913,
+   "attempt_id": 8591418656,
+   "source_sha256": "84ef63528fe615e75e53b64ec9ac8af6bb0e24604f607604d0e383343d73115c",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 536,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce",
+     "-fno-strict-aliasing"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "09bfda41bf07ccb2b98e5f0498e9e27941defeee346d09512cce81ce9911c880",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce",
+      "-fno-strict-aliasing"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce",
+     "-fno-strict-aliasing"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589938438",
+    "scoring_revision": "482a3fa72368ed408c536e210395f320195b0e2084bd25ed638e6add7b8b0102",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "b8ca50edbdc7dad16ba10f7e028042e6fa0a7c9792626d1fed2bbeba30400336",
+   "relocations_sha256": "808921d0c73095e2b860019227fe7e4cb635e17ba2c75872623fe9f5aae519be",
+   "vram": 134924780,
+   "unit": "local_source_8589938438",
    "mode": "rom"
   },
   "updateTargetFlagTimer": {
@@ -294883,8 +295033,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796580813.6874187,
-   "attempt_id": 8591418015,
+   "recorded_at": 1796582510.6155746,
+   "attempt_id": 8591418158,
    "source_sha256": "a7e3ff6ebe10f06d03f9b1ec43fe144970dee6307bce2fb58ea42932460d726b",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 532,
@@ -295033,8 +295183,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796580874.0110133,
-   "attempt_id": 8591418017,
+   "recorded_at": 1796582510.9594018,
+   "attempt_id": 8591418159,
    "source_sha256": "7797e7492bf2836e1e4158772af8bf9f2845fda209babf0cef7ddcfd81155c3b",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 533,
@@ -295920,8 +296070,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796581230.3487506,
-   "attempt_id": 8591418021,
+   "recorded_at": 1796582511.2649262,
+   "attempt_id": 8591418160,
    "source_sha256": "037cc3ab6099ec644db719809996e1c21f3851995076aa1d36ca76be0522b9e3",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 535,
@@ -296210,8 +296360,8 @@
     "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
    },
    "symbols_sha256": "d1d9537af7370793ac6006b9bcba066b572e0c68767c75b6ca669cfd588a0c66",
-   "recorded_at": 1796580948.652463,
-   "attempt_id": 8591418019,
+   "recorded_at": 1796582511.6089742,
+   "attempt_id": 8591418161,
    "source_sha256": "17be2810b9fb4f9573ceca17eb185874ba7fe6001385f756cf72a316c6b56ced",
    "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
    "context_version": 534,
@@ -314834,6 +314984,7 @@
   "4bda0b48f3cb1c0d847c59879476ed8e9b957d64cbd8dda05624c1da27d3cc23": "void stepAnimationTrack(s32, s32);\nvoid _call_via_r2(void *, void *, s32);\nvoid advanceAnimTrack(void *, void *);\nvoid _call_via_r1(void *, void *);\nvoid syncSpriteToWorldPosition(void *, void *);\nvoid sub_08016678(void *);\n\n/* When the animation finishes, flag the linked object and restart the script. */\nvoid sub_080ADFE8(void *arg0) {\n    u8 *actor = (u8 *)arg0;\n    s32 sprite = *(s32 *)(actor + 0x38);\n    u8 *work = *(u8 **)(actor + 0x3C);\n    u8 *anim = work + 0x34;\n    stepAnimationTrack(sprite, (s32)anim);\n    if (*anim & 2) {\n        *(u8 *)(*(u8 **)(work + 0x28) + 1) = 5;\n        {\n            u8 zero = 0;\n            *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = zero;\n            {\n                s32 *advanceCb = (s32 *)0x08671BB0;\n                _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);\n            }\n        }\n    }\n}\n\n/* Advance to the next script step: install its command table, bump the step\n * and sub-step, dispatch the command handler, then refresh the sprite. */\nvoid sub_080AEF88(void *arg0) {\n    void *sprite = *(void **)((u8 *)arg0 + 0x38);\n    advanceAnimTrack(sprite, *(u8 **)((u8 *)arg0 + 0x3C) + 0x34);\n    *(void **)((u8 *)arg0 + 0x14) = (void *)0x08670224;\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) + 1);\n    {\n        u8 *slot = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);\n        slot[0x19] = (u8)(slot[0x19] + 1);\n        {\n            s32 stepOffset = (*(s16 *)((u8 *)arg0 + 0x22)) * 2;\n            u8 *steps = (u8 *)arg0 + 0x18;\n            u8 command = *(steps + stepOffset);\n            void **handlerTable = *(void **)((u8 *)arg0 + 0x14);\n            void *handler = handlerTable[command];\n            _call_via_r1(arg0, handler);\n        }\n    }\n    *(u16 *)((u8 *)arg0 + 0x22) = (u16)(*(u16 *)((u8 *)arg0 + 0x22) - 1);\n    syncSpriteToWorldPosition(arg0, sprite);\n}\n\n/* Flag the linked object per the actor's variant, finish the animation/position\n * cleanup and restart the script. */\nvoid sub_080A8018(void *arg0) {\n    u8 *actor = (u8 *)arg0;\n    u8 *sprite = *(u8 **)(actor + 0x38);\n    switch (*(u8 *)(actor + 0x4C)) {\n    case 0:\n        *(u8 *)(*(u8 **)(actor + 0x28) + 0x4C) = 1;\n        break;\n    case 1:\n        *(u8 *)(*(u8 **)(actor + 0x28) + 0x50) = 1;\n        break;\n    }\n    sub_08016678(actor);\n    *(s32 *)(sprite + 0x1C) = 2;\n    *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;\n    {\n        s32 *advanceCb = (s32 *)0x08671BB0;\n        _call_via_r2(actor + 0x18, actor + 0x22, *advanceCb);\n    }\n}\n",
   "ec0caf139beebe1571acb659441f7d7f2bb3aa1dcaf5f669f0ce0ee1e904ebab": "void sub_08011650(s32);\nvoid freeMotionTracker();\nvoid unlinkAndFreeObject();\nvoid sub_08016678(void *);\nvoid sub_080C31E0(void *, s32);\n\n/* Tear down an object: free its sub-objects, release the actor's resources,\n * reset its field state, then dispatch its stored callback. */\nvoid sub_080A806C(void *arg0) {\n    s32 actor = *(s32 *)((u8 *)arg0 + 0x38);\n    u8 *fields = *(u8 **)((u8 *)arg0 + 0x3C);\n    if (*(s32 *)(fields + 0x28) != 0) unlinkAndFreeObject();\n    if (*(s32 *)(fields + 0x15C) != 0) unlinkAndFreeObject();\n    sub_08011650(actor);\n    if (*(s32 *)(fields + 0x2C) != 0) freeMotionTracker();\n    sub_08016678(arg0);\n    sub_080C31E0(arg0, *(s32 *)(fields + 0x24));\n}\n",
   "0affd985213d4052dec00c4828a87d384475947146a44883cad7aacb1de8acd1": "void *spawnBudgetedEffect(void *, s32);   /* spawn an effect object */\nvoid refreshMotionTrail(void *, void *);\ns32 sub_080C31E0(s32, s32);        /* call the sine table entry */\ns32 sub_080C3824(s32, s32);        /* unsigned divide */\n\n/* Build an 8-segment chain/tail attached to the head object arg0: spawn the\n * segment objects (type 0x19B) for slots 0..6 and use the head itself for slot\n * 7, lay them out along an arc, store their per-segment phase, position and\n * sine-derived diagonal drift, then set the head's attack box at 0xA8..0xBC and\n * refresh it. */\n/* Builds an 8-segment chain/tail on the head object: spawns 7 segment objects (type 0x19B) and uses the head for slot 7, lays them along an arc with per-segment phase/position/sine-drift, then sets the head's attack box at +0xA8..+0xBC and refreshes its motion trail. */ void buildChainTail(void *headObj, u8 *tailData) {\n    s32 headX, angle, segX;\n    u32 i;\n    s32 segOff, headOff;\n    u8 *alivePtr;\n    void *segment;\n    s32 sine;\n    u8 *ptrBase, *headPtrBase, *xBase;\n    s32 *angleTable, *angleTable2;\n    u8 *vxBase, *vyBase;\n\n    i = 0;\n    segOff = 0;\n    headOff = 0;\n    headX = 0xFFF60000;\n    alivePtr = tailData;\n    angle = 0;\n    segX = 0;\n    do {\n        if (i <= 6) {\n            segment = spawnBudgetedEffect(headObj, 0x19B);\n            ptrBase = tailData + 0x10;\n            *(void **)(ptrBase + segOff) = segment;\n            *alivePtr = 1;\n            *((u8 *)(*(void **)(ptrBase + segOff)) + 0x4C) = i;\n            xBase = tailData + 0xC;\n            *(s32 *)(xBase + segOff) = segX;\n            angleTable = (s32 *)((u8 *)tailData + 0x118);\n            angleTable = (s32 *)((u8 *)angleTable + headOff);\n            *angleTable = sub_080C3824(angle, 0x740000);\n        } else {\n            headPtrBase = tailData + 0x10;\n            *(void **)(headPtrBase + segOff) = headObj;\n            *alivePtr = 0;\n            xBase = tailData + 0xC;\n            *(s32 *)(xBase + segOff) = headX;\n            angleTable2 = (s32 *)((u8 *)tailData + 0x118);\n            angleTable2 = (s32 *)((u8 *)angleTable2 + headOff);\n            *angleTable2 = 0x100;\n        }\n        sine = sub_080C31E0(0xE000, *(s32 *)0x08671BFC);\n        vxBase = tailData + 4;\n        *(s32 *)(vxBase + segOff) = i * (sine << 4);\n        sine = sub_080C31E0(0xA000, *(s32 *)0x08671BFC);\n        vyBase = tailData + 8;\n        *(s32 *)(vyBase + segOff) = i * (sine << 4);\n        segOff += 0x14;\n        headOff += 4;\n        headX += 0x120000;\n        alivePtr += 0x14;\n        angle += 0x12000000;\n        segX += 0x120000;\n        i++;\n    } while (i <= 7);\n\n    if (*(u8 *)((u8 *)headObj + 0x4C) == 0)\n        *(s32 *)(tailData + 0xA8) = 0x4000;\n    else\n        *(s32 *)(tailData + 0xA8) = 0xFFFFC000;\n    *(s32 *)(tailData + 0xAC) = 0xFFFF8000;\n    *(s32 *)(tailData + 0xB0) = 0xC000;\n    *(s32 *)(tailData + 0xB4) = 0;\n    *(s32 *)(tailData + 0xB8) = 0;\n    *(s32 *)(tailData + 0xBC) = 0;\n    refreshMotionTrail(headObj, tailData);\n}\n",
+  "859d8f4cd5ed4939810cc24f91e6d8fe2364a445b62964c58a9b5f1dd7a71db9": "extern s32 sub_08005910(s32, s32);\nextern void sub_080114DC(void *, s32, s16, s32);\nextern u8 D_0810201E[];\n\nvoid sub_080A820C(u8 *arg0, u8 *arg1, s32 arg2, u8 *arg3, u8 *arg4) {\n    u8 *p80;\n    u8 *p90;\n    u8 *p94;\n    u8 *pA6;\n    u8 *pA7;\n    s32 r5;\n    u32 i;\n\n    if (*(u8 *)(arg0 + 0x4C) == (*(u32 *)(arg0 + 0x9C) & 1)) {\n        return;\n    }\n\n    r5 = sub_08005910(\n        *(u32 *)(arg4 + 0x1C) - *(u32 *)(arg4 + 0x08),\n        *(u32 *)(arg4 + 0x18) - *(u32 *)(arg4 + 0x04));\n\n    i = 0;\n    p90 = arg4 + 0x90;\n    p94 = arg4 + 0x94;\n    p80 = arg4 + 0x80;\n    pA7 = arg4 + 0xA7;\n    pA6 = arg4 + 0xA6;\n\n    {\n        u8 *p = arg4 + 0x10;\n        s32 off = 0;\n        u8 *b4 = arg4 + 0x04;\n        u8 *b8 = arg4 + 0x08;\n        do {\n            *(s32 *)((u8 *)(*(volatile u32 *)(p)) + 0x5C) = *(s32 *)(b4 + off) + *(s32 *)(arg0 + 0x5C);\n            *(s32 *)((u8 *)(*(volatile u32 *)(p)) + 0x6C) = *(s32 *)(b8 + off) + *(s32 *)(arg0 + 0x6C);\n            *(s16 *)((u8 *)(*(volatile u32 *)(p)) + 0x8C) = (s16)r5;\n            p += 0x14;\n            off += 0x14;\n            i++;\n        } while (i <= 6);\n    }\n\n    {\n        s32 r3v = *(u32 *)(p90) - *(u32 *)(arg4 + 0x7C);\n        s32 r2v = *(u32 *)(p94) - *(u32 *)(p80);\n\n        if ((u32)(r5 + 0xFFFFBFFF) <= 0x00007FFE) {\n            *(u16 *)(arg1 + 0x02) = (u16)(*(u16 *)(arg1 + 0x02) & 0xFFEF);\n        } else {\n            { u16 fv = *(volatile u16 *)(arg1 + 0x02); *(u16 *)(arg1 + 0x02) = (u16)(fv | 0x0010); }\n        }\n\n        *(u32 *)(arg3 + 0x08) = *(volatile u32 *)(p90) + *(s32 *)(arg0 + 0x5C);\n        *(u32 *)(arg3 + 0x0C) = *(volatile u32 *)(p94) + *(s32 *)(arg0 + 0x6C);\n\n        if (*(u8 *)(pA7) != 0) {\n            r5 = sub_08005910(r2v, r3v);\n            r5 &= 0xFFFF;\n            if (*(u8 *)(pA7) == 2) {\n                r5 += *(u32 *)(arg4 + 0xA0);\n            }\n            if (*(u16 *)(arg1 + 0x02) & 0x0010) {\n                *(u16 *)(arg1 + 0x08) = (u16)r5;\n            } else {\n                *(u16 *)(arg1 + 0x08) = (u16)(-0x8000 - r5);\n            }\n        }\n    }\n\n    {\n        u8 *tbl = D_0810201E;\n        s16 tv = *(s16 *)(tbl + (*(u8 *)(pA6)) * 2);\n        sub_080114DC(arg1, arg2, tv, 0);\n    }\n}\n",
   "150b965139f649b44884a955e29663a629a4f66c0046818e097e39bc2eeefa9b": "extern void sub_080A8374(s32, s32, s32, s32, s32, s32, void *);\n\n/* When the script's cached pose byte (behav+0x4C) disagrees with the low bit of\n * its state word (behav+0x9C), rebuild the entity's motion trail by feeding\n * its cached direction/motion components (entity+0xA8..0xBC) to the builder. */\nvoid refreshMotionTrail(u8 *behav, u8 *entity)\n{\n    if (*(behav + 0x4C) != (*((s32 *)(behav + 0x9C)) & 1))\n    {\n        sub_080A8374(*((s32 *)(entity + 0xA8)), *((s32 *)(entity + 0xAC)),\n                     *((s32 *)(entity + 0xB0)), *((s32 *)(entity + 0xB4)),\n                     *((s32 *)(entity + 0xB8)), *((s32 *)(entity + 0xBC)), entity);\n    }\n}\n",
   "d7370a849b28396e8374fc5e17b21bf1e6b15f9b02f7242fb69959bc76574c47": "extern s32 getAngleFromDelta(s32, s32);\nextern s32 getAngleTurnDirection(s32, s32);\nextern s32 angleWithinRange(s32, s32, s32);\n\nstruct PlayerPosition { u8 _0[0x174C]; s32 playerX; s32 playerY; };\nextern struct PlayerPosition gMainWorkspace;\n\n/* Computes a heading toward the player, expressed relative to the work state's\n * facing direction and clamped to within plus or minus 0x1800. */\ns32 sub_080A857C(void *arg0, void *arg1) {\n    s32 desiredAngle;\n    s32 baseAngle;\n    s32 deltaX;\n    s32 deltaY;\n    desiredAngle = getAngleFromDelta(gMainWorkspace.playerY - (*(s32 *)((u8 *)arg1 + 0x94) + *(s32 *)((u8 *)arg0 + 0x6C)),\n                      gMainWorkspace.playerX - (*(s32 *)((u8 *)arg1 + 0x90) + *(s32 *)((u8 *)arg0 + 0x5C)));\n    deltaX = *(s32 *)((u8 *)arg1 + 0x90) - *(s32 *)((u8 *)arg1 + 0x7C);\n    deltaY = *(s32 *)((u8 *)arg1 + 0x94) - *(s32 *)((u8 *)arg1 + 0x80);\n    baseAngle = getAngleFromDelta(deltaY, deltaX) & 0xFFFF;\n    if (angleWithinRange(baseAngle, 0xC0 << 5, desiredAngle) != 0) {\n        return desiredAngle - baseAngle;\n    }\n    if (getAngleTurnDirection(baseAngle, desiredAngle) == 1) {\n        return 0xC0 << 5;\n    }\n    return 0xFFFFE800;\n}\n",
   "de8f518b18ee99edaad3b803f2df80086509da79fe2b0bcfc37908df0337fa24": "extern u32 gTrigFuncTable;\n/* Thumb thunk at 0x080C31E0 (bx r1): the angle in a passes straight through to\n * the trig function whose address is passed in b, the word in gTrigFuncTable. */\ns32 _call_via_r1(u32 a, u32 b);\ns32 refreshMotionTrail(u32 a, void *b);\ns32 sub_080147A4(s32 a, s32 b, s32 c);\n/* Angular motion state of a tracked behaviour (work block at +0x48). */\ntypedef struct\n{\n  u8 unk00[0xA8];\n  u32 cosVal;        /* 0xA8: cosine of the angle, scaled by the trig function */\n  u32 sinVal;        /* 0xAC: sine of the angle, scaled by the trig function */\n  u8 unkB0[4];\n  s32 velX;          /* 0xB4 */\n  s32 velY;          /* 0xB8 */\n  u8 unkBC[4];\n  u32 angle;         /* 0xC0: current angle, wrapped to 16 bits */\n  s32 rangeLimit;    /* 0xC4: target angle the sweep must cross */\n  s32 angularVel;    /* 0xC8 */\n  s32 maxAngularVel; /* 0xCC */\n  s32 angularAccel;  /* 0xD0 */\n  u8 unkD4[4];\n  u8 doneFlag;       /* 0xD8: stop checking once set */\n} MotionEntity;\n\n/* Advance an actor's angular motion: integrate and clamp angular velocity,\n * refresh the cached cos/sin and velocity components, and report whether the\n * target angle was crossed this frame. */\ns32 checkAngularMotionHit(u32 actor, MotionEntity *motion)\n{\n  u32 angleBeforeStep;\n  s32 perpAngle;\n  u32 *trigFuncSlotA;\n  u32 *trigFuncSlotB;\n  angleBeforeStep = motion->angle;\n  motion->angularVel += motion->angularAccel;\n  if (motion->angularVel > motion->maxAngularVel)\n  {\n    motion->angularVel = motion->maxAngularVel;\n  }\n  else if (motion->angularVel < (-motion->maxAngularVel))\n  {\n    motion->angularVel = -motion->maxAngularVel;\n  }\n  motion->angle = (motion->angle + motion->angularVel) & 0xFFFF;\n  trigFuncSlotA = &gTrigFuncTable;\n  motion->cosVal = _call_via_r1(motion->angle + 0x4000, *trigFuncSlotA);\n  motion->sinVal = _call_via_r1(motion->angle, *trigFuncSlotA);\n  if (motion->angularVel > 0)\n  {\n    perpAngle = motion->angle + 0xFFFFC000;\n  }\n  else\n  {\n    perpAngle = motion->angle + 0x4000;\n  }\n  perpAngle &= 0xFFFF;\n  trigFuncSlotB = &gTrigFuncTable;\n  motion->velX = (((motion->angularVel < 0) ? (-motion->angularVel) : (motion->angularVel)) * _call_via_r1(perpAngle + 0x4000, *trigFuncSlotB)) >> 10;\n  motion->velY = (((motion->angularVel < 0) ? (-motion->angularVel) : (motion->angularVel)) * _call_via_r1(perpAngle, *trigFuncSlotB)) >> 10;\n  refreshMotionTrail(actor, motion);\n  if (motion->doneFlag)\n  {\n    return 0;\n  }\n  if (motion->angularVel > 0)\n  {\n    if (sub_080147A4(angleBeforeStep, motion->angle, motion->rangeLimit) != 0)\n    {\n      return 1;\n    }\n  }\n  else if (motion->angularVel < 0)\n  {\n    if (sub_080147A4(motion->angle, angleBeforeStep, motion->rangeLimit) != 0)\n    {\n      return 1;\n    }\n  }\n  return 0;\n}\n",
@@ -314943,6 +315094,7 @@
   "c04f679569d233728c910225266990176353fc3fc3e7b255da680dc8b43bfaa5": "void initCrossfadeGfxState(void);\ns32 sub_080C31E0(void *, void *);\n\nstruct GameState { u8 _0[0x3C]; u16 screenMode; };\nextern struct GameState gMainWorkspace;\n\n/* Script step handler: when the current slot's sub-step counter reaches 0x5A,\n * switch the graphics state to mode 2, apply the BG control registers and\n * chain to the saved update handler. */\nvoid sub_080AC8D8(void *arg0) {\n    u8 *p = (u8 *)arg0;\n    s16 idx = *(s16 *)(p + 0x22);\n    if (*(u8 *)(p + 0x19 + (idx << 1)) == 0x5A) {\n        gMainWorkspace.screenMode = 2;\n        initCrossfadeGfxState();\n        sub_080C31E0(arg0, *(void **)(p + 0x24));\n    }\n}\n",
   "399320639535309649169ed891219a58875d7bc2659428d6f3fb86fe543d86d2": "extern void forceAnimationFrame(void *, void *, s16, s32);\nextern void advanceAnimTrack(void *, void *);\nextern void copyBytes(void *, void *, s32);\n\ntypedef struct { s32 v[8]; } DeltaTable;\nextern const DeltaTable D_08102224;\nextern const u8 D_08102244[];\n\n/* Advance an entity's repeating aim/motion sequence: when the step timer runs out,\n * nudge its position by the current fixed-point delta, reload the timer from the\n * duration table and advance the step. Then refresh the animation and copy the\n * aim control byte into the two child objects. */\n/* Advance an entity's repeating aim/motion sequence: when the step timer runs out, nudge its position by the current fixed-point delta, reload the timer from the duration table and advance the step. Then refresh the animation and copy the aim control byte into the two child objects. */ void advanceAimMotionSequence(void *gfx, void *anim, void *work, void *aim)\n{\n  s32 deltas[8];\n  u8 durations[8];\n  s32 stepIdx;\n  u32 step;\n  s32 timer;\n  s16 angle;\n  void *child;\n  u8 value;\n  *(DeltaTable *)deltas = D_08102224;\n  copyBytes(durations, (void *)D_08102244, 8);\n  if (*((u8 *)((s8 *)aim + 0x11)) != 0)\n  {\n    if (*((s32 *)((s8 *)aim + 0x08)) == 0)\n    {\n      stepIdx = *((s32 *)((s8 *)aim + 0x0C));\n      *((s32 *)((s8 *)work + 0x0C)) = *((s32 *)((s8 *)work + 0x0C)) + deltas[stepIdx];\n      step = *((u32 *)((s8 *)aim + 0x0C));\n      value = durations[step];\n      *((s32 *)((s8 *)aim + 0x08)) = (s32)value;\n      *((u32 *)((s8 *)aim + 0x0C)) = (step + 1) & 7;\n    }\n    else\n    {\n      timer = *((s32 *)((s8 *)aim + 0x08));\n      timer = timer - 1;\n      *((s32 *)((s8 *)aim + 0x08)) = timer;\n    }\n  }\n  advanceAnimTrack(gfx, anim);\n  if ((*((u8 *)((s8 *)anim + 0x00)) & 0x02) && (*((u8 *)((s8 *)aim + 0x10)) != 0))\n  {\n    angle = *((s16 *)((s8 *)anim + 0x0E));\n    forceAnimationFrame(gfx, anim, angle, 0);\n  }\n  child = *((void **)((s8 *)aim + 0x00));\n  value = *((u8 *)((s8 *)aim + 0x10));\n  *((u8 *)((s8 *)child + 0x50)) = value;\n  child = *((void **)((s8 *)aim + 0x04));\n  value = *((u8 *)((s8 *)aim + 0x10));\n  *((u8 *)((s8 *)child + 0x50)) = value;\n}\n",
   "03bc6c5770721d3b8740c6db9f5b7cdd24ab026b4c7469939c487b105ba440f1": "s32 moduloInt(s32, s32);\nvoid sub_080B0778(void);\n\nstruct S3 { u32 a, b, c; };\n\n/* Every N frames (N from the interval table indexed by kind), spawn a random on-screen effect. */\nvoid spawnTimedRandomEffect(u32 kind, u32 *state) {\n    struct S3 intervals;\n    u32 indexShifted = kind << 24;\n    u32 count;\n    intervals = *(struct S3 *)0x0810224C;\n    count = ++state[5];\n    if (moduloInt(count, *(u32 *)((u8 *)&intervals + (indexShifted >> 22))) == 0) {\n        sub_080B0778();\n    }\n}\n",
+  "84ef63528fe615e75e53b64ec9ac8af6bb0e24604f607604d0e383343d73115c": "void sub_0801165C(u8 *a, s32 b);\n\nvoid buildCompositeParts(u8 *arg0, u8 *arg1, u8 *arg2)\n{\n    s32 s;\n    u32 i;\n    s32 v;\n    u8 **qa;\n    s32 *sa;\n    s32 *lo_p;\n    s32 *hi_p;\n\n    s = *(s8 *)(arg2 + 0x2E);\n    switch (s) {\n    case 0:\n        return;\n    case 1: {\n        s32 t = *(u16 *)(arg0 + 2) & 0x10;\n        s32 val = 0xFFFFF000;\n        if (t) {\n            val = 0x1000;\n        }\n        *(s32 *)(arg1 + 0x10) = val;\n        if (*(s32 *)(arg2 + 0x20) < 0) {\n            sub_0801165C(arg1, 0);\n        }\n        break;\n    }\n    case -1: {\n        s32 t = *(u16 *)(arg0 + 2) & 0x10;\n        s32 val = 0x1000;\n        if (t) {\n            val = 0xFFFFF000;\n        }\n        *(s32 *)(arg1 + 0x10) = val;\n        if (*(s32 *)(arg2 + 0x20) > 0) {\n            sub_0801165C(arg1, 0);\n        }\n        break;\n    }\n    }\n    i = 0;\n    qa = (u8 **)(arg2 + 0x0C);\n    sa = (s32 *)(arg2 + 0x20);\n    lo_p = (s32 *)0x081021F4;\n    hi_p = lo_p + 1;\n    for (; i <= 1; i++) {\n        *(s32 *)(*(u8 **)((u8 *)qa + (i << 2)) + 0x5C) += *(s32 *)((u8 *)sa + (i << 2));\n        v = *(s32 *)(*(u8 **)((u8 *)qa + (i << 2)) + 0x5C);\n        if (v > *hi_p) {\n            *(s32 *)(qa[i] + 0x5C) = *hi_p;\n            sa[i] = -sa[i];\n        } else if (v < *lo_p) {\n            *(s32 *)(qa[i] + 0x5C) = *lo_p;\n            sa[i] = -sa[i];\n        }\n        lo_p += 4;\n        hi_p += 4;\n    }\n}\n",
   "3b5913f561be70c31f97a46366f9ce9613e1f855cb24ddeff0a33ddb4fcd19f0": "extern s32 moduloInt(s32, s32);\nextern void sub_080B0900(void *);\n\n/* While the target's flag is clear, bump the object's tick counter and, every\n * 240th tick, set that flag. */\nvoid updateTargetFlagTimer(void *obj) {\n    s32 count;\n\n    if (*(u8 *)((s8 *)*(void **)((s8 *)obj + 0xC) + 0x4C) == 0) {\n        count = *(s32 *)((s8 *)obj + 0x18) + 1;\n        *(s32 *)((s8 *)obj + 0x18) = count;\n        if (moduloInt(count, 0xF0) == 0) {\n            sub_080B0900(*(void **)((s8 *)obj + 0xC));\n        }\n    }\n}\n",
   "0038aec0dd5f5cddf0e9fa752480b5044b7adf82655af44f5765f7f1e9f84616": "s32 getAngleFromDelta(s32, s32);\ns32 fixedPointDistance(s32, s32);\n\n/* Initialise a homing-state block: remember its owner, set its state to 4,\n * then record the angle and distance from the block's reference point\n * (+0x16C/+0x170) to the owner's position block (pos+8/pos+0xC). */\nvoid initHomingState(s32 owner, void *pos, void *state) {\n    s32 dist;\n\n    *(s32 *)((u8 *)state + 4) = owner;\n    *(u8 *)((u8 *)state + 0x14) = 4;\n    *(s32 *)((u8 *)state + 8) = getAngleFromDelta(*(s32 *)((u8 *)pos + 0xC) - *(s32 *)((u8 *)state + 0x170), *(s32 *)((u8 *)pos + 8) - *(s32 *)((u8 *)state + 0x16C));\n    dist = fixedPointDistance(*(s32 *)((u8 *)state + 0x16C) - *(s32 *)((u8 *)pos + 8), *(s32 *)((u8 *)state + 0x170) - *(s32 *)((u8 *)pos + 0xC));\n    *(s32 *)((u8 *)state + 0xC) = dist;\n    *(s32 *)((u8 *)state + 0x10) = dist;\n}\n",
   "0112fa852eeb5dc1b713f161f92f19d24d72695af053f32f90bc2f6ce644a81a": "extern u32 D_08670188[];\n\n/* Install command-script table 0x08670188 on the entity, advance its current\n * script slot, dispatch that slot's command byte through the table, then\n * restore the slot index. */\nvoid sub_080AD288(void *a)\n{\n    u8 *obj = (u8 *)a;\n    s16 slot;\n    u8 command;\n\n    *(u32 *)(obj + 0x14) = (u32)D_08670188;\n    *(u16 *)(obj + 0x22) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    *(u8 *)(obj + 0x19 + slot * 2) += 1;\n\n    slot = *(s16 *)(obj + 0x22);\n    {\n        s32 off = slot * 2;\n        u8 *addr = obj;\n        addr += 0x18;\n        addr = addr + off;\n        command = *addr;\n    }\n\n    ((void (**)(void *))*(u32 *)(obj + 0x14))[command](a);\n\n    *(u16 *)(obj + 0x22) -= 1;\n}\n",

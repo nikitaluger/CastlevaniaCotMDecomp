@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796581526.7272193,
- "revision": 81180,
+ "saved_at": 1796586069.4147127,
+ "revision": 81230,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -3243,6 +3243,17 @@
     "-O2",
     "-fno-strength-reduce"
    ]
+  },
+  "707052:134924780": {
+   "vram": 134924780,
+   "function": "buildCompositeParts",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fno-strict-aliasing"
+   ]
   }
  },
  "instructions": "",
@@ -4191,6 +4202,7 @@
   "local_source_8589938191": "common_local_source_8589938191.h",
   "local_source_8589938192": "common_local_source_8589938192.h",
   "local_source_8589938329": "common_local_source_8589938329.h",
+  "local_source_8589938438": "common_local_source_8589938438.h",
   "local_source_8589938845": "common_local_source_8589938845.h",
   "local_source_8589938846": "common_local_source_8589938846.h",
   "local_source_8589938850": "common_local_source_8589938850.h",
@@ -22956,8 +22968,8 @@
   },
   "sub_080A1654": {
    "vram": 134878804,
-   "best_score": 2112,
-   "best_by": "autopilot"
+   "best_score": 1542,
+   "best_by": "permuter"
   },
   "sub_080A171C": {
    "vram": 134879004,
@@ -23086,8 +23098,8 @@
   },
   "sub_080A23B0": {
    "vram": 134882224,
-   "best_score": 1160,
-   "best_by": "restored"
+   "best_score": 1020,
+   "best_by": "permuter"
   },
   "sub_080A24FC": {
    "vram": 134882556,
@@ -23216,8 +23228,8 @@
   },
   "sub_080A2E98": {
    "vram": 134885016,
-   "best_score": 2675,
-   "best_by": "restored"
+   "best_score": 2670,
+   "best_by": "opencode-subq-savant-1.4-free-1"
   },
   "sub_080A2FFC": {
    "vram": 134885372,
@@ -23886,8 +23898,8 @@
   },
   "sub_080A820C": {
    "vram": 134906380,
-   "best_score": 2795,
-   "best_by": "restored"
+   "matched_by": "opencode-tinsel-alpha-free-1",
+   "readable": false
   },
   "sub_080A8374": {
    "vram": 134906740,
@@ -24491,8 +24503,8 @@
   },
   "buildCompositeParts": {
    "vram": 134924780,
-   "best_score": 1850,
-   "best_by": "manual-1e09bb6ba3614215"
+   "matched_by": "opencode-tinsel-alpha-free-1",
+   "readable": false
   },
   "sub_080ACAB4": {
    "vram": 134924980,
@@ -27877,6 +27889,7 @@
   "sub_080A2E84": "local_source_8589938192",
   "sub_080A89A4": "local_source_8589938329",
   "advanceTimedEffectScript": "local_source_8589939390",
+  "buildCompositeParts": "local_source_8589938438",
   "sub_080BB898": "local_source_8589938845",
   "clearAttachedObjectAnimFlags": "local_source_8589938846",
   "updateProjectileOffset": "local_source_8589938850",
