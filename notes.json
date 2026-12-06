@@ -398634,5 +398634,38 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:983e9fa6845093b7416f6ccd5e6569c9ff71d4ac4d2a46c42bb456fea38948ce"
+ },
+ {
+  "function": "sub_0809A960",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the recorded profile leads before spending compiles: the -O2 -fno-strength-reduce -fprologue-bugfix suggestion was already rechecked at 780 (not 10) and the -Os 540->10 suggestion is documented dead, with a full rewrite landing at 4365. Residual is broad (30 register + 9 operand rows plus pool/branch shifts) with the first split at mov sb,r0 vs mov sl,r0, so this is a wide allocation/layout wall rather than a near-match. Released without burning budget.",
+  "by": "manual-1e09bb6ba3614215",
+  "created_at": 1796565553.178653,
+  "score_before": 540,
+  "score_after": 540
+ },
+ {
+  "function": "spawnTilemapEffect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tested the region hypothesis (function starts at 0x0800479C, two bytes past the known -O1 range end 0x0800479A) but the saved candidate has no compiling draft, so no profile trial could run. Recorded history is a terminal agbcc -O2 stack/register-shaping wall: 133+ attempts across agents, 501 failed local_weight_ladder trials, deterministic frame 0x60 vs 0x64 and shifted tile stack slots, best 5652-5717. Nothing new to add.",
+  "by": "manual-1e09bb6ba3614215",
+  "created_at": 1796565663.476231,
+  "score_before": 5652,
+  "score_after": 5652
+ },
+ {
+  "function": "sub_0800DE50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reviewed before spending: residual is documented as a commutative-AND destination plus destination-literal register swap at row 186 (target ands r1,r0 vs candidate ands r0,r1), explicitly identified as allocator birth order rather than a combine shift fold, with 50 explicit patches and 14 local repairs already exhausted plus 9 compiles of named-mask/u16-temp/operand-swap/forced-base variants. Function sits inside the known -O1 region 0x800DE50-0x800E054, so the profile is already correct. No untested lever; released.",
+  "by": "manual-1e09bb6ba3614215",
+  "created_at": 1796565677.109114,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:71db54bba2b5ba09cb48c7c1c51559d7ddb0a5ccfa7bb6bf21b718fadfc23d5a"
+ },
+ {
+  "function": "sub_08010FA4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tested whether this function is in an unlisted -O1 unit (it sits outside every known region, and the residual is a pure zero-materialisation order tie, which is exactly the class a profile change can flip). Result: -O1 scores 1253 vs 10 under its own -O2 profile, so it is definitively NOT an -O1 function. The residual stands as documented: target movs r1,#0 then movs r0,#0 in the else branch, candidate swaps them, and the RTL dumps already showed the flip is created before sched1 by combine's HI zero set. Useful negative for the region map: 0x8010FA4 is -O2.",
+  "by": "manual-1e09bb6ba3614215",
+  "created_at": 1796565703.4096012,
+  "score_before": 405,
+  "score_after": 405
  }
 ]
