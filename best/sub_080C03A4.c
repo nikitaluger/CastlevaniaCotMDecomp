@@ -20,8 +20,8 @@ void sub_080C03A4(void)
     count = 0x90000U >> 0x10;
     if (count != 0) {
         base = (void *)0x08106DCC;
-        entry = base;
         offset = 0;
+        entry = base;
         do {
             node = *(void **)entry;
             sub_080C0A44(node, *(s32 *)((u8 *)base + 4 + offset), *(u8 *)((u8 *)entry + 8));

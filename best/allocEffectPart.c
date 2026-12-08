@@ -1,40 +1,58 @@
-/* target-assembly reconstruction for agbcc -mthumb-interwork -O2 -fno-strength-reduce */
+extern void *D_020202A8;
 extern u8 D_0201E8A8[];
-extern void *gEntityListHead;
-extern void sub_080008A0(u8 *, u32);
+void sub_080008A0(void *, s32);
+void *allocEffectPart(void)
+{
+  u8 *slot = D_0201E8A8;
+  void *cur;
+  s32 i = 0;
+  void *last;
+  u32 zero;
+  short new_var2;
+  u32 *new_var3;
+  for (;;)
+  {
+    if (!((*slot) & 0x80))
+    {
+      cur = D_020202A8;
+      last = NULL;
+      zero = 0;
+      new_var2 = 0;
+      loop:
+      if (cur == NULL)
+      {
+        goto doneloop;
+      }
 
-u8 *allocEffectPart(void) {
-    u8 *p = D_0201E8A8;
-    u32 i = 0;
-    u32 mask = 0x80;
-    u8 *last;
-    u8 *cur;
-
-    while (1) {
-        if ((*p & mask) != 0) {
-            i++;
-            p += 0x34;
-            if (i <= 0x7F) {
-                continue;
-            }
-            return NULL;
+      last = cur;
+      cur = *((void **) (((u8 *) last) + 0x20));
+      goto loop;
+      doneloop:
+      if (last == NULL)
+      {
+        if (1)
+        {
+          D_020202A8 = slot;
         }
-        break;
-    }
+      }
+      else
+      {
+        *((void **) (((u8 *) last) + 0x20)) = slot;
+      }
 
-    last = NULL;
-    cur = (u8 *)gEntityListHead;
-    while (cur != NULL) {
-        last = cur;
-        cur = *(u8 **)(cur + 0x20);
+      sub_080008A0(slot, 0x34);
+      *slot = (*slot) | 0x80;
+      new_var3 = (u32 *) (slot + 0x20);
+      *new_var3 = zero;
+      return (u8 *) (slot + new_var2);
     }
-    if (last == NULL) {
-        gEntityListHead = p;
-    } else {
-        *(u8 **)(last + 0x20) = p;
+    i++;
+    slot += 0x34;
+    if (i > 0x7F)
+    {
+      return NULL;
     }
-    sub_080008A0(p, 0x34);
-    *p |= mask;
-    *(u8 **)(p + 0x20) = NULL;
-    return p;
+  }
+
 }
+

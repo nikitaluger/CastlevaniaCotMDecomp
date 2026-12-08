@@ -86,7 +86,7 @@ loop_14:
             temp_r2 = var_r2 & 0xE0000000;
             if (temp_r2 != 0) {
                 if (temp_r2 & ROTATE_RIGHT(temp_r12, 3)) {
-                    var_r0 += var_r1 >> 3;
+                    var_r2 = var_r1 >> 3; var_r0 += var_r2;
                 }
                 if (temp_r2 & ROTATE_RIGHT(temp_r12, 2)) {
                     var_r0 += var_r1 >> 2;

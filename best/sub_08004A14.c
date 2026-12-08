@@ -1,197 +1,158 @@
-typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    s16 f20;
-    s16 f22;
-} Arg1;
+extern s32 sub_08005910(s32 a, s32 b);
+extern s32 sub_080059DC(s32 a, s32 b);
+extern s32 divInt32(s32 a, s32 b);
 
-typedef struct {
-    s16 f0;
-    s16 f2;
-    s16 f4;
-    s16 f6;
-    s32 f8;
-    s32 fC;
-} Out;
+#define T1(x) ((s32(*)(s32)) * (u32 *)0x08004D68)(x)
+#define T2(x) ((s32(*)(s32)) * (u32 *)0x08004D6C)(x)
+#define T3(x) ((s32(*)(s32)) * (u32 *)0x08004D70)(x)
 
-typedef struct {
-    s32 sp0;
-    Out *sp4;
-    s32 sp8;
-} Early;
-
-extern s32 sub_08005910(s32, s32);
-extern s32 sub_080059DC(s32, s32);
-extern s32 sub_080C364C(s32, s32);
-extern s32 _call_via_r1(s32, s32);
-extern vu32 D_040000D4[];
-extern s32 D_08671BFC;
-extern s32 D_08671C00;
-extern s32 D_08671C04;
-
-void sub_08004A14(s32 arg0, Arg1 *arg1, Out *arg2, s32 arg3, s32 arg4) {
-    Early e;
-    volatile s32 spC;
-    volatile s32 sp10;
-    s32 sp14;
+void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
+{
+    u8 *r6;
+    s32 v12, v16, v20, v24;
+    s32 step;
+    s32 a32, a36, b40, b44, c48, d52, e56, f60, g64;
+    s32 w, h, dep;
+    s32 mid, half;
+    s32 ia, ib;
+    s32 ang;
+    s32 row;
+    s32 t;
+    s32 n;
     s32 sp18;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp24;
-    s32 sp28;
-    s32 sp2C;
-    s32 sp30;
-    s32 sp34;
-    s32 sp38;
-    s32 sp3C;
-    u32 sp40;
-    s32 temp_r5_2, mid;
-    s32 temp_r4, temp_r5, temp_r6;
-    s32 var_r10, var_r7;
-    s32 var_r4, var_r5, var_r5_2;
-    s32 temp_r0, temp_r0_2;
-    s32 var_r1, var_r1_2;
-    u32 temp_r10_2;
-    u32 var_r10_2, var_r7_2;
-    s32 temp_r1_3, temp_r1_4;
-    s32 temp_r6_2, temp_r6_3;
-    s32 temp_r9, temp_r7;
-    u32 var_r10_3;
-    s32 var_r8;
-    Out *var_r6;
-    u32 temp_r5_4;
-    s32 temp_r4_4, temp_r1_5, temp_r0_4, temp_r0_5, temp_r0_6, temp_r1_6, temp_r4_5;
-    s32 temp_r1_2, temp_r0_5b;
-    Arg1 *ent;
+    s32 sp1c;
+    s32 sp14;
+    s32 sp10;
+    s32 sp0c;
+    s32 sp08;
+    u32 *dma;
 
-    ent = arg1;
-    e.sp4 = arg2;
-    e.sp8 = arg3;
-    e.sp0 = 0;
-    D_040000D4[0] = (u32)&e.sp0;
-    D_040000D4[1] = ((u32)e.sp4 + ((u32)e.sp8 << 4));
-    D_040000D4[2] = 0x85000000u | ((u32)(arg4 - e.sp8 + 1) << 2);
-    (void)D_040000D4[2];
+    a0 = 0;
+    dma = (u32 *)0x040000D4;
+    dma[0] = (u32)&a0;
+    dma[1] = (u32)dst + (start << 4);
+    dma[2] = ((endrow - start + 1) << 2) | 0x85000000;
 
-    temp_r5 = ent->fC - ent->f0;
-    temp_r6 = ent->f10 - ent->f4;
-    temp_r4 = ent->f14 - ent->f8;
-    sp10 = sub_08005910(temp_r4, temp_r5);
-    spC = sub_08005910(sub_080059DC(temp_r5, temp_r4), temp_r6);
-    mid = (arg3 + arg4) >> 1;
-    temp_r5_2 = ent->f22;
-    sp1C = sub_080C364C((temp_r5_2 << 16) + 0x8000, mid - arg3);
-    var_r10 = spC - temp_r5_2;
-    var_r7 = spC + ((u32)(sp1C * (arg4 - mid)) >> 16);
-    if (spC <= 0x4000) {
-        var_r5 = sub_08005910(ent->f1C, temp_r6);
-        var_r1 = temp_r6;
-        if (temp_r6 < 0) var_r1 = -temp_r6;
-        temp_r0 = ent->f18;
-        if (var_r1 < temp_r0) {
-            var_r4 = sub_08005910(temp_r0, temp_r6);
-        } else {
-            var_r4 = -1;
-        }
+    w = *(s32 *)(st + 0x0C) - *(s32 *)(st + 0x00);
+    h = *(s32 *)(st + 0x10) - *(s32 *)(st + 0x04);
+    dep = *(s32 *)(st + 0x14) - *(s32 *)(st + 0x08);
+
+    v16 = sub_08005910(dep, w);
+    v12 = sub_08005910(sub_080059DC(w, dep), h);
+
+    mid = (s32)(start + endrow) >> 1;
+    half = *(s16 *)(st + 0x22);
+    step = divInt32((half << 16) + 0x8000, mid - (s32)start);
+
+    ang = v12 - half;
+    g64 = (step * (s32)(endrow - mid) >> 16) + v12;
+
+    if (v12 > 0x4000) {
+        v20 = sub_08005910(*(s32 *)(st + 0x1C), h);
+        if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
+            ia = sub_08005910(*(s32 *)(st + 0x18), h);
+        else
+            ia = -1;
+        ib = v20;
     } else {
-        var_r4 = sub_08005910(ent->f1C, temp_r6);
-        var_r1_2 = temp_r6;
-        if (temp_r6 < 0) var_r1_2 = -temp_r6;
-        temp_r0_2 = ent->f18;
-        if (var_r1_2 < temp_r0_2) {
-            var_r5_2 = sub_08005910(temp_r0_2, temp_r6);
-        } else {
-            var_r5_2 = -1;
-        }
-        var_r5 = var_r5_2;
-    }
-    sp3C = temp_r6 >> 16;
-    if (var_r4 != -1) {
-        var_r10_2 = (u32)var_r10 << 16;
-        temp_r10_2 = (u32)var_r4 << 16;
-        if (var_r10_2 < temp_r10_2) {
-            do {
-                var_r10_2 += sp1C;
-                e.sp8 += 1;
-            } while (var_r10_2 < temp_r10_2);
-        }
-        var_r10 = var_r10_2 >> 16;
-    }
-    sp40 = (u32)var_r10 << 16;
-    sp38 = var_r10 - spC;
-    if (var_r5 != -1) {
-        var_r7_2 = (u32)var_r7 << 16;
-        temp_r10_2 = (u32)var_r5 << 16;
-        if (temp_r10_2 < var_r7_2) {
-            do {
-                var_r7_2 -= sp1C;
-                arg4 -= 1;
-            } while (temp_r10_2 < var_r7_2);
-        }
-        var_r7 = var_r7_2 >> 16;
+        ia = sub_08005910(*(s32 *)(st + 0x1C), h);
+        if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
+            ib = sub_08005910(*(s32 *)(st + 0x18), h);
+        else
+            ib = -1;
     }
 
-    sp14 = _call_via_r1(sp10 + 0x4000, D_08671BFC);
-    sp18 = _call_via_r1(sp10, D_08671BFC);
-    sp30 = sp3C * _call_via_r1((s32)ent->f20, D_08671C00);
-    sp34 = sp30 >> 11;
-    temp_r0_4 = ent->f0;
-    sp20 = temp_r0_4;
-    temp_r1_2 = ent->f8;
-    sp24 = temp_r1_2;
-    temp_r6_2 = _call_via_r1(var_r10, D_08671C04);
-    temp_r9 = (sp34 * temp_r6_2) >> 16;
-    temp_r9 = _call_via_r1(sp38 + 0x4000, D_08671BFC) * temp_r9;
-    temp_r9 = temp_r9 >> 16;
-    temp_r6_3 = _call_via_r1(var_r7, D_08671C04);
-    temp_r1_3 = (sp34 * temp_r6_3) >> 16;
-    temp_r1_3 = _call_via_r1((var_r7 - spC) + 0x4000, D_08671BFC) * temp_r1_3;
-    temp_r1_3 = temp_r1_3 >> 16;
-    sp20 = temp_r0_4 + ((temp_r9 * sp18) >> 5);
-    sp24 = temp_r1_2 - ((temp_r9 * sp14) >> 5);
-    temp_r9 = (_call_via_r1(var_r10, D_08671C00) * sp3C) >> 16;
-    temp_r1_4 = (_call_via_r1(var_r7, D_08671C00) * sp3C) >> 16;
-    sp20 += temp_r9 * sp14;
-    sp24 += temp_r9 * sp18;
-    temp_r4_5 = temp_r0_4 + ((sp18 * temp_r1_3) >> 5) + sp14 * temp_r1_4;
-    temp_r1_5 = temp_r1_2 - ((sp14 * temp_r1_3) >> 5) + sp18 * temp_r1_4;
-    temp_r7 = temp_r1_4 - temp_r9;
-    sp28 = sub_080C364C(temp_r4_5 - sp20, temp_r7);
-    sp2C = sub_080C364C(temp_r1_5 - sp24, temp_r7);
+    f60 = h >> 16;
+
+    if (ia != -1) {
+        ang <<= 16;
+        t = ia << 16;
+        while (ang < t) {
+            ang += step;
+            start++;
+        }
+        ang >>= 16;
+    }
+    g64 = ang << 16;
+    e56 = ang - v12;
+
+    if (ib != -1) {
+        t = ib << 16;
+        row = g64;
+        while (row > t) {
+            row -= step;
+            endrow--;
+        }
+        g64 = row >> 16;
+    }
+
+    v20 = T1(v16 + 0x4000);
+    v24 = T1(v16);
+    c48 = f60 * T2(*(s16 *)(st + 0x20));
+    d52 = c48 >> 11;
+
+    a32 = *(s32 *)(st + 0x00);
+    a36 = *(s32 *)(st + 0x08);
+
+    b40 = T3(ang);
+    t = d52 * b40 >> 16;
+    b44 = T1(e56 + 0x4000);
+    n = (t * b44) >> 16;
+
+    b40 = T3(g64);
+    t = d52 * b40 >> 16;
+    b44 = T1(g64 - v12 + 0x4000);
+    g64 = (t * b44) >> 16;
+
+    a32 += ((n * v24) >> 5);
+    a36 -= ((n * v20) >> 5);
+    a32 += ((t * v24) >> 5);
+    a36 -= ((t * v20) >> 5);
+
+    b40 = T2(ang) * f60 >> 16;
+    b44 = T2(g64) * f60 >> 16;
+
+    a32 += b40 * v20;
+    a36 += b40 * v24;
+    a32 += b44 * v20;
+    a36 += b44 * v24;
+
+    e56 = b44 - b40;
+    t = a32 - *(s32 *)(st + 0x00);
+    a32 = (a32 - a32);
+    a32 = t;
+
+    d52 = a36;
+    c48 = divInt32(a32, e56);
+    b40 = divInt32(a36 - *(s32 *)(st + 0x08), e56);
+
+    v20 = -v24;
+    v24 = d52;
+
+    c48 = (s32)divInt32(c48, 0x78) >> 4;
+
+    ang = g64;
+    row = (s32)start;
+    loop_goto_1:
+    if (row <= (s32)endrow)
     {
-        s32 tmp = sp14;
-        sp14 = -sp18;
-        sp18 = tmp;
-    }
-    sp30 = sub_080C364C(sp30, 0x78) >> 4;
+        r6 = dst + (row << 4);
+        t = (ang >> 16) - v12 + 0x8000;
+        n = (T3(ang >> 16) * d52) >> 16;
+        n = (n * T1(t)) >> 15;
 
-    var_r10_3 = sp40;
-    var_r8 = e.sp8;
-    if (var_r8 <= arg4) {
-        var_r6 = (Out *)((u32)e.sp4 + ((u32)e.sp8 << 4));
-        do {
-            temp_r5_4 = var_r10_3 >> 16;
-            temp_r4_4 = _call_via_r1((s32)temp_r5_4, D_08671C04);
-            temp_r1_6 = ((sp30 * temp_r4_4) >> 16) * _call_via_r1((s32)(temp_r5_4 - spC) + 0x4000, D_08671BFC);
-            temp_r1_6 = temp_r1_6 >> 15;
-            temp_r0_5 = (temp_r1_6 * sp14) >> 21;
-            var_r6->f0 = (s16)temp_r0_5;
-            var_r6->f6 = (s16)temp_r0_5;
-            temp_r0_6 = (temp_r1_6 * sp18) >> 21;
-            var_r6->f4 = (s16)temp_r0_6;
-            var_r6->f2 = (s16)-temp_r0_6;
-            temp_r1_6 = ((_call_via_r1((s32)temp_r5_4, D_08671C00) * sp3C) >> 16) - temp_r9;
-            var_r6->f8 = (sp20 + sp28 * temp_r1_6) >> 8;
-            var_r6->fC = (sp24 + sp2C * temp_r1_6) >> 8;
-            var_r10_3 += sp1C;
-            var_r6 = (Out *)((u32)var_r6 + 16);
-            var_r8 += 1;
-        } while (var_r8 <= arg4);
+        *(u16 *)(r6 + 0) = (u16)((n * v20) >> 21);
+        *(u16 *)(r6 + 6) = (u16)((n * v20) >> 21);
+        *(u16 *)(r6 + 4) = (u16)((n * v24) >> 21);
+        *(u16 *)(r6 + 2) = (u16)(0 - ((n * v24) >> 21));
+
+        f60 = (T2(ang >> 16) * f60) >> 16;
+
+        *(s32 *)(r6 + 8) = (c48 * (f60 - b40) + a32) >> 8;
+        *(s32 *)(r6 + 12) = (b40 * (f60 - b40) + a36) >> 8;
+
+        ang += step;
+        row++;
+        goto loop_goto_1;
     }
 }

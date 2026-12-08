@@ -4,12 +4,12 @@ extern void sub_08011344(u8 *, u8 *, s16, s32);
 extern void sub_080C31E8(u8 *, u8 *, s32, s32);
 
 void sub_0803A344(u8 *arg0) {
-    u8 *a38;
     u8 *p3C;
     u8 *anim;
     u8 *p48;
+    u8 *a38;
     u8 timer;
-    u8 dec;
+    s32 dec;
     u16 attrs;
     u16 oldAttrs;
 
@@ -17,7 +17,7 @@ void sub_0803A344(u8 *arg0) {
     p3C = *(u8 **)(arg0 + 0x3C);
     anim = p3C + 0x34;
     p48 = p3C + 0x48;
-    if (*(s16 *)(a38 + 0x20) == 0) {
+    if (*(s16 *)(p3C + 0x20) == 0) {
         *(u8 *)(*(u8 **)(arg0 + 0x30) + 0x80) = 1;
     }
     if (((u32)*(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) > 9U) &&
@@ -25,8 +25,8 @@ void sub_0803A344(u8 *arg0) {
         timer = sub_08005820(3);
         *(u8 *)(p48 + 0xC) = timer;
         dec = *(u8 *)(p48 + 0xD) - 1;
-        *(volatile u8 *)(p48 + 0xD) = dec;
-        if (dec == 0) {
+        *(u8 *)(p48 + 0xD) = dec;
+        if ((u8)dec == 0) {
             *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = 0;
             sub_080C31E8(arg0 + 0x18, arg0 + 0x22, 0, *(s32 *)0x08671BD0);
             return;

@@ -24,6 +24,7 @@ void sub_080BF570(void)
             *(vu16 *)0x04000012 = *(u16 *)(savedState + 0x13AC);
             *bldcnt = *(u16 *)(savedState + 0x13A6);
             bldyValue = *(u16 *)(savedState + 0x13A8);
+            do { *bldy = bldyValue; } while (0);
         } else {
             u16 *win0;
             u32 stat;
@@ -44,8 +45,8 @@ void sub_080BF570(void)
             *(vu16 *)0x04000012 = *(u16 *)(0x020231F4 + offset);
             *bldcnt = 0x20FE;
             bldyValue = 6;
+            do { *bldy = bldyValue; } while (0);
         }
-        *bldy = bldyValue;
         {
             u32 stat = *dispStat & vblankBit;
             if (stat != 0) {

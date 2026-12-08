@@ -1,10 +1,10 @@
-extern void sub_080BFBEC(void *a, void *b);
-extern void sub_080BFBD2(void *a, void *b, s32 *c, s32 d);
+extern void ld_r3_tp_adr_i(void *a, void *b);
+extern void chk_adr_r2(void *a, void *b, s32 *c, s32 d);
 extern void sub_080BFB68(void *p);
 
 void sub_080BFCDC(void *a, void *self, u32 b, s32 val) {
     u8 x;
-    sub_080BFBEC(a, self);
+    ld_r3_tp_adr_i(a, self);
     ((u8 *)self)[0x12] = (u8)val;
     x = ((u8 *)self)[0x00];
     x |= 0x03;
@@ -21,11 +21,11 @@ void sub_080BFCAC(void *arg0, void *arg1) {
     idx = (p[0] * 3) * 4;
     base = *(s32 **)((u8 *)arg0 + 0x30);
     t = (s32 *)((u8 *)base + idx);
-    sub_080BFBD2(arg0, arg1, t, t[0]);
+    chk_adr_r2(arg0, arg1, t, t[0]);
     *(s32 *)((u8 *)arg1 + 0x24) = t[0];
-    sub_080BFBD2(arg0, arg1, t + 1, t[1]);
+    chk_adr_r2(arg0, arg1, t + 1, t[1]);
     *(s32 *)((u8 *)arg1 + 0x28) = t[1];
-    sub_080BFBD2(arg0, arg1, t + 2, t[2]);
+    chk_adr_r2(arg0, arg1, t + 2, t[2]);
     *(s32 *)((u8 *)arg1 + 0x2C) = t[2];
 }
 

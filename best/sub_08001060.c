@@ -12,6 +12,7 @@ s32 sub_08001060(s32 arg0, s32 arg1) {
     s32 curKey;
     s32 next;
     s32 neg;
+    s32 hash;
     ret = 0;
     node = sub_08001034();
     if (node == 0) return -1;
@@ -19,8 +20,9 @@ s32 sub_08001060(s32 arg0, s32 arg1) {
     *(s32 *)node = arg1;
     gs = base - 24;
     *(u32 *)gs |= 0x40000000;
+    hash = *(u16 *)(gs + 12) << 2;
     buckets = base + 0x100;
-    cur = *(u8 **)(buckets + (*(u16 *)(gs + 12) << 2));
+    cur = *(u8 **)(buckets + hash);
     if (cur == 0) goto empty;
     curKey = *(s16 *)(cur + 4);
     if (arg0 > curKey) goto walk;
@@ -34,13 +36,13 @@ walk:
     neg = -1;
     if (next == -1) goto check;
     if (curKey > arg0) goto insbefore;
-    do {
+    loop_0: {
         neg = -1;
         prev = cur;
         cur = base + (next << 3);
         next = *(s16 *)(cur + 6);
         if (next == -1) goto check;
-    } while (*(s16 *)(cur + 4) <= arg0);
+    } if (*(s16 *)(cur + 4) <= arg0) { goto loop_0; }
 insbefore:
     if (*(s16 *)(cur + 6) != -1) cur = prev;
 check:

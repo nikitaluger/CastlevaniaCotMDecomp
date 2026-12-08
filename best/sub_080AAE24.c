@@ -18,7 +18,7 @@ extern u8 D_080CB2B8[];
 extern u8 D_081021C4[];
 
 void sub_080AAE24(void *arg0) {
-    s32 sp4;
+    volatile s32 sp4;
     void *sp8;
     s32 temp_r8;
     void *temp_r0_2;

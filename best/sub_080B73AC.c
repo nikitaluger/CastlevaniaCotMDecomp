@@ -39,5 +39,6 @@ void sub_080B73AC(void *arg0, s32 arg1) {
         v = (*(u16 *)(((Arg0 *)arg0)->m38 + 2) & 0x10) ? 1 : -1;
         obj->m6C = v;
         obj->m70 = arg1;
+obj->m6C = v;
     }
 }

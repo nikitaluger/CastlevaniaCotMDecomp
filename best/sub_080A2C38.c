@@ -12,6 +12,8 @@ void sub_080A2C38(u8 *self)
     s32 off;
     u32 base2;
     s32 *tp;
+    s32 *cur;
+    s32 *up;
     u8 *flagp;
     s32 cnt;
     s32 max;
@@ -20,37 +22,42 @@ void sub_080A2C38(u8 *self)
 
     slotbase = *(u8 **)(self + 0x3C);
     p = (s32 *)(slotbase + 0x48);
+    i = 0;
     q = (s32 *)(slotbase + 0x74);
-    for (i = 0; i <= 10; i++) {
+    cur = p;
+    for (; i <= 10; i++) {
         off = i << 2;
         base2 = (u32)((u8 *)p + 0x2C);
-        tp = (s32 *)(off + base2);
+        tp = (s32 *)(base2 + off);
         if (*tp != 0) {
             (*tp)--;
             if (*tp == 0) {
-                p[i] = sub_080A2E38(i);
+                *cur = sub_080A2E38(i);
             }
         }
+        cur++;
     }
     flagp = self + 0x4C;
     if (*flagp != 0) {
         cnt = 0;
-        max = *(s32 *)(self + 0x5C);
+        tp = p;
         for (i = 10; i >= 0; i--) {
-            if (p[i] != 0) {
+            if (*tp != 0) {
                 cnt++;
             }
+            tp++;
         }
-        for (i = 0; i < max; i++) {
+        for (i = 0; (u32)i < *(u32 *)(self + 0x5C); i++) {
             pick = sub_08005820(cnt);
             seen = -1;
             for (j = 0; j <= 10; j++) {
-                if (p[j] != 0) {
+                up = (s32 *)((u32)p + (j << 2));
+                if (*up != 0) {
                     seen++;
-                    if (seen == pick) {
+                    if (pick == seen) {
                         sub_080A2E74();
-                        p[j] = 0;
-                        q[j] = 0x5A;
+                        *up = 0;
+                        *(s32 *)((u32)q + (j << 2)) = 0x5A;
                         break;
                     }
                 }

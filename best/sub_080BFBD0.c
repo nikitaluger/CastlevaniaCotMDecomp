@@ -1,6 +1,6 @@
-void sub_080BFBD0(void *r0, void *r1, u8 *r2)
-{
-    /* falls through in asm? */
-    (void)r0; (void)r1;
-    *(volatile u8 *)r2;
+/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
+/* Warning: missing "bx $lr" in last block of sub_080BFBD0 (initial). */
+
+void sub_080BFBD0(u8 *arg2) {
+
 }

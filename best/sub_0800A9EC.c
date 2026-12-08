@@ -27,9 +27,11 @@ void sub_0800A9EC(void *arg0) {
     void *temp_r4;
     void *var_r2;
 
+    do {
     temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 0x3C);
     M2C_FIELD(M2C_FIELD(temp_r4, M2C_UNK **, 0x630), s8 *, 0x40) = 0;
     temp_r6 = M2C_FIELD(temp_r4, u8 *, 0x639);
+    } while (0);
     if (temp_r6 != 0) {
         sub_08005E80(0x15C);
         sub_08007ED0();

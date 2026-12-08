@@ -2,6 +2,8 @@ extern void sub_08000E98(s32, void *, void *, s32, s32);
 
 void sub_0800BDBC(u8 *arg0, void *arg1, s32 arg2)
 {
+    u32 base;
+    u32 *tile;
     volatile u32 *dma;
     u8 *src = arg0;
     u8 *dst = (u8 *)arg1;
@@ -21,11 +23,11 @@ void sub_0800BDBC(u8 *arg0, void *arg1, s32 arg2)
         if ((i & 1) != 0) {
             if (id != 0) {
                 u32 j;
-                u32 base = (id - 1) << 4;
+                base = (id - 1) << 4;
                 for (j = 0; j <= 15; j++) {
                     u32 row = (j >> 3) << 2;
                     u32 col = (j & 7) << 2;
-                    u32 *tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
+                    tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
                     *dst++ = ((u8 *)tile)[col + 0];
                     tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
                     *dst++ = ((u8 *)tile)[col + 1];
@@ -37,7 +39,7 @@ void sub_0800BDBC(u8 *arg0, void *arg1, s32 arg2)
                 for (j = 0; j <= 15; j++) {
                     u32 row = ((j >> 3) + 2) << 2;
                     u32 col = (j & 7) << 2;
-                    u32 *tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
+                    tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
                     *dst++ = ((u8 *)tile)[col + 0];
                     tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
                     *dst++ = ((u8 *)tile)[col + 1];
@@ -48,7 +50,7 @@ void sub_0800BDBC(u8 *arg0, void *arg1, s32 arg2)
             }
         } else {
             if (id != 0) {
-                u32 base = (id - 1) << 4;
+                base = (id - 1) << 4;
                 dma[0] = *(u32 *)((u8 *)0x0866CC18 + base);
                 dma[1] = (u32)dst;
                 dma[2] = 0x84000008;

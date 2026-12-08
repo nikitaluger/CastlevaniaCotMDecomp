@@ -1,6 +1,6 @@
 void sub_080C082C(u32);
 void sub_080C2F1C(u32 *, void *, u32);
-void sub_080C0064(void);
+void MP2K_event_nxx(void);
 void sub_080C1760(void);
 
 /* Initializes the sound driver: resets the sound channels and sound DMA,

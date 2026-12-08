@@ -1,21 +1,17 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
-u16 *sub_08001534(s32 arg0, s32 arg1) {
-    u32 temp_r0;
-    u32 var_r2;
+extern u8 *D_02025B74;
 
-    var_r2 = arg1 + 0xBC;
-    temp_r0 = *(u32 *)0x02025B74;
-    if (var_r2 < temp_r0) {
-loop_2:
-        if ((0x3FFF & *(s32 *)var_r2) == (arg0 & 0x3FFF)) {
-            return (u16 *) var_r2;
-        }
-        var_r2 += 0xBC;
-        if (var_r2 >= temp_r0) {
-            goto block_5;
-        }
-        goto loop_2;
+u8 *sub_08001534(u32 key, u32 offset)
+{
+    u32 match = key & 0x3FFF;
+    u8 *p = (u8 *)(offset + 0xBC);
+
+    while (p < D_02025B74)
+    {
+        if ((*(u16 *)p & 0x3FFF) == match)
+            return p;
+
+        p += 0xBC;
     }
-block_5:
-    return NULL;
+
+    return 0;
 }

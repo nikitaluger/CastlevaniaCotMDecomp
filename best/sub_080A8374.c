@@ -17,8 +17,8 @@ void sub_080A8374(s32 a, s32 b, s32 c, s32 da, s32 db, s32 dc, u8 *p)
     *(s32 *)(p + 8) = 0;
     *(s32 *)(p + 0xC) = 0;
 
-    e = p + 4;
     i = 1;
+    e = p + 4;
     off1 = 0;
     off2 = 0x14;
 

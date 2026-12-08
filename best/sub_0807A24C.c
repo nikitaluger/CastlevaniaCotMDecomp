@@ -1,111 +1,68 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+s32 stepDelayTimer(void *arg0, s32 arg1);
+void playSound(u16 songId);
+void sub_080168C4(void);
+void *sub_080168F8(void);
+s32 sub_0806D518(void *arg0, void *arg1, void *arg2);
+void sub_0806D588(void *arg0, void *arg1);
+void sub_0806D330(void *arg0, void *arg1);
+void sub_080C31E4(void *arg0, void *arg1, s32 arg2);
+extern s32 gScriptCmdCallbackTable;
 
-M2C_UNK sub_08003740(void *);                       /* extern */
-M2C_UNK sub_08005E80(s32);                          /* extern */
-M2C_UNK sub_080168C4();                             /* extern */
-void *sub_080168F8();                               /* extern */
-M2C_UNK sub_0806D330(void *, u16 *);                /* extern */
-s32 sub_0806D518(void *, u16 *, void *);            /* extern */
-M2C_UNK sub_0806D588(u16 *, void *);                /* extern */
-M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
-M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
+void sub_0807A24C(void *arg0)
+{
+    u8 *base;
+    u8 *inner;
+    u16 *field38;
+    u8 *innerCopy;
+    u8 *timer;
+    u8 *ws;
+    u8 *ws14;
+    void *node;
+    s32 value;
+    s32 zero;
 
-typedef struct {
-    char pad0[0x22];
-    s16 m22;
-    s32 m24;
-    char pad28[0x10];
-    void *m38;
-    char pad3C[0x30];
-    void *m6C;
-} Rec_sub_0807A24C_arg0;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-    s32 m8;
-    s32 mC;
-    s32 m10;
-    s32 m14;
-    char pad18[0x14];
-    void *m2C;
-    char pad30[0x1C];
-    void *m4C;
-    u8 m50;
-} Rec_sub_0807A24C_temp_r7;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-} Rec_sub_0807A24C_temp_r6;
-typedef struct {
-    char pad0[0x1];
-    u8 m1;
-    char pad2[0x6];
-    s32 m8;
-} Rec_sub_0807A24C_temp_r0_4;
-
-void sub_0807A24C(void *arg0) {
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    u16 *temp_r0;
-    void *temp_r0_4;
-    void *temp_r6;
-    void *temp_r7;
-
-    temp_r6 = (((Rec_sub_0807A24C_arg0 *) arg0)->m6C);
-    temp_r7 = temp_r6 + 4;
-    temp_r0 = (((Rec_sub_0807A24C_arg0 *) arg0)->m38);
-    if (sub_0806D518(arg0, temp_r0, temp_r7) == 0) {
-        temp_r0_2 = (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC) + 0x4000;
-        (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC) = temp_r0_2;
-        if (temp_r0_2 > 0x80000) {
-            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC) = 0x80000;
-        }
-        (((Rec_sub_0807A24C_temp_r6 *) temp_r6)->m4) = (s32) ((((Rec_sub_0807A24C_temp_r6 *) temp_r6)->m4) + (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m8));
-        (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m4) = (s32) ((((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m4) + (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->mC));
-        temp_r0_3 = (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) - 1;
-        (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) = temp_r0_3;
-        if (temp_r0_3 == 0) {
-            sub_08005E80(0x14C);
-            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) = 0x1E;
-        }
-        sub_080168C4();
-loop_7:
-        temp_r0_4 = sub_080168F8();
-        if (temp_r0_4 != NULL) {
-            if ((((Rec_sub_0807A24C_temp_r0_4 *) temp_r0_4)->m8) != (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m2C)) {
-                goto loop_7;
-            }
-            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m4C) = temp_r0_4;
-            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m50) = (u8) (((Rec_sub_0807A24C_temp_r0_4 *) temp_r0_4)->m1);
-            M2C_FIELD((((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m2C), s16 *, 0x16) = 5;
-            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m10) = 0x12C;
-            (((Rec_sub_0807A24C_temp_r7 *) temp_r7)->m14) = 1;
-            M2C_FIELD((((((Rec_sub_0807A24C_arg0 *) arg0)->m22) * 2) + arg0), s8 *, 0x19) = 0;
-            sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *(s32 *)0x08671BB0);
-        }
-        *temp_r0 = *(u16 *)0x020278B2;
-        sub_08003740(temp_r6 + 0x20);
-        sub_0806D588(temp_r0, temp_r7);
-        if ((*(u8 *)0x0202772A == 0x1C) || ((*(u8 *)0x020274DD == 0) && (M2C_FIELD((void *)0x02025FF0, s32 *, 0x10) != 0))) {
-            sub_080C31E0(arg0, (((Rec_sub_0807A24C_arg0 *) arg0)->m24));
-            return;
-        }
-        sub_0806D330(arg0, temp_r0);
+    base = *(u8 **)((u8 *)arg0 + 0x6C);
+    inner = base + 4;
+    field38 = *(u16 **)((u8 *)arg0 + 0x38);
+    innerCopy = inner;
+    if (sub_0806D518(arg0, field38, innerCopy) != 0)
+        return;
+    value = *(s32 *)(innerCopy + 0x0C) + 0x4000;
+    *(s32 *)(innerCopy + 0x0C) = value;
+    if (value > 0x80000)
+        *(s32 *)(innerCopy + 0x0C) = 0x80000;
+    *(s32 *)(base + 4) = *(s32 *)(base + 4) + *(s32 *)(innerCopy + 8);
+    *(s32 *)(innerCopy + 4) = *(s32 *)(innerCopy + 4) + *(s32 *)(innerCopy + 0x0C);
+    value = *(s32 *)(innerCopy + 0x14) - 1;
+    *(s32 *)(innerCopy + 0x14) = value;
+    if (value == 0) {
+        playSound(0x14C);
+        *(s32 *)(innerCopy + 0x14) = 0x1E;
     }
+    sub_080168C4();
+    timer = base + 0x20;
+    for (node = sub_080168F8(); node != NULL; node = sub_080168F8()) {
+        if (*(s32 *)((u8 *)node + 8) == *(s32 *)(inner + 0x2C)) {
+            *(void **)(inner + 0x4C) = node;
+            { u8 nodeByte = *(u8 *)((u8 *)node + 1); *(u8 *)(inner + 0x50) = nodeByte; }
+            zero = 0;
+            *(s16 *)(*(u8 **)(inner + 0x2C) + 0x16) = 5;
+            *(s32 *)(innerCopy + 0x10) = 0x12C;
+            *(s32 *)(innerCopy + 0x14) = 1;
+            *(u8 *)((u8 *)arg0 + *(s16 *)((u8 *)arg0 + 0x22) * 2 + 0x19) = (u8)zero;
+            sub_080C31E4((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, gScriptCmdCallbackTable);
+            break;
+        }
+    }
+    ws = (u8 *)0x02025FF0;
+    *field38 = *(u16 *)(ws + 0x18C2);
+    stepDelayTimer(timer, (s32)field38);
+    sub_0806D588(field38, innerCopy);
+    ws14 = ws + 0x14ED;
+    if (*(u8 *)(ws + 0x173A) == 0x1C ||
+        (*ws14 == 0 && *(s32 *)(ws + 0x10) != 0)) {
+        ((void (*)(void *))(*(void **)((u8 *)arg0 + 0x24)))(arg0);
+        return;
+    }
+    sub_0806D330(arg0, field38);
 }

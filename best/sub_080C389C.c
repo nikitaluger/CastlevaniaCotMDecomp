@@ -55,10 +55,10 @@ loop_11:
             var_r0 -= var_r1;
         }
         temp_r4 = var_r1 >> 1;
-        if (var_r0 >= temp_r4) {
+        do { if (var_r0 >= temp_r4) {
             var_r0 -= temp_r4;
             var_r2 = ROTATE_RIGHT(var_r3, 1);
-        }
+        } } while (0);
         temp_r4_2 = var_r1 >> 2;
         if (var_r0 >= temp_r4_2) {
             var_r0 -= temp_r4_2;

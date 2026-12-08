@@ -23,23 +23,24 @@ void sub_080C0270(void *arg1) {
     u8 var_r3;
     void *var_r1;
 
-    temp_r2 = M2C_FIELD(unset_r1, u8 **, 0x40);
+    temp_r2 = (*(u8 **)((s8 *)unset_r1 + 0x40));
     var_r3 = *temp_r2;
     if ((u32) var_r3 < 0x80U) {
-        M2C_FIELD(unset_r1, u8 *, 5) = var_r3;
-        M2C_FIELD(unset_r1, M2C_UNK **, 0x40) = (void *) (temp_r2 + 1);
+        (*(u8 *)((s8 *)unset_r1 + 5)) = var_r3;
+        (*(s32 **)((s8 *)unset_r1 + 0x40)) = (void *) (temp_r2 + 1);
+        do { var_r1 = (*(s32 **)((s8 *)unset_r1 + 0x20)); } while (0);
     } else {
-        var_r3 = M2C_FIELD(unset_r1, u8 *, 5);
+        var_r3 = (*(u8 *)((s8 *)unset_r1 + 5));
+        do { var_r1 = (*(s32 **)((s8 *)unset_r1 + 0x20)); } while (0);
     }
-    var_r1 = M2C_FIELD(unset_r1, M2C_UNK **, 0x20);
     if (var_r1 != NULL) {
 loop_5:
-        temp_r2_2 = M2C_FIELD(var_r1, u8 *, 0);
-        if ((temp_r2_2 & 0x83) && !(temp_r2_2 & 0x40) && (M2C_FIELD(var_r1, u8 *, 0x11) == var_r3)) {
-            M2C_FIELD(var_r1, u8 *, 0) = (u8) (temp_r2_2 | 0x40);
+        temp_r2_2 = (*(u8 *)((s8 *)var_r1 + 0));
+        if ((temp_r2_2 & 0x83) && !(temp_r2_2 & 0x40) && ((*(u8 *)((s8 *)var_r1 + 0x11)) == var_r3)) {
+            (*(u8 *)((s8 *)var_r1 + 0)) = (u8) (temp_r2_2 | 0x40);
             return;
         }
-        var_r1 = M2C_FIELD(var_r1, M2C_UNK **, 0x34);
+        var_r1 = (*(s32 **)((s8 *)var_r1 + 0x34));
         if (var_r1 == NULL) {
 
         } else {

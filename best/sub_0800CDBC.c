@@ -1,50 +1,35 @@
+extern u8 gCameraState[];
+extern u8 D_020278D0[];
+extern u8 D_080CAFA8[];
 extern void sub_080C31E0(void *, void *);
-extern void sub_080C31E4(void *, void *, void *);
+extern void startScriptStep(void *, void *, void *);
 
-void sub_0800CDBC(void *arg0)
+void sub_0800CDBC(u8 *self)
 {
-    u8 *self;
-    u8 *cam;
-    u8 *table;
-    u8 *menu;
-    u8 *idxp;
-    u32 mask;
-    u32 idx;
-    u16 v;
-    u32 off;
-    u8 *base;
-    u8 step;
-    void **callbacks;
-    void **scriptCallbacks;
+    u16 __repair_narrow_0;
+    u8 *base = gCameraState;
+    u8 *tbl = D_080CAFA8;
+    u8 *r4;
+    void **lit;
+    u32 o;
 
-    self = (u8 *)arg0;
-    cam = (u8 *)0x02021E90;
-    mask = 0xDFFF;
-    *(u16 *)(cam + (0x93 << 5)) = *(u16 *)(cam + (0x93 << 5)) & mask;
-    table = (u8 *)0x080CAFA8;
-    menu = (u8 *)0x020278D0;
-    idxp = menu + 0x64;
-    idx = *idxp * 4;
-    v = (*(u8 *)(table + idx + 1) << 8) | (*(u8 *)(table + idx) << 2);
-    *(u16 *)(cam + 0x1262) = v;
-    if (*(u8 *)(table + idx + 2) == 0xFF) {
-        *(u16 *)(cam + (0x95 << 5)) = *(u16 *)(cam + (0x95 << 5)) | (0x80 << 6);
+    *(u16 *)(base + 0x1260) &= 0xDFFF;
+    o = D_020278D0[0x64] * 4;
+    __repair_narrow_0 = (u16) ((tbl[o + 1] << 8) | (tbl[o] << 2));
+    *(u16 *)(base + 0x1262) = __repair_narrow_0;
+    if (tbl[D_020278D0[0x64] * 4 + 2] == 0xFF) {
+        *(u16 *)(base + 0x12A0) |= 0x2000;
     } else {
-        *(u16 *)(cam + (0x95 << 5)) = *(u16 *)(cam + (0x95 << 5)) & mask;
-        idx = *idxp * 4;
-        v = (*(u8 *)(table + idx + 3) << 8) | (*(u8 *)(table + idx) << 2);
-        *(u16 *)(cam + 0x12A2) = v;
+        *(u16 *)(base + 0x12A0) &= 0xDFFF;
+        o = D_020278D0[0x64] * 4;
+        *(u16 *)(base + 0x12A2) = (u16)((tbl[o + 3] << 8) | (tbl[o + 2] << 2));
     }
-    *(u8 *)(menu + 0x67) = 0;
-    off = (*(s16 *)(self + 0x22)) * 2;
-    *(u8 *)(self + off + 0x19) = 0;
-    base = self + 0x18;
-    scriptCallbacks = (void **)0x08671BB0;
-    sub_080C31E4(base, self + 0x22, *scriptCallbacks);
-    off = (*(s16 *)(self + 0x22)) * 2;
-    *(u8 *)(self + off + 0x19) = *(u8 *)(self + off + 0x19) + 1;
-    off = (*(s16 *)(self + 0x22)) * 2;
-    step = *(base + off);
-    callbacks = *(void **)(self + 0x14);
-    sub_080C31E0(self, callbacks[step]);
+    D_020278D0[0x67] = 0;
+    *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
+    lit = (void **)0x08671BB0;
+    r4 = self + 0x18;
+    startScriptStep(r4, self + 0x22, *lit);
+    (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19))++;
+    r4 += *(s16 *)(self + 0x22) * 2;
+    sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)r4 * 4));
 }

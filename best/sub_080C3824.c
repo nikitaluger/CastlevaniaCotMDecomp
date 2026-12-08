@@ -34,17 +34,21 @@ s32 sub_080C3824(u32 arg0, u32 arg1) {
         var_r3 = 1;
         var_r2 = 0;
         if (var_r0 >= var_r1) {
-loop_3:
-            if ((var_r1 < 0x10000000U) && (var_r1 < var_r0)) {
-                var_r1 *= 0x10;
-                var_r3 *= 0x10;
-                goto loop_3;
+            while (1) {
+                if ((var_r1 < 0x10000000U) && (var_r1 < var_r0)) {
+                    var_r1 *= 0x10;
+                    var_r3 *= 0x10;
+                } else {
+                    break;
+                }
             }
-loop_7:
-            if ((var_r1 < 0x80000000U) && (var_r1 < var_r0)) {
-                var_r1 *= 2;
-                var_r3 *= 2;
-                goto loop_7;
+            while (1) {
+                if ((var_r1 < 0x80000000U) && (var_r1 < var_r0)) {
+                    var_r1 *= 2;
+                    var_r3 *= 2;
+                } else {
+                    break;
+                }
             }
 loop_10:
             if (var_r0 >= var_r1) {

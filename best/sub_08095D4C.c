@@ -28,6 +28,8 @@ void sub_08095D4C(void *entity) {
 
     {
         u8 *sprite;
+        u32 newFlags;
+        s32 zero;
         sprite = *(u8 **)((u8 *)flags + 4);
 
         *(s32 *)(motion + 0) = (s32)*(s16 *)sprite << 16;
@@ -48,12 +50,10 @@ callAndReturn:
             sub_080C31E0(self, *(void **)(self + 0x24));
             return;
         }
-    }
 
-    {
-        s32 zero;
+        newFlags = *(u16 *)(self + 2) | 0x1000;
         zero = 0;
-        *(u16 *)(self + 2) |= 0x1000;
+        *(u16 *)(self + 2) = newFlags;
         slot = *(s16 *)(self + 0x22);
         *(u8 *)(self + slot * 2 + 0x19) = zero;
     }

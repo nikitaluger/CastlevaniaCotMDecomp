@@ -24,7 +24,7 @@ s32 sub_080AAB74(u8 arg0)
     s32 r;
     s32 x0;
     s32 x1;
-    void *vtbl;
+    void **vtbl;
 
     p = D_081021B4;
     sign = -1;
@@ -34,10 +34,10 @@ s32 sub_080AAB74(u8 arg0)
         sign = 1;
     }
     scale = (u32)(sub_08005820(0x80 << 0xD) + (0xB0 << 0xE)) >> 8;
-    vtbl = D_08671BFC;
-    r = sub_080C31E0((void *)(v + (0x80 << 7)), vtbl);
+    vtbl = (void **)0x08671BFC;
+    r = sub_080C31E0((void *)(v + (0x80 << 7)), *vtbl);
     x0 = p.q[arg0].a + ((r >> 8) * scale);
-    r = sub_080C31E0((void *)v, vtbl);
+    r = sub_080C31E0((void *)v, *vtbl);
     x1 = p.q[arg0].b + ((r >> 8) * scale);
     sub_080AAB3C(x0, x1, sign);
     return 0;

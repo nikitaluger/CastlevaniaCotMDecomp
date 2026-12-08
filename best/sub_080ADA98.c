@@ -41,6 +41,6 @@ void sub_080ADA98(u8 *arg0) {
     animIndex = *(s16 *)(self + 0x22);
     if (self[animIndex * 2 + 0x19] == 0x16) {
         self[animIndex * 2 + 0x19] = 0;
-        sub_080C31E4(self + 0x18, self + 0x22, gScriptCmdCallbackTable);
+        { const s32 *gScriptCmdCallbackTable_ptr = &gScriptCmdCallbackTable; sub_080C31E4(self + 0x18, self + 0x22, *gScriptCmdCallbackTable_ptr); }
     }
 }

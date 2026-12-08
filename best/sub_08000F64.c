@@ -1,7 +1,7 @@
 extern void *sub_08000DC4(void **list);
 extern void sub_08000DD8(void **head, void *node);
 
-extern s16 D_080C4214[];
+extern struct { s16 value; } D_080C4214[];
 extern void *D_0866C1AC[];
 extern void *D_020223BC[];
 extern void *D_020223B8;
@@ -11,7 +11,7 @@ void sub_08000F64(void)
     s32 var_r2;
 
     for (var_r2 = 0; var_r2 <= 1; var_r2++) {
-        s16 temp_r4 = D_080C4214[var_r2];
+        s16 temp_r4 = D_080C4214[var_r2].value;
         s32 var_r1;
 
         for (var_r1 = 0; var_r1 <= 1; var_r1++) {

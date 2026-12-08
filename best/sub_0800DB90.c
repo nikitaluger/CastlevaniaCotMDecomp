@@ -1,156 +1,150 @@
-extern void sub_08005E80(s32);
-extern void sub_0800EC20(s32);
-extern void sub_0800ECF8(void);
-extern void sub_0800EDAC(s32);
-extern void sub_0800EF3C(u8);
-extern void sub_0800F040(void);
-extern void sub_0800F124(u8);
-extern void sub_0800F1D8(u8, u8);
-extern void sub_0800F3C8(u8, s32);
-extern s32 sub_0800FF3C(u8);
-extern void sub_0806D930(s32);
-extern void sub_080C2E68(s32, s32, s32);
-extern void sub_080C31E0(void *, s32);
-extern void sub_080C31E4(void *, void *, s32);
-extern void sub_080C31E8(void *, void *, s32, s32);
-extern u8 D_02025368[];
-extern u8 D_020278D0[];
-extern const u8 D_060072B2[];
-extern u32 D_08671BC0;
-extern u32 D_08671BD0;
-struct E_arg
+extern void sub_08005E80(u16 snd);
+extern s32 sub_0800FF3C(s32 id);
+extern void sub_0806D930(u8 *a);
+extern void sub_0800F124(s32 a);
+extern void sub_0800F1D8(s32 a, s32 b);
+extern void sub_0800F3C8(s32 a, s32 b);
+extern void loadEquippedItemTiles(void);
+extern void drawRecordPanel(void);
+extern void loadStateGraphicsSet(u8 *a);
+extern void sub_0800EDAC(s32 a);
+extern void loadMenuGfx(s32 a);
+extern void copyBytes(u8 *src, u8 *dst, s32 n);
+extern void startScriptStep(u8 *a, u8 *b, u32 fn);
+extern void sub_080C31E4(u8 *a, u8 *b, u32 fn);
+extern void sub_080C31E8(u8 *a, u8 *b, u32 fn, s32 c);
+extern void sub_080C31E0(u8 *a, u32 fn);
+
+s32 sub_0800DB90(u8 *obj)
 {
-  u8 _0[0x14];
-  u32 f14;
-  u8 f18;
-  u8 f19;
-  u8 _1A[6];
-  s16 f22;
-};
+    u8 *gs;      /* gGameStatus 0x02025368 */
+    u8 *ms;      /* gMenuState  0x020278D0 */
 
-void sub_0800DB90(struct E_arg *arg0)
-{
-  u8 *b1 = D_02025368;
-  u8 *b2 = D_020278D0;
-  s8 *pidx = (s8 *) (b2 + 0x6A);
-  s8 idx = *pidx;
-  u8 t4;
-  u8 sel;
-  u32 tmp;
-  u8 *e;
+    u8 *e;
+    s32 ix;      /* the argument (r8) */
+    s32 st;      /* *(s8 *)(hi + ix) */
+    u8 c;
+    u8 *p;
+    s32 w;
+    u8 *q;
+    s32 v;
 
-  t4 = *(u8 *) (b2 + (0x73 + (s8) (*(u8 *) (b2 + 0x6B + idx))) + (idx << 5));
-  if ((u8) idx <= 2)
-  {
-    sub_08005E80(0x137);
-    if (t4 != 0)
-    {
-      u8 *p = b1 + 0x384;
-      p[t4]--;
-      switch (*pidx)
-      {
-        case 0:
-          sel = 0x306;
-          break;
+    gs = (u8 *)0x02025368;
+    ms = (u8 *)0x020278D0;
+    ix = (s32)obj;
+    st = *(s8 *)((gs + 0x6A) + ix);
+    p = (u8 *)(ms + 0x73 + st * 32 + (*(u8 *)(gs + 0x6B + ix + st * 32)) + ix);
 
-        case 1:
-          sel = 0x307;
-          break;
-
-        case 2:
-          sel = 0x308;
-          break;
-
-      }
-      p[b1[sel]]++;
-    }
-    else
-    {
-      switch (*pidx)
-      {
-        case 0:
-          (b1 + 0x384)[b1[0x306]]++;
-          b2[0x42] = t4;
-          break;
-
-        case 1:
-          (b1 + 0x384)[b1[0x307]]++;
-          b2[0x43] = t4;
-          break;
-
-        case 2:
-          (b1 + 0x384)[b1[0x308]]++;
-          b2[0x44] = t4;
-          break;
-
-      }
-    }
-    sub_080C2E68((s32) (b1 + 0x2C4), (s32) b2, 0x48);
-    sub_0806D930((s32) (b1 + 0x2C4));
-  }
-  else
-  {
-    if (idx == 3)
-    {
-      if (sub_0800FF3C(t4) != 0)
-      {
-        (b1 + 0x384)[t4]--;
+    if (ix <= 2) {
         sub_08005E80(0x137);
-      }
-      else
-      {
+        if (p == 0) {
+            if (st == 0) {
+                v = 0x0306;
+                q = ms + v;
+                e = (u8 *)(ms + 0x384);
+                e[*q]++;
+                goto after_switch;
+            }
+            if (st == 1) {
+                v = 0x0307;
+                q = ms + v;
+                e = (u8 *)(ms + 0x384);
+                e[*q]++;
+                goto after_switch;
+            }
+            if (st == 2) {
+                v = 0x308;
+                q = ms + v;
+                e = (u8 *)(ms + 0x384);
+                e[*q]++;
+                goto after_switch;
+            }
+            goto after_switch;
+        } else {
+            if (st == 0) {
+                v = 0x0306;
+                q = ms + v;
+                e = (u8 *)(ms + 0x384);
+                e[*q]++;
+                *(u8 *)(ms + 0x42) = *p;
+                goto after_switch;
+            }
+            if (st == 1) {
+                v = 0x0307;
+                q = ms + v;
+                e = (u8 *)(ms + 0x384);
+                e[*q]++;
+                *(u8 *)(ms + 0x43) = *p;
+                goto after_switch;
+            }
+            if (st == 2) {
+                v = 0x308;
+                q = ms + v;
+                e = (u8 *)(ms + 0x384);
+                e[*q]++;
+                *(u8 *)(ms + 0x44) = *p;
+                goto after_switch;
+            }
+            goto after_switch;
+        }
+    }
+
+    if (ix != 3) {
+        goto after_switch;
+    }
+    if (sub_0800FF3C(ix) == 0) {
         sub_08005E80(0x140);
-      }
-      sub_0806D930((s32) (b1 + 0x2C4));
-      sub_080C2E68((s32) b2, (s32) (b1 + 0x2C4), 0x48);
+    } else {
+        e = (u8 *)(ms + 0x384);
+        e[p - ms]--;
+        sub_08005E80(0x137);
     }
-  }
-  sub_0800F124((u8) idx);
-  if (idx == 1)
-  {
-    sub_0800F124(2);
-  }
-  else
-  {
-    if (idx == 2)
-    {
-      sub_0800F124(1);
+    e = (u8 *)(ms + 0x2C4);
+    sub_0806D930(e);
+    copyBytes(ms, e, 0x48);
+
+after_switch:
+    sub_0800F124((u8)ix);
+    if (ix == 1) {
+        sub_0800F124(2);
+    } else if (ix == 2) {
+        sub_0800F124(1);
     }
-  }
-  b2[0x69] = (b2[0x69] + 1) & 1;
-  sub_0800F1D8((u8) idx, b2[0x69]);
-  sub_0800F3C8(b2[0x69], 0);
-  sub_0800F040();
-  sub_0800ECF8();
-  sub_0800EC20((s32) D_060072B2);
-  t4 = b2[0xF3 + idx];
-  if (t4 != 0)
-  {
-    sub_0800EDAC(0);
-    sub_0800EF3C(*(u8 *) (b2 + (0x73 + (s8) (*(u8 *) (b2 + 0x6B + idx))) + (idx << 5)));
-    e = (u8 *) arg0 + (arg0->f22 * 2);
-    e[0x19] = 0;
-    sub_080C31E4((u8 *) arg0 + 0x18, (u8 *) arg0 + 0x22, D_08671BC0);
-    e = (u8 *) arg0 + (arg0->f22 * 2);
-    e[0x19]++;
-    tmp = *((u8 *) arg0 + (0x18 + (arg0->f22 * 2)));
-    sub_080C31E0(arg0, *(u32 *) (arg0->f14 + (tmp << 2)));
-  }
-  else
-  {
-    if (*(u32 *) (b2 + 0x48) != 0)
-    {
-      sub_080C31E0(*(void **) (b2 + 0x48), *(u32 *) (*(u32 *) (b2 + 0x48) + 0x24));
+    q = ms + 0x69;
+    st = (*q + 1) & 1;
+    *q = (u8)st;
+    sub_0800F1D8((ix >> 24) & 0xFF, *q);
+    sub_0800F3C8(*q, 0);
+    loadEquippedItemTiles();
+    drawRecordPanel();
+    loadStateGraphicsSet((u8 *)0x060072B2);
+    if (*(u8 *)(ms + 0xF3 + ix) != 0) {
+        sub_0800EDAC(0);
+        c = *(u8 *)(gs + 0x6B + ix + st * 32);
+        w = (s32)((s8)c) + ((s32)ix << 5);
+        loadMenuGfx(*(u8 *)(ms + 0x73 + w + ix));
+        *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 25) = 0;
+        sub_080C31E4(obj + 0x18, obj + 0x22, *(u32 *)0x08671BC0);
+        e = (u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 25);
+        *e = *e + 1;
+        q = obj + 0x18 + *(s16 *)(obj + 0x22) * 2;
+        c = *q;
+        sub_080C31E0(obj, *(u32 *)((*(u32 *)(obj + 20)) + (c << 2)));
+    } else {
+        e = (u8 *)(*(u32 *)(ms + 0x48));
+        if (e != 0) {
+            sub_080C31E0(obj, *(u32 *)(e + 0x24));
+        }
+        *(u32 *)(ms + 0x48) = (u32)obj;
+        sub_0800EDAC(1);
+        loadMenuGfx(0xFF);
+        *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 25) = (u8)p;
+        sub_080C31E8(obj + 0x18, obj + 0x22, *(u32 *)0x08671BD0, 1);
+        e = (u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 25);
+        *e = *e + 1;
+        q = obj + 0x18 + *(s16 *)(obj + 0x22) * 2;
+        c = *q;
+        sub_080C31E0(obj, *(u32 *)((*(u32 *)(obj + 20)) + (c << 2)));
     }
-    *(u32 *) (b2 + 0x48) = t4;
-    sub_0800EDAC(1);
-    sub_0800EF3C(0xFF);
-    e = (u8 *) arg0 + (arg0->f22 * 2);
-    e[0x19] = t4;
-    sub_080C31E8((u8 *) arg0 + 0x18, (u8 *) arg0 + 0x22, 1, D_08671BD0);
-    e = (u8 *) arg0 + (arg0->f22 * 2);
-    e[0x19]++;
-    tmp = *((u8 *) arg0 + (0x18 + (arg0->f22 * 2)));
-    sub_080C31E0(arg0, *(u32 *) (arg0->f14 + (tmp << 2)));
-  }
+    return 0;
 }
