@@ -8,6 +8,8 @@ extern void _call_via_r3(void *a, void *b, s32 c, void *fn);
 
 void sub_0804B248(u8 *obj)
 {
+s16 __repair_literal;
+
     u8 *owner = *(u8 **)(obj + 0x38);
     u8 *work = *(u8 **)(obj + 0x3C);
     u8 *anim = work + 0x34;
@@ -29,15 +31,17 @@ void sub_0804B248(u8 *obj)
         }
     }
 
-    if (*(u16 *)(work + 2) & 1) {
+    do { if (*(u16 *)(work + 2) & 1) {
         *(u8 *)(obj + 0x19 + *(s16 *)(obj + 0x22) * 2) = 0;
         _call_via_r3(obj + 0x18, obj + 0x22, 0, *(void **)0x08671BD0);
         return;
-    }
+    } } while (0);
 
     *(u16 *)(mover + 0) = *(u16 *)(mover + 0) - 1;
+__repair_literal = 0;
 
-    if ((s16)*(u16 *)(mover + 0) < 0) {
+
+    if ((s16)*(u16 *)(mover + 0) < __repair_literal) {
         *(u16 *)(mover + 0) = scaleByRandom(0x5B) + 0x5A;
         if (getSpriteFacingSign(owner) != signOf(*(void **)(work + 8))) {
             *(u16 *)(owner + 2) = *(u16 *)(owner + 2) ^ 0x10;

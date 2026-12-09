@@ -20,8 +20,8 @@ s32 sub_0806080C(void)
 
     p = *scriptPtr;
     p1 = p + 1;
-    *scriptPtr = p1;
     b = p[1];
+    *scriptPtr = p1;
     low = b & 0xF;
     high = b >> 4;
     *scriptPtr = p1 + 1;
@@ -35,8 +35,8 @@ s32 sub_0806080C(void)
     base[0x145D] = low + 1;
     base[0x145E] = 0;
     base[0x1460] = 0;
-    base[0x1464] = 0;
     base[0x1462] = 0;
+    base[0x1464] = 0;
     base[0x1466] = 0;
 
     srcTable = *(u32 **)(0x0866EAE0 + high * 4);

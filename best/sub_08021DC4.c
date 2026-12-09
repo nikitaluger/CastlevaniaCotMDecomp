@@ -3,6 +3,18 @@ extern void startScriptStep(void *, void *, s32);
 extern void *spawnBudgetedEffect(s32, s32);
 extern s32 getSpriteFacingSign(void *);
 
+typedef struct Rec_sub_08021DC4_result {
+    u8 pad0[0x4C];
+    s16 m4C;
+    u8 pad4E[0x6];
+    s16 m54;
+    u8 pad56[0x16];
+    u16 m6C;
+    u8 pad6E[0xE];
+    u16 m7C;
+    u8 pad7E[0xE];
+    void * m8C;
+} Rec_sub_08021DC4_result;
 void sub_08021DC4(void *arg0)
 {
     u8 *obj = (u8 *)arg0;
@@ -10,6 +22,7 @@ void sub_08021DC4(void *arg0)
     u8 *motion = *(u8 **)(obj + 0x3C);
     u8 *anim = motion + 0x34;
     u8 *state = motion + 0x48;
+    u8 *temp;
 
     setAnimationFrame(parent, anim, 5, 0);
     if (*(s16 *)(state + 0x1C) <= 0 && *(s16 *)(state + 8) <= 0) {
@@ -25,7 +38,8 @@ void sub_08021DC4(void *arg0)
             }
             slots++;
         }
-        *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = 0;
+        temp = obj + 0x19;
+        *(u8 *)(temp + *(s16 *)(obj + 0x22) * 2) = 0;
         startScriptStep(stepPtr1, stepPtr2, (s32)*scriptTable);
         return;
     }
@@ -34,7 +48,7 @@ void sub_08021DC4(void *arg0)
         u32 off189C = 0x189C;
         s32 v = *(s32 *)(wsBase + off189C);
         s32 idx;
-        u8 *result;
+        Rec_sub_08021DC4_result *result;
         s32 slotOffset;
         s32 x;
         s32 y;
@@ -48,6 +62,7 @@ void sub_08021DC4(void *arg0)
         if ((s16)(--*(u16 *)(state + 8)) >= 0) {
             return;
         }
+        (void)&idx;
         idx = 3 - *(s16 *)(state + 0x1C);
         {
             u32 off1870 = 0x1870;
@@ -69,24 +84,24 @@ void sub_08021DC4(void *arg0)
                 hi += 0xFFFF;
             }
             hi >>= 16;
-            *(s16 *)(result + 0x4C) = hi;
+            result->m4C = hi;
             hi = y;
             if (hi < 0) {
                 hi += 0xFFFF;
             }
             hi >>= 16;
-            *(s16 *)(result + 0x54) = hi;
-            *(void **)(result + 0x8C) = obj;
-            *(u16 *)(result + 0x7C) = *(u16 *)(motion + 0x1C);
+            result->m54 = hi;
+            result->m8C = obj;
+            result->m7C = *(u16 *)(motion + 0x1C);
             switch (idx) {
             case 0:
-                *(u16 *)(result + 0x6C) |= 16;
+                result->m6C |= 16;
                 break;
             case 1:
-                *(u16 *)(result + 0x6C) |= 32;
+                result->m6C |= 32;
                 break;
             case 2:
-                *(u16 *)(result + 0x6C) |= 64;
+                result->m6C |= 64;
                 break;
             }
         }

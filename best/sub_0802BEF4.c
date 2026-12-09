@@ -1,6 +1,6 @@
 extern struct CC_KindTable gSpriteKindTable[];
 extern void *allocSpriteObject(void);
-extern s32 allocWorkSlot(u8 *, s32, s32, s32);
+extern s32 allocWorkSlot(u8 *,  s32);
 extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
@@ -85,7 +85,7 @@ void sub_0802BEF4(struct RefSpawnThread *thread)
     work = NULL;
     slot = 0;
     if ((sprite == NULL) ||
-        (thread->sprite = sprite, allocWorkSlot((u8 *)thread, 0, 0x50, 0), newWork = thread->state, newWork == NULL) ||
+        (thread->sprite = sprite, allocWorkSlot((u8 *)thread,  0), newWork = thread->state, newWork == NULL) ||
         (work = newWork, anim = (u8 *)work + 0x34, work->updateFn = *(u32 *)((u8 *)thread + 0x24), *(u32 *)((u8 *)thread + 0x24) = (u32)sub_0802C6A4,
          refType = refHolder->ref->type,
          ({ u16 spriteKind; switch (refType) { case 0xC6: spriteKind = 7; break; case 0xC7: spriteKind = 0x73; break; default: goto _skip_kind; } work->kind = spriteKind; _skip_kind: 0; }),
@@ -115,7 +115,7 @@ void sub_0802BEF4(struct RefSpawnThread *thread)
     *(u16 *)sprite = attrs | gMainWorkspace.gfxFlag;
     *(u32 *)(sprite + 0x1C) = 0x8000000A;
     camera = (u8 *)&gCameraState;
-    { u32 scrollOffset = 0x1278; *(u32 *)(sprite + 0x14) = work->x - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.frameCounter + 1) << 6)) + 0x8000) & 0xFFFF0000); }
+    { u32 scrollOffset = 0x1278; *(u32 *)(sprite + 0x14) = work->x - ((*(u32 *)((scrollOffset + ((gMainWorkspace.frameCounter + 1) << 6)) + (s32) camera) + 0x8000) & 0xFFFF0000); }
     { u32 scrollOffset = 0x127C; *(u32 *)(sprite + 0x18) = work->y - ((*(u32 *)(camera + scrollOffset + ((gMainWorkspace.frameCounter + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
     {
         u8 *animPos = anim + 0x14;
@@ -146,3 +146,4 @@ void sub_0802BEF4(struct RefSpawnThread *thread)
         _call_via_r1((u8 *)thread, *(s32 *)(*(u8 **)((u8 *)thread + 0x14) + *stepByte * 4));
     }
 }
+

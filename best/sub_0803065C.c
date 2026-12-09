@@ -24,7 +24,7 @@ void sub_0803065C(u8 *obj)
         return;
 
     zero = 0;
-    flags = *(u16 *)(obj + 0x6C);
+    do { flags = *(u16 *)(obj + 0x6C); } while (0);
 
     if (flags & 0x20) {
         *(u8 *)(obj + 0x19 + *(s16 *)(obj + 0x22) * 2) = zero;

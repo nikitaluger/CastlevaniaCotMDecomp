@@ -43,7 +43,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-s32 sub_080159BC(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, Out *out)
+s32 probeEntityCollision(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, Out *out)
 {
     Cand cand;
     Res res;
@@ -96,10 +96,11 @@ s32 sub_080159BC(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, Out *out)
             out->flags |= res.field0;
             out->x = res.field4;
             out->y = res.field8;
-            goto accept;
+            prev = node;
+            goto next;
         }
 
-        nx1 = (node->cx - node->hx) << 16;
+        y2 = (node->cx - node->hx); nx1 = y2 << 16;
         nx2 = (node->cx + node->hx) << 16;
         y2 = (node->cy + node->hy) << 16;
         px1 = (prev->cx - prev->hx) << 16;
@@ -133,7 +134,8 @@ skipx:
                     goto next;
                 out->flags = (out->flags | res.field0) & 0xFF77;
                 out->y = res.field8;
-                goto accept;
+                prev = node;
+                goto next;
             }
             if (nx1 < px1)
                 goto next;
@@ -150,7 +152,8 @@ skipx:
                 goto next;
             out->flags = (out->flags | res.field0) & 0xFF77;
             out->y = res.field8;
-            goto accept;
+            prev = node;
+            goto next;
         }
         if (nx2 > px2)
             goto next;

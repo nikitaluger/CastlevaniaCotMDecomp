@@ -63,6 +63,8 @@ void sub_08004484(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     sp0 = arg1;
     sp4 = arg3;
     if (!(0x100 & M2C_FIELD(arg0, u16 *, 0))) {
+        s32 sp30_arm;
+        s32 sp2C_arm;
         sp14 = M2C_FIELD(arg0, s32 *, 0x14);
         sp18 = M2C_FIELD(arg0, s32 *, 4);
         temp_r1 = M2C_FIELD(arg0, u16 *, 2);
@@ -88,23 +90,23 @@ loop_55:
         if (var_r3 <= arg4) {
             sp24 = (s32) (0x20 & var_r3) >> sp20;
             var_r2 = var_r3 >> 2;
-            if (M2C_FIELD(arg0, u16 *, 0) & 0x200) {
-                temp_r4 = M2C_FIELD(arg0, s16 *, 0x12);
-                sp30 = var_r3;
-                var_r2 = sub_080C36E4(var_r2, temp_r4);
-                if (var_r2 < 0) {
-                    var_r2 += temp_r4;
-                }
-                var_r10 = 1;
-            } else {
+            if (!(M2C_FIELD(arg0, u16 *, 0) & 0x200)) {
                 var_r10 = 0;
                 if ((var_r2 >= 0) && (var_r2 < (s32) M2C_FIELD(arg0, s16 *, 0x12))) {
                     var_r10 = 1;
                 }
+            } else {
+                var_r10 = 1;
+                temp_r4 = M2C_FIELD(arg0, s16 *, 0x12);
+                sp30_arm = var_r3;
+                var_r2 = sub_080C36E4(var_r2, temp_r4);
+                if (var_r2 < 0) {
+                    var_r2 += temp_r4;
+                }
             }
             temp_r8 = sp28 + (M2C_FIELD(arg0, s16 *, 0x10) * var_r2 * 2);
             var_r5 = sp0;
-            sp2C = var_r3 + 1;
+            sp2C_arm = var_r3 + 1;
             if (var_r5 <= sp4) {
                 temp_r9 = (var_r3 & 3) * 8;
                 do {
@@ -115,7 +117,7 @@ loop_55:
                         temp_r2 = var_r5 >> 2;
                         if (M2C_FIELD(arg0, u16 *, 0) & 0x400) {
                             temp_r4_2 = M2C_FIELD(arg0, s16 *, 0x10);
-                            sp30 = var_r3;
+                            sp30_arm = var_r3;
                             var_r2_2 = sub_080C36E4(temp_r2, temp_r4_2);
                             if (var_r2_2 < 0) {
                                 var_r2_2 += temp_r4_2;
@@ -131,7 +133,7 @@ loop_55:
                     var_r5 += 1;
                 } while (var_r5 <= sp4);
             }
-            var_r3 = sp2C;
+            var_r3 = sp2C_arm;
             goto loop_55;
         }
         return;

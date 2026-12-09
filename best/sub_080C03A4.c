@@ -1,34 +1,38 @@
-extern void sub_080C0614(s32);
-extern void sub_080C076C(s32);
-extern void sub_080C08D0(s32);
-extern void sub_080C0A44(void *, s32, u8);
-extern void sub_080C2F1C(s32, s32, s32);
-extern void sub_080BF7C8(void);
+extern u8 D_00000009;
+
+void sub_080BF7C8(void);
+void sub_080C0614(s32);
+void sub_080C076C(s32);
+void sub_080C08D0(s32);
+void sub_080C0A44(void *, s32, u8);
+void sub_080C2F1C(s32, s32, s32);
 
 void sub_080C03A4(void)
 {
-    u32 count;
-    void *base;
-    void *entry;
-    s32 offset;
-    void *node;
-
-    sub_080C2F1C((s32)&sub_080BF7C8 & ~1, 0x030041D0, 0x04000100);
+    u16 n;
+    sub_080C2F1C((s32)(void*)sub_080BF7C8 & ~1, 0x030041D0, 0x04000100);
     sub_080C076C(0x03003090);
     sub_080C0614(0x030040D0);
-    sub_080C08D0(0x83FC00);
-    count = 0x90000U >> 0x10;
-    if (count != 0) {
-        base = (void *)0x08106DCC;
-        offset = 0;
-        entry = base;
-        do {
-            node = *(void **)entry;
-            sub_080C0A44(node, *(s32 *)((u8 *)base + 4 + offset), *(u8 *)((u8 *)entry + 8));
-            *(s32 *)((u8 *)node + 0x18) = 0x03003000;
-            entry = (u8 *)entry + 0xC;
+    sub_080C08D0(0x0083FC00);
+    n = (u16)((u32)&D_00000009);
+    if (n != 0)
+    {
+        void *base = (void *)0x08106DCC;
+        u32 offset = 0;
+        s32 count = n;
+        void *ptr = base;
+        do
+        {
+            void *obj = *(void **)ptr;
+            u32 base4 = (u32)base + 4;
+            s32 arg1 = *(s32 *)(offset + base4);
+            u8 arg2 = *(u8 *)((u8 *)ptr + 8);
+            sub_080C0A44(obj, arg1, arg2);
+            *(s32 *)((u8 *)obj + 0x18) = 0x03003000;
+            ptr = (void *)((u8 *)ptr + 0xC);
             offset += 0xC;
             count--;
-        } while (count != 0);
+        }
+        while (count != 0);
     }
 }

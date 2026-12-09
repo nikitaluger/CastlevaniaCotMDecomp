@@ -16,13 +16,15 @@ void sub_08023398(void *arg0)
     u8 *anim = work + 0x34;
     u8 *mover = work + 0x48;
 
-    setAnimationFrame(owner, anim, 0, 1);
+    do { do { do { setAnimationFrame(owner, anim, 0, 1); } while (0); } while (0); } while (0);
 
     if (sub_08014A04(work, *(s32 *)(mover + 0x1C), *(s32 *)(mover + 0x20), 0x300000, 0x100000) == 1)
         *(u16 *)(mover + 0xC) = 1;
 
-    if (*(u8 *)(anim + 1) == 1 && *(s32 *)(anim + 4) == 1)
-        *(u16 *)(mover + 4) = 0;
+    do {
+        if (*(u8 *)(anim + 1) == 1 && *(s32 *)(anim + 4) == 1)
+            *(u16 *)(mover + 4) = 0;
+    } while (0);
 
     *(s32 *)(mover + 0) = sub_080C31E0(sub_080C364C(*(s16 *)(mover + 4) << 16, 0x24), *(s32 *)0x08671BFC) << 1;
     *(u16 *)(mover + 4) = *(u16 *)(mover + 4) + 1;

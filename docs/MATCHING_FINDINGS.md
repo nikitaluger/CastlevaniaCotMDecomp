@@ -26,6 +26,24 @@ local-source reuse. Many agent notes blamed "terminal compiler walls"; the corre
 built with `old_agbcc` rather than the project's `agbcc` (next sections). `sub_080C1274`
 (TempoControl) improved to best 210 under agbcc and is byte-identical under old_agbcc offline.
 
+**Update (2026-12-08):** matched **4,280** / open 573 / asm 20 (4,873 functions; ~1.50M attempts in a
+~13 GB DB). Changes since 2026-12-05:
+- A reimport added ~76 functions (4,797 → 4,873) and other agents matched ~35 more.
+- `old_agbcc` is now selectable per function (the blocker in the m4a section below is resolved). Five more
+  sound functions matched under it: `sub_080C0440`, `sub_080C050C`, `sub_080C1400`, `sub_080C0C30` and
+  `sub_080C1674` (the last under `old_agbcc -Os`, via a function-only profile suggestion).
+- The set-aside backlog was largely unlocked: only **20 `asm`** entries remain, of which 19 are import
+  thunks/padding (`_call_via_r*`, `moduloInt`, 2–4-byte stubs) and **one** is an agent set-aside
+  (`sub_080C3210`, a 2-byte `bx sp` stack-pivot trampoline that C cannot express).
+- `sub_08077932` boundary note: its symbol starts 2 bytes early on the upper half of the literal
+  `0x08671BB0`; the 474 bytes before it (`0x08077758`–`0x08077934`) are a missing function (push prologue,
+  `pop/pop/bx lr`, pool), so the real entry is `0x08077934`. Filed as a note because Thumb boundary
+  actions are MIPS-only and the matched predecessor refuses `report_boundary`.
+- Several long-standing "sound walls" were re-confirmed terminal with a full compiler/flag grid
+  (agbcc/old_agbcc/f2003 × default/`-fprologue-bugfix`/`-O1`/`-Os`): `sub_080C02CC` (15), `sub_080C0ABC` (40),
+  `sub_080C13E0` (340; best diagnostic 100 under `old_agbcc -O1`, one missing dead `movs r2,#0`),
+  `sub_080BFB68` (365; diagnostic 150 under `-fprologue-bugfix`), `sub_080C02B0` (220).
+
 ## Root cause
 
 The wrong function extents were **already present in the baseline**, not introduced by the migration. In the
@@ -319,6 +337,19 @@ edits on the next sync (drafts moved to `unlisted/`, saved-file reverification),
 that stalls it. A native GBA extent adapter, missed-function finder and bulk-add/priority path would remove the
 friction; until then, edits must be batched with the app closed, backed up and validated, as described below.
 
+### 4. Exact-match promotion deadlocks when `best_score` is already 0
+
+`sub_080C1674` had a byte-identical source under `old_agbcc -Os` recorded as a diagnostic trial, and its
+`best_score` was already 0 (from an earlier trial), but its status was still `open`. Every `suggest`
+(source-based or `trial_id`) then failed with "The prepared candidate no longer improves this function.
+Run the pass again." even though its own message said the C matched byte for byte. Root cause is the guard
+in `network.py` `_record`: for prepared bundles it raises when
+`current['best_score'] is not None and score >= current['best_score']` unless `restoring_exact` is set,
+so a verified exact match (score 0) can never be recorded over a stale best of 0. Deeper cause: diagnostic
+trials update `best_score` without matched status. Locally patched (the installed `network.py` backup is
+`network.py.bak-c1674`) to also accept `matched and score==0 and status=='open'`; after restarting the app
+the suggestion applied and the function matched. An app update will overwrite the patch.
+
 ## Matching lever: `-fprologue-bugfix`
 
 Symptom: the target function is frameless -- it has no `push`/`pop` and ends in a bare `bx lr` -- but agbcc
@@ -407,18 +438,25 @@ bytes with the ROM at the function's address):
 | `sub_080C1400` | `m4aMPlayModDepthSet` | best 10 | identical except local-linker veneer at the `bl` |
 | `sub_080C02B0` | `ClearModM` (r1 form) | best 15 | still differs (extra `movs`, branch inversion) |
 
+Recheck 2026-12-08 (app builds): the offline "byte-identical" rows above were measured with a local
+`old_agbcc` binary; the app's `old_agbcc` build differs for some functions, so verify per function in-app.
+`sub_080C1274` now floors at best 235 in-app and `sub_080C13E0` at 340 (diagnostic 100 under `old_agbcc -O1`,
+the only remaining diff being one dead `movs r2,#0` the ROM build kept and available builds eliminate).
+Newly matched under `old_agbcc` in-app: `sub_080C0440`, `sub_080C050C`, `sub_080C1400`,
+`sub_080C0C30` (needed swapping two assignment orders) and `sub_080C1674` (`old_agbcc ... -Os`;
+its saved best had already recorded score 0 under a trial, which blocked promotion until the
+`_record` guard was fixed — see tool defect 4 below).
+
 Discriminator (also documented by the EDS decomp): for nonvolatile constant RMW/bit tests,
 `old_agbcc` materializes the constant **before** loading memory, while newer agbcc loads first
 (e.g. `x |= 4`, `if (p->f & 0x80)`). The `-fprologue-bugfix` flag on newer agbcc emulates
 old_agbcc's leaf prologue (no saved `lr`); old_agbcc itself rejects that flag.
 
-**Blocker:** this app install exposes only `agbcc` and `agbcc-own-82b6c64c` (the f2003 build,
-byte-identical output to agbcc on every test) for DRACULA. Both `try_compiler` and `suggest`
-reject `old_agbcc` ("no compiler 'old_agbcc' for this game"), even though the binary exists at
-`~/.local/share/decompnet/toolchains/agbcc/bin/old_agbcc`. To unlock these in-app, enable
-`old_agbcc` for GBA in **Settings → Compilers & tools**, then `suggest` it for the m4a range
-(roughly `0x080C0000` and up). Until then, the `present = 0x80` temp shape under new agbcc
-(score 10 on ModDepthSet) is the closest emulation.
+**Blocker (resolved 2026-12):** at the time of writing, this app install exposed only `agbcc` and
+`agbcc-own-82b6c64c` (the f2003 build, byte-identical output to agbcc on every test) for DRACULA, and both
+`try_compiler` and `suggest` rejected `old_agbcc` ("no compiler 'old_agbcc' for this game"). The app now
+exposes `old_agbcc` (with `agbcc_arm` and `agbcp`) per platform, so the m4a matches above could be saved
+function-only. Use `try_compiler` first: the profile is per function, not project-wide.
 
 Related match saved under the project compiler: `sub_080C082C` (SampleFreqSet) matched with
 explicit `divInt32()` calls plus `samples`/`pcmFreq` locals and a named `tm0cntL` pointer.

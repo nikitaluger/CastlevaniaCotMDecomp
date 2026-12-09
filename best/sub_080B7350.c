@@ -1,43 +1,34 @@
-extern u8 gMainWorkspace[];
-
-typedef struct {
-    u8 pad0[0x38];
-    u8 *m38;
-    u8 *m3C;
-} Arg0;
-
-typedef struct {
-    u8 pad0[8];
-    s32 m8;
-    s32 mC;
-} Sub;
-
-typedef struct {
-    u8 pad0[0x4C];
-    s32 m4C;
-    u8 pad50[0x0C];
-    s32 m5C;
-    u8 pad60[0x0C];
-    u8 m6C;
-    u8 pad6D[3];
-    u8 m70;
-} Obj;
-
-void sub_080B7350(void *arg0, s32 arg1) {
-    Sub *r4;
-    Obj *obj;
-    s32 v;
-    u32 off;
-
-    r4 = (Sub *)((Arg0 *)arg0)->m3C;
-    off = 0x1870;
-    if (off == 0) off = 0;
-    obj = (Obj *)spawnBudgetedEffect(*(s32 *)(gMainWorkspace + off), 0x1C7);
-    if (obj != NULL) {
-        obj->m4C = r4->m8;
-        obj->m5C = r4->mC + 0xFFEA0000;
-        v = (*(u16 *)(((Arg0 *)arg0)->m38 + 2) & 0x10) ? 1 : -1;
-        obj->m6C = v;
-        obj->m70 = arg1;
+extern void *sub_0805FAEC(void *, s32);
+struct S_02025FF0
+{
+  u8 _0x000[0x1870];
+  u32 v;
+};
+extern struct S_02025FF0 D_02025FF0;
+void sub_080B7350(void *arg0, s32 arg1)
+{
+  void *temp_r4;
+  unsigned long long new_var2;
+  void *temp_r0;
+  u32 new_var;
+  s32 var_r1;
+  temp_r4 = *((void **) (((u8 *) arg0) + 0x3C));
+  temp_r0 = sub_0805FAEC((void *) D_02025FF0.v, 0x1C7);
+  if (temp_r0 != NULL)
+  {
+    *((u32 *) (((u8 *) temp_r0) + 0x4C)) = (unsigned long) (*((u32 *) (((u8 *) temp_r4) + 8)));
+    new_var = (new_var2 = *((u32 *) (((u8 *) temp_r4) + 0xC)));
+    *((u32 *) (((u8 *) temp_r0) + 0x5C)) = new_var + 0xFFEA0000;
+    if ((*((u16 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x38)))) + 2))) & 0x10)
+    {
+      var_r1 = 1;
     }
+    else
+    {
+      var_r1 = -1;
+    }
+    *((s8 *) (((u8 *) temp_r0) + 0x6C)) = (s8) var_r1;
+    *((s8 *) (((u8 *) temp_r0) + 0x70)) = (s8) arg1;
+  }
 }
+

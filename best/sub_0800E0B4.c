@@ -16,7 +16,6 @@ void sub_0800E0B4(void *arg0)
     u32 off146C;
     u16 input;
     u16 flags;
-    u16 mode;
     s8 old;
     u8 v;
     u32 slotOff;
@@ -48,8 +47,7 @@ void sub_0800E0B4(void *arg0)
     }
     off146C = 0x146C;
     flags = *(u16 *)(cam + off146C);
-    mode = (flags & 2) << 16 >> 16;
-    if (mode != 0) {
+    if (((s32) ((u16) ((flags & 2) << 16 >> 16))) != 0) {
         sub_08005E80(0x14F);
         *(u8 *)(menu + 0x64) = 0;
         slotOff = (*(s16 *)(self + 0x22)) * 2;
@@ -63,7 +61,7 @@ void sub_0800E0B4(void *arg0)
         sub_0805FE28(0, 2);
         slotOff = (*(s16 *)(self + 0x22)) * 2;
         slot = (u8 *)(slotOff + (u32)self);
-        *(u8 *)(slot + 0x19) = (u8)mode;
+        *(u8 *)(slot + 0x19) = (u8)((s32) ((u16) ((flags & 2) << 16 >> 16)));
         callback = (u32 *)0x08671BB0;
         sub_080C31E4(self + 0x18, self + 0x22, *callback);
     }

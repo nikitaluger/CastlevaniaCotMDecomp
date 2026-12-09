@@ -1,4 +1,3 @@
-
 void sub_080BFC34(s32 arg0, u8 *arg1) {
     s32 n = arg1[2];
     if (n != 0) {

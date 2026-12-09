@@ -1,47 +1,83 @@
-extern u8 D_02021E90[];
-extern u8 D_02025358[];
-extern u8 D_02025FF0[];
-
+struct S_02021E90
+{
+  u8 _0[0x143C];
+  u8 unk143C;
+  u8 _143D[0x1444 - 0x143D];
+  u8 unk1444;
+  u8 _1445[0x1454 - 0x1445];
+  s32 unk1454;
+  u8 _1458[0x145C - 0x1458];
+  u8 unk145C;
+  u8 _145D[0x146C - 0x145D];
+  u16 unk146C;
+};
+struct S_02025358
+{
+  u8 _0[0x0C];
+  u8 unkC;
+};
+struct S_02025FF0
+{
+  u8 _0[0x28];
+  u16 unk28;
+};
+extern struct S_02021E90 D_02021E90;
+extern struct S_02025358 D_02025358;
+extern struct S_02025FF0 D_02025FF0;
 s32 sub_08060214(void)
 {
-    u8 *g58;
-    u8 *base;
-    u8 *b;
-    u8 *p;
-    u8 flags;
-    u32 one;
-    u8 v;
-    u16 status;
-    u8 flags2;
+  struct S_02021E90 *new_var;
+  struct S_02025358 *p25358 = &D_02025358;
+  struct S_02021E90 *p21E90 = &D_02021E90;
+  u8 *p145C = &(&D_02021E90)->unk145C;
+  short flags = *p145C;
+  u32 one = 1;
+  if (!(flags & one))
+  {
+    *p145C = flags | 1;
+    goto ret2;
+  }
+  if ((!(p25358->unkC & 0x80)) && (p25358->unkC != 0))
+  {
+    do
+    {
+      if (!(D_02025FF0.unk28 & 1))
+      {
+        if (p25358->unkC)
+        {
+          goto ret2;
+        }
+        else
+        {
+          goto ret2;
+        }
+      }
+    }
+    while (0);
+  }
+  else
+  {
+    new_var = p21E90;
+    if (!(new_var->unk146C & 1))
+    {
+      goto ret2;
+    }
+  }
+  new_var = &D_02021E90;
+  {
+    u8 *flagPtr = &new_var->unk145C;
+    u8 f = *flagPtr;
+    if (f & 2)
+    {
+      *flagPtr = f & 0xFD;
+      p21E90->unk143C = (&D_02021E90)->unk1444;
+      f = *flagPtr;
+    }
+    *flagPtr = (flags = f & 0xFE);
+  }
+  (&D_02021E90)->unk1454++;
+  return 0;
+  ret2:
+  return 2;
 
-    g58 = D_02025358;
-    base = D_02021E90;
-    p = base + 0x145C;
-    flags = *p;
-    one = 1;
-    b = base;
-    if ((flags & one) == 0) {
-        *p = flags | 1;
-        return 2;
-    }
-    v = g58[0x0C];
-    if ((v & 0x80) != 0 || v == 0) {
-        if ((*(u16 *)(b + 0x146C) & one) == 0) {
-            return 2;
-        }
-    } else {
-        status = *(u16 *)(D_02025FF0 + 0x28);
-        if ((status & one) == 0) {
-            return 2;
-        }
-    }
-    p = base + 0x145C;
-    flags2 = *p;
-    if ((flags2 & 2) != 0) {
-        *p = flags2 & 0xFD;
-        *(base + 0x143C) = *(base + 0x1444);
-    }
-    *p = *p & 0xFE;
-    *(u32 *)(base + 0x1454) = *(u32 *)(base + 0x1454) + 1;
-    return 0;
 }

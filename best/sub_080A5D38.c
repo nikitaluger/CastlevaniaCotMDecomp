@@ -20,10 +20,10 @@ void sub_080A5D38(u8 *arg0)
     u32 t;
 
     t = (a[0] & 0x0FFF) | ((*(u16 *)(p + 0x22) + 8) << 12);
-    zero = 0;
     a[0] = (u16)t;
-
     sub_08097F88(0, a, p, *(void **)(p + 0x28));
+
+    zero = 0;
     sub_08097F88(2, a, p, *(void **)(p + 0x15C));
     sub_080142C0(arg0, *(void **)(p + 0x28));
     sub_080142C0(arg0, *(void **)(p + 0x15C));

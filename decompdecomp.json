@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796733523.2749393,
- "revision": 82300,
+ "saved_at": 1796848961.9889512,
+ "revision": 82674,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -156,6 +156,16 @@
    ]
   },
   {
+   "start": 134272188,
+   "end": 134272439,
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O1",
+    "-fno-strength-reduce"
+   ]
+  },
+  {
    "start": 134273120,
    "end": 134273936,
    "toolchain": "agbcc",
@@ -201,12 +211,34 @@
    ]
   },
   {
+   "start": 134307916,
+   "end": 134307997,
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  {
    "start": 134309544,
    "end": 134309868,
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
     "-O2"
+   ]
+  },
+  {
+   "start": 134309868,
+   "end": 134309906,
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
    ]
   },
   {
@@ -1166,12 +1198,34 @@
    ]
   },
   {
+   "start": 135002984,
+   "end": 135003015,
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  {
    "start": 135003090,
    "end": 135003116,
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
     "-O1"
+   ]
+  },
+  {
+   "start": 135003188,
+   "end": 135003207,
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
    ]
   },
   {
@@ -1185,6 +1239,17 @@
    ]
   },
   {
+   "start": 135004848,
+   "end": 135004873,
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  {
    "start": 135006252,
    "end": 135006416,
    "toolchain": "agbcc",
@@ -1194,23 +1259,24 @@
    ]
   },
   {
-   "start": 135011312,
-   "end": 135011416,
+   "start": 135009248,
+   "end": 135009277,
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  {
+   "start": 135010148,
+   "end": 135012488,
    "toolchain": "agbcc",
    "flags": [
     "-mno-thumb-interwork",
     "-O2",
     "-fno-strength-reduce"
-   ]
-  },
-  {
-   "start": 135012352,
-   "end": 135012488,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2",
-    "-mno-thumb-interwork"
    ]
   },
   {
@@ -1638,36 +1704,7 @@
    ]
   },
   {
-   "start": 135018212,
-   "end": 135018418,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O1"
-   ]
-  },
-  {
-   "start": 135018420,
-   "end": 135018652,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mno-thumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ]
-  },
-  {
-   "start": 135018844,
-   "end": 135018894,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mno-thumb-interwork",
-    "-O2",
-    "-fno-strength-reduce"
-   ]
-  },
-  {
-   "start": 135018896,
+   "start": 135016984,
    "end": 135018918,
    "toolchain": "agbcc",
    "flags": [
@@ -3402,6 +3439,46 @@
     "-fno-strength-reduce",
     "-Os"
    ]
+  },
+  "787776:135005504": {
+   "vram": 135005504,
+   "function": "sub_080C0540",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "787564:135005292": {
+   "vram": 135005292,
+   "function": "sub_080C046C",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "791668:135009396": {
+   "vram": 135009396,
+   "function": "sub_080C1474",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "528760:134746488": {
+   "vram": 134746488,
+   "function": "sub_08081178",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
   }
  },
  "instructions": "",
@@ -4130,6 +4207,22 @@
  },
  "claim_order": "",
  "priority": [
+  "sub_08001200",
+  "sub_0800131C",
+  "sub_08002F40",
+  "sub_080050E4",
+  "sub_080065D4",
+  "sub_08013470",
+  "sub_08016490",
+  "sub_080985D0",
+  "sub_080AD6BC",
+  "sub_080BDF44",
+  "sub_080C0968",
+  "sub_080C1304",
+  "sub_080C1378",
+  "sub_080C1F00",
+  "sub_080C2974",
+  "sub_080C2D1C",
   "sub_0806D160",
   "sub_08004D74",
   "sub_0800F7CC",
@@ -4152,7 +4245,6 @@
   "sub_080476A0",
   "sub_0804B248",
   "sub_0805273C",
-  "sub_08055794",
   "sub_08058BDC",
   "sub_08059100",
   "sub_0806080C",
@@ -4179,19 +4271,12 @@
   "sub_080B58A4",
   "sub_080B6634",
   "sub_080B6FCC",
-  "sub_080C25B8",
   "sub_080C2634",
-  "sub_080BFD04",
-  "sub_080BFCAC",
-  "sub_080BFC98",
-  "sub_080BFC84",
   "sub_080BFC18",
   "sub_080BFBEE",
   "sub_080BFBD0",
-  "sub_080BFBB8",
   "sub_080BFB50",
   "sub_080BF7C8",
-  "sub_080BF7B8",
   "sub_0806D244",
   "sub_08097F88",
   "sub_080AF390",
@@ -4211,35 +4296,23 @@
   "sub_080BFD2C",
   "sub_080BFD64",
   "sub_080C0064",
-  "sub_080C02EC",
   "divInt32",
   "sub_080C36E0",
-  "sub_080C02D8",
-  "sub_080BFCDC",
   "sub_0806B820",
-  "sub_080BFD50",
-  "sub_080BF7BC",
   "sub_080BFBEC",
-  "sub_080BFD18",
   "sub_080BFBF8",
   "sub_08002FD4",
   "sub_080221F0",
-  "sub_080BFD38",
   "sub_080019EA",
   "sub_0801D616",
   "sub_0808CD00",
   "sub_08004484",
   "sub_08086240",
-  "divideInt",
   "sub_080712AA",
   "sub_0805A170",
-  "sub_080BFC78",
   "sub_080C2F34",
-  "sub_080BFC48",
-  "sub_080BFCF0",
   "probeEntityCollision",
   "sub_080BFBD2",
-  "sub_080BFDB4",
   "sub_08055D94",
   "sub_080BFDBE",
   "sub_08003DDC",
@@ -4319,9 +4392,7 @@
   "sub_08000F64",
   "sub_08018410",
   "sub_080C0020",
-  "sub_08001534",
   "sub_08001148",
-  "sub_080C02CC",
   "sub_080BFB68",
   "sub_080C13E0",
   "sub_080C02B0",
@@ -4354,7 +4425,6 @@
   "sub_080C0DF0",
   "sub_080B73AC",
   "sub_080B7350",
-  "sub_0801604C",
   "sub_080A3ADC",
   "sub_080A2648",
   "sub_08046AE4",
@@ -4501,7 +4571,10 @@
   "local_source_8589939484": "common_local_source_8589939484.h",
   "local_source_8589939485": "common_local_source_8589939485.h",
   "local_source_8589939486": "common_local_source_8589939486.h",
-  "local_source_8589939496": "common_local_source_8589939496.h"
+  "local_source_8589939496": "common_local_source_8589939496.h",
+  "local_source_8589939549": "common_local_source_8589939549.h",
+  "local_source_8589939550": "common_local_source_8589939550.h",
+  "local_source_8589939556": "common_local_source_8589939556.h"
  },
  "functions": {
   "sub_0800022C": {
@@ -4689,6 +4762,11 @@
    "best_score": 2105,
    "best_by": "permuter"
   },
+  "sub_08001010": {
+   "vram": 134221840,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_08001034": {
    "vram": 134221876,
    "matched_by": "opencode-tinsel-alpha-free-1",
@@ -4709,6 +4787,11 @@
    "matched_by": "manual-c0a8a0b5f86c4fa6",
    "readable": false
   },
+  "sub_08001200": {
+   "vram": 134222336,
+   "best_score": 1025,
+   "best_by": "permuter-8589939509"
+  },
   "sub_080012C4": {
    "vram": 134222532,
    "matched_by": "permuter",
@@ -4718,6 +4801,11 @@
    "vram": 134222584,
    "matched_by": "manual-1e09bb6ba3614215",
    "readable": false
+  },
+  "sub_0800131C": {
+   "vram": 134222620,
+   "best_score": 860,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_08001384": {
    "vram": 134222724,
@@ -4751,8 +4839,8 @@
   },
   "sub_08001534": {
    "vram": 134223156,
-   "best_score": 220,
-   "best_by": "manual-c68f2685a1e645a6"
+   "matched_by": "manual-eb6bac0a48c64727",
+   "readable": false
   },
   "sub_08001574": {
    "vram": 134223220,
@@ -4817,6 +4905,26 @@
   "sub_08001778": {
    "vram": 134223736,
    "matched_by": "opencode-iceman-contributor-free-1",
+   "readable": false
+  },
+  "sub_080017A0": {
+   "vram": 134223776,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_080017CC": {
+   "vram": 134223820,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_080017F8": {
+   "vram": 134223864,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001824": {
+   "vram": 134223908,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "sub_08001850": {
@@ -4934,9 +5042,79 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
+  "sub_08001CF4": {
+   "vram": 134225140,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001D5C": {
+   "vram": 134225244,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001DC4": {
+   "vram": 134225348,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001E2C": {
+   "vram": 134225452,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001E94": {
+   "vram": 134225556,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001EFC": {
+   "vram": 134225660,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001F64": {
+   "vram": 134225764,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08001FCC": {
+   "vram": 134225868,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08002034": {
+   "vram": 134225972,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_0800209C": {
+   "vram": 134226076,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08002104": {
+   "vram": 134226180,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_0800216C": {
+   "vram": 134226284,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_080021D4": {
+   "vram": 134226388,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_0800223C": {
    "vram": 134226492,
    "matched_by": "opencode-iceman-contributor-free-1",
+   "readable": false
+  },
+  "sub_080022A0": {
+   "vram": 134226592,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "sub_080022AC": {
@@ -5104,6 +5282,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_08002BD4": {
+   "vram": 134228948,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_08002C08": {
    "vram": 134229000,
    "matched_by": "opencode-hy4-flash-free-11",
@@ -5151,8 +5334,18 @@
   },
   "sub_08002EA8": {
    "vram": 134229672,
-   "best_score": 1435,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 830,
+   "best_by": "permuter-8589934717"
+  },
+  "sub_08002F40": {
+   "vram": 134229824,
+   "best_score": 685,
+   "best_by": "permuter-8589939530"
+  },
+  "sub_08002FD4": {
+   "vram": 134229972,
+   "best_score": 58530,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_0800349C": {
    "vram": 134231196,
@@ -5284,6 +5477,11 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
+  "sub_08003AC8": {
+   "vram": 134232776,
+   "best_score": 25640,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
   "sub_08003DDC": {
    "vram": 134233564,
    "best_score": 64310,
@@ -5291,13 +5489,13 @@
   },
   "sub_08004314": {
    "vram": 134234900,
-   "best_score": 5447,
-   "best_by": "autopilot"
+   "best_score": 40,
+   "best_by": "permuter-8589934745"
   },
   "sub_08004484": {
    "vram": 134235268,
-   "best_score": 27142,
-   "best_by": "autopilot"
+   "best_score": 24555,
+   "best_by": "permuter-8589934746"
   },
   "getMetatileAttribute": {
    "vram": 134235968,
@@ -5311,13 +5509,18 @@
   },
   "sub_08004A14": {
    "vram": 134236692,
-   "best_score": 17428,
-   "best_by": "permuter"
+   "best_score": 16087,
+   "best_by": "permuter-8589934749"
   },
   "sub_08004D74": {
    "vram": 134237556,
-   "best_score": 8361,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 7881,
+   "best_by": "permuter-8589939432"
+  },
+  "sub_080050E4": {
+   "vram": 134238436,
+   "best_score": 2016,
+   "best_by": "permuter-8589939531"
   },
   "sub_08005258": {
    "vram": 134238808,
@@ -5364,6 +5567,11 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "sub_08005850": {
+   "vram": 134240336,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_080058A8": {
    "vram": 134240424,
    "matched_by": "permuter",
@@ -5386,8 +5594,8 @@
   },
   "sub_08005AF8": {
    "vram": 134241016,
-   "best_score": 2530,
-   "best_by": "permuter"
+   "best_score": 625,
+   "best_by": "permuter-8589934761"
   },
   "sub_08005C24": {
    "vram": 134241316,
@@ -5442,6 +5650,11 @@
   "sub_08005F7C": {
    "vram": 134242172,
    "matched_by": "opencode-iceman-contributor-free-1",
+   "readable": false
+  },
+  "sub_08005F9C": {
+   "vram": 134242204,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "callOnMatchingObjects": {
@@ -5513,6 +5726,11 @@
    "vram": 134243720,
    "matched_by": "opencode-hy4-flash-free-2",
    "readable": false
+  },
+  "sub_080065D4": {
+   "vram": 134243796,
+   "best_score": 935,
+   "best_by": "permuter-8589939534"
   },
   "sub_08006680": {
    "vram": 134243968,
@@ -5702,6 +5920,11 @@
   "sub_08007E50": {
    "vram": 134250064,
    "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
+  },
+  "sub_08007E7C": {
+   "vram": 134250108,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "isGameStatusFlagSet": {
@@ -6181,8 +6404,8 @@
   },
   "sub_0800BDBC": {
    "vram": 134266300,
-   "best_score": 9610,
-   "best_by": "permuter"
+   "best_score": 9275,
+   "best_by": "permuter-8589934915"
   },
   "sub_0800BF70": {
    "vram": 134266736,
@@ -6311,7 +6534,7 @@
   },
   "sub_0800D4BC": {
    "vram": 134272188,
-   "best_score": 205,
+   "best_score": 25,
    "best_by": "permuter-8589934941"
   },
   "sub_0800D5B8": {
@@ -6361,8 +6584,8 @@
   },
   "sub_0800E0B4": {
    "vram": 134275252,
-   "best_score": 3815,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 3620,
+   "best_by": "permuter-8589934951"
   },
   "resolveGraphicsEntry": {
    "vram": 134275568,
@@ -6431,8 +6654,8 @@
   },
   "sub_0800E96C": {
    "vram": 134277484,
-   "best_score": 8530,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 7410,
+   "best_by": "permuter-8589934965"
   },
   "loadTileGfx": {
    "vram": 134277956,
@@ -6689,6 +6912,11 @@
    "matched_by": "opencode-free-1",
    "readable": false
   },
+  "sub_080105A8": {
+   "vram": 134284712,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_080105F0": {
    "vram": 134284784,
    "matched_by": "opencode-iceman-contributor-free-1",
@@ -6771,8 +6999,8 @@
   },
   "sub_08010A50": {
    "vram": 134285904,
-   "best_score": 475,
-   "best_by": "permuter"
+   "best_score": 15,
+   "best_by": "permuter-8589935031"
   },
   "sub_08010B04": {
    "vram": 134286084,
@@ -6826,8 +7054,8 @@
   },
   "sub_08010DF8": {
    "vram": 134286840,
-   "best_score": 10,
-   "best_by": "permuter"
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
   },
   "advanceAnimation": {
    "vram": 134286960,
@@ -7043,6 +7271,11 @@
    "vram": 134296628,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_08013470": {
+   "vram": 134296688,
+   "best_score": 2710,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "detectActorHit": {
    "vram": 134296920,
@@ -7396,8 +7629,8 @@
   },
   "probeEntityCollision": {
    "vram": 134306236,
-   "best_score": 11644,
-   "best_by": "manual-d8c21203c7f34ec9"
+   "best_score": 6079,
+   "best_by": "permuter-8589935156"
   },
   "sub_08015BA8": {
    "vram": 134306728,
@@ -7406,13 +7639,13 @@
   },
   "sub_0801604C": {
    "vram": 134307916,
-   "best_score": 1060,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
   },
   "sub_080160A0": {
    "vram": 134308000,
-   "best_score": 125,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 115,
+   "best_by": "permuter"
   },
   "sub_08016160": {
    "vram": 134308192,
@@ -7443,6 +7676,16 @@
    "vram": 134308844,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_08016408": {
+   "vram": 134308872,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08016490": {
+   "vram": 134309008,
+   "best_score": 610,
+   "best_by": "permuter-8589939539"
   },
   "sub_08016518": {
    "vram": 134309144,
@@ -7484,6 +7727,11 @@
    "best_score": 1600,
    "best_by": "permuter-8589935173"
   },
+  "sub_080167EC": {
+   "vram": 134309868,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_08016814": {
    "vram": 134309908,
    "matched_by": "opencode-iceman-contributor-free-1",
@@ -7522,6 +7770,11 @@
   "sub_08016910": {
    "vram": 134310160,
    "matched_by": "opencode-hy4-flash-free-1",
+   "readable": false
+  },
+  "sub_08016950": {
+   "vram": 134310224,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "sub_08016A00": {
@@ -9046,8 +9299,8 @@
   },
   "sub_08021DC4": {
    "vram": 134356420,
-   "best_score": 4295,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 3260,
+   "best_by": "permuter-8589939440"
   },
   "sub_08021F84": {
    "vram": 134356868,
@@ -9091,8 +9344,8 @@
   },
   "sub_080221F0": {
    "vram": 134357488,
-   "best_score": 17095,
-   "best_by": "autopilot"
+   "best_score": 15980,
+   "best_by": "permuter-8589935475"
   },
   "updateDirectionalMultiPartProjectile": {
    "vram": 134358128,
@@ -9181,8 +9434,8 @@
   },
   "sub_08023398": {
    "vram": 134362008,
-   "best_score": 1805,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 1640,
+   "best_by": "permuter-8589939441"
   },
   "sub_0802349C": {
    "vram": 134362268,
@@ -9786,8 +10039,8 @@
   },
   "sub_08028584": {
    "vram": 134382980,
-   "best_score": 7155,
-   "best_by": "autopilot"
+   "best_score": 6885,
+   "best_by": "permuter-8589935600"
   },
   "runScriptedEntity": {
    "vram": 134383472,
@@ -9878,6 +10131,11 @@
    "vram": 134386516,
    "matched_by": "opencode-free-2",
    "readable": false
+  },
+  "sub_0802939C": {
+   "vram": 134386588,
+   "best_score": 9470,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "updateTimerDrivenEffectObject": {
    "vram": 134387176,
@@ -10079,6 +10337,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_0802AC18": {
+   "vram": 134392856,
+   "best_score": 2105,
+   "best_by": "permuter-8589939445"
+  },
   "updateChildSprite": {
    "vram": 134393480,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -10118,6 +10381,11 @@
    "vram": 134394472,
    "matched_by": "opencode-free-2",
    "readable": false
+  },
+  "sub_0802B2B0": {
+   "vram": 134394544,
+   "best_score": 400,
+   "best_by": "permuter-8589939446"
   },
   "updateControlledEntityAlt": {
    "vram": 134395164,
@@ -10201,8 +10469,8 @@
   },
   "sub_0802BEF4": {
    "vram": 134397684,
-   "best_score": 10360,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "best_score": 9160,
+   "best_by": "permuter-8589939447"
   },
   "updateOwnedScriptedObject": {
    "vram": 134398352,
@@ -10251,8 +10519,8 @@
   },
   "sub_0802C750": {
    "vram": 134399824,
-   "best_score": 4295,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 3845,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "updateScriptedObject": {
    "vram": 134400312,
@@ -10671,12 +10939,12 @@
   },
   "sub_08030578": {
    "vram": 134415736,
-   "best_score": 2210,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 1660,
+   "best_by": "permuter-8589939449"
   },
   "sub_0803065C": {
    "vram": 134415964,
-   "best_score": 515,
+   "best_score": 500,
    "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_08030764": {
@@ -12126,8 +12394,8 @@
   },
   "sub_0803CE00": {
    "vram": 134467072,
-   "best_score": 5170,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 3440,
+   "best_by": "permuter-8589939454"
   },
   "spawnScriptedBurstEffect": {
    "vram": 134467236,
@@ -12351,8 +12619,8 @@
   },
   "sub_0803ECF0": {
    "vram": 134474992,
-   "best_score": 9380,
-   "best_by": "autopilot"
+   "best_score": 8430,
+   "best_by": "permuter-8589936057"
   },
   "updateObjectPoseAndMovement": {
    "vram": 134475500,
@@ -13041,7 +13309,7 @@
   },
   "sub_080443EC": {
    "vram": 134497260,
-   "best_score": 325,
+   "best_score": 310,
    "best_by": "permuter-8589936182"
   },
   "sub_080444A8": {
@@ -13381,8 +13649,8 @@
   },
   "sub_080476A0": {
    "vram": 134510240,
-   "best_score": 705,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 492,
+   "best_by": "permuter-8589939458"
   },
   "scriptStepSpawnFacingProjectile": {
    "vram": 134510548,
@@ -13831,8 +14099,8 @@
   },
   "sub_0804B248": {
    "vram": 134525512,
-   "best_score": 3030,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 2005,
+   "best_by": "permuter-8589939459"
   },
   "sub_0804B354": {
    "vram": 134525780,
@@ -14676,8 +14944,8 @@
   },
   "sub_08051FD8": {
    "vram": 134553560,
-   "best_score": 7780,
-   "best_by": "autopilot"
+   "best_score": 5925,
+   "best_by": "permuter-8589936471"
   },
   "sub_080520CC": {
    "vram": 134553804,
@@ -14961,8 +15229,8 @@
   },
   "sub_080544C0": {
    "vram": 134563008,
-   "best_score": 1640,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 1320,
+   "best_by": "manual-eb6bac0a48c64727"
   },
   "sub_080545D0": {
    "vram": 134563280,
@@ -15866,8 +16134,8 @@
   },
   "sub_0805B878": {
    "vram": 134592636,
-   "best_score": 5397,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 4780,
+   "best_by": "permuter-8589936685"
   },
   "updateScriptedSteeringEntity": {
    "vram": 134593092,
@@ -15932,6 +16200,11 @@
   "sub_0805C324": {
    "vram": 134595364,
    "matched_by": "opencode-free-1",
+   "readable": false
+  },
+  "sub_0805C36C": {
+   "vram": 134595436,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "sub_0805C3B4": {
@@ -16106,8 +16379,8 @@
   },
   "sub_0805E124": {
    "vram": 134603044,
-   "best_score": 2215,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 15,
+   "best_by": "permuter-8589936732"
   },
   "sub_0805E1D4": {
    "vram": 134603220,
@@ -16279,6 +16552,11 @@
    "matched_by": "permuter",
    "readable": false
   },
+  "sub_0805FA24": {
+   "vram": 134609444,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_0805FA88": {
    "vram": 134609544,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -16386,8 +16664,8 @@
   },
   "sub_08060214": {
    "vram": 134611476,
-   "best_score": 3045,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 80,
+   "best_by": "permuter-8589936783"
   },
   "sub_080602C0": {
    "vram": 134611648,
@@ -16446,8 +16724,8 @@
   },
   "sub_0806080C": {
    "vram": 134613004,
-   "best_score": 2820,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "best_score": 2380,
+   "best_by": "permuter-8589939465"
   },
   "sub_08060930": {
    "vram": 134613296,
@@ -16549,6 +16827,11 @@
    "matched_by": "permuter",
    "readable": true
   },
+  "sub_08061C3C": {
+   "vram": 134618172,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_08061C78": {
    "vram": 134618232,
    "matched_by": "permuter",
@@ -16636,8 +16919,8 @@
   },
   "sub_08062614": {
    "vram": 134620692,
-   "best_score": 3705,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 1860,
+   "best_by": "permuter-8589936833"
   },
   "sub_0806271C": {
    "vram": 134620956,
@@ -16684,6 +16967,11 @@
    "best_score": 575,
    "best_by": "permuter-8589936261"
   },
+  "sub_08062BF8": {
+   "vram": 134622200,
+   "best_score": 34755,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
   "sub_08062F10": {
    "vram": 134622992,
    "best_score": 4945,
@@ -16696,8 +16984,8 @@
   },
   "sub_080633D8": {
    "vram": 134624216,
-   "best_score": 8595,
-   "best_by": "autopilot"
+   "best_score": 60,
+   "best_by": "permuter-8589936846"
   },
   "updateScriptedBoss": {
    "vram": 134624756,
@@ -16706,8 +16994,8 @@
   },
   "sub_080637E4": {
    "vram": 134625252,
-   "best_score": 3970,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 3230,
+   "best_by": "permuter-8589936848"
   },
   "updatePlayerFollowUpAction": {
    "vram": 134626260,
@@ -17211,8 +17499,8 @@
   },
   "sub_0806A884": {
    "vram": 134654084,
-   "best_score": 1595,
-   "best_by": "restored"
+   "best_score": 1265,
+   "best_by": "permuter-8589936947"
   },
   "applyScrollOffsets": {
    "vram": 134654564,
@@ -17256,8 +17544,8 @@
   },
   "sub_0806B820": {
    "vram": 134658080,
-   "best_score": 7365,
-   "best_by": "manual-d8c21203c7f34ec9"
+   "best_score": 7345,
+   "best_by": "permuter-8589936955"
   },
   "sub_0806BA20": {
    "vram": 134658592,
@@ -18336,8 +18624,8 @@
   },
   "sub_08077CF4": {
    "vram": 134708468,
-   "best_score": 1615,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "best_score": 1035,
+   "best_by": "permuter-8589939471"
   },
   "updateShortLivedEffect": {
    "vram": 134708760,
@@ -18831,8 +19119,8 @@
   },
   "sub_0807D114": {
    "vram": 134730004,
-   "best_score": 1785,
-   "best_by": "restored"
+   "best_score": 1600,
+   "best_by": "permuter-8589937247"
   },
   "sub_0807D278": {
    "vram": 134730360,
@@ -18841,8 +19129,8 @@
   },
   "sub_0807D548": {
    "vram": 134731080,
-   "best_score": 4985,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 2830,
+   "best_by": "permuter-8589939474"
   },
   "sub_0807D648": {
    "vram": 134731336,
@@ -18901,8 +19189,8 @@
   },
   "sub_0807DF60": {
    "vram": 134733664,
-   "best_score": 20125,
-   "best_by": "codex-xhigh-6"
+   "best_score": 19785,
+   "best_by": "permuter-8589939321"
   },
   "sub_0807E1D8": {
    "vram": 134734296,
@@ -18956,8 +19244,8 @@
   },
   "sub_0807EAEC": {
    "vram": 134736620,
-   "best_score": 1175,
-   "best_by": "restored"
+   "best_score": 1080,
+   "best_by": "permuter-8589937266"
   },
   "sub_0807EC4C": {
    "vram": 134736972,
@@ -19176,8 +19464,8 @@
   },
   "sub_08080E00": {
    "vram": 134745600,
-   "best_score": 1460,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "initMultiPartEntity": {
    "vram": 134745776,
@@ -19201,8 +19489,8 @@
   },
   "sub_08081178": {
    "vram": 134746488,
-   "best_score": 5110,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 2990,
+   "best_by": "permuter-8589937313"
   },
   "sub_080812E0": {
    "vram": 134746848,
@@ -19296,13 +19584,13 @@
   },
   "sub_08081F10": {
    "vram": 134749968,
-   "best_score": 60,
-   "best_by": "permuter"
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
   },
   "sub_08081FC0": {
    "vram": 134750144,
-   "best_score": 1320,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 565,
+   "best_by": "permuter-8589937335"
   },
   "updateTimedCrossfadeEffect": {
    "vram": 134750344,
@@ -20446,8 +20734,8 @@
   },
   "sub_0808A744": {
    "vram": 134784836,
-   "best_score": 1610,
-   "best_by": "autopilot"
+   "best_score": 60,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_0808A7E8": {
    "vram": 134785000,
@@ -20646,8 +20934,8 @@
   },
   "sub_0808BBE0": {
    "vram": 134790112,
-   "best_score": 12525,
-   "best_by": "manual-6e4710c182004f6b"
+   "best_score": 12235,
+   "best_by": "permuter-8589937597"
   },
   "sub_0808C18C": {
    "vram": 134791564,
@@ -20711,8 +20999,8 @@
   },
   "sub_0808C694": {
    "vram": 134792852,
-   "best_score": 1230,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 65,
+   "best_by": "permuter-8589937609"
   },
   "sub_0808C728": {
    "vram": 134793000,
@@ -20771,8 +21059,8 @@
   },
   "sub_0808CD00": {
    "vram": 134794496,
-   "best_score": 18685,
-   "best_by": "manual-d8c21203c7f34ec9"
+   "best_score": 16255,
+   "best_by": "permuter-8589937621"
   },
   "sub_0808D05C": {
    "vram": 134795356,
@@ -20949,6 +21237,11 @@
    "matched_by": "autopilot",
    "readable": false
   },
+  "sub_0808E5C8": {
+   "vram": 134800840,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "spawnEffectParticle": {
    "vram": 134800924,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -21033,6 +21326,11 @@
    "vram": 134803088,
    "matched_by": "autopilot",
    "readable": false
+  },
+  "sub_0808EEC8": {
+   "vram": 134803144,
+   "best_score": 1315,
+   "best_by": "manual-eb6bac0a48c64727"
   },
   "sub_0808F040": {
    "vram": 134803520,
@@ -21171,8 +21469,8 @@
   },
   "sub_08090100": {
    "vram": 134807808,
-   "best_score": 3440,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "best_score": 2800,
+   "best_by": "permuter-8589939482"
   },
   "sub_080901D4": {
    "vram": 134808020,
@@ -21336,8 +21634,8 @@
   },
   "sub_08091414": {
    "vram": 134812692,
-   "best_score": 7657,
-   "best_by": "autopilot"
+   "best_score": 4732,
+   "best_by": "permuter-8589937719"
   },
   "spawnRandomizedEffect": {
    "vram": 134812988,
@@ -22156,8 +22454,8 @@
   },
   "sub_08097524": {
    "vram": 134837540,
-   "best_score": 4315,
-   "best_by": "autopilot"
+   "best_score": 60,
+   "best_by": "permuter-8589937863"
   },
   "sub_0809767C": {
    "vram": 134837884,
@@ -22291,8 +22589,8 @@
   },
   "sub_08097F88": {
    "vram": 134840200,
-   "best_score": 7615,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 7565,
+   "best_by": "permuter-8589937890"
   },
   "updatePaletteBlocks": {
    "vram": 134841144,
@@ -22333,6 +22631,11 @@
    "vram": 134841752,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
+  },
+  "sub_080985D0": {
+   "vram": 134841808,
+   "best_score": 1135,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_08098644": {
    "vram": 134841924,
@@ -23101,8 +23404,8 @@
   },
   "sub_0809E0B4": {
    "vram": 134865076,
-   "best_score": 410,
-   "best_by": "permuter"
+   "best_score": 90,
+   "best_by": "permuter-8589938037"
   },
   "sub_0809E1E0": {
    "vram": 134865376,
@@ -23126,8 +23429,8 @@
   },
   "sub_0809E32C": {
    "vram": 134865708,
-   "best_score": 15,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
   },
   "assignRandomSpawnCoordinate": {
    "vram": 134865844,
@@ -23311,8 +23614,8 @@
   },
   "sub_0809F760": {
    "vram": 134870880,
-   "best_score": 6762,
-   "best_by": "permuter"
+   "best_score": 6152,
+   "best_by": "permuter-8589938077"
   },
   "sub_0809F93C": {
    "vram": 134871356,
@@ -23916,8 +24219,8 @@
   },
   "sub_080A2E98": {
    "vram": 134885016,
-   "best_score": 2670,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 120,
+   "best_by": "permuter-8589938193"
   },
   "sub_080A2FFC": {
    "vram": 134885372,
@@ -24311,8 +24614,8 @@
   },
   "sub_080A5D38": {
    "vram": 134896952,
-   "best_score": 270,
-   "best_by": "restored"
+   "best_score": 130,
+   "best_by": "permuter-8589938266"
   },
   "updateScriptedWeaponEntity": {
    "vram": 134897304,
@@ -24361,8 +24664,8 @@
   },
   "sub_080A6498": {
    "vram": 134898840,
-   "best_score": 3780,
-   "best_by": "autopilot"
+   "best_score": 30,
+   "best_by": "permuter-8589938276"
   },
   "updateBehaviourAnimation": {
    "vram": 134899092,
@@ -24601,8 +24904,8 @@
   },
   "sub_080A8374": {
    "vram": 134906740,
-   "best_score": 4159,
-   "best_by": "permuter"
+   "best_score": 290,
+   "best_by": "permuter-8589938321"
   },
   "refreshMotionTrail": {
    "vram": 134906972,
@@ -24826,8 +25129,8 @@
   },
   "sub_080A9CC4": {
    "vram": 134913220,
-   "best_score": 2860,
-   "best_by": "autopilot"
+   "best_score": 810,
+   "best_by": "permuter-8589938363"
   },
   "sub_080A9DE8": {
    "vram": 134913512,
@@ -24861,8 +25164,8 @@
   },
   "sub_080A9F2C": {
    "vram": 134913836,
-   "best_score": 8151,
-   "best_by": "restored"
+   "best_score": 7854,
+   "best_by": "permuter-8589938370"
   },
   "sub_080AA0F4": {
    "vram": 134914292,
@@ -25279,6 +25582,11 @@
    "matched_by": "deep-permuter",
    "readable": true
   },
+  "sub_080AD6BC": {
+   "vram": 134928060,
+   "best_score": 9270,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
   "sub_080AD84C": {
    "vram": 134928460,
    "matched_by": "autopilot",
@@ -25521,8 +25829,8 @@
   },
   "sub_080AF390": {
    "vram": 134935440,
-   "best_score": 26065,
-   "best_by": "manual-29c0e3a21f2c4222"
+   "best_score": 25840,
+   "best_by": "permuter-8589938492"
   },
   "sub_080AF954": {
    "vram": 134936916,
@@ -26576,8 +26884,8 @@
   },
   "sub_080B6FCC": {
    "vram": 134967244,
-   "best_score": 880,
-   "best_by": "permuter"
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
   },
   "updateAttackAim": {
    "vram": 134967392,
@@ -26671,13 +26979,13 @@
   },
   "sub_080B7350": {
    "vram": 134968144,
-   "best_score": 220,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 210,
+   "best_by": "permuter-8589938704"
   },
   "sub_080B73AC": {
    "vram": 134968236,
-   "best_score": 585,
-   "best_by": "permuter"
+   "best_score": 575,
+   "best_by": "permuter-8589938705"
   },
   "sub_080B7408": {
    "vram": 134968328,
@@ -27709,6 +28017,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
+  "sub_080BDF44": {
+   "vram": 134995780,
+   "best_score": 31255,
+   "best_by": "permuter-8589939548"
+  },
   "finishSceneTransition": {
    "vram": 134996500,
    "matched_by": "opencode-iceman-contributor-free-1",
@@ -27716,8 +28029,8 @@
   },
   "sub_080BE23C": {
    "vram": 134996540,
-   "best_score": 6557,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 6220,
+   "best_by": "permuter-8589938905"
   },
   "sub_080BE388": {
    "vram": 134996872,
@@ -27966,8 +28279,8 @@
   },
   "sub_080BF570": {
    "vram": 135001456,
-   "best_score": 4805,
-   "best_by": "permuter"
+   "best_score": 4340,
+   "best_by": "permuter-8589938955"
   },
   "sub_080BF698": {
    "vram": 135001752,
@@ -28001,13 +28314,13 @@
   },
   "sub_080BFB50": {
    "vram": 135002960,
-   "best_score": 2500,
-   "best_by": "manual-29c0e3a21f2c4222"
+   "best_score": 1460,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080BFB68": {
    "vram": 135002984,
-   "best_score": 365,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 150,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080BFB88": {
    "vram": 135003016,
@@ -28025,7 +28338,7 @@
    "best_by": "autopilot"
   },
   "chk_adr_r2": {
-   "vram": 135003090,
+   "vram": 135003088,
    "best_score": 1200,
    "best_by": "manual-d8c21203c7f34ec9"
   },
@@ -28051,8 +28364,8 @@
   },
   "sub_080BFC34": {
    "vram": 135003188,
-   "best_score": 255,
-   "best_by": "manual-c0a8a0b5f86c4fa6"
+   "best_score": 40,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080BFC48": {
    "vram": 135003208,
@@ -28066,7 +28379,7 @@
   },
   "sub_080BFC84": {
    "vram": 135003268,
-   "best_score": 645,
+   "best_score": 540,
    "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080BFC98": {
@@ -28083,6 +28396,11 @@
    "vram": 135003356,
    "best_score": 705,
    "best_by": "manual-d8c21203c7f34ec9"
+  },
+  "sub_080BFD04": {
+   "vram": 135003396,
+   "best_score": 545,
+   "best_by": "autopilot"
   },
   "sub_080BFD18": {
    "vram": 135003416,
@@ -28104,6 +28422,11 @@
    "best_score": 745,
    "best_by": "manual-d8c21203c7f34ec9"
   },
+  "MP2K_event_port": {
+   "vram": 135003492,
+   "best_score": 565,
+   "best_by": "autopilot"
+  },
   "sub_080BFD7C": {
    "vram": 135003516,
    "best_score": 1895,
@@ -28124,6 +28447,11 @@
    "best_score": 635,
    "best_by": "opencode-subq-savant-1.4-free-1"
   },
+  "MP2K_event_nxx": {
+   "vram": 135004260,
+   "best_score": 14343,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
   "sub_080C0270": {
    "vram": 135004784,
    "best_score": 1460,
@@ -28131,8 +28459,8 @@
   },
   "sub_080C02B0": {
    "vram": 135004848,
-   "best_score": 220,
-   "best_by": "manual-ebc93b5f6e494b8e"
+   "best_score": 15,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080C02CC": {
    "vram": 135004876,
@@ -28143,6 +28471,11 @@
    "vram": 135004888,
    "best_score": 745,
    "best_by": "manual-d8c21203c7f34ec9"
+  },
+  "sub_080C02EC": {
+   "vram": 135004908,
+   "best_score": 740,
+   "best_by": "autopilot"
   },
   "sub_080C0300": {
    "vram": 135004928,
@@ -28161,8 +28494,8 @@
   },
   "sub_080C03A4": {
    "vram": 135005092,
-   "best_score": 2890,
-   "best_by": "permuter"
+   "best_score": 60,
+   "best_by": "permuter-8589939001"
   },
   "sub_080C0430": {
    "vram": 135005232,
@@ -28172,6 +28505,11 @@
   "sub_080C0440": {
    "vram": 135005248,
    "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
+  },
+  "sub_080C046C": {
+   "vram": 135005292,
+   "matched_by": "autopilot",
    "readable": false
   },
   "sub_080C04B8": {
@@ -28184,9 +28522,24 @@
    "matched_by": "manual-899e7d6853084f1d",
    "readable": false
   },
+  "sub_080C0540": {
+   "vram": 135005504,
+   "matched_by": "autopilot",
+   "readable": false
+  },
   "stopAllSounds": {
    "vram": 135005556,
    "matched_by": "opencode-hy4-flash-free-2",
+   "readable": false
+  },
+  "sub_080C05A0": {
+   "vram": 135005600,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_080C05CC": {
+   "vram": 135005644,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "initSoundEngine": {
@@ -28219,6 +28572,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_080C0968": {
+   "vram": 135006568,
+   "best_score": 490,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
   "sub_080C09BC": {
    "vram": 135006652,
    "matched_by": "opencode-iceman-contributor-free-1",
@@ -28246,8 +28604,8 @@
   },
   "sub_080C0BB0": {
    "vram": 135007152,
-   "best_score": 830,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 220,
+   "best_by": "permuter-8589939018"
   },
   "sub_080C0C30": {
    "vram": 135007280,
@@ -28276,22 +28634,37 @@
   },
   "sub_080C1274": {
    "vram": 135008884,
-   "best_score": 235,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 210,
+   "best_by": "permuter-8589939024"
   },
   "sub_080C129C": {
    "vram": 135008924,
    "matched_by": "permuter",
    "readable": false
   },
+  "sub_080C1304": {
+   "vram": 135009028,
+   "best_score": 615,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
+  "sub_080C1378": {
+   "vram": 135009144,
+   "best_score": 490,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
   "sub_080C13E0": {
    "vram": 135009248,
-   "best_score": 340,
-   "best_by": "permuter"
+   "best_score": 110,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080C1400": {
    "vram": 135009280,
    "matched_by": "manual-899e7d6853084f1d",
+   "readable": false
+  },
+  "sub_080C1474": {
+   "vram": 135009396,
+   "matched_by": "autopilot",
    "readable": false
   },
   "sub_080C14E8": {
@@ -28366,13 +28739,13 @@
   },
   "sub_080C1764": {
    "vram": 135010148,
-   "best_score": 10790,
-   "best_by": "permuter-8589939413"
+   "best_score": 10580,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080C18AC": {
    "vram": 135010476,
-   "best_score": 3215,
-   "best_by": "permuter-12884903280"
+   "best_score": 3155,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "sub_080C1984": {
    "vram": 135010692,
@@ -28393,6 +28766,11 @@
    "vram": 135011416,
    "best_score": 12906,
    "best_by": "permuter-8589939044"
+  },
+  "sub_080C1F00": {
+   "vram": 135012096,
+   "best_score": 6242,
+   "best_by": "manual-c68f2685a1e645a6"
   },
   "compareScriptValues": {
    "vram": 135012488,
@@ -28489,6 +28867,11 @@
    "best_score": 1510,
    "best_by": "antigravity-gemini-4-hydrogen-high-1"
   },
+  "sub_080C2974": {
+   "vram": 135014772,
+   "best_score": 2175,
+   "best_by": "permuter-8589939558"
+  },
   "compareDecodedFloats": {
    "vram": 135015008,
    "matched_by": "autopilot",
@@ -28527,6 +28910,16 @@
   "sub_080C2CD4": {
    "vram": 135015636,
    "matched_by": "autopilot",
+   "readable": false
+  },
+  "sub_080C2D1C": {
+   "vram": 135015708,
+   "best_score": 610,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
+  "sub_080C2D7C": {
+   "vram": 135015804,
+   "matched_by": "manual-c68f2685a1e645a6",
    "readable": false
   },
   "sub_080C2DE4": {
@@ -28606,8 +28999,13 @@
   },
   "divInt32": {
    "vram": 135018060,
-   "best_score": 3150,
-   "best_by": "autopilot"
+   "best_score": 3140,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
+  "sub_080C36D4": {
+   "vram": 135018196,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
   },
   "sub_080C36E0": {
    "vram": 135018208,
@@ -28619,6 +29017,11 @@
    "best_score": 9215,
    "best_by": "permuter"
   },
+  "sub_080C37A8": {
+   "vram": 135018408,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_080C37B4": {
    "vram": 135018420,
    "best_score": 255,
@@ -28629,10 +29032,20 @@
    "best_score": 2105,
    "best_by": "permuter"
   },
+  "sub_080C3892": {
+   "vram": 135018642,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
   "sub_080C389C": {
    "vram": 135018652,
-   "best_score": 10265,
-   "best_by": "permuter"
+   "best_score": 10200,
+   "best_by": "manual-c68f2685a1e645a6"
+  },
+  "sub_080C3952": {
+   "vram": 135018834,
+   "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
   },
   "sub_080C395C": {
    "vram": 135018844,
@@ -28834,11 +29247,14 @@
   "sub_080C0368": "local_source_8589938999",
   "sub_080C0384": "local_source_8589939000",
   "sub_080C0440": "local_source_8589939003",
+  "sub_080C046C": "local_source_8589939549",
   "sub_080C050C": "local_source_8589939005",
+  "sub_080C0540": "local_source_8589939550",
   "sub_080C082C": "local_source_8589939011",
   "sub_080C0C30": "local_source_8589939019",
   "sub_080C0DA0": "local_source_8589939021",
   "sub_080C1400": "local_source_8589939027",
+  "sub_080C1474": "local_source_8589939556",
   "sub_080C1674": "local_source_8589939031",
   "sub_080C2E4C": "local_source_8589939072",
   "sub_080C39A8": "local_source_8589939110",
@@ -29074,6 +29490,12 @@
    "status": "open"
   },
   {
+   "name": "sub_08001010",
+   "vram": 134221840,
+   "size": 36,
+   "status": "open"
+  },
+  {
    "name": "sub_08001034",
    "vram": 134221876,
    "size": 42,
@@ -29098,6 +29520,12 @@
    "status": "open"
   },
   {
+   "name": "sub_08001200",
+   "vram": 134222336,
+   "size": 196,
+   "status": "open"
+  },
+  {
    "name": "sub_080012C4",
    "vram": 134222532,
    "size": 52,
@@ -29107,6 +29535,12 @@
    "name": "sub_080012F8",
    "vram": 134222584,
    "size": 36,
+   "status": "open"
+  },
+  {
+   "name": "sub_0800131C",
+   "vram": 134222620,
+   "size": 104,
    "status": "open"
   },
   {
@@ -29227,6 +29661,30 @@
    "name": "sub_08001778",
    "vram": 134223736,
    "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "sub_080017A0",
+   "vram": 134223776,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_080017CC",
+   "vram": 134223820,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_080017F8",
+   "vram": 134223864,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001824",
+   "vram": 134223908,
+   "size": 44,
    "status": "open"
   },
   {
@@ -29368,9 +29826,93 @@
    "status": "open"
   },
   {
+   "name": "sub_08001CF4",
+   "vram": 134225140,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001D5C",
+   "vram": 134225244,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001DC4",
+   "vram": 134225348,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001E2C",
+   "vram": 134225452,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001E94",
+   "vram": 134225556,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001EFC",
+   "vram": 134225660,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001F64",
+   "vram": 134225764,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08001FCC",
+   "vram": 134225868,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08002034",
+   "vram": 134225972,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_0800209C",
+   "vram": 134226076,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_08002104",
+   "vram": 134226180,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_0800216C",
+   "vram": 134226284,
+   "size": 104,
+   "status": "open"
+  },
+  {
+   "name": "sub_080021D4",
+   "vram": 134226388,
+   "size": 104,
+   "status": "open"
+  },
+  {
    "name": "sub_0800223C",
    "vram": 134226492,
    "size": 100,
+   "status": "open"
+  },
+  {
+   "name": "sub_080022A0",
+   "vram": 134226592,
+   "size": 10,
    "status": "open"
   },
   {
@@ -29572,6 +30114,12 @@
    "status": "open"
   },
   {
+   "name": "sub_08002BD4",
+   "vram": 134228948,
+   "size": 52,
+   "status": "open"
+  },
+  {
    "name": "sub_08002C08",
    "vram": 134229000,
    "size": 84,
@@ -29629,6 +30177,12 @@
    "name": "sub_08002EA8",
    "vram": 134229672,
    "size": 152,
+   "status": "open"
+  },
+  {
+   "name": "sub_08002F40",
+   "vram": 134229824,
+   "size": 146,
    "status": "open"
   },
   {
@@ -29842,6 +30396,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080050E4",
+   "vram": 134238436,
+   "size": 370,
+   "status": "open"
+  },
+  {
    "name": "sub_08005258",
    "vram": 134238808,
    "size": 856,
@@ -29893,6 +30453,12 @@
    "name": "randomSignedOffset",
    "vram": 134240316,
    "size": 18,
+   "status": "open"
+  },
+  {
+   "name": "sub_08005850",
+   "vram": 134240336,
+   "size": 88,
    "status": "open"
   },
   {
@@ -29992,6 +30558,12 @@
    "status": "open"
   },
   {
+   "name": "sub_08005F9C",
+   "vram": 134242204,
+   "size": 40,
+   "status": "open"
+  },
+  {
    "name": "callOnMatchingObjects",
    "vram": 134242244,
    "size": 128,
@@ -30073,6 +30645,12 @@
    "name": "sub_08006588",
    "vram": 134243720,
    "size": 76,
+   "status": "open"
+  },
+  {
+   "name": "sub_080065D4",
+   "vram": 134243796,
+   "size": 172,
    "status": "open"
   },
   {
@@ -30300,6 +30878,12 @@
   {
    "name": "sub_08007E50",
    "vram": 134250064,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_08007E7C",
+   "vram": 134250108,
    "size": 44,
    "status": "open"
   },
@@ -31290,7 +31874,7 @@
   {
    "name": "sub_0800F7CC",
    "vram": 134281164,
-   "size": 510,
+   "size": 520,
    "status": "open"
   },
   {
@@ -31483,6 +32067,12 @@
    "name": "sub_08010550",
    "vram": 134284624,
    "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "sub_080105A8",
+   "vram": 134284712,
+   "size": 72,
    "status": "open"
   },
   {
@@ -31890,7 +32480,7 @@
   {
    "name": "sub_08012F88",
    "vram": 134295432,
-   "size": 1020,
+   "size": 1052,
    "status": "open"
   },
   {
@@ -31909,6 +32499,12 @@
    "name": "sub_08013434",
    "vram": 134296628,
    "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "sub_08013470",
+   "vram": 134296688,
+   "size": 232,
    "status": "open"
   },
   {
@@ -32392,6 +32988,18 @@
    "status": "open"
   },
   {
+   "name": "sub_08016408",
+   "vram": 134308872,
+   "size": 136,
+   "status": "open"
+  },
+  {
+   "name": "sub_08016490",
+   "vram": 134309008,
+   "size": 136,
+   "status": "open"
+  },
+  {
    "name": "sub_08016518",
    "vram": 134309144,
    "size": 24,
@@ -32440,6 +33048,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080167EC",
+   "vram": 134309868,
+   "size": 38,
+   "status": "open"
+  },
+  {
    "name": "sub_08016814",
    "vram": 134309908,
    "size": 12,
@@ -32484,6 +33098,12 @@
   {
    "name": "sub_08016910",
    "vram": 134310160,
+   "size": 64,
+   "status": "open"
+  },
+  {
+   "name": "sub_08016950",
+   "vram": 134310224,
    "size": 64,
    "status": "open"
   },
@@ -35718,7 +36338,7 @@
   {
    "name": "sub_0802BEF4",
    "vram": 134397684,
-   "size": 644,
+   "size": 668,
    "status": "open"
   },
   {
@@ -40813,7 +41433,8 @@
    "name": "sub_08050316",
    "vram": 134546198,
    "size": 2,
-   "status": "asm"
+   "status": "asm",
+   "gone": true
   },
   {
    "name": "sub_08050318",
@@ -42604,6 +43225,12 @@
    "status": "open"
   },
   {
+   "name": "sub_0805C36C",
+   "vram": 134595436,
+   "size": 72,
+   "status": "open"
+  },
+  {
    "name": "sub_0805C3B4",
    "vram": 134595508,
    "size": 804,
@@ -42990,7 +43617,7 @@
   {
    "name": "sub_0805F194",
    "vram": 134607252,
-   "size": 302,
+   "size": 388,
    "status": "open"
   },
   {
@@ -43015,6 +43642,12 @@
    "name": "isOutsideCameraBounds",
    "vram": 134609332,
    "size": 112,
+   "status": "open"
+  },
+  {
+   "name": "sub_0805FA24",
+   "vram": 134609444,
+   "size": 100,
    "status": "open"
   },
   {
@@ -43339,6 +43972,12 @@
    "name": "placeDecorationTile",
    "vram": 134618000,
    "size": 172,
+   "status": "open"
+  },
+  {
+   "name": "sub_08061C3C",
+   "vram": 134618172,
+   "size": 60,
    "status": "open"
   },
   {
@@ -44821,7 +45460,8 @@
    "name": "sub_080712AA",
    "vram": 134681258,
    "size": 2,
-   "status": "open"
+   "status": "open",
+   "gone": true
   },
   {
    "name": "sub_080712AC",
@@ -48628,6 +49268,12 @@
    "status": "open"
   },
   {
+   "name": "sub_0808E5C8",
+   "vram": 134800840,
+   "size": 82,
+   "status": "open"
+  },
+  {
    "name": "spawnEffectParticle",
    "vram": 134800924,
    "size": 82,
@@ -48727,6 +49373,12 @@
    "name": "sub_0808EE90",
    "vram": 134803088,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "sub_0808EEC8",
+   "vram": 134803144,
+   "size": 374,
    "status": "open"
   },
   {
@@ -50287,6 +50939,12 @@
    "name": "playTimedSoundEffect",
    "vram": 134841752,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "sub_080985D0",
+   "vram": 134841808,
+   "size": 116,
    "status": "open"
   },
   {
@@ -53766,7 +54424,7 @@
   {
    "name": "sub_080ACCA4",
    "vram": 134925476,
-   "size": 412,
+   "size": 424,
    "status": "open"
   },
   {
@@ -53821,6 +54479,12 @@
    "name": "spawnTwoLayerEffectSprite",
    "vram": 134927580,
    "size": 480,
+   "status": "open"
+  },
+  {
+   "name": "sub_080AD6BC",
+   "vram": 134928060,
+   "size": 398,
    "status": "open"
   },
   {
@@ -54366,7 +55030,7 @@
   {
    "name": "sub_080B0F1C",
    "vram": 134942492,
-   "size": 148,
+   "size": 304,
    "status": "open"
   },
   {
@@ -56740,6 +57404,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080BDF44",
+   "vram": 134995780,
+   "size": 720,
+   "status": "open"
+  },
+  {
    "name": "finishSceneTransition",
    "vram": 134996500,
    "size": 40,
@@ -57073,13 +57743,13 @@
    "name": "sub_080BF7B8",
    "vram": 135002040,
    "size": 4,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BF7BC",
    "vram": 135002044,
    "size": 12,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BF7C8",
@@ -57109,31 +57779,33 @@
    "name": "sub_080BFBB8",
    "vram": 135003064,
    "size": 22,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFBD0",
    "vram": 135003088,
    "size": 2,
-   "status": "open"
+   "status": "open",
+   "gone": true
   },
   {
    "name": "chk_adr_r2",
-   "vram": 135003090,
-   "size": 26,
+   "vram": 135003088,
+   "size": 28,
    "status": "open"
   },
   {
    "name": "ld_r3_tp_adr_i",
    "vram": 135003116,
-   "size": 2,
-   "status": "open"
+   "size": 10,
+   "status": "asm"
   },
   {
    "name": "sub_080BFBEE",
    "vram": 135003118,
    "size": 10,
-   "status": "open"
+   "status": "open",
+   "gone": true
   },
   {
    "name": "sub_080BFBF8",
@@ -57157,79 +57829,79 @@
    "name": "sub_080BFC48",
    "vram": 135003208,
    "size": 46,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFC78",
    "vram": 135003256,
    "size": 10,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFC84",
    "vram": 135003268,
-   "size": 20,
-   "status": "open"
+   "size": 18,
+   "status": "asm"
   },
   {
    "name": "sub_080BFC98",
    "vram": 135003288,
    "size": 18,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFCAC",
    "vram": 135003308,
    "size": 46,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFCDC",
    "vram": 135003356,
    "size": 18,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFCF0",
    "vram": 135003376,
    "size": 20,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFD04",
    "vram": 135003396,
    "size": 20,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFD18",
    "vram": 135003416,
    "size": 18,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "MP2K_event_lfodl",
    "vram": 135003436,
    "size": 10,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFD38",
    "vram": 135003448,
    "size": 24,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFD50",
    "vram": 135003472,
    "size": 20,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "MP2K_event_port",
    "vram": 135003492,
    "size": 24,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFD7C",
@@ -57241,7 +57913,7 @@
    "name": "sub_080BFDB4",
    "vram": 135003572,
    "size": 10,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFDBE",
@@ -57277,19 +57949,19 @@
    "name": "sub_080C02CC",
    "vram": 135004876,
    "size": 10,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080C02D8",
    "vram": 135004888,
    "size": 18,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080C02EC",
    "vram": 135004908,
    "size": 18,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080C0300",
@@ -57328,6 +58000,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080C046C",
+   "vram": 135005292,
+   "size": 76,
+   "status": "open"
+  },
+  {
    "name": "sub_080C04B8",
    "vram": 135005368,
    "size": 84,
@@ -57340,9 +58018,27 @@
    "status": "open"
   },
   {
+   "name": "sub_080C0540",
+   "vram": 135005504,
+   "size": 52,
+   "status": "open"
+  },
+  {
    "name": "stopAllSounds",
    "vram": 135005556,
    "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C05A0",
+   "vram": 135005600,
+   "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C05CC",
+   "vram": 135005644,
+   "size": 72,
    "status": "open"
   },
   {
@@ -57379,6 +58075,12 @@
    "name": "setSoundMode",
    "vram": 135006416,
    "size": 152,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C0968",
+   "vram": 135006568,
+   "size": 84,
    "status": "open"
   },
   {
@@ -57460,6 +58162,18 @@
    "status": "open"
   },
   {
+   "name": "sub_080C1304",
+   "vram": 135009028,
+   "size": 116,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C1378",
+   "vram": 135009144,
+   "size": 104,
+   "status": "open"
+  },
+  {
    "name": "sub_080C13E0",
    "vram": 135009248,
    "size": 30,
@@ -57468,6 +58182,12 @@
   {
    "name": "sub_080C1400",
    "vram": 135009280,
+   "size": 116,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C1474",
+   "vram": 135009396,
    "size": 116,
    "status": "open"
   },
@@ -57592,6 +58312,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080C1F00",
+   "vram": 135012096,
+   "size": 392,
+   "status": "open"
+  },
+  {
    "name": "compareScriptValues",
    "vram": 135012488,
    "size": 254,
@@ -57706,6 +58432,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080C2974",
+   "vram": 135014772,
+   "size": 234,
+   "status": "open"
+  },
+  {
    "name": "compareDecodedFloats",
    "vram": 135015008,
    "size": 228,
@@ -57754,6 +58486,18 @@
    "status": "open"
   },
   {
+   "name": "sub_080C2D1C",
+   "vram": 135015708,
+   "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C2D7C",
+   "vram": 135015804,
+   "size": 104,
+   "status": "open"
+  },
+  {
    "name": "sub_080C2DE4",
    "vram": 135015908,
    "size": 36,
@@ -57799,7 +58543,7 @@
    "name": "divideInt",
    "vram": 135016224,
    "size": 4,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "moduloInt",
@@ -57960,7 +58704,13 @@
   {
    "name": "divInt32",
    "vram": 135018060,
-   "size": 146,
+   "size": 136,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C36D4",
+   "vram": 135018196,
+   "size": 10,
    "status": "open"
   },
   {
@@ -57972,7 +58722,13 @@
   {
    "name": "signedRemainder",
    "vram": 135018212,
-   "size": 206,
+   "size": 196,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C37A8",
+   "vram": 135018408,
+   "size": 10,
    "status": "open"
   },
   {
@@ -57984,13 +58740,25 @@
   {
    "name": "sub_080C3824",
    "vram": 135018532,
-   "size": 120,
+   "size": 110,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C3892",
+   "vram": 135018642,
+   "size": 10,
    "status": "open"
   },
   {
    "name": "sub_080C389C",
    "vram": 135018652,
-   "size": 192,
+   "size": 182,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C3952",
+   "vram": 135018834,
+   "size": 10,
    "status": "open"
   },
   {
@@ -66639,7 +67407,8 @@
    "name": "chk_adr_r2",
    "address": 135003090,
    "size": 26,
-   "kind": "func"
+   "kind": "func",
+   "unit": "rom"
   },
   {
    "name": "ld_r3_tp_adr_i",
@@ -68873,7 +69642,7 @@
   },
   {
    "address": 33693328,
-   "type": "u8[]",
+   "type": "struct CameraState",
    "source": "match"
   },
   {
@@ -70523,7 +71292,7 @@
   },
   {
    "address": 140975064,
-   "type": "s32[]",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -70544,9 +71313,278 @@
    "asm_code": "alignment padding (all nops)"
   },
   {
+   "name": "sub_080BF7B8",
+   "vram": 135002040,
+   "not_c": {
+    "manual-veneer": {
+     "model": "manual-veneer",
+     "why": "Thumb->ARM interworking veneer: bytes 00 a2 10 47 = `add r2, pc, #0` (ADR r2) then `bx r2`, branching to 0x080BF7BC. The ADR result has bit 0 clear, so `bx r2` CLEARS the T bit and switches the CPU to ARM state. No C construct emits a PC-relative self-branch - agbcc emits `bx lr` - so this is hand-written assembly. Measured, not assumed: 400 prior compiles across 5 agents, best 105.",
+     "t": 1796796037.170531
+    }
+   },
+   "asm_code": "Thumb->ARM interworking veneer: bytes 00 a2 10 47 = `add r2, pc, #0` (ADR r2) then `bx r2`, branching to 0x080BF7BC. The ADR result has bit 0 clear, so `bx r2` "
+  },
+  {
+   "name": "sub_080BF7BC",
+   "vram": 135002044,
+   "not_c": {
+    "manual-arm-proof": {
+     "model": "manual-arm-proof",
+     "why": "ARM code; impossible to produce with this project's compiler. Bytes 902183e0 000083e2 1eff2fe1 are ARM: umull r2,r3,r0,r1 ; add r0,r3,#0 ; bx lr - the 64-bit multiply helper r0 = (u32)(((u64)r0 * r1) >> 32). `umull` is ARM-only and does not exist in ARMv4T Thumb, so no Thumb compiler could emit it. Verified directly: `agbcc -marm` responds \"agbcc: Invalid option `arm'\" and its banner reads \"Generated by gcc 2.9-arm-000512 for Thumb/elf\" - agbcc is Thumb-only. Reached only through the Thumb->ARM veneer sub_080BF7B8 at 0x080BF7B8. 4318 attempts had been diffing Thumb against ARM.",
+     "t": 1796796037.170531
+    }
+   },
+   "asm_code": "ARM code; impossible to produce with this project's compiler. Bytes 902183e0 000083e2 1eff2fe1 are ARM: umull r2,r3,r0,r1 ; add r0,r3,#0 ; bx lr - the 64-bit mu"
+  },
+  {
+   "name": "sub_080BFBB8",
+   "vram": 135003064,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "ld_r3_tp_adr_i",
+   "vram": 135003116,
+   "not_c": {
+    "workbuddy-deepseek-v4.1-flash-1": {
+     "model": "workbuddy-deepseek-v4.1-flash",
+     "why": "2-byte fragment `0a 6c` = `ldr r2,[r1,#0x40]` with no epilogue; it falls through into the hand-written asm block 0x080BFBEC-0x080BFD58. No C function can compile to a lone load with no return, and agbcc always emits `ldr r0,[r1,#0x40]; bx lr` (score 105). Agrees with three earlier models.",
+     "t": 1796652653.5971003
+    },
+    "opencode-subq-savant-1.4-free-1": {
+     "model": "opencode-subq-savant-1.4-free",
+     "why": "2-byte m4a asm fragment at 0x080BFBEC: `ldr r2,[r1,#0x40]`, no return, falls through into the hand-written asm block 0x080BFBEC-0x080BFD58; fixed-register communication with callers. No C can compile to a lone load with no epilogue. Set_aside_sdk proposed.",
+     "t": 1796685328.8539515
+    },
+    "manual-c68f2685a1e645a6": {
+     "model": "manual-c68f2685a1e645a6",
+     "why": "2-byte entry, bytes 0a6c: Single instruction `ldr r2,[r1,#0x60]` with no return - an MP2K assembly fragment captured as a function by the boundary scan. Not C.",
+     "t": 1796751499.8378656
+    }
+   },
+   "asm_code": "3 agents (manual-c68f2685a1e645a6, opencode-subq-savant-1.4-free, workbuddy-deepseek-v4.1-flash) found no C makes it: 2-byte entry, bytes 0a6c: Single instruction `ldr r2,[r1,#0x60]` with no return - an MP2K assembly fragment captured as a function by the boundary scan. Not C."
+  },
+  {
+   "name": "sub_080BFC48",
+   "vram": 135003208,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly. It executes `bl ld_r3_tp_adr_i` and consumes that callee's result from r3 (ld_r3_tp_adr_i leaves its value in r3 and never writes r0, whereas a C call always returns in r0), then parks r3 into ip with `mov ip, r3` across a further bl and compares afterwards (`cmp ip, r3`). C cannot pin values in ip nor return in r3. Found by C:/Users/nikitaluger/scan_conventions.py.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFC78",
+   "vram": 135003256,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFC84",
+   "vram": 135003268,
+   "not_c": {
+    "manual-r3-return": {
+     "model": "manual-r3-return",
+     "why": "Hand-written assembly. Two independent proofs: (1) at 0x080BFC86 it executes `bl 0x080BFBEC` (ld_r3_tp_adr_i) and then `lsls r3,r3,#1`, consuming the callee's result from r3. ld_r3_tp_adr_i returns its value in r3 and never writes r0, whereas a C call always returns in r0 - so C would need a `mov r3,r0` that the ROM does not contain. (2) `mov ip, lr` ... `bx ip`: lr parked in r12 across the call with a zero-byte frame; agbcc spills via push/pop, never r12. Semantics recovered exactly: v = nextByte(ctx); o->f1C = v<<1; o->f20 = (o->f1E * (v<<1)) >> 8. Best measured 540 (645 before the 20->18 extent fix).",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFC98",
+   "vram": 135003288,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFCAC",
+   "vram": 135003308,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFCDC",
+   "vram": 135003356,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFCF0",
+   "vram": 135003376,
+   "not_c": {
+    "opencode-subq-savant-1.4-free-1": {
+     "model": "opencode-subq-savant-1.4-free",
+     "why": "Hand-written MP2K sound-driver assembly, not C: mov r12,lr; bl sub_080BFBEC; subs r3,#0x40; strb r3,[r1,#0x14]; ldrb r3,[r1]; movs r2,#3; orrs r3,r2; strb r3,[r1]; bx r12. It depends on the callee preserving r1, r3 and r12 across the call - impossible to express in C (ATPCS clobbers r0-r3,r12). sub_080BFBEC is a 2-byte fallthrough fragment (ldr r2,[r1,#0x40]) with no return of its own. Same family as sub_080BFC78.",
+     "t": 1796649940.214067
+    },
+    "workbuddy-deepseek-v4.1-flash-1": {
+     "model": "workbuddy-deepseek-v4.1-flash",
+     "why": "Independent re-check agrees with the 3 prior model verdicts: hand-written m4a/MPlay Thumb. `mov r12,lr ... bx r12` parks lr in ip with no push/pop (agbcc always push {lr} / pop {r0}; bx r0), and the code consumes r3 and r1 as callee-set state across `bl sub_080BFBEC` (a 2-byte fallthrough fragment `ldr r2,[r1,#0x40]`), which is not the ATPCS C return contract. No C/flag shape produces this; best 750 over 4151 compiles.",
+     "t": 1796651512.7331154
+    },
+    "manual-c68f2685a1e645a6": {
+     "model": "manual-c68f2685a1e645a6",
+     "why": "MP2K sound driver hand-written assembly (0x46F4 `mov ip,lr` opener). Not compiler output.",
+     "t": 1796779496.9413471
+    }
+   },
+   "asm_code": "3 agents (manual-c68f2685a1e645a6, opencode-subq-savant-1.4-free, workbuddy-deepseek-v4.1-flash) found no C makes it: MP2K sound driver hand-written assembly (0x46F4 `mov ip,lr` opener). Not compiler output."
+  },
+  {
+   "name": "sub_080BFD04",
+   "vram": 135003396,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFD18",
+   "vram": 135003416,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "MP2K_event_lfodl",
+   "vram": 135003436,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFD38",
+   "vram": 135003448,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFD50",
+   "vram": 135003472,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "MP2K_event_port",
+   "vram": 135003492,
+   "not_c": {
+    "manual-convention-sweep": {
+     "model": "manual-convention-sweep",
+     "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080BFDB4",
+   "vram": 135003572,
+   "not_c": {
+    "manual-mp2k-tailcall": {
+     "model": "manual-mp2k-tailcall",
+     "why": "MP2K sound-driver magic guard, hand-written assembly. Targets `ldr r2,=0x68736D53 ; ldr r3,[r0,#0x34] ; cmp r2,r3 ; beq sub_080BFDBE ; bx lr` - a conditional TAIL branch with no frame. Blocker 1 (proven): agbcc has no sibling-call support. Passing -foptimize-sibling-calls yields \"agbcc: Invalid option\" and its codegen always emits push {lr} / bl / pop {r0} / bx r0 (9-13 instructions vs the target's 5). So a frameless `beq <other function>` cannot be produced by C here. Blocker 2: the ROM loads the magic into r2 then the field into r3 (cmp r2,r3); agbcc loads the field into r1 and the magic into r0, reversing the operands. Both were re-verified this round on top of the earlier agents' ==/!=/noreturn attempts. Lives in the hand-written 0x080BF7C8-0x080BFDBE MP2K block.",
+     "t": 1796796037.170531
+    }
+   },
+   "asm_code": "MP2K sound-driver magic guard, hand-written assembly. Targets `ldr r2,=0x68736D53 ; ldr r3,[r0,#0x34] ; cmp r2,r3 ; beq sub_080BFDBE ; bx lr` - a conditional TA"
+  },
+  {
+   "name": "sub_080C02CC",
+   "vram": 135004876,
+   "not_c": {
+    "manual-bfbee-xref": {
+     "model": "manual-bfbee-xref",
+     "why": "Hand-written m4a driver helper, not C. Byte-identical algorithm to the known asm helper ld_r3_tp_adr_i at 0x080BFBEC - whose name means 'load r3, take pointer from address, increment' - except for the tail: ld_r3_tp_adr_i ends `b 0x080BFBD2`, this ends `bx lr`. Both are: ldr r2,[r1,#0x40] ; adds r3,r2,#1 ; str r3,[r1,#0x40] ; ldrb r3,[r2]. The loaded byte is left in r3 and r0 is NEVER written, so these do not use the C return convention and no C compiler can emit them. Six C shapes and six repair attempts all platea at 15 (see earlier note); -fprologue-bugfix makes no difference.",
+     "t": 1796796037.170531
+    }
+   },
+   "asm_code": "Hand-written m4a driver helper, not C. Byte-identical algorithm to the known asm helper ld_r3_tp_adr_i at 0x080BFBEC - whose name means 'load r3, take pointer f"
+  },
+  {
+   "name": "sub_080C02D8",
+   "vram": 135004888,
+   "not_c": {
+    "manual-r3-family": {
+     "model": "manual-r3-family",
+     "why": "Hand-written assembly, same non-AAPCS family as its already-asm twin sub_080C02EC. Two independent proofs: (1) it executes `bl sub_080C02CC` then `strb r3,[r1,#0x19]` - consuming the callee's result from r3. sub_080C02CC returns in r3 and never writes r0 (proven this session: it is the leaf variant of the r3-returning helper family with ld_r3_tp_adr_i), whereas a C call always returns in r0, so C would need a `mov r3,r0` the ROM does not contain. (2) `mov r12, lr` ... `bx r12`: lr parked in ip across two calls with a zero-byte frame; agbcc spills via push/pop, never r12. Twin sub_080C02EC is identical but stores to +0x17 and is already status=asm. Convention: object in r1, r0 never touched, u8 result in r3 with no zero-extension. Best measured 745.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "sub_080C02EC",
+   "vram": 135004908,
+   "not_c": {
+    "manual-r3-family": {
+     "model": "manual-r3-family",
+     "why": "Hand-written assembly - identical to sub_080C02D8 but storing to +0x17. Two independent proofs: (1) `bl sub_080C02CC` then `strb r3,[r1,#0x17]` consumes the callee's result from r3; sub_080C02CC returns in r3 and never writes r0, while a C call always returns in r0, so C would need a `mov r3,r0` the ROM lacks. (2) `mov ip, lr` ... `bx ip`: lr parked in ip across two calls, zero-byte frame; agbcc spills via push/pop, never r12. Same family as sub_080C02D8 (already asm). Best measured 740.",
+     "t": 1796796450.0282292
+    }
+   }
+  },
+  {
    "name": "sub_080C2F1C",
    "vram": 135016220,
    "asm_code": "calls the BIOS with svc (a Thumb stub): no compiler emits svc, so it's hand-written assembly"
+  },
+  {
+   "name": "divideInt",
+   "vram": 135016224,
+   "not_c": {
+    "manual": {
+     "model": "manual",
+     "why": "BIOS Div thunk: 06df 7047 = `svc 0x06` (Div: numerator r0, denominator r1; quotient r0, remainder r1) then `bx lr`. No C compiler emits svc - writing `/` in C is what CALLS this routine - so it cannot be written in C. All five siblings in the same ladder are already status=asm: sub_080C2F1C (CpuSet), moduloInt (Div), sub_080C2F2C (LZ77UnComp), sub_080C2F30 (ObjAffineSet), sub_080C2F4C (Sqrt). This one was missed.",
+     "t": 1796796037.170531
+    }
+   },
+   "asm_code": "BIOS Div thunk: 06df 7047 = `svc 0x06` (Div: numerator r0, denominator r1; quotient r0, remainder r1) then `bx lr`. No C compiler emits svc - writing `/` in C i"
   },
   {
    "name": "moduloInt",

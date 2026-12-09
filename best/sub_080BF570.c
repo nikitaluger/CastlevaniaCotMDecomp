@@ -3,8 +3,8 @@ void sub_080BF570(void)
     u8 *savedState = (u8 *)0x02021E90;
     vu8 *dispStat = (vu8 *)0x04000004;
     vu16 *bldcnt = (vu16 *)0x04000050;
-    vu16 *bldy = (vu16 *)0x04000054;
     u32 vblankBit = 2;
+    vu16 *bldy = (vu16 *)0x04000054;
     u32 i = 0;
 
     do {
@@ -21,9 +21,9 @@ void sub_080BF570(void)
                 } while ((stat & mask) == 0);
             }
             *(vu16 *)0x04000010 = *(u16 *)0x0202323A;
-            *(vu16 *)0x04000012 = *(u16 *)(savedState + 0x13AC);
             *bldcnt = *(u16 *)(savedState + 0x13A6);
             bldyValue = *(u16 *)(savedState + 0x13A8);
+            *(vu16 *)0x04000012 = *(u16 *)(savedState + 0x13AC);
             do { *bldy = bldyValue; } while (0);
         } else {
             u16 *win0;

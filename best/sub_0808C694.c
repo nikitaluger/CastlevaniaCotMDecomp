@@ -1,56 +1,46 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern void sub_0806D588(void *);
+extern void sub_080C31E0(void *, void *);
+extern void sub_080C31E4(void *, void *, s32);
+extern void sub_0808C9BC(void *);
+extern s32 D_08671BB0[];
 
-M2C_UNK sub_0806D588(void *);                       /* extern */
-M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
-M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
-extern M2C_UNK sub_0808C9BC;
+struct Sprite {
+    u8 pad0[4];
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+};
 
 void sub_0808C694(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    void *temp_r0_3;
-    void *temp_r1;
-    void *temp_r1_2;
-    void *temp_r3;
-    void *temp_r5;
-    void *temp_r5_2;
+    u8 *self = (u8 *)arg0;
+    u8 *params = *(u8 **)(self + 0x6C);
+    u8 *params2 = params + 4;
+    u8 *sprite = *(u8 **)(self + 0x38);
+    s32 *anim;
+    s32 index;
 
-    temp_r3 = M2C_FIELD(arg0, M2C_UNK **, 0x6C);
-    temp_r1 = temp_r3 + 4;
-    temp_r5 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x7C);
-    M2C_FIELD(temp_r1, s32 *, 0x30) = temp_r0;
-    temp_r0_2 = temp_r0 * 0x10;
-    temp_r0_3 = temp_r0_2 + 0x080F3DFC;
-    M2C_FIELD(temp_r1, M2C_UNK **, 0x18) = (M2C_UNK *) M2C_FIELD(arg0, M2C_UNK **, 0x24);
-    M2C_FIELD(arg0, M2C_UNK **, 0x24) = (M2C_UNK *)0x0808C9BD;
-    M2C_FIELD(temp_r5, s32 *, 0x24) = (s32) M2C_FIELD(temp_r0_3, s32 *, 8);
-    M2C_FIELD(temp_r3, s32 *, 4) = (s32) *(s32 *)(0x080F3DFC + temp_r0_2);
-    M2C_FIELD(temp_r1, s32 *, 4) = (s32) M2C_FIELD(temp_r0_3, s32 *, 4);
-    sub_0806D588(temp_r5);
-    M2C_FIELD(temp_r5, s16 *, 4) = 0x100;
-    M2C_FIELD(temp_r5, s16 *, 6) = 0x800;
-    M2C_FIELD(temp_r5, s16 *, 8) = 0;
-    M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
-    temp_r5_2 = arg0 + 0x18;
-    sub_080C31E4(temp_r5_2, arg0 + 0x22, *(s32 *)0x08671BB0);
-    temp_r1_2 = (M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0;
-    M2C_FIELD(temp_r1_2, u8 *, 0x19) = (u8) (M2C_FIELD(temp_r1_2, u8 *, 0x19) + 1);
-    sub_080C31E0(arg0, *(s32 *)((*(u8 *)(temp_r5_2 + (M2C_FIELD(arg0, s16 *, 0x22) * 2)) * 4) + M2C_FIELD(arg0, s32 *, 0x14)));
+    index = *(s32 *)(self + 0x7C);
+    *(s32 *)(params2 + 0x30) = index;
+    anim = (s32 *)(0x080F3DFC + index * 16);
+    *(s32 *)(params2 + 0x18) = *(s32 *)(self + 0x24);
+    *(s32 *)(self + 0x24) = (s32)sub_0808C9BC;
+    *(s32 *)(sprite + 0x24) = anim[2];
+    *(s32 *)(params + 4) = anim[0];
+    *(s32 *)(params2 + 4) = anim[1];
+    sub_0806D588(sprite);
+    ((struct Sprite *)sprite)->unk4 = 0x100;
+    ((struct Sprite *)sprite)->unk6 = 0x800;
+    ((struct Sprite *)sprite)->unk8 = 0;
+    *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
+    {
+        s32 *scriptHandlers = D_08671BB0;
+        sub_080C31E4(self + 0x18, self + 0x22, *scriptHandlers);
+    }
+    *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
+    {
+        u8 *stepBase = self + 0x18;
+        s16 idx = *(s16 *)(self + 0x22);
+        stepBase += idx * 2;
+        sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + *stepBase * 4));
+    }
 }

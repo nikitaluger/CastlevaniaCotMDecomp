@@ -26,9 +26,11 @@ void sub_080544C0(void *self)
     u16 *owner = *(u16 **)(actor + 0x38);
     u8 *work = *(u8 **)(actor + 0x3C);
     struct ActionState_544C0 *angleState = (struct ActionState_544C0 *)(work + 0x48);
+    s32 zero;
     s32 *p;
 
     angleState->counter--;
+    zero = 0;
     if ((s16)angleState->counter > 0) {
         s16 r = signedRemainder(*(s16 *)&angleState->counter, 3);
         switch (r) {
@@ -45,7 +47,7 @@ void sub_080544C0(void *self)
         spawned = spawnBudgetedEffect(*(s32 *)(ws + 0x1870), 0x153);
         if (spawned != 0) {
             s32 wy;
-            s16 angle = angleState->angle;
+            s16 angle = *(s16 *)((u8 *)angleState + zero);
             if (angle < 0) {
                 s32 wx = *(s32 *)(work + 8);
                 if (wx < 0) {
@@ -71,7 +73,7 @@ void sub_080544C0(void *self)
             spawned->m84 = *(u16 *)(work + 0x1C);
         }
         angleState->counter = 0x5A;
-        *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
+        *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19 + zero) = zero;
         p = &gMainObjTimerCallbacks;
         sub_080C31E4(actor + 0x18, actor + 0x22, *p);
     }

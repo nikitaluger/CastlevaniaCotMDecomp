@@ -42,6 +42,11 @@ struct GameStatusFields {
 };
 extern struct GameStatusFields gGameStatus;
 
+typedef struct
+{
+    u8 pad0[0x48];
+    s32 m48[16][22];
+} View_gEnemyParamTable;
 void sub_080637E4(void *obj_)
 {
     u8 *obj;
@@ -139,7 +144,7 @@ probe:
     goto tail;
 
 hit:
-    param = *(s32 *)(gEnemyParamTable + 0x48 + *(u32 *)(st + 0x44) * 0x58);
+    param = ((View_gEnemyParamTable *) gEnemyParamTable)->m48[*(u32 *)(st + 0x44)][0];
     if ((*(u16 *)(ctx + 2) & 0x10) != 0) param = -param;
     *(s32 *)(pos + 8) = param;
     *(s32 *)(st + 0x6C) = 0;

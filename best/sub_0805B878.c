@@ -85,8 +85,10 @@ void sub_0805B878(void *arg0) {
     void *temp_r1;
     void *temp_r4_2;
     void *temp_r6;
+    s32 temp;
 
-    temp_r0 = (s32)arg0;
+    temp = (s32)arg0;
+    temp_r0 = temp;
     temp_r8 = (((Rec_sub_0805B878_temp_r0 *) temp_r0)->mAC);
     temp_r6 = (((Rec_sub_0805B878_temp_r0 *) temp_r0)->m3C);
     temp_r9 = (void *)((u8 *)temp_r6 + 0x34);
@@ -105,7 +107,7 @@ void sub_0805B878(void *arg0) {
     M2C_FIELD((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m28), u16 *, 0xA) = (u16) (((Rec_sub_0805B878_temp_r4_2 *) temp_r4_2)->m4);
     M2C_FIELD((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m28), u16 *, 0xC) = (u16) (((Rec_sub_0805B878_temp_r4_2 *) temp_r4_2)->m6);
     M2C_FIELD((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m28), u16 *, 0xE) = (u16) M2C_FIELD((((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m1C) * 0x14) + 0x080CB2B8), u16 *, 4);
-    M2C_FIELD((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m28), M2C_UNK **, 0x10) = temp_r0_2;
+    { void *__fence_temp_r0_2; do { __fence_temp_r0_2 = temp_r0_2; } while (0); M2C_FIELD((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m28), M2C_UNK **, 0x10) = __fence_temp_r0_2; }
     (((Rec_sub_0805B878_temp_r0_2 *) temp_r0_2)->m14) = (s32) ((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m8) - ((*(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + 0x8000) & 0xFFFF0000));
     (((Rec_sub_0805B878_temp_r0_2 *) temp_r0_2)->m18) = (s32) ((((Rec_sub_0805B878_temp_r6 *) temp_r6)->mC) - ((*(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000));
     sub_08016664(temp_r0, 0);

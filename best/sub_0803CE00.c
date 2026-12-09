@@ -8,23 +8,25 @@ void sub_0803CE00(u8 *o)
     u8 *a;
     u8 *b;
     u8 *p;
-    u16 bits;
+    s32 bits;
 
+    do {
     a = *(u8 **)(o + 0x38);
     b = *(u8 **)(o + 0x3C);
     p = b + 0x34;
+    } while (0);
     sub_080113A8(a, p);
     if ((*(u8 *)p & 2) == 0) {
         return;
     }
     bits = *(u16 *)(a + 2);
-    if ((bits & 0x10) != 0) {
-        *(u32 *)(b + 0x10) = 160 << 9;
-    } else {
+    if ((((u16) bits) & 0x10) == 0) {
         *(u32 *)(b + 0x10) = 0xFFFEC000;
+    } else {
+        *(u32 *)(b + 0x10) = 160 << 9;
     }
     *(u32 *)(b + 0x14) = 0xFFFEA000;
-    if ((bits & 0x10) != 0) {
+    if ((((u16) bits) & 0x10) != 0) {
         *(u32 *)(b + 8) += 128 << 12;
     } else {
         *(u32 *)(b + 8) += 0xFFF00000;

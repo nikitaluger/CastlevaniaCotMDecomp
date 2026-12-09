@@ -11,3 +11,4 @@ void sub_080C02B0(u32 arg0, u8 *arg1)
         v = 0x03;
     arg1[0] |= v;
 }
+

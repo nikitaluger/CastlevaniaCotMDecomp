@@ -46,7 +46,7 @@ void sub_080A2E98(void *arg0, void *arg1, u8 *arg2)
     case 42: r4 = 10; break;
     }
 
-    sub_08014588(arg1, D_08101B70 + r4 * 8);
+    do { sub_08014588(arg1, D_08101B70 + r4 * 8); } while (0);
     sub_08014588(arg2, D_08101BC8 + r5 * 8);
     arg2[1] = r6;
 }

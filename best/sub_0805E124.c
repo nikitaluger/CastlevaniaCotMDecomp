@@ -1,61 +1,44 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern void sub_08007E24(u16);
+extern void sub_08005E80(s32);
+extern void sub_080C31E4(void *, void *, u32);
+extern void sub_080C31E0(void *, void *);
 
-M2C_UNK sub_08005E80(s32);                          /* extern */
-M2C_UNK sub_08007E24(u16);                          /* extern */
-M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
-M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
+void sub_0805E124(u8 *self)
+{
+    u32 base = 0x02025368;
+    u8 *p = (u8 *)base;
+    u8 *r4 = *(u8 **)(self + 0xAC);
+    u32 off;
 
-void sub_0805E124(void *arg0) {
-    s32 temp_r1;
-    void *temp_r1_2;
-    void *temp_r4;
-    void *temp_r4_2;
-    void *var_r0;
-
-    temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 0xAC);
-    M2C_FIELD(temp_r4, u16 *, 0) = (u16) (4 | M2C_FIELD(temp_r4, u16 *, 0));
-    sub_08007E24(M2C_FIELD(M2C_FIELD(temp_r4, M2C_UNK **, 4), u16 *, 8));
-    temp_r1 = 0xF & M2C_FIELD(M2C_FIELD(temp_r4, M2C_UNK **, 4), u16 *, 6);
-    if (temp_r1 != 1) {
-        if (temp_r1 <= 1) {
-            if (temp_r1 != 0) {
-
-            } else {
-                var_r0 = (void *)0x3C4;
-                goto block_9;
-            }
-        } else if (temp_r1 != 2) {
-
-        } else {
-            var_r0 = (void *)0x3C6;
-            goto block_9;
-        }
-    } else {
-        var_r0 = (void *)0x3C5;
-block_9:
-        *(u8 *)(0x02025368 + (s32) var_r0) = (u8) (*(u8 *)(0x02025368 + (s32) var_r0) + 1);
+    {
+        u16 t = *(u16 *)r4;
+        u32 v = 4;
+        v |= t;
+        *(u16 *)r4 = (u16)v;
     }
+    sub_08007E24(*(u16 *)(*(u8 **)(r4 + 4) + 8));
+
+    switch (*(u16 *)(*(u8 **)(r4 + 4) + 6) & 0x0F) {
+    case 0: off = 0x3C4; break;
+    case 1: off = 0x3C5; break;
+    case 2: off = 0x3C6; break;
+    default: goto skip;
+    }
+    p += off;
+    *p = (u8)(*p + 1);
+
+skip:
     sub_08005E80(0x1B3);
-    M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
-    temp_r4_2 = arg0 + 0x18;
-    sub_080C31E4(temp_r4_2, arg0 + 0x22, *(s32 *)0x08671BB0);
-    temp_r1_2 = (M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0;
-    M2C_FIELD(temp_r1_2, u8 *, 0x19) = (u8) (M2C_FIELD(temp_r1_2, u8 *, 0x19) + 1);
-    sub_080C31E0(arg0, *(u8 *)((*(u8 *)(temp_r4_2 + (M2C_FIELD(arg0, s16 *, 0x22) * 2)) * 4) + M2C_FIELD(arg0, s32 *, 0x14)));
+
+    {
+        u8 *p18;
+        s32 *lit;
+        *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
+        lit = (s32 *)0x08671BB0;
+        p18 = self + 0x18;
+        sub_080C31E4(p18, self + 0x22, *lit);
+        *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
+        p18 = p18 + *(s16 *)(self + 0x22) * 2;
+        sub_080C31E0(self, *(void **)((u32)*p18 * 4 + *(u32 *)(self + 0x14)));
+    }
 }

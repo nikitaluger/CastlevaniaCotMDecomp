@@ -11,7 +11,6 @@ void sub_08030578(void *arg0)
   u8 *attackData48;
   u16 flags;
   u16 flagValue;
-  u32 zero;
   script = (u8 *) arg0;
   attacker = *(u8 **) (script + 0x38);
   attack = *(u8 **) (script + 0x3C);
@@ -44,7 +43,7 @@ void sub_08030578(void *arg0)
   if (*(s16 *) (script + 0x5C) > 0)
   {
     *(s32 *) (attackData48 + 4) = -(*(s32 *) (attackData48 + 4));
-    flagValue = *(u16 *) (attacker + 2) | 0x10;
+    attack = (void *) *(u16 *) (attacker + 2); flagValue = (u32) attack | 0x10;
   }
   else
   {
@@ -52,9 +51,8 @@ void sub_08030578(void *arg0)
   }
   *(u16 *) (attacker + 2) = flagValue;
   *(u8 *) (attacker + 0x2A) |= 0x40;
-  zero = 0;
   *(u16 *) (attackData48 + 0) = 75;
-  *(u16 *) (attackData48 + 2) = zero;
+  *(u16 *) (attackData48 + 2) = 0U;
   {
     u8 *stepState;
     stepState = (u8 *) ((((u32) (*(s16 *) (script + 0x22))) * 2) + ((u32) script));
@@ -62,6 +60,6 @@ void sub_08030578(void *arg0)
   }
   {
     void **callbacks = &gScriptCmdCallbackTable;
-    startScriptStep(script + 0x18, script + 0x22, *callbacks, zero);
+    startScriptStep(script + 0x18, script + 0x22, *callbacks, 0U);
   }
 }

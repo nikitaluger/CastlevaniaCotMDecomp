@@ -29,7 +29,7 @@ void sub_080A9F2C(struct A *arg0)
   s32 sp0;
   int new_var3;
   u8 *sp4;
-  u8 *sp8;
+  
   u8 *spC;
   u8 *sp10;
   u8 *sp14;
@@ -42,9 +42,10 @@ void sub_080A9F2C(struct A *arg0)
   s32 sp2C;
   s32 var_r4;
   u8 *var_r5;
-  s8 var_r6;
+  u8 var_r6;
   u8 *temp_r0;
   u32 var_r9;
+  
   s32 var_r3;
   int new_var;
   u8 *temp_r2;
@@ -56,7 +57,9 @@ void sub_080A9F2C(struct A *arg0)
   u8 *temp_r0_2;
   u8 *temp_r0_3;
   u8 *temp_r1;
-  sub_0800168C((u8 *) arg0, 0, 0xC8, 0);
+  u8 *temp;
+  temp = (u8 *) arg0;
+  sub_0800168C(temp, 0, 0xC8, 0);
   temp_r1 = (u8 *) arg0->unk3C;
   if (temp_r1 == NULL)
   {
@@ -65,11 +68,11 @@ void sub_080A9F2C(struct A *arg0)
   }
   temp_r0 = temp_r1 + 0x48;
   *((u16 *) (temp_r1 + 0x1C)) = 0x5F;
-  var_r9 = 0;
+  /*__repair_loop_weight*/do { var_r9 = 0; } while (0);
   sp4 = ((u8 *) arg0) + 0x18;
   spC = ((u8 *) arg0) + 0x22;
   temp_r0_2 = temp_r1 + 0x60;
-  sp8 = temp_r0_2;
+  temp = temp_r0_2;
   temp_r2 = temp_r1 + 0x78;
   new_var = sub_08005820(0x80) + 0x80;
   sp1C = temp_r2;
@@ -77,13 +80,13 @@ void sub_080A9F2C(struct A *arg0)
   sp14 = temp_r0_3;
   sp20 = temp_r2 + 0x18;
   sp10 = temp_r0_3 + 0x48;
-  var_r3 = 0;
+  do { var_r3 = 0; } while (0);
   sp18 = temp_r1 + 0xC0;
   do
   {
     sp0 = D_0810212C[(arg0->unk4C * 2) + var_r9];
     *((u32 *) ((temp_r0 + 0x58) + (var_r9 * 4))) = 0x3000;
-    var_r6 = 0;
+    do { var_r6 = 0; } while (0);
     var_r3 = var_r9 * 8;
     var_r5 = temp_r0 + var_r3;
     var_r4 = var_r3;
@@ -99,24 +102,24 @@ void sub_080A9F2C(struct A *arg0)
       *((u8 *) (temp_r0_4 + 0x80)) = var_r6;
     }
 
-    var_r5 += 4;
-    var_r4 += 4;
-    var_r6 += 1;
+    do { var_r5 += 4; } while (0);
+    do { var_r4 += 4; } while (0);
+    do { var_r6 += 1; } while (0);
     if (((u32) var_r6) <= 2U)
     {
       goto loop_4;
     }
-    var_r3 += 0xC;
-    var_r9 += 1;
+    do { var_r3 += 0xC; } while (0);
+    do { var_r9 += 1; } while (0);
   }
   while (var_r9 <= 1U);
-  var_r9 = 0;
+  do { var_r9 = 0; } while (0);
   sp24 = sp18;
   sp28 = sp10;
   var_r5_2 = sp20;
   var_r10_2 = sp14;
   var_r4_2 = sp1C;
-  var_r8 = sp8;
+  var_r8 = temp;
   do
   {
     temp_r2 = var_r8 + 4;
@@ -126,12 +129,12 @@ void sub_080A9F2C(struct A *arg0)
     var_r10_2 = temp_r0_2;
     *((u32 *) (temp_r0_2 - 4)) = *((u32 *) var_r5_2);
     *((u32 *) sp28) = sub_08005820(0x200) + 0x200;
-    sp28 += 4;
+    do { sp28 += 4; } while (0);
     *((u32 *) sp24) = new_var;
-    sp24 += 4;
-    var_r5_2 += 0xC;
-    var_r4_2 += 0xC;
-    var_r9 += 1;
+    do { sp24 += 4; } while (0);
+    do { var_r5_2 += 0xC; } while (0);
+    do { var_r4_2 += 0xC; } while (0);
+    do { var_r9 += 1; } while (0);
   }
   while (var_r9 <= 1U);
   arg0->unk2 |= 0x1000;

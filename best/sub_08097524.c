@@ -1,73 +1,118 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK sub_08011344(s32, s32, s16, s32);           /* extern */
-s16 sub_080979EC(void *);                           /* extern */
-M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
-M2C_UNK sub_080C31E8(void *, void *, s32, s32);     /* extern */
-
-void sub_08097524(void *arg0) {
-    s16 temp_r0;
-    s32 temp_r7;
-    s32 temp_r8;
-    s32 var_r0;
-    void *temp_r1;
-    void *temp_r1_2;
-    void *temp_r4;
-    void *temp_r4_2;
-    void *temp_r4_3;
-    void *temp_r6;
-
-    temp_r8 = M2C_FIELD(arg0, s32 *, 0x38);
-    temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 0xAC);
-    temp_r6 = M2C_FIELD(arg0, M2C_UNK **, 0x3C);
-    temp_r7 = temp_r6 + 0x1C;
-    temp_r0 = sub_080979EC(arg0);
-    if (temp_r0 == 1) {
-        sub_08011344(temp_r8, temp_r7, *(s32 *)(0x08100B98 + (M2C_FIELD(temp_r6, s32 *, 0) * 4)), 0);
-        M2C_FIELD(M2C_FIELD(temp_r6, M2C_UNK **, 4), s8 *, 1) = 0;
-        M2C_FIELD(temp_r6, s16 *, 0x14) = temp_r0;
-        goto block_4;
+void sub_08011344(s32, s32, s16, s32);
+s32 sub_080979EC(void *);
+void sub_080C31E0(s32, s32);
+void sub_080C31E8(void *, void *, s32, s32);
+struct Arg0
+{
+  u8 _0[0x14];
+  u32 f14;
+  u8 _18[0xA];
+  s16 f22;
+  u8 _24[0x14];
+  void *f38;
+  void *f3C;
+  u8 _40[0x6C];
+  void *fAC;
+};
+struct R6Sub
+{
+  u8 _0;
+  u8 f01;
+  u8 _02[4];
+  u16 f06;
+};
+struct R6
+{
+  u32 f00;
+  struct R6Sub *f04;
+  u8 _08[8];
+  s32 f10;
+  u16 f14;
+  u8 _16[2];
+  u16 f18;
+};
+struct R4
+{
+  u8 _0[4];
+  struct R6Sub *f04;
+};
+extern u8 D_08100B98[];
+void sub_08097524(u8 *arg0)
+{
+  s32 r9;
+  void *r8;
+  struct R4 *r4;
+  struct R6 *r6;
+  struct R6 *r7;
+  s32 i;
+s32 __repair_phase_i;
+  u8 *b;
+  u8 *p18;
+u8 *__repair_phase_p18;
+  u32 *gp;
+u32 *__repair_phase_gp;
+  s32 funcptr;
+s32 __repair_phase_funcptr;
+  u8 zero;
+  r8 = *((void **) (arg0 + 0x38));
+  r4 = *((struct R4 **) (arg0 + 0xAC));
+  r6 = *((struct R6 **) (arg0 + 0x3C));
+  r7 = (struct R6 *) (((u8 *) r6) + 0x1C);
+  r9 = sub_080979EC(arg0);
+  if (r9 == 1)
+  {
+    u8 *tbl = D_08100B98;
+    sub_08011344((s32) r8, (s32) r7, *((s16 *) (tbl + (r6->f00 << 2))), 0);
+    r6->f04->f01 = 0;
+    zero = 0;
+    r6->f14 = r9;
+    goto common;
+  }
+  if (r4->f04->f06 & 1)
+  {
+    u8 *tbl = D_08100B98;
+    sub_08011344((s32) r8, (s32) r7, *((s16 *) (tbl + (r6->f00 << 2))), 0);
+    r6->f04->f01 = 0;
+    zero = 0;
+    r6->f14 = 1;
+    r6->f18 = 1;
+    common:
+    *((u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + ((u32) arg0) + 0x19)) = zero;
+    gp = (u32 *) 0x08671BD0;
+    p18 = arg0 + 0x18;
+    sub_080C31E8(p18, arg0 + 0x22, 3, *gp);
+    b = (u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + ((u32) arg0));
+    *((u8 *) (b + 0x19)) = (*((u8 *) (b + 0x19))) + 1;
+    i = 2;
+    i = ((s32) ((s16) (*((s16 *) (arg0 + 0x22))))) * i;
+    p18 += i;
+    funcptr = *((s32 *) (((u32) ((*((u8 *) p18)) * 4)) + (*((u32 *) (arg0 + 0x14)))));
+    sub_080C31E0((s32) arg0, funcptr);
+    return;
+  }
+  {
+    struct R6Sub *sub = r6->f04;
+    s32 v = r6->f10;
+    if (v < 0)
+    {
+      v += 0xFFFF;
     }
-    if (1 & M2C_FIELD(M2C_FIELD(temp_r4, M2C_UNK **, 4), u16 *, 6)) {
-        sub_08011344(temp_r8, temp_r7, *(s32 *)(0x08100B98 + (M2C_FIELD(temp_r6, s32 *, 0) * 4)), 0);
-        M2C_FIELD(M2C_FIELD(temp_r6, M2C_UNK **, 4), s8 *, 1) = 0;
-        M2C_FIELD(temp_r6, s16 *, 0x14) = 1;
-        M2C_FIELD(temp_r6, s16 *, 0x18) = 1;
-block_4:
-        M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
-        temp_r4_2 = arg0 + 0x18;
-        sub_080C31E8(temp_r4_2, arg0 + 0x22, 3, *(s32 *)0x08671BD0);
-        temp_r1 = (M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0;
-        M2C_FIELD(temp_r1, u8 *, 0x19) = (u8) (M2C_FIELD(temp_r1, u8 *, 0x19) + 1);
-        sub_080C31E0(arg0, *(u8 *)((*(u8 *)(temp_r4_2 + (M2C_FIELD(arg0, s16 *, 0x22) * 2)) * 4) + M2C_FIELD(arg0, s32 *, 0x14)));
-        return;
-    }
-    var_r0 = M2C_FIELD(temp_r6, s32 *, 0x10);
-    if (var_r0 < 0) {
-        var_r0 += 0xFFFF;
-    }
-    M2C_FIELD(M2C_FIELD(temp_r6, M2C_UNK **, 4), s16 *, 6) = (s16) ((var_r0 >> 0x10) - 0x1F);
-    sub_08011344(temp_r8, temp_r7, *(s32 *)(0x08100B9A + (M2C_FIELD(temp_r6, s32 *, 0) * 4)), 0);
-    M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
-    temp_r4_3 = arg0 + 0x18;
-    sub_080C31E8(temp_r4_3, arg0 + 0x22, 1, *(s32 *)0x08671BD0);
-    temp_r1_2 = (M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0;
-    M2C_FIELD(temp_r1_2, u8 *, 0x19) = (u8) (M2C_FIELD(temp_r1_2, u8 *, 0x19) + 1);
-    sub_080C31E0(arg0, *(u8 *)((*(u8 *)(temp_r4_3 + (M2C_FIELD(arg0, s16 *, 0x22) * 2)) * 4) + M2C_FIELD(arg0, s32 *, 0x14)));
+    sub->f06 = (v >> 16) - 0x1F;
+  }
+  {
+    u8 *tbl = D_08100B98;
+    u8 *tbl2 = tbl + 2;
+    sub_08011344((s32) r8, (s32) r7, *((s16 *) (tbl2 + (r6->f00 << 2))), 0);
+  }
+  zero = 0;
+  *((u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + ((u32) arg0) + 0x19)) = zero;
+  __repair_phase_gp = (u32 *) 0x08671BD0;
+  __repair_phase_p18 = arg0 + 0x18;
+  sub_080C31E8(__repair_phase_p18, arg0 + 0x22, 1, *__repair_phase_gp);
+  ;
+  *((u8 *) (((u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + ((u32) arg0))) + 0x19)) = (*((u8 *) (((u8 *) ((((u32) (*((s16 *) (arg0 + 0x22)))) * 2) + ((u32) arg0))) + 0x19))) + 1;
+  __repair_phase_i = ((s32) ((s16) (*((s16 *) (arg0 + 0x22))))) * 2;
+  __repair_phase_p18 += __repair_phase_i;
+  __repair_phase_funcptr = *((s32 *) (((u32) ((*((u8 *) __repair_phase_p18)) * 4)) + (*((u32 *) (arg0 + 0x14)))));
+  sub_080C31E0((s32) arg0, __repair_phase_funcptr);
 }

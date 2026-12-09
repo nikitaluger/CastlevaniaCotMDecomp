@@ -1,0 +1,12 @@
+void startScriptStep(void *, void *, void *);
+
+void sub_080017A0(u8 *a0)
+{
+    void **handlerTable;
+    u8 *p = a0 + (*(s16 *)(a0 + 0x22)) * 2;
+    if ((a0 + (*(s16 *)(a0 + 0x22)) * 2)[0x19] == 2) {
+        (a0 + (*(s16 *)(a0 + 0x22)) * 2)[0x19] = 0;
+        handlerTable = (void **)0x08671BB0;
+        startScriptStep(a0 + 0x18, a0 + 0x22, *handlerTable);
+    }
+}

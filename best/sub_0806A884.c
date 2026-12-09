@@ -88,7 +88,7 @@ void sub_0806A884(s32 *arg0, struct Arg1_0806 *arg1)
   {
     p->f18 = tmp;
   }
-  {
+  do { {
     u8 f2 = fl->f0 & 2;
     if (f2)
     {
@@ -107,11 +107,11 @@ void sub_0806A884(s32 *arg0, struct Arg1_0806 *arg1)
     {
       p->f1C = f2;
     }
-  }
+  } } while (0);
   if (D_02025FF0.f1754)
   {
-    p->f1C += (D_02025FF0.f1754 & 2) << 16;
     D_02025FF0.f1754 -= 1;
+    p->f1C = ((D_02025FF0.f1754 & 2) << 16) + p->f1C;
   }
   arg0[5] = (arg1->f0 & 0xFFFF0000) - p->f18;
   arg0[6] = (arg1->f4 & 0xFFFF0000) - p->f1C;

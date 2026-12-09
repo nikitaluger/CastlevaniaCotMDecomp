@@ -15,9 +15,19 @@ struct S_02025FF0
   u16 field1738;
 };
 extern struct S_02025FF0 gMainWorkspace;
-extern u8 D_080E5054[];
+
 extern u8 gGameStatus[];
 extern u8 gRoomCounterAdjustTable[];
+typedef struct
+{
+    s32 m0;
+    s32 m4;
+} Row_D_080E5054;
+typedef struct
+{
+    Row_D_080E5054 r[1];
+} Rows_D_080E5054;
+extern Rows_D_080E5054 D_080E5054;
 void sub_0807DF60(void *self)
 {
   register u8 *s = (u8 *) self;
@@ -46,10 +56,10 @@ void sub_0807DF60(void *self)
     *((s32 *) (ctx + 0x4c)) = 0;
   }
   {
-    u8 *workspace = (u8 *)&gMainWorkspace;
     s32 idx = (*((s32 *)(ctx + 0x10)) >> 7) & 0xF;
-    s32 deltaX = *((s32 *)(D_080E5054 + idx * 8));
-    s32 deltaY = *((s32 *)(D_080E5054 + idx * 8 + 4));
+    s32 deltaX = D_080E5054.r[idx].m0;
+    s32 deltaY = D_080E5054.r[idx].m4;
+    u8 *workspace = (u8 *)&gMainWorkspace;
     s32 flags = *((u16 *)(workspace + 0x1738));
     s32 targetX = *((s32 *)(workspace + 0x1728));
     s32 targetY = *((s32 *)(workspace + 0x172c));

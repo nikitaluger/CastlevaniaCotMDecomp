@@ -34,10 +34,10 @@ void sub_080B73AC(void *arg0, s32 arg1) {
     if (off == 0) off = 0;
     obj = (Obj *)spawnBudgetedEffect(*(s32 *)(gMainWorkspace + off), 0x1C8);
     if (obj != NULL) {
-        obj->m4C = r4->m8;
+        do { obj->m4C = r4->m8;
         obj->m5C = r4->mC + 0xFFEA0000;
         v = (*(u16 *)(((Arg0 *)arg0)->m38 + 2) & 0x10) ? 1 : -1;
-        obj->m6C = v;
+        obj->m6C = v; } while (0);
         obj->m70 = arg1;
 obj->m6C = v;
     }

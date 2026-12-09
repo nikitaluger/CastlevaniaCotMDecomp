@@ -20,6 +20,7 @@ void sub_0808BBE0(u8 *arg0, s32 arg1)
     ram = D_02025FF0;
     id = (ram[0x50] << 8) + ram[0x51];
     switch (id) {
+        u32 *temp;
     case 2:
         cam = gCameraState;
         *(u32 *)(cam + 0x125C) = 1;
@@ -41,11 +42,12 @@ void sub_0808BBE0(u8 *arg0, s32 arg1)
         break;
     case 0x501:
         cam = gCameraState;
+        temp = (u32 *)(cam + 0x1308);
         *(u32 *)(cam + 0x125C) = 1;
-        *(u32 *)(cam + 0x1308) = 0x80 << 9;
+        *temp = 0x80 << 9;
         *(u32 *)(cam + 0x130C) = 0x80 << 9;
         *(u16 *)(cam + 0x1314) = (0x80 << 1) - *(s16 *)(cam + 0x12BA);
-        *(u16 *)(cam + 0x1316) = 0x58 - *(s16 *)(cam + 0x12BE);
+        m = *(s16 *)(cam + 0x12BE); *(u16 *)(cam + 0x1316) = 0x58 - m;
         *(u16 *)(cam + 0x1310) = 0x40;
         *(u16 *)(cam + 0x1312) = 0x58;
         *(u16 *)(cam + 0x1318) += 0x10;

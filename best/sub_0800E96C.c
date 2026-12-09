@@ -68,14 +68,16 @@ void sub_0800E96C(u8 *self)
         cursorIdx = *(s8 *)cursor;
         selectedValue = *(volatile u16 *)slots[cursorIdx];
         selected = 0;
-        if (selectedValue == 0x100) {
-            selected = 2;
-        } else if (selectedValue > 0x100) {
-            if (selectedValue == 0x200) {
+        switch (selectedValue) {
+            case 2:
+                selected = 1;
+                break;
+            case 0x100:
+                selected = 2;
+                break;
+            case 0x200:
                 selected = 3;
-            }
-        } else if (selectedValue == 2) {
-            selected = 1;
+                break;
         }
         input = *(u16 *)(cam + offInput);
         if ((input & 0x20) != 0) {

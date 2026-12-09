@@ -170,3 +170,4 @@ u64 sub_080C1764(const SoftFloatWork *work)
   r5 |= r7;
   return inline_fn((u64) r5) | r0;
 }
+

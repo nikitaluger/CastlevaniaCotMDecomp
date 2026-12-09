@@ -1,46 +1,50 @@
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2 -fno-strength-reduce, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+struct S_02025FF0 { u8 _[0x18C2]; u16 w; };
+extern struct S_02025FF0 gMainWorkspace;
+extern u32 gScriptCmdCallbackTable[];
 
-s32 sub_0800168C(void *, s32, s32, s32);            /* extern */
-void *sub_0800355C();                               /* extern */
-M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
-M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
+s32 allocWorkSlot(u8 *, s32, s32, s32);
+void *allocSpriteObject(void);
+void startScriptStep(void *, void *, u32);
 
-void sub_0808A744(void *arg0) {
-    void *temp_r0;
-    void *temp_r1;
-    void *temp_r4;
+typedef struct Rec_sub_0808A744_gfx {
+    u8 pad0[0x2];
+    u16 m2;
+    u16 m4;
+    u16 m6;
+    u16 m8;
+    u8 padA[0x12];
+    u32 m1C;
+} Rec_sub_0808A744_gfx;
+void sub_0808A744(u8 *arg0)
+{
+    void **cbTable;
+    Rec_sub_0808A744_gfx *gfx;
+    u8 *ctx;
+    u8 *frameEntry;
+    u32 opcode;
 
-    if ((sub_0800168C(arg0, 0, 0x3C, 3) == 0) || (temp_r0 = sub_0800355C(), (temp_r0 == NULL))) {
-        sub_080C31E0(arg0, M2C_FIELD(arg0, s32 *, 0x24));
+    if (allocWorkSlot(arg0, 0, 0x3C, 3) == 0) {
+        ((void (*)(u8 *))*(u32 *)(arg0 + 0x24))(arg0);
         return;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = temp_r0;
-    M2C_FIELD(temp_r0, s32 *, 0x1C) = 0x80000006;
-    M2C_FIELD(temp_r0, u16 *, 0) = (u16) *(u16 *)0x020278B2;
-    M2C_FIELD(temp_r0, s16 *, 4) = 0x800;
-    M2C_FIELD(temp_r0, s16 *, 6) = 0x800;
-    M2C_FIELD(temp_r0, s16 *, 8) = 0;
-    M2C_FIELD(temp_r0, u16 *, 2) = (u16) (M2C_FIELD(temp_r0, u16 *, 2) | 0x10);
-    M2C_FIELD(((M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0), s8 *, 0x19) = 0;
-    temp_r4 = arg0 + 0x18;
-    sub_080C31E4(temp_r4, arg0 + 0x22, *(s32 *)0x08671BB0);
-    temp_r1 = (M2C_FIELD(arg0, s16 *, 0x22) * 2) + arg0;
-    M2C_FIELD(temp_r1, u8 *, 0x19) = (u8) (M2C_FIELD(temp_r1, u8 *, 0x19) + 1);
-    sub_080C31E0(arg0, *(u8 *)((*(u8 *)(temp_r4 + (M2C_FIELD(arg0, s16 *, 0x22) * 2)) * 4) + M2C_FIELD(arg0, s32 *, 0x14)));
+    gfx = allocSpriteObject();
+    if (gfx == 0) {
+        ((void (*)(u8 *))*(u32 *)(arg0 + 0x24))(arg0);
+        return;
+    }
+    *(u32 *)(arg0 + 0x38) = (u32)gfx;
+    gfx->m1C = 0x80000006;
+    *(u16 *)gfx = gMainWorkspace.w;
+    gfx->m4 = 0x800;
+    gfx->m6 = 0x800;
+    gfx->m8 = 0;
+    gfx->m2 = gfx->m2 | 0x10;
+    *(u8 *)(arg0 + (*(s16 *)(arg0 + 0x22)) * 2 + 0x19) = 0;
+    cbTable = (void **)gScriptCmdCallbackTable;
+    ctx = arg0 + 0x18;
+    startScriptStep(ctx, arg0 + 0x22, *cbTable);
+    *(u8 *)(arg0 + (*(s16 *)(arg0 + 0x22)) * 2 + 0x19) += 1;
+    frameEntry = ctx + (*(s16 *)(arg0 + 0x22)) * 2;
+    opcode = *(u8 *)frameEntry;
+    ((void (*)(u8 *))(((u32 *)*(u32 *)(arg0 + 0x14))[opcode]))(arg0);
 }

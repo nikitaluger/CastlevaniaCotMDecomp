@@ -10,19 +10,36 @@ extern s32 sub_080C31E0(s32 a, u32 fn);
 s32 sub_08004D74(u32 a0, u8 *st, u8 *dst, s32 start, s32 endrow)
 {
     u8 *rowPtr;
-    s32 v12, v16, v20, v24;
+    s32 v12;
+    s32 v16;
+    s32 v20;
+s32 __repair_phase_v20;
+    s32 v24;
     s32 step;
-    s32 a32, a36, b32, b36;
-    s32 div1, div2;
-    s32 c48, d52;
+    s32 a32;
+    s32 a36;
+    s32 b32;
+    s32 b36;
+    s32 div1;
+    s32 div2;
+    s32 c48;
+    s32 d52;
     s32 pack;
-    s32 f60, g64, e56;
-    s32 w, h, dep;
-    s32 mid, half;
-    s32 ib, ia;
+    s32 g64;
+    s32 e56;
+    s32 w;
+    s32 h;
+    s32 dep;
+    s32 mid;
+    s32 half;
+    s32 ib;
+    s32 ia;
     s32 ang;
-    s32 tb0, tb1, endAng;
-    s32 t, n;
+    s32 tb0;
+    s32 tb1;
+    s32 endAng;
+    s32 t;
+    s32 n;
     s32 row;
     s32 cur;
     u32 *dma;
@@ -61,7 +78,6 @@ s32 sub_08004D74(u32 a0, u8 *st, u8 *dst, s32 start, s32 endrow)
             ia = -1;
     }
 
-    f60 = h >> 16;
 
     if (ia != -1) {
         ang <<= 16;
@@ -87,7 +103,7 @@ s32 sub_08004D74(u32 a0, u8 *st, u8 *dst, s32 start, s32 endrow)
 
     v20 = TRIGA(v16 + 0x4000);
     v24 = TRIGA(v16);
-    c48 = f60 * TRIGB(*(s16 *)(st + 0x20));
+    c48 = ((s32) (h >> 16)) * TRIGB(*(s16 *)(st + 0x20));
     d52 = c48 >> 11;
 
     a32 = *(s32 *)(st + 0x00);
@@ -110,8 +126,8 @@ s32 sub_08004D74(u32 a0, u8 *st, u8 *dst, s32 start, s32 endrow)
     b32 += (v24 * n) >> 5;
     b36 -= (v20 * n) >> 5;
 
-    tb0 = (TRIGB(ang) * f60) >> 16;
-    tb1 = (TRIGB(endAng) * f60) >> 16;
+    tb0 = (TRIGB(ang) * ((s32) (h >> 16))) >> 16;
+    tb1 = (TRIGB(endAng) * ((s32) (h >> 16))) >> 16;
 
     a32 += tb0 * v20;
     a36 += tb0 * v24;
@@ -123,7 +139,7 @@ s32 sub_08004D74(u32 a0, u8 *st, u8 *dst, s32 start, s32 endrow)
     div2 = divInt32(b36 - a36, e56);
 
     t = v20;
-    v20 = -v24;
+    __repair_phase_v20 = -v24;
     v24 = t;
 
     c48 = divInt32(c48, 0x78) >> 4;
@@ -141,12 +157,12 @@ s32 sub_08004D74(u32 a0, u8 *st, u8 *dst, s32 start, s32 endrow)
         t = (c48 * t) >> 16;
         n = (t * n) >> 15;
 
-        *(u16 *)(rowPtr + 0) = (n * v20) >> 21;
-        *(u16 *)(rowPtr + 6) = (n * v20) >> 21;
+        *(u16 *)(rowPtr + 0) = (n * __repair_phase_v20) >> 21;
+        *(u16 *)(rowPtr + 6) = (n * __repair_phase_v20) >> 21;
         *(u16 *)(rowPtr + 4) = (n * v24) >> 21;
         *(u16 *)(rowPtr + 2) = 0 - ((n * v24) >> 21);
 
-        t = (TRIGB(cur) * f60) >> 16;
+        t = (TRIGB(cur) * ((s32) (h >> 16))) >> 16;
         t -= tb0;
 
         *(s32 *)(rowPtr + 8) = (div1 * t + a32) >> 8;

@@ -42,6 +42,7 @@ void sub_08077CF4(void *arg0)
   }
   {
     u8 *part = *((u8 **) (vec + 0x2C));
+    (void)&flags;
     flags = *((u16 *)(part + 0x14));
     if ((flags & 1) && !(flags & 2))
       sub_0808DBF8(*((s32 *)(((u8 *)body) + 4)), *((s32 *)(vec + 4)), 0);

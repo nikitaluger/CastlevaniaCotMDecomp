@@ -16,17 +16,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0800168C(void *, s32, s32, s32);        /* extern */
+s32 sub_0800168C(void *,  s32);        /* extern */
 void *sub_0800355C();                               /* extern */
-M2C_UNK sub_0801131C(void *, s32, s32);             /* extern */
-M2C_UNK sub_08011368(void *, s32, s32, s32);        /* extern */
+s32 sub_0801131C(void *, s32, s32);             /* extern */
+s32 sub_08011368(void *, s32, s32, s32);        /* extern */
 s16 sub_08013C2C(s16);                              /* extern */
-M2C_UNK sub_0801468C(void *);                       /* extern */
-M2C_UNK sub_080146D0(void *, s32, s32);             /* extern */
+s32 sub_0801468C(void *);                       /* extern */
+s32 sub_080146D0(void *, s32, s32);             /* extern */
 void *sub_08016190();                               /* extern */
-M2C_UNK sub_080C31E0(void *, M2C_UNK *);            /* extern */
-M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
-extern M2C_UNK sub_08028918;
+s32 sub_080C31E0(void *, s32 *);            /* extern */
+s32 sub_080C31E4(void *, void *, s32);          /* extern */
+extern s32 sub_08028918;
 
 typedef struct {
     char pad0[0x2];
@@ -88,34 +88,34 @@ void sub_08028584(void *arg0) {
     void *temp_r1;
     void *temp_r5;
 
-    temp_r0 = sub_0800355C();
-    if ((temp_r0 == NULL) || ((((Rec_sub_08028584_arg0 *) arg0)->m38) = temp_r0, sub_0800168C(arg0, 0, 0x4C, 0), temp_r5 = (((Rec_sub_08028584_arg0 *) arg0)->m3C), (temp_r5 == NULL)) || (temp_r0_2 = temp_r5 + 0x34, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m24) = (M2C_UNK *) (((Rec_sub_08028584_arg0 *) arg0)->m24), (((Rec_sub_08028584_arg0 *) arg0)->m24) = &sub_08028918, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) = (u16) (((Rec_sub_08028584_arg0 *) arg0)->m8C), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m18) = 1, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m8) = (s32) ((((Rec_sub_08028584_arg0 *) arg0)->m4C) << 0x10), (((Rec_sub_08028584_temp_r5 *) temp_r5)->mC) = (s32) ((((Rec_sub_08028584_arg0 *) arg0)->m54) << 0x10), temp_r0_3 = sub_08013C2C((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C)), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) = temp_r0_3, ((s32) (temp_r0_3 << 0x10) < 0)) || (sub_0801131C(temp_r0, temp_r0_2, ((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0xC) + 0x080CD400), temp_r0_4 = sub_08016190(), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) = temp_r0_4, (temp_r0_4 == NULL))) {
-        sub_080C31E0(arg0, (((Rec_sub_08028584_arg0 *) arg0)->m24));
+    do { temp_r0 = sub_0800355C(); } while (0);
+    if ((temp_r0 == NULL) || ((((Rec_sub_08028584_arg0 *) arg0)->m38) = temp_r0, sub_0800168C(arg0,  0), temp_r5 = (((Rec_sub_08028584_arg0 *) arg0)->m3C), (temp_r5 == NULL)) || (temp_r0_2 = temp_r5 + 0x34, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m24) = (s32 *) (((Rec_sub_08028584_arg0 *) arg0)->m24), (((Rec_sub_08028584_arg0 *) arg0)->m24) = &sub_08028918, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) = (u16) (((Rec_sub_08028584_arg0 *) arg0)->m8C), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m18) = 1, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m8) = (s32) ((((Rec_sub_08028584_arg0 *) arg0)->m4C) << 0x10), (((Rec_sub_08028584_temp_r5 *) temp_r5)->mC) = (s32) ((((Rec_sub_08028584_arg0 *) arg0)->m54) << 0x10), temp_r0_3 = sub_08013C2C((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C)), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) = temp_r0_3, ((s32) (temp_r0_3 << 0x10) < 0)) || (sub_0801131C(temp_r0, temp_r0_2, ((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0xC) + 0x080CD400), temp_r0_4 = sub_08016190(), (((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) = temp_r0_4, (temp_r0_4 == NULL))) {
+        do { do { do { sub_080C31E0(arg0, (((Rec_sub_08028584_arg0 *) arg0)->m24)); } while (0); } while (0); } while (0);
         return;
     }
     (((Rec_sub_08028584_temp_r0_4 *) temp_r0_4)->m1) = 0;
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), s8 *, 2) = 8;
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), s8 *, 3) = 1;
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 4) = (u16) M2C_FIELD((((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0x28) + 0x080CBDD0), u16 *, 4);
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 6) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 0);
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 8) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 2);
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 0xA) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 4);
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 0xC) = (u16) M2C_FIELD((void *)0x080CE948, u16 *, 6);
-    M2C_FIELD((((Rec_sub_08028584_temp_r5 *) temp_r5)->m28), u16 *, 0xE) = (u16) M2C_FIELD((((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0x28) + 0x080CBDD0), u16 *, 6);
+    (*(s8 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 2)) = 8;
+    (*(s8 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 3)) = 1;
+    (*(u16 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 4)) = (u16) (*(u16 *)((s8 *)(((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0x28) + 0x080CBDD0) + 4));
+    (*(u16 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 6)) = (u16) (*(u16 *)((s8 *)((void *)0x080CE948) + 0));
+    (*(u16 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 8)) = (u16) (*(u16 *)((s8 *)((void *)0x080CE948) + 2));
+    (*(u16 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 0xA)) = (u16) (*(u16 *)((s8 *)((void *)0x080CE948) + 4));
+    (*(u16 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 0xC)) = (u16) (*(u16 *)((s8 *)((void *)0x080CE948) + 6));
+    (*(u16 *)((s8 *)(((Rec_sub_08028584_temp_r5 *) temp_r5)->m28) + 0xE)) = (u16) (*(u16 *)((s8 *)(((s16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m1C) * 0x28) + 0x080CBDD0) + 6));
     temp_r1 = (((Rec_sub_08028584_temp_r5 *) temp_r5)->m28);
     (((Rec_sub_08028584_temp_r1 *) temp_r1)->m10) = temp_r0;
     (((Rec_sub_08028584_temp_r1 *) temp_r1)->m14) = 0;
-    temp_r2 = (0xC00 & (((Rec_sub_08028584_temp_r0 *) temp_r0)->m0)) | ((((((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) << 6) + 0x200) | (((u16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) + 8) << 0xC));
+    do { temp_r2 = (0xC00 & (((Rec_sub_08028584_temp_r0 *) temp_r0)->m0)) | ((((((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) << 6) + 0x200) | (((u16) (((Rec_sub_08028584_temp_r5 *) temp_r5)->m22) + 8) << 0xC)); } while (0);
     (((Rec_sub_08028584_temp_r0 *) temp_r0)->m0) = temp_r2;
     (((Rec_sub_08028584_temp_r0 *) temp_r0)->m0) = (u16) (temp_r2 | *(u16 *)0x020278B2);
     (((Rec_sub_08028584_temp_r0 *) temp_r0)->m1C) = 0x8000000A;
     (((Rec_sub_08028584_temp_r0 *) temp_r0)->m14) = (s32) ((((Rec_sub_08028584_temp_r5 *) temp_r5)->m8) - ((*(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + 0x8000) & 0xFFFF0000));
     (((Rec_sub_08028584_temp_r0 *) temp_r0)->m18) = (s32) ((((Rec_sub_08028584_temp_r5 *) temp_r5)->mC) - ((*(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000));
     (((Rec_sub_08028584_temp_r5 *) temp_r5)->m48) = (s32) (((Rec_sub_08028584_arg0 *) arg0)->m5C);
-    sub_0801468C(temp_r0);
+    do { sub_0801468C(temp_r0); } while (0);
     sub_08011368(temp_r0, temp_r0_2, 6, 1);
-    sub_080146D0(temp_r5, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m48), (((Rec_sub_08028584_arg0 *) arg0)->m6C));
+    do { do { do { sub_080146D0(temp_r5, (((Rec_sub_08028584_temp_r5 *) temp_r5)->m48), (((Rec_sub_08028584_arg0 *) arg0)->m6C)); } while (0); } while (0); } while (0);
     (((Rec_sub_08028584_arg0 *) arg0)->m2) = (u16) ((((Rec_sub_08028584_arg0 *) arg0)->m2) | 0x1000);
-    M2C_FIELD((((((Rec_sub_08028584_arg0 *) arg0)->m22) * 2) + arg0), s8 *, 0x19) = 0;
-    sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *(s32 *)0x08671BB0);
+    (*(s8 *)((s8 *)(((((Rec_sub_08028584_arg0 *) arg0)->m22) * 2) + arg0) + 0x19)) = 0;
+    do { do { do { sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *(s32 *)0x08671BB0); } while (0); } while (0); } while (0);
 }

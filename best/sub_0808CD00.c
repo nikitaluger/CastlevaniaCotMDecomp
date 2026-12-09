@@ -10,7 +10,8 @@ void sub_0808CD00(u8 *obj)
     u8 *ws;
     u16 v;
     u16 tA;
-    s32 n;
+    s32 n_0xFFFB;
+    s32 n_0xFFFD;
 
     blk = *(u8 **)(obj + 0x6C);
     st = (u16 *)(blk + 4);
@@ -78,13 +79,13 @@ void sub_0808CD00(u8 *obj)
         break;
     case 0xFFFD:
         v = *(u16 *)(ws + 0x14DA);
-        if (st[1] == v) {
+        if (st[1] != v) {
+            st[2] = v;
+            *(s32 *)((u8 *)st + 8) = 0x12;
+        } else {
             *(u16 *)(ws + 0x14DE) = 0x100;
             *(u16 *)(ws + 0x14E0) = 1;
             st[0] = 0;
-        } else {
-            st[2] = v;
-            *(s32 *)((u8 *)st + 8) = 0x12;
         }
         break;
     case 0xFFFE:
@@ -92,19 +93,18 @@ void sub_0808CD00(u8 *obj)
         *(u16 *)(ws + 0x14E0) = 1;
         break;
     case 0xFFFF:
-        tA = *(u16 *)(ws + 0x14DA);
-        *(u16 *)(ws + 0x14DE) = tA;
+        *(u16 *)(ws + 0x14DE) = (u16) (*(u16 *)(ws + 0x14DA));
         *(u16 *)(ws + 0x14E0) = 1;
         st[0] = 0;
         break;
-    case 0xfff3: break; }
+}
 
 tail:
     switch (st[0]) {
     case 0xFFFB:
-        n = *(s32 *)((u8 *)st + 8) - 1;
-        *(s32 *)((u8 *)st + 8) = n;
-        if (n == 0) {
+        n_0xFFFB = *(s32 *)((u8 *)st + 8) - 1;
+        *(s32 *)((u8 *)st + 8) = n_0xFFFB;
+        if (n_0xFFFB == 0) {
             sub_08005FC4(0, st[1], 4, 0, (void *)0x080C0385);
             st[0] = 0;
         }
@@ -120,9 +120,9 @@ tail:
     case 0xFFFA:
     case 0xFFFC:
     case 0xFFFD:
-        n = *(s32 *)((u8 *)st + 8) - 1;
-        *(s32 *)((u8 *)st + 8) = n;
-        if (n == 0) {
+        n_0xFFFD = *(s32 *)((u8 *)st + 8) - 1;
+        *(s32 *)((u8 *)st + 8) = n_0xFFFD;
+        if (n_0xFFFD == 0) {
             tA = st[2];
             st[1] = tA;
             if (tA != 0)
@@ -134,16 +134,14 @@ tail:
     }
 
     if (*(s16 *)(ws + 0x14DC) > *(s16 *)(ws + 0x14DE)) {
-        v = *(u16 *)(ws + 0x14DC);
-        v -= *(u16 *)(ws + 0x14E0);
+        v = (*(u16 *)(ws + 0x14DC)) - *(u16 *)(ws + 0x14E0);
         *(u16 *)(ws + 0x14DC) = v;
         if ((s16)v < *(s16 *)(ws + 0x14DE))
             *(u16 *)(ws + 0x14DC) = *(u16 *)(ws + 0x14DE);
         sub_08005FC4(1, st[1], -1, (s16)*(u16 *)(ws + 0x14DC), (void *)0x080C129D);
     }
     if (*(s16 *)(ws + 0x14DC) < *(s16 *)(ws + 0x14DE)) {
-        v = *(u16 *)(ws + 0x14DC);
-        v += *(u16 *)(ws + 0x14E0);
+        v = (*(u16 *)(ws + 0x14DC)) + *(u16 *)(ws + 0x14E0);
         *(u16 *)(ws + 0x14DC) = v;
         if ((s16)v > *(s16 *)(ws + 0x14DE))
             *(u16 *)(ws + 0x14DC) = *(u16 *)(ws + 0x14DE);

@@ -47,27 +47,28 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
     ang = v12 - half;
     g64 = (step * (s32)(endrow - mid) >> 16) + v12;
 
-    if (v12 > 0x4000) {
+    if (v12 <= 0x4000) {
+        ia = sub_08005910(*(s32 *)(st + 0x1C), h);
+        if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
+            ib = sub_08005910(*(s32 *)(st + 0x18), h);
+        else
+            ib = -1;
+    } else {
         v20 = sub_08005910(*(s32 *)(st + 0x1C), h);
         if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
             ia = sub_08005910(*(s32 *)(st + 0x18), h);
         else
             ia = -1;
         ib = v20;
-    } else {
-        ia = sub_08005910(*(s32 *)(st + 0x1C), h);
-        if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
-            ib = sub_08005910(*(s32 *)(st + 0x18), h);
-        else
-            ib = -1;
     }
 
     f60 = h >> 16;
 
     if (ia != -1) {
+        s32 t_arm;
         ang <<= 16;
-        t = ia << 16;
-        while (ang < t) {
+        t_arm = ia << 16;
+        while (ang < t_arm) {
             ang += step;
             start++;
         }
@@ -77,13 +78,14 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
     e56 = ang - v12;
 
     if (ib != -1) {
+        s32 row_arm;
         t = ib << 16;
-        row = g64;
-        while (row > t) {
-            row -= step;
+        row_arm = g64;
+        while (row_arm > t) {
+            row_arm -= step;
             endrow--;
         }
-        g64 = row >> 16;
+        g64 = row_arm >> 16;
     }
 
     v20 = T1(v16 + 0x4000);
@@ -96,8 +98,7 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
 
     b40 = T3(ang);
     t = d52 * b40 >> 16;
-    b44 = T1(e56 + 0x4000);
-    n = (t * b44) >> 16;
+    n = (t * (T1(e56 + 0x4000))) >> 16;
 
     b40 = T3(g64);
     t = d52 * b40 >> 16;

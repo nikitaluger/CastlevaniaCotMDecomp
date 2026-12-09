@@ -23,15 +23,18 @@ void sub_08062614(void *arg0)
     s32 zero;
     u32 off;
     u32 v;
-    s32 calc;
+    s32 calc_1;
+    s32 calc_2;
     u32 off13AF;
     u32 songOff;
     u8 *songBase;
+    u8 *temp;
 
-    self = (u8 *)arg0;
-    g = (u8 *)0x02025368;
+    temp = (u8 *)arg0;
+    self = temp;
+    do { g = (u8 *)0x02025368; } while (0);
     base = (u8 *)0x02021E90;
-    p1360 = base + (0x9B << 5);
+    sp140 = (0x9B << 5); p1360 = base + sp140;
     zero = 0;
     *p1360 = (u8)zero;
     sp140 = zero;
@@ -67,10 +70,10 @@ void sub_08062614(void *arg0)
     sub_0805FEC8(*(u16 *)(songBase + 2 + songOff));
     off = 0x1443;
     v = *(u8 *)(baseCopy + off);
-    calc = 0xF0 - (v << 3);
-    calc = -(calc >> 1);
+    calc_1 = 0xF0 - (v << 3);
+    calc_2 = -(calc_1 >> 1);
     off -= 0x91;
-    *(s16 *)(baseCopy + off) = (s16)calc;
+    *(s16 *)(baseCopy + off) = (s16)calc_2;
     off13AF = 0x13AF;
     *(u8 *)(baseCopy + off13AF) = 0xFF;
     *(u16 *)(self + 0x02) = *(u16 *)(self + 0x02) | (0x80 << 4);

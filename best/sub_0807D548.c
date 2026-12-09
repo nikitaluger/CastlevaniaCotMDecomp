@@ -35,6 +35,7 @@ void sub_0807D548(void *entity)
     struct MoveState *m = *(struct MoveState **)(self + 0x6C);
     struct SpriteState *spr = *(struct SpriteState **)(self + 0x38);
     s32 *pos = &m->x;
+    u8 *temp;
 
     if (applyAreaEffectBehavior(self, spr, pos) != 0)
         return;
@@ -47,23 +48,28 @@ void sub_0807D548(void *entity)
         *(u16 *)spr = *(u16 *)(workspace + 0x18C2);
     }
 
-    if (pos[2] < 0) {
+    if (pos[2] >= 0) {
+        if (spr->x > 0xE80000)
+        goto clamp;
+    } else {
         if (spr->x <= 0xFFFFF)
             goto clamp;
-    } else if (spr->x > 0xE80000)
-        goto clamp;
+    }
 
-    if (pos[3] < 0) {
+    if (pos[3] >= 0) {
+        if (spr->y > 0x900000)
+        goto clamp;
+    } else {
         if (spr->y <= 0xFFFFF)
             goto clamp;
-    } else if (spr->y > 0x900000)
-        goto clamp;
+    }
 
     goto after;
 
 clamp:
     startEffectTimer((u8 *)pos + 0x1C, 0, D_084E57B4);
-    *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
+    temp = self + 0x19;
+    *(u8 *)(temp + (s32)*(s16 *)(self + 0x22) * 2) = 0;
     sub_080C31E8(self + 0x18, self + 0x22, 2, gScriptStepCallbacks);
 after:
     stepDelayTimer((u8 *)pos + 0x1C, (s32)spr);

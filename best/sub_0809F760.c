@@ -33,6 +33,7 @@ extern u32 D_08671BB0;
 extern struct Data_02025FF0 D_02025FF0;
 
 void sub_0809F760(struct A_0809F760 *a) {
+    s32 sum;
     struct B_0809F760 *b = (struct B_0809F760 *)a->f3C;
     u8 *r8 = (u8 *)b + 0x48;
     u32 idx3, i, endi;
@@ -52,8 +53,8 @@ void sub_0809F760(struct A_0809F760 *a) {
     p94 = (u8 *)b + 0x94;
     i = idx3;
     endi = idx3 + 3;
-    p = (u32 *)(r8 + i * 4);
     if (i < endi) {
+        p = (u32 *)(r8 + i * 4);
         if (*p != 0) goto loop_done;
         do {
             p++;
@@ -67,7 +68,8 @@ loop_done:
         *p94 = *p94 + 1;
         goto end;
     }
-    sub_080A0668((u32)a, ((u32 *)r8)[i], ((u32 *)(r8 + 0x18))[i], ((u32 *)(r8 + 0x30))[i]);
+    sum = r8 + 0x30;
+    sub_080A0668((u32)a, ((u32 *)r8)[i], ((u32 *)(r8 + 0x18))[i], ((u32 *)sum)[i]);
     zero = 0;
     *(u8 *)(r8 + 0x4E) = 0xF;
     ((u32 *)r8)[i] = zero;
@@ -85,9 +87,10 @@ branch_b:
     hi = (v + 0x1800) & 0xFFFF;
     if (lo > hi) { hi += 0x10000; r5 += 0x10000; }
     if (r5 > lo && r5 < hi && r10v == sign) {
+        sum = r8 + 0x4D;
         sub_080A0668((u32)a, ((u32 *)r8)[idx3], ((u32 *)((u8 *)b + 0x60))[idx3], ((u32 *)((u8 *)b + 0x78))[idx3]);
         ((u32 *)r8)[idx3] = (u32)v95;
-        *(u8 *)(r8 + 0x4D) = 1;
+        *(u8 *)sum = 1;
         *(u8 *)(r8 + 0x4E) = 0xF;
     }
 check:

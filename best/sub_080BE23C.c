@@ -52,13 +52,15 @@ void sub_080BE23C(Actor *arg0)
     pG = gg;
     pB = bb;
     for (i = 0; i <= 3; i++) {
+        u8 *temp;
         j = i + 1;
         if (j == 4) {
             j = 0;
         }
         src[0] = D_08670760[i];
-        src[1] = D_08670760[j];
+        temp = D_08670760[j];
         off = i * 0x300;
+        src[1] = temp;
         for (k = 0; k <= 0x3F; k++) {
             u32 *qR = pR;
             u32 *qG = pG;

@@ -5,7 +5,6 @@ struct AF { u16 duration; u16 frame; };
 void sub_08010DF8(struct A0 *a0, struct A1 *a1, struct AF *arg2)
 {
     struct AF *p;
-    u16 v;
     u8 m;
     m = a1->f0 & 2;
     if (m != 0)
@@ -25,10 +24,9 @@ void sub_08010DF8(struct A0 *a0, struct A1 *a1, struct AF *arg2)
     if (a1->f0 & 1)
     {
         a1->f1 = 0;
-        v = arg2[0].duration;
-        if ((v & 0x8000) == 0)
+        if (((arg2[0].duration) & 0x8000) == 0)
         {
-            a1->f2 = v;
+            a1->f2 = (arg2[0].duration);
             a1->f4 = 1;
             a1->f1 = 1;
             a0->f28 = arg2[0].frame;

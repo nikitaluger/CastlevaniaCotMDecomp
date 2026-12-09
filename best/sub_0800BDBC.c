@@ -4,6 +4,7 @@ void sub_0800BDBC(u8 *arg0, void *arg1, s32 arg2)
 {
     u32 base;
     u32 *tile;
+    u32 *tile_1;
     volatile u32 *dma;
     u8 *src = arg0;
     u8 *dst = (u8 *)arg1;
@@ -31,8 +32,8 @@ void sub_0800BDBC(u8 *arg0, void *arg1, s32 arg2)
                     *dst++ = ((u8 *)tile)[col + 0];
                     tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
                     *dst++ = ((u8 *)tile)[col + 1];
-                    tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
-                    *dst++ = ((u8 *)tile)[col + 2];
+                    tile_1 = *(u32 **)((u8 *)0x0866CC18 + row + base);
+                    *dst++ = ((u8 *)tile_1)[col + 2];
                     tile = *(u32 **)((u8 *)0x0866CC18 + row + base);
                     *dst++ = ((u8 *)tile)[col + 3];
                 }
@@ -65,10 +66,10 @@ void sub_0800BDBC(u8 *arg0, void *arg1, s32 arg2)
                 dma[1] = (u32)dst;
                 dma[2] = 0x84000008;
                 (void)dma[2];
+                dma[2] = 0x84000008;
                 dst += 0x20;
                 dma[0] = *(u32 *)((u8 *)0x0866CC24 + base);
                 dma[1] = (u32)dst;
-                dma[2] = 0x84000008;
                 (void)dma[2];
                 dst -= 0x1E;
             } else {

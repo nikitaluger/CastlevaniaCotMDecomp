@@ -20,13 +20,13 @@ void sub_080443EC(void *arg0)
   void *r5;
   u8 *p;
   s32 v;
-  u8 idx;
   s32 new_var2;
   u8 *new_var;
   u32 off;
   u8 *q;
   u32 tmp;
-  s32 lo;
+  
+s32 __repair_phase_lo;
   s32 hi;
   s32 a;
   s32 base;
@@ -63,26 +63,26 @@ void sub_080443EC(void *arg0)
   }
   {
     u8 *p1;
-    p1 = (u8 *) (&gCameraState);
-    idx = gMainWorkspace.idx;
-    lo = (idx + 1); off = lo << 6;
+    do { p1 = (u8 *) (&gCameraState);
+    v = gMainWorkspace.idx;
+    v = (v + 1); off = v << 6;
     q = p1 + 0x1278;
     tmp = *((u32 *) (off + q));
-    lo = ((s32) tmp) + 0x8000;
+    __repair_phase_lo = ((s32) tmp) + 0x8000; } while (0);
     hi = ((s32) tmp) + 0xF08000;
     upper = b;
     do { do { do { a = (base = *((s32 *) (((u8 *) arg0) + 0x5C))); } while (0); } while (0); } while (0);
     upper = (b = *((s32 *) (((u8 *) arg0) + 0x6C)));
     new_var2 = a;
-    if ((lo < new_var2) && (hi > b))
+    if ((__repair_phase_lo < new_var2) && (hi > b))
     {
       goto compute;
     }
-    if ((hi < new_var2) || (lo > b))
+    if ((hi < new_var2) || (__repair_phase_lo > b))
     {
       goto compute;
     }
-    if (lo < new_var2)
+    if (__repair_phase_lo < new_var2)
     {
       do { base = a; } while (0);
       upper = (new_var2 = hi);
@@ -90,12 +90,12 @@ void sub_080443EC(void *arg0)
     else
       if ((((s32) tmp) + 0xF08000) <= b)
     {
-      base = lo;
+      base = __repair_phase_lo;
       do { upper = new_var2; } while (0);
     }
     else
     {
-      base = lo;
+      base = __repair_phase_lo;
     }
     compute:
     *((u32 *) (((u8 *) r5) + 0x4C)) = (u32) (scaleByRandom((u32) (upper - base)) + base);

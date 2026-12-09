@@ -66,7 +66,7 @@ l93c:
             return 0;
     }
     r = *(s32 *)(work + 0x4C);
-    if (r == 0) {
+    do { if (r == 0) {
         *(s32 *)(work + 0x40) = 0;
         *(u32 *)(out + 0x0C) = *(u32 *)(0x080E03A0 + 0x18 + *(s32 *)(work + 0x44) * 0x58);
         *(s32 *)(work + 0x4C) = 1;
@@ -77,7 +77,7 @@ l93c:
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         sub_080C31E8(self + 0x18, self + 0x22, 0x03, *(s32 *)0x08671BD0);
         return 1;
-    }
+    } } while (0);
     if (r != 1)
         return 0;
     if (*(u8 *)(gs + 0x3C8) == 0)
