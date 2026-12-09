@@ -1,0 +1,3 @@
+# Manifest backup copies written by the app/agents before risky operations
+decompdecomp.json.*.bak
+decompdecomp.json.bak-*
