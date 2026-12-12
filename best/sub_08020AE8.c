@@ -12,7 +12,7 @@ void sub_08020AE8(u8 *self)
     void **slotPtr;
     void *entry;
     void *child;
-    s32 i;
+    s32 i = 2;
     s32 idx;
     s32 randomWord;
     s32 parity;
@@ -31,7 +31,7 @@ void sub_08020AE8(u8 *self)
     sub_08011368(anim, work + 0x34, 5, 0);
     if (*(s16 *)(state + 0x1C) <= 0 && *(s16 *)(state + 8) <= 0) {
         slotPtr = (void **)(work + 0x58);
-        for (i = 2; i >= 0; i--) {
+        for (; i >= 0; i--) {
             entry = *slotPtr;
             if (entry != 0) {
                 *(u16 *)((u8 *)entry + 0x6C) = *(u16 *)((u8 *)entry + 0x6C) | 1;

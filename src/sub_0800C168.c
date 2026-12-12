@@ -9,8 +9,8 @@ extern u16 D_03000830[];
 
 void sub_0800C168(struct Obj *obj)
 {
-    struct Sub *other = obj->f38;
     struct Obj *o = obj;
+    struct Sub *other = obj->f38;
     if (o->f28->f4C != 0 || o->f40 == 0) {
         other->f2A &= 0xBF;
     } else {

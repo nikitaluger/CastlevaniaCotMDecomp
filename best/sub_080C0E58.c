@@ -36,12 +36,12 @@ block_6:
             goto block_15;
         block_10: if (var_r6 == 3) goto block_14; goto block_15;
 block_12:
-            sp8=(u8*)0x04000060; var_r7=(u8*)0x04000062; spC=sp8+4; var_r10=(u8*)0x04000063; var_r2=var_r10+2; goto block_17;
+            sp8=(u8*)0x04000060; spC=sp8+4; var_r7=(u8*)0x04000062; var_r10=(u8*)0x04000063; var_r2=var_r10+2; goto block_17;
 block_13:
             sp8=(u8*)0x04000061; var_r7=(u8*)0x04000068; var_r10=(u8*)0x04000069; spC=sp8+0xB; var_r2=var_r10+4;
          goto block_17;
 block_14:
-            sp8=(u8*)0x04000070; var_r7=(u8*)0x04000072; var_r10=(u8*)0x04000073; spC=sp8+4; var_r2=var_r10+2; goto block_17;
+            sp8=(u8*)0x04000070; var_r10=(u8*)0x04000073; spC=sp8+4; var_r2=var_r10+2; var_r7=(u8*)0x04000072; goto block_17;
 block_15:
             sp8=(u8*)0x04000071; var_r7=(u8*)0x04000078; var_r10=(u8*)0x04000079;
         block_16: spC=sp8+0xB; var_r2=var_r10+4;
@@ -139,7 +139,7 @@ block_73:
             if (!(8&var_r4->f01)) goto block_81;
             temp_r0_9=D_04000089;
             if ((s32)temp_r0_9>0x3F) goto block_78;
-            temp_r0_6=0x7FC; var_r0_4=var_r4->f20+2; goto block_80;
+            var_r0_4=var_r4->f20+2; temp_r0_6=0x7FC; goto block_80;
 block_78:
             if ((s32)temp_r0_9>0x7F) goto block_81;
             var_r0_4=var_r4->f20+1; temp_r0_6=0x7FE;

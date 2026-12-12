@@ -18,7 +18,7 @@ void sub_08090100(u8 *entity)
     u8 *animTrack;
     u8 *temp;
 
-    temp = *(u8 **)(entity + 0x38);
+    do { temp = *(u8 **)(entity + 0x38); } while (0);
     sprite = temp;
     state = *(u8 **)(entity + 0x3C);
     animTrack = state + 0x20;

@@ -21,32 +21,32 @@ M2C_UNK sub_080063D4(s32, s32);                     /* extern */
 M2C_UNK sub_0800EB44(s32, u16, s32);                /* extern */
 
 void sub_0800F4D4(s32 arg0, u8 arg1, u16 arg2) {
-    s32 temp_r4;
-    s32 var_r0;
-    u16 temp_r6;
-    u8 temp_r1;
-    void *temp_r1_2;
-    void *temp_r2;
-
-    temp_r1 = arg1;
-    temp_r6 = arg2;
-    if ((arg0 << 0x18) == 0) {
-        temp_r2 = temp_r1 - 1;
-        if (*(s32 *)(0x0202567E + (s32) temp_r2) != 0) {
-            var_r0 = *(s32 *)(0x0866CF8C + ((s32) temp_r2 * 4));
-            goto block_6;
-        }
-        sub_0800EB44(0x812A, temp_r6, 0x100);
-        return;
+  s32 temp_r4;
+  s32 var_r0;
+  u16 temp_r6;
+  u8 temp_r1;
+  void *temp_r2;
+  temp_r1 = arg1;
+  temp_r6 = arg2;
+  if ((arg0 << 0x18) == 0)
+  {
+    temp_r2 = temp_r1 - 1;
+    if (*(s32 *)(0x0202567E + (s32) temp_r2) != 0)
+    {
+      var_r0 = *(s32 *)(0x0866CF8C + ((s32) temp_r2 * 4));
+      goto block_6;
     }
-    temp_r1_2 = temp_r1 - 1;
-    if (*(s32 *)(0x02025674 + (s32) temp_r1_2) != 0) {
-        var_r0 = *(s32 *)(0x0866CFB4 + ((s32) temp_r1_2 * 4));
-block_6:
-        temp_r4 = ((temp_r6 + 0x80) << 5) + 0x06008000;
-        sub_080063D4(var_r0, temp_r4);
-        sub_08000E98(1, temp_r4, (temp_r6 << 5) + 0x06008000, 0x100, 0x10);
-        return;
-    }
-    sub_0800EB44(0x812A, temp_r6, 0x100);
+    sub_0800EB44(0x812A, arg2, 0x100);
+    return;
+  }
+  if (*(s32 *)(0x02025674 + (s32) (temp_r1 - 1)) != 0)
+  {
+    var_r0 = *(s32 *)(0x0866CFB4 + ((s32) (temp_r1 - 1) * 4));
+    block_6:
+    temp_r4 = ((temp_r6 + 0x80) << 5) + 0x06008000;
+    do { sub_080063D4(var_r0, temp_r4);
+    sub_08000E98(1, temp_r4, (temp_r6 << 5) + 0x06008000, 0x100, 0x10);
+    return; } while (0);
+  }
+  sub_0800EB44(0x812A, temp_r6, 0x100);
 }

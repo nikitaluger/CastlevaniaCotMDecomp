@@ -27,6 +27,7 @@ s32 sub_080C3824(u32 arg0, u32 arg1) {
     u32 var_r0;
     u32 var_r1;
     u32 var_r3;
+    s32 ret = 0;
 
     var_r0 = arg0;
     var_r1 = arg1;
@@ -78,8 +79,10 @@ loop_10:
                 }
             }
         }
-        return var_r2;
+        ret = var_r2; goto done;
     }
     sub_080C36E0();
-    return 0;
+    ret = 0; goto done;
+done:
+    return ret;
 }

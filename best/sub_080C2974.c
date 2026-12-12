@@ -20,15 +20,15 @@ u32 sub_080C2974(u32 a, u32 b)
     u32 mag;
     u32 acc;
     u32 bit;
-    u32 temp;
+    s32 temp;
 
     sub_080C25B8(&a, v);
     sub_080C25B8(&b, w);
     vp = v;
     wp = w;
     t_1 = 0;
-    temp = (u32)vp[0];
-    if (temp <= 1) {
+    bit = (u32)vp[0];
+    if (bit <= 1) {
         t_1 = 1;
     }
     if (t_1) {
@@ -43,7 +43,8 @@ u32 sub_080C2974(u32 a, u32 b)
         res = (u32 *)wp;
         goto done;
     }
-    vp[1] ^= wp[1];
+    temp = wp[1];
+    vp[1] ^= temp;
     t = 0;
     if (vp[0] == 4) {
         t = 1;
@@ -76,11 +77,11 @@ u32 sub_080C2974(u32 a, u32 b)
             n = (u32)vp[3];
             mag = (u32)wp[3];
             if (n < mag) {
-                vp[2] = vp[2] - 1;
                 n <<= 1;
+                vp[2] = vp[2] - 1;
             }
-            acc = 0;
             bit = 0x40000000;
+            acc = 0;
             do {
                 if (n >= mag) {
                     acc |= bit;

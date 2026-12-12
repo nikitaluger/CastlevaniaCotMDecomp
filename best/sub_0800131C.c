@@ -21,12 +21,12 @@ descend:
         } while (r4 != 0);
     }
 ancestor:
-    if (r5 == arg0) __shared_return_0:
-    return 0;
-    t = *(u32 *)(r5 + 0x2C);
-    if (t != 0) { r5 = (u8 *)t; goto search; }
     t = *(u32 *)(r5 + 0x28);
     if (t == 0) goto __shared_return_0;
     r5 = (u8 *)t;
-    goto ancestor;
+    if (r5 == arg0) goto __shared_return_0;
+    t = *(u32 *)(r5 + 0x2C);
+    if (t != 0) { r5 = (u8 *)t; goto search; }
+__shared_return_0:
+    return 0;
 }

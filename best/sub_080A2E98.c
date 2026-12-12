@@ -37,7 +37,7 @@ void sub_080A2E98(void *arg0, void *arg1, u8 *arg2)
     case 17: r5 = 2; r6 = 5; break;
     case 19: r5 = 3; r6 = 5; break;
     case 22: r4 = 4; r5 = 4; r6 = 5; break;
-    case 25: r4 = 5; r5 = 5; r6 = 5; break;
+    case 25: r6 = 5; r5 = 5; r4 = 5; break;
     case 28:
     case 31: r4 = 6; r5 = 6; r6 = 5; break;
     case 34: r4 = 7; break;

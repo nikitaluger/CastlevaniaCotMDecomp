@@ -37,14 +37,17 @@ void sub_080A23B0(u8 *arg0) {
         void *tmp = sub_0800355C(arg0);
         r8res = tmp;
     }
-    if (r8res == 0) goto fail;
+    if (r8res == 0) {
+sub_080C31E0(arg0, *(s32 *)(arg0 + 0x24));
+return;
+}
     *(u32 *)(arg0 + 0x38) = (u32)r8res;
     sub_0800168C(arg0, 0, 0x4C, 0);
     {
         void *tmp = *(void **)(arg0 + 0x3C);
         if (tmp != 0) goto main;
     }
-fail:
+
     sub_080C31E0(arg0, *(s32 *)(arg0 + 0x24));
     return;
 main:
@@ -66,7 +69,10 @@ do {
     r4 = (u8 *)D_08101A70 + r3 * 8;
     res = sub_08016190();
     *child_slot = (u32)res;
-    if (res == 0) goto fail;
+    if (res == 0) {
+sub_080C31E0(arg0, *(s32 *)(arg0 + 0x24));
+return;
+}
     zero8 = 0;
     ((u8 *)res)[1] = zero8;
     ((u8 *)*child_slot)[2] = 8;
@@ -90,11 +96,11 @@ do {
     *fieldPtr = zero8;
     *(u16 *)(arg0 + 0x02) |= 0x1000;
     idx2 = *(s16 *)(arg0 + 0x22);
-    *(arg0 + (idx2 << 1) + 0x19) = zero8;
+    *(arg0 + ((idx2 << 1) + 0x19)) = zero8;
     scriptPtr = arg0 + 0x18;
     sub_080C31E4(scriptPtr, arg0 + 0x22, D_08671BB0);
     idx3 = *(s16 *)(arg0 + 0x22);
-    *(arg0 + (idx3 << 1) + 0x19) = *(arg0 + (idx3 << 1) + 0x19) + 1;
+    *(arg0 + idx3 * 2 + 0x19) = *(arg0 + (idx3 << 1) + 0x19) + 1;
     idx4 = *(s16 *)(arg0 + 0x22);
     r4 = scriptPtr + (idx4 << 1);
     b = *r4;

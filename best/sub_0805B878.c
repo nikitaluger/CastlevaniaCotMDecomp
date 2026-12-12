@@ -75,6 +75,7 @@ typedef struct {
 } Rec_sub_0805B878_temp_r1;
 
 void sub_0805B878(void *arg0) {
+    u16 __repair_narrow_0;
     s32 temp_r0;
     s32 temp_r4_3;
     s32 temp_r8;
@@ -111,11 +112,12 @@ void sub_0805B878(void *arg0) {
     (((Rec_sub_0805B878_temp_r0_2 *) temp_r0_2)->m14) = (s32) ((((Rec_sub_0805B878_temp_r6 *) temp_r6)->m8) - ((*(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + 0x8000) & 0xFFFF0000));
     (((Rec_sub_0805B878_temp_r0_2 *) temp_r0_2)->m18) = (s32) ((((Rec_sub_0805B878_temp_r6 *) temp_r6)->mC) - ((*(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000));
     sub_08016664(temp_r0, 0);
-    (((Rec_sub_0805B878_temp_r0 *) temp_r0)->m2) = (u16) ((((Rec_sub_0805B878_temp_r0 *) temp_r0)->m2) | 0x1000);
+    __repair_narrow_0 = (u16) ((((Rec_sub_0805B878_temp_r0 *) temp_r0)->m2) | 0x1000);
+    (((Rec_sub_0805B878_temp_r0 *) temp_r0)->m2) = __repair_narrow_0;
     M2C_FIELD((((((Rec_sub_0805B878_temp_r0 *) temp_r0)->m22) * 2) + temp_r0), s8 *, 0x19) = 0;
     temp_r4_3 = temp_r0 + 0x18;
     sub_080C31E4(temp_r4_3, temp_r0 + 0x22, *(s32 *)0x08671BB0);
     temp_r1 = (void *)(((((Rec_sub_0805B878_temp_r0 *) temp_r0)->m22) * 2) + temp_r0);
     (((Rec_sub_0805B878_temp_r1 *) temp_r1)->m19) = (u8) ((((Rec_sub_0805B878_temp_r1 *) temp_r1)->m19) + 1);
-    sub_080C31E0(temp_r0, *(s32 *)((*(s32 *)(temp_r4_3 + ((((Rec_sub_0805B878_temp_r0 *) temp_r0)->m22) * 2)) * 4) + (((Rec_sub_0805B878_temp_r0 *) temp_r0)->m14)));
+    sub_080C31E0(temp_r0, *(s32 *)((*(s32 *)(temp_r4_3 + (((((Rec_sub_0805B878_temp_r0 *) temp_r0)->m22) << 1))) * 4) + (((Rec_sub_0805B878_temp_r0 *) temp_r0)->m14)));
 }

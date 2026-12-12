@@ -97,7 +97,7 @@ void sub_080221F0(void *arg0) {
     void *temp_r0_2;
     void *temp_r0_4;
     void *temp_r0_5;
-    void *temp_r0_6;
+    
     void *temp_r0_7;
     void *temp_r0_8;
 
@@ -138,14 +138,14 @@ void sub_080221F0(void *arg0) {
         (((Rec_sub_080221F0_temp_r0 *) temp_r0)->m1C) = 0x8000000A;
         (((Rec_sub_080221F0_temp_r0 *) temp_r0)->m14) = (s32) ((((Rec_sub_080221F0_temp_r0_2 *) temp_r0_2)->m8) - ((*(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + 0x8000) & 0xFFFF0000));
         (((Rec_sub_080221F0_temp_r0 *) temp_r0)->m18) = (s32) ((((Rec_sub_080221F0_temp_r0_2 *) temp_r0_2)->mC) - ((*(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000));
-        temp_r0_6 = temp_r0_2 + 0x48;
+        temp_r0_5 = temp_r0_2 + 0x48;
         (((Rec_sub_080221F0_temp_r0_2 *) temp_r0_2)->m48) = 0;
-        (((Rec_sub_080221F0_temp_r0_6 *) temp_r0_6)->m2) = 0;
-        (((Rec_sub_080221F0_temp_r0_6 *) temp_r0_6)->m4) = 0;
+        (((Rec_sub_080221F0_temp_r0_6 *) temp_r0_5)->m2) = 0;
+        (((Rec_sub_080221F0_temp_r0_6 *) temp_r0_5)->m4) = 0;
         var_r8 = 0;
 loop_7:
         temp_r0_7 = sub_08016190();
-        temp_r4 = temp_r0_6 + 0x34 + (var_r8 * 4);
+        temp_r4 = temp_r0_5 + 0x34 + (var_r8 * 4);
         *temp_r4 = temp_r0_7;
         if (temp_r0_7 == NULL) {
             goto block_5;

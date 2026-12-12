@@ -14,7 +14,7 @@ void sub_080C1304(u8 *obj, u16 mask, u16 value)
     }
     *(u32 *)(obj + 0x34) = lock + 1;
     count = *(u8 *)(obj + 8);
-    rec = *(u8 **)(obj + 0x2C);
+    do { rec = *(u8 **)(obj + 0x2C); } while (0);
     bit = 1;
     if (count > 0) {
         do {
@@ -27,7 +27,7 @@ void sub_080C1304(u8 *obj, u16 mask, u16 value)
                 }
             }
             count--;
-            rec += 0x50;
+            do { do { do { rec += 0x50; } while (0); } while (0); } while (0);
             bit <<= 1;
         } while (count > 0);
     }

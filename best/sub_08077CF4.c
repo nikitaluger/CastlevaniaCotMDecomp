@@ -48,7 +48,7 @@ void sub_08077CF4(void *arg0)
       sub_0808DBF8(*((s32 *)(((u8 *)body) + 4)), *((s32 *)(vec + 4)), 0);
     *((u16 *)(part + 0x14)) = 0;
   }
-  *((u16 *)stateObj) = gMainWorkspace.f18C2;
+  do { *((u16 *)stateObj) = gMainWorkspace.f18C2; } while (0);
   if (--(*((s32 *)(vec + 0x48))) == 0)
   {
     *((u8 *)(*((u8 **) (vec + 0x2C)) + 1)) = 0;

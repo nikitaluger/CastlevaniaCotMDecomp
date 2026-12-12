@@ -13,9 +13,9 @@ s32 sub_0806B820(u8 *self, void *arg1, u8 *work, u8 *out)
     s32 r;
 
     gs = (u8 *)0x02025368;
-    ws = (u8 *)0x02025FF0;
-
     st = *(s32 *)(work + 0x5C);
+
+    ws = (u8 *)0x02025FF0;
     if (st > 0x0A)
         return 0;
     if (st != 0)

@@ -1,8 +1,10 @@
-void setAnimationFrame(s32, void *, u16, u8);
-s32 getSpriteFacingSign(s32);
+/* Draft from identical target sub_0801B120, retargeted and judged independently. */
+/* Draft from identical target sub_0801797C, retargeted and judged independently. */
+void setAnimationFrame(void *, void *, s32, s32);
+s32 getSpriteFacingSign(void *);
 s32 divInt32(s32, s32);
-s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, s32);
+s32 sub_080C31E0(s32, void *);
+void sub_080C31E4(void *, void *, s32);
 
 void sub_0801797C(void *arg0) {
     s32 r0_a1;
@@ -17,10 +19,10 @@ void sub_0801797C(void *arg0) {
     
     s32 p;
 
-    setAnimationFrame((s32)v38, p34, 9, 0);
+    setAnimationFrame(v38, p34, 9, 0);
     if (0x78 - *(s16 *)(r5 + 0x16) > 0x11)
         *(u8 *)(*(u32 *)(r5 + 0x34) + 1) = 5;
-    if (getSpriteFacingSign((s32)v38) < 0) {
+    if (getSpriteFacingSign(v38) < 0) {
         p = 0x02025FF0;
         if (*(s32 *)(p + 0x174C) > *(s32 *)(v3C + 8) + (s32)0xFFDC0000)
             *(u16 *)(r5 + 0x16) = 0;
@@ -36,8 +38,7 @@ void sub_0801797C(void *arg0) {
         u32 *t2_a1;
         
         *(s32 *)(v3C + 0x14) = (s32)0xFFFF6000;
-        __repair_rows: { t2_a1 = (void *) *(s32 *)(r5 + 0x0C); }
-if (0) goto __repair_rows; r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
+        do { t2_a1 = (void *) *(s32 *)(r5 + 0x0C); } while (0); r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
         if (*(s32 *)(v3C + 0x0C) <= r0_a1) {
             *(s32 *)(v3C + 0x0C) = r0_a1;
             *(s32 *)(v3C + 0x14) = 0;
@@ -57,7 +58,7 @@ if (0) goto __repair_rows; r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
             *(u16 *)(r5 + 0x24) = 0;
         t1 = (u32 *)0x08671BFC;
         r0 = divInt32((s32)*(s16 *)(r5 + 0x24) << 16, 0x3C);
-        r0 = sub_080C31E0(r0, (s32)*t1);
+        r0 = sub_080C31E0(r0, *t1);
         *(s32 *)(r5 + 0x20) = r0 << 1;
         *(u16 *)(r5 + 0x24) = *(u16 *)(r5 + 0x24) + 1;
     }
@@ -73,6 +74,6 @@ if (0) goto __repair_rows; r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
         *(u16 *)(r5 + 0x24) = r0_a1;
         *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         t2 = (u32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, (s32)*t2);
+        sub_080C31E4(self + 0x18, self + 0x22, *t2);
     }
 }

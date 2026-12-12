@@ -5,9 +5,11 @@ void sub_080C0DF0(u8 *p)
   u32 y;
   u32 b;
   u32 v;
-  do { x = (u32) p[2] << 24; } while (0);
+  u32 temp;
+  do { temp = (u32) p[2] << 24; (void)&x;
+  x = temp; } while (0);
   a = x >> 24;
-  y = (u32) p[3] << 24;
+  do { y = (u32) p[3] << 24; } while (0);
   b = y >> 24;
   if (a >= b)
   {

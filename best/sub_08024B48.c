@@ -114,7 +114,8 @@ void sub_08024B48(void *arg0) {
     (((Rec_sub_08024B48_temp_r0 *) temp_r0)->m18) = (s32) ((((Rec_sub_08024B48_temp_r0_2 *) temp_r0_2)->mC) - ((*(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000));
     temp_r7 = (((Rec_sub_08024B48_arg0 *) arg0)->m5C);
     if (sub_080147D4(temp_r7) < 0) {
-        var_r1 = 0xFFFFA800 - temp_r7;
+        var_r1 = 0xFFFFA800;
+        var_r1 -= temp_r7;
     } else {
         var_r1 = temp_r7 + 0x2800;
     }

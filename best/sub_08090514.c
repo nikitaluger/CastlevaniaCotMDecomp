@@ -8,7 +8,7 @@ extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 getTrackedSpriteBehaviorIndex(s32);
 extern u8 *sub_08015914(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void startScriptStep(void *, void *);
 extern void sub_08094324(void);
 extern void releaseTrackerAndDispatch(void);
 extern void sub_08092374(void);
@@ -30,23 +30,14 @@ void sub_08090514(u8 *entity)
     struct WS_FIELDS *ws;
     struct CS_1278 *camera;
     u8 *stepPtr;
-    u32 frameIndex;
-u32 __repair_phase_idx;
     u32 scrollX;
     u32 scrollY;
-    s32 behaviorIndex;
-s32 __repair_phase_check;
+    
     s32 screenY;
     
-    s32 __repair_slot_2;
-    u8 opcode;
-    s32 *callbackTable;
     s32 scratch;
-s32 __repair_phase_zero;
-    u8 *spawnRef;
 
-    spawnRef = *(u8 **)(entity + 0xAC);
-    spawnParams = spawnRef;
+    spawnParams = (*(u8 **)(entity + 0xAC));
     spriteObj = allocSpriteObject();
     if (spriteObj == 0) goto fail;
     *(u32 *)(entity + 0x38) = (u32)spriteObj;
@@ -73,23 +64,20 @@ s32 __repair_phase_zero;
     }
     *(u32 *)(spriteObj + 0x1C) = 0x8000000C;
     camera = &gCameraState;
-    /*__repair_chain_scope*/loop_goto_1:
+    loop_goto_1:
     {
- frameIndex = ws->roomIdx;
-    scrollX = camera->cams[frameIndex + 1].x;
+    scrollX = camera->cams[ws->roomIdx + 1].x;
     }
     if (0)
     {
         goto loop_goto_1;
     }
     *(u32 *)(spriteObj + 0x14) = *(u32 *)(state + 4) - ((scrollX + 0x8000) & 0xFFFF0000);
-    /*__repair_chain_scope*/__repair_phase_idx = ws->roomIdx;
-    scrollY = camera->cams[__repair_phase_idx + 1].y;
-    screenY = *(u32 *)(state + 8) - ((scrollY + 0xFFFF8000) & 0xFFFF0000);
+    camera = (void *) *(u32 *)(state + 8); screenY = (u32) camera - (((camera->cams[ws->roomIdx + 1].y) + 0xFFFF8000) & 0xFFFF0000);
     *(u32 *)(spriteObj + 0x18) = screenY;
-    behaviorIndex = getTrackedSpriteBehaviorIndex(screenY);
-    *(u32 *)state = (u32)behaviorIndex;
-    if (behaviorIndex < 0) goto fail;
+    scrollY = getTrackedSpriteBehaviorIndex(screenY);
+    *(u32 *)state = (u32)scrollY;
+    if (scrollY < 0) goto fail;
     tracker = sub_08015914();
     *(u32 *)(state + 0x1C) = (u32)tracker;
     if (tracker == 0) goto fail;
@@ -110,19 +98,15 @@ main:
     *(u16 *)(state + 0xE) = (u16)scratch;
     *(u32 *)(state + 0x10) = *(u32 *)(state + 8);
     *(u32 *)(state + 0x14) = *(u32 *)(state + 8);
-    __repair_phase_check = *(s32 *)state;
-    do { sub_0801131C(spriteObj, animTarget, (void *)(gTrackedSpriteInitTable + __repair_phase_check * 3 * 4)); } while (0);
+    do { do { do { do { sub_0801131C(spriteObj, animTarget, (void *)(gTrackedSpriteInitTable + (*(s32 *)state) * 3 * 4)); } while (0); } while (0); } while (0); } while (0);
     *(u32 *)(entity + 0x9C) = (u32)sub_08092374 + 1;
     *(u16 *)(entity + 2) |= 0x1000;
     scratch = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + scratch * 2) = 0;
-    callbackTable = &gScriptCmdCallbackTable;
     scratch = *(s16 *)(entity + 0x22);
     stepPtr = entity + 0x18;
-    startScriptStep(stepPtr, entity + 0x22, *callbackTable);
-    __repair_slot_2 = *(s16 *)(entity + 0x22);
-    *(u8 *)(entity + 0x19 + __repair_slot_2 * 2) += 1;
-    __repair_phase_zero = *(s16 *)(entity + 0x22);
-    opcode = stepPtr[(__repair_phase_zero << 1)];
-    sub_080C31E0(entity, *(u32 *)(*(u32 *)(entity + 0x14) + opcode * 4));
+    do { do { do { startScriptStep(stepPtr, entity + 0x22); } while (0); } while (0); } while (0);
+    scratch = *(s16 *)(entity + 0x22);
+    *(u8 *)(entity + 0x19 + scratch * 2) += 1;
+    do { do { do { sub_080C31E0(entity, *(u32 *)(*(u32 *)(entity + 0x14) + (stepPtr[((*(s16 *)(entity + 0x22)) << 1)]) * 4)); } while (0); } while (0); } while (0);
 }

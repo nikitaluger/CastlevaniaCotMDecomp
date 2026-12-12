@@ -6,15 +6,34 @@ extern s32 divInt32(s32 a, s32 b);
 #define T2(x) ((s32(*)(s32)) * (u32 *)0x08004D6C)(x)
 #define T3(x) ((s32(*)(s32)) * (u32 *)0x08004D70)(x)
 
-void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
+void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, f32 unused_parameter, u32 endrow)
 {
+    s32 temp;
     u8 *r6;
-    s32 v12, v16, v20, v24;
+    s32 v12;
+    s32 v16;
+    s32 v20;
+
+    s32 v24;
+s32 __repair_phase_v24;
     s32 step;
-    s32 a32, a36, b40, b44, c48, d52, e56, f60, g64;
-    s32 w, h, dep;
-    s32 mid, half;
-    s32 ia, ib;
+    s32 a32;
+    s32 a36;
+    s32 b40;
+    s32 b44;
+    s32 c48;
+    s32 d52;
+    s32 e56;
+    s32 e56_1;
+    s32 f60;
+    s32 g64;
+    s32 w;
+    s32 h;
+    s32 dep;
+    
+    s32 half;
+    s32 ia;
+    s32 ib;
     s32 ang;
     s32 row;
     s32 t;
@@ -40,12 +59,12 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
     v16 = sub_08005910(dep, w);
     v12 = sub_08005910(sub_080059DC(w, dep), h);
 
-    mid = (s32)(start + endrow) >> 1;
+    w = (s32)(start + endrow) >> 1;
     half = *(s16 *)(st + 0x22);
-    step = divInt32((half << 16) + 0x8000, mid - (s32)start);
+    step = divInt32((half << 16) + 0x8000, w - (s32)start);
 
     ang = v12 - half;
-    g64 = (step * (s32)(endrow - mid) >> 16) + v12;
+    g64 = (step * (s32)(endrow - w) >> 16) + v12;
 
     if (v12 <= 0x4000) {
         ia = sub_08005910(*(s32 *)(st + 0x1C), h);
@@ -75,7 +94,7 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
         ang >>= 16;
     }
     g64 = ang << 16;
-    e56 = ang - v12;
+    e56_1 = ang - v12;
 
     if (ib != -1) {
         s32 row_arm;
@@ -88,7 +107,11 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
         g64 = row_arm >> 16;
     }
 
-    v20 = T1(v16 + 0x4000);
+    temp = v16 + 0x4000;
+
+    temp = T1(temp);
+
+    v20 = temp;
     v24 = T1(v16);
     c48 = f60 * T2(*(s16 *)(st + 0x20));
     d52 = c48 >> 11;
@@ -98,17 +121,16 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
 
     b40 = T3(ang);
     t = d52 * b40 >> 16;
-    n = (t * (T1(e56 + 0x4000))) >> 16;
+    n = (t * (T1(e56_1 + 0x4000))) >> 16;
 
-    b40 = T3(g64);
-    t = d52 * b40 >> 16;
+    t = d52 * (T3(g64)) >> 16;
     b44 = T1(g64 - v12 + 0x4000);
     g64 = (t * b44) >> 16;
 
-    a32 += ((n * v24) >> 5);
     a36 -= ((n * v20) >> 5);
-    a32 += ((t * v24) >> 5);
+    a32 += ((n * v24) >> 5);
     a36 -= ((t * v20) >> 5);
+    a32 += ((t * v24) >> 5);
 
     b40 = T2(ang) * f60 >> 16;
     b44 = T2(g64) * f60 >> 16;
@@ -127,8 +149,9 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
     c48 = divInt32(a32, e56);
     b40 = divInt32(a36 - *(s32 *)(st + 0x08), e56);
 
-    v20 = -v24;
-    v24 = d52;
+    e56 = -v24;
+    (void)&__repair_phase_v24;
+    __repair_phase_v24 = d52;
 
     c48 = (s32)divInt32(c48, 0x78) >> 4;
 
@@ -142,15 +165,15 @@ void sub_08004A14(u32 a0, u8 *st, u8 *dst, u32 start, u32 endrow)
         n = (T3(ang >> 16) * d52) >> 16;
         n = (n * T1(t)) >> 15;
 
-        *(u16 *)(r6 + 0) = (u16)((n * v20) >> 21);
-        *(u16 *)(r6 + 6) = (u16)((n * v20) >> 21);
-        *(u16 *)(r6 + 4) = (u16)((n * v24) >> 21);
-        *(u16 *)(r6 + 2) = (u16)(0 - ((n * v24) >> 21));
+        *(u16 *)(r6 + 0) = (u16)((n * e56) >> 21);
+        *(u16 *)(r6 + 6) = (u16)((n * e56) >> 21);
+        *(u16 *)(r6 + 4) = (u16)((n * __repair_phase_v24) >> 21);
+        *(u16 *)(r6 + 2) = (u16)(0 - ((n * __repair_phase_v24) >> 21));
 
         f60 = (T2(ang >> 16) * f60) >> 16;
 
-        *(s32 *)(r6 + 8) = (c48 * (f60 - b40) + a32) >> 8;
         *(s32 *)(r6 + 12) = (b40 * (f60 - b40) + a36) >> 8;
+        *(s32 *)(r6 + 8) = (c48 * (f60 - b40) + a32) >> 8;
 
         ang += step;
         row++;

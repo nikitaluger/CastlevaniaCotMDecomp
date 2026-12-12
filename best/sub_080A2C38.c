@@ -1,69 +1,69 @@
-extern s32 sub_080A2E38(s32);
-extern s32 sub_08005820(s32);
-extern void sub_080A2E74(void);
+s32 sub_08005820(s32);
+s32 sub_080A2E38(s32);
+void sub_080A2E74(void);
 
-void sub_080A2C38(u8 *self)
-{
-    u8 *slotbase;
-    s32 *p;
-    s32 *q;
+void sub_080A2C38(void *arg0) {
+    u8 *p = *(u8 **)((u8 *)arg0 + 0x3C);
+    s32 *slotbase;
+    s32 *timerbase;
+    s32 *slotp;
     s32 i;
-    s32 j;
-    s32 off;
-    u32 base2;
-    s32 *tp;
-    s32 *cur;
-    s32 *up;
-    u8 *flagp;
-    s32 cnt;
-    s32 max;
-    s32 pick;
-    s32 seen;
 
-    slotbase = *(u8 **)(self + 0x3C);
-    p = (s32 *)(slotbase + 0x48);
+    slotbase = (s32 *)(p + 0x48);
     i = 0;
-    q = (s32 *)(slotbase + 0x74);
-    cur = p;
+    timerbase = (s32 *)(p + 0x74);
+    slotp = slotbase;
+
     for (; i <= 10; i++) {
-        off = i << 2;
-        base2 = (u32)((u8 *)p + 0x2C);
-        tp = (s32 *)(base2 + off);
-        if (*tp != 0) {
-            (*tp)--;
-            if (*tp == 0) {
-                *cur = sub_080A2E38(i);
+        s32 off = i << 2;
+        u32 base2 = (u32)((u8 *)slotbase + 0x2C);
+        s32 *tp = (s32 *)((u32)off + base2);
+        s32 v = *tp;
+        if (v != 0) {
+            v--;
+            *tp = v;
+            if (v == 0) {
+                *slotp = sub_080A2E38(i);
             }
         }
-        cur++;
+        slotp++;
     }
-    flagp = self + 0x4C;
-    if (*flagp != 0) {
-        cnt = 0;
-        tp = p;
-        for (i = 10; i >= 0; i--) {
-            if (*tp != 0) {
-                cnt++;
-            }
-            tp++;
-        }
-        for (i = 0; (u32)i < *(u32 *)(self + 0x5C); i++) {
-            pick = sub_08005820(cnt);
-            seen = -1;
-            for (j = 0; j <= 10; j++) {
-                up = (s32 *)((u32)p + (j << 2));
-                if (*up != 0) {
-                    seen++;
-                    if (pick == seen) {
+
+    if (*(u8 *)((u8 *)arg0 + 0x4C) != 0) {
+        s32 count = 0;
+        s32 *cp;
+        u32 j;
+
+        i = 10;
+        cp = slotbase;
+        do {
+            if (*cp != 0)
+                count++;
+            cp++;
+        } while (--i >= 0);
+
+        j = 0;
+        while (j < *(u32 *)((u8 *)arg0 + 0x5C)) {
+            s32 r = sub_08005820(count);
+            s32 k = -1;
+            s32 m = 0;
+            s32 jp1 = j + 1;
+            s32 cm1 = count - 1;
+            for (; m <= 10; m++) {
+                if (*((s32 *)((m << 2) + (u8 *)slotbase)) != 0) {
+                    k++;
+                    if (r == k) {
                         sub_080A2E74();
-                        *up = 0;
-                        *(s32 *)((u32)q + (j << 2)) = 0x5A;
+                        *((s32 *)((m << 2) + (u8 *)slotbase)) = 0;
+                        *((s32 *)((m << 2) + (u8 *)timerbase)) = 0x5A;
                         break;
                     }
                 }
             }
-            cnt--;
+            count = cm1;
+            j = jp1;
         }
-        *flagp = 0;
+
+        *(u8 *)((u8 *)arg0 + 0x4C) = 0;
     }
 }

@@ -1,4 +1,3 @@
-
 extern void *createChildObject(s32, s32);
 extern void loadStateGraphicsSet(s32);
 extern void drawRecordPanel(void);
@@ -21,11 +20,9 @@ void sub_0800D4BC(s32 arg0)
     u8 *base_3;
     void **entry;
 
-    do {
     base_1 = gMenuState;
-    base_1[0x69] = clearZero = 0;
+    base_1[0x69] = 0;
     i = 0;
-    } while (0);
     base_1 += 0x48;
     do {
         *(u32 *)base_1 = clearZero;

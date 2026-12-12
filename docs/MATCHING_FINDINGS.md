@@ -560,3 +560,18 @@ Also matched: `sub_08007E50` (clear-game-status-flag) is the `&=` twin of matche
 `setGameStatusBit`/`isGameStatusFlagSet` -- same stated-order shape
 (`base=gGameStatus; idx>>5; bit&0x1F; mask=1<<bit; idx<<=2; base+=0x0C; *(u32*)(base+idx) &= ~mask;`)
 is byte-identical despite older notes claiming a 615 allocator wall.
+
+## sub_080C0270 matched with patched fork (2026-12-12)
+
+`sub_080C0270` byte-exact (score 0) under custom compiler `agbcc-own-d09e520d`
+(folder `kl-gba-prologuefix`, Dream-Atelier fork + `-ftst` + two `thumb.c` patches
+dropping the `live_regs_mask ||` term from the prologue lr-push condition and from
+`had_to_push_lr` in the epilogue, so leaves using callee-saved regs emit
+`push {r4,r5}` / `pop {r4,r5}` / `bx lr` instead of the stock
+`push {...,lr}` / `pop {...}` / `pop {r0}` / `bx r0`).
+Flags: `-mthumb-interwork -O2 -fno-strength-reduce -ftst`.
+Source levers that mattered: named-bound compare (`lim=0x80; v>=lim` for
+`cmp #128/bcs`), reusing the `buf` variable for the flags byte, `do{}while(0)`
+around the first `tst` for mask allocation order.
+Registration note: the Setup dialog needs the Linux path
+(`.../toolchains/kl-gba-prologuefix`), not the `\\wsl.localhost\...` UNC form.

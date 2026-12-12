@@ -32,6 +32,7 @@ extern s32 gScriptCmdCallbackTable;
 
 void sub_080714C4(u8 *entity)
 {
+  s32 sum;
   u8 *brain = *((u8 **) (entity + 0x6C));
   u8 *work = brain + 4;
   u8 *target = *((u8 **) (entity + 0x38));
@@ -44,9 +45,10 @@ void sub_080714C4(u8 *entity)
     return;
   }
 
-  entry = ((u8 *) 0x080E0150) + (*((s32 *) (work + 0x4C))) * 20;
+  sum = work + 0x4C;
+  entry = ((u8 *) 0x080E0150) + (*((s32 *) sum)) * 20;
 
-  if (*((s16 *) (target + 4)) != 0xC0)
+  do { if (*((s16 *) (target + 4)) != 0xC0)
   {
     *((u16 *) (target + 4)) -= 16;
     *((u16 *) (target + 6)) -= 16;
@@ -55,7 +57,8 @@ void sub_080714C4(u8 *entity)
   counter = *((s32 *) (work + 0x10));
   if ((counter & 0x3F) == 0)
   {
-    sub_0808D7BC(*((s32 *) (brain + 4)) - 0x10000, *((s32 *) (work + 4)) - 0xC00,
+    sum = work + 4;
+    sub_0808D7BC(*((s32 *) (brain + 4)) - 0x10000, *((s32 *) sum) - 0xC00,
                  (counter >> 6) - 1, 2);
   }
 
@@ -69,22 +72,24 @@ void sub_080714C4(u8 *entity)
     *((s32 *) (work + 0x1C)) = 0x40000;
     *((u8 *) (work + 0x20)) = *((u8 *) (entry + 0x10));
     *((u8 *) (work + 0x21)) = 4;
-    sub_080722E0(workState, *((u8 *) (work + 0x20)));
+    do { sub_080722E0(workState, *((u8 *) (work + 0x20))); } while (0);
     *((u8 *) (*((u32 *) (work + 0x3C))) + 1) = gMainWorkspace.field1510 & 5;
     {
       void *p = sub_08016A2C();
       if (p == 0)
       {
         (entity + ((*((s16 *) (entity + 0x22))) * 2))[0x19] = 0;
-        sub_080C31E8(entity + 0x18, entity + 0x22, 4, gScriptStepCallbacks);
+        { const s32 *gScriptStepCallbacks_ptr = &gScriptStepCallbacks; sub_080C31E8(entity + 0x18, entity + 0x22, 4, *gScriptStepCallbacks_ptr); }
       }
       else
       {
+        u8 __rise;
         *((s32 *) (work + 0x24)) = 0x100;
         *((s32 *) (work + 0x40)) = (s32) p;
-        *((u8 *) (work + 0x44)) = *((u8 *) p + 1);
+        __rise = *((u8 *) p + 1);
+        *((u8 *) (work + 0x44)) = __rise;
         (entity + ((*((s16 *) (entity + 0x22))) * 2))[0x19] = 0;
-        sub_080C31E4(entity + 0x18, entity + 0x22, gScriptCmdCallbackTable);
+        { const s32 *gScriptCmdCallbackTable_ptr = &gScriptCmdCallbackTable; sub_080C31E4(entity + 0x18, entity + 0x22, *gScriptCmdCallbackTable_ptr); }
       }
     }
   }
@@ -121,5 +126,5 @@ void sub_080714C4(u8 *entity)
       ((gMainWorkspace.stage == 0) && (gMainWorkspace.field10 != 0)))
   {
     _call_via_r1(entity, *((void **) (entity + 0x24)));
-  }
+  } } while (0);
 }

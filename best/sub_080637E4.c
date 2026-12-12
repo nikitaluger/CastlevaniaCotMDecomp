@@ -56,10 +56,12 @@ void sub_080637E4(void *obj_)
     u16 mask;
     u16 attr;
     s32 param;
+    u8 *sum;
     
 
     obj = (u8 *)obj_;
-    st = (u8 *)(*(u32 *)(obj + 0x6C) + 4);
+    sum = obj + 0x6C;
+    st = (u8 *)(*(u32 *)sum + 4);
     ctx = *(u8 **)(obj + 0x38);
     pos = st;
 
@@ -108,7 +110,8 @@ skipSet:
         if (attr != 0) goto probe2;
         setEntityForm(ctx, st, 6);
         *(s32 *)(st + 0x40) = 1;
-        *(u8 *)(obj + 2 * *(s16 *)(obj + 0x22) + 0x19) = (u8)attr;
+        sum = obj + 0x22;
+        *(u8 *)(obj + 2 * *(s16 *)sum + 0x19) = (u8)attr;
         sub_080C31E8(obj + 0x18, (s32)(obj + 0x22), 4, *(s32 *)gScriptStepCallbacks);
         goto tail;
     }
@@ -132,7 +135,7 @@ probe:
     if ((getTileAttrAtPos((u8 *)(gTilemapPages + gLiveMapIndex * 64),
                           *(s32 *)(pos + 0) + *(s32 *)(st + 0x38),
                           *(s32 *)(pos + 4) + 0x10000) & 0x1000) != 0) goto hit;
-    attr = *(u16 *)(st + 0xCE) & 0x400;
+    param = *(u16 *)(st + 0xCE); attr = param & 0x400;
     if (attr != 0) goto hit;
 
     *(s32 *)(pos + 4) += 0x40000;

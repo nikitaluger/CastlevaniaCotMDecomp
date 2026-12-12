@@ -31,11 +31,11 @@ s16 __repair_literal;
         }
     }
 
-    do { if (*(u16 *)(work + 2) & 1) {
+    { if (*(u16 *)(work + 2) & 1) {
         *(u8 *)(obj + 0x19 + *(s16 *)(obj + 0x22) * 2) = 0;
         _call_via_r3(obj + 0x18, obj + 0x22, 0, *(void **)0x08671BD0);
         return;
-    } } while (0);
+    } }
 
     *(u16 *)(mover + 0) = *(u16 *)(mover + 0) - 1;
 __repair_literal = 0;
@@ -52,5 +52,10 @@ __repair_literal = 0;
         }
     }
 
-    *(s32 *)(work + 0x10) = (getSpriteFacingSign(owner) > 0) ? -0x3000 : 0x3000;
+    if (getSpriteFacingSign(owner) > 0) {
+        *(s32 *)(work + 0x10) = -0x3000;
+    } else {
+        *(s32 *)(work + 0x10) = 0x3000;
+    }
 }
+

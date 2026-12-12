@@ -26,7 +26,9 @@ void sub_0805EC3C(struct Arg5EC3C *arg0)
     u32 zero;
     s32 *fp;
     u16 w;
-    r8ptr = arg0->fAC;
+    void *temp;
+    temp = arg0->fAC;
+    r8ptr = temp;
     obj = allocSpriteObject();
     if (obj == 0) goto fail;
     arg0->f38 = obj;
@@ -49,8 +51,7 @@ cont:
     zero = 0;
     spr->f1 = 4;
     ent->f28->f2 = 0x80;
-    ent->f28->f3 = zero;
-    ent->f28->f4 = zero;
+    ent->f28->f4 = ent->f28->f3 = zero;
     ent->f28->f6 = 6;
     ent->f28->f8 = 6;
     ent->f28->fA = zero;
@@ -71,9 +72,9 @@ cont:
         *(u32 *)((u8 *)obj + 0x18) = ent->fC - ((*(u32 *)(base + k + ((gMainWorkspace.f18A8 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000);
     } } while (0);
     do { {
-        vu32 *dma = D_040000D4;
         u32 v = gGfxIdIndexTable.f2C << 3;
         u8 *t = gSpriteGfxInfoTable + v;
+        vu32 *dma = D_040000D4;
         __base_D_0865E2F4 = gSpriteGfxTileBank;
         w = *(u16 *)(t + 4);
         dma[0] = (u32)(__base_D_0865E2F4 + ((w & 0xFFF) << 5));

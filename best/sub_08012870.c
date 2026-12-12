@@ -27,52 +27,54 @@ void sub_08012870(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, vo
     s32 sp10;
     
     s32 var_r0_2;
-    s32 var_r5;
+s32 __repair_phase_var_r0_2;
+    
     
     u16 temp_r0;
     u16 temp_r1;
 
-    var_r5 = arg2;
+    var_r0_2 = arg2;
     temp_r0 = (u16) arg5;
     ((__repair_record_arg6*)arg6)->field_0 = 0U;
     if (arg4 != 0) {
-        if (sub_08012DF4(arg0, (arg1 - arg4), var_r5, arg3, &spC, &sp10, 0xA) == 1) {
+        if (sub_08012DF4(arg0, (arg1 - arg4), var_r0_2, arg3, &spC, &sp10, 0xA) == 1) {
             if ((arg3 < 0) && (0xA & gTileTerrainFlags[(u16)(sub_08007D7C((*(u8 *)0x02027898 << 6) + 0x02023130, spC, sp10 + 0xFFFF0000))])) {
                 ((__repair_record_arg6*)arg6)->field_0 = (u16) (((__repair_record_arg6*)arg6)->field_0 | 8);
             }
-            if (var_r5 > 0) {
+            if (var_r0_2 > 0) {
                 arg2 = (*(u8 *)0x02027898 << 6) + 0x02023130;
                 if (0xA & gTileTerrainFlags[(u16)(sub_08007D7C(arg2, spC + 0x10000, sp10))]) {
                     ((__repair_record_arg6*)arg6)->field_0 = (u16) (1 | ((__repair_record_arg6*)arg6)->field_0);
                 }
-                var_r5 = spC - arg0;
+                var_r0_2 = spC - arg0;
             } else {
-                if (var_r5 < 0) {
-                    var_r0_2 = (*(u8 *)0x02027898 << 6) + 0x02023130; arg2=var_r0_2;
+                if (var_r0_2 < 0) {
+                    var_r0_2 = (*(u8 *)0x02027898 << 6) + 0x02023130;
+                    arg2=var_r0_2;
                     if (0xA & gTileTerrainFlags[(u16)(sub_08007D7C(arg2, spC + 0xFFFF0000, sp10))]) {
                         ((__repair_record_arg6*)arg6)->field_0 = (u16) (1 | ((__repair_record_arg6*)arg6)->field_0);
                     }
                 }
-                var_r5 = spC - arg0;
+                var_r0_2 = spC - arg0;
             }
             arg3 = sp10 - (arg1 - arg4);
         }
     }
-    if (sub_08012DF4(arg0, arg1, var_r5, arg3, &spC, &sp10, (s32) temp_r0) != 0) {
+    if (sub_08012DF4(arg0, arg1, var_r0_2, arg3, &spC, &sp10, (s32) temp_r0) != 0) {
         if (gTileTerrainFlags[(u16)(sub_08007D7C((*(u8 *)0x02027898 << 6) + 0x02023130, spC, sp10 + 0x10000))] & temp_r0) {
             ((__repair_record_arg6*)arg6)->field_0 = (u16) (4 | ((__repair_record_arg6*)arg6)->field_0);
         }
         if ((arg3 < 0) && (gTileTerrainFlags[(u16)(sub_08007D7C((*(u8 *)0x02027898 << 6) + 0x02023130, spC, sp10 + 0xFFFF0000))] & temp_r0)) {
             ((__repair_record_arg6*)arg6)->field_0 = (u16) (8 | ((__repair_record_arg6*)arg6)->field_0);
         }
-        if (var_r5 > 0) {
+        if (var_r0_2 > 0) {
             var_r0_2 = (*(u8 *)0x02027898 << 6) + 0x02023130;
-            goto block_22;
-        }
-        if (var_r5 < 0) {
-            var_r0_2 = (*(u8 *)0x02027898 << 6) + 0x02023130;
-block_22:
             if (gTileTerrainFlags[(u16)(sub_08007D7C(var_r0_2, spC + 0xFFFF0000, sp10))] & ~8 & temp_r0) {
+                ((__repair_record_arg6*)arg6)->field_0 = (u16) (1 | ((__repair_record_arg6*)arg6)->field_0);
+            }
+        } else if (var_r0_2 < 0) {
+            __repair_phase_var_r0_2 = (*(u8 *)0x02027898 << 6) + 0x02023130;
+            if (gTileTerrainFlags[(u16)(sub_08007D7C(__repair_phase_var_r0_2, spC + 0xFFFF0000, sp10))] & ~8 & temp_r0) {
                 ((__repair_record_arg6*)arg6)->field_0 = (u16) (1 | ((__repair_record_arg6*)arg6)->field_0);
             }
         }

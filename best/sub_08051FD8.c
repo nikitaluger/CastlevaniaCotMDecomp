@@ -25,40 +25,40 @@ void sub_08051FD8(void *arg0, void *arg1) {
     u32 temp_r1;
     u32 var_r0;
     u32 var_r5;
-    u8 temp_r2;
     void *var_r3;
 
     temp_r0 = (*(s8 *)((s8 *)arg1 + 6));
+    var_r4 = 0;
     if ((s32) temp_r0 > 0) {
         s8 var_r6_arm;
         var_r6_arm = temp_r0;
     } else if ((s32) temp_r0 < 0) {
-        var_r4 = (*(s8 *)((s8 *)arg1 + 6)); var_r6 = 0 - var_r4;
+        s8 temp;
+        temp = *(s8 *)((s8 *)arg1 + 6);
+        var_r4 = temp; var_r6 = 0 - var_r4;
     } else {
         temp_r0 = (*(s8 *)((s8 *)arg1 + 6));
     }
-    var_r5 = 0;
     var_r3 = arg1 + 0x60;
-    var_r4 = 0;
-    do { do {
+    var_r5 = 0;
+    { do {
         if ((s32) (*(s8 *)((s8 *)arg1 + 6)) > 0) {
             var_r0 = 8 - var_r5;
         } else {
             var_r0 = var_r5;
         }
-        temp_r2 = (*(u8 *)((s8 *)arg1 + 4));
         temp_r1 = var_r0 * temp_r0;
-        if (((u32) temp_r2 >= temp_r1) && ((u32) temp_r2 < (u32) ((temp_r1 + (*(u8 *)((s8 *)arg1 + 5))) - 1))) {
+        if (((u32) ((*(u8 *)((s8 *)arg1 + 4))) >= temp_r1) && ((u32) ((*(u8 *)((s8 *)arg1 + 4))) < (u32) ((temp_r1 + (*(u8 *)((s8 *)arg1 + 5))) - 1))) {
             (*(s32 *)((s8 *)var_r3 + 0)) = (s32) ((*(s32 *)((s8 *)var_r3 + 0)) + *(u8 *)(arg1 + 0x10 + var_r4));
             (*(s32 *)((s8 *)var_r3 + 0x24)) = (s32) ((*(s32 *)((s8 *)var_r3 + 0x24)) + *(u8 *)(arg1 + 0x34 + var_r4));
-        } else if (temp_r2 == ((temp_r1 + (*(u8 *)((s8 *)arg1 + 5))) - 1)) {
+        } else if (((*(u8 *)((s8 *)arg1 + 4))) == ((temp_r1 + (*(u8 *)((s8 *)arg1 + 5))) - 1)) {
             (*(s32 *)((s8 *)var_r3 + 0)) = (s32) *(u8 *)(arg1 + 0xB0 + var_r4);
             (*(s32 *)((s8 *)var_r3 + 0x24)) = (s32) *(u8 *)(arg1 + 0xD4 + var_r4);
         }
         var_r3 += 4;
         var_r4 += 4;
         var_r5 += 1;
-    } while (var_r5 <= 8U); } while (0);
+    } while (var_r5 <= 8U); }
     (*(u8 *)((s8 *)arg1 + 4)) = (u8) ((*(u8 *)((s8 *)arg1 + 4)) + 1);
     if ((*(u8 *)((s8 *)arg1 + 4)) == ((temp_r0 * 9) + (*(u8 *)((s8 *)arg1 + 5)))) {
         (*(s8 *)((s8 *)(((*(s16 *)((s8 *)arg0 + 0x22)) * 2) + arg0) + 0x19)) = 0;

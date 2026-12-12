@@ -16,6 +16,7 @@ void sub_080A8374(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
   s32 *r8;
   s32 r9base;
   s32 r6;
+  s32 r6_1;
   s32 r7;
   s32 r4;
   s32 r5;
@@ -58,8 +59,8 @@ void sub_080A8374(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     r6 = *((s32 *) r6);
     ;
     *((s32 *) r2) = r6 + r5;
-    r6 = inline_fn(r9base);
-    r6 = r6 + off1;
+    r6_1 = inline_fn(r9base);
+    r6 = r6_1 + off1;
     ;
     r6 = *((s32 *) r6);
     r6 = r6 + r0;

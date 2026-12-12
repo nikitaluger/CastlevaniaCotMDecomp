@@ -13,7 +13,6 @@ void sub_08072ED4(void *arg)
     
     
     s32 size3;
-  s32 key;
     
     u8 *obj;
     u8 *vec;
@@ -35,9 +34,8 @@ void sub_08072ED4(void *arg)
 
     {
         u8 state = *(u8 *)(mw + 0x173A);
-        key = size3;
         size3 = (u8)(state - 0x17);
-        do { if ((u32)key <= 2) {
+        do { if ((u32)size3 <= 2) {
             ((void (*)(void *))(*(u32 *)(obj + 0x24)))(arg);
             return;
         } } while (0);
@@ -243,7 +241,7 @@ void sub_08072ED4(void *arg)
         return;
     case 73:
         return;
-    case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f: case 0x50: case 0x51: case 0x52: case 0x53: case 0x54: case 0x55: case 0x56: case 0x57: case 0x58: case 0x59: case 0x5a: case 0x5b: case 0x5c: case 0x5d: case 0x5e: case 0x5f: default:
+    case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f: case 0x50: case 0x51: case 0x52: case 0x53: case 0x54: case 0x55: case 0x56: case 0x57: case 0x58: case 0x59: case 0x5a: case 0x5b: case 0x5c: case 0x5d: case 0x5e: case 0x5f: case 0x60: default:
         return;
     }
 }

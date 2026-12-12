@@ -24,15 +24,17 @@ void sub_08001200(void)
     Slot *q;
     Slot *q_gc;
     Slot *n;
+    u16 temp;
 
-    if (w->chain[w->indexA] != NULL) {
+    temp = w->indexA;
+    do { if (w->chain[temp] != NULL) {
         p_1 = w->chain[w->indexA];
         p_1->f0 = 0;
         while (p_1->next != -1) {
-            p_2 = &w->slots[p_1->next];
+            { Slot *__fence_p_1; do { __fence_p_1 = p_1; } while (0); p_2 = &w->slots[__fence_p_1->next]; }
             p_2->f0 = 0;
         }
-    }
+    } } while (0);
 
     if (w->chain[w->indexB] != NULL) {
         q = w->chain[w->indexB];

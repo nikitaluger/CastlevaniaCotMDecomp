@@ -28,6 +28,10 @@ extern struct KindTable gSpriteKindTable[];
 extern u16 gSpriteDefaultAttrs4[];
 extern u8 gSpriteAnimDataTable[];
 
+typedef struct { s16 v; } Field_s16;
+typedef struct { u16 v; } Field_u16;
+typedef struct { u32 v; } Field_u32;
+typedef struct { u8 * v; } Field_u8;
 void sub_0802AC18(struct ScriptThread *thread)
 {
     u8 *sprite;
@@ -52,7 +56,7 @@ void sub_0802AC18(struct ScriptThread *thread)
     kindIndex = 0;
     if ((sprite == NULL) ||
         (thread->menuItems = sprite, allocWorkSlot((u8 *)thread, 0, 0x50, 0), newSpawned = thread->work, newSpawned == NULL) ||
-        (spawned = newSpawned, animState = (u8 *)spawned + 0x34, spawned->callback = *(u32 *)((u8 *)thread + 0x24), *(u32 *)((u8 *)thread + 0x24) = (u32)updateSpawnedSprite,
+        (spawned = newSpawned, animState = (u8 *)spawned + 0x34, spawned->callback = (((Field_u32 *) ((u8 *)thread + 0x24))->v), (((Field_u32 *) ((u8 *)thread + 0x24))->v) = (u32)updateSpawnedSprite,
          refType = refHolder->ref->type,
          ({ s16 kind; switch (refType) { case 0xC1: kind = 4; break; case 0xC2: kind = 5; break; default: goto _skip_kind; } spawned->kind = kind; _skip_kind: 0; }),
          kindTable = (u8 *)gSpriteKindTable,
@@ -61,7 +65,7 @@ void sub_0802AC18(struct ScriptThread *thread)
          kindIndex = findKindIndex(spawned->kind), zero = 0, spawned->kindIndex = kindIndex, ((s32)(kindIndex << 16) < 0)) ||
         (initSpriteGraphics(sprite, animState, (s32)gSpriteAnimDataTable + spawned->kind * 0xC), spriteDefPtr = allocEffectPart(), spawned->spriteDef = (struct SpriteDef *)spriteDefPtr, spriteDefPtr == NULL))
     {
-        sub_080C31E0(thread, *(u32 *)((u8 *)thread + 0x24));
+        sub_080C31E0(thread, (((Field_u32 *) ((u8 *)thread + 0x24))->v));
         return;
     }
     spawned->spriteDef->kind = 0;
@@ -75,8 +79,8 @@ void sub_0802AC18(struct ScriptThread *thread)
     spawned->spriteDef->mode = ((struct KindTable *)kindTable)[spawned->kind].mode;
     spawned->spriteDef->sprite = (u32)sprite;
     spawned->spriteDef->zero = zero;
-    temp = (*(u16 *)sprite & 0xC00) | ((*(s16 *)((u8 *)spawned + 0x22) << 6) + 0x200);
-    attr = temp | ((*(u16 *)((u8 *)spawned + 0x22) + 8) << 12);
+    temp = (*(u16 *)sprite & 0xC00) | (((((Field_s16 *) ((u8 *)spawned + 0x22))->v) << 6) + 0x200);
+    attr = temp | (((((Field_u16 *) ((u8 *)spawned + 0x22))->v) + 8) << 12);
     *(u16 *)sprite = attr;
     *(u16 *)sprite = attr | gMainWorkspace.gfxFlag;
     *(u32 *)(sprite + 0x1C) = 0x8000000A;
@@ -94,7 +98,7 @@ void sub_0802AC18(struct ScriptThread *thread)
     } else {
         spawned->f10 = 0xFFFF8000;
     }
-    *(u16 *)((u8 *)spawned + 4) = 8;
+    (((Field_u16 *) ((u8 *)spawned + 4))->v) = 8;
     setAnimationFrame(sprite, animState, 0, 1);
     registerScriptObject((u8 *)thread, 0);
     thread->flags |= THREAD_FLAG_WAIT_SPRITE;
@@ -111,7 +115,7 @@ void sub_0802AC18(struct ScriptThread *thread)
     {
         u8 *cmdByte = (u8 *)thread + 0x18;
         cmdByte += thread->menuIndex * 2;
-        sub_080C31E0(thread, *(u32 *)(*(u8 **)((u8 *)thread + 0x14) + *cmdByte * 4));
+        sub_080C31E0(thread, *(u32 *)((((Field_u8 *) ((u8 *)thread + 0x14))->v) + *cmdByte * 4));
     }
 }
 

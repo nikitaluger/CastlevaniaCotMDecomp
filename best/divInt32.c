@@ -43,17 +43,21 @@ s32 divInt32(u32 arg0, u32 arg1) {
             var_r0_2 = 0 - var_r0_2;
         }
         if (var_r0_2 >= var_r1) {
-loop_7:
-            if ((var_r1 < 0x10000000U) && (var_r1 < var_r0_2)) {
-                var_r1 *= 0x10;
-                var_r3 *= 0x10;
-                goto loop_7;
+            while (1) {
+                if ((var_r1 < 0x10000000U) && (var_r1 < var_r0_2)) {
+                    var_r1 *= 0x10;
+                    var_r3 *= 0x10;
+                } else {
+                    break;
+                }
             }
-loop_11:
-            if ((var_r1 < 0x80000000U) && (var_r1 < var_r0_2)) {
-                var_r1 *= 2;
-                var_r3 *= 2;
-                goto loop_11;
+            while (1) {
+                if ((var_r1 < 0x80000000U) && (var_r1 < var_r0_2)) {
+                    var_r1 *= 2;
+                    var_r3 *= 2;
+                } else {
+                    break;
+                }
             }
 loop_14:
             if (var_r0_2 >= var_r1) {

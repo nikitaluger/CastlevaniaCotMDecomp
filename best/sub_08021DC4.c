@@ -23,6 +23,7 @@ void sub_08021DC4(void *arg0)
     u8 *anim = motion + 0x34;
     u8 *state = motion + 0x48;
     u8 *temp;
+    s32 i;
 
     setAnimationFrame(parent, anim, 5, 0);
     if (*(s16 *)(state + 0x1C) <= 0 && *(s16 *)(state + 8) <= 0) {
@@ -30,7 +31,6 @@ void sub_08021DC4(void *arg0)
         u8 *stepPtr1 = obj + 0x18;
         u8 *stepPtr2 = obj + 0x22;
         u8 **slots = (u8 **)(motion + 0x58);
-        s32 i;
         for (i = 2; i >= 0; i--) {
             if (*slots != NULL) {
                 *(u16 *)(*slots + 0x6C) |= 1;
@@ -50,7 +50,6 @@ void sub_08021DC4(void *arg0)
         s32 idx;
         Rec_sub_08021DC4_result *result;
         s32 slotOffset;
-        s32 x;
         s32 y;
         u32 effectTable = 0x080CE838;
 
@@ -74,12 +73,12 @@ void sub_08021DC4(void *arg0)
             s32 hi;
             u8 *field;
             if (getSpriteFacingSign((void *)parent) < 0) {
-                x = *(s32 *)(motion + 8) + (((s32)*(s16 *)(effectTable + slotOffset)) << 16);
+                i = *(s32 *)(motion + 8) + (((s32)*(s16 *)(effectTable + slotOffset)) << 16);
             } else {
-                x = *(s32 *)(motion + 8) - (((s32)*(s16 *)(effectTable + slotOffset)) << 16);
+                i = *(s32 *)(motion + 8) - (((s32)*(s16 *)(effectTable + slotOffset)) << 16);
             }
-            y = *(s32 *)(motion + 12) + (((s32)*(s16 *)(effectTable + idx * 4 + 2)) << 16);
-            hi = x;
+            temp = (void *) *(s32 *)(motion + 12); y = (u32) temp + (((s32)*(s16 *)(effectTable + idx * 4 + 2)) << 16);
+            hi = i;
             if (hi < 0) {
                 hi += 0xFFFF;
             }

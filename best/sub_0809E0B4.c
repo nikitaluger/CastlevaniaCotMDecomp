@@ -37,8 +37,8 @@ void sub_0809E0B4(void *arg0)
       temp_r6 = sub_0800583C(0x18000);
       sub_0808E61C(temp_r8, temp_r4_2, temp_r6, 0 - (sub_08005820(0x20000) + 0x18000));
     }
-    vmask = 0x400 | (*((u16 *) (((s8 *) temp_r0) + 2)));
     zero = 0;
+    vmask = 0x400 | (*((u16 *) (((s8 *) temp_r0) + 2)));
     *((u16 *) (((s8 *) temp_r0) + 2)) = vmask;
     new_var = (s8 *) ((void *) 0x03000830);
     v = 0x3F40;
@@ -47,7 +47,7 @@ void sub_0809E0B4(void *arg0)
     temp_r1 = temp_r1 >> 3;
   }
   while (0);
-  *((s16 *) (new_var + 6)) = (s16) ((temp_r1 << 8) | (0x10 - temp_r1));
+  do { *((s16 *) (new_var + 6)) = (s16) ((temp_r1 << 8) | (0x10 - temp_r1));
   *((u16 *) (((s8 *) temp_r0) + 4)) = (u16) ((*((u16 *) (((s8 *) temp_r0) + 4))) + 0x10);
   *((u16 *) (((s8 *) temp_r0) + 6)) = (u16) ((*((u16 *) (((s8 *) temp_r0) + 6))) - 1);
   if ((*((u32 *) (((s8 *) arg0) + 4))) == 0x80)
@@ -57,5 +57,5 @@ void sub_0809E0B4(void *arg0)
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = (u8)zero;
     p = (s32 *)0x08671BB0;
     sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *p);
-  }
+  } } while (0);
 }

@@ -33,7 +33,7 @@ void sub_080275AC(u8 *self) {
         *(s32 *)(work + 8) = (sub_080C31E0(angle + 0x4000, *trigSlot) << 2) + *(s32 *)(work + 8);
         *(s32 *)(work + 12) = (sub_080C31E0(angle, *trigSlot) << 2) + *(s32 *)(work + 12);
     }
-    if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) > 10) {
+    do { if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) > 10) {
         zero = 0;
         *(u16 *)(self + 0x64) |= 0x20;
         sub_08026C7C(*(s32 *)(work + 8), *(s32 *)(work + 12), *(s16 *)(state + 0x18), *(s16 *)(state + 0x22), *(s16 *)(work + 0x1C));
@@ -46,5 +46,5 @@ void sub_080275AC(u8 *self) {
             s32 *slot = &gMenuScriptCallback;
             sub_080C31E8((s32)(self + 0x18), (s32)(self + 0x22), 1, *slot);
         }
-    }
+    } } while (0);
 }

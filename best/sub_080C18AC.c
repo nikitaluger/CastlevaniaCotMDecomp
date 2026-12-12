@@ -13,7 +13,7 @@ int __repair_constant_index;
     u32 lo, mant, exp, mh, ml;
     u32 temp;
     u32 temp2;
-    u32 temp3;
+    
     x.lo = s[1];
     ((u32 *)&x)[1] = s[0];
     lo = x.lo;
@@ -49,9 +49,9 @@ int __repair_constant_index;
     } else {
         d[2] = exp - 1023;
         {__repair_constant_index=0;d[__repair_constant_index] = 3;}
-        do { temp3 = lo >> 24; } while (0);
+        do { __repair_constant_index = lo >> 24; } while (0);
         d[3] = lo << 8;
-        temp2 = 0x10000000 | temp3;
+        temp2 = 0x10000000 | __repair_constant_index;
         do { d[4] = temp2 | mant << 8; } while (0);
     }
 }

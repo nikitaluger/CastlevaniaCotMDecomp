@@ -11,9 +11,10 @@ void sub_0808BBE0(u8 *arg0, s32 arg1)
     u8 *d;
     u8 *ram;
     s32 id;
-    u8 *cam;
+    u8 *cam_2;
     u16 v;
     s32 m;
+    s32 m_1;
     u32 sel;
 
     d = D_02025368;
@@ -22,11 +23,11 @@ void sub_0808BBE0(u8 *arg0, s32 arg1)
     switch (id) {
         u32 *temp;
     case 2:
-        cam = gCameraState;
-        *(u32 *)(cam + 0x125C) = 1;
-        v = *(u16 *)(cam + (0x97 << 5));
+        cam_2 = gCameraState;
+        *(u32 *)(cam_2 + 0x125C) = 1;
+        v = *(u16 *)(cam_2 + (0x97 << 5));
         if (((0x80 << 7) & v) != 0)
-            *(u16 *)(cam + (0x97 << 5)) = (0x80 << 5) | v;
+            *(u16 *)(cam_2 + (0x97 << 5)) = (0x80 << 5) | v;
         break;
     case 0x105:
         m = signedRemainder(arg1, 0x18);
@@ -41,16 +42,16 @@ void sub_0808BBE0(u8 *arg0, s32 arg1)
         }
         break;
     case 0x501:
-        cam = gCameraState;
-        temp = (u32 *)(cam + 0x1308);
-        *(u32 *)(cam + 0x125C) = 1;
+        ram = gCameraState;
+        *(u32 *)(ram + 0x125C) = 1;
+        temp = (u32 *)(ram + 0x1308);
         *temp = 0x80 << 9;
-        *(u32 *)(cam + 0x130C) = 0x80 << 9;
-        *(u16 *)(cam + 0x1314) = (0x80 << 1) - *(s16 *)(cam + 0x12BA);
-        m = *(s16 *)(cam + 0x12BE); *(u16 *)(cam + 0x1316) = 0x58 - m;
-        *(u16 *)(cam + 0x1310) = 0x40;
-        *(u16 *)(cam + 0x1312) = 0x58;
-        *(u16 *)(cam + 0x1318) += 0x10;
+        *(u32 *)(ram + 0x130C) = 0x80 << 9;
+        m = *(s16 *)(ram + 0x12BA); *(u16 *)(ram + 0x1314) = (0x80 << 1) - m;
+        m_1 = *(s16 *)(ram + 0x12BE); *(u16 *)(ram + 0x1316) = 0x58 - m_1;
+        *(u16 *)(ram + 0x1310) = 0x40;
+        *(u16 *)(ram + 0x1312) = 0x58;
+        *(u16 *)(ram + 0x1318) += 0x10;
         m = signedRemainder(arg1, 0x12);
         if (m == 0) postDisplaySprite((void *)1, (void *)0x0856B4A8, (void *)0x0600B000, 0xC0 << 2, 0x10);
         else if (m == 9) postDisplaySprite((void *)1, (void *)0x0856B7A8, (void *)0x0600B000, 0xC0 << 2, 0x10);

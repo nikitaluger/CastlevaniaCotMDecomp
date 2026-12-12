@@ -18,8 +18,11 @@ void sub_080AAFD0(void *arg0) {
     u8 *entity = (u8 *)arg0;
     u8 *r8base = actor + 0x48;
     u8 state;
+    u16 *temp;
+    u16 upd1;
 
-    *(u16 *)sprite = (*(u16 *)sprite & 0x0FFF) | ((*(u16 *)(actor + 0x22) + 8) << 12);
+    temp = (u16 *)sprite;
+    *temp = (*temp & 0x0FFF) | ((*(u16 *)(actor + 0x22) + 8) << 12);
 
     state = *(u8 *)(actor + 0x244);
     switch (state) {
@@ -33,7 +36,9 @@ void sub_080AAFD0(void *arg0) {
                 u8 zero;
 
                 zero = 0;
-                *(u16 *)actor &= 0xFFFE;
+                upd1 = *(u16 *)actor;
+                upd1 &= 0xFFFE;
+                *(u16 *)actor = upd1;
                 *(u32 *)(actor + 0x18) = *(u32 *)(actor + 0x240);
                 *(u8 *)(actor + 0x244) = 1;
                 ctrlOffset = *(s16 *)(entity + 0x22) * 2;

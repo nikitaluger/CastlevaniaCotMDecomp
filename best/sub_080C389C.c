@@ -29,6 +29,7 @@ u32 sub_080C389C(u32 arg0, u32 arg1) {
     u32 var_r0;
     u32 var_r1;
     u32 var_r3;
+    u32 temp;
 
     var_r0 = arg0;
     var_r1 = arg1;
@@ -37,28 +38,33 @@ u32 sub_080C389C(u32 arg0, u32 arg1) {
         if (var_r0 < var_r1) {
             return var_r0;
         }
-loop_4:
-        if ((var_r1 < 0x10000000U) && (var_r1 < var_r0)) {
-            var_r1 *= 0x10;
-            var_r3 *= 0x10;
-            goto loop_4;
+        while (1) {
+            if ((var_r1 < 0x10000000U) && (var_r1 < var_r0)) {
+                var_r1 *= 0x10;
+                var_r3 *= 0x10;
+            } else {
+                break;
+            }
         }
-loop_8:
-        if ((var_r1 < 0x80000000U) && (var_r1 < var_r0)) {
-            var_r1 *= 2;
-            var_r3 *= 2;
-            goto loop_8;
+        while (1) {
+            if ((var_r1 < 0x80000000U) && (var_r1 < var_r0)) {
+                var_r1 *= 2;
+                var_r3 *= 2;
+            } else {
+                break;
+            }
         }
 loop_11:
         var_r2 = 0;
         if (var_r0 >= var_r1) {
             var_r0 -= var_r1;
         }
-        temp_r4 = var_r1 >> 1;
-        do { if (var_r0 >= temp_r4) {
+        temp = var_r1 >> 1;
+        temp_r4 = temp;
+        do { do { if (var_r0 >= temp_r4) {
             var_r0 -= temp_r4;
             var_r2 = ROTATE_RIGHT(var_r3, 1);
-        } } while (0);
+        } } while (0); } while (0);
         temp_r4_2 = var_r1 >> 2;
         if (var_r0 >= temp_r4_2) {
             var_r0 -= temp_r4_2;
@@ -77,7 +83,7 @@ loop_11:
                 goto loop_11;
             }
         }
-        temp_r2 = var_r2 & 0xE0000000;
+        do { temp_r2 = var_r2 & 0xE0000000; } while (0);
         if (temp_r2 == 0) {
             return var_r0;
         }
@@ -85,7 +91,7 @@ loop_11:
             var_r0 += var_r1 >> 3;
         }
         if (temp_r2 & ROTATE_RIGHT(temp_r12, 2)) {
-            var_r0 += var_r1 >> 2;
+            var_r3 = var_r1 >> 2; var_r0 += var_r3;
         }
         if (temp_r2 & ROTATE_RIGHT(temp_r12, 1)) {
             var_r0 += var_r1 >> 1;

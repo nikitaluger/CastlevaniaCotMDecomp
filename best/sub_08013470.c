@@ -4,7 +4,7 @@ struct KindEnt20 { u16 f0; u16 f2; u16 f4; s16 f6; u8 _8[12]; };
 u32 sub_08013470(u8 *dst, u8 *src)
 {
     u8 *p;
-    u8 *kindTable;
+    
     u32 a;
     u32 b;
     s32 delta;
@@ -20,9 +20,13 @@ u32 sub_08013470(u8 *dst, u8 *src)
     a = *(u16 *)(p + 4) & 0xF;
     b = *(u16 *)(src + 4) & 0xF;
     if (a == b) {
+u8 *kindTable;
+
         kindTable = (u8 *)gSpriteKindTable;
         delta = (*(s16 *)(p + 0x0E) - ((struct KindEnt20 *)kindTable)[*(s16 *)(dst + 0x1C)].f6) / 2;
     } else {
+u8 *kindTable;
+
         kindTable = (u8 *)gSpriteKindTable;
         delta = *(s16 *)(p + 0x0E) - ((struct KindEnt20 *)kindTable)[*(s16 *)(dst + 0x1C)].f6;
     }
@@ -33,20 +37,20 @@ u32 sub_08013470(u8 *dst, u8 *src)
     if (*(u32 *)(dst + 0x18) > 0) {
         *(u16 *)dst |= 2;
     } else if (a == 2) {
-        if ((*(u16 *)dst & 0xC) != 0 || b == 2) {
-            *(u32 *)(dst + 0x18) = 0;
-            *(u16 *)dst |= 1;
-        } else {
+        if (!((*(u16 *)dst & 0xC) != 0 || b == 2)) {
             *(u32 *)(dst + 0x18) = 1;
             *(u16 *)dst |= 4;
-        }
-    } else if (a == 5) {
-        if ((*(u16 *)dst & 0xC) != 0 || b == 5) {
+        } else {
             *(u32 *)(dst + 0x18) = 0;
             *(u16 *)dst |= 1;
-        } else {
+        }
+    } else if (a == 5) {
+        if (!((*(u16 *)dst & 0xC) != 0 || b == 5)) {
             *(u32 *)(dst + 0x18) = 1;
             *(u16 *)dst |= 8;
+        } else {
+            *(u32 *)(dst + 0x18) = 0;
+            *(u16 *)dst |= 1;
         }
     } else {
         *(u32 *)(dst + 0x18) = 0;

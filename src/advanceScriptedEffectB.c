@@ -10,7 +10,9 @@ extern s32 D_0866D9E8[];
   u8 *fxState;
   u8 *state48;
   s32 scriptTable;
-  s32 offset;
+  s32 offset_1;
+  s32 offset_2;
+  s32 offset_3;
   u8 *stepPtr;
   u8 opcode;
   s32 i;
@@ -26,13 +28,13 @@ extern s32 D_0866D9E8[];
   state48 = fxState + 0x48;
   *((s32 *) (effect + 0x14)) = (s32) D_0866D9E8;
   *((u16 *) (effect + 0x22)) = (*((u16 *) (effect + 0x22))) + 1;
-  offset = *((s16 *) (effect + 0x22));
-  offset = offset << 1;
-  offset = offset + (u32) effect;
-  *((u8 *) (offset + 0x19)) = (*((u8 *) (offset + 0x19))) + 1;
-  offset = (*((s16 *) (effect + 0x22))) << 1;
+  offset_1 = *((s16 *) (effect + 0x22));
+  offset_1 = offset_1 << 1;
+  offset_1 = offset_1 + (u32) effect;
+  *((u8 *) (offset_1 + 0x19)) = (*((u8 *) (offset_1 + 0x19))) + 1;
+  offset_2 = (*((s16 *) (effect + 0x22))) << 1;
   stepPtr = effect + 0x18;
-  stepPtr += offset;
+  stepPtr += offset_2;
   opcode = *stepPtr;
   scriptTable = *((s32 *) (effect + 0x14));
   sub_080C31E0(effect, *((s32 *) ((opcode << 2) + scriptTable)));
@@ -50,9 +52,9 @@ extern s32 D_0866D9E8[];
     i = remaining;
   }
   while (remaining > 0);
-  offset = remaining << 1;
+  offset_3 = remaining << 1;
   {
-    u8 *xSlot = xTrail + offset;
+    u8 *xSlot = xTrail + offset_3;
     position = *((s32 *) (fxState + 0x08));
     if (position < 0)
     {
@@ -61,7 +63,7 @@ extern s32 D_0866D9E8[];
     *((u16 *) xSlot) = (u16) (position >> 16);
   }
   {
-    u8 *ySlot = yTrail + offset;
+    u8 *ySlot = yTrail + offset_3;
     position = *((s32 *) (fxState + 0x0C));
     if (position < 0)
     {

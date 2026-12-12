@@ -17,6 +17,7 @@ void sub_0807E8D0(u8 *arg0)
   u8 *actorAlias;
   u16 *sprite;
   s32 value;
+  s32 value_b1;
   s32 x;
   s32 y;
   s32 newX;
@@ -25,8 +26,10 @@ void sub_0807E8D0(u8 *arg0)
   u16 terrain;
   u8 *workspace;
   u8 *tilePtr;
+  u8 *temp;
   self = arg0;
-  base = *((u8 **) (self + 0x6C));
+  temp = *((u8 **) (self + 0x6C));
+  base = temp;
   actor = base + 4;
   sprite = *((u16 **) (((u8 *) arg0) + 0x38));
   actorAlias = actor;
@@ -39,10 +42,10 @@ void sub_0807E8D0(u8 *arg0)
   {
     *((s32 *) (actorAlias + 0x48)) = value + 0x100;
   }
-  value = *((s32 *) (actor + 0x48));
-  value++;
-  *((s32 *) (actor + 0x48)) = value;
-  if (value <= 0xFF)
+  value_b1 = *((s32 *) (actor + 0x48));
+  /*__repair_loop_weight*/do { value_b1++; } while (0);
+  *((s32 *) (actor + 0x48)) = value_b1;
+  if (value_b1 <= 0xFF)
   {
     tilePtr = *((u8 **) (actor + 0x4C));
     sub_08072334(actorAlias, *((s32 *) (tilePtr + 0xC)), *((s32 *) (tilePtr + 0x10)), actor + 0x40);
@@ -53,20 +56,20 @@ void sub_0807E8D0(u8 *arg0)
   x *= delta;
   if (x < 0)
   {
-    x += 0xFF;
+    do { x += 0xFF; } while (0);
   }
   x >>= 8;
-  newX = (*((s32 *) (actorAlias + 0))) + x;
+  delta = (*((s32 *) (actorAlias + 0))); newX = delta + x;
   *((s32 *) (actorAlias + 0)) = newX;
   delta = (*((s32 *) (actor + 0x40))) >> 8;
   y = *((s32 *) (actorAlias + 0xC));
   y *= delta;
   if (y < 0)
   {
-    y += 0xFF;
+    do { y += 0xFF; } while (0);
   }
   y >>= 8;
-  delta = (*((s32 *) (actorAlias + 4))) + y;
+  value = (*((s32 *) (actorAlias + 4))); delta = value + y;
   *((s32 *) (actorAlias + 4)) = delta;
   flags = *((u16 *) ((*((u8 **) (actor + 0x2C))) + 0x14));
   if ((((flags & 1) != 0) && ((flags & 2) == 0)) || ((workspace = gMainWorkspace, terrain = (u16) sub_08007DD8(((*((u8 *) (workspace + 0x18A8))) << 6) + ((s32) gTilemapPages), newX), terrain != 0)))

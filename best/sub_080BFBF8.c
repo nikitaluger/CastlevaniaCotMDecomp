@@ -23,8 +23,10 @@ void sub_080BFBF8(void *arg1) {
     s32 unset_r3;
     s32 temp_ret;
     void *temp_r2;
+    s32 temp;
 
     temp_r2 = M2C_FIELD(arg1, M2C_UNK **, 0x40);
     temp_ret = sub_080BFBD0(((((M2C_FIELD(temp_r2, u8 *, 3) << 8) | M2C_FIELD(temp_r2, u8 *, 2)) << 8) | M2C_FIELD(temp_r2, u8 *, 1)) << 8);
-    M2C_FIELD(SECOND_REG(temp_ret), s32 *, 0x40) = (s32) (temp_ret | unset_r3);
+    temp = (s32) (temp_ret | unset_r3);
+    M2C_FIELD(SECOND_REG(temp_ret), s32 *, 0x40) = temp;
 }

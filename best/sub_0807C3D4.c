@@ -4,7 +4,7 @@ void sub_0806D2D0(void *);
 s16 sub_0806D62C(u16, s32);
 void sub_080722E0(void *, u8);
 void sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
+void sub_080C31E4(void *, void *, u32);
 
 struct R8 {
     u8 _0[4];
@@ -105,7 +105,7 @@ int __repair_literal;
     *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = z;
     {
         u8 *b18 = arg0 + 0x18;
-        startScriptStep(b18, arg0 + 0x22, *(u32 *)0x08671BB0);
+        sub_080C31E4(b18, arg0 + 0x22, *(u32 *)0x08671BB0);
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) += 1;
 __repair_literal = 2;
 

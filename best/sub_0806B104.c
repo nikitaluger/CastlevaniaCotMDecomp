@@ -12,11 +12,17 @@ struct Row {
 };
 extern struct Row D_080E03A0[];
 
-s32 sub_0806B104(u8 *a, u8 *b, u8 *c) {
+typedef struct Rec_sub_0806B104_a {
+    u8 pad0[0x2];
+    u16 m2;
+} Rec_sub_0806B104_a;
+s32 sub_0806B104(Rec_sub_0806B104_a *a, u8 *b_in, u8 *c) {
+  u8 * b;
     u8 *p68 = D_02025368;
     u8 *p25 = D_02025FF0;
     s32 f40;
     s32 val;
+  b = b_in;
 
     if (*(u32 *)(p25 + 0x24) != 0) {
         if ((*(u16 *)(p25 + 0x28) & 0x30) != 0)
@@ -24,8 +30,10 @@ s32 sub_0806B104(u8 *a, u8 *b, u8 *c) {
         f40 = *(s32 *)(b + 0x40);
         goto B188;
     } else {
+        int temp;
+        temp = *(u16 *)(D_02021E90 + 0x146C) & 0x30;
         f40 = *(s32 *)(b + 0x40);
-        if ((*(u16 *)(D_02021E90 + 0x146C) & 0x30) == 0)
+        if (temp == 0)
             goto B188;
     }
 B142:
@@ -33,7 +41,7 @@ B142:
     if (*(s32 *)(b + 0x64) <= 0x0F) {
         if (f40 != 0) {
             if (*(u8 *)(p25 + 0x14ED) != 0x35) {
-                if (*(u8 *)(p68 + 0x3C7) != 0 || *(u32 *)(p25 + 0x10) != 0) {
+                if (*(u8 *)(p68 + 0x3C7) != 0 || *(u32 *)(D_02025FF0 + 0x10) != 0) {
                     *(u32 *)(b + 0x68) = 0;
                     *(u32 *)(b + 0x60) = 0;
                     goto B184;
@@ -77,11 +85,11 @@ B188:
 B208:
     *(s32 *)(c + 0x08) = val;
     if (*(s32 *)(b + 0x124) == 0)
-        *(u16 *)(a + 0x02) &= 0xFFEF;
+        a->m2 &= 0xFFEF;
     return 1;
 B24E:
     *(s32 *)(c + 0x08) = -val;
     if (*(s32 *)(b + 0x124) == 0)
-        *(u16 *)(a + 0x02) |= 0x10;
+        a->m2 |= 0x10;
     return 1;
 }

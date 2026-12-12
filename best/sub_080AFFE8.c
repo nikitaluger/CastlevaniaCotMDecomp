@@ -6,10 +6,6 @@ inline static u32 andOne(u16 v)
   return m;
 }
 
-inline static s32 *inline_fn(u8 **arg0)
-{
-  return (s32 *) (arg0[3] + 0x7C);
-}
 
 void sub_080AFFE8(u8 *arg0)
 {
@@ -21,13 +17,19 @@ void sub_080AFFE8(u8 *arg0)
   s32 spv[3];
   s32 var_r1;
   u32 r4val;
+  u32 r4val_web1;
+  u32 r4val_web;
   s32 r10v;
   u32 *pd86;
   s32 var_r6;
   s32 var_r7;
   u32 i;
   u8 **p;
-  *((u8 *) (r5[0] + 0x60)) = *((u8 *) (arg0 + 0x50));
+  u8 *temp;
+  u8 *temp2;
+  temp2 = (u8 *) (r5[0] + 0x60);
+  temp = temp2;
+  *temp = *((u8 *) (arg0 + 0x50));
   *((u8 *) (r5[1] + 0x60)) = *((u8 *) (arg0 + 0x50));
   *((u8 *) (r5[2] + 0x60)) = *((u8 *) (arg0 + 0x50));
   *((u8 *) (r5[3] + 0x60)) = *((u8 *) (arg0 + 0x50));
@@ -66,8 +68,8 @@ void sub_080AFFE8(u8 *arg0)
   spv[0] = *((s32 *) (arg0 + 0x5C));
   do
   {
-    r4val = *((s32 *) (arg0 + 0x6C)); spv[1] = r4val + spv[0];
-    spv[2] = (*((s32 *) (arg0 + 0x7C))) + spv[1];
+    r4val_web = *((s32 *) (arg0 + 0x6C)); spv[1] = r4val_web + spv[0];
+    r4val = (*((s32 *) (arg0 + 0x7C))); spv[2] = r4val + spv[1];
     if (var_r1 == (-1))
     {
       var_r6 = 0x4100 - spv[0];
@@ -79,7 +81,7 @@ void sub_080AFFE8(u8 *arg0)
       var_r7 = spv[1] + 0x4100;
     }
     *((s32 *) (r5[0] + 0x6C)) = (*((s32 *) (r8 + 0x08))) + ((var_r1 <<= 16) + (r10v << 16));
-    *((s32 *) (r5[0] + 0x7C)) = (*((s32 *) (r8 + 0x0C))) + 0xFFFE0000;
+    r4val_web1 = (*((s32 *) (r8 + 0x0C))); *((s32 *) (r5[0] + 0x7C)) = r4val_web1 + 0xFFFE0000;
     *((s32 *) (r5[1] + 0x6C)) = *((s32 *) (r5[0] + 0x6C));
   }
   while (0);
@@ -89,7 +91,7 @@ void sub_080AFFE8(u8 *arg0)
     *((s32 *) (r5[2] + 0x6C)) = (*((s32 *) (r5[1] + 0x6C))) + ((sub_080C31E0(var_r6 + 0x4000, *pd86) >> 8) * 0xC00);
     *((s32 *) (r5[2] + 0x7C)) = (*((s32 *) (r5[1] + 0x7C))) + ((sub_080C31E0(var_r6, *pd86) >> 8) * 0xC00);
     *((s32 *) (r5[3] + 0x6C)) = (*((s32 *) (r5[2] + 0x6C))) + ((sub_080C31E0(var_r7 + 0x4000, *pd86) >> 8) << 12);
-    *inline_fn(r5) = (*((s32 *) (r5[2] + 0x7C))) + ((sub_080C31E0(var_r7, *pd86) >> 8) << 12);
+    *((s32 *) ((s32 *) (((u8 **) (r5))[3] + 0x7C))) = (*((s32 *) (r5[2] + 0x7C))) + ((sub_080C31E0(var_r7, *pd86) >> 8) << 12);
     *((s32 *) (r5[1] + 0x8C)) = spv[0];
     *((s32 *) (r5[2] + 0x8C)) = spv[1];
     *((s32 *) (r5[3] + 0x8C)) = spv[2];

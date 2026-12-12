@@ -43,7 +43,7 @@ void sub_08064368(u8 *enemy)
     return;
   }
 
-  resetActionResultState(enemy, target, workState, workState);
+  do { do { do { do { resetActionResultState(enemy, target, workState, workState); } while (0); } while (0); } while (0);
 
   if ((*((u32 *) (workState + 0x74)) & 7) == 0)
   {
@@ -74,7 +74,7 @@ void sub_08064368(u8 *enemy)
           : (gCameraState.flags & (*((u16 *) (gameFlags + 0x3BC))));
       if (condition == 0)
       {
-        resetActorForm(target, work);
+        do { resetActorForm(target, work); } while (0);
         (enemy + ((*((s16 *) (enemy + 0x22))) * 2))[0x19] = 0;
         sub_080C31E8(enemy + 0x18, enemy + 0x22, 4, *((s32 *) 0x08671BD0));
       }
@@ -103,5 +103,5 @@ void sub_08064368(u8 *enemy)
   }
 
   stepDelayTimer(work + 0x28, target);
-  sub_0806C6B0(enemy, target, work, workState);
+  sub_0806C6B0(enemy, target, work, workState); } while (0);
 }

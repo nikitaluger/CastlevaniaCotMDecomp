@@ -34,71 +34,94 @@ u32 signedRemainder(u32 arg0, u32 arg1) {
     var_r0 = arg0;
     var_r1 = arg1;
     var_r3 = 1;
-    if (var_r1 != 0) {
-        if ((s32) (var_r1 - 0) < 0) {
+    if (var_r1 != 0)
+    {
+        if ((s32) (var_r1 - 0) < 0)
+        {
             var_r1 = 0 - var_r1;
         }
-        if ((s32) (var_r0 - 0) < 0) {
+        if ((s32) (var_r0 - 0) < 0)
+        {
             var_r0 = 0 - var_r0;
         }
-        if (var_r0 >= var_r1) {
-loop_7:
-            if ((var_r1 < 0x10000000U) && (var_r1 < var_r0)) {
-                var_r1 *= 0x10;
-                var_r3 *= 0x10;
-                goto loop_7;
+        if (var_r0 >= var_r1)
+        {
+            for (;;)
+            {
+                if ((var_r1 < 0x10000000U) && (var_r1 < var_r0))
+                {
+                    var_r1 *= 0x10;
+                    var_r3 *= 0x10;
+                    continue;
+                }
+                break;
             }
 loop_11:
-            if ((var_r1 < 0x80000000U) && (var_r1 < var_r0)) {
+            if ((var_r1 < 0x80000000U) && (var_r1 < var_r0))
+            {
                 var_r1 *= 2;
                 var_r3 *= 2;
                 goto loop_11;
             }
 loop_14:
             var_r2 = 0;
-            if (var_r0 >= var_r1) {
+            if (var_r0 >= var_r1)
+            {
                 var_r0 -= var_r1;
             }
             temp_r4 = var_r1 >> 1;
-            if (var_r0 >= temp_r4) {
+            if (var_r0 >= temp_r4)
+            {
                 var_r0 -= temp_r4;
-                var_r2 = ROTATE_RIGHT(var_r3, 1);
+                do { do { var_r2 = ROTATE_RIGHT(var_r3, 1); } while (0); } while (0);
             }
             temp_r4_2 = var_r1 >> 2;
-            if (var_r0 >= temp_r4_2) {
+            if (var_r0 >= temp_r4_2)
+            {
                 var_r0 -= temp_r4_2;
-                var_r2 |= ROTATE_RIGHT(var_r3, 2);
+                do { do { var_r2 |= ROTATE_RIGHT(var_r3, 2); } while (0); } while (0);
             }
             temp_r4_3 = var_r1 >> 3;
-            if (var_r0 >= temp_r4_3) {
+            if (var_r0 >= temp_r4_3)
+            {
                 var_r0 -= temp_r4_3;
-                var_r2 |= ROTATE_RIGHT(var_r3, 3);
+                do { do { var_r2 |= ROTATE_RIGHT(var_r3, 3); } while (0); } while (0);
             }
             temp_r12 = var_r3;
-            if (var_r0 != 0) {
+            if (var_r0 != 0)
+            {
                 var_r3 = var_r3 >> 4;
-                if (var_r3 != 0) {
+                if (var_r3 != 0)
+                {
                     var_r1 = var_r1 >> 4;
                     goto loop_14;
                 }
             }
-            var_r4 = 0xE0000000;
-            temp_r2 = var_r2 & 0xE0000000;
-            if (temp_r2 != 0) {
-                if (temp_r2 & ROTATE_RIGHT(temp_r12, 3)) {
-                    var_r2 = var_r1 >> 3; var_r0 += var_r2;
+            do { do { do { temp_r2 = var_r2 & 0xE0000000; } while (0); } while (0); } while (0);
+            if (temp_r2 == 0)
+            {
+              var_r4 = 0xE0000000;
+            }
+            else
+            {
+                if (temp_r2 & ROTATE_RIGHT(temp_r12, 3))
+                {
+                    do { do { var_r2 = var_r1 >> 3; } while (0); } while (0); var_r0 += var_r2;
                 }
-                if (temp_r2 & ROTATE_RIGHT(temp_r12, 2)) {
+                if (temp_r2 & ROTATE_RIGHT(temp_r12, 2))
+                {
                     var_r0 += var_r1 >> 2;
                 }
                 var_r4 = 1;
-                if (temp_r2 & ROTATE_RIGHT(temp_r12, 1U)) {
+                if (temp_r2 & ROTATE_RIGHT(temp_r12, 1U))
+                {
                     var_r4 = var_r1 >> 1;
                     var_r0 += var_r4;
                 }
             }
         }
-        if ((s32) (var_r4 - 0) < 0) {
+        if ((s32) (var_r4 - 0) < 0)
+        {
             var_r0 = 0 - var_r0;
         }
         return var_r0;

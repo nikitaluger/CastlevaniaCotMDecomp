@@ -1,4 +1,4 @@
-extern s32 sub_080698BC(u8 *, u8 *);
+extern s32 sub_080698BC();
 extern void sub_080699F4(u8 *, u8 *, u8 *, u8 *);
 extern void sub_08068E28(u8 *, u8 *, u8 *);
 extern void sub_08068400(u8 *, u8 *, u8 *);
@@ -11,7 +11,7 @@ void sub_08062BF8(u8 *obj)
 
     st = (u8 *)(*(u32 *)(obj + 0x6C) + 4);
     rec = *(u8 **)(obj + 0x38);
-    if (sub_080698BC(st, st) != 0) {
+    if (sub_080698BC(st) != 0) {
         return;
     }
     sub_080699F4(obj, rec, st, st);

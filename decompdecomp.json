@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796848961.9889512,
- "revision": 82674,
+ "saved_at": 1797074511.5997844,
+ "revision": 83111,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -307,26 +307,8 @@
    ]
   },
   {
-   "start": 134378036,
-   "end": 134378224,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O1"
-   ]
-  },
-  {
    "start": 134378468,
    "end": 134378734,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O1"
-   ]
-  },
-  {
-   "start": 134379164,
-   "end": 134379352,
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -963,15 +945,6 @@
    ]
   },
   {
-   "start": 134839152,
-   "end": 134839432,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
-   ]
-  },
-  {
    "start": 134850912,
    "end": 134851272,
    "toolchain": "agbcc",
@@ -1023,15 +996,6 @@
    "flags": [
     "-mthumb-interwork",
     "-O1"
-   ]
-  },
-  {
-   "start": 134906380,
-   "end": 134906740,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O2"
    ]
   },
   {
@@ -1271,21 +1235,12 @@
   },
   {
    "start": 135010148,
-   "end": 135012488,
+   "end": 135012742,
    "toolchain": "agbcc",
    "flags": [
     "-mno-thumb-interwork",
     "-O2",
     "-fno-strength-reduce"
-   ]
-  },
-  {
-   "start": 135012488,
-   "end": 135012742,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mno-thumb-interwork",
-    "-O1"
    ]
   },
   {
@@ -1400,7 +1355,7 @@
   },
   {
    "start": 135013244,
-   "end": 135013368,
+   "end": 135013482,
    "toolchain": "agbcc",
    "flags": [
     "-mno-thumb-interwork",
@@ -1409,7 +1364,7 @@
    ]
   },
   {
-   "start": 135013368,
+   "start": 135013482,
    "end": 135013484,
    "toolchain": "agbcc",
    "flags": [
@@ -1459,7 +1414,7 @@
   },
   {
    "start": 135013564,
-   "end": 135013816,
+   "end": 135013938,
    "toolchain": "agbcc",
    "flags": [
     "-mno-thumb-interwork",
@@ -1468,7 +1423,7 @@
    ]
   },
   {
-   "start": 135013816,
+   "start": 135013938,
    "end": 135014320,
    "toolchain": "agbcc",
    "flags": [
@@ -1508,15 +1463,6 @@
   },
   {
    "start": 135015008,
-   "end": 135015236,
-   "toolchain": "agbcc",
-   "flags": [
-    "-mno-thumb-interwork",
-    "-O1"
-   ]
-  },
-  {
-   "start": 135015236,
    "end": 135015274,
    "toolchain": "agbcc",
    "flags": [
@@ -1607,7 +1553,7 @@
   },
   {
    "start": 135015706,
-   "end": 135015908,
+   "end": 135015804,
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
@@ -1616,7 +1562,7 @@
    ]
   },
   {
-   "start": 135015908,
+   "start": 135015804,
    "end": 135015966,
    "toolchain": "agbcc",
    "flags": [
@@ -1754,35 +1700,14 @@
     "-fno-strength-reduce"
    ]
   },
-  "589780:134807508": {
-   "vram": 134807508,
-   "function": "updateFlaggedAiStep",
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O1",
-    "-fno-strength-reduce"
-   ]
-  },
   "305512:134523240": {
    "vram": 134523240,
    "function": "updateActorApproach",
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
-    "-O2",
-    "-fno-strength-reduce",
+    "-Os",
     "-fno-expensive-optimizations"
-   ]
-  },
-  "705396:134923124": {
-   "vram": 134923124,
-   "function": "advanceTimedEffectScript",
-   "toolchain": "agbcc",
-   "flags": [
-    "-mthumb-interwork",
-    "-O1",
-    "-fno-strength-reduce"
    ]
   },
   "600412:134818140": {
@@ -2043,7 +1968,9 @@
    "function": "sub_080904AC",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
+    "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
   },
@@ -2074,6 +2001,7 @@
    "function": "sub_080BB898",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2084,6 +2012,7 @@
    "function": "sub_0806D844",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2138,6 +2067,7 @@
    "function": "raiseTurnChance",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2148,10 +2078,10 @@
    "function": "sub_08016AB8",
    "toolchain": "agbcc",
    "flags": [
-    "-fprologue-bugfix",
     "-mthumb-interwork",
     "-O2",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
    ]
   },
   "592508:134810236": {
@@ -2159,6 +2089,7 @@
    "function": "sub_08090A7C",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2169,6 +2100,7 @@
    "function": "sub_08016B88",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2179,6 +2111,7 @@
    "function": "sub_08018D18",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2189,10 +2122,10 @@
    "function": "subWithFloor",
    "toolchain": "agbcc",
    "flags": [
-    "-fprologue-bugfix",
     "-mthumb-interwork",
     "-O2",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
    ]
   },
   "132248:134349976": {
@@ -2200,6 +2133,7 @@
    "function": "sub_08020498",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2210,6 +2144,7 @@
    "function": "sub_08019ED4",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2220,6 +2155,7 @@
    "function": "sub_08062770",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2230,6 +2166,7 @@
    "function": "sub_08055990",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2240,6 +2177,7 @@
    "function": "sub_0808CB58",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2250,8 +2188,10 @@
    "function": "sub_08019254",
    "toolchain": "agbcc",
    "flags": [
-    "-fprologue-bugfix",
-    "-O2"
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
    ]
   },
   "117240:134334968": {
@@ -2259,8 +2199,10 @@
    "function": "setKind87EffectLayerAttrs",
    "toolchain": "agbcc",
    "flags": [
-    "-fprologue-bugfix",
-    "-O2"
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
    ]
   },
   "782176:134999904": {
@@ -2268,9 +2210,9 @@
    "function": "sub_080BEF60",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
-    "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
   },
@@ -2279,6 +2221,7 @@
    "function": "sub_080C2E4C",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2300,6 +2243,7 @@
    "function": "sub_08060370",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
     "-fprologue-bugfix"
@@ -2322,9 +2266,9 @@
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
-    "-O1",
-    "-fprologue-bugfix",
-    "-fno-strength-reduce"
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
    ]
   },
   "120440:134338168": {
@@ -2343,8 +2287,9 @@
    "function": "sub_08042900",
    "toolchain": "agbcc",
    "flags": [
-    "-mthumb-interwork",
     "-O1",
+    "-fno-strength-reduce",
+    "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
   },
@@ -2376,6 +2321,8 @@
    "toolchain": "agbcc",
    "flags": [
     "-O1",
+    "-fno-strength-reduce",
+    "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
   },
@@ -2516,9 +2463,9 @@
    "function": "sub_08060930",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
-    "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
   },
@@ -2527,9 +2474,9 @@
    "function": "sub_08009C84",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
-    "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
   },
@@ -2538,9 +2485,9 @@
    "function": "sub_08048030",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
-    "-mthumb-interwork",
     "-fprologue-bugfix"
    ]
   },
@@ -3133,6 +3080,7 @@
    "flags": [
     "-mthumb-interwork",
     "-O2",
+    "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
   },
@@ -3143,6 +3091,7 @@
    "flags": [
     "-mthumb-interwork",
     "-O2",
+    "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
   },
@@ -3153,6 +3102,7 @@
    "flags": [
     "-mthumb-interwork",
     "-O2",
+    "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
   },
@@ -3163,6 +3113,7 @@
    "flags": [
     "-mthumb-interwork",
     "-O2",
+    "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
   },
@@ -3204,10 +3155,10 @@
    "function": "sub_08001034",
    "toolchain": "agbcc",
    "flags": [
-    "-mthumb-interwork",
     "-O1",
-    "-fprologue-bugfix",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-mthumb-interwork",
+    "-fprologue-bugfix"
    ]
   },
   "5828:134223556": {
@@ -3235,10 +3186,10 @@
    "function": "sub_08000C0C",
    "toolchain": "agbcc",
    "flags": [
-    "-mthumb-interwork",
     "-O1",
-    "-fprologue-bugfix",
-    "-fno-strength-reduce"
+    "-fno-strength-reduce",
+    "-mthumb-interwork",
+    "-fprologue-bugfix"
    ]
   },
   "787520:135005248": {
@@ -3298,7 +3249,8 @@
    "toolchain": "agbcc",
    "flags": [
     "-mthumb-interwork",
-    "-O2"
+    "-O2",
+    "-fno-strength-reduce"
    ]
   },
   "22484:134240212": {
@@ -3392,9 +3344,10 @@
    "function": "sub_0808ADA8",
    "toolchain": "agbcc",
    "flags": [
-    "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce",
+    "-mthumb-interwork",
+    "-fprologue-bugfix",
     "-fno-expensive-optimizations"
    ]
   },
@@ -3425,7 +3378,9 @@
    "function": "sub_0808D0A4",
    "toolchain": "agbcc",
    "flags": [
+    "-mthumb-interwork",
     "-O2",
+    "-fno-strength-reduce",
     "-fprologue-bugfix"
    ]
   },
@@ -3468,6 +3423,91 @@
     "-mthumb-interwork",
     "-O2",
     "-fno-strength-reduce"
+   ]
+  },
+  "49512:134267240": {
+   "vram": 134267240,
+   "function": "sub_0800C168",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "351636:134569364": {
+   "vram": 134569364,
+   "function": "sub_08055D94",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fno-strict-aliasing"
+   ]
+  },
+  "785432:135003160": {
+   "vram": 135003160,
+   "function": "sub_080BFC18",
+   "toolchain": "agbcc",
+   "flags": [
+    "-O1"
+   ]
+  },
+  "92560:134310288": {
+   "vram": 134310288,
+   "function": "sub_08016990",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "92616:134310344": {
+   "vram": 134310344,
+   "function": "sub_080169C8",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "83988:134301716": {
+   "vram": 134301716,
+   "function": "sub_08014812",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "803216:135020944": {
+   "vram": 135020944,
+   "function": "sub_080C4190",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "787056:135004784": {
+   "vram": 135004784,
+   "function": "sub_080C0270",
+   "toolchain": "agbcc-own-d09e520d",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-ftst"
    ]
   },
   "528760:134746488": {
@@ -3597,7 +3637,7 @@
      "value": "hy4-flash-free"
     },
     {
-     "by": "permuter-8589938499",
+     "by": "restored",
      "value": "seaglass-alpha-free"
     }
    ],
@@ -3611,7 +3651,7 @@
      "value": "sub_0805B808: rechecked score 300, all 51/51 real target insns byte-exact through `bx r0`; sole residual is 3 trailing `movs r0,r0` rows and 'function longer than original'. sub_08001614: rechecked score 200, all 7/7 real target insns byte-exact; residual is 2 trailing `movs r0,r0` rows from the full 4-byte literal 0x02025B7C whose declared extent ends mid-word. Multiple agents, many C spellings and casts, all identical diff."
     },
     {
-     "by": "permuter-8589938499",
+     "by": "restored",
      "value": "sub_0801565C score 210 -> residual .byte 0xfb,0xff + movs r0,r0 at extent end; read_data 0x08015690 shows 20 80 f0 bc 01 bc 00 47 fb ff 00 00"
     }
    ]
@@ -3619,7 +3659,7 @@
   "DRACULA AGB1 frameless Thumb loop-leaf ABI wall: when a no-call leaf loop has a byte-exact real body but agbcc adds `push {lr}` and `pop {r0}; bx r0` where the ROM uses bare `bx lr`, treat it as compiler frame-emission, not loop C. Exact flags, -O1, -O3, and even explicit -fomit-frame-pointer preserve this inserted frame and branch-displacement ripple, while -Os/non-interwork are worse. Do not spend budget on while/do/for or pointer declaration permutations; a compiler/backend change is required.": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
     },
     {
@@ -3629,7 +3669,7 @@
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "Two fresh session cases: sub_0800FEDC score 215 (revision 9febe9f206844c96531c) and sub_08016518 score 365 (revision 4ca8bdf79203d9d8450e). Both had every real target instruction exact except the compiler-inserted LR frame and resulting beq/literal displacement changes."
     },
     {
@@ -3641,7 +3681,7 @@
   "DRACULA AGB1 / frameless Thumb leaf frame wall: when a no-call leaf's entire real target body is already byte-exact and the only residual is candidate `push {lr}` / `pop {r0}` / `bx r0` versus the ROM's frameless `bx lr`, with branch and literal offsets rippling by two, this is agbcc `-mthumb-interwork` prologue/epilogue emission, not a C-source mismatch. Source permutations cannot remove it. Confirm the compiler profile once with search_flags, then release with a compiler_settings handoff; matching requires an ABI/compiler mode that emits frameless Thumb leaves.": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
     },
     {
@@ -3651,7 +3691,7 @@
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "Fresh rechecks on 2026-11-26: sub_0800FEDC revision dcf814fa1760d2328fa9 scored 215 (target 9 insns vs candidate 11; only push/pop, beq displacement and final bx register differ); sub_08016518 revision a660dc92d79221a5e530 scored 365 (same frame pattern plus literal offset); sub_0801EF2C revision 9ea1a844847060829d3e scored 215 (last_diff shows every body instruction equal, with push {lr}, bge +2, pop {r0}, bx r0 vs bx lr). Recorded prior sweeps for these functions left exact flags/-O1/-O3/-fomit-frame-pointer at the same floor, while -Os and non-interwork were worse."
     },
     {
@@ -3707,21 +3747,21 @@
   "DRACULA AGB1 / agbcc initial-copy CSE wall: when a switch walker seeds its loop counter with `s32 status = 0; s32 i = status;` and the ROM's prologue is `movs r7,#0; adds r3,r7,#0` (status in callee-saved r7, counter copied into call-clobbered r3), agbcc -O2 constant-propagates both locals to `movs #0` and no legal C spelling preserves the register copy. Declaration order, assignment vs initializer, chained assignment, for-init, do/while(0), struct aggregates, pointer/alias reads, narrow or unsigned types, register/const hints and all five agbcc flag profiles leave the fold (or break other row": {
    "model": [
     {
-     "by": "permuter-8589939316",
+     "by": "restored",
      "value": "hy4-flash-free"
     },
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
     }
    ],
    "text": [
     {
-     "by": "permuter-8589939316",
+     "by": "restored",
      "value": "sub_08012A94 (f1eb2333feea9962cd8a): fresh score 200, only target `adds r3,r7,#0` vs `movs r3,#0` at insn 9; twin sub_08012C44 has the same fold wall. 42 fresh tries plus ~111 prior attempts across models; 64 statement permutations, 6 flag profiles, 6 extra flag experiments, local-repair/prove_chain all stay at 200 or worse."
     },
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "Fresh compile of sub_08012C44 revision 14c0b2547d3c49a8b18f: score 200, 203/203 instructions, sole diff target `adds r3,r7,#0` vs candidate `movs r3,#0` at instruction 9. Claim history records 31 explicit patches and 6 local-repair trials with best 200. The source is exactly `status = 0; i = status;`, and every other instruction is byte-exact under the current agbcc profile."
     }
    ]
@@ -3747,7 +3787,7 @@
   "DRACULA AGB1 / the agbcc -mno-thumb-interwork profile has the same no-call Thumb leaf LR-frame wall as -mthumb-interwork. When a function's body and all operands match but the residual is an inserted push{lr}, pop{pc} instead of bare bx lr, plus PC-relative pool-offset shifts, treat it as the frameless-leaf compiler wall rather than retrying return-type, branch, or declaration-order permutations.": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
     },
     {
@@ -3757,7 +3797,7 @@
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "Two independently judged cases: a display-mode updater scored 705 with 40 target/candidate instructions and only those frame/pool rows; a camera update scored 700 with 36/36 and the same residual after adding the correct explicit return 0. Both ranges compile with agbcc -mno-thumb-interwork -O2 -fno-strength-reduce."
     },
     {
@@ -3769,25 +3809,25 @@
   "DRACULA AGB1 / agbcc large-function allocator wall: when a candidate has the target's exact instruction count and semantics but only a handful of register-allocation rows differ, a persistent reversal of two long-lived values between callee-saved registers can be a backend coloring tie rather than a C-shape error. The reversal can cascade into multiply operand order and address-staging register differences. Treat a tiny stable register-only residual after exhaustive type, declaration-order, alias, branch and flag experiments as a likely compiler allocator wall; changing correct semantics or co": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
     },
     {
-     "by": "permuter-8589939184",
+     "by": "restored",
      "value": "hy4-flash-free"
     }
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "Fresh compile of the saved candidate on sub_0807699C reproduced score 50 with 185/185 instructions and exactly 10 register-only differences. Its handoff records 51+ prior attempts across types, declaration order, aliases, branch shapes and flag levels, plus 10 explicit and 6 local-repair trials, all with best score 50. The ROM assigns the entity pointer and its nested pointer to the opposite callee-saved registers from agbcc; first mismatch is target muls r1,r0,r1 versus candidate muls r0,r1,r0."
     },
     {
-     "by": "permuter-8589939184",
+     "by": "restored",
      "value": "sub_08084500: after 90 compiles, full C at score 10330; ~80 of 179 remaining rows are register-only. Persistent mapping: target r7=a2,r9=a3,r8=gs,r4=budget; ours r4=a2,r7=a3,r6=gs. Weight levers improved 57120\u219210330 but could not flip the long-lived value coloring."
     },
     {
-     "by": "permuter-8589939184",
+     "by": "restored",
      "value": "sub_08084500: after 90 compiles, full C at score 10330; ~80 of 179 remaining rows are register-only. Persistent mapping: target r7=a2,r9=a3,r8=gs,r4=budget; ours r4=a2,r7=a3 (or r9=a1),r6=gs. Weight levers (nested do-while on calls/stores, base locals, Field_u32 views, hoisted constants, per-case offsets) improved 57120\u219210330 but could not flip the long-lived value coloring."
     }
    ]
@@ -3825,7 +3865,7 @@
   "DRACULA AGB1 / agbcc indirect-call literal scheduling: when the target loads a global function-pointer slot's address into the call register early, then dereferences that register just before an indirect call, stage a pointer-to-pointer local (`T **slot = &global; call(..., *slot);`) instead of staging the pointer value or inlining the global. This can preserve both the early literal load and the late dereference in the target register.": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
     },
     {
@@ -3835,7 +3875,7 @@
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "sub_08045FD0 improved from 770 to 570 by staging `void (**callback)(void *, void *) = &gMainObjTimerCallbacks;` and passing `*callback`. This emits the target sequence `ldr r2,[pc,#0x14]` before argument-address setup and `ldr r2,[r2]` immediately before the indirect call. Direct value staging scored 775; inline global access scored 770."
     },
     {
@@ -3847,7 +3887,7 @@
   "DRACULA AGB1 / agbcc pointer-to-pointer literal scheduling: when a target loads a global function-pointer slot's absolute address directly into the eventual argument register immediately before a thunk call, and then dereferences that register, stage an absolute pointer-to-pointer local and dereference it in the call argument. Declaring the same local as a pointer to the slot's value forces an extra memory load in the callee register and can shift the whole literal pool. Keep the slot local at the original call site; moving its initialization before unrelated stores changes allocation.": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
     },
     {
@@ -3861,7 +3901,7 @@
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "On a 117-instruction function, a pointer-to-value tail local emitted `ldr r0,[pc]; ldr r2,[r0]` and scored 265. Replacing it with an absolute pointer-to-pointer local emitted target `ldr r2,[pc]; ... ldr r2,[r2]` and scored 50. Hoisting the pointer-to-pointer initialization before the preceding byte store scored 475; an indirect function-pointer cast scored 1830. The same thunk pattern appears throughout the ROM."
     },
     {
@@ -3877,7 +3917,7 @@
   "DRACULA AGB1 / agbcc frameless-leaf wall: small functions (11-22 bytes, frameless bx lr return) consistently lose 2 instructions (push {lr}, pop {rN}/bx rN) vs target when compiled with agbcc -mthumb-interwork -O2. Occurs across all source spellings and all 5 flag profiles. Historical evidence: multiple agents across several functions plateau at best scores with same 4-instruction diff. Cause: agbcc inserts function prologue/epilogue regardless of C structure; treat as compiler codegen wall. Next agent should accept compiler setting change, attempt hand-written assembly with not_c=true, or ver": {
    "model": [
     {
-     "by": "permuter-12884904199",
+     "by": "restored",
      "value": "free"
     },
     {
@@ -3887,10 +3927,6 @@
     {
      "by": "antigravity-gemini-4-hydrogen-high-2",
      "value": "hy4-flash-free"
-    },
-    {
-     "by": "restored",
-     "value": "free"
     }
    ],
    "text": [
@@ -3915,23 +3951,15 @@
   "DRACULA AGB1 / agbcc field-store register allocation: `actor->field = v` and `*((s32 *)((u8 *)actor + OFF)) = v` compile to byte-identical code. Source spelling, declaration order, the `register` keyword, and if/ternary/compound-assignment reshapings cannot change which register agbcc assigns to a just-returned call result versus the computed field address. When the target keeps the result in r0 and computes the address in r1, but agbcc copies the result to r1 and uses r0 for the address (one extra instruction), treat it as an agbcc backend allocation wall rather than spending more compiles on": {
    "model": [
     {
-     "by": "permuter-12884903782",
+     "by": "restored",
      "value": "hy4-flash-free"
     },
     {
      "by": "opencode-beam-free-9",
      "value": "beam-free"
-    },
-    {
-     "by": "restored",
-     "value": "hy4-flash-free"
     }
    ],
    "text": [
-    {
-     "by": "permuter-12884903782",
-     "value": "sub_080BC2C8: `actor->f8C = v` and `*((s32 *)((u8 *)actor + 0x8C)) = v` compiled byte-identically (score 380); also identical: value/heading declaration swap, assignment_at_use, single_use_inline, stored_value_compare, `register s32 value;`. Worse: block-scoped slot local 2465, ternary 3335, heading reuse 2505. All 5 flag variants scored 380 or worse. Remaining diff: target `adds r1,r5,#0; adds r1,#0x8c; str r0,[r1]` vs candidate `adds r1,r0,#0; adds r0,r5,#0; adds r0,#0x8c; str r1,[r0]`."
-    },
     {
      "by": "restored",
      "value": "sub_080BC2C8: `actor->f8C = v` and `*((s32 *)((u8 *)actor + 0x8C)) = v` compiled byte-identically (score 380); also identical: value/heading declaration swap, assignment_at_use, single_use_inline, stored_value_compare, `register s32 value;`. Worse: block-scoped slot local 2465, ternary 3335, heading reuse 2505. All 5 flag variants scored 380 or worse. Remaining diff: target `adds r1,r5,#0; adds r1,#0x8c; str r0,[r1]` vs candidate `adds r1,r0,#0; adds r0,r5,#0; adds r0,#0x8c; str r1,[r0]`."
@@ -3941,12 +3969,8 @@
   "DRACULA AGB1 / agbcc conditional-tail scope: when the target's false branch skips a guarded call plus subsequent stores/calls, put the entire tail inside that conditional, not only the first call. An unconditional tail produces a different branch destination and literal-pool layout; correct scoping can also free a dead pointer register for reuse as a zero constant in later arguments/stores.": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
-    },
-    {
-     "by": "permuter-12884903825",
-     "value": "hy4-flash-free"
     },
     {
      "by": "restored",
@@ -3955,12 +3979,8 @@
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "sub_0809D78C matched at score 0 only after moving the script-byte store and final sub_080C31E4 call inside the `if (*(u8 *)(parts + 0x14) == 4)` block; guarding only setTrackAnimFrame left the tail unconditional and mismatched the branch target. The corrected scope also allowed the dead parts register to supply zero for setTrackAnimFrame's stack argument and the final strb."
-    },
-    {
-     "by": "permuter-12884903825",
-     "value": "sub_080A2A28 (DRACULA AGB1): moving the `*(u8 *)(actor + step*2 + 0x19) = 0;` store and the `sub_080C31E4(actor+0x18, actor+0x22, *cmdTable)` call inside the `if (*(u16 *)(work + 2) != 0)` block changed score 445 -> 435, removed 1 of 10 diff rows (the `beq #0xc6` vs `beq #0xaa` destination mismatch) and left 9 rows. Same gate with the tail unconditional regressed/beq mismatch. Other edits in the same session were neutral or worse: polarity swap 725/735, field staging tie, constant hoist 1175, signature fix tie 445."
     },
     {
      "by": "restored",
@@ -3971,21 +3991,17 @@
   "agbcc Thumb frameless-leaf trigger is the BRANCH, not leafness. agbcc emits a bare `bx lr` epilogue only for straight-line (single basic block) no-call functions. Adding any branch \u2014 `if (p) p[0x54]=1;`, `if (a) a=1; return a;`, or a `while` loop \u2014 makes agbcc save LR (`push {lr}` ... `pop {rX}; bx rX`), while the identical branchless store leaf compiles frameless and byte-exact. Consequence: ROM functions that end in bare `bx lr` but contain a branch (e.g. `cmp r0,#0; beq L; ...; bx lr`) cannot be produced by agbcc at -O1/-O2/-O3/-Os; no C spelling or declaration permutation removes the frame": {
    "model": [
     {
-     "by": "permuter-12884904602",
+     "by": "restored",
      "value": "deepseek-v4.1-flash-free"
     },
     {
      "by": "antigravity-gemini-4-hydrogen-high-2",
      "value": "hy4-flash-free"
-    },
-    {
-     "by": "restored",
-     "value": "deepseek-v4.1-flash-free"
     }
    ],
    "text": [
     {
-     "by": "permuter-12884904602",
+     "by": "restored",
      "value": "sub_080A2E74 (14-byte ROM leaf `cmp r0,#0; beq; adds r1,r0,#0; adds r1,#0x54; movs r0,#1; strb r0,[r1]; bx lr`): `void f(u8 *a){a[0x54]=1;}` compiles frameless (4 insns + bx lr, score 315, no push); `void f(u8 *a){if(a)a[0x54]=1;}` reproduces the 6 body insns byte-exactly but adds push{lr}/pop{r0}/bx r0 (score 215); `s32 f(s32 a){if(a)a=1;return a;}` and a `while(n){}` loop are also framed. search_flags: all 5 agbcc profiles give 215, so flags are not the cause. Same pattern on sub_080A040C/sub_080A041C/sub_08098754 (65-89 prior attempts each). (e.g. matched sub_08000BE8: `subs r0,#4; movs r1,#0; strb r1,[r0]; bx lr`)"
     },
     {
@@ -3995,22 +4011,14 @@
     {
      "by": "restored",
      "value": "sub_08055990: 26 insns, internal b branches then bare bx lr, 102 attempts/4+ agents, best 325 (saved best semantically wrong to get closer). sub_080144D8: 18 insns, conditional branch then bx lr, 53 attempts/13 agents, best 355. sub_080147A4: 24 insns, two cmp+b branches then bx lr, 41 attempts/9 agents, best 305. No spelling removes agbcc's LR frame on any of these."
-    },
-    {
-     "by": "restored",
-     "value": "sub_080A2E74 (14-byte ROM leaf `cmp r0,#0; beq; adds r1,r0,#0; adds r1,#0x54; movs r0,#1; strb r0,[r1]; bx lr`): `void f(u8 *a){a[0x54]=1;}` compiles frameless (4 insns + bx lr, score 315, no push); `void f(u8 *a){if(a)a[0x54]=1;}` reproduces the 6 body insns byte-exactly but adds push{lr}/pop{r0}/bx r0 (score 215); `s32 f(s32 a){if(a)a=1;return a;}` and a `while(n){}` loop are also framed. search_flags: all 5 agbcc profiles give 215, so flags are not the cause. Same pattern on sub_080A040C/sub_080A041C/sub_08098754 (65-89 prior attempts each). (e.g. matched sub_08000BE8: `subs r0,#4; movs r1,#0; strb r1,[r0]; bx lr`)"
     }
    ]
   },
   "DRACULA AGB1 / agbcc: synthetic `do { ... } while (0);` scopes can be load-bearing for register allocation in an otherwise near-matching function. Before flattening them as cosmetic artifacts, compare the emitted code: a scoped near-match can keep an `mov ip,r0` self copy and later pointer rematerializations, while flattening the same scopes changes the opening copy to `adds r2,r0,#0`, drops those rematerializations, and regresses both score and instruction count. Adding a separate field-pointer local without changing the scopes can leave the regressed output unchanged, isolating scope shape a": {
    "model": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "hungerg-free"
-    },
-    {
-     "by": "permuter-12884903825",
-     "value": "hy4-flash-free"
     },
     {
      "by": "restored",
@@ -4019,12 +4027,8 @@
    ],
    "text": [
     {
-     "by": "permuter-8589935139",
+     "by": "restored",
      "value": "A current-profile 93-instruction near-match scored 1550 with its repair scopes. Flattening the scopes scored 2600 with 89 instructions and the described opening/rematerialization changes. Retaining the scopes while adding an explicit direction-pointer local also scored 2600 with an unchanged diff. Supporting evidence for the scheduling-scope technique; not an exact-match claim."
-    },
-    {
-     "by": "permuter-12884903825",
-     "value": "sub_080BB13C (DRACULA AGB1): best 110 at revision 9cf1021ce06e6a9943b4 relies on `do { do { do { sub_08098684(target, 6, 0); } while (0); } while (0); } while (0);`. A local-repair variant flattening those scopes to plain `{ { { ... } } }` scored 145 (26 mismatch rows vs 19); two other scope variants tying at 110 left the diff unchanged. This isolates scope shape as load-bearing for register allocation."
     },
     {
      "by": "restored",
@@ -4035,34 +4039,22 @@
   "DRACULA AGB1 / agbcc \"frameless leaf wall\" is the agbcc prologue bug, not a source problem: thumb_function_prologue() in thumb.c pushes lr when far_jump_used_p(), which returns 1 whenever the sticky global current_function_has_far_jump is set (or any insn's far_jump attr is YES). Under the default profile every small function containing a conditional branch picks up an extra push {lr} / pop {r1} / bx r1. Compiling the SAME plain C with -fprologue-bugfix (compiler_experiments, diagnostic) reproduces the frameless `ldr/movs r1,#0/ldsh/cmp/beq/.../bx lr` target byte-for-byte. So when a tiny leaf ": {
    "model": [
     {
-     "by": "permuter-12884904602",
+     "by": "restored",
      "value": "deepseek-v4.1-flash-free"
-    },
-    {
-     "by": "permuter-12884903793",
-     "value": "hy4-flash-free"
     },
     {
      "by": "restored",
-     "value": "deepseek-v4.1-flash-free"
+     "value": "hy4-flash-free"
     }
    ],
    "text": [
     {
-     "by": "permuter-12884904602",
+     "by": "restored",
      "value": "sub_0809295C (trial 4bf74af495e00d514413) and sub_08094374 (trial e1a577441b1e5dff637e): plain s32 C scored 455-465 under the default profile with 3 extra rows (push {lr}, movs r0,r0, pop {r1}/bx r1); the identical C under agbcc -mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix scored 0 (EXACT). Both accepted as function-specific profiles. Before this, 15/14 agents and 2000+ automatic repair trials failed on the same two functions."
-    },
-    {
-     "by": "permuter-12884903793",
-     "value": "Verified on sub_08016518 (candidate rev 4ca8bdf79203d9d8450e): default profile -mthumb-interwork -O2 -fno-strength-reduce scores 365 (push {lr} ... pop {r0} / bx r0 vs target bare bx lr). compiler_experiments trial 2e8a80d664bea942daf6 with the identical flags plus -fprologue-bugfix is EXACT (diagnostic). sub_0801EF2C shows the identical wall at score 215."
     },
     {
      "by": "restored",
      "value": "Verified on sub_08016518 (candidate rev 4ca8bdf79203d9d8450e): default profile -mthumb-interwork -O2 -fno-strength-reduce scores 365 (push {lr} ... pop {r0} / bx r0 vs target bare bx lr). compiler_experiments trial 2e8a80d664bea942daf6 with the identical flags plus -fprologue-bugfix is EXACT (diagnostic). sub_0801EF2C shows the identical wall at score 215."
-    },
-    {
-     "by": "restored",
-     "value": "sub_0809295C (trial 4bf74af495e00d514413) and sub_08094374 (trial e1a577441b1e5dff637e): plain s32 C scored 455-465 under the default profile with 3 extra rows (push {lr}, movs r0,r0, pop {r1}/bx r1); the identical C under agbcc -mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix scored 0 (EXACT). Both accepted as function-specific profiles. Before this, 15/14 agents and 2000+ automatic repair trials failed on the same two functions."
     }
    ],
    "trials": [
@@ -4095,87 +4087,59 @@
   "DRACULA AGB1 / agbcc -O2 deterministic register-coloring walls: when a function's insn count and everything but 2-8 register rows are byte-exact, and every C spelling (declaration order, casts, temporaries, zero locals, condition spellings, volatile reads) plus all agbcc flag profiles (-O1/-O2/-O3/-Os) and try_local_repairs yield exactly the same neutral score/diff, it is an agbcc register-allocator coloring wall, NOT a source problem \u2014 do not burn the compile budget; release with notes and suggest() a per-function compiler/version change (only agbcc is installed on this platform). Terminal ev": {
    "model": [
     {
-     "by": "permuter-12884904223",
+     "by": "restored",
      "value": "free"
     },
     {
      "by": "opencode-hy4-flash-free-11",
      "value": "hy4-flash-free"
-    },
-    {
-     "by": "restored",
-     "value": "free"
     }
    ],
    "text": [
     {
-     "by": "permuter-12884904223",
+     "by": "restored",
      "value": "sub_0803DB08 10/57; sub_080C1674 20/36; sub_0804EA20 10/54; sub_0805CE28 40/57; sub_0805E608 445/61; sub_080C1400 10/57 \u2014 all re-verified by this agent, all terminal with identical residual register rows after 100-200+ prior attempts spanning C spellings, flags, and local repairs."
     },
     {
      "by": "opencode-hy4-flash-free-11",
      "value": "sub_080457E0: verified score 45 (99.5%, 112/112 insns), only 9 register-only rows: target `ldr r7,=0x174C` / `ldrsh r2,[r4,r1]` / gCameraState in r1 / val in r2 vs candidate r1 / r0 / r2 / r1. This session: baseline 45; try_local_repairs families 1/2/3 all worse; compile_variants batches of 6 (declaration order, k/p38 types, inline_fn removal, p38 lifetime, statement order) gave 15 neutral edits at exactly 45 with 0 changed diff rows and 7 regressions (245..1765). Previous agents: 22 explicit patches, 12 local repairs, search_flags O1/O2/O3/Os/-fno-expensive (45..4170), all neutral or worse. sub_0803BF54 and sub_080282EC show the same pattern at 555/1055 with ~20 neutral trials each."
-    },
-    {
-     "by": "restored",
-     "value": "sub_0803DB08 10/57; sub_080C1674 20/36; sub_0804EA20 10/54; sub_0805CE28 40/57; sub_0805E608 445/61; sub_080C1400 10/57 \u2014 all re-verified by this agent, all terminal with identical residual register rows after 100-200+ prior attempts spanning C spellings, flags, and local repairs."
     }
    ]
   },
   "DRACULA AGB1 / agbcc push-{lr} leaf wall: when a small leaf function with conditional branches has a frameless target (no push/pop, ends `bx lr`) but installed agbcc emits `push {lr}`/`pop {rX}`/`bx rX`, and every C spelling and flag profile yields the same neutral score with -fprologue-bugfix ineffective (worse alone, unchanged with the full profile), this is a backend prologue-emission wall, not a source problem \u2014 no C spelling fixes it. Do not burn more compiles; release the function with notes and suggest() a per-function compiler/profile change. Once compiled frameless, the existing C typ": {
    "model": [
     {
-     "by": "permuter-12884904015",
+     "by": "restored",
      "value": "nemotron-3.5-super-vl-120b-a12b"
     },
     {
      "by": "opencode-hy4-flash-free-11",
      "value": "hy4-flash-free"
-    },
-    {
-     "by": "restored",
-     "value": "nemotron-3.5-super-vl-120b-a12b"
     }
    ],
    "text": [
     {
-     "by": "permuter-12884904015",
+     "by": "restored",
      "value": "Observed on dracula-agb1: small branchy leaf functions stall at a fixed score (~475) across 20+ compiles; search_flags shows all agbcc flag profiles (-O1/-O2/-O3/-Os +/- -fno-expensive-optimizations) tie at the same score; compiler_experiments shows -fprologue-bugfix alone much worse (~11870, adds a push {r7,lr} frame) and the full project profile plus -fprologue-bugfix unchanged. A matched neighbour with the same body pattern compiles frameless byte-for-byte."
     },
     {
      "by": "opencode-hy4-flash-free-11",
      "value": "sub_0808FC10 (130 bytes, frameless indirect-jump switch leaf, `mov pc,r0` + bare `bx lr`, 15 jump-table entries byte-exact): baseline 505; compiler_experiments -fprologue-bugfix alone = 4780; full `-mthumb-interwork -O2 -fno-strength-reduce -fprologue-bugfix` = 550. Bugfix flag does not reproduce frameless; 12 patches + 3 local repairs all 505. Signals a backend prologue-emission wall, not fixable by C spelling."
-    },
-    {
-     "by": "restored",
-     "value": "Observed on dracula-agb1: small branchy leaf functions stall at a fixed score (~475) across 20+ compiles; search_flags shows all agbcc flag profiles (-O1/-O2/-O3/-Os +/- -fno-expensive-optimizations) tie at the same score; compiler_experiments shows -fprologue-bugfix alone much worse (~11870, adds a push {r7,lr} frame) and the full project profile plus -fprologue-bugfix unchanged. A matched neighbour with the same body pattern compiles frameless byte-for-byte."
     }
    ]
   },
   "DRACULA AGB1 / agbcc per-function flag fix via an exact diagnostic trial: when the ROM function is a frameless Thumb leaf (ends `bx lr`, no `push {lr}`) and the default profile adds `push {lr}`/`pop {r0}`/`bx r0`, run compiler_experiments on the correct C with -fprologue-bugfix. If one trial reports EXACT, call suggest(function, trial_id=..., text=...) to save that source and flags for that function only; this matches it without changing the project profile or neighbours.": {
    "model": [
     {
-     "by": "permuter-12884904602",
+     "by": "restored",
      "value": "deepseek-v4.1-flash-free"
-    },
-    {
-     "by": "permuter-12884902415",
-     "value": "hy4-flash-free"
     },
     {
      "by": "restored",
-     "value": "deepseek-v4.1-flash-free"
+     "value": "hy4-flash-free"
     }
    ],
    "text": [
-    {
-     "by": "permuter-12884904602",
-     "value": "A frameless-leaf function scored 435 with default agbcc (push {lr}/pop {r0}; bx r0) and EXACT with the same C plus -fprologue-bugfix (compiler_experiments trial 0c308b9caa3d74ab332d); suggest(function, trial_id, text) saved that exact source+flags for that one function and it matched."
-    },
-    {
-     "by": "permuter-12884902415",
-     "value": "sub_080604A0 (DRACULA AGB1, regional profile agbcc -mthumb-interwork -O1, 132 bytes / 66 insns): ordinary judge score 875 with push {lr}; compiler_experiments trial c89fda023d828a6272d5 with -mthumb-interwork -O1 -fprologue-bugfix scores 10 (99.8%), frameless, only 2 register-color rows left. O2/Os/O3 + -fprologue-bugfix score 770; -O0 scores 9880; six mask-block C spellings and six other -O1 flag variants all stay at 10. suggest() refuses because no exact trial exists, so this needs a per-function profile override plus an allocator change."
-    },
     {
      "by": "restored",
      "value": "A frameless-leaf function scored 435 with default agbcc (push {lr}/pop {r0}; bx r0) and EXACT with the same C plus -fprologue-bugfix (compiler_experiments trial 0c308b9caa3d74ab332d); suggest(function, trial_id, text) saved that exact source+flags for that one function and it matched."
@@ -4273,8 +4237,6 @@
   "sub_080B6FCC",
   "sub_080C2634",
   "sub_080BFC18",
-  "sub_080BFBEE",
-  "sub_080BFBD0",
   "sub_080BFB50",
   "sub_080BF7C8",
   "sub_0806D244",
@@ -4308,7 +4270,6 @@
   "sub_0808CD00",
   "sub_08004484",
   "sub_08086240",
-  "sub_080712AA",
   "sub_0805A170",
   "sub_080C2F34",
   "probeEntityCollision",
@@ -4485,6 +4446,7 @@
   "local_source_8589935368": "common_local_source_8589935368.h",
   "local_source_8589935399": "common_local_source_8589935399.h",
   "local_source_8589935429": "common_local_source_8589935429.h",
+  "local_source_8589935552": "common_local_source_8589935552.h",
   "local_source_8589935660": "common_local_source_8589935660.h",
   "local_source_8589936041": "common_local_source_8589936041.h",
   "local_source_8589936144": "common_local_source_8589936144.h",
@@ -4540,6 +4502,7 @@
   "local_source_8589938908": "common_local_source_8589938908.h",
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589938947": "common_local_source_8589938947.h",
+  "local_source_8589938993": "common_local_source_8589938993.h",
   "local_source_8589938999": "common_local_source_8589938999.h",
   "local_source_8589939000": "common_local_source_8589939000.h",
   "local_source_8589939003": "common_local_source_8589939003.h",
@@ -4574,13 +4537,17 @@
   "local_source_8589939496": "common_local_source_8589939496.h",
   "local_source_8589939549": "common_local_source_8589939549.h",
   "local_source_8589939550": "common_local_source_8589939550.h",
-  "local_source_8589939556": "common_local_source_8589939556.h"
+  "local_source_8589939556": "common_local_source_8589939556.h",
+  "local_source_8589939567": "common_local_source_8589939567.h",
+  "local_source_8589939573": "common_local_source_8589939573.h",
+  "local_source_8589939574": "common_local_source_8589939574.h",
+  "local_source_8589939595": "common_local_source_8589939595.h"
  },
  "functions": {
   "sub_0800022C": {
    "vram": 134218284,
    "best_score": 6250,
-   "best_by": "permuter-8589939426"
+   "best_by": ""
   },
   "soundEngineTick": {
    "vram": 134218856,
@@ -4625,22 +4592,32 @@
   "sub_08000900": {
    "vram": 134220032,
    "best_score": 310,
-   "best_by": "permuter-12884902508"
+   "best_by": ""
   },
   "sub_080009DC": {
    "vram": 134220252,
    "matched_by": "opencode-deepseek-v4.1-flash-1",
    "readable": false
   },
+  "sub_08000A2C": {
+   "vram": 134220332,
+   "best_score": 205,
+   "best_by": "manual-0862397c7707403a"
+  },
   "sub_08000A40": {
    "vram": 134220352,
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
   },
+  "sub_08000A6C": {
+   "vram": 134220396,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
   "sub_08000A70": {
    "vram": 134220400,
    "best_score": 215,
-   "best_by": "permuter-8589934602"
+   "best_by": ""
   },
   "sub_08000BA4": {
    "vram": 134220708,
@@ -4654,7 +4631,7 @@
   },
   "sub_08000BF0": {
    "vram": 134220784,
-   "matched_by": "permuter-12884902624",
+   "matched_by": "",
    "readable": false
   },
   "sub_08000C0C": {
@@ -4774,13 +4751,13 @@
   },
   "sub_08001060": {
    "vram": 134221920,
-   "best_score": 1495,
-   "best_by": "permuter"
+   "matched_by": "permuter-8589934628",
+   "readable": false
   },
   "sub_08001148": {
    "vram": 134222152,
    "best_score": 935,
-   "best_by": "permuter-8589939299"
+   "best_by": ""
   },
   "sub_080011D4": {
    "vram": 134222292,
@@ -4789,7 +4766,7 @@
   },
   "sub_08001200": {
    "vram": 134222336,
-   "best_score": 1025,
+   "best_score": 955,
    "best_by": "permuter-8589939509"
   },
   "sub_080012C4": {
@@ -4804,8 +4781,8 @@
   },
   "sub_0800131C": {
    "vram": 134222620,
-   "best_score": 860,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 570,
+   "best_by": "manual-d9978bf8331a4d13"
   },
   "sub_08001384": {
    "vram": 134222724,
@@ -4849,7 +4826,7 @@
   },
   "sub_08001588": {
    "vram": 134223240,
-   "best_score": 240,
+   "best_score": 200,
    "best_by": "permuter-8589934641"
   },
   "sub_080015CC": {
@@ -4870,6 +4847,11 @@
   "sub_08001626": {
    "vram": 134223400,
    "matched_by": "restored",
+   "readable": false
+  },
+  "sub_0800165C": {
+   "vram": 134223452,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "sub_08001664": {
@@ -5305,7 +5287,7 @@
   "sub_08002C94": {
    "vram": 134229140,
    "best_score": 540,
-   "best_by": "permuter-8589937952"
+   "best_by": ""
   },
   "sub_08002D50": {
    "vram": 134229328,
@@ -5335,17 +5317,17 @@
   "sub_08002EA8": {
    "vram": 134229672,
    "best_score": 830,
-   "best_by": "permuter-8589934717"
+   "best_by": ""
   },
   "sub_08002F40": {
    "vram": 134229824,
-   "best_score": 685,
+   "best_score": 215,
    "best_by": "permuter-8589939530"
   },
   "sub_08002FD4": {
    "vram": 134229972,
-   "best_score": 58530,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 57955,
+   "best_by": "permuter-8589934718"
   },
   "sub_0800349C": {
    "vram": 134231196,
@@ -5410,6 +5392,11 @@
   "clearActorPool": {
    "vram": 134231524,
    "matched_by": "opencode-free-1",
+   "readable": false
+  },
+  "sub_08003618": {
+   "vram": 134231576,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "sub_08003638": {
@@ -5479,8 +5466,8 @@
   },
   "sub_08003AC8": {
    "vram": 134232776,
-   "best_score": 25640,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 24065,
+   "best_by": "permuter-8589934743"
   },
   "sub_08003DDC": {
    "vram": 134233564,
@@ -5490,11 +5477,11 @@
   "sub_08004314": {
    "vram": 134234900,
    "best_score": 40,
-   "best_by": "permuter-8589934745"
+   "best_by": ""
   },
   "sub_08004484": {
    "vram": 134235268,
-   "best_score": 24555,
+   "best_score": 17128,
    "best_by": "permuter-8589934746"
   },
   "getMetatileAttribute": {
@@ -5504,28 +5491,28 @@
   },
   "spawnTilemapEffect": {
    "vram": 134236060,
-   "best_score": 5652,
+   "best_score": 5829,
    "best_by": "permuter-8589934748"
   },
   "sub_08004A14": {
    "vram": 134236692,
-   "best_score": 16087,
+   "best_score": 14959,
    "best_by": "permuter-8589934749"
   },
   "sub_08004D74": {
    "vram": 134237556,
    "best_score": 7881,
-   "best_by": "permuter-8589939432"
+   "best_by": ""
   },
   "sub_080050E4": {
    "vram": 134238436,
-   "best_score": 2016,
+   "best_score": 1411,
    "best_by": "permuter-8589939531"
   },
   "sub_08005258": {
    "vram": 134238808,
    "best_score": 5320,
-   "best_by": "permuter-8589934750"
+   "best_by": ""
   },
   "isWorldPointVisible": {
    "vram": 134239664,
@@ -5540,6 +5527,16 @@
   "sub_08005724": {
    "vram": 134240036,
    "matched_by": "opencode-free-1",
+   "readable": false
+  },
+  "sub_08005750": {
+   "vram": 134240080,
+   "best_score": 50,
+   "best_by": "manual-0862397c7707403a"
+  },
+  "sub_08005788": {
+   "vram": 134240136,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "seedRng": {
@@ -5595,7 +5592,7 @@
   "sub_08005AF8": {
    "vram": 134241016,
    "best_score": 625,
-   "best_by": "permuter-8589934761"
+   "best_by": ""
   },
   "sub_08005C24": {
    "vram": 134241316,
@@ -5614,8 +5611,8 @@
   },
   "sub_08005D28": {
    "vram": 134241576,
-   "best_score": 415,
-   "best_by": "permuter"
+   "best_score": 70,
+   "best_by": "permuter-8589934765"
   },
   "sub_08005DC4": {
    "vram": 134241732,
@@ -5729,18 +5726,18 @@
   },
   "sub_080065D4": {
    "vram": 134243796,
-   "best_score": 935,
+   "best_score": 1300,
    "best_by": "permuter-8589939534"
   },
   "sub_08006680": {
    "vram": 134243968,
    "best_score": 2320,
-   "best_by": "permuter-8589939027"
+   "best_by": ""
   },
   "sub_080067B8": {
    "vram": 134244280,
-   "best_score": 515,
-   "best_by": "permuter"
+   "best_score": 5,
+   "best_by": "manual-d9978bf8331a4d13"
   },
   "sub_08006820": {
    "vram": 134244384,
@@ -5755,6 +5752,11 @@
   "sub_08006888": {
    "vram": 134244488,
    "matched_by": "opencode-hy4-flash-free-1",
+   "readable": false
+  },
+  "sub_080068B8": {
+   "vram": 134244536,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "sub_080068BC": {
@@ -5825,11 +5827,11 @@
   "sub_08006F78": {
    "vram": 134246264,
    "best_score": 29870,
-   "best_by": "permuter-8589939162"
+   "best_by": ""
   },
   "updateObjectTreesAndAdvanceScript": {
    "vram": 134247536,
-   "matched_by": "permuter-8589935128",
+   "matched_by": "",
    "readable": true
   },
   "advanceCrossfadeGfx": {
@@ -5940,11 +5942,16 @@
   "sub_08007EF8": {
    "vram": 134250232,
    "best_score": 910,
-   "best_by": "permuter-8589936389"
+   "best_by": ""
   },
   "sub_08007FE0": {
    "vram": 134250464,
    "matched_by": "opencode-iceman-contributor-free-1",
+   "readable": false
+  },
+  "sub_08008010": {
+   "vram": 134250512,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "sub_08008014": {
@@ -5960,17 +5967,17 @@
   "sub_0800807C": {
    "vram": 134250620,
    "best_score": 45,
-   "best_by": "permuter-8589937833"
+   "best_by": ""
   },
   "sub_0800822C": {
    "vram": 134251052,
    "best_score": 10,
-   "best_by": "permuter-8589934711"
+   "best_by": ""
   },
   "sub_080083B0": {
    "vram": 134251440,
-   "best_score": 355,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 70,
+   "best_by": "permuter-8589934831"
   },
   "sub_080084D0": {
    "vram": 134251728,
@@ -6060,7 +6067,7 @@
   "sub_08008B98": {
    "vram": 134253464,
    "best_score": 240,
-   "best_by": "permuter-8589935139"
+   "best_by": ""
   },
   "sub_08008C28": {
    "vram": 134253608,
@@ -6069,7 +6076,7 @@
   },
   "refillEffectPattern": {
    "vram": 134253688,
-   "matched_by": "permuter-8589937404",
+   "matched_by": "",
    "readable": true
   },
   "sub_08008D18": {
@@ -6105,7 +6112,7 @@
   "sub_08008F90": {
    "vram": 134254480,
    "best_score": 70,
-   "best_by": "permuter-8589935085"
+   "best_by": ""
   },
   "updateIntroSequence": {
    "vram": 134254852,
@@ -6239,7 +6246,7 @@
   },
   "updateSaveMenuActor": {
    "vram": 134259044,
-   "matched_by": "permuter-12884904192",
+   "matched_by": "",
    "readable": true
   },
   "sub_0800A358": {
@@ -6304,8 +6311,8 @@
   },
   "sub_0800A9EC": {
    "vram": 134261228,
-   "best_score": 2090,
-   "best_by": "permuter"
+   "best_score": 20,
+   "best_by": "permuter-8589934895"
   },
   "sub_0800AAE4": {
    "vram": 134261476,
@@ -6314,8 +6321,8 @@
   },
   "sub_0800AB2C": {
    "vram": 134261548,
-   "best_score": 6420,
-   "best_by": "manual-6e4710c182004f6b"
+   "best_score": 3785,
+   "best_by": "permuter-8589934897"
   },
   "sub_0800AC84": {
    "vram": 134261892,
@@ -6400,12 +6407,12 @@
   "redrawMenuEntry": {
    "vram": 134265256,
    "best_score": 16099,
-   "best_by": "permuter-8589934914"
+   "best_by": ""
   },
   "sub_0800BDBC": {
    "vram": 134266300,
    "best_score": 9275,
-   "best_by": "permuter-8589934915"
+   "best_by": ""
   },
   "sub_0800BF70": {
    "vram": 134266736,
@@ -6424,8 +6431,8 @@
   },
   "sub_0800C168": {
    "vram": 134267240,
-   "best_score": 935,
-   "best_by": "manual-6e4710c182004f6b"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "updateEntityContactHitbox": {
    "vram": 134267372,
@@ -6455,7 +6462,7 @@
   "sub_0800C670": {
    "vram": 134268528,
    "best_score": 110,
-   "best_by": "permuter-8589936144"
+   "best_by": ""
   },
   "drawHudValue": {
    "vram": 134268932,
@@ -6470,7 +6477,7 @@
   "sub_0800C8AC": {
    "vram": 134269100,
    "best_score": 2170,
-   "best_by": "permuter-8589934849"
+   "best_by": ""
   },
   "updateStatusScreen": {
    "vram": 134269752,
@@ -6479,8 +6486,8 @@
   },
   "sub_0800CDBC": {
    "vram": 134270396,
-   "best_score": 4390,
-   "best_by": "permuter"
+   "best_score": 1330,
+   "best_by": "permuter-8589934930"
   },
   "updateMenuStateDisplay": {
    "vram": 134270648,
@@ -6534,8 +6541,8 @@
   },
   "sub_0800D4BC": {
    "vram": 134272188,
-   "best_score": 25,
-   "best_by": "permuter-8589934941"
+   "best_score": 5,
+   "best_by": "manual-d9978bf8331a4d13"
   },
   "sub_0800D5B8": {
    "vram": 134272440,
@@ -6560,7 +6567,7 @@
   "sub_0800D860": {
    "vram": 134273120,
    "best_score": 9980,
-   "best_by": "permuter-8589934946"
+   "best_by": ""
   },
   "sub_0800DB90": {
    "vram": 134273936,
@@ -6585,7 +6592,7 @@
   "sub_0800E0B4": {
    "vram": 134275252,
    "best_score": 3620,
-   "best_by": "permuter-8589934951"
+   "best_by": ""
   },
   "resolveGraphicsEntry": {
    "vram": 134275568,
@@ -6630,7 +6637,7 @@
   "sub_0800E644": {
    "vram": 134276676,
    "best_score": 1785,
-   "best_by": "permuter-8589937272"
+   "best_by": ""
   },
   "loadGraphicsEntry": {
    "vram": 134277100,
@@ -6654,7 +6661,7 @@
   },
   "sub_0800E96C": {
    "vram": 134277484,
-   "best_score": 7410,
+   "best_score": 7090,
    "best_by": "permuter-8589934965"
   },
   "loadTileGfx": {
@@ -6680,7 +6687,7 @@
   "sub_0800EDAC": {
    "vram": 134278572,
    "best_score": 545,
-   "best_by": "permuter-8589939302"
+   "best_by": ""
   },
   "loadMenuGfx": {
    "vram": 134278972,
@@ -6700,12 +6707,12 @@
   "sub_0800F124": {
    "vram": 134279460,
    "best_score": 1945,
-   "best_by": "permuter-8589939276"
+   "best_by": ""
   },
   "sub_0800F1D8": {
    "vram": 134279640,
    "best_score": 1980,
-   "best_by": "permuter-8589934975"
+   "best_by": ""
   },
   "sub_0800F370": {
    "vram": 134280048,
@@ -6729,13 +6736,13 @@
   },
   "sub_0800F4D4": {
    "vram": 134280404,
-   "best_score": 2830,
-   "best_by": "autopilot"
+   "best_score": 2715,
+   "best_by": "permuter-8589934980"
   },
   "sub_0800F584": {
    "vram": 134280580,
    "best_score": 715,
-   "best_by": "permuter-8589934981"
+   "best_by": ""
   },
   "loadRoomTilesOrClearVram": {
    "vram": 134280892,
@@ -6824,7 +6831,7 @@
   },
   "sub_0800FEDC": {
    "vram": 134282972,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": false
   },
   "formatPlayTime": {
@@ -6884,7 +6891,7 @@
   },
   "sub_08010424": {
    "vram": 134284324,
-   "matched_by": "permuter-12884904602",
+   "matched_by": "",
    "readable": false
   },
   "sub_08010440": {
@@ -7000,7 +7007,7 @@
   "sub_08010A50": {
    "vram": 134285904,
    "best_score": 15,
-   "best_by": "permuter-8589935031"
+   "best_by": ""
   },
   "sub_08010B04": {
    "vram": 134286084,
@@ -7234,18 +7241,18 @@
   },
   "sub_08012870": {
    "vram": 134293616,
-   "best_score": 6300,
-   "best_by": "manual-29c0e3a21f2c4222"
+   "best_score": 5595,
+   "best_by": "permuter-8589935078"
   },
   "findFloorOffset": {
    "vram": 134294164,
    "best_score": 200,
-   "best_by": "permuter-8589939316"
+   "best_by": ""
   },
   "sub_08012C44": {
    "vram": 134294596,
    "best_score": 200,
-   "best_by": "permuter-8589939249"
+   "best_by": ""
   },
   "traceTilemapCollision": {
    "vram": 134295028,
@@ -7274,13 +7281,13 @@
   },
   "sub_08013470": {
    "vram": 134296688,
-   "best_score": 2710,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 1390,
+   "best_by": "permuter-8589939537"
   },
   "detectActorHit": {
    "vram": 134296920,
    "best_score": 16550,
-   "best_by": "permuter-8589935085"
+   "best_by": ""
   },
   "spawnContactEffectOnHit": {
    "vram": 134297976,
@@ -7315,7 +7322,7 @@
   "sub_08013CF4": {
    "vram": 134298868,
    "best_score": 560,
-   "best_by": "permuter-8589935092"
+   "best_by": ""
   },
   "sub_08013EEC": {
    "vram": 134299372,
@@ -7472,6 +7479,11 @@
    "matched_by": "antigravity-gemini-4-hydrogen-high-2",
    "readable": false
   },
+  "sub_08014812": {
+   "vram": 134301716,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
   "spawnJitteredParticles": {
    "vram": 134301768,
    "matched_by": "autopilot",
@@ -7550,12 +7562,12 @@
   "sub_08014B1C": {
    "vram": 134302492,
    "best_score": 690,
-   "best_by": "permuter-8589939233"
+   "best_by": ""
   },
   "sub_08014CA0": {
    "vram": 134302880,
    "best_score": 3903,
-   "best_by": "permuter-8589935140"
+   "best_by": ""
   },
   "updateFollowPath": {
    "vram": 134303156,
@@ -7584,7 +7596,7 @@
   },
   "expireEffectFlag2": {
    "vram": 134305372,
-   "matched_by": "permuter-8589939165",
+   "matched_by": "",
    "readable": false
   },
   "spawnChildB": {
@@ -7629,13 +7641,13 @@
   },
   "probeEntityCollision": {
    "vram": 134306236,
-   "best_score": 6079,
+   "best_score": 5053,
    "best_by": "permuter-8589935156"
   },
   "sub_08015BA8": {
    "vram": 134306728,
    "best_score": 345,
-   "best_by": "permuter-12884903825"
+   "best_by": ""
   },
   "sub_0801604C": {
    "vram": 134307916,
@@ -7655,7 +7667,7 @@
   "allocEffectPart": {
    "vram": 134308240,
    "best_score": 25,
-   "best_by": "permuter-8589935161"
+   "best_by": ""
   },
   "unlinkAndFreeObject": {
    "vram": 134308336,
@@ -7685,7 +7697,7 @@
   "sub_08016490": {
    "vram": 134309008,
    "best_score": 610,
-   "best_by": "permuter-8589939539"
+   "best_by": ""
   },
   "sub_08016518": {
    "vram": 134309144,
@@ -7725,7 +7737,7 @@
   "sub_080166A8": {
    "vram": 134309544,
    "best_score": 1600,
-   "best_by": "permuter-8589935173"
+   "best_by": ""
   },
   "sub_080167EC": {
    "vram": 134309868,
@@ -7735,6 +7747,11 @@
   "sub_08016814": {
    "vram": 134309908,
    "matched_by": "opencode-iceman-contributor-free-1",
+   "readable": false
+  },
+  "sub_08016820": {
+   "vram": 134309920,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "sub_08016830": {
@@ -7775,6 +7792,16 @@
   "sub_08016950": {
    "vram": 134310224,
    "matched_by": "manual-c68f2685a1e645a6",
+   "readable": false
+  },
+  "sub_08016990": {
+   "vram": 134310288,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
+  "sub_080169C8": {
+   "vram": 134310344,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "sub_08016A00": {
@@ -7920,12 +7947,12 @@
   "sub_08017888": {
    "vram": 134314120,
    "best_score": 50,
-   "best_by": "permuter-8589935139"
+   "best_by": ""
   },
   "sub_0801797C": {
    "vram": 134314364,
-   "best_score": 470,
-   "best_by": "permuter-8589935205"
+   "best_score": 525,
+   "best_by": ""
   },
   "sub_08017AD8": {
    "vram": 134314712,
@@ -8069,7 +8096,7 @@
   },
   "initFixedEffectSprite": {
    "vram": 134317824,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": true
   },
   "updateSpritePositionFromEntity": {
@@ -8174,7 +8201,7 @@
   },
   "sub_08019254": {
    "vram": 134320724,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": false
   },
   "sub_080192CC": {
@@ -8300,7 +8327,7 @@
   "sub_0801A104": {
    "vram": 134324484,
    "best_score": 650,
-   "best_by": "permuter-8589939167"
+   "best_by": ""
   },
   "sub_0801A2A0": {
    "vram": 134324896,
@@ -8415,12 +8442,12 @@
   "sub_0801B02C": {
    "vram": 134328364,
    "best_score": 50,
-   "best_by": "permuter-8589935139"
+   "best_by": ""
   },
   "sub_0801B120": {
    "vram": 134328608,
    "best_score": 470,
-   "best_by": "permuter-8589939426"
+   "best_by": ""
   },
   "sub_0801B27C": {
    "vram": 134328956,
@@ -8545,7 +8572,7 @@
   "sub_0801BD58": {
    "vram": 134331736,
    "best_score": 40,
-   "best_by": "permuter-8589937163"
+   "best_by": ""
   },
   "sub_0801BE38": {
    "vram": 134331960,
@@ -8554,12 +8581,12 @@
   },
   "raiseTurnChance": {
    "vram": 134332004,
-   "matched_by": "permuter-12884903819",
+   "matched_by": "",
    "readable": false
   },
   "lowerTurnChance": {
    "vram": 134332032,
-   "matched_by": "permuter-12884904223",
+   "matched_by": "",
    "readable": false
   },
   "spawnKind87FixedEffectSprite": {
@@ -8669,7 +8696,7 @@
   },
   "setKind87EffectLayerAttrs": {
    "vram": 134334968,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": false
   },
   "sub_0801CA70": {
@@ -8855,7 +8882,7 @@
   "sub_0801E160": {
    "vram": 134340960,
    "best_score": 21145,
-   "best_by": "permuter-8589939172"
+   "best_by": ""
   },
   "sub_0801E3FC": {
    "vram": 134341628,
@@ -8944,7 +8971,7 @@
   },
   "sub_0801EF2C": {
    "vram": 134344492,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": false
   },
   "sub_0801EF44": {
@@ -9005,7 +9032,7 @@
   "sub_0801F67C": {
    "vram": 134346364,
    "best_score": 1770,
-   "best_by": "permuter-8589935409"
+   "best_by": ""
   },
   "sub_0801F838": {
    "vram": 134346808,
@@ -9069,7 +9096,7 @@
   },
   "spawnJitteredEffect": {
    "vram": 134348536,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": true
   },
   "sub_0801FFFC": {
@@ -9149,8 +9176,8 @@
   },
   "sub_08020AE8": {
    "vram": 134351592,
-   "best_score": 9245,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 9080,
+   "best_by": "permuter"
   },
   "sub_08020C80": {
    "vram": 134352000,
@@ -9299,7 +9326,7 @@
   },
   "sub_08021DC4": {
    "vram": 134356420,
-   "best_score": 3260,
+   "best_score": 3180,
    "best_by": "permuter-8589939440"
   },
   "sub_08021F84": {
@@ -9344,12 +9371,12 @@
   },
   "sub_080221F0": {
    "vram": 134357488,
-   "best_score": 15980,
-   "best_by": "permuter-8589935475"
+   "best_score": 15295,
+   "best_by": "permuter"
   },
   "updateDirectionalMultiPartProjectile": {
    "vram": 134358128,
-   "matched_by": "permuter-8589935139",
+   "matched_by": "",
    "readable": true
   },
   "updateTrackingEffectStep": {
@@ -9420,7 +9447,7 @@
   "sub_08022FF8": {
    "vram": 134361080,
    "best_score": 10,
-   "best_by": "permuter-8589939290"
+   "best_by": ""
   },
   "updateArcingTrailAttack": {
    "vram": 134361484,
@@ -9435,7 +9462,7 @@
   "sub_08023398": {
    "vram": 134362008,
    "best_score": 1640,
-   "best_by": "permuter-8589939441"
+   "best_by": ""
   },
   "sub_0802349C": {
    "vram": 134362268,
@@ -9555,7 +9582,7 @@
   "sub_080240B8": {
    "vram": 134365368,
    "best_score": 9075,
-   "best_by": "permuter-8589939176"
+   "best_by": ""
   },
   "updateFamiliarEntityTick": {
    "vram": 134366064,
@@ -9580,7 +9607,7 @@
   "sub_080245EC": {
    "vram": 134366700,
    "best_score": 1987,
-   "best_by": "permuter-8589939177"
+   "best_by": ""
   },
   "sub_08024768": {
    "vram": 134367080,
@@ -9619,8 +9646,8 @@
   },
   "sub_08024B48": {
    "vram": 134368072,
-   "best_score": 9050,
-   "best_by": "autopilot"
+   "best_score": 8755,
+   "best_by": "permuter"
   },
   "updateViewBoundObject": {
    "vram": 134368628,
@@ -9700,7 +9727,7 @@
   "sub_08025798": {
    "vram": 134371224,
    "best_score": 875,
-   "best_by": "permuter-8589939335"
+   "best_by": ""
   },
   "positionEntityFromCameraAlt": {
    "vram": 134371776,
@@ -9740,7 +9767,7 @@
   "sub_08025C24": {
    "vram": 134372388,
    "best_score": 14530,
-   "best_by": "permuter-12884902760"
+   "best_by": ""
   },
   "sub_08025F38": {
    "vram": 134373176,
@@ -9759,8 +9786,8 @@
   },
   "sub_080261A8": {
    "vram": 134373800,
-   "best_score": 5135,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "best_score": 1095,
+   "best_by": "permuter-8589939442"
   },
   "updateEffectScript": {
    "vram": 134374260,
@@ -9774,8 +9801,8 @@
   },
   "sub_08026520": {
    "vram": 134374688,
-   "best_score": 1425,
-   "best_by": "manual-1e09bb6ba3614215"
+   "matched_by": "permuter-8589935552",
+   "readable": false
   },
   "sub_080265DC": {
    "vram": 134374876,
@@ -9914,8 +9941,8 @@
   },
   "sub_080275AC": {
    "vram": 134378924,
-   "best_score": 1905,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 130,
+   "best_by": "permuter-8589939443"
   },
   "advanceScriptedEffectB": {
    "vram": 134379164,
@@ -10039,7 +10066,7 @@
   },
   "sub_08028584": {
    "vram": 134382980,
-   "best_score": 6885,
+   "best_score": 6200,
    "best_by": "permuter-8589935600"
   },
   "runScriptedEntity": {
@@ -10125,7 +10152,7 @@
   "sub_0802918C": {
    "vram": 134386060,
    "best_score": 1455,
-   "best_by": "permuter-12884903986"
+   "best_by": ""
   },
   "sub_08029354": {
    "vram": 134386516,
@@ -10134,8 +10161,8 @@
   },
   "sub_0802939C": {
    "vram": 134386588,
-   "best_score": 9470,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 9100,
+   "best_by": "permuter-8589939444"
   },
   "updateTimerDrivenEffectObject": {
    "vram": 134387176,
@@ -10249,8 +10276,8 @@
   },
   "sub_0802A128": {
    "vram": 134390056,
-   "best_score": 13255,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 10830,
+   "best_by": "permuter-8589935638"
   },
   "updateControlledEntity": {
    "vram": 134390672,
@@ -10264,8 +10291,8 @@
   },
   "sub_0802A540": {
    "vram": 134391104,
-   "best_score": 645,
-   "best_by": "autopilot"
+   "best_score": 415,
+   "best_by": "permuter-8589935641"
   },
   "dispatchScriptCommandAndTurn": {
    "vram": 134391344,
@@ -10325,7 +10352,7 @@
   "sub_0802A974": {
    "vram": 134392180,
    "best_score": 10330,
-   "best_by": "permuter-12884904039"
+   "best_by": ""
   },
   "sub_0802AB88": {
    "vram": 134392712,
@@ -10339,7 +10366,7 @@
   },
   "sub_0802AC18": {
    "vram": 134392856,
-   "best_score": 2105,
+   "best_score": 1885,
    "best_by": "permuter-8589939445"
   },
   "updateChildSprite": {
@@ -10385,7 +10412,7 @@
   "sub_0802B2B0": {
    "vram": 134394544,
    "best_score": 400,
-   "best_by": "permuter-8589939446"
+   "best_by": ""
   },
   "updateControlledEntityAlt": {
    "vram": 134395164,
@@ -10469,7 +10496,7 @@
   },
   "sub_0802BEF4": {
    "vram": 134397684,
-   "best_score": 9160,
+   "best_score": 8645,
    "best_by": "permuter-8589939447"
   },
   "updateOwnedScriptedObject": {
@@ -10490,7 +10517,7 @@
   "sub_0802C4C4": {
    "vram": 134399172,
    "best_score": 160,
-   "best_by": "permuter-8589935139"
+   "best_by": ""
   },
   "sub_0802C620": {
    "vram": 134399520,
@@ -10519,8 +10546,8 @@
   },
   "sub_0802C750": {
    "vram": 134399824,
-   "best_score": 3845,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 10,
+   "best_by": "permuter-8589935686"
   },
   "updateScriptedObject": {
    "vram": 134400312,
@@ -10644,8 +10671,8 @@
   },
   "sub_0802D7E8": {
    "vram": 134404072,
-   "best_score": 665,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "best_score": 400,
+   "best_by": "permuter-8589939448"
   },
   "updateScriptedObjectSprite": {
    "vram": 134404692,
@@ -10875,7 +10902,7 @@
   "sub_0802F93C": {
    "vram": 134412604,
    "best_score": 6855,
-   "best_by": "permuter-8589939196"
+   "best_by": ""
   },
   "runLinkedActorScriptStep": {
    "vram": 134413304,
@@ -10895,7 +10922,7 @@
   "sub_0802FEAC": {
    "vram": 134413996,
    "best_score": 735,
-   "best_by": "permuter-8589939197"
+   "best_by": ""
   },
   "sub_0802FFB4": {
    "vram": 134414260,
@@ -10930,7 +10957,7 @@
   "sub_08030188": {
    "vram": 134414728,
    "best_score": 65,
-   "best_by": "permuter-8589935761"
+   "best_by": ""
   },
   "updateScriptedAttackObject": {
    "vram": 134415320,
@@ -10940,7 +10967,7 @@
   "sub_08030578": {
    "vram": 134415736,
    "best_score": 1660,
-   "best_by": "permuter-8589939449"
+   "best_by": ""
   },
   "sub_0803065C": {
    "vram": 134415964,
@@ -10975,7 +11002,7 @@
   "sub_080308C0": {
    "vram": 134416576,
    "best_score": 11890,
-   "best_by": "permuter-8589939198"
+   "best_by": ""
   },
   "updateCompanionEntity": {
    "vram": 134417376,
@@ -11025,7 +11052,7 @@
   "sub_0803109C": {
    "vram": 134418588,
    "best_score": 6440,
-   "best_by": "permuter-8589939199"
+   "best_by": ""
   },
   "sub_08031384": {
    "vram": 134419332,
@@ -11040,7 +11067,7 @@
   "sub_0803157C": {
    "vram": 134419836,
    "best_score": 1565,
-   "best_by": "permuter-12884903825"
+   "best_by": ""
   },
   "sub_080316BC": {
    "vram": 134420156,
@@ -11300,7 +11327,7 @@
   "sub_08033518": {
    "vram": 134427928,
    "best_score": 230,
-   "best_by": "permuter-8589939313"
+   "best_by": ""
   },
   "updateEntitySpritePose": {
    "vram": 134428340,
@@ -11470,7 +11497,7 @@
   "sub_08034E2C": {
    "vram": 134434348,
    "best_score": 135,
-   "best_by": "permuter-8589939358"
+   "best_by": ""
   },
   "runMainObjScriptTick": {
    "vram": 134434888,
@@ -11754,8 +11781,8 @@
   },
   "sub_08037488": {
    "vram": 134444168,
-   "best_score": 3835,
-   "best_by": "autopilot"
+   "best_score": 3745,
+   "best_by": "permuter-8589935912"
   },
   "sub_08037588": {
    "vram": 134444424,
@@ -11805,7 +11832,7 @@
   "sub_08037CA4": {
    "vram": 134446244,
    "best_score": 980,
-   "best_by": "permuter-8589935920"
+   "best_by": ""
   },
   "sub_08037E20": {
    "vram": 134446624,
@@ -11839,7 +11866,7 @@
   },
   "sub_08037FC0": {
    "vram": 134447040,
-   "matched_by": "permuter-12884903436",
+   "matched_by": "",
    "readable": false
   },
   "updateScriptedAIBehaviour": {
@@ -11885,7 +11912,7 @@
   "sub_080385EC": {
    "vram": 134448620,
    "best_score": 135,
-   "best_by": "permuter-12884902082"
+   "best_by": ""
   },
   "updateBehaviorScriptStep": {
    "vram": 134449276,
@@ -11899,8 +11926,8 @@
   },
   "sub_08038984": {
    "vram": 134449540,
-   "best_score": 5948,
-   "best_by": "autopilot"
+   "best_score": 5765,
+   "best_by": "permuter-8589935936"
   },
   "sub_08038B20": {
    "vram": 134449952,
@@ -11929,7 +11956,7 @@
   },
   "scriptCmdSpawnKind8Effect": {
    "vram": 134450316,
-   "matched_by": "permuter-12884903825",
+   "matched_by": "",
    "readable": true
   },
   "updateAttachedEffect": {
@@ -11975,7 +12002,7 @@
   "sub_0803925C": {
    "vram": 134451804,
    "best_score": 1850,
-   "best_by": "permuter-8589939214"
+   "best_by": ""
   },
   "updateAttachedEffectScripted": {
    "vram": 134452356,
@@ -11989,7 +12016,7 @@
   },
   "updatePairedPoseStep": {
    "vram": 134452740,
-   "matched_by": "permuter-8589939215",
+   "matched_by": "",
    "readable": true
   },
   "sub_0803974C": {
@@ -12010,7 +12037,7 @@
   "sub_08039830": {
    "vram": 134453296,
    "best_score": 20940,
-   "best_by": "permuter-8589939216"
+   "best_by": ""
   },
   "sub_08039B78": {
    "vram": 134454136,
@@ -12074,8 +12101,8 @@
   },
   "sub_0803A344": {
    "vram": 134456132,
-   "best_score": 665,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 5,
+   "best_by": "permuter-8589935966"
   },
   "sub_0803A41C": {
    "vram": 134456348,
@@ -12090,7 +12117,7 @@
   "sub_0803A478": {
    "vram": 134456440,
    "best_score": 1515,
-   "best_by": "permuter-8589939218"
+   "best_by": ""
   },
   "updateScriptedEffectAttachment": {
    "vram": 134456992,
@@ -12104,7 +12131,7 @@
   },
   "updatePoseState": {
    "vram": 134457376,
-   "matched_by": "permuter-8589939219",
+   "matched_by": "",
    "readable": true
   },
   "sub_0803A968": {
@@ -12220,7 +12247,7 @@
   "sub_0803B2F8": {
    "vram": 134460152,
    "best_score": 17402,
-   "best_by": "permuter-8589939221"
+   "best_by": ""
   },
   "updateTwoSubObjectWeapon": {
    "vram": 134460952,
@@ -12285,11 +12312,11 @@
   "sub_0803BF54": {
    "vram": 134463316,
    "best_score": 555,
-   "best_by": "permuter-12884902392"
+   "best_by": ""
   },
   "updateScriptedEffect": {
    "vram": 134463560,
-   "matched_by": "permuter-12884903060",
+   "matched_by": "",
    "readable": true
   },
   "updateScriptedEffectPart": {
@@ -12304,7 +12331,7 @@
   },
   "spawnEffectWithSound": {
    "vram": 134464080,
-   "matched_by": "permuter-12884904159",
+   "matched_by": "",
    "readable": true
   },
   "sub_0803C308": {
@@ -12360,7 +12387,7 @@
   "sub_0803C874": {
    "vram": 134465652,
    "best_score": 60,
-   "best_by": "permuter-12884903766"
+   "best_by": ""
   },
   "sub_0803C9DC": {
    "vram": 134466012,
@@ -12370,7 +12397,7 @@
   "sub_0803CA24": {
    "vram": 134466084,
    "best_score": 6287,
-   "best_by": "permuter-8589939227"
+   "best_by": ""
   },
   "updateWeaponHitboxScriptStep": {
    "vram": 134466540,
@@ -12394,7 +12421,7 @@
   },
   "sub_0803CE00": {
    "vram": 134467072,
-   "best_score": 3440,
+   "best_score": 2560,
    "best_by": "permuter-8589939454"
   },
   "spawnScriptedBurstEffect": {
@@ -12454,7 +12481,7 @@
   },
   "updateBossFacingStep": {
    "vram": 134469268,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": true
   },
   "sub_0803D85C": {
@@ -12490,7 +12517,7 @@
   "sub_0803DB08": {
    "vram": 134470408,
    "best_score": 10,
-   "best_by": "permuter-8589939375"
+   "best_by": ""
   },
   "sub_0803DB84": {
    "vram": 134470532,
@@ -12540,7 +12567,7 @@
   "sub_0803DECC": {
    "vram": 134471372,
    "best_score": 5707,
-   "best_by": "permuter-8589936043"
+   "best_by": ""
   },
   "updateScriptedActorWithParts": {
    "vram": 134472088,
@@ -12615,7 +12642,7 @@
   "sub_0803EAB4": {
    "vram": 134474420,
    "best_score": 9915,
-   "best_by": "permuter-12884902822"
+   "best_by": ""
   },
   "sub_0803ECF0": {
    "vram": 134474992,
@@ -12670,7 +12697,7 @@
   "sub_0803F2B8": {
    "vram": 134476472,
    "best_score": 9665,
-   "best_by": "permuter-8589939234"
+   "best_by": ""
   },
   "updateScriptedActorFrame": {
    "vram": 134477040,
@@ -12789,7 +12816,7 @@
   },
   "spawnKind30ScriptEffect": {
    "vram": 134479980,
-   "matched_by": "permuter-8589938271",
+   "matched_by": "",
    "readable": true
   },
   "updateEntity": {
@@ -12864,7 +12891,7 @@
   },
   "sub_08040AB0": {
    "vram": 134482608,
-   "matched_by": "permuter-8589936464",
+   "matched_by": "",
    "readable": false
   },
   "sub_08040B34": {
@@ -12955,7 +12982,7 @@
   "sub_0804148C": {
    "vram": 134485132,
    "best_score": 1345,
-   "best_by": "permuter-12884902724"
+   "best_by": ""
   },
   "startEnemyAction": {
    "vram": 134485460,
@@ -12994,7 +13021,7 @@
   },
   "sub_08041824": {
    "vram": 134486052,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": false
   },
   "updateEnemyAIBehavior": {
@@ -13010,7 +13037,7 @@
   "sub_08041BE0": {
    "vram": 134487008,
    "best_score": 1420,
-   "best_by": "permuter-8589939239"
+   "best_by": ""
   },
   "sub_08041D5C": {
    "vram": 134487388,
@@ -13075,7 +13102,7 @@
   "sub_0804225C": {
    "vram": 134488668,
    "best_score": 11367,
-   "best_by": "permuter-8589939241"
+   "best_by": ""
   },
   "updateThreePartEnemy": {
    "vram": 134489448,
@@ -13104,7 +13131,7 @@
   },
   "sub_08042900": {
    "vram": 134490368,
-   "matched_by": "permuter-8589936144",
+   "matched_by": "",
    "readable": false
   },
   "sub_0804294C": {
@@ -13130,7 +13157,7 @@
   "sub_08042D58": {
    "vram": 134491480,
    "best_score": 1355,
-   "best_by": "permuter-12884902745"
+   "best_by": ""
   },
   "updateActorActionEffects": {
    "vram": 134491776,
@@ -13179,8 +13206,8 @@
   },
   "sub_080433E0": {
    "vram": 134493152,
-   "best_score": 6550,
-   "best_by": "autopilot"
+   "best_score": 10,
+   "best_by": "permuter-8589936157"
   },
   "updateEntityOnScreen": {
    "vram": 134493512,
@@ -13310,7 +13337,7 @@
   "sub_080443EC": {
    "vram": 134497260,
    "best_score": 310,
-   "best_by": "permuter-8589936182"
+   "best_by": ""
   },
   "sub_080444A8": {
    "vram": 134497448,
@@ -13320,7 +13347,7 @@
   "sub_080444F0": {
    "vram": 134497520,
    "best_score": 2847,
-   "best_by": "permuter-8589939247"
+   "best_by": ""
   },
   "updateWeaponHitboxScriptStepB": {
    "vram": 134497992,
@@ -13425,7 +13452,7 @@
   "sub_080450E8": {
    "vram": 134500584,
    "best_score": 18842,
-   "best_by": "permuter-8589939249"
+   "best_by": ""
   },
   "updateContactEnemy": {
    "vram": 134501384,
@@ -13460,7 +13487,7 @@
   "sub_080457E0": {
    "vram": 134502368,
    "best_score": 45,
-   "best_by": "permuter-8589934830"
+   "best_by": ""
   },
   "isAttackTargetValid": {
    "vram": 134502604,
@@ -13505,7 +13532,7 @@
   "sub_08045BC4": {
    "vram": 134503364,
    "best_score": 5087,
-   "best_by": "permuter-8589939250"
+   "best_by": ""
   },
   "updateScriptedEnemyAI": {
    "vram": 134504020,
@@ -13520,7 +13547,7 @@
   "sub_08045FD0": {
    "vram": 134504400,
    "best_score": 570,
-   "best_by": "permuter-8589935139"
+   "best_by": ""
   },
   "sub_080460B4": {
    "vram": 134504628,
@@ -13560,7 +13587,7 @@
   "sub_08046500": {
    "vram": 134505728,
    "best_score": 19595,
-   "best_by": "permuter-12884903767"
+   "best_by": ""
   },
   "sub_080468B4": {
    "vram": 134506676,
@@ -13570,7 +13597,7 @@
   "sub_0804692C": {
    "vram": 134506796,
    "best_score": 270,
-   "best_by": "permuter-12884901927"
+   "best_by": ""
   },
   "sub_08046A40": {
    "vram": 134507072,
@@ -13584,7 +13611,7 @@
   },
   "spawnKindTableEffectObject": {
    "vram": 134507236,
-   "matched_by": "permuter-8589935139",
+   "matched_by": "",
    "readable": true
   },
   "sub_08046C78": {
@@ -13605,7 +13632,7 @@
   "sub_08046DC4": {
    "vram": 134507972,
    "best_score": 1605,
-   "best_by": "permuter-12884902811"
+   "best_by": ""
   },
   "behavAcquireTargetAndAdvance": {
    "vram": 134508568,
@@ -13650,7 +13677,7 @@
   "sub_080476A0": {
    "vram": 134510240,
    "best_score": 492,
-   "best_by": "permuter-8589939458"
+   "best_by": ""
   },
   "scriptStepSpawnFacingProjectile": {
    "vram": 134510548,
@@ -13700,7 +13727,7 @@
   "sub_08047E40": {
    "vram": 134512192,
    "best_score": 590,
-   "best_by": "permuter-8589939283"
+   "best_by": ""
   },
   "updateChaserEffect": {
    "vram": 134512348,
@@ -13750,7 +13777,7 @@
   "sub_08048230": {
    "vram": 134513200,
    "best_score": 2257,
-   "best_by": "permuter-12884902810"
+   "best_by": ""
   },
   "updateHomingStepScript": {
    "vram": 134513672,
@@ -13780,12 +13807,12 @@
   "sub_0804886C": {
    "vram": 134514796,
    "best_score": 225,
-   "best_by": "permuter-8589936263"
+   "best_by": ""
   },
   "sub_080489BC": {
    "vram": 134515132,
    "best_score": 270,
-   "best_by": "permuter-12884903782"
+   "best_by": ""
   },
   "sub_08048AC8": {
    "vram": 134515400,
@@ -13885,7 +13912,7 @@
   "sub_080494B8": {
    "vram": 134517944,
    "best_score": 6890,
-   "best_by": "permuter-12884902820"
+   "best_by": ""
   },
   "sub_0804964C": {
    "vram": 134518348,
@@ -13944,12 +13971,12 @@
   },
   "updateActorActivation": {
    "vram": 134519984,
-   "matched_by": "permuter-8589939261",
+   "matched_by": "",
    "readable": true
   },
   "updateMotionAndAdvanceScript": {
    "vram": 134520324,
-   "matched_by": "permuter-8589939169",
+   "matched_by": "",
    "readable": true
   },
   "stepEnemyAttackDecision": {
@@ -13975,7 +14002,7 @@
   "sub_0804A0F0": {
    "vram": 134521072,
    "best_score": 5520,
-   "best_by": "permuter-12884902727"
+   "best_by": ""
   },
   "sub_0804A3D0": {
    "vram": 134521808,
@@ -14085,7 +14112,7 @@
   "sub_0804ADC8": {
    "vram": 134524360,
    "best_score": 6325,
-   "best_by": "permuter-8589939264"
+   "best_by": ""
   },
   "updateEntityAI": {
    "vram": 134524976,
@@ -14099,7 +14126,7 @@
   },
   "sub_0804B248": {
    "vram": 134525512,
-   "best_score": 2005,
+   "best_score": 200,
    "best_by": "permuter-8589939459"
   },
   "sub_0804B354": {
@@ -14215,7 +14242,7 @@
   "sub_0804C0EC": {
    "vram": 134529260,
    "best_score": 3177,
-   "best_by": "permuter-8589939267"
+   "best_by": ""
   },
   "sub_0804C258": {
    "vram": 134529624,
@@ -14234,7 +14261,7 @@
   },
   "sub_0804C3F0": {
    "vram": 134530032,
-   "matched_by": "permuter-8589936699",
+   "matched_by": "",
    "readable": false
   },
   "sub_0804C46C": {
@@ -14360,7 +14387,7 @@
   "sub_0804D12C": {
    "vram": 134533420,
    "best_score": 30,
-   "best_by": "permuter-12884903793"
+   "best_by": ""
   },
   "updateEntityActionScript": {
    "vram": 134534048,
@@ -14385,7 +14412,7 @@
   "sub_0804D618": {
    "vram": 134534680,
    "best_score": 85,
-   "best_by": "permuter-8589939273"
+   "best_by": ""
   },
   "sub_0804D6E8": {
    "vram": 134534888,
@@ -14450,7 +14477,7 @@
   "sub_0804DC64": {
    "vram": 134536292,
    "best_score": 19170,
-   "best_by": "permuter-8589939274"
+   "best_by": ""
   },
   "updateMoverEntity": {
    "vram": 134537156,
@@ -14500,7 +14527,7 @@
   "sub_0804E584": {
    "vram": 134538628,
    "best_score": 1070,
-   "best_by": "permuter-8589936389"
+   "best_by": ""
   },
   "tickScriptedEntity": {
    "vram": 134539240,
@@ -14645,7 +14672,7 @@
   "sub_0804F704": {
    "vram": 134543108,
    "best_score": 20085,
-   "best_by": "permuter-12884903793"
+   "best_by": ""
   },
   "updateScriptedDualTargetAttackObject": {
    "vram": 134543964,
@@ -14695,7 +14722,7 @@
   "sub_0804FFEC": {
    "vram": 134545388,
    "best_score": 2950,
-   "best_by": "permuter-8589938009"
+   "best_by": ""
   },
   "sub_08050260": {
    "vram": 134546016,
@@ -14910,12 +14937,12 @@
   "sub_08051CA0": {
    "vram": 134552736,
    "best_score": 320,
-   "best_by": "permuter-8589936464"
+   "best_by": ""
   },
   "sub_08051CE8": {
    "vram": 134552808,
    "best_score": 80,
-   "best_by": "permuter-8589939399"
+   "best_by": ""
   },
   "sub_08051D18": {
    "vram": 134552856,
@@ -14924,8 +14951,8 @@
   },
   "sub_08051D3C": {
    "vram": 134552892,
-   "best_score": 8796,
-   "best_by": "autopilot"
+   "best_score": 7896,
+   "best_by": "permuter-8589936467"
   },
   "buildTrailPath": {
    "vram": 134553236,
@@ -14944,7 +14971,7 @@
   },
   "sub_08051FD8": {
    "vram": 134553560,
-   "best_score": 5925,
+   "best_score": 6885,
    "best_by": "permuter-8589936471"
   },
   "sub_080520CC": {
@@ -14964,7 +14991,7 @@
   },
   "spawnRangedEffect": {
    "vram": 134554044,
-   "matched_by": "permuter-12884903748",
+   "matched_by": "",
    "readable": true
   },
   "sub_08052328": {
@@ -15235,7 +15262,7 @@
   "sub_080545D0": {
    "vram": 134563280,
    "best_score": 105,
-   "best_by": "permuter-12884904040"
+   "best_by": ""
   },
   "sub_0805469C": {
    "vram": 134563484,
@@ -15264,7 +15291,7 @@
   },
   "sub_080548C8": {
    "vram": 134564040,
-   "matched_by": "permuter-8589934974",
+   "matched_by": "",
    "readable": false
   },
   "spawnEntityKindEffectSprite": {
@@ -15359,7 +15386,7 @@
   },
   "aimEffectTowardTarget": {
    "vram": 134567392,
-   "matched_by": "permuter-8589939274",
+   "matched_by": "",
    "readable": true
   },
   "sub_0805569C": {
@@ -15439,8 +15466,8 @@
   },
   "sub_08055D94": {
    "vram": 134569364,
-   "best_score": 9310,
-   "best_by": "manual-d8c21203c7f34ec9"
+   "matched_by": "permuter-8589936562",
+   "readable": false
   },
   "updateChildListBehaviorScript": {
    "vram": 134569900,
@@ -15459,7 +15486,7 @@
   },
   "scriptStepDiagonalPatrol": {
    "vram": 134570348,
-   "matched_by": "permuter-12884903825",
+   "matched_by": "",
    "readable": true
   },
   "sub_080562A8": {
@@ -15510,7 +15537,7 @@
   "sub_080565B8": {
    "vram": 134571448,
    "best_score": 3702,
-   "best_by": "permuter-8589939290"
+   "best_by": ""
   },
   "updateEnemyObjectAI": {
    "vram": 134572000,
@@ -15530,11 +15557,11 @@
   "sub_080569BC": {
    "vram": 134572476,
    "best_score": 575,
-   "best_by": "permuter-12884903793"
+   "best_by": ""
   },
   "sub_08056ACC": {
    "vram": 134572748,
-   "matched_by": "permuter-12884903825",
+   "matched_by": "",
    "readable": false
   },
   "sub_08056B30": {
@@ -15620,7 +15647,7 @@
   "sub_08057358": {
    "vram": 134574936,
    "best_score": 15,
-   "best_by": "permuter-8589939292"
+   "best_by": ""
   },
   "sub_080574C4": {
    "vram": 134575300,
@@ -15655,7 +15682,7 @@
   "sub_0805779C": {
    "vram": 134576028,
    "best_score": 2970,
-   "best_by": "permuter-12884904132"
+   "best_by": ""
   },
   "allocPairedEffectObject": {
    "vram": 134576360,
@@ -15694,8 +15721,8 @@
   },
   "sub_08057C40": {
    "vram": 134577216,
-   "best_score": 9550,
-   "best_by": "manual-6e4710c182004f6b"
+   "best_score": 7795,
+   "best_by": "permuter-8589936607"
   },
   "updateActorActionFrame": {
    "vram": 134577812,
@@ -15705,7 +15732,7 @@
   "sub_08057FF0": {
    "vram": 134578160,
    "best_score": 17800,
-   "best_by": "permuter-8589939294"
+   "best_by": ""
   },
   "sub_080582EC": {
    "vram": 134578924,
@@ -15965,7 +15992,7 @@
   "sub_0805A5F4": {
    "vram": 134587892,
    "best_score": 70,
-   "best_by": "permuter-8589939296"
+   "best_by": ""
   },
   "sub_0805A6F0": {
    "vram": 134588144,
@@ -16000,7 +16027,7 @@
   "sub_0805A8F4": {
    "vram": 134588660,
    "best_score": 6075,
-   "best_by": "permuter-12884902614"
+   "best_by": ""
   },
   "tickScriptedEntityWithAction2": {
    "vram": 134589300,
@@ -16100,7 +16127,7 @@
   "sub_0805B504": {
    "vram": 134591748,
    "best_score": 955,
-   "best_by": "permuter-8589939299"
+   "best_by": ""
   },
   "sub_0805B64C": {
    "vram": 134592076,
@@ -16129,12 +16156,12 @@
   },
   "sub_0805B808": {
    "vram": 134592520,
-   "matched_by": "permuter-8589939309",
+   "matched_by": "",
    "readable": false
   },
   "sub_0805B878": {
    "vram": 134592636,
-   "best_score": 4780,
+   "best_score": 4640,
    "best_by": "permuter-8589936685"
   },
   "updateScriptedSteeringEntity": {
@@ -16210,7 +16237,7 @@
   "sub_0805C3B4": {
    "vram": 134595508,
    "best_score": 8495,
-   "best_by": "permuter-8589936699"
+   "best_by": ""
   },
   "updateFivePartScriptedEntityTick": {
    "vram": 134596312,
@@ -16310,7 +16337,7 @@
   "sub_0805D354": {
    "vram": 134599508,
    "best_score": 3945,
-   "best_by": "permuter-12884902113"
+   "best_by": ""
   },
   "updateProjectileEntity": {
    "vram": 134599976,
@@ -16345,12 +16372,12 @@
   "sub_0805D9A4": {
    "vram": 134601124,
    "best_score": 1770,
-   "best_by": "permuter-8589937191"
+   "best_by": ""
   },
   "sub_0805DB1C": {
    "vram": 134601500,
    "best_score": 995,
-   "best_by": "permuter-8589939321"
+   "best_by": ""
   },
   "sweepTilemapCollision": {
    "vram": 134601820,
@@ -16380,7 +16407,7 @@
   "sub_0805E124": {
    "vram": 134603044,
    "best_score": 15,
-   "best_by": "permuter-8589936732"
+   "best_by": ""
   },
   "sub_0805E1D4": {
    "vram": 134603220,
@@ -16415,7 +16442,7 @@
   "sub_0805E608": {
    "vram": 134604296,
    "best_score": 445,
-   "best_by": "permuter-8589939428"
+   "best_by": ""
   },
   "sub_0805E688": {
    "vram": 134604424,
@@ -16474,8 +16501,8 @@
   },
   "sub_0805EC3C": {
    "vram": 134605884,
-   "best_score": 2675,
-   "best_by": "permuter-8589934786"
+   "best_score": 6015,
+   "best_by": "permuter-8589936750"
   },
   "updateScriptedObjectAnimStep": {
    "vram": 134606348,
@@ -16529,13 +16556,13 @@
   },
   "sub_0805F194": {
    "vram": 134607252,
-   "best_score": 320,
-   "best_by": "permuter-12884903408"
+   "best_score": 90,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_0805F31C": {
    "vram": 134607644,
    "best_score": 17249,
-   "best_by": "permuter-8589939421"
+   "best_by": ""
   },
   "sub_0805F590": {
    "vram": 134608272,
@@ -16545,7 +16572,7 @@
   "sub_0805F7BC": {
    "vram": 134608828,
    "best_score": 10833,
-   "best_by": "permuter-8589939423"
+   "best_by": ""
   },
   "isOutsideCameraBounds": {
    "vram": 134609332,
@@ -16645,7 +16672,7 @@
   "sub_0805FEC8": {
    "vram": 134610632,
    "best_score": 4240,
-   "best_by": "permuter-8589936779"
+   "best_by": ""
   },
   "sub_0806000C": {
    "vram": 134610956,
@@ -16660,12 +16687,12 @@
   "sub_0806005C": {
    "vram": 134611036,
    "best_score": 2270,
-   "best_by": "permuter-8589939326"
+   "best_by": ""
   },
   "sub_08060214": {
    "vram": 134611476,
    "best_score": 80,
-   "best_by": "permuter-8589936783"
+   "best_by": ""
   },
   "sub_080602C0": {
    "vram": 134611648,
@@ -16720,11 +16747,11 @@
   "sub_0806056C": {
    "vram": 134612332,
    "best_score": 6885,
-   "best_by": "permuter-8589936794"
+   "best_by": ""
   },
   "sub_0806080C": {
    "vram": 134613004,
-   "best_score": 2380,
+   "best_score": 320,
    "best_by": "permuter-8589939465"
   },
   "sub_08060930": {
@@ -16764,7 +16791,7 @@
   },
   "decode2bppTiles": {
    "vram": 134614132,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": true
   },
   "uploadGfxTilesToVram": {
@@ -16805,7 +16832,7 @@
   "sub_08061340": {
    "vram": 134615872,
    "best_score": 55336,
-   "best_by": "permuter-8589936810"
+   "best_by": ""
   },
   "updateMessageBannerScreen": {
    "vram": 134617584,
@@ -16915,11 +16942,11 @@
   "sub_08062484": {
    "vram": 134620292,
    "best_score": 3645,
-   "best_by": "permuter-8589937708"
+   "best_by": ""
   },
   "sub_08062614": {
    "vram": 134620692,
-   "best_score": 1860,
+   "best_score": 1690,
    "best_by": "permuter-8589936833"
   },
   "sub_0806271C": {
@@ -16955,7 +16982,7 @@
   "sub_08062828": {
    "vram": 134621224,
    "best_score": 845,
-   "best_by": "permuter-8589936750"
+   "best_by": ""
   },
   "initMainObjectEffectGraphics": {
    "vram": 134621532,
@@ -16965,27 +16992,27 @@
   "sub_08062A90": {
    "vram": 134621840,
    "best_score": 575,
-   "best_by": "permuter-8589936261"
+   "best_by": ""
   },
   "sub_08062BF8": {
    "vram": 134622200,
-   "best_score": 34755,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 34715,
+   "best_by": "permuter-8589936843"
   },
   "sub_08062F10": {
    "vram": 134622992,
    "best_score": 4945,
-   "best_by": "permuter-8589936844"
+   "best_by": ""
   },
   "sub_08063278": {
    "vram": 134623864,
    "best_score": 2405,
-   "best_by": "permuter-8589935230"
+   "best_by": ""
   },
   "sub_080633D8": {
    "vram": 134624216,
    "best_score": 60,
-   "best_by": "permuter-8589936846"
+   "best_by": ""
   },
   "updateScriptedBoss": {
    "vram": 134624756,
@@ -16994,7 +17021,7 @@
   },
   "sub_080637E4": {
    "vram": 134625252,
-   "best_score": 3230,
+   "best_score": 2885,
    "best_by": "permuter-8589936848"
   },
   "updatePlayerFollowUpAction": {
@@ -17019,8 +17046,8 @@
   },
   "sub_08064368": {
    "vram": 134628200,
-   "best_score": 3420,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 3370,
+   "best_by": "permuter-8589939466"
   },
   "sub_08064504": {
    "vram": 134628612,
@@ -17089,8 +17116,8 @@
   },
   "sub_080654A0": {
    "vram": 134632612,
-   "best_score": 6770,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 4750,
+   "best_by": "permuter-8589936866"
   },
   "sub_08065628": {
    "vram": 134633000,
@@ -17129,7 +17156,7 @@
   },
   "selectTileActionStep": {
    "vram": 134634696,
-   "matched_by": "permuter-8589939264",
+   "matched_by": "",
    "readable": true
   },
   "sub_08065DEC": {
@@ -17165,7 +17192,7 @@
   "sub_0806637C": {
    "vram": 134636412,
    "best_score": 6015,
-   "best_by": "permuter-12884902140"
+   "best_by": ""
   },
   "sub_08066558": {
    "vram": 134636888,
@@ -17315,12 +17342,12 @@
   "sub_08067B10": {
    "vram": 134642448,
    "best_score": 1260,
-   "best_by": "permuter-12884903825"
+   "best_by": ""
   },
   "sub_08067CCC": {
    "vram": 134642892,
    "best_score": 14225,
-   "best_by": "permuter-8589936911"
+   "best_by": ""
   },
   "runActionStep": {
    "vram": 134644092,
@@ -17400,7 +17427,7 @@
   "sub_080695D4": {
    "vram": 134649300,
    "best_score": 8232,
-   "best_by": "permuter-8589935409"
+   "best_by": ""
   },
   "updateEntityScriptStep": {
    "vram": 134649768,
@@ -17429,13 +17456,13 @@
   },
   "sub_08069AE4": {
    "vram": 134650596,
-   "best_score": 3455,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 2630,
+   "best_by": "permuter-8589936933"
   },
   "sub_08069BE8": {
    "vram": 134650856,
    "best_score": 1005,
-   "best_by": "permuter-12884903793"
+   "best_by": ""
   },
   "sub_08069D18": {
    "vram": 134651160,
@@ -17444,8 +17471,8 @@
   },
   "sub_08069D74": {
    "vram": 134651252,
-   "best_score": 5365,
-   "best_by": "autopilot"
+   "best_score": 4235,
+   "best_by": "permuter-8589936936"
   },
   "sub_08069E78": {
    "vram": 134651512,
@@ -17460,7 +17487,7 @@
   "sub_08069F8C": {
    "vram": 134651788,
    "best_score": 17615,
-   "best_by": "permuter-8589939305"
+   "best_by": ""
   },
   "stepEntityScriptPhase": {
    "vram": 134652780,
@@ -17500,7 +17527,7 @@
   "sub_0806A884": {
    "vram": 134654084,
    "best_score": 1265,
-   "best_by": "permuter-8589936947"
+   "best_by": ""
   },
   "applyScrollOffsets": {
    "vram": 134654564,
@@ -17510,12 +17537,12 @@
   "sub_0806AB04": {
    "vram": 134654724,
    "best_score": 47753,
-   "best_by": "permuter-8589939306"
+   "best_by": ""
   },
   "sub_0806B104": {
    "vram": 134656260,
-   "best_score": 6855,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 5345,
+   "best_by": "permuter-8589936949"
   },
   "sub_0806B280": {
    "vram": 134656640,
@@ -17530,7 +17557,7 @@
   "sub_0806B3E8": {
    "vram": 134657000,
    "best_score": 3237,
-   "best_by": "permuter-8589937181"
+   "best_by": ""
   },
   "sub_0806B5B0": {
    "vram": 134657456,
@@ -17540,22 +17567,22 @@
   "sub_0806B66C": {
    "vram": 134657644,
    "best_score": 1925,
-   "best_by": "permuter-8589936792"
+   "best_by": ""
   },
   "sub_0806B820": {
    "vram": 134658080,
-   "best_score": 7345,
+   "best_score": 7350,
    "best_by": "permuter-8589936955"
   },
   "sub_0806BA20": {
    "vram": 134658592,
-   "matched_by": "permuter-8589935920",
+   "matched_by": "",
    "readable": false
   },
   "sub_0806BA98": {
    "vram": 134658712,
-   "best_score": 5220,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 3425,
+   "best_by": "permuter-8589936957"
   },
   "tryCompanionAction": {
    "vram": 134658980,
@@ -17565,7 +17592,7 @@
   "sub_0806BCD8": {
    "vram": 134659288,
    "best_score": 79170,
-   "best_by": "permuter-8589939427"
+   "best_by": ""
   },
   "resetActorForm": {
    "vram": 134661276,
@@ -17585,7 +17612,7 @@
   "sub_0806C6B0": {
    "vram": 134661808,
    "best_score": 18468,
-   "best_by": "permuter-8589936962"
+   "best_by": ""
   },
   "sub_0806CD80": {
    "vram": 134663552,
@@ -17720,7 +17747,7 @@
   "sub_0806D930": {
    "vram": 134666544,
    "best_score": 3800,
-   "best_by": "permuter-8589936989"
+   "best_by": ""
   },
   "startScreenTransition": {
    "vram": 134667668,
@@ -17759,7 +17786,7 @@
   },
   "advanceScriptedActorConfig": {
    "vram": 134668372,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": true
   },
   "spawnKind2CEntity": {
@@ -17770,6 +17797,11 @@
   "sub_0806E154": {
    "vram": 134668628,
    "matched_by": "opencode-hy4-flash-free-1",
+   "readable": false
+  },
+  "sub_0806E180": {
+   "vram": 134668672,
+   "matched_by": "manual-0862397c7707403a",
    "readable": false
   },
   "sub_0806E184": {
@@ -17785,12 +17817,12 @@
   "sub_0806E248": {
    "vram": 134668872,
    "best_score": 470,
-   "best_by": "permuter-8589939312"
+   "best_by": ""
   },
   "sub_0806E380": {
    "vram": 134669184,
    "best_score": 21167,
-   "best_by": "permuter-8589937002"
+   "best_by": ""
   },
   "sub_0806E6BC": {
    "vram": 134670012,
@@ -17845,7 +17877,7 @@
   "sub_0806ED1C": {
    "vram": 134671644,
    "best_score": 3435,
-   "best_by": "permuter-8589939307"
+   "best_by": ""
   },
   "updateSteeredProjectile": {
    "vram": 134672072,
@@ -17870,7 +17902,7 @@
   "sub_0806F1D0": {
    "vram": 134672848,
    "best_score": 2760,
-   "best_by": "permuter-8589939308"
+   "best_by": ""
   },
   "sub_0806F358": {
    "vram": 134673240,
@@ -17890,7 +17922,7 @@
   "sub_0806F4C0": {
    "vram": 134673600,
    "best_score": 8195,
-   "best_by": "permuter-8589939309"
+   "best_by": ""
   },
   "updateObjectTileCollision": {
    "vram": 134674012,
@@ -17900,11 +17932,11 @@
   "sub_0806F78C": {
    "vram": 134674316,
    "best_score": 30,
-   "best_by": "permuter-8589939351"
+   "best_by": ""
   },
   "sub_0806F8C8": {
    "vram": 134674632,
-   "matched_by": "permuter-12884902242",
+   "matched_by": "",
    "readable": false
   },
   "sub_0806F9E0": {
@@ -17925,7 +17957,7 @@
   "sub_0806FB2C": {
    "vram": 134675244,
    "best_score": 2265,
-   "best_by": "permuter-12884902575"
+   "best_by": ""
   },
   "updateBoundedObject": {
    "vram": 134675624,
@@ -17945,7 +17977,7 @@
   "sub_0806FF38": {
    "vram": 134676280,
    "best_score": 20670,
-   "best_by": "permuter-8589939311"
+   "best_by": ""
   },
   "sub_08070190": {
    "vram": 134676880,
@@ -18062,11 +18094,6 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
   },
-  "sub_080712AA": {
-   "vram": 134681258,
-   "best_score": 200,
-   "best_by": "opencode-tinsel-alpha-free-1"
-  },
   "sub_080712AC": {
    "vram": 134681260,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -18084,8 +18111,8 @@
   },
   "sub_080714C4": {
    "vram": 134681796,
-   "best_score": 4295,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 3595,
+   "best_by": "permuter-8589939469"
   },
   "updateChildEntity": {
    "vram": 134682296,
@@ -18140,7 +18167,7 @@
   "sub_08071BE0": {
    "vram": 134683616,
    "best_score": 20037,
-   "best_by": "permuter-12884903771"
+   "best_by": ""
   },
   "sub_08071E54": {
    "vram": 134684244,
@@ -18245,11 +18272,11 @@
   "sub_08072464": {
    "vram": 134685796,
    "best_score": 97721,
-   "best_by": "permuter-8589939313"
+   "best_by": ""
   },
   "sub_08072ED4": {
    "vram": 134688468,
-   "best_score": 173755,
+   "best_score": 173775,
    "best_by": "permuter-8589939332"
   },
   "sub_08074110": {
@@ -18289,13 +18316,13 @@
   },
   "updateScaledMainObjectEffect": {
    "vram": 134694484,
-   "matched_by": "permuter-8589936426",
+   "matched_by": "",
    "readable": true
   },
   "sub_0807477C": {
    "vram": 134694780,
-   "best_score": 3965,
-   "best_by": "autopilot"
+   "best_score": 205,
+   "best_by": "permuter-8589937091"
   },
   "sub_08074870": {
    "vram": 134695024,
@@ -18429,7 +18456,7 @@
   },
   "spawnScriptActorAlt3": {
    "vram": 134700452,
-   "matched_by": "permuter-8589939212",
+   "matched_by": "",
    "readable": true
   },
   "pad_08075E4C": {
@@ -18500,7 +18527,7 @@
   "sub_0807699C": {
    "vram": 134703516,
    "best_score": 50,
-   "best_by": "permuter-8589937002"
+   "best_by": ""
   },
   "sub_08076B24": {
    "vram": 134703908,
@@ -18604,8 +18631,8 @@
   },
   "sub_08077932": {
    "vram": 134707506,
-   "best_score": 1830,
-   "best_by": "restored"
+   "best_score": 1625,
+   "best_by": "permuter-8589937150"
   },
   "sub_08077AAC": {
    "vram": 134707884,
@@ -18624,7 +18651,7 @@
   },
   "sub_08077CF4": {
    "vram": 134708468,
-   "best_score": 1035,
+   "best_score": 995,
    "best_by": "permuter-8589939471"
   },
   "updateShortLivedEffect": {
@@ -18675,7 +18702,7 @@
   "sub_08078534": {
    "vram": 134710580,
    "best_score": 1620,
-   "best_by": "permuter-8589939341"
+   "best_by": ""
   },
   "sub_08078690": {
    "vram": 134710928,
@@ -18765,7 +18792,7 @@
   "sub_0807936C": {
    "vram": 134714220,
    "best_score": 2475,
-   "best_by": "permuter-8589937181"
+   "best_by": ""
   },
   "sub_080794D0": {
    "vram": 134714576,
@@ -18815,7 +18842,7 @@
   "sub_08079B48": {
    "vram": 134716232,
    "best_score": 50,
-   "best_by": "permuter-8589938233"
+   "best_by": ""
   },
   "sub_08079C68": {
    "vram": 134716520,
@@ -18859,8 +18886,8 @@
   },
   "sub_0807A24C": {
    "vram": 134718028,
-   "best_score": 705,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "matched_by": "permuter-8589937200",
+   "readable": false
   },
   "updateTrackingEffect": {
    "vram": 134718308,
@@ -18929,8 +18956,8 @@
   },
   "sub_0807ACC8": {
    "vram": 134720712,
-   "best_score": 5365,
-   "best_by": "autopilot"
+   "best_score": 20,
+   "best_by": "permuter-8589937214"
   },
   "sub_0807ADD4": {
    "vram": 134720980,
@@ -18965,7 +18992,7 @@
   "sub_0807B1C4": {
    "vram": 134721988,
    "best_score": 1220,
-   "best_by": "permuter-8589937221"
+   "best_by": ""
   },
   "updateActorMotion": {
    "vram": 134722412,
@@ -19000,7 +19027,7 @@
   "sub_0807B918": {
    "vram": 134723864,
    "best_score": 2695,
-   "best_by": "permuter-8589936725"
+   "best_by": ""
   },
   "sub_0807BB2C": {
    "vram": 134724396,
@@ -19025,7 +19052,7 @@
   "sub_0807BD78": {
    "vram": 134724984,
    "best_score": 4015,
-   "best_by": "permuter-8589937233"
+   "best_by": ""
   },
   "sub_0807BF6C": {
    "vram": 134725484,
@@ -19040,12 +19067,12 @@
   "sub_0807C04C": {
    "vram": 134725708,
    "best_score": 3850,
-   "best_by": "permuter-12884903156"
+   "best_by": ""
   },
   "sub_0807C1D0": {
    "vram": 134726096,
    "best_score": 180,
-   "best_by": "permuter-8589939193"
+   "best_by": ""
   },
   "sub_0807C2E4": {
    "vram": 134726372,
@@ -19065,7 +19092,7 @@
   "sub_0807C53C": {
    "vram": 134726972,
    "best_score": 16880,
-   "best_by": "permuter-8589939316"
+   "best_by": ""
   },
   "sub_0807C824": {
    "vram": 134727716,
@@ -19105,7 +19132,7 @@
   "sub_0807CEF8": {
    "vram": 134729464,
    "best_score": 1080,
-   "best_by": "permuter-8589937244"
+   "best_by": ""
   },
   "sub_0807D034": {
    "vram": 134729780,
@@ -19120,16 +19147,16 @@
   "sub_0807D114": {
    "vram": 134730004,
    "best_score": 1600,
-   "best_by": "permuter-8589937247"
+   "best_by": ""
   },
   "sub_0807D278": {
    "vram": 134730360,
    "best_score": 18555,
-   "best_by": "permuter-8589939318"
+   "best_by": ""
   },
   "sub_0807D548": {
    "vram": 134731080,
-   "best_score": 2830,
+   "best_score": 2820,
    "best_by": "permuter-8589939474"
   },
   "sub_0807D648": {
@@ -19165,7 +19192,7 @@
   "sub_0807DAD0": {
    "vram": 134732496,
    "best_score": 395,
-   "best_by": "permuter-8589939320"
+   "best_by": ""
   },
   "advanceProjectileCoord": {
    "vram": 134732876,
@@ -19185,12 +19212,12 @@
   "sub_0807DDF8": {
    "vram": 134733304,
    "best_score": 235,
-   "best_by": "permuter-8589937236"
+   "best_by": ""
   },
   "sub_0807DF60": {
    "vram": 134733664,
    "best_score": 19785,
-   "best_by": "permuter-8589939321"
+   "best_by": ""
   },
   "sub_0807E1D8": {
    "vram": 134734296,
@@ -19210,7 +19237,7 @@
   "sub_0807E388": {
    "vram": 134734728,
    "best_score": 15155,
-   "best_by": "permuter-8589939322"
+   "best_by": ""
   },
   "sub_0807E630": {
    "vram": 134735408,
@@ -19225,12 +19252,12 @@
   "sub_0807E710": {
    "vram": 134735632,
    "best_score": 3945,
-   "best_by": "permuter-8589937262"
+   "best_by": ""
   },
   "sub_0807E8D0": {
    "vram": 134736080,
-   "best_score": 55,
-   "best_by": "permuter"
+   "best_score": 25,
+   "best_by": "permuter-8589937263"
   },
   "sub_0807EA0C": {
    "vram": 134736396,
@@ -19245,12 +19272,12 @@
   "sub_0807EAEC": {
    "vram": 134736620,
    "best_score": 1080,
-   "best_by": "permuter-8589937266"
+   "best_by": ""
   },
   "sub_0807EC4C": {
    "vram": 134736972,
    "best_score": 10570,
-   "best_by": "permuter-8589939323"
+   "best_by": ""
   },
   "sub_0807EE98": {
    "vram": 134737560,
@@ -19309,13 +19336,13 @@
   },
   "initEffectEntity": {
    "vram": 134739576,
-   "matched_by": "permuter-12884903825",
+   "matched_by": "",
    "readable": true
   },
   "sub_0807F758": {
    "vram": 134739800,
    "best_score": 6560,
-   "best_by": "permuter-8589939325"
+   "best_by": ""
   },
   "updateAreaEffectEntity": {
    "vram": 134740276,
@@ -19324,8 +19351,8 @@
   },
   "sub_0807FA20": {
    "vram": 134740512,
-   "best_score": 3325,
-   "best_by": "restored"
+   "best_score": 1830,
+   "best_by": "permuter-8589937279"
   },
   "sub_0807FB50": {
    "vram": 134740816,
@@ -19360,7 +19387,7 @@
   "sub_0807FE70": {
    "vram": 134741616,
    "best_score": 575,
-   "best_by": "permuter-8589939326"
+   "best_by": ""
   },
   "shrinkEntityBoxAndDespawn": {
    "vram": 134741980,
@@ -19455,7 +19482,7 @@
   "sub_08080C34": {
    "vram": 134745140,
    "best_score": 3290,
-   "best_by": "permuter-8589937228"
+   "best_by": ""
   },
   "sub_08080DB8": {
    "vram": 134745528,
@@ -19490,7 +19517,7 @@
   "sub_08081178": {
    "vram": 134746488,
    "best_score": 2990,
-   "best_by": "permuter-8589937313"
+   "best_by": ""
   },
   "sub_080812E0": {
    "vram": 134746848,
@@ -19554,7 +19581,7 @@
   },
   "updateAreaEffect": {
    "vram": 134748904,
-   "matched_by": "permuter-8589934946",
+   "matched_by": "",
    "readable": true
   },
   "sub_08081BB8": {
@@ -19590,7 +19617,7 @@
   "sub_08081FC0": {
    "vram": 134750144,
    "best_score": 565,
-   "best_by": "permuter-8589937335"
+   "best_by": ""
   },
   "updateTimedCrossfadeEffect": {
    "vram": 134750344,
@@ -19754,8 +19781,8 @@
   },
   "sub_080835A4": {
    "vram": 134755748,
-   "best_score": 1220,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "matched_by": "permuter-8589937368",
+   "readable": false
   },
   "sub_0808364C": {
    "vram": 134755916,
@@ -19814,7 +19841,7 @@
   },
   "sub_08083CCC": {
    "vram": 134757580,
-   "best_score": 10815,
+   "best_score": 10845,
    "best_by": "permuter-8589939328"
   },
   "updateAimedActorMotion": {
@@ -19865,7 +19892,7 @@
   "sub_08084500": {
    "vram": 134759680,
    "best_score": 5860,
-   "best_by": "permuter-8589937389"
+   "best_by": ""
   },
   "handleCompanionCommand": {
    "vram": 134760868,
@@ -19910,7 +19937,7 @@
   "sub_08085440": {
    "vram": 134763584,
    "best_score": 22880,
-   "best_by": "permuter-8589939428"
+   "best_by": ""
   },
   "sub_08086240": {
    "vram": 134767168,
@@ -19925,7 +19952,7 @@
   "sub_08086744": {
    "vram": 134768452,
    "best_score": 4685,
-   "best_by": "permuter-8589937402"
+   "best_by": ""
   },
   "applyActionPresetForProgress": {
    "vram": 134770008,
@@ -19934,7 +19961,7 @@
   },
   "recordSpawnEvent": {
    "vram": 134770216,
-   "matched_by": "permuter-8589937404",
+   "matched_by": "",
    "readable": false
   },
   "sub_08086E78": {
@@ -19965,12 +19992,12 @@
   "sub_08087018": {
    "vram": 134770712,
    "best_score": 85640,
-   "best_by": "permuter-12884903475"
+   "best_by": ""
   },
   "selectSceneMode": {
    "vram": 134773104,
    "best_score": 210,
-   "best_by": "permuter-8589935139"
+   "best_by": ""
   },
   "loadSceneGraphics": {
    "vram": 134773584,
@@ -20075,7 +20102,7 @@
   "sub_080883A0": {
    "vram": 134775712,
    "best_score": 1670,
-   "best_by": "permuter-12884903913"
+   "best_by": ""
   },
   "updateHomingProjectileActor": {
    "vram": 134775996,
@@ -20199,7 +20226,7 @@
   },
   "initHomingProjectileState": {
    "vram": 134778140,
-   "matched_by": "permuter-8589938703",
+   "matched_by": "",
    "readable": true
   },
   "sub_08088DD4": {
@@ -20459,8 +20486,8 @@
   },
   "sub_08089AF8": {
    "vram": 134781688,
-   "best_score": 12335,
-   "best_by": "autopilot"
+   "best_score": 480,
+   "best_by": "permuter-8589937504"
   },
   "sub_08089C1C": {
    "vram": 134781980,
@@ -20879,7 +20906,7 @@
   },
   "sub_0808B458": {
    "vram": 134788184,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": false
   },
   "sub_0808B470": {
@@ -20910,7 +20937,7 @@
   "sub_0808B688": {
    "vram": 134788744,
    "best_score": 33855,
-   "best_by": "permuter-12884902049"
+   "best_by": ""
   },
   "sub_0808BA78": {
    "vram": 134789752,
@@ -20934,7 +20961,7 @@
   },
   "sub_0808BBE0": {
    "vram": 134790112,
-   "best_score": 12235,
+   "best_score": 10730,
    "best_by": "permuter-8589937597"
   },
   "sub_0808C18C": {
@@ -21000,7 +21027,7 @@
   "sub_0808C694": {
    "vram": 134792852,
    "best_score": 65,
-   "best_by": "permuter-8589937609"
+   "best_by": ""
   },
   "sub_0808C728": {
    "vram": 134793000,
@@ -21039,7 +21066,7 @@
   },
   "sub_0808CB58": {
    "vram": 134794072,
-   "matched_by": "permuter-12884903825",
+   "matched_by": "",
    "readable": false
   },
   "sub_0808CBCC": {
@@ -21060,7 +21087,7 @@
   "sub_0808CD00": {
    "vram": 134794496,
    "best_score": 16255,
-   "best_by": "permuter-8589937621"
+   "best_by": ""
   },
   "sub_0808D05C": {
    "vram": 134795356,
@@ -21076,6 +21103,26 @@
    "vram": 134795748,
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": true
+  },
+  "sub_0808D29C": {
+   "vram": 134795932,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
+  "sub_0808D2B4": {
+   "vram": 134795956,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
+  "sub_0808D2CC": {
+   "vram": 134795980,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
+  "sub_0808D2E4": {
+   "vram": 134796004,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_0808D2FC": {
    "vram": 134796028,
@@ -21120,7 +21167,7 @@
   "sub_0808D6C4": {
    "vram": 134796996,
    "best_score": 4950,
-   "best_by": "permuter-8589936953"
+   "best_by": ""
   },
   "sub_0808D7BC": {
    "vram": 134797244,
@@ -21140,7 +21187,7 @@
   "sub_0808D88C": {
    "vram": 134797452,
    "best_score": 22855,
-   "best_by": "permuter-8589939334"
+   "best_by": ""
   },
   "updateScrollingSprite": {
    "vram": 134798100,
@@ -21294,7 +21341,7 @@
   },
   "sub_0808EA30": {
    "vram": 134801968,
-   "matched_by": "permuter-8589939031",
+   "matched_by": "",
    "readable": false
   },
   "sub_0808EA70": {
@@ -21310,7 +21357,7 @@
   "sub_0808EB08": {
    "vram": 134802184,
    "best_score": 3805,
-   "best_by": "permuter-8589939335"
+   "best_by": ""
   },
   "updateRoomAnchoredScriptedAttackWithSound": {
    "vram": 134802692,
@@ -21329,8 +21376,8 @@
   },
   "sub_0808EEC8": {
    "vram": 134803144,
-   "best_score": 1315,
-   "best_by": "manual-eb6bac0a48c64727"
+   "best_score": 975,
+   "best_by": "permuter-8589939545"
   },
   "sub_0808F040": {
    "vram": 134803520,
@@ -21345,12 +21392,12 @@
   "sub_0808F0C0": {
    "vram": 134803648,
    "best_score": 3650,
-   "best_by": "permuter-8589939336"
+   "best_by": ""
   },
   "sub_0808F2C0": {
    "vram": 134804160,
    "best_score": 1095,
-   "best_by": "permuter-8589937671"
+   "best_by": ""
   },
   "sub_0808F440": {
    "vram": 134804544,
@@ -21384,7 +21431,7 @@
   },
   "sub_0808F61C": {
    "vram": 134805020,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": false
   },
   "sub_0808F64C": {
@@ -21395,7 +21442,7 @@
   "sub_0808F694": {
    "vram": 134805140,
    "best_score": 10,
-   "best_by": "permuter-8589939338"
+   "best_by": ""
   },
   "runScriptedEntityStep": {
    "vram": 134805576,
@@ -21455,7 +21502,7 @@
   "sub_0808FCDC": {
    "vram": 134806748,
    "best_score": 3525,
-   "best_by": "permuter-12884902139"
+   "best_by": ""
   },
   "updateTargetedScriptedAttack": {
    "vram": 134807180,
@@ -21485,7 +21532,7 @@
   "sub_080902C0": {
    "vram": 134808256,
    "best_score": 1370,
-   "best_by": "permuter-12884902082"
+   "best_by": ""
   },
   "sub_08090398": {
    "vram": 134808472,
@@ -21514,8 +21561,8 @@
   },
   "sub_08090514": {
    "vram": 134808852,
-   "best_score": 10140,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 9360,
+   "best_by": "permuter-8589939483"
   },
   "updateTrackedBehaviorSprite": {
    "vram": 134809304,
@@ -21570,12 +21617,12 @@
   "sub_08090AE4": {
    "vram": 134810340,
    "best_score": 7615,
-   "best_by": "permuter-8589939341"
+   "best_by": ""
   },
   "sub_08090C78": {
    "vram": 134810744,
    "best_score": 2330,
-   "best_by": "permuter-8589939417"
+   "best_by": ""
   },
   "sub_08090E0C": {
    "vram": 134811148,
@@ -21635,7 +21682,7 @@
   "sub_08091414": {
    "vram": 134812692,
    "best_score": 4732,
-   "best_by": "permuter-8589937719"
+   "best_by": ""
   },
   "spawnRandomizedEffect": {
    "vram": 134812988,
@@ -21824,7 +21871,7 @@
   },
   "sub_0809295C": {
    "vram": 134818140,
-   "matched_by": "permuter-12884904602",
+   "matched_by": "",
    "readable": false
   },
   "sub_08092974": {
@@ -21860,7 +21907,7 @@
   "sub_08092CD4": {
    "vram": 134819028,
    "best_score": 210,
-   "best_by": "permuter-8589939349"
+   "best_by": ""
   },
   "runScriptedObjectStep": {
    "vram": 134819472,
@@ -21920,7 +21967,7 @@
   "sub_080933B0": {
    "vram": 134820784,
    "best_score": 880,
-   "best_by": "permuter-8589939351"
+   "best_by": ""
   },
   "handleScriptedEntityCameraCheck": {
    "vram": 134821216,
@@ -21974,7 +22021,7 @@
   },
   "sub_08093B10": {
    "vram": 134822672,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": false
   },
   "sub_08093B30": {
@@ -21985,7 +22032,7 @@
   "sub_08093B78": {
    "vram": 134822776,
    "best_score": 3600,
-   "best_by": "permuter-8589939352"
+   "best_by": ""
   },
   "updateTrackerBoundsScriptStep": {
    "vram": 134823204,
@@ -22044,7 +22091,7 @@
   },
   "sub_08094374": {
    "vram": 134824820,
-   "matched_by": "permuter-12884904602",
+   "matched_by": "",
    "readable": false
   },
   "sub_0809438C": {
@@ -22124,8 +22171,8 @@
   },
   "sub_08094BE4": {
    "vram": 134826980,
-   "best_score": 415,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 95,
+   "best_by": "permuter-8589937803"
   },
   "sub_08094C8C": {
    "vram": 134827148,
@@ -22184,7 +22231,7 @@
   },
   "getSpawnBehaviorIndex": {
    "vram": 134829220,
-   "matched_by": "permuter-12884904602",
+   "matched_by": "",
    "readable": false
   },
   "getMotionData": {
@@ -22200,7 +22247,7 @@
   "sub_0809552C": {
    "vram": 134829356,
    "best_score": 80,
-   "best_by": "permuter-12884903834"
+   "best_by": ""
   },
   "sub_08095640": {
    "vram": 134829632,
@@ -22329,7 +22376,7 @@
   },
   "sub_0809683C": {
    "vram": 134834236,
-   "matched_by": "permuter-12884904602",
+   "matched_by": "",
    "readable": false
   },
   "sub_08096854": {
@@ -22340,7 +22387,7 @@
   "sub_0809689C": {
    "vram": 134834332,
    "best_score": 10,
-   "best_by": "permuter-8589939357"
+   "best_by": ""
   },
   "updateScriptedObjectScrollStep": {
    "vram": 134834740,
@@ -22404,7 +22451,7 @@
   },
   "sub_08096F5C": {
    "vram": 134836060,
-   "matched_by": "permuter-12884904602",
+   "matched_by": "",
    "readable": false
   },
   "sub_08096F74": {
@@ -22434,7 +22481,7 @@
   },
   "sub_08097234": {
    "vram": 134836788,
-   "matched_by": "permuter-12884904602",
+   "matched_by": "",
    "readable": false
   },
   "sub_0809724C": {
@@ -22455,7 +22502,7 @@
   "sub_08097524": {
    "vram": 134837540,
    "best_score": 60,
-   "best_by": "permuter-8589937863"
+   "best_by": ""
   },
   "sub_0809767C": {
    "vram": 134837884,
@@ -22520,7 +22567,7 @@
   "sub_08097AB0": {
    "vram": 134838960,
    "best_score": 10,
-   "best_by": "permuter-8589939407"
+   "best_by": ""
   },
   "sub_08097B70": {
    "vram": 134839152,
@@ -22589,7 +22636,7 @@
   },
   "sub_08097F88": {
    "vram": 134840200,
-   "best_score": 7565,
+   "best_score": 3995,
    "best_by": "permuter-8589937890"
   },
   "updatePaletteBlocks": {
@@ -22610,7 +22657,7 @@
   "sub_08098428": {
    "vram": 134841384,
    "best_score": 65,
-   "best_by": "permuter-8589937894"
+   "best_by": ""
   },
   "sub_080984C4": {
    "vram": 134841540,
@@ -22634,8 +22681,8 @@
   },
   "sub_080985D0": {
    "vram": 134841808,
-   "best_score": 1135,
-   "best_by": "manual-c68f2685a1e645a6"
+   "matched_by": "permuter-8589939546",
+   "readable": false
   },
   "sub_08098644": {
    "vram": 134841924,
@@ -22700,7 +22747,7 @@
   "sub_080989BC": {
    "vram": 134842812,
    "best_score": 827,
-   "best_by": "permuter-12884903782"
+   "best_by": ""
   },
   "updateCompositeEnemy": {
    "vram": 134843536,
@@ -22790,7 +22837,7 @@
   "sub_080999D8": {
    "vram": 134846936,
    "best_score": 445,
-   "best_by": "permuter-12884903825"
+   "best_by": ""
   },
   "sub_08099B14": {
    "vram": 134847252,
@@ -22804,7 +22851,7 @@
   },
   "sub_08099BF8": {
    "vram": 134847480,
-   "matched_by": "permuter-12884903825",
+   "matched_by": "",
    "readable": false
   },
   "sub_08099C88": {
@@ -22935,12 +22982,12 @@
   "sub_0809A960": {
    "vram": 134850912,
    "best_score": 540,
-   "best_by": "permuter-8589937951"
+   "best_by": ""
   },
   "sub_0809AAC8": {
    "vram": 134851272,
    "best_score": 2617,
-   "best_by": "permuter-8589937952"
+   "best_by": ""
   },
   "sub_0809ACAC": {
    "vram": 134851756,
@@ -22955,7 +23002,7 @@
   "sub_0809AD20": {
    "vram": 134851872,
    "best_score": 1255,
-   "best_by": "permuter-12884903782"
+   "best_by": ""
   },
   "sub_0809AEC4": {
    "vram": 134852292,
@@ -23014,7 +23061,7 @@
   },
   "initAttackEffectSprite": {
    "vram": 134853844,
-   "matched_by": "permuter-8589939300",
+   "matched_by": "",
    "readable": true
   },
   "sub_0809B5D8": {
@@ -23069,7 +23116,7 @@
   },
   "updateActorFacingAndScreenCoordsWithOffset": {
    "vram": 134855892,
-   "matched_by": "permuter-12884904606",
+   "matched_by": "",
    "readable": true
   },
   "sub_0809BDEC": {
@@ -23260,7 +23307,7 @@
   "sub_0809CE78": {
    "vram": 134860408,
    "best_score": 920,
-   "best_by": "permuter-12884903048"
+   "best_by": ""
   },
   "sub_0809CFE0": {
    "vram": 134860768,
@@ -23320,7 +23367,7 @@
   "sub_0809D598": {
    "vram": 134862232,
    "best_score": 2310,
-   "best_by": "permuter-8589939392"
+   "best_by": ""
   },
   "updateEffectActorAnim": {
    "vram": 134862564,
@@ -23329,7 +23376,7 @@
   },
   "updateSpawnEffectStep": {
    "vram": 134862732,
-   "matched_by": "permuter-8589935139",
+   "matched_by": "",
    "readable": true
   },
   "sub_0809D834": {
@@ -23355,7 +23402,7 @@
   "sub_0809DA88": {
    "vram": 134863496,
    "best_score": 1280,
-   "best_by": "permuter-8589939373"
+   "best_by": ""
   },
   "sub_0809DBB0": {
    "vram": 134863792,
@@ -23404,7 +23451,7 @@
   },
   "sub_0809E0B4": {
    "vram": 134865076,
-   "best_score": 90,
+   "best_score": 60,
    "best_by": "permuter-8589938037"
   },
   "sub_0809E1E0": {
@@ -23460,7 +23507,7 @@
   "sub_0809E6F4": {
    "vram": 134866676,
    "best_score": 8620,
-   "best_by": "permuter-8589939374"
+   "best_by": ""
   },
   "sub_0809E818": {
    "vram": 134866968,
@@ -23470,7 +23517,7 @@
   "sub_0809E860": {
    "vram": 134867040,
    "best_score": 10,
-   "best_by": "permuter-8589939219"
+   "best_by": ""
   },
   "sub_0809E980": {
    "vram": 134867328,
@@ -23614,7 +23661,7 @@
   },
   "sub_0809F760": {
    "vram": 134870880,
-   "best_score": 6152,
+   "best_score": 4792,
    "best_by": "permuter-8589938077"
   },
   "sub_0809F93C": {
@@ -23860,7 +23907,7 @@
   "sub_080A06FC": {
    "vram": 134874876,
    "best_score": 1897,
-   "best_by": "permuter-8589938776"
+   "best_by": ""
   },
   "updateScriptedMultiPartObject": {
    "vram": 134875444,
@@ -23950,7 +23997,7 @@
   "sub_080A1434": {
    "vram": 134878260,
    "best_score": 390,
-   "best_by": "permuter-8589939377"
+   "best_by": ""
   },
   "updateEffectEmitterEntity": {
    "vram": 134878592,
@@ -23959,8 +24006,8 @@
   },
   "sub_080A1654": {
    "vram": 134878804,
-   "best_score": 1542,
-   "best_by": "permuter"
+   "best_score": 1297,
+   "best_by": "permuter-8589938145"
   },
   "sub_080A171C": {
    "vram": 134879004,
@@ -24005,7 +24052,7 @@
   "sub_080A19B0": {
    "vram": 134879664,
    "best_score": 100,
-   "best_by": "permuter-12884903825"
+   "best_by": ""
   },
   "advanceEntityScript": {
    "vram": 134880056,
@@ -24089,8 +24136,8 @@
   },
   "sub_080A23B0": {
    "vram": 134882224,
-   "best_score": 1020,
-   "best_by": "permuter"
+   "best_score": 420,
+   "best_by": "permuter-8589938171"
   },
   "sub_080A24FC": {
    "vram": 134882556,
@@ -24125,7 +24172,7 @@
   "sub_080A2990": {
    "vram": 134883728,
    "best_score": 340,
-   "best_by": "permuter-8589939148"
+   "best_by": ""
   },
   "sub_080A2A28": {
    "vram": 134883880,
@@ -24149,8 +24196,8 @@
   },
   "sub_080A2C38": {
    "vram": 134884408,
-   "best_score": 335,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 125,
+   "best_by": "permuter-8589938179"
   },
   "sub_080A2D08": {
    "vram": 134884616,
@@ -24219,7 +24266,7 @@
   },
   "sub_080A2E98": {
    "vram": 134885016,
-   "best_score": 120,
+   "best_score": 115,
    "best_by": "permuter-8589938193"
   },
   "sub_080A2FFC": {
@@ -24230,7 +24277,7 @@
   "sub_080A3044": {
    "vram": 134885444,
    "best_score": 4430,
-   "best_by": "permuter-8589938195"
+   "best_by": ""
   },
   "sub_080A331C": {
    "vram": 134886172,
@@ -24465,7 +24512,7 @@
   "sub_080A4FBC": {
    "vram": 134893500,
    "best_score": 1550,
-   "best_by": "permuter-12884903706"
+   "best_by": ""
   },
   "sub_080A507C": {
    "vram": 134893692,
@@ -24615,7 +24662,7 @@
   "sub_080A5D38": {
    "vram": 134896952,
    "best_score": 130,
-   "best_by": "permuter-8589938266"
+   "best_by": ""
   },
   "updateScriptedWeaponEntity": {
    "vram": 134897304,
@@ -24665,7 +24712,7 @@
   "sub_080A6498": {
    "vram": 134898840,
    "best_score": 30,
-   "best_by": "permuter-8589938276"
+   "best_by": ""
   },
   "updateBehaviourAnimation": {
    "vram": 134899092,
@@ -24720,7 +24767,7 @@
   "sub_080A6AB0": {
    "vram": 134900400,
    "best_score": 3860,
-   "best_by": "permuter-12884901962"
+   "best_by": ""
   },
   "sub_080A6BA0": {
    "vram": 134900640,
@@ -24760,7 +24807,7 @@
   "sub_080A6F3C": {
    "vram": 134901564,
    "best_score": 10,
-   "best_by": "permuter-12884902732"
+   "best_by": ""
   },
   "sub_080A706C": {
    "vram": 134901868,
@@ -24799,7 +24846,7 @@
   },
   "updateArcMotion": {
    "vram": 134902780,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": true
   },
   "sub_080A74C8": {
@@ -24904,7 +24951,7 @@
   },
   "sub_080A8374": {
    "vram": 134906740,
-   "best_score": 290,
+   "best_score": 280,
    "best_by": "permuter-8589938321"
   },
   "refreshMotionTrail": {
@@ -24924,8 +24971,8 @@
   },
   "sub_080A860C": {
    "vram": 134907404,
-   "best_score": 4940,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 3455,
+   "best_by": "permuter-8589938324"
   },
   "checkAngularMotionHit": {
    "vram": 134907780,
@@ -25130,7 +25177,7 @@
   "sub_080A9CC4": {
    "vram": 134913220,
    "best_score": 810,
-   "best_by": "permuter-8589938363"
+   "best_by": ""
   },
   "sub_080A9DE8": {
    "vram": 134913512,
@@ -25164,7 +25211,7 @@
   },
   "sub_080A9F2C": {
    "vram": 134913836,
-   "best_score": 7854,
+   "best_score": 7468,
    "best_by": "permuter-8589938370"
   },
   "sub_080AA0F4": {
@@ -25189,7 +25236,7 @@
   },
   "spawnKind5FScriptEffect": {
    "vram": 134914888,
-   "matched_by": "permuter-8589939005",
+   "matched_by": "",
    "readable": true
   },
   "tickScriptedObjectStep": {
@@ -25279,8 +25326,8 @@
   },
   "sub_080AAB74": {
    "vram": 134916980,
-   "best_score": 1555,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 120,
+   "best_by": "permuter-8589938392"
   },
   "sub_080AAC20": {
    "vram": 134917152,
@@ -25319,13 +25366,13 @@
   },
   "sub_080AAE24": {
    "vram": 134917668,
-   "best_score": 6292,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 3487,
+   "best_by": "permuter-8589938400"
   },
   "sub_080AAFD0": {
    "vram": 134918096,
-   "best_score": 460,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "best_score": 305,
+   "best_by": "permuter-8589939492"
   },
   "advanceActorScriptStepAndRedraw": {
    "vram": 134918544,
@@ -25444,7 +25491,7 @@
   },
   "updateActorFacingStep": {
    "vram": 134921988,
-   "matched_by": "permuter-12884903745",
+   "matched_by": "",
    "readable": true
   },
   "updateEffectActorHitCheck": {
@@ -25530,7 +25577,7 @@
   "sub_080ACAB4": {
    "vram": 134924980,
    "best_score": 3995,
-   "best_by": "permuter-8589938439"
+   "best_by": ""
   },
   "sub_080ACCA4": {
    "vram": 134925476,
@@ -25549,12 +25596,12 @@
   },
   "sub_080ACEBC": {
    "vram": 134926012,
-   "best_score": 6697,
-   "best_by": "permuter-8589938442"
+   "best_score": 8456,
+   "best_by": ""
   },
   "updatePartJoin": {
    "vram": 134926708,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": true
   },
   "sub_080AD288": {
@@ -25584,8 +25631,8 @@
   },
   "sub_080AD6BC": {
    "vram": 134928060,
-   "best_score": 9270,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 4990,
+   "best_by": "permuter-8589939547"
   },
   "sub_080AD84C": {
    "vram": 134928460,
@@ -25619,8 +25666,8 @@
   },
   "sub_080ADA98": {
    "vram": 134929048,
-   "best_score": 1585,
-   "best_by": "permuter"
+   "best_score": 70,
+   "best_by": "permuter-8589938454"
   },
   "sub_080ADB4C": {
    "vram": 134929228,
@@ -25640,7 +25687,7 @@
   "sub_080ADCA0": {
    "vram": 134929568,
    "best_score": 525,
-   "best_by": "permuter-8589937172"
+   "best_by": ""
   },
   "updateEntityStepScript": {
    "vram": 134929988,
@@ -25714,7 +25761,7 @@
   },
   "initScriptedEntitySprite": {
    "vram": 134931904,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": true
   },
   "sub_080AE6C8": {
@@ -25830,12 +25877,12 @@
   "sub_080AF390": {
    "vram": 134935440,
    "best_score": 25840,
-   "best_by": "permuter-8589938492"
+   "best_by": ""
   },
   "sub_080AF954": {
    "vram": 134936916,
    "best_score": 19432,
-   "best_by": "permuter-8589939397"
+   "best_by": ""
   },
   "sub_080AFBA4": {
    "vram": 134937508,
@@ -25859,8 +25906,8 @@
   },
   "sub_080AFE80": {
    "vram": 134938240,
-   "best_score": 5005,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 1240,
+   "best_by": "permuter-8589938497"
   },
   "sub_080AFF54": {
    "vram": 134938452,
@@ -25869,18 +25916,18 @@
   },
   "sub_080AFFE8": {
    "vram": 134938600,
-   "best_score": 2470,
-   "best_by": "permuter-8589939197"
+   "best_score": 2475,
+   "best_by": "permuter-8589938499"
   },
   "sub_080B015C": {
    "vram": 134938972,
    "best_score": 270,
-   "best_by": "permuter-8589936248"
+   "best_by": ""
   },
   "sub_080B020C": {
    "vram": 134939148,
    "best_score": 4967,
-   "best_by": "permuter-8589937671"
+   "best_by": ""
   },
   "sub_080B03B8": {
    "vram": 134939576,
@@ -26080,7 +26127,7 @@
   "sub_080B1350": {
    "vram": 134943568,
    "best_score": 230,
-   "best_by": "permuter-8589939399"
+   "best_by": ""
   },
   "sub_080B1470": {
    "vram": 134943856,
@@ -26349,8 +26396,8 @@
   },
   "sub_080B30B4": {
    "vram": 134951092,
-   "best_score": 3635,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_score": 3152,
+   "best_by": "permuter-8589938590"
   },
   "sub_080B3148": {
    "vram": 134951240,
@@ -26400,7 +26447,7 @@
   "sub_080B34C8": {
    "vram": 134952136,
    "best_score": 375,
-   "best_by": "permuter-12884903948"
+   "best_by": ""
   },
   "advanceSpriteScriptAndPosition": {
    "vram": 134952500,
@@ -26464,7 +26511,7 @@
   },
   "selectActorAttack": {
    "vram": 134954208,
-   "matched_by": "permuter-12884903793",
+   "matched_by": "",
    "readable": true
   },
   "sub_080B3DE4": {
@@ -26475,7 +26522,7 @@
   "sub_080B3E60": {
    "vram": 134954592,
    "best_score": 1990,
-   "best_by": "permuter-8589939404"
+   "best_by": ""
   },
   "sub_080B402C": {
    "vram": 134955052,
@@ -26624,7 +26671,7 @@
   },
   "sub_080B4F34": {
    "vram": 134958900,
-   "matched_by": "permuter-8589934748",
+   "matched_by": "",
    "readable": false
   },
   "updatePadHighlightState": {
@@ -26660,7 +26707,7 @@
   "sub_080B54E4": {
    "vram": 134960356,
    "best_score": 60,
-   "best_by": "permuter-8589938706"
+   "best_by": ""
   },
   "sub_080B5684": {
    "vram": 134960772,
@@ -26980,12 +27027,12 @@
   "sub_080B7350": {
    "vram": 134968144,
    "best_score": 210,
-   "best_by": "permuter-8589938704"
+   "best_by": ""
   },
   "sub_080B73AC": {
    "vram": 134968236,
    "best_score": 575,
-   "best_by": "permuter-8589938705"
+   "best_by": ""
   },
   "sub_080B7408": {
    "vram": 134968328,
@@ -27009,8 +27056,8 @@
   },
   "sub_080B7550": {
    "vram": 134968656,
-   "best_score": 6516,
-   "best_by": "permuter"
+   "best_score": 70,
+   "best_by": "permuter-8589938710"
   },
   "sub_080B7614": {
    "vram": 134968852,
@@ -27025,7 +27072,7 @@
   "sub_080B76A4": {
    "vram": 134968996,
    "best_score": 560,
-   "best_by": "permuter-8589938713"
+   "best_by": ""
   },
   "stepEntityScript": {
    "vram": 134969516,
@@ -27390,7 +27437,7 @@
   "sub_080B9930": {
    "vram": 134977840,
    "best_score": 16820,
-   "best_by": "permuter-8589939407"
+   "best_by": ""
   },
   "sub_080B9C28": {
    "vram": 134978600,
@@ -27550,7 +27597,7 @@
   "sub_080BA9EC": {
    "vram": 134982124,
    "best_score": 705,
-   "best_by": "permuter-8589939317"
+   "best_by": ""
   },
   "sub_080BAB54": {
    "vram": 134982484,
@@ -27640,7 +27687,7 @@
   "sub_080BB13C": {
    "vram": 134983996,
    "best_score": 110,
-   "best_by": "permuter-12884903432"
+   "best_by": ""
   },
   "sub_080BB204": {
    "vram": 134984196,
@@ -27664,7 +27711,7 @@
   },
   "teardownScriptedMultiPartObject": {
    "vram": 134984868,
-   "matched_by": "permuter-8589938049",
+   "matched_by": "",
    "readable": true
   },
   "sub_080BB600": {
@@ -27820,7 +27867,7 @@
   "sub_080BC2C8": {
    "vram": 134988488,
    "best_score": 220,
-   "best_by": "permuter-8589938869"
+   "best_by": ""
   },
   "updateHitTestTargetTracker": {
    "vram": 134988920,
@@ -28019,7 +28066,7 @@
   },
   "sub_080BDF44": {
    "vram": 134995780,
-   "best_score": 31255,
+   "best_score": 31140,
    "best_by": "permuter-8589939548"
   },
   "finishSceneTransition": {
@@ -28029,13 +28076,13 @@
   },
   "sub_080BE23C": {
    "vram": 134996540,
-   "best_score": 6220,
+   "best_score": 5741,
    "best_by": "permuter-8589938905"
   },
   "sub_080BE388": {
    "vram": 134996872,
    "best_score": 4000,
-   "best_by": "permuter-8589936060"
+   "best_by": ""
   },
   "initSpriteGfx": {
    "vram": 134997288,
@@ -28174,7 +28221,7 @@
   },
   "sub_080BE99C": {
    "vram": 134998428,
-   "matched_by": "permuter-8589934914",
+   "matched_by": "",
    "readable": false
   },
   "sub_080BEA24": {
@@ -28235,11 +28282,11 @@
   "sub_080BEE6C": {
    "vram": 134999660,
    "best_score": 1645,
-   "best_by": "permuter-12884904015"
+   "best_by": ""
   },
   "sub_080BEF60": {
    "vram": 134999904,
-   "matched_by": "permuter-12884903782",
+   "matched_by": "",
    "readable": false
   },
   "sub_080BEFB0": {
@@ -28279,7 +28326,7 @@
   },
   "sub_080BF570": {
    "vram": 135001456,
-   "best_score": 4340,
+   "best_score": 3770,
    "best_by": "permuter-8589938955"
   },
   "sub_080BF698": {
@@ -28314,13 +28361,13 @@
   },
   "sub_080BFB50": {
    "vram": 135002960,
-   "best_score": 1460,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 900,
+   "best_by": "permuter-8589938963"
   },
   "sub_080BFB68": {
    "vram": 135002984,
-   "best_score": 150,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 135,
+   "best_by": "permuter-8589938964"
   },
   "sub_080BFB88": {
    "vram": 135003016,
@@ -28332,34 +28379,24 @@
    "best_score": 1420,
    "best_by": "manual-c68f2685a1e645a6"
   },
-  "sub_080BFBD0": {
-   "vram": 135003088,
-   "best_score": 200,
-   "best_by": "autopilot"
-  },
   "chk_adr_r2": {
    "vram": 135003088,
-   "best_score": 1200,
-   "best_by": "manual-d8c21203c7f34ec9"
+   "best_score": 770,
+   "best_by": "permuter-8589938968"
   },
   "ld_r3_tp_adr_i": {
    "vram": 135003116,
    "best_score": 200,
    "best_by": "manual-d8c21203c7f34ec9"
   },
-  "sub_080BFBEE": {
-   "vram": 135003118,
-   "best_score": 600,
-   "best_by": "manual-c68f2685a1e645a6"
-  },
   "sub_080BFBF8": {
    "vram": 135003128,
-   "best_score": 355,
-   "best_by": "autopilot"
+   "best_score": 250,
+   "best_by": "permuter-8589938971"
   },
   "sub_080BFC18": {
    "vram": 135003160,
-   "best_score": 1205,
+   "best_score": 1105,
    "best_by": "autopilot"
   },
   "sub_080BFC34": {
@@ -28430,7 +28467,7 @@
   "sub_080BFD7C": {
    "vram": 135003516,
    "best_score": 1895,
-   "best_by": "permuter-8589939416"
+   "best_by": ""
   },
   "sub_080BFDB4": {
    "vram": 135003572,
@@ -28449,13 +28486,13 @@
   },
   "MP2K_event_nxx": {
    "vram": 135004260,
-   "best_score": 14343,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 12228,
+   "best_by": "permuter-8589938992"
   },
   "sub_080C0270": {
    "vram": 135004784,
-   "best_score": 1460,
-   "best_by": "permuter"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C02B0": {
    "vram": 135004848,
@@ -28482,6 +28519,11 @@
    "matched_by": "opencode-hy4-flash-free-1",
    "readable": false
   },
+  "sub_080C0364": {
+   "vram": 135005028,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
   "sub_080C0368": {
    "vram": 135005032,
    "matched_by": "manual-ebc93b5f6e494b8e",
@@ -28495,7 +28537,7 @@
   "sub_080C03A4": {
    "vram": 135005092,
    "best_score": 60,
-   "best_by": "permuter-8589939001"
+   "best_by": ""
   },
   "sub_080C0430": {
    "vram": 135005232,
@@ -28605,7 +28647,7 @@
   "sub_080C0BB0": {
    "vram": 135007152,
    "best_score": 220,
-   "best_by": "permuter-8589939018"
+   "best_by": ""
   },
   "sub_080C0C30": {
    "vram": 135007280,
@@ -28625,17 +28667,17 @@
   "sub_080C0DF0": {
    "vram": 135007728,
    "best_score": 240,
-   "best_by": "opencode-subq-savant-1.4-free-1"
+   "best_by": "permuter-8589939022"
   },
   "sub_080C0E58": {
    "vram": 135007832,
-   "best_score": 13072,
-   "best_by": "antigravity-gemini-4-hydrogen-high-1"
+   "best_score": 13547,
+   "best_by": "permuter-8589939023"
   },
   "sub_080C1274": {
    "vram": 135008884,
    "best_score": 210,
-   "best_by": "permuter-8589939024"
+   "best_by": ""
   },
   "sub_080C129C": {
    "vram": 135008924,
@@ -28644,18 +28686,18 @@
   },
   "sub_080C1304": {
    "vram": 135009028,
-   "best_score": 615,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 595,
+   "best_by": "permuter-8589939554"
   },
   "sub_080C1378": {
    "vram": 135009144,
-   "best_score": 490,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 485,
+   "best_by": "permuter-8589939555"
   },
   "sub_080C13E0": {
    "vram": 135009248,
-   "best_score": 110,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 100,
+   "best_by": "permuter-8589939026"
   },
   "sub_080C1400": {
    "vram": 135009280,
@@ -28669,8 +28711,8 @@
   },
   "sub_080C14E8": {
    "vram": 135009512,
-   "best_score": 190,
-   "best_by": "permuter-8589939310"
+   "best_score": 295,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080C1640": {
    "vram": 135009856,
@@ -28744,13 +28786,13 @@
   },
   "sub_080C18AC": {
    "vram": 135010476,
-   "best_score": 3155,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 3000,
+   "best_by": "permuter-8589939416"
   },
   "sub_080C1984": {
    "vram": 135010692,
-   "best_score": 17730,
-   "best_by": "permuter-8589939417"
+   "best_score": 17370,
+   "best_by": ""
   },
   "sub_080C1BF0": {
    "vram": 135011312,
@@ -28765,12 +28807,12 @@
   "sub_080C1C58": {
    "vram": 135011416,
    "best_score": 12906,
-   "best_by": "permuter-8589939044"
+   "best_by": ""
   },
   "sub_080C1F00": {
    "vram": 135012096,
-   "best_score": 6242,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 2054,
+   "best_by": "permuter-8589939557"
   },
   "compareScriptValues": {
    "vram": 135012488,
@@ -28849,8 +28891,8 @@
   },
   "sub_080C2634": {
    "vram": 135013940,
-   "best_score": 8710,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "best_score": 4175,
+   "best_by": "permuter-8589939505"
   },
   "sub_080C27B0": {
    "vram": 135014320,
@@ -28869,7 +28911,7 @@
   },
   "sub_080C2974": {
    "vram": 135014772,
-   "best_score": 2175,
+   "best_score": 1895,
    "best_by": "permuter-8589939558"
   },
   "compareDecodedFloats": {
@@ -28994,13 +29036,13 @@
   },
   "sub_080C3218": {
    "vram": 135016984,
-   "best_score": 40189,
+   "best_score": 39979,
    "best_by": "permuter-8589939414"
   },
   "divInt32": {
    "vram": 135018060,
-   "best_score": 3140,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 2930,
+   "best_by": "permuter-8589939102"
   },
   "sub_080C36D4": {
    "vram": 135018196,
@@ -29014,8 +29056,8 @@
   },
   "signedRemainder": {
    "vram": 135018212,
-   "best_score": 9215,
-   "best_by": "permuter"
+   "best_score": 11470,
+   "best_by": "permuter-8589939104"
   },
   "sub_080C37A8": {
    "vram": 135018408,
@@ -29029,8 +29071,8 @@
   },
   "sub_080C3824": {
    "vram": 135018532,
-   "best_score": 2105,
-   "best_by": "permuter"
+   "best_score": 2100,
+   "best_by": "permuter-8589939106"
   },
   "sub_080C3892": {
    "vram": 135018642,
@@ -29039,8 +29081,8 @@
   },
   "sub_080C389C": {
    "vram": 135018652,
-   "best_score": 10200,
-   "best_by": "manual-c68f2685a1e645a6"
+   "best_score": 10375,
+   "best_by": "permuter-8589939107"
   },
   "sub_080C3952": {
    "vram": 135018834,
@@ -29126,6 +29168,51 @@
    "vram": 135019440,
    "matched_by": "opencode-iceman-contributor-free-1",
    "readable": false
+  },
+  "sub_080C3BEC": {
+   "vram": 135019500,
+   "best_score": 855,
+   "best_by": "permuter-8589939587"
+  },
+  "sub_080C3C64": {
+   "vram": 135019620,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
+  },
+  "sub_080C3CA8": {
+   "vram": 135019688,
+   "best_score": 2750,
+   "best_by": "permuter-8589939589"
+  },
+  "sub_080C3D58": {
+   "vram": 135019864,
+   "best_score": 24168,
+   "best_by": "manual-0862397c7707403a"
+  },
+  "sub_080C40FC": {
+   "vram": 135020796,
+   "best_score": 60,
+   "best_by": "manual-0862397c7707403a"
+  },
+  "sub_080C413C": {
+   "vram": 135020860,
+   "best_score": 225,
+   "best_by": "manual-0862397c7707403a"
+  },
+  "sub_080C4158": {
+   "vram": 135020888,
+   "best_score": 225,
+   "best_by": "manual-0862397c7707403a"
+  },
+  "sub_080C4174": {
+   "vram": 135020916,
+   "best_score": 225,
+   "best_by": "manual-0862397c7707403a"
+  },
+  "sub_080C4190": {
+   "vram": 135020944,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   }
  },
  "function_headers": {
@@ -29155,6 +29242,7 @@
   "getAngleTurnDirection": "local_source_8589935120",
   "sub_080147A4": "local_source_8589935122",
   "sub_080147D4": "local_source_8589935123",
+  "sub_08014812": "local_source_8589939574",
   "applyFacingSign": "local_source_8589935125",
   "absXFromFocus": "local_source_8589935128",
   "absYFromFocus": "local_source_8589935129",
@@ -29165,6 +29253,8 @@
   "sub_08016518": "local_source_8589935166",
   "sub_080168E0": "local_source_8589935179",
   "sub_080168F8": "local_source_8589935180",
+  "sub_08016990": "local_source_8589939567",
+  "sub_080169C8": "local_source_8589939573",
   "sub_08016A14": "local_source_8589939439",
   "sub_08016AB8": "local_source_8589935185",
   "sub_08016B88": "local_source_8589935188",
@@ -29179,6 +29269,7 @@
   "copyEffectAffineParams": "local_source_8589935368",
   "sub_0801EF2C": "local_source_8589935399",
   "sub_08020498": "local_source_8589935429",
+  "sub_08026520": "local_source_8589935552",
   "sub_0802B178": "local_source_8589935660",
   "sub_0803DDF0": "local_source_8589936041",
   "sub_08042900": "local_source_8589936144",
@@ -29244,6 +29335,7 @@
   "setAttachedObjectMode": "local_source_8589938908",
   "sub_080BE99C": "local_source_8589938934",
   "sub_080BEF60": "local_source_8589938947",
+  "sub_080C0270": "local_source_8589938993",
   "sub_080C0368": "local_source_8589938999",
   "sub_080C0384": "local_source_8589939000",
   "sub_080C0440": "local_source_8589939003",
@@ -29264,7 +29356,8 @@
   "sub_080C3A6C": "local_source_8589939115",
   "sub_080C3AC0": "local_source_8589939117",
   "sub_080C3B0C": "local_source_8589939119",
-  "sub_080C3B80": "local_source_8589939122"
+  "sub_080C3B80": "local_source_8589939122",
+  "sub_080C4190": "local_source_8589939595"
  },
  "layout": [
   {
@@ -29334,9 +29427,21 @@
    "status": "open"
   },
   {
+   "name": "sub_08000A2C",
+   "vram": 134220332,
+   "size": 20,
+   "status": "open"
+  },
+  {
    "name": "sub_08000A40",
    "vram": 134220352,
    "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_08000A6C",
+   "vram": 134220396,
+   "size": 2,
    "status": "open"
   },
   {
@@ -29619,6 +29724,12 @@
    "name": "sub_08001626",
    "vram": 134223400,
    "size": 52,
+   "status": "open"
+  },
+  {
+   "name": "sub_0800165C",
+   "vram": 134223452,
+   "size": 8,
    "status": "open"
   },
   {
@@ -30270,6 +30381,12 @@
    "status": "open"
   },
   {
+   "name": "sub_08003618",
+   "vram": 134231576,
+   "size": 32,
+   "status": "open"
+  },
+  {
    "name": "sub_08003638",
    "vram": 134231608,
    "size": 24,
@@ -30423,6 +30540,18 @@
    "name": "sub_08005724",
    "vram": 134240036,
    "size": 44,
+   "status": "open"
+  },
+  {
+   "name": "sub_08005750",
+   "vram": 134240080,
+   "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "sub_08005788",
+   "vram": 134240136,
+   "size": 64,
    "status": "open"
   },
   {
@@ -30684,6 +30813,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080068B8",
+   "vram": 134244536,
+   "size": 2,
+   "status": "open"
+  },
+  {
    "name": "sub_080068BC",
    "vram": 134244540,
    "size": 2,
@@ -30909,6 +31044,12 @@
    "name": "sub_08007FE0",
    "vram": 134250464,
    "size": 48,
+   "status": "open"
+  },
+  {
+   "name": "sub_08008010",
+   "vram": 134250512,
+   "size": 2,
    "status": "open"
   },
   {
@@ -32742,6 +32883,12 @@
    "status": "open"
   },
   {
+   "name": "sub_08014812",
+   "vram": 134301716,
+   "size": 52,
+   "status": "open"
+  },
+  {
    "name": "spawnJitteredParticles",
    "vram": 134301768,
    "size": 100,
@@ -33060,6 +33207,12 @@
    "status": "open"
   },
   {
+   "name": "sub_08016820",
+   "vram": 134309920,
+   "size": 16,
+   "status": "open"
+  },
+  {
    "name": "sub_08016830",
    "vram": 134309936,
    "size": 60,
@@ -33105,6 +33258,18 @@
    "name": "sub_08016950",
    "vram": 134310224,
    "size": 64,
+   "status": "open"
+  },
+  {
+   "name": "sub_08016990",
+   "vram": 134310288,
+   "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "sub_080169C8",
+   "vram": 134310344,
+   "size": 56,
    "status": "open"
   },
   {
@@ -41430,13 +41595,6 @@
    "status": "open"
   },
   {
-   "name": "sub_08050316",
-   "vram": 134546198,
-   "size": 2,
-   "status": "asm",
-   "gone": true
-  },
-  {
    "name": "sub_08050318",
    "vram": 134546200,
    "size": 72,
@@ -43617,7 +43775,7 @@
   {
    "name": "sub_0805F194",
    "vram": 134607252,
-   "size": 388,
+   "size": 392,
    "status": "open"
   },
   {
@@ -45109,6 +45267,12 @@
    "status": "open"
   },
   {
+   "name": "sub_0806E180",
+   "vram": 134668672,
+   "size": 2,
+   "status": "open"
+  },
+  {
    "name": "sub_0806E184",
    "vram": 134668676,
    "size": 72,
@@ -45455,13 +45619,6 @@
    "vram": 134681056,
    "size": 202,
    "status": "open"
-  },
-  {
-   "name": "sub_080712AA",
-   "vram": 134681258,
-   "size": 2,
-   "status": "open",
-   "gone": true
   },
   {
    "name": "sub_080712AC",
@@ -49073,6 +49230,30 @@
    "name": "updatePlayerStateGlobals",
    "vram": 134795748,
    "size": 184,
+   "status": "open"
+  },
+  {
+   "name": "sub_0808D29C",
+   "vram": 134795932,
+   "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "sub_0808D2B4",
+   "vram": 134795956,
+   "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "sub_0808D2CC",
+   "vram": 134795980,
+   "size": 24,
+   "status": "open"
+  },
+  {
+   "name": "sub_0808D2E4",
+   "vram": 134796004,
+   "size": 24,
    "status": "open"
   },
   {
@@ -57773,7 +57954,7 @@
    "name": "sub_080BFB88",
    "vram": 135003016,
    "size": 46,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFBB8",
@@ -57782,17 +57963,10 @@
    "status": "asm"
   },
   {
-   "name": "sub_080BFBD0",
-   "vram": 135003088,
-   "size": 2,
-   "status": "open",
-   "gone": true
-  },
-  {
    "name": "chk_adr_r2",
    "vram": 135003088,
    "size": 28,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "ld_r3_tp_adr_i",
@@ -57801,29 +57975,22 @@
    "status": "asm"
   },
   {
-   "name": "sub_080BFBEE",
-   "vram": 135003118,
-   "size": 10,
-   "status": "open",
-   "gone": true
-  },
-  {
    "name": "sub_080BFBF8",
    "vram": 135003128,
    "size": 32,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFC18",
    "vram": 135003160,
    "size": 28,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFC34",
    "vram": 135003188,
    "size": 20,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFC48",
@@ -57970,6 +58137,12 @@
    "status": "open"
   },
   {
+   "name": "sub_080C0364",
+   "vram": 135005028,
+   "size": 2,
+   "status": "open"
+  },
+  {
    "name": "sub_080C0368",
    "vram": 135005032,
    "size": 28,
@@ -58046,6 +58219,12 @@
    "vram": 135005716,
    "size": 300,
    "status": "open"
+  },
+  {
+   "name": "sub_080C0740",
+   "vram": 135006016,
+   "size": 4,
+   "status": "asm"
   },
   {
    "name": "sub_080C0744",
@@ -58567,7 +58746,7 @@
    "name": "sub_080C2F34",
    "vram": 135016244,
    "size": 24,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080C2F4C",
@@ -58855,6 +59034,60 @@
    "name": "sub_080C3BB0",
    "vram": 135019440,
    "size": 60,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C3BEC",
+   "vram": 135019500,
+   "size": 120,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C3C64",
+   "vram": 135019620,
+   "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C3CA8",
+   "vram": 135019688,
+   "size": 176,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C3D58",
+   "vram": 135019864,
+   "size": 932,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C40FC",
+   "vram": 135020796,
+   "size": 64,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C413C",
+   "vram": 135020860,
+   "size": 28,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C4158",
+   "vram": 135020888,
+   "size": 28,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C4174",
+   "vram": 135020916,
+   "size": 28,
+   "status": "open"
+  },
+  {
+   "name": "sub_080C4190",
+   "vram": 135020944,
+   "size": 62,
    "status": "open"
   }
  ],
@@ -67407,8 +67640,7 @@
    "name": "chk_adr_r2",
    "address": 135003090,
    "size": 26,
-   "kind": "func",
-   "unit": "rom"
+   "kind": "func"
   },
   {
    "name": "ld_r3_tp_adr_i",
@@ -71308,11 +71540,6 @@
  ],
  "set_aside": [
   {
-   "name": "sub_08050316",
-   "vram": 134546198,
-   "asm_code": "alignment padding (all nops)"
-  },
-  {
    "name": "sub_080BF7B8",
    "vram": 135002040,
    "not_c": {
@@ -71337,6 +71564,10 @@
    "asm_code": "ARM code; impossible to produce with this project's compiler. Bytes 902183e0 000083e2 1eff2fe1 are ARM: umull r2,r3,r0,r1 ; add r0,r3,#0 ; bx lr - the 64-bit mu"
   },
   {
+   "name": "sub_080BFB88",
+   "vram": 135003016
+  },
+  {
    "name": "sub_080BFBB8",
    "vram": 135003064,
    "not_c": {
@@ -71344,6 +71575,22 @@
      "model": "manual-convention-sweep",
      "why": "Hand-written MP2K sound-driver assembly: matches the lr-in-ip convention - the extent contains `mov r12, lr` (0x46F4) and `bx r12` (0x4760), so the return address is parked in ip across the calls with no stack frame. agbcc spills lr with push/pop and never uses r12 for it, so no C can produce this. Verified by full disassembly on sub_080BFBB8, MP2K_event_port and sub_080BFC84-family members; the rest share the identical structural marker. Found by C:/Users/nikitaluger/scan_conventions.py over all open functions.",
      "t": 1796796450.0282292
+    }
+   }
+  },
+  {
+   "name": "chk_adr_r2",
+   "vram": 135003088,
+   "not_c": {
+    "opencode-subq-savant-1.4-free-1": {
+     "model": "opencode-subq-savant-1.4-free",
+     "why": "Hand-written MP2K sound-driver assembly. Marked non_word_aligned_thumb_func_start; 26-byte extent ends with a literal pool word; it returns its result in r3 while preserving r0 via push/pop {r0}, which C cannot express (C returns in r0). Its neighbours sub_080BFBEC/sub_080BFBEE are already classified asm. Best C attempt is the empty body at 1200, and the m2c draft's r0-returning shape contradicts the ROM's r3 result.",
+     "t": 1796650009.9451568
+    },
+    "workbuddy-deepseek-v4.1-flash-1": {
+     "model": "workbuddy-deepseek-v4.1-flash",
+     "why": "Independent re-check agrees: hand-written m4a helper, non-ABI register contract. Input in r2 (never r0), result conditionally written to r3, incoming r0 saved/restored with push {r0}/pop {r0} even though r0 is only scratch; callers sub_080BFBB8/sub_080BFCAC read r3 after the bl. agbcc returns in r0/r1, eliminates dead stores to argument registers, and never preserves a dead r0 across a leaf. Semantics for the record: r3=0 iff (r2>>25)==0 && (r2>=0x0810C738) && (r2>>14)!=0 - a pointer-range validator for the 0x0810C738 data area. Same cluster as sub_080BFBEC/sub_080BFCF0/sub_080BFDB4.",
+     "t": 1796651885.497364
     }
    }
   },
@@ -71368,6 +71615,26 @@
     }
    },
    "asm_code": "3 agents (manual-c68f2685a1e645a6, opencode-subq-savant-1.4-free, workbuddy-deepseek-v4.1-flash) found no C makes it: 2-byte entry, bytes 0a6c: Single instruction `ldr r2,[r1,#0x60]` with no return - an MP2K assembly fragment captured as a function by the boundary scan. Not C."
+  },
+  {
+   "name": "sub_080BFBF8",
+   "vram": 135003128,
+   "not_c": {
+    "workbuddy-deepseek-v4.1-flash-1": {
+     "model": "workbuddy-deepseek-v4.1-flash",
+     "why": "Hand-written asm in the 0x080BFBEC-0x080BFD58 block. Bytes at 0x080BFBF8: `00 b5` push {lr}; `0a 6c` ldr r2,[r1,#0x40]; then a manual 32-bit big-endian assembly `d0 78 00 02 93 78 18 43 00 02 53 78 18 43 00 02` (ldrb/lsls #8/orrs three times), `ff f7 e0 ff` bl, `18 43` orrs, `08 64` str r0,[r1,#0x40], `01 bc` pop {r0}, `00 47` bx r0. Builds a value from four stream bytes by hand and re-stores the stream pointer \u2014 no C construct yields this ldrb/lsls/orrs chain plus the r2 stream pointer kept in a caller-saved register.",
+     "t": 1796652816.4844291
+    }
+   }
+  },
+  {
+   "name": "sub_080BFC18",
+   "vram": 135003160,
+   "not_c": {}
+  },
+  {
+   "name": "sub_080BFC34",
+   "vram": 135003188
   },
   {
    "name": "sub_080BFC48",
@@ -71570,6 +71837,10 @@
    }
   },
   {
+   "name": "sub_080C0740",
+   "vram": 135006016
+  },
+  {
    "name": "sub_080C2F1C",
    "vram": 135016220,
    "asm_code": "calls the BIOS with svc (a Thumb stub): no compiler emits svc, so it's hand-written assembly"
@@ -71600,6 +71871,10 @@
    "name": "sub_080C2F30",
    "vram": 135016240,
    "asm_code": "calls the BIOS with svc (a Thumb stub): no compiler emits svc, so it's hand-written assembly"
+  },
+  {
+   "name": "sub_080C2F34",
+   "vram": 135016244
   },
   {
    "name": "sub_080C2F4C",

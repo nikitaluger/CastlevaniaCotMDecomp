@@ -5,7 +5,7 @@ extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
-extern void setAnimationFrame(u8 *, u8 *, s32, s32);
+extern void setAnimationFrame(u8 *,  u8 *);
 extern void registerScriptObject(u8 *, s32);
 extern void updateRefSprite(void *);
 extern void sub_080149A4(void *, void *, u16 *, u16, s32);
@@ -145,7 +145,7 @@ void sub_0802939C(struct RefSpawnThread *thread)
     sub_080149A4(sprite, work, (u16 *)(anim + 0x1C), 0x28, 0x3C);
     facingSign = getSpriteFacingSign(sprite);
     work->velX = facingSign > 0 ? 0xD000 : (u32)0xFFFF3000;
-    setAnimationFrame(sprite, anim, 0, 1);
+    setAnimationFrame(sprite,  anim);
     registerScriptObject((u8 *)thread, 0);
     thread->flags |= 0x1000;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
