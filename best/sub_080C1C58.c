@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 extern void sub_080C1764(u32 *);
 extern void sub_080C18AC(void *, void *);
-extern s64 sub_080C37B4(u32, u32, u32, u32);
+extern s64 __muldi3(u32, u32, u32, u32);
 
 void sub_080C1C58(s32 wordA0, s32 wordA1, s32 wordB0, s32 wordB1) {
     u8 packedA[0x14];
@@ -136,16 +136,16 @@ block_30:
                 {
                     u32 pb3;
                     pb3 = ((u32 *)packedB)[3];
-                    p1 = sub_080C37B4(pb3, sp50, (u32)temp_r0_2, sp58);
+                    p1 = __muldi3(pb3, sp50, (u32)temp_r0_2, sp58);
                 }
                 sp5C = (u32) p1;
-                p2 = sub_080C37B4(sp54, sp58, (u32)temp_r0_2, sp50);
+                p2 = __muldi3(sp54, sp58, (u32)temp_r0_2, sp50);
                 {
                     u32 pb3b;
                     pb3b = ((u32 *)packedB)[3];
-                    p3 = sub_080C37B4(pb3b, sp58, sp4C, sp50);
+                    p3 = __muldi3(pb3b, sp58, sp4C, sp50);
                 }
-                p4 = sub_080C37B4(sp54, sp58, sp4C, sp50);
+                p4 = __muldi3(sp54, sp58, sp4C, sp50);
                 sp68 = (u32) (p4 >> 32);
                 sp64 = (u32) p4;
                 sp70 = 0;

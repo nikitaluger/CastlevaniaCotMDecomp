@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 616" width="880" height="616" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">4,354 / 4,907 functions matched (88.7%)</title>
+<title id="title">4,386 / 4,904 functions matched (89.4%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; dark: open; red: set aside.</desc>
 <rect width="880" height="616" fill="#0d1117"/>
 <text x="18" y="42" font-size="26" font-weight="600" fill="#e6edf3">DRACULA AGB1</text>
 <text x="18" y="66" font-size="13" fill="#8b949e">gba · code matched byte for byte</text>
-<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">88.7%</text>
-<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">4,354 / 4,907 functions · 560,190 / 800,510 bytes</text>
+<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">89.4%</text>
+<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">4,386 / 4,904 functions · 568,362 / 800,128 bytes</text>
 <rect x="12" y="80" width="856" height="6" rx="3" fill="#161b22"/>
 <rect x="12" y="80" width="856.00" height="6" rx="3" fill="#d29922"/>
-<rect x="12" y="80" width="759.53" height="6" rx="3" fill="#3fb950"/>
+<rect x="12" y="80" width="765.58" height="6" rx="3" fill="#3fb950"/>
 <rect x="18" y="98" width="10" height="10" rx="2" fill="#3fb950" stroke="#30363d" stroke-width="0.5"/>
-<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 4,354</text>
+<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 4,386</text>
 <rect x="163" y="98" width="10" height="10" rx="2" fill="#d29922" stroke="#30363d" stroke-width="0.5"/>
-<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 553</text>
+<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 518</text>
 <rect x="308" y="98" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="0.5"/>
 <text x="323" y="107" font-size="12" fill="#8b949e">Open: 0</text>
 <rect x="453" y="98" width="10" height="10" rx="2" fill="#6e3630" stroke="#30363d" stroke-width="0.5"/>
-<text x="468" y="107" font-size="12" fill="#8b949e">Set aside: 48</text>
+<text x="468" y="107" font-size="12" fill="#8b949e">Set aside: 51</text>
 <g>
 <rect x="14.0" y="124.0" width="852.0" height="476.0" rx="3" fill="#161b22"/>
 <text x="19.0" y="137.0" font-size="11" font-weight="600" fill="#e6edf3">src · 782.4 KB</text>
 <g><title>rom
-772.8 KB code, 88.4% matched
-4,210 of 4,763 functions matched, 553 attempted, 48 set aside</title><rect x="15.0" y="143.0" width="839.6" height="456.0" fill="#238636" stroke="#161b22" stroke-width="1"/>
+772.8 KB code, 89.1% matched
+4,242 of 4,760 functions matched, 518 attempted, 51 set aside</title><rect x="15.0" y="143.0" width="839.6" height="456.0" fill="#238636" stroke="#161b22" stroke-width="1"/>
 <text x="18.0" y="158.0" font-size="13" fill="#e6edf3" pointer-events="none">rom</text>
 </g>
 <g><title>local_source_8589937398

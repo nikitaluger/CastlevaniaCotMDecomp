@@ -1,104 +1,85 @@
-/* Partial candidate from function #12884904904 in project #3; rechecked locally. */
-/* machine draft (m2c) for agbcc -mthumb-interwork -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK sub_080C36E0();                             /* extern */
-
-u32 sub_080C389C(u32 arg0, u32 arg1) {
-    s32 temp_r2;
-    s32 var_r2;
-    u32 temp_r12;
-    u32 temp_r4;
-    u32 temp_r4_2;
-    u32 temp_r4_3;
-    u32 var_r0;
-    u32 var_r1;
-    u32 var_r3;
-    u32 temp;
-
-    var_r0 = arg0;
-    var_r1 = arg1;
-    if (var_r1 != 0) {
-        var_r3 = 1;
-        if (var_r0 < var_r1) {
-            return var_r0;
+void sub_080C36E0(void);
+#define ROR(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
+u32 sub_080C389C(u32 a, u32 b)
+{
+    u32 scale;
+    u32 bits;
+    u32 saved;
+    u32 t;
+    if (b != 0) {
+        scale = 1;
+        if (a < b) {
+            return a;
         }
-        while (1) {
-            if ((var_r1 < 0x10000000U) && (var_r1 < var_r0)) {
-                var_r1 *= 0x10;
-                var_r3 *= 0x10;
-            } else {
-                break;
-            }
+        t = 0x10000000U;
+    loop1:
+        if (b >= t) {
+            goto loop2;
         }
-        while (1) {
-            if ((var_r1 < 0x80000000U) && (var_r1 < var_r0)) {
-                var_r1 *= 2;
-                var_r3 *= 2;
-            } else {
-                break;
-            }
+        if (b >= a) {
+            goto loop2;
         }
-loop_11:
-        var_r2 = 0;
-        if (var_r0 >= var_r1) {
-            var_r0 -= var_r1;
+        b <<= 4;
+        scale <<= 4;
+        goto loop1;
+    loop2:
+        t <<= 3;
+    loop2a:
+        if (b >= t) {
+            goto digit;
         }
-        temp = var_r1 >> 1;
-        temp_r4 = temp;
-        do { do { if (var_r0 >= temp_r4) {
-            var_r0 -= temp_r4;
-            var_r2 = ROTATE_RIGHT(var_r3, 1);
-        } } while (0); } while (0);
-        temp_r4_2 = var_r1 >> 2;
-        if (var_r0 >= temp_r4_2) {
-            var_r0 -= temp_r4_2;
-            var_r2 |= ROTATE_RIGHT(var_r3, 2);
+        if (b >= a) {
+            goto digit;
         }
-        temp_r4_3 = var_r1 >> 3;
-        if (var_r0 >= temp_r4_3) {
-            var_r0 -= temp_r4_3;
-            var_r2 |= ROTATE_RIGHT(var_r3, 3);
+        b <<= 1;
+        scale <<= 1;
+        goto loop2a;
+    digit:
+        bits = 0;
+        if (a >= b) {
+            a -= b;
         }
-        temp_r12 = var_r3;
-        if (var_r0 != 0) {
-            var_r3 = var_r3 >> 4;
-            if (var_r3 != 0) {
-                var_r1 = var_r1 >> 4;
-                goto loop_11;
-            }
+        t = b >> 1;
+        if (a >= t) {
+            a -= t;
+            bits |= ROR(scale, 1);
         }
-        do { temp_r2 = var_r2 & 0xE0000000; } while (0);
-        if (temp_r2 == 0) {
-            return var_r0;
+        t = b >> 2;
+        if (a >= t) {
+            a -= t;
+            bits |= ROR(scale, 2);
         }
-        if (temp_r2 & ROTATE_RIGHT(temp_r12, 3)) {
-            var_r0 += var_r1 >> 3;
+        t = b >> 3;
+        if (a >= t) {
+            a -= t;
+            bits |= ROR(scale, 3);
         }
-        if (temp_r2 & ROTATE_RIGHT(temp_r12, 2)) {
-            var_r3 = var_r1 >> 2; var_r0 += var_r3;
+        saved = scale;
+        if (a == 0) {
+            goto fixup;
         }
-        if (temp_r2 & ROTATE_RIGHT(temp_r12, 1)) {
-            var_r0 += var_r1 >> 1;
+        scale >>= 4;
+        if (scale == 0) {
+            goto fixup;
         }
-        return var_r0;
+        b >>= 4;
+        goto digit;
+    fixup:
+        bits &= 0xE0000000U;
+        if (bits == 0) {
+            return a;
+        }
+        if (bits & ROR(saved, 3)) {
+            a += b >> 3;
+        }
+        if (bits & ROR(saved, 2)) {
+            a += b >> 2;
+        }
+        if (bits & ROR(saved, 1)) {
+            a += b >> 1;
+        }
+        return a;
     }
     sub_080C36E0();
-    return 0U;
+    return 0;
 }
-

@@ -38,8 +38,8 @@ void sub_08083CCC(void *entity)
   *((u32 *) (body + 0x30)) = 0;
   *((u32 *) (body + 0x34)) = 0;
   *((u32 *) (body + 0x38)) = 0;
-  *((u32 *) (body + 0x3C)) = 0;
   temp3_b1 = *((u8 *) (0x1728 + ((u8 *) gMainWorkspace)));
+  *((u32 *) (body + 0x3C)) = 0;
   temp2 = temp3_b1 & 1;
   do
   {

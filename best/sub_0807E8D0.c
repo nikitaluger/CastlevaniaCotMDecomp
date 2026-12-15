@@ -22,7 +22,6 @@ void sub_0807E8D0(u8 *arg0)
   s32 y;
   s32 newX;
   s32 delta;
-  u16 flags;
   u16 terrain;
   u8 *workspace;
   u8 *tilePtr;
@@ -71,8 +70,7 @@ void sub_0807E8D0(u8 *arg0)
   y >>= 8;
   value = (*((s32 *) (actorAlias + 4))); delta = value + y;
   *((s32 *) (actorAlias + 4)) = delta;
-  flags = *((u16 *) ((*((u8 **) (actor + 0x2C))) + 0x14));
-  if ((((flags & 1) != 0) && ((flags & 2) == 0)) || ((workspace = gMainWorkspace, terrain = (u16) sub_08007DD8(((*((u8 *) (workspace + 0x18A8))) << 6) + ((s32) gTilemapPages), newX), terrain != 0)))
+  if (((((*((u16 *) ((*((u8 **) (actor + 0x2C))) + 0x14))) & 1) != 0) && (((*((u16 *) ((*((u8 **) (actor + 0x2C))) + 0x14))) & 2) == 0)) || ((workspace = gMainWorkspace, terrain = (u16) sub_08007DD8(((*((u8 *) (workspace + 0x18A8))) << 6) + ((s32) gTilemapPages), newX), terrain != 0)))
   {
     sub_0808DBF8(*((s32 *) (actorAlias + 0)), *((s32 *) (actorAlias + 4)), 0);
     goto cleanup;

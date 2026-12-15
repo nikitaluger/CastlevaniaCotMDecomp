@@ -1,4 +1,4 @@
-extern s64 sub_080C37B4(s64, s64);
+extern s64 __muldi3(s64, s64);
 extern s64 D_080C3218(s64, s64);
 extern u32 sub_080133A4(s32, s32);
 s32 sub_08015BA8(u8 *p, s32 x, s32 y, s32 dx, s32 dy, s32 *outA, s32 *outB, u16 *outC, u16 flags)
@@ -27,7 +27,7 @@ s32 sub_08015BA8(u8 *p, s32 x, s32 y, s32 dx, s32 dy, s32 *outA, s32 *outB, u16 
             {
                 if (dx > 0 && r7 >= t)
                 {
-                    do { t = y + (s32)D_080C3218(sub_080C37B4(dy, bx - x), dx); } while (0);
+                    do { t = y + (s32)D_080C3218(__muldi3(dy, bx - x), dx); } while (0);
                     if (dy > 0) { if (t > r6) t = r6; }
                     else if (t < r6) t = r6;
                     if (t >= top && t < bottom) { bx = left - 0x8000; by = t; hits |= 2; }
@@ -52,7 +52,7 @@ s32 sub_08015BA8(u8 *p, s32 x, s32 y, s32 dx, s32 dy, s32 *outA, s32 *outB, u16 
                 do { if (dx < 0 && r7 < t)
                 {
                     s32 t2;
-                    t2 = y + (s32)D_080C3218(sub_080C37B4(dy, right - x), dx);
+                    t2 = y + (s32)D_080C3218(__muldi3(dy, right - x), dx);
                     if (dy > 0) { if (t2 > r6) t2 = r6; }
                     else if (t2 < r6) t2 = r6;
                     if (t2 >= top && t2 < bottom) { bx = t2 + 0x8000; by = t2; hits |= 4; }
@@ -81,7 +81,7 @@ s32 sub_08015BA8(u8 *p, s32 x, s32 y, s32 dx, s32 dy, s32 *outA, s32 *outB, u16 
                 {
                     if (dy > 0 && r6 >= t)
                     {
-                        t = x + (s32)D_080C3218(sub_080C37B4(dx, top - y), dy);
+                        t = x + (s32)D_080C3218(__muldi3(dx, top - y), dy);
                         if (t >= left && t < right) { bx = t; by = top - 0x8000; hits |= 1; }
                     }
                 }
@@ -113,7 +113,7 @@ do { bx = r7; by = top - 0x8000; hits |= 1;
                 {
                     if (dy < 0 && r6 < t)
                     {
-                        do { t = x + (s32)D_080C3218(sub_080C37B4(dx, bottom - y), dy); } while (0);
+                        do { t = x + (s32)D_080C3218(__muldi3(dx, bottom - y), dy); } while (0);
                         do { if (dx > 0) { if (t > r7) t = r7; }
                         else if (t < r7) t = r7; } while (0);
                         if (t >= left && t < right) { by = bottom + 0x8000; bx = t; hits |= 8; }

@@ -1,5 +1,5 @@
 extern u32 packFloatBits(void *p);
-extern s64 sub_080C37B4(u32 a, u32 b, u32 c, u32 d);
+extern s64 __muldi3(u32 a, u32 b, u32 c, u32 d);
 extern void sub_080C25B8(s32 *a, void *b);
 void sub_080C2810(s32 arg0, s32 arg1)
 {
@@ -146,7 +146,7 @@ void sub_080C2810(s32 arg0, s32 arg1)
     new_var[1] = 0;
     r2c = sp[7];
     new_var[0] = 0;
-    res = sub_080C37B4(r0c, 0, r2c, 0);
+    res = __muldi3(r0c, 0, r2c, 0);
     r2 = (u32) (res >> 32);
     r5 = (s32) r2;
     r6 = (s32) ((u32) res);
