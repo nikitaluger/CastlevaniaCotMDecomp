@@ -65,14 +65,15 @@ void sub_08098428(s32 arg0, s32 arg1)
             lo = temp;
             mid = (c >> 21) & m;
             hi = (c >> 26) & (v = m);
+            lo = (lo * arg1) >> 16;
+            mid = (mid * arg1) >> 16;
             hi = (hi * arg1) >> 16;
+            temp = lo | (mid << 5);
             do
             {
-              mid = (mid * arg1) >> 16;
             }
             while ((unsigned long long) 0);
-            lo = (lo * arg1) >> 16;
-            *a = (lo | (mid << 5)) | (lo = hi << 10);
+            *a = temp | (lo = hi << 10);
             a++;
             b++;
             i++;

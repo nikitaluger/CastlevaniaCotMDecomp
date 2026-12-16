@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797365862.734416,
- "revision": 83271,
+ "saved_at": 1797436099.3372881,
+ "revision": 83328,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -4459,6 +4459,7 @@
   "local_source_8589937841": "common_local_source_8589937841.h",
   "local_source_8589937855": "common_local_source_8589937855.h",
   "local_source_8589937860": "common_local_source_8589937860.h",
+  "local_source_8589937894": "common_local_source_8589937894.h",
   "local_source_8589937906": "common_local_source_8589937906.h",
   "local_source_8589938005": "common_local_source_8589938005.h",
   "local_source_8589938103": "common_local_source_8589938103.h",
@@ -4478,6 +4479,7 @@
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589938947": "common_local_source_8589938947.h",
   "local_source_8589938993": "common_local_source_8589938993.h",
+  "local_source_8589938994": "common_local_source_8589938994.h",
   "local_source_8589938999": "common_local_source_8589938999.h",
   "local_source_8589939000": "common_local_source_8589939000.h",
   "local_source_8589939003": "common_local_source_8589939003.h",
@@ -4576,7 +4578,7 @@
   },
   "sub_08000A2C": {
    "vram": 134220332,
-   "best_score": 205,
+   "best_score": 200,
    "best_by": "manual-0862397c7707403a"
   },
   "sub_08000A40": {
@@ -5701,8 +5703,8 @@
   },
   "sub_080065D4": {
    "vram": 134243796,
-   "best_score": 1300,
-   "best_by": ""
+   "best_score": 375,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_08006680": {
    "vram": 134243968,
@@ -6551,8 +6553,8 @@
   },
   "sub_0800DE50": {
    "vram": 134274640,
-   "best_score": 25,
-   "best_by": "autopilot"
+   "best_score": 15,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_0800E054": {
    "vram": 134275156,
@@ -10491,8 +10493,8 @@
   },
   "sub_0802C4C4": {
    "vram": 134399172,
-   "best_score": 160,
-   "best_by": ""
+   "best_score": 150,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_0802C620": {
    "vram": 134399520,
@@ -11901,8 +11903,8 @@
   },
   "sub_08038984": {
    "vram": 134449540,
-   "best_score": 5765,
-   "best_by": ""
+   "best_score": 3385,
+   "best_by": "permuter"
   },
   "sub_08038B20": {
    "vram": 134449952,
@@ -12781,8 +12783,8 @@
   },
   "sub_0803FFBC": {
    "vram": 134479804,
-   "best_score": 1360,
-   "best_by": "permuter"
+   "best_score": 300,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_08040024": {
    "vram": 134479908,
@@ -16666,8 +16668,8 @@
   },
   "sub_08060214": {
    "vram": 134611476,
-   "best_score": 80,
-   "best_by": ""
+   "best_score": 70,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080602C0": {
    "vram": 134611648,
@@ -19232,7 +19234,7 @@
   "sub_0807E8D0": {
    "vram": 134736080,
    "best_score": 15,
-   "best_by": ""
+   "best_by": "permuter-8589937263"
   },
   "sub_0807EA0C": {
    "vram": 134736396,
@@ -22631,8 +22633,8 @@
   },
   "sub_08098428": {
    "vram": 134841384,
-   "best_score": 55,
-   "best_by": "manual-0862397c7707403a"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080984C4": {
    "vram": 134841540,
@@ -24156,8 +24158,8 @@
   },
   "sub_080A2B00": {
    "vram": 134884096,
-   "best_score": 475,
-   "best_by": "opencode-hy4-flash-free-11"
+   "best_score": 30,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080A2BA8": {
    "vram": 134884264,
@@ -24486,8 +24488,8 @@
   },
   "sub_080A4FBC": {
    "vram": 134893500,
-   "best_score": 1550,
-   "best_by": ""
+   "best_score": 1170,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080A507C": {
    "vram": 134893692,
@@ -24536,8 +24538,8 @@
   },
   "sub_080A543C": {
    "vram": 134894652,
-   "best_score": 440,
-   "best_by": "manual-1e09bb6ba3614215"
+   "best_score": 365,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080A5498": {
    "vram": 134894744,
@@ -26996,8 +26998,8 @@
   },
   "sub_080B72F4": {
    "vram": 134968052,
-   "best_score": 520,
-   "best_by": "opencode-hy4-flash-free-1"
+   "best_score": 355,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080B7350": {
    "vram": 134968144,
@@ -27031,8 +27033,8 @@
   },
   "sub_080B7550": {
    "vram": 134968656,
-   "best_score": 70,
-   "best_by": ""
+   "best_score": 10,
+   "best_by": "permuter"
   },
   "sub_080B7614": {
    "vram": 134968852,
@@ -28471,8 +28473,8 @@
   },
   "sub_080C02B0": {
    "vram": 135004848,
-   "best_score": 15,
-   "best_by": "manual-c68f2685a1e645a6"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C02CC": {
    "vram": 135004876,
@@ -28661,8 +28663,8 @@
   },
   "sub_080C1304": {
    "vram": 135009028,
-   "best_score": 595,
-   "best_by": ""
+   "best_score": 440,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080C1378": {
    "vram": 135009144,
@@ -29290,6 +29292,7 @@
   "sub_0809683C": "local_source_8589937841",
   "sub_08096F5C": "local_source_8589937855",
   "sub_08097234": "local_source_8589937860",
+  "sub_08098428": "local_source_8589937894",
   "sub_08098754": "local_source_8589937906",
   "sub_0809C840": "local_source_8589938005",
   "sub_080A0204": "local_source_8589938103",
@@ -29311,6 +29314,7 @@
   "sub_080BE99C": "local_source_8589938934",
   "sub_080BEF60": "local_source_8589938947",
   "sub_080C0270": "local_source_8589938993",
+  "sub_080C02B0": "local_source_8589938994",
   "sub_080C0368": "local_source_8589938999",
   "sub_080C0384": "local_source_8589939000",
   "sub_080C0440": "local_source_8589939003",

@@ -407928,5 +407928,149 @@
   "score_before": 8905,
   "score_after": 60,
   "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:5f64ff58951132cd03b37da07b1b78f525eee0ad27febf4ac7c696c9788c1044"
+ },
+ {
+  "function": "sub_080A84AC",
+  "text": "Releasing after guided attempts: baseline score 20 kept; variants exhausted (assignment swap, decl swap, scaffolding removal, role swap) plus app bridge families. Remaining gap is a two-variable register lifetime swap; deferring to a later session with fresh ideas.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797367852.7476075,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:70f5bcb66864b58e9ca0e873488880dd6739abf3ce6b3d4a4b3b7fba621ff369"
+ },
+ {
+  "function": "sub_08008F90",
+  "text": "Releasing after guided attempts (reorder, direct-assign, lifetime split all tried; baseline 20 kept). Deferring the off register-lifetime swap to a later session.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797368187.7041245,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:0abbef369036ecea8d006c368a9527d1ad9c38c00b66f1d2221a73c91f986cd1"
+ },
+ {
+  "function": "sub_080A543C",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797379616.5153313,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:bca27cabd085c5f5e927762a80e637e7d75b14e34b2b0f57fe9d2199edfc0772"
+ },
+ {
+  "function": "sub_080B72F4",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797387282.4637582,
+  "score_before": 520,
+  "score_after": 355,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:19c027a55de50cf4e001227cc913948abe83337c5f85741a3270f1bd059ece0d"
+ },
+ {
+  "function": "sub_080B72F4",
+  "text": "Moving on after guided attempt: explicit arg1 copy variable cascaded (1615, reverted to 355). Baseline kept for a later session.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797389201.4202664,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:19c027a55de50cf4e001227cc913948abe83337c5f85741a3270f1bd059ece0d"
+ },
+ {
+  "function": "sub_0803FFBC",
+  "text": "Score 300 retained. Only diff: target re-materializes movs r1,#0x80 in else branch; candidate reuses earlier r1 (CSE). Tried: block-local k=0x80 (folded, no change), shared-shift restructure (790, reverted). Needs a form where 0x80 is not CSE-shared across the branch.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797393094.3555632,
+  "score_before": 1360,
+  "score_after": 300,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:faa33bc1deaa880e607fd2e7730c980e45238b7669ab683bfed6d84e52f7dfbd"
+ },
+ {
+  "function": "sub_080C1304",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797398774.1681406,
+  "score_before": 595,
+  "score_after": 440,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:8f96dc016f401303f8b4a065bbb5c6c7882073d098b72209db4425a15843169d"
+ },
+ {
+  "function": "sub_080A2B00",
+  "text": "Score 40 retained (475->40 saved). Only 8 regalloc diffs (sprite/mask/arg0 allocation permutation). Tried: bridge decl moves, arg0-copy removal (545), mask inline (1025), decl swaps. Linked==app here, so off-app permuter grinding linked 40->0 should match; reseeded for waves.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797419400.9766662,
+  "score_before": 475,
+  "score_after": 40,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:453aab19d4b2a5c6c3cb14c495bd91e7986f7a67d85b33de3c11bb7821d7834a"
+ },
+ {
+  "function": "sub_080A2B00",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797423177.005262,
+  "score_before": 40,
+  "score_after": 30,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:453aab19d4b2a5c6c3cb14c495bd91e7986f7a67d85b33de3c11bb7821d7834a"
+ },
+ {
+  "function": "sub_080B7408",
+  "text": "Stuck at 210/37 insns. Only diff: target computes v=-1 in r3 (`movs r3,#1; negs r3,r3`) then copies r1=r3 (`adds r1,r3,#0`) before cmp/branch; agbcc coalesces directly into r1. Tried ternary `(m!=0)?1:-1`, explicit `v=-1; if(m!=0) v=1;`, u16/s16 fl variants, all identical 210.\nexplicit v=-1; if(m!=0)v=1;\nscore unchanged at 210",
+  "by": "opencode-deepseek-v4.1-flash-free-3",
+  "created_at": 1797431168.274274,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:6936eaf75c4942a6b2d659e32ecd66da9d111633ea725b7accfda054bf1dfcb8"
+ },
+ {
+  "function": "sub_0800DE50",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797434695.6055562,
+  "score_before": 25,
+  "score_after": 15,
+  "handoff_inputs": "9d881a924b0c7efdd4bcc1e034e4f22c407127d9e323cb242ab214a3ae285f02:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:71db54bba2b5ba09cb48c7c1c51559d7ddb0a5ccfa7bb6bf21b718fadfc23d5a"
+ },
+ {
+  "function": "sub_08000A2C",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797434791.9244244,
+  "score_before": 205,
+  "score_after": 200,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:906ea06fc49fddcaf4f1c9ac68e3b7a6127a69443ee024b7dde3753f186471a8"
+ },
+ {
+  "function": "sub_08060214",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797434909.735109,
+  "score_before": 80,
+  "score_after": 70,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:11234988b59e8fbf1bb649d3d5b6ff946c4e7a3de586ca73b8bb25b8ab335531"
+ },
+ {
+  "function": "sub_080065D4",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797435497.6348145,
+  "score_before": 940,
+  "score_after": 375,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:065a2e91ae3710c3554a6d809405e504c93925e8f6db28024473d80cd48eae0c"
+ },
+ {
+  "function": "sub_0802C4C4",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797435677.9975464,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "19ca6be9a1eae61f7a44c6ac6fc86735e1aab0d2de9d559d500c67f22a73eaee:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:101b499974cc928168868647c60b7d52e8f94af0f3521a45887aefc80baa5991"
+ },
+ {
+  "function": "sub_08001148",
+  "text": "Saved improvement from bulk off-app screen; best attempt kept. Releasing to continue the bulk pass; remaining gap for guided repair later.",
+  "by": "manual-0862397c7707403a",
+  "created_at": 1797436015.6496873,
+  "score_before": 935,
+  "score_after": 935,
+  "handoff_inputs": "fd9f45f67e8e14748929d22155b2d0f48a5c2243cea7aaff409031a7f159a90f:ca8d4267f522dbb71c58198d862330bc20e4f196334bc21b202488c687be6428:f85842b862b0f97fea4c8dc211e6a4506a450a7904fc1f1cbce13ef79e1c9c3c"
  }
 ]

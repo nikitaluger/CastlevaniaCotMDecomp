@@ -80,7 +80,7 @@ void sub_08038984(void *arg0) {
                     temp_r0 = temp;
                     temp_r5 = &(&sp0[0])[var_r4];
                     *temp_r5 = temp_r0;
-                    temp_r7 = var_r4 + 1;
+                    temp = (s8)(var_r4 + 1);
                     if (temp_r0 != NULL) {
                         s32 temp_a1;
                         flag = (u8) (*(u8 *)((s8 *)arg0 + 0x4C));
@@ -90,9 +90,9 @@ void sub_08038984(void *arg0) {
                         temp_a1 = (var_r4 + 3); temp_r4 = temp_a1 * 8;
                         (*(s32 *)((s8 *)(*temp_r5) + 0x7C)) = sub_080148AC(temp_r9, *(s32 *)(0x080CF07C + temp_r4));
                         (*(s32 *)((s8 *)(*temp_r5) + 0x8C)) = (s32) *(s32 *)(0x080CF080 + temp_r4);
-                        (*(s8 *)((s8 *)(*temp_r5) + 0xA0)) = temp_r7;
+                        (*(s8 *)((s8 *)(*temp_r5) + 0xA0)) = temp;
                     }
-                    var_r4 = temp_r7;
+                    var_r4 = temp;
                 } while ((u32) var_r4 <= 2U);
             }
         }

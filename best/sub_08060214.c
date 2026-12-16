@@ -69,7 +69,7 @@ s32 sub_08060214(void)
     u8 f = *flagPtr;
     if (f & 2)
     {
-      *flagPtr = f & 0xFD;
+      *flagPtr = (flags = f & 0xFD);
       p21E90->unk143C = (&D_02021E90)->unk1444;
       f = *flagPtr;
     }

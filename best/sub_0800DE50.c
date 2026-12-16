@@ -30,6 +30,7 @@ inline int inline_fn()
 
 void sub_0800DE50(s32 arg0)
 {
+  int new_var4;
   int new_var2;
   u32 new_var3;
   u8 *d;
@@ -116,7 +117,9 @@ void sub_0800DE50(s32 arg0)
   sp0 = 0;
   D_040000D4.src = new_var3;
   temp_r1 = inline_fn();
-  D_040000D4.dst = temp_r1 + 0x06000040;
+  new_var4 = 0x06000040;
+  new_var4 = temp_r1 + new_var4;
+  D_040000D4.dst = new_var4;
   D_040000D4.ctrl = 0x810007E0;
   temp_r1 = D_040000D4.ctrl;
   sp0 = 0;
@@ -128,4 +131,3 @@ void sub_0800DE50(s32 arg0)
   gMenuState.f48 = temp_r0;
   *((u8 *) (((u8 *) temp_r0) + 0x3C)) = 4;
 }
-

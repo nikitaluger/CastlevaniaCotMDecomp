@@ -223522,6 +223522,81 @@
    "unit": "rom",
    "mode": "rom"
   },
+  "sub_08098428": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "97e7e3bbb4b82adfdc05fa1e904850056aebcdd0d7912e207c375f7507c02026",
+   "recorded_at": 1797375857.5109346,
+   "attempt_id": 8591441432,
+   "source_sha256": "5ac7e6adc3023d1855b6953035b3442aa7fd32aaea1fe2186f2756403cc472b0",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 560,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "09bfda41bf07ccb2b98e5f0498e9e27941defeee346d09512cce81ce9911c880",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589937894",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "2a370e3d1fac894b5eb085829233ce5264e84c2914ef316003f1e7fd5a87dfc7",
+   "relocations_sha256": "c4fe531e5502dc76e727de302748650bb1cfac38da37fd4113517e150d117849",
+   "vram": 134841384,
+   "unit": "local_source_8589937894",
+   "mode": "rom"
+  },
   "sub_080984C4": {
    "format": 1,
    "verdict": "exact",
@@ -297494,6 +297569,84 @@
    "unit": "local_source_8589938993",
    "mode": "rom"
   },
+  "sub_080C02B0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "arm",
+    "big_endian": false,
+    "gp": 0,
+    "platform": "gba",
+    "rom_sha1": "d661b01eb94186435723ac03344792c11c20c522"
+   },
+   "symbols_sha256": "97e7e3bbb4b82adfdc05fa1e904850056aebcdd0d7912e207c375f7507c02026",
+   "recorded_at": 1797370126.829893,
+   "attempt_id": 8591441428,
+   "source_sha256": "0a1fb0fc7d2da9d0c6cfe17615d2cea1e3da756699f06a57133e8c87a75b669d",
+   "header_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7",
+   "context_version": 559,
+   "compiler": {
+    "toolchain": "agbcc",
+    "flags": [
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce",
+     "-fprologue-bugfix"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "agbcc",
+    "registry_sha256": "09bfda41bf07ccb2b98e5f0498e9e27941defeee346d09512cce81ce9911c880",
+    "install_sha256": "5f91889fbae33ffa3ba6ac81776a729080226c457d7d9d309adda86bf35149ee",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "gba",
+    "compiler": {
+     "toolchain": "agbcc",
+     "flags": [
+      "-mthumb-interwork",
+      "-O2",
+      "-fno-strength-reduce",
+      "-fprologue-bugfix"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": false,
+    "rom": {
+     "sha1": "d661b01eb94186435723ac03344792c11c20c522",
+     "game_code": "AAME",
+     "region": "North America",
+     "byte_order": "gba"
+    },
+    "effective_command": [
+     "/bin/sh",
+     "-c",
+     "src=\"$1\"; obj=\"$2\"; inc=\"$3\"; shift 3; \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-cpp\" -nostdinc -undef -I \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/include\" -I \"$inc\" \"$src\" -o \"$obj.i\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/agbcc/bin/agbcc\" \"$@\" \"$obj.i\" -o \"$obj.s\" && \"/home/nikitaluger/.local/share/decompnet/toolchains/arm-gnu/bin/arm-none-eabi-as\" -mcpu=arm7tdmi -o \"$obj\" \"$obj.s\"",
+     "agbcc",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-mthumb-interwork",
+     "-O2",
+     "-fno-strength-reduce",
+     "-fprologue-bugfix"
+    ],
+    "language": "c",
+    "context_unit": "local_source_8589938994",
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "a190d5aa864fd86eb733c176aa5fe71f840b042c14dc21ae163a6db6608af6f7"
+   },
+   "target_sha256": "2520cbe759e30a49acc9769675f4dad70f7513d26dfe90e4c80f6d885cab3a94",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 135004848,
+   "unit": "local_source_8589938994",
+   "mode": "rom"
+  },
   "sub_080C0300": {
    "format": 1,
    "verdict": "exact",
@@ -325306,6 +325459,7 @@
   "4978f6271aa0a909b649c13e8f8ca44b5dd6c30658207fb99efb44aa25fc5950": "extern s32 postDisplaySprite(s32, s32, s32, s32, s32);\n\n/* For each set bit of a 16-bit mask, copy a 0x20-byte palette block into\n * object or background PALRAM from the source selected by the mode nibble of\n * *modeField, then clear that consumed nibble. */\n/* For each set bit of a 16-bit mask, copy a 0x20-byte palette block into object or background PALRAM from the source selected by the mode nibble of *modeField, then clear that consumed nibble. */ void updatePaletteBlocks(s32 paletteMask, u16 *modeField)\n{\n  s32 srcStep;\n  s32 srcStride;\n  s32 objSrc;\n  s32 bgSrc;\n  s32 objPal;\n  s32 bgPal;\n  u32 mode;\n  u32 objBit;\n  u32 bgBit;\n\n  mode = ((u16) (*modeField)) >> 0xC;\n  if (mode == 8)\n  {\n    srcStep = 0x10;\n    objSrc = 0x020213E0;\n    bgSrc = 0x020214E0;\n  }\n  else\n  {\n    srcStep = 0;\n    bgSrc = (mode << 5) + 0x05000200;\n    objSrc = bgSrc;\n  }\n  objPal = 0x05000300;\n  objBit = 1;\n  srcStride = srcStep * 2;\n  do\n  {\n    if (paletteMask & objBit)\n    {\n      do { postDisplaySprite(1, objSrc, objPal, 0x20, 0x10); } while (0);\n    }\n    objSrc += srcStride;\n    objPal += 0x20;\n    objBit *= 2;\n  }\n  while (0xFU >= objBit);\n  bgPal = 0x05000180;\n  bgBit = 0x10;\n  do\n  {\n    if (paletteMask & bgBit)\n    {\n      postDisplaySprite(1, bgSrc, bgPal, 0x20, 0x10);\n    }\n    bgSrc += srcStride;\n    bgPal += 0x20;\n    bgBit *= 2;\n  }\n  while (bgBit <= 0xFFU);\n  *modeField = 0xFFF & (*modeField);\n}\n",
   "a927e53a4f3bff04f6d8e58cbeacfb41aea3a9ac5021fc267dd56470bb327b1a": "/* Undo the temporary +8 applied to the sprite attribute's high nibble: keep\n * the low 12 bits and subtract 8 from bits 12..15. */\nvoid restoreSpriteAttrNibbleOffset(u16 *attr) {\n    u16 value;\n\n    value = *attr;\n    *attr = (0xFFF & value) | (((value >> 0xC) - 8) << 0xC);\n}\n",
   "2c723892925ef8967aedcfcd30be6c40ebdad5e29a56b0d5033b5d31d0187062": "s32 sub_08098400(void) {\n    u16 *p;\n    u16 v;\n    u16 temp;\n    do { do { p = (u16 *)0x03000830; } while (0); } while (0);\n    v = p[2] & 0xDFC0;\n    if (v != 0x80 && v != 0xC0) return 0;\n    do { do { do { temp = p[4]; } while (0); } while (0); } while (0);\n    if (temp != 0) return 1;\n    return 0;\n}\n",
+  "5ac7e6adc3023d1855b6953035b3442aa7fd32aaea1fe2186f2756403cc472b0": "void sub_08098428(s32 arg0, s32 arg1)\n{\n  u16 *pA;\n  u16 *pB;\n  u32 bit;\n  pA = (u16 *) 0x020213E0;\n  pB = pA + 0x40;\n  bit = 1;\n  do\n  {\n    if (bit == 0x10)\n    {\n      do\n      {\n        pA = (u16 *) 0x020214E0;\n      }\n      while (0);\n      pB = pA + 0x40;\n    }\n    do\n    {\n      do\n      {\n        if (arg0 & bit)\n        {\n          u32 i;\n          u32 m;\n          u16 *a;\n          u16 *b;\n          i = 0;\n          m = 0x1F;\n          do\n          {\n            a = pA;\n          }\n          while (0);\n          do\n          {\n            do\n            {\n              do\n              {\n                do\n                {\n                  b = pB;\n                }\n                while (0);\n              }\n              while (0);\n            }\n            while (0);\n          }\n          while (0);\n          do\n          {\n            u16 v;\n            u32 c;\n            u32 lo;\n            u32 mid;\n            u32 hi;\n            int temp;\n            v = *b;\n            temp = v & 0x1F;\n            c = v << 16;\n            lo = temp;\n            mid = (c >> 21) & m;\n            hi = (c >> 26) & (v = m);\n            lo = (lo * arg1) >> 16;\n            mid = (mid * arg1) >> 16;\n            hi = (hi * arg1) >> 16;\n            temp = lo | (mid << 5);\n            do\n            {\n            }\n            while ((unsigned long long) 0);\n            *a = temp | (lo = hi << 10);\n            a++;\n            b++;\n            i++;\n          }\n          while (i <= 0x0F);\n        }\n      }\n      while (0);\n    }\n    while (0);\n    do\n    {\n      pA = (u16 *) (((u8 *) pA) + 0x20);\n    }\n    while (0);\n    do\n    {\n      pB = (u16 *) (((u8 *) pB) + 0x20);\n    }\n    while (0);\n    bit <<= 1;\n  }\n  while (bit <= 0xFF);\n}\n",
   "e1eaf683974b0492717cca693eaac30a1e76c38be30f3ae4000a7898df626b02": "extern s32 postDisplaySprite(s32, s32, s32, s32, s32);\n\n/* Copy the 0x20-byte graphics blocks selected by the bits of blockMask into\n * two destination buffers: bits 0-3 come from one source table, bits 4-7 from\n * a second one. */\nvoid sub_080984C4(s32 blockMask) {\n    s32 src0;\n    s32 src1;\n    s32 dst0;\n    s32 dst1;\n    u32 bit0;\n    u32 bit1;\n\n    dst0 = 0x020213E0;\n    src0 = 0x05000300;\n    bit0 = 1;\n    do {\n        if (blockMask & bit0) {\n            postDisplaySprite(1, dst0, src0, 0x20, 0x10);\n        }\n        dst0 += 0x20;\n        src0 += 0x20;\n        bit0 *= 2;\n    } while (bit0 <= 0xFU);\n    dst1 = 0x020214E0;\n    src1 = 0x05000180;\n    bit1 = 0x10;\n    do {\n        if (blockMask & bit1) {\n            postDisplaySprite(1, dst1, src1, 0x20, 0x10);\n        }\n        dst1 += 0x20;\n        src1 += 0x20;\n        bit1 *= 2;\n    } while (bit1 <= 0xFFU);\n}\n",
   "ef9f1b6b947f2bf919583f36d93f3533b9966944e445b27d32cf35438c6da5ef": "/* ANDs each u16 of dst with a row mask from the 16-entry group selected by\n * maskSet in the table at 0x081013AC (0xFFFF keeps a row, 0xFFF0 clears its\n * low nibble). byteCount is in bytes; wordCount is the number of u16 words. */\nvoid sub_08098534(s32 maskSet, u16 *dstWords, u32 byteCount) {\n    u32 i = 0;\n    u32 wordCount = byteCount >> 1;\n    if (i < wordCount) {\n        u16 *maskTable = (u16 *)0x081013AC;\n        u32 rowMask = 0xF;\n        u32 setBase = maskSet << 5;\n        u16 *dst = dstWords;\n        do {\n            u32 rowOffset = (i & rowMask) << 1;\n            u32 maskAddr = rowOffset + setBase;\n            maskAddr += (u32)maskTable;\n            *dst &= *(u16 *)maskAddr;\n            dst++;\n            i++;\n        } while (i < wordCount);\n    }\n}\n",
   "8435c7fa90d3f8d5120018e7801defa8af7ec290b561de597689f92868f8ae03": "extern void sub_08005E80(u16 songId);\n\n/* Plays song `songId` once every `period` calls: starts it when the frame\n * counter is zero, advances the counter, and wraps it back to zero. */\nvoid sub_0809856C(int songId, u32 *counter, u32 period) {\n    u32 t;\n    if (*counter == 0) {\n        sub_08005E80((u16)songId);\n    }\n    t = *counter + 1;\n    *counter = t;\n    if (t >= period) {\n        *counter = 0;\n    }\n}\n",
@@ -326311,6 +326465,7 @@
   "50f749288e174c31272315a592d7335e94e437cb16c5528fe18f4cf8e41a6e6e": "/* Clear DISPCNT bit 3, set bit 0, wait for VBlank, then write DISPCNT back. */\nvoid sub_080BF700(void)\n{\n  vu8 *dispstatRead;\n  u16 dispCnt = *((vu16 *) 0x04000000);\n  {\n    s16 mask = 8;\n    do\n    {\n      dispCnt &= (u16) (-mask);\n    }\n    while (0);\n  }\n  dispCnt |= 1;\n  {\n    vu8 *dispstat = (vu8 *) 0x04000004;\n    if (((*dispstat) & 2) == 0)\n    {\n      u8 vblankBit = 2;\n      dispstatRead = dispstat;\n      do\n      {\n      }\n      while (((*dispstatRead) & vblankBit) == 0);\n    }\n  }\n  *((vu16 *) 0x04000000) = dispCnt;\n}\n",
   "3d646cc62686ce4b96ea003e8ce45111a0c7ea8643c11119961d96ff2cffd0ec": "/* Per-scanline alpha-blend ramp: waits for a VBlank/HBlank window, sets\n * BLDCNT/BLDALPHA for the current scanline from the eva/evb counters in\n * gCameraState, steps those counters, then reprograms the DISPSTAT VCOUNT\n * compare (current line + 4) for the next scanline. */\nvoid sub_080BF73C(void)\n{\n  u32 nextLine = (*((vu8 *) 0x04000006)) + 4;\n  vu8 *dispstat;\n  vu8 *dispstatCopy;\n  u8 *blendState;\n  int vblankFlag;\n  s32 evaScaled;\n  if (nextLine > 0x9F)\n  {\n    nextLine = 0;\n  }\n  dispstat = (vu8 *) 0x04000004;\n  vblankFlag = (*dispstat) & 2;\n  blendState = (u8 *) 0x02021E90;\n  if (vblankFlag == 0)\n  {\n    u16 vblankMask = 2;\n    dispstatCopy = &(*dispstat);\n    do\n    {\n    }\n    while (((*dispstatCopy) & vblankMask) == 0);\n  }\n  *((vu16 *) 0x04000050) = 0x142;\n  {\n    vu16 *bldAlpha = (vu16 *) 0x04000052;\n    s32 *pEva = (s32 *) (blendState + 0x136C);\n    s32 eva = *pEva;\n    s32 evaShifted = eva << 8;\n    s32 *pEvb = (s32 *) (blendState + 0x1368);\n    s32 evb = *pEvb;\n    evaScaled = evaShifted;\n    *bldAlpha = (u16) (evaScaled | evb);\n    *pEvb = evb - 1;\n    *pEva = eva + 1;\n    if ((evb - 1) >= 0)\n    {\n      *((vu8 *) 0x04000005) = (u8) nextLine;\n    }\n  }\n}\n",
   "96cfb239600822a05816ac60ac13692d561614fd5387dd6af067c95974c6ade5": "void sub_080C0270(s32 a, u8 *self)\n{\n    u8 *buf;\n    u32 v;\n    u8 *node;\n    u32 m40;\n    u32 m83;\n    u32 lim;\n    buf = *(u8 **)(self + 0x40);\n    v = *buf;\n    lim = 0x80;\n    if (v >= lim) goto reload;\n    self[5] = v;\n    buf++;\n    *(u8 **)(self + 0x40) = buf;\n    goto done;\nreload:\n    v = self[5];\ndone:\n    node = *(u8 **)(self + 0x20);\n    if (!node) goto end;\n    m83 = 0x83;\n    m40 = 0x40;\nloop:\n    buf = (u8 *) (u32) *node;\n    do { if ((m83 & (u32) buf) == 0) goto next; } while (0);\n    if ((m40 & (u32) buf) == 0) {\n        if (node[0x11] == v) {\n            *node = (u32) buf | 0x40;\n            goto end;\n        }\n    }\nnext:\n    node = *(u8 **)(node + 0x34);\n    if (node) goto loop;\nend:\n    ;\n}\n",
+  "0a1fb0fc7d2da9d0c6cfe17615d2cea1e3da756699f06a57133e8c87a75b669d": "volatile int sub_080C02B0(u32 arg0, u8 *arg1)\n{\n  u8 new_var4;\n  int new_var3;\n  int new_var2;\n  u8 v = 0;\n  int new_var;\n  s8 k2;\n  arg1[0x16] = 0;\n  new_var2 = 0x18;\n  arg1[0x1A] = 0;\n  k2 = 0;\n  new_var3 = new_var2;\n  v = arg1[new_var3];\n  new_var = 0;\n  if (v == k2)\n  {\n    v = 0x0C;\n  }\n  else\n    if (new_var4 || new_var)\n  {\n    v = 0x03;\n  }\n  else\n  {\n    v = 0x03;\n  }\n  new_var4 = (short) arg1[new_var];\n  arg1[new_var] = v;\n  arg1[new_var] = arg1[new_var] | new_var4;\n}\n",
   "0ade7c33aec6be317203c0d7298ae2206f1e77d3617085cd4f59734019abbc96": "extern u8 D_0810C7C8[];    /* packed nibble LUT: high nibble = shift, low nibble = entry */\nextern u32 D_0810C87C[];   /* fixed-point envelope amplitude values */\ns32 sub_080BF7B8(s32 a, s32 b);   /* fixed-point multiply helper */\n\n/* Evaluates the curve object's envelope at position arg1 (clamped to 0xB2)\n * and fraction arg2, interpolating between the two neighbouring amplitude\n * entries, then scales the result by the object's +4 multiplier. */\ns32 sub_080C0300(void *arg0, u32 arg1, u32 arg2)\n{\n    u8 index;\n    s32 fraction;\n    u32 value0;\n    u8 nextEntry;\n    u32 value1;\n    s32 scale;\n\n    index = arg1;\n    fraction = (s32)(arg2 << 24);\n    if (index > 0xB2)\n    {\n        index = 0xB2;\n        fraction = 0xFF000000;\n    }\n\n    value0 = D_0810C7C8[index];\n    value0 = D_0810C87C[value0 & 0xF] >> (value0 >> 4);\n\n    nextEntry = D_0810C7C8[index + 1];\n    value1 = D_0810C87C[nextEntry & 0xF] >> (nextEntry >> 4);\n\n    scale = *(s32 *)((u8 *)arg0 + 4);\n    return sub_080BF7B8(scale, (s32)value0 + sub_080BF7B8((s32)value1 - (s32)value0, fraction));\n}\n",
   "0eb5be8c879490d865e859fe1be0a2d04b098f488b2afbe99c79110dc84bf70d": "struct MusicPlayerInfo {\n    u8 _0[4];\n    u32 status;\n    u8 _8[0x2C];\n    u32 ident;\n};\n\nvoid sub_080C0368(struct MusicPlayerInfo *mplayInfo)\n{\n    if (mplayInfo->ident == 0x68736D53)\n    {\n        mplayInfo->ident++;\n        mplayInfo->status &= ~0x80000000;\n        mplayInfo->ident = 0x68736D53;\n    }\n}\n",
   "eeb757e528d55f77a4a24de9bde82f84318358af139593d42de2fcc3dad10240": "struct MusicPlayerInfo {\n    u8 _0[4];\n    u32 status;\n    u8 _8[0x14];\n    u16 tempoD;\n    u16 tempoU;\n    u16 tempoI;\n    u16 tempoC;\n    u16 fadeOI;\n    u16 fadeOC;\n    u16 fadeOV;\n    u8 _2A[0xA];\n    u32 ident;\n};\n\nvoid sub_080C0384(struct MusicPlayerInfo *mplayInfo, u16 speed)\n{\n    if (mplayInfo->ident == 0x68736D53)\n    {\n        mplayInfo->ident++;\n        mplayInfo->fadeOC = speed;\n        mplayInfo->fadeOI = speed;\n        mplayInfo->fadeOV = (64 << 2);\n        mplayInfo->ident = 0x68736D53;\n    }\n}\n",
