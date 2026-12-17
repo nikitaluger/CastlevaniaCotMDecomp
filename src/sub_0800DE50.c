@@ -23,7 +23,7 @@ struct DMA
   volatile u32 ctrl;
 };
 extern struct DMA D_040000D4;
-inline int inline_fn()
+static inline int inline_fn()
 {
   return (0xC & gCameraState.f1262) << 0xC;
 }
@@ -121,7 +121,7 @@ void sub_0800DE50(s32 arg0)
   new_var4 = temp_r1 + new_var4;
   D_040000D4.dst = new_var4;
   D_040000D4.ctrl = 0x810007E0;
-  temp_r1 = D_040000D4.ctrl;
+  D_040000D4.ctrl;
   sp0 = 0;
   new_var = &sp0;
   D_040000D4.src = (u32) new_var;

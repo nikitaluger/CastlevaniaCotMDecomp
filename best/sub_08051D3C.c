@@ -76,9 +76,9 @@ void sub_08051D3C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         var_r3 = sp10 + 4;
         var_r7_2 = 7;
         do {
-            temp_r0_2 = *var_r3;
+            sp1C = *var_r3;
             var_r3 += 4;
-            *var_r2 -= ((s32) ((named_sum = temp_r0_2 + 0x120000) - M2C_FIELD(arg1, s32 *, 4)) >> 2) * *sp14;
+            *var_r2 -= ((s32) ((named_sum = sp1C + 0x120000) - M2C_FIELD(arg1, s32 *, 4)) >> 2) * *sp14;
             var_r2 += 4;
             var_r7_2 -= 1;
         } while (var_r7_2 >= 0);

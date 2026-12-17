@@ -1,4 +1,5 @@
 extern void (*D_03004044)(void *, void *);
+extern void startScriptStep(void *, void *, void *);
 void sub_080C14E8(void *arg0, void *arg1)
 {
   u8 *p;
@@ -143,7 +144,7 @@ void sub_080C14E8(void *arg0, void *arg1)
   }
 
   call:
-  D_03004044(arg0, arg1);
+  startScriptStep(arg0, arg1, (void *)D_03004044);
 
   goto done;
   advance:
@@ -153,4 +154,3 @@ void sub_080C14E8(void *arg0, void *arg1)
   return;
 
 }
-

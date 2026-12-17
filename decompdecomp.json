@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797436099.3372881,
- "revision": 83328,
+ "saved_at": 1797465120.1909373,
+ "revision": 83416,
  "title": "DRACULA AGB1",
  "platform": "gba",
  "game": {
@@ -3509,6 +3509,171 @@
     "-fno-strength-reduce",
     "-ftst"
    ]
+  },
+  "785288:135003016": {
+   "vram": 135003016,
+   "function": "sub_080BFB88",
+   "toolchain": "agbcc-own-d09e520d",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-ftst"
+   ]
+  },
+  "540840:134758568": {
+   "vram": 134758568,
+   "function": "sub_080840A8",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce",
+    "-fprologue-bugfix"
+   ]
+  },
+  "56912:134274640": {
+   "vram": 134274640,
+   "function": "sub_0800DE50",
+   "toolchain": "agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O1",
+    "-foptimize-register-move"
+   ]
+  },
+  "792748:135010476": {
+   "vram": 135010476,
+   "function": "sub_080C18AC",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "792420:135010148": {
+   "vram": 135010148,
+   "function": "sub_080C1764",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "792964:135010692": {
+   "vram": 135010692,
+   "function": "sub_080C1984",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2"
+   ]
+  },
+  "793688:135011416": {
+   "vram": 135011416,
+   "function": "sub_080C1C58",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2"
+   ]
+  },
+  "794368:135012096": {
+   "vram": 135012096,
+   "function": "sub_080C1F00",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2"
+   ]
+  },
+  "796212:135013940": {
+   "vram": 135013940,
+   "function": "sub_080C2634",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2"
+   ]
+  },
+  "796688:135014416": {
+   "vram": 135014416,
+   "function": "sub_080C2810",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2"
+   ]
+  },
+  "797044:135014772": {
+   "vram": 135014772,
+   "function": "sub_080C2974",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2"
+   ]
+  },
+  "797980:135015708": {
+   "vram": 135015708,
+   "function": "sub_080C2D1C",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mno-thumb-interwork",
+    "-O2"
+   ]
+  },
+  "791156:135008884": {
+   "vram": 135008884,
+   "function": "sub_080C1274",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "791520:135009248": {
+   "vram": 135009248,
+   "function": "sub_080C13E0",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "791300:135009028": {
+   "vram": 135009028,
+   "function": "sub_080C1304",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "791416:135009144": {
+   "vram": 135009144,
+   "function": "sub_080C1378",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
+  },
+  "791784:135009512": {
+   "vram": 135009512,
+   "function": "sub_080C14E8",
+   "toolchain": "old_agbcc",
+   "flags": [
+    "-mthumb-interwork",
+    "-O2",
+    "-fno-strength-reduce"
+   ]
   }
  },
  "instructions": "",
@@ -4390,6 +4555,7 @@
   "local_source_8589934648": "common_local_source_8589934648.h",
   "local_source_8589934821": "common_local_source_8589934821.h",
   "local_source_8589934823": "common_local_source_8589934823.h",
+  "local_source_8589934948": "common_local_source_8589934948.h",
   "local_source_8589934997": "common_local_source_8589934997.h",
   "local_source_8589935009": "common_local_source_8589935009.h",
   "local_source_8589935106": "common_local_source_8589935106.h",
@@ -4478,6 +4644,7 @@
   "local_source_8589938908": "common_local_source_8589938908.h",
   "local_source_8589938934": "common_local_source_8589938934.h",
   "local_source_8589938947": "common_local_source_8589938947.h",
+  "local_source_8589938965": "common_local_source_8589938965.h",
   "local_source_8589938993": "common_local_source_8589938993.h",
   "local_source_8589938994": "common_local_source_8589938994.h",
   "local_source_8589938999": "common_local_source_8589938999.h",
@@ -4487,8 +4654,13 @@
   "local_source_8589939011": "common_local_source_8589939011.h",
   "local_source_8589939019": "common_local_source_8589939019.h",
   "local_source_8589939021": "common_local_source_8589939021.h",
+  "local_source_8589939024": "common_local_source_8589939024.h",
+  "local_source_8589939026": "common_local_source_8589939026.h",
   "local_source_8589939027": "common_local_source_8589939027.h",
+  "local_source_8589939028": "common_local_source_8589939028.h",
   "local_source_8589939031": "common_local_source_8589939031.h",
+  "local_source_8589939044": "common_local_source_8589939044.h",
+  "local_source_8589939060": "common_local_source_8589939060.h",
   "local_source_8589939072": "common_local_source_8589939072.h",
   "local_source_8589939110": "common_local_source_8589939110.h",
   "local_source_8589939111": "common_local_source_8589939111.h",
@@ -4501,20 +4673,32 @@
   "local_source_8589939150": "common_local_source_8589939150.h",
   "local_source_8589939263": "common_local_source_8589939263.h",
   "local_source_8589939390": "common_local_source_8589939390.h",
+  "local_source_8589939413": "common_local_source_8589939413.h",
+  "local_source_8589939416": "common_local_source_8589939416.h",
+  "local_source_8589939417": "common_local_source_8589939417.h",
   "local_source_8589939431": "common_local_source_8589939431.h",
   "local_source_8589939433": "common_local_source_8589939433.h",
   "local_source_8589939434": "common_local_source_8589939434.h",
   "local_source_8589939439": "common_local_source_8589939439.h",
+  "local_source_8589939446": "common_local_source_8589939446.h",
+  "local_source_8589939448": "common_local_source_8589939448.h",
   "local_source_8589939468": "common_local_source_8589939468.h",
+  "local_source_8589939476": "common_local_source_8589939476.h",
   "local_source_8589939480": "common_local_source_8589939480.h",
   "local_source_8589939481": "common_local_source_8589939481.h",
   "local_source_8589939484": "common_local_source_8589939484.h",
   "local_source_8589939485": "common_local_source_8589939485.h",
   "local_source_8589939486": "common_local_source_8589939486.h",
   "local_source_8589939496": "common_local_source_8589939496.h",
+  "local_source_8589939505": "common_local_source_8589939505.h",
   "local_source_8589939549": "common_local_source_8589939549.h",
   "local_source_8589939550": "common_local_source_8589939550.h",
+  "local_source_8589939554": "common_local_source_8589939554.h",
+  "local_source_8589939555": "common_local_source_8589939555.h",
   "local_source_8589939556": "common_local_source_8589939556.h",
+  "local_source_8589939557": "common_local_source_8589939557.h",
+  "local_source_8589939558": "common_local_source_8589939558.h",
+  "local_source_8589939559": "common_local_source_8589939559.h",
   "local_source_8589939567": "common_local_source_8589939567.h",
   "local_source_8589939573": "common_local_source_8589939573.h",
   "local_source_8589939574": "common_local_source_8589939574.h",
@@ -6553,8 +6737,8 @@
   },
   "sub_0800DE50": {
    "vram": 134274640,
-   "best_score": 15,
-   "best_by": "manual-0862397c7707403a"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_0800E054": {
    "vram": 134275156,
@@ -6733,8 +6917,8 @@
   },
   "sub_0800F7CC": {
    "vram": 134281164,
-   "best_score": 25005,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_0800F9D4": {
    "vram": 134281684,
@@ -10136,11 +10320,6 @@
    "matched_by": "opencode-free-2",
    "readable": false
   },
-  "sub_0802939C": {
-   "vram": 134386588,
-   "best_score": 9100,
-   "best_by": ""
-  },
   "updateTimerDrivenEffectObject": {
    "vram": 134387176,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -10343,8 +10522,8 @@
   },
   "sub_0802AC18": {
    "vram": 134392856,
-   "best_score": 1885,
-   "best_by": ""
+   "best_score": 1245,
+   "best_by": "manual-0862397c7707403a"
   },
   "updateChildSprite": {
    "vram": 134393480,
@@ -10388,8 +10567,8 @@
   },
   "sub_0802B2B0": {
    "vram": 134394544,
-   "best_score": 400,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "updateControlledEntityAlt": {
    "vram": 134395164,
@@ -10648,8 +10827,8 @@
   },
   "sub_0802D7E8": {
    "vram": 134404072,
-   "best_score": 400,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "updateScriptedObjectSprite": {
    "vram": 134404692,
@@ -12396,11 +12575,6 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "sub_0803CE00": {
-   "vram": 134467072,
-   "best_score": 2560,
-   "best_by": ""
-  },
   "spawnScriptedBurstEffect": {
    "vram": 134467236,
    "matched_by": "opencode-hy4-flash-free-1",
@@ -13640,11 +13814,6 @@
    "vram": 134509076,
    "matched_by": "opencode-free-1",
    "readable": false
-  },
-  "sub_0804725C": {
-   "vram": 134509148,
-   "best_score": 35505,
-   "best_by": "opencode-iceman-contributor-free-27"
   },
   "updateScriptedAttackEntity": {
    "vram": 134509900,
@@ -14928,8 +15097,8 @@
   },
   "sub_08051D3C": {
    "vram": 134552892,
-   "best_score": 7896,
-   "best_by": ""
+   "best_score": 7038,
+   "best_by": "permuter"
   },
   "buildTrailPath": {
    "vram": 134553236,
@@ -14948,8 +15117,8 @@
   },
   "sub_08051FD8": {
    "vram": 134553560,
-   "best_score": 6885,
-   "best_by": ""
+   "best_score": 6065,
+   "best_by": "permuter"
   },
   "sub_080520CC": {
    "vram": 134553804,
@@ -18603,13 +18772,13 @@
   },
   "sub_08077758": {
    "vram": 134707032,
-   "best_score": 1390,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_08077932": {
-   "vram": 134707506,
-   "best_score": 1625,
-   "best_by": ""
+   "vram": 134707508,
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_08077AAC": {
    "vram": 134707884,
@@ -19838,8 +20007,8 @@
   },
   "sub_080840A8": {
    "vram": 134758568,
-   "best_score": 1000,
-   "best_by": "opencode-iceman-contributor-free-27"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "sub_08084230": {
    "vram": 134758960,
@@ -26063,8 +26232,8 @@
   },
   "sub_080B0F1C": {
    "vram": 134942492,
-   "best_score": 2435,
-   "best_by": "permuter"
+   "best_score": 5,
+   "best_by": "manual-0862397c7707403a"
   },
   "sub_080B104C": {
    "vram": 134942796,
@@ -28348,8 +28517,8 @@
   },
   "sub_080BFB88": {
    "vram": 135003016,
-   "best_score": 310,
-   "best_by": "restored"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080BFBB8": {
    "vram": 135003064,
@@ -28653,8 +28822,8 @@
   },
   "sub_080C1274": {
    "vram": 135008884,
-   "best_score": 210,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C129C": {
    "vram": 135008924,
@@ -28663,18 +28832,18 @@
   },
   "sub_080C1304": {
    "vram": 135009028,
-   "best_score": 440,
-   "best_by": "manual-0862397c7707403a"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C1378": {
    "vram": 135009144,
-   "best_score": 485,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C13E0": {
    "vram": 135009248,
-   "best_score": 100,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C1400": {
    "vram": 135009280,
@@ -28688,8 +28857,8 @@
   },
   "sub_080C14E8": {
    "vram": 135009512,
-   "best_score": 295,
-   "best_by": "manual-0862397c7707403a"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C1640": {
    "vram": 135009856,
@@ -28758,18 +28927,18 @@
   },
   "sub_080C1764": {
    "vram": 135010148,
-   "best_score": 10580,
-   "best_by": "manual-c68f2685a1e645a6"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C18AC": {
    "vram": 135010476,
-   "best_score": 3000,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C1984": {
    "vram": 135010692,
-   "best_score": 17370,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C1BF0": {
    "vram": 135011312,
@@ -28783,13 +28952,13 @@
   },
   "sub_080C1C58": {
    "vram": 135011416,
-   "best_score": 12696,
-   "best_by": "restored"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C1F00": {
    "vram": 135012096,
-   "best_score": 2054,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "compareScriptValues": {
    "vram": 135012488,
@@ -28868,8 +29037,8 @@
   },
   "sub_080C2634": {
    "vram": 135013940,
-   "best_score": 4175,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C27B0": {
    "vram": 135014320,
@@ -28883,13 +29052,13 @@
   },
   "sub_080C2810": {
    "vram": 135014416,
-   "best_score": 1510,
-   "best_by": "antigravity-gemini-4-hydrogen-high-1"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C2974": {
    "vram": 135014772,
-   "best_score": 1895,
-   "best_by": ""
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "compareDecodedFloats": {
    "vram": 135015008,
@@ -28933,8 +29102,8 @@
   },
   "sub_080C2D1C": {
    "vram": 135015708,
-   "best_score": 610,
-   "best_by": "manual-c68f2685a1e645a6"
+   "matched_by": "manual-0862397c7707403a",
+   "readable": false
   },
   "sub_080C2D7C": {
    "vram": 135015804,
@@ -29211,6 +29380,7 @@
   "sub_080057D4": "local_source_8589939434",
   "setGameStatusBit": "local_source_8589934821",
   "isGameStatusFlagSet": "local_source_8589934823",
+  "sub_0800DE50": "local_source_8589934948",
   "sub_0800FEDC": "local_source_8589934997",
   "sub_08010424": "local_source_8589935009",
   "clearMotionSpriteOverride": "local_source_8589935106",
@@ -29248,6 +29418,8 @@
   "sub_08020498": "local_source_8589935429",
   "sub_08026520": "local_source_8589935552",
   "sub_0802B178": "local_source_8589935660",
+  "sub_0802B2B0": "local_source_8589939446",
+  "sub_0802D7E8": "local_source_8589939448",
   "sub_0803DDF0": "local_source_8589936041",
   "sub_08042900": "local_source_8589936144",
   "sub_08047A30": "local_source_8589936244",
@@ -29261,6 +29433,7 @@
   "sub_0806D844": "local_source_8589936984",
   "sub_08070F68": "local_source_8589939468",
   "updateScaledMainObjectEffect": "local_source_8589937090",
+  "sub_080840A8": "local_source_8589939476",
   "runActionStepResponse": "local_source_8589937398",
   "sub_0808B458": "local_source_8589937587",
   "sub_0808B470": "local_source_8589937588",
@@ -29313,6 +29486,7 @@
   "setAttachedObjectMode": "local_source_8589938908",
   "sub_080BE99C": "local_source_8589938934",
   "sub_080BEF60": "local_source_8589938947",
+  "sub_080BFB88": "local_source_8589938965",
   "sub_080C0270": "local_source_8589938993",
   "sub_080C02B0": "local_source_8589938994",
   "sub_080C0368": "local_source_8589938999",
@@ -29324,9 +29498,23 @@
   "sub_080C082C": "local_source_8589939011",
   "sub_080C0C30": "local_source_8589939019",
   "sub_080C0DA0": "local_source_8589939021",
+  "sub_080C1274": "local_source_8589939024",
+  "sub_080C1304": "local_source_8589939554",
+  "sub_080C1378": "local_source_8589939555",
+  "sub_080C13E0": "local_source_8589939026",
   "sub_080C1400": "local_source_8589939027",
   "sub_080C1474": "local_source_8589939556",
+  "sub_080C14E8": "local_source_8589939028",
   "sub_080C1674": "local_source_8589939031",
+  "sub_080C1764": "local_source_8589939413",
+  "sub_080C18AC": "local_source_8589939416",
+  "sub_080C1984": "local_source_8589939417",
+  "sub_080C1C58": "local_source_8589939044",
+  "sub_080C1F00": "local_source_8589939557",
+  "sub_080C2634": "local_source_8589939505",
+  "sub_080C2810": "local_source_8589939060",
+  "sub_080C2974": "local_source_8589939558",
+  "sub_080C2D1C": "local_source_8589939559",
   "sub_080C2E4C": "local_source_8589939072",
   "sub_080C39A8": "local_source_8589939110",
   "sub_080C39CC": "local_source_8589939111",
@@ -36080,7 +36268,7 @@
   {
    "name": "sub_0802939C",
    "vram": 134386588,
-   "size": 580,
+   "size": 588,
    "status": "open"
   },
   {
@@ -36326,7 +36514,7 @@
   {
    "name": "sub_0802AC18",
    "vram": 134392856,
-   "size": 616,
+   "size": 624,
    "status": "open"
   },
   {
@@ -36380,7 +36568,7 @@
   {
    "name": "sub_0802B2B0",
    "vram": 134394544,
-   "size": 612,
+   "size": 620,
    "status": "open"
   },
   {
@@ -36692,7 +36880,7 @@
   {
    "name": "sub_0802D7E8",
    "vram": 134404072,
-   "size": 612,
+   "size": 620,
    "status": "open"
   },
   {
@@ -38792,7 +38980,7 @@
   {
    "name": "sub_0803CE00",
    "vram": 134467072,
-   "size": 148,
+   "size": 164,
    "status": "open"
   },
   {
@@ -40286,7 +40474,7 @@
   {
    "name": "sub_0804725C",
    "vram": 134509148,
-   "size": 744,
+   "size": 752,
    "status": "open"
   },
   {
@@ -46238,13 +46426,13 @@
   {
    "name": "sub_08077758",
    "vram": 134707032,
-   "size": 472,
+   "size": 476,
    "status": "open"
   },
   {
    "name": "sub_08077932",
-   "vram": 134707506,
-   "size": 376,
+   "vram": 134707508,
+   "size": 374,
    "status": "open"
   },
   {
@@ -47720,7 +47908,7 @@
   {
    "name": "sub_080840A8",
    "vram": 134758568,
-   "size": 372,
+   "size": 392,
    "status": "open"
   },
   {
@@ -47817,7 +48005,7 @@
    "name": "sub_08086240",
    "vram": 134767168,
    "size": 1032,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "retargetActionForPhase",
@@ -57915,13 +58103,13 @@
    "name": "sub_080BF7C8",
    "vram": 135002056,
    "size": 904,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFB50",
    "vram": 135002960,
    "size": 22,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFB68",
@@ -57933,7 +58121,7 @@
    "name": "sub_080BFB88",
    "vram": 135003016,
    "size": 46,
-   "status": "asm"
+   "status": "open"
   },
   {
    "name": "sub_080BFBB8",
@@ -58053,7 +58241,7 @@
    "name": "sub_080BFD7C",
    "vram": 135003516,
    "size": 56,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080BFDB4",
@@ -58065,7 +58253,7 @@
    "name": "sub_080BFDBE",
    "vram": 135003582,
    "size": 610,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080C0020",
@@ -58863,7 +59051,7 @@
    "name": "divInt32",
    "vram": 135018060,
    "size": 136,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080C36D4",
@@ -58899,7 +59087,7 @@
    "name": "sub_080C3824",
    "vram": 135018532,
    "size": 110,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "sub_080C3892",
@@ -69859,7 +70047,7 @@
   },
   {
    "address": 33693328,
-   "type": "u8[]",
+   "type": "struct CameraState",
    "source": "match"
   },
   {
@@ -69879,7 +70067,7 @@
   },
   {
    "address": 33706856,
-   "type": "struct S66GameStatus",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -69929,7 +70117,7 @@
   },
   {
    "address": 33710064,
-   "type": "u8[]",
+   "type": "struct MainWorkspace",
    "source": "match"
   },
   {
@@ -69944,7 +70132,7 @@
   },
   {
    "address": 33716432,
-   "type": "u8[]",
+   "type": "struct S_020278D0",
    "source": "match"
   },
   {
@@ -70019,7 +70207,7 @@
   },
   {
    "address": 135049912,
-   "type": "u8[]",
+   "type": "struct KindTable[]",
    "source": "match"
   },
   {
@@ -71494,7 +71682,7 @@
   },
   {
    "address": 140975024,
-   "type": "u8[]",
+   "type": "u32[]",
    "source": "match"
   },
   {
@@ -71525,6 +71713,23 @@
  ],
  "set_aside": [
   {
+   "name": "sub_08086240",
+   "vram": 134767168,
+   "not_c": {
+    "opencode-tinsel-alpha-free-1": {
+     "model": "opencode-tinsel-alpha-free",
+     "why": "Hand-written/embedded-ARM dispatcher, not agbcc Thumb C. 1032-byte extent: Thumb prologue reads state byte at 0x02025FF0+0x14EE, bounds-checks <=0x49, indexes absolute 74-entry jump table at 0x08086270 (pointers 0x08086398, 0x080863B4...), mov pc,r0. Case bodies contain raw ARM instruction words entered via add-pc/bx (e.g. cmp/str ARM encodings) that Thumb C cannot materialize; prior agents reached same verdict (best skeleton 49610). My empty-body compile rechecked 51205 (1 of 513 insns) to satisfy release measurement. No C source produces the embedded ARM blobs/table-in-code layout.",
+     "t": 1796651159.654743
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: Hand-written Thumb dispatcher (1032 B): indexes a 74-entry absolute-address jump table at 0x08086270 and case bodies contain raw ARM opcode blobs entered with add-pc/bx; agbcc Thumb C cannot materialize ARM opcodes or that raw layout (best C 51205).",
+     "t": 1797449861.9214978
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: Hand-written Thumb dispatcher (1032 B): indexes a 74-entry absolute-address jump table at 0x08086270 and case bodies contain raw ARM opcode blobs entered with add-pc/bx; agbcc Thumb C cannot materialize ARM opcodes or that raw layout (best C 51205)."
+  },
+  {
    "name": "sub_080BF7B8",
    "vram": 135002040,
    "not_c": {
@@ -71549,8 +71754,38 @@
    "asm_code": "ARM code; impossible to produce with this project's compiler. Bytes 902183e0 000083e2 1eff2fe1 are ARM: umull r2,r3,r0,r1 ; add r0,r3,#0 ; bx lr - the 64-bit mu"
   },
   {
-   "name": "sub_080BFB88",
-   "vram": 135003016
+   "name": "sub_080BF7C8",
+   "vram": 135002056,
+   "not_c": {
+    "manual-c68f2685a1e645a6": {
+     "model": "manual-c68f2685a1e645a6",
+     "why": "Hand-written MP2K assembly region (904 B, score 44200): starts mid-instruction with ldr r0,[pc] and no prologue, interleaves code with inline literals including the MP2K magic 'Smsh' at +0x10. 6 hi-register movs. Not C.",
+     "t": 1796740459.9728513
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-c68f2685a1e645a6, manual-0862397c7707403a), applied by manual-0862397c7707403a: Direct decode of rom.gba this session. Thumb at 0x080BF83E: a101 = add r1,pc,#4 (ADR r1,0x080BF844); 4708 = bx r1 -> r1 bit0 = 0, so ARM state. ARM decode at 0x080BF844 is a coherent mixer loop: e3540002 cmp r4,#2; 02807e35 addeq r7,r0,#0x350; e1a04008 mov r4,r8; e19500d6 ldrsb r0,[r5,r6]; e1d510d0 ldrsb r1,[r5]; e0800001 add r0,r0,r1; e19710d6 ldrsb r1,[r7,r6]; e0800001 add r0,r0,r1; e0d710d1 ldrsb r1,[r7],#1; e0800001 add r0,r0,r1; e0010390 mul r1,r0,r3; e1a004c1 asr r0,r1,#9; e3100080 tst r0,#0x80; 12800001 addne r0,r0,#1; e7c50006 strb r0,[r5,r6]; e4c50001 strb r0,[r5],#1; e2544001 subs r4,r4,#1; cafffff0 bgt 0x080BF854; e28f002f add r0,pc,#0x2f; e12fff10 bx r0 (back to Thumb). Also: 0x03007FF0 holds a pointer whose first word must equal 0x68736D53 (Smsh), standard MP2K/M4A. The M4A driver ships as assembly in the SDK, not as C. Prior agents recorded 43392 (0% match) from C attempts; compiled C cannot contain ARM opcodes in a Thumb-only agbcc configuration. / m4a SoundMain/RAM driver blob (904 B): executes inline raw ARM opcode sequences via `add rX,pc,#4; bx rX` (m4a mixer macros), with absolute-address jump table/embedded literals; agbcc is Thumb-only and cannot materialize the ARM instruction words (best C 44200).",
+     "t": 1797449861.7860203
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (manual-c68f2685a1e645a6, manual-0862397c7707403a), applied by manual-0862397c7707403a: Direct decode of rom.gba this session. Thumb at 0x080BF83E: a101 = add r1,pc,#4 (ADR r1,0x080BF844); 4708 = bx r1 -> r1 bit0 = 0, so ARM state. ARM decode at 0x080BF844 is a coherent mixer loop: e3540002 cmp r4,#2; 02807e35 addeq r7,r0,#0x350; e1a04008 mov r4,r8; e19500d6 ldrsb r0,[r5,r6]; e1d510d0 ldrsb r1,[r5]; e0800001 add r0,r0,r1; e19710d6 ldrsb r1,[r7,r6]; e0800001 add r0,r0,r1; e0d710d1 ldrsb r1,[r7],#1; e0800001 add r0,r0,r1; e0010390 mul r1,r0,r3; e1a004c1 asr r0,r1,#9; e3100080 tst r0,#0x80; 12800001 addne r0,r0,#1; e7c50006 strb r0,[r5,r6]; e4c50001 strb r0,[r5],#1; e2544001 subs r4,r4,#1; cafffff0 bgt 0x080BF854; e28f002f add r0,pc,#0x2f; e12fff10 bx r0 (back to Thumb). Also: 0x03007FF0 holds a pointer whose first word must equal 0x68736D53 (Smsh), standard MP2K/M4A. The M4A driver ships as assembly in the SDK, not as C. Prior agents recorded 43392 (0% match) from C attempts; compiled C cannot contain ARM opcodes in a Thumb-only agbcc configuration. / m4a SoundMain/RAM driver blob (904 B): executes inline raw ARM opcode sequences via `add rX,pc,#4; bx rX` (m4a mixer macros), with absolute-address jump table/embedded literals; agbcc is Thumb-only and cannot materialize the ARM instruction words (best C 44200)."
+  },
+  {
+   "name": "sub_080BFB50",
+   "vram": 135002960,
+   "not_c": {
+    "manual-c68f2685a1e645a6": {
+     "model": "manual-c68f2685a1e645a6",
+     "why": "Hand-written MP2K assembly (22 B, score 2500): hi-register mov present, score is 114 points per instruction. Not C.",
+     "t": 1796740463.4580874
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: SoundMainBTM from hand-written m4a0/MPlay sound-driver assembly: 22-byte frameless leaf `mov ip,r4; movs r1-r4,#0; stm r0!,{r1,r2,r3,r4} x4; mov r4,ip; bx lr`; agbcc emits neither the four-register zero fill nor the ip-saved r4 idiom (best C score 900).",
+     "t": 1797449849.86172
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: SoundMainBTM from hand-written m4a0/MPlay sound-driver assembly: 22-byte frameless leaf `mov ip,r4; movs r1-r4,#0; stm r0!,{r1,r2,r3,r4} x4; mov r4,ip; bx lr`; agbcc emits neither the four-register zero fill nor the ip-saved r4 idiom (best C score 900)."
   },
   {
    "name": "sub_080BFBB8",
@@ -71776,6 +72011,18 @@
    }
   },
   {
+   "name": "sub_080BFD7C",
+   "vram": 135003516,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: m4aSoundVSync hand-written Thumb driver assembly: first `ldr r0,[pc,#0x298]` and `ldr r2,[pc,#0x298]` read constant-pool words at 0x080C0018/0x080C001C inside sub_080C0010, not in this 56-byte extent; a standalone C compile cannot emit those far cross-function pool offsets (best C 1895).",
+     "t": 1797449861.286783
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: m4aSoundVSync hand-written Thumb driver assembly: first `ldr r0,[pc,#0x298]` and `ldr r2,[pc,#0x298]` read constant-pool words at 0x080C0018/0x080C001C inside sub_080C0010, not in this 56-byte extent; a standalone C compile cannot emit those far cross-function pool offsets (best C 1895)."
+  },
+  {
    "name": "sub_080BFDB4",
    "vram": 135003572,
    "not_c": {
@@ -71786,6 +72033,23 @@
     }
    },
    "asm_code": "MP2K sound-driver magic guard, hand-written assembly. Targets `ldr r2,=0x68736D53 ; ldr r3,[r0,#0x34] ; cmp r2,r3 ; beq sub_080BFDBE ; bx lr` - a conditional TA"
+  },
+  {
+   "name": "sub_080BFDBE",
+   "vram": 135003582,
+   "not_c": {
+    "manual-c68f2685a1e645a6": {
+     "model": "manual-c68f2685a1e645a6",
+     "why": "Hand-written MP2K assembly (610 B, score 16580): prologue switches arguments into high registers - mov r8,r0; mov r9,r1; mov r10,r2; mov r11,r3 (44 46 / 4d 46 / 56 46 / 5f 46). 10 hi-register movs. Not C.",
+     "t": 1796740461.3016937
+    },
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: MP2KPlayerMain body in hand-written m4a0 sound-driver assembly: split prologue starts `adds r3,#1; str r3,[r0,#0x34]; push {r0,lr}` and the hand-crafted epilogue restores args through low registers then returns `pop {r3}; bx r3`; no agbcc C output emits that split frame/custom return (best C 16580).",
+     "t": 1797449861.5527198
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: MP2KPlayerMain body in hand-written m4a0 sound-driver assembly: split prologue starts `adds r3,#1; str r3,[r0,#0x34]; push {r0,lr}` and the hand-crafted epilogue restores args through low registers then returns `pop {r3}; bx r3`; no agbcc C output emits that split frame/custom return (best C 16580)."
   },
   {
    "name": "sub_080C02CC",
@@ -71941,6 +72205,18 @@
    "asm_code": "3 agents (opencode-free, opencode-hy4-flash-free) found no C makes it: Single-instruction trampoline `bx sp` at 0x080C3210. sp is never an argument/return register in C; no C construct makes agbcc emit a jump through the stack pointer. This is a hand-written/linker stack-pivot trampoline, not C. Empty C gives `bx lr` (score 5, confirmed by this compile). Two other agents also concluded not_c."
   },
   {
+   "name": "divInt32",
+   "vram": 135018060,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: libgcc hand-written Thumb __divsi3 body in _divsi3.o from lib1thumb.asm: `cmp r1,#0; beq` before frame then shrink-wrapped `push {r4}` / `mov ip,r4`; the 10-byte division-by-zero guard tail is already matched separately as sub_080C36D4. C cannot emit the shrink-wrapped prologue/ip save (best 2930).",
+     "t": 1797449862.0526218
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: libgcc hand-written Thumb __divsi3 body in _divsi3.o from lib1thumb.asm: `cmp r1,#0; beq` before frame then shrink-wrapped `push {r4}` / `mov ip,r4`; the 10-byte division-by-zero guard tail is already matched separately as sub_080C36D4. C cannot emit the shrink-wrapped prologue/ip save (best 2930)."
+  },
+  {
    "name": "sub_080C36E0",
    "vram": 135018208,
    "not_c": {
@@ -71973,6 +72249,18 @@
     }
    },
    "asm_code": "you set it aside as library code: agent proposal (opencode-muse-ember-1.1-free-3), applied by opencode-muse-ember-1.1-free-3: Hand-written libgcc Thumb __modsi3 (lib1funcs.asm), not game C: (1) entry executes movs r3,#1; cmp r1,#0; beq _080C37A8; bpl/negs r1 BEFORE any push, then push{r4}; push{r0} mid-function \u2014 shrink-wrapped prologue agbcc never emits (stock, old_agbcc, kl-gba fork -O1/-O2/-ftst all emit entry push{r4-r7,lr} + mov r7,sl/mov r6,sb/r8 moves; this session clean s32 C scored 12995 stock / 10675 fork, current m2c rev 11470 stock / 6580 fork historical). (2) Dividend sign preserved by push{r0} and popped into r4 at exit (cmp r4,#0; negs r0); main return pop{r4}; mov pc,lr, cold div0 block (push{lr}; bl sub_080C36E0; movs r0,#0; pop{pc}) laid out after the main return. (3) Identical hand-asm template to siblings sub_080C3824 (__udivsi3: beq before movs r3,#1/push{r4}) and sub_080C389C (__umodsi3: mov pc,lr fast path before push{r4}), both independently verified not_c; same <<4/<<1 normalisation under 1<<28/1<<31 and ror quotient-bit encoding via r12. (4) 1848 prior attempts best 11470; local repairs this session 11470-13895, none better. No C spelling/compiler in this install reproduces the mid-function pushes or early-return-before-prologue layout."
+  },
+  {
+   "name": "sub_080C3824",
+   "vram": 135018532,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: libgcc hand-written Thumb __udivsi3 body in _udivsi3.o from lib1thumb.asm: `cmp r1,#0; beq` and `movs r3,#1; movs r2,#0` occur before `push {r4}`, with the divide-by-zero guard tail already matched separately as sub_080C3892; agbcc C cannot emit the shrink-wrapped prologue (best 2100).",
+     "t": 1797449862.164704
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (manual-0862397c7707403a), applied by manual-0862397c7707403a: libgcc hand-written Thumb __udivsi3 body in _udivsi3.o from lib1thumb.asm: `cmp r1,#0; beq` and `movs r3,#1; movs r2,#0` occur before `push {r4}`, with the divide-by-zero guard tail already matched separately as sub_080C3892; agbcc C cannot emit the shrink-wrapped prologue (best 2100)."
   },
   {
    "name": "sub_080C389C",

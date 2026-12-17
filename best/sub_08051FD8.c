@@ -47,11 +47,10 @@ void sub_08051FD8(void *arg0, void *arg1) {
         } else {
             var_r0 = var_r5;
         }
-        temp_r1 = var_r0 * temp_r0;
-        if (((u32) ((*(u8 *)((s8 *)arg1 + 4))) >= temp_r1) && ((u32) ((*(u8 *)((s8 *)arg1 + 4))) < (u32) ((temp_r1 + (*(u8 *)((s8 *)arg1 + 5))) - 1))) {
+        if (((u32) ((*(u8 *)((s8 *)arg1 + 4))) >= (var_r0 * temp_r0)) && ((u32) ((*(u8 *)((s8 *)arg1 + 4))) < (u32) (((var_r0 * temp_r0) + (*(u8 *)((s8 *)arg1 + 5))) - 1))) {
             (*(s32 *)((s8 *)var_r3 + 0)) = (s32) ((*(s32 *)((s8 *)var_r3 + 0)) + *(u8 *)(arg1 + 0x10 + var_r4));
             (*(s32 *)((s8 *)var_r3 + 0x24)) = (s32) ((*(s32 *)((s8 *)var_r3 + 0x24)) + *(u8 *)(arg1 + 0x34 + var_r4));
-        } else if (((*(u8 *)((s8 *)arg1 + 4))) == ((temp_r1 + (*(u8 *)((s8 *)arg1 + 5))) - 1)) {
+        } else if (((*(u8 *)((s8 *)arg1 + 4))) == (((var_r0 * temp_r0) + (*(u8 *)((s8 *)arg1 + 5))) - 1)) {
             (*(s32 *)((s8 *)var_r3 + 0)) = (s32) *(u8 *)(arg1 + 0xB0 + var_r4);
             (*(s32 *)((s8 *)var_r3 + 0x24)) = (s32) *(u8 *)(arg1 + 0xD4 + var_r4);
         }

@@ -114,12 +114,16 @@ void sub_08077758(u8 *entity) {
         baseY = gMainWorkspace.worldY;
         statePos->y = baseY;
         mode = *(u32 *)((u8 *)&gMainWorkspace.worldY + 0x14);
-        if (mode == 1) {
-            statePos->y = baseY + 0x1740;
-        } else if (mode == 0) {
-            statePos->y = baseY + 0x1740;
-        } else if (mode == 2) {
+        switch (mode) {
+        case 1:
+            statePos->y = baseY + 0xFFEC0000;
+            break;
+        case 2:
             statePos->y = baseY + 0xFFF60000;
+            break;
+        case 0:
+            statePos->y = baseY + 0xFFEC0000;
+            break;
         }
     }
     state->field40 = 0x40000;

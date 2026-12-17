@@ -9,7 +9,8 @@ extern void setSpriteFlip(u8 *, s32);
 extern void registerScriptObject(u8 *, s32);
 extern void updateFacingFlipTimer(void *, void *, u16 *, u16, s32);
 extern s32 getSpriteFacingSign(void *);
-extern void updateSpawnedSprite(void);
+extern void sub_0802B148(void);
+extern void sub_0802B178(void *, void *);
 extern void sub_080C31E0(void *, u32);
 extern void startScriptStep(void *, void *, s32);
 extern u32 gScriptCmdCallbackTable[];
@@ -25,7 +26,7 @@ struct CameraState { u8 _0[0x1278]; u32 cameraX; u32 cameraY; };
 extern struct CameraState gCameraState;
 struct KindTable { u16 tile; s16 frame; u16 mode; u8 _6[0x14-6]; };
 extern struct KindTable gSpriteKindTable[];
-extern u16 gSpriteDefaultAttrs4[];
+extern u16 D_080CE9C0[];
 extern u8 gSpriteAnimDataTable[];
 
 typedef struct { s16 v; } Field_s16;
@@ -56,7 +57,7 @@ void sub_0802AC18(struct ScriptThread *thread)
     kindIndex = 0;
     if ((sprite == NULL) ||
         (thread->menuItems = sprite, allocWorkSlot((u8 *)thread, 0, 0x50, 0), newSpawned = thread->work, newSpawned == NULL) ||
-        (spawned = newSpawned, animState = (u8 *)spawned + 0x34, spawned->callback = (((Field_u32 *) ((u8 *)thread + 0x24))->v), (((Field_u32 *) ((u8 *)thread + 0x24))->v) = (u32)updateSpawnedSprite,
+        (spawned = newSpawned, animState = (u8 *)spawned + 0x34, spawned->callback = (((Field_u32 *) ((u8 *)thread + 0x24))->v), (((Field_u32 *) ((u8 *)thread + 0x24))->v) = (u32)sub_0802B148,
          refType = refHolder->ref->type,
          ({ s16 kind; switch (refType) { case 0xC1: kind = 4; break; case 0xC2: kind = 5; break; default: goto _skip_kind; } spawned->kind = kind; _skip_kind: 0; }),
          kindTable = (u8 *)gSpriteKindTable,
@@ -72,10 +73,10 @@ void sub_0802AC18(struct ScriptThread *thread)
     spawned->spriteDef->subkind = 8;
     spawned->spriteDef->state = 1;
     spawned->spriteDef->tile = ((struct KindTable *)kindTable)[spawned->kind].tile;
-    spawned->spriteDef->attr0 = gSpriteDefaultAttrs4[0];
-    spawned->spriteDef->attr1 = gSpriteDefaultAttrs4[1];
-    spawned->spriteDef->attr2 = gSpriteDefaultAttrs4[2];
-    spawned->spriteDef->attr3 = gSpriteDefaultAttrs4[3];
+    spawned->spriteDef->attr0 = D_080CE9C0[0];
+    spawned->spriteDef->attr1 = D_080CE9C0[1];
+    spawned->spriteDef->attr2 = D_080CE9C0[2];
+    spawned->spriteDef->attr3 = D_080CE9C0[3];
     spawned->spriteDef->mode = ((struct KindTable *)kindTable)[spawned->kind].mode;
     spawned->spriteDef->sprite = (u32)sprite;
     spawned->spriteDef->zero = zero;
@@ -100,6 +101,7 @@ void sub_0802AC18(struct ScriptThread *thread)
     }
     (((Field_u16 *) ((u8 *)spawned + 4))->v) = 8;
     setAnimationFrame(sprite, animState, 0, 1);
+    sub_0802B178(sprite, spawned);
     registerScriptObject((u8 *)thread, 0);
     thread->flags |= THREAD_FLAG_WAIT_SPRITE;
     *(u8 *)((u8 *)thread + 2 * thread->menuIndex + 0x19) = 0;

@@ -575,3 +575,163 @@ Source levers that mattered: named-bound compare (`lim=0x80; v>=lim` for
 around the first `tst` for mask allocation order.
 Registration note: the Setup dialog needs the Linux path
 (`.../toolchains/kl-gba-prologuefix`), not the `\\wsl.localhost\...` UNC form.
+
+## Erratum and prevention checklist: `sub_08077758` / `sub_08077932` (2026-12-16)
+
+This corrects the 2026-12-08 `sub_08077932` boundary note above ("the 474 bytes before it
+(`0x08077758`-`0x08077934`) are a missing function"). There is **no missing function and no 474-byte gap**
+between `spawnChildActorForScriptStep` and `sub_08077932`.
+
+- `sub_08077758` is the real predecessor at `0x08077758` and was already in the DB. Its code ends in
+  `pop {r0}; bx r0` at `0x0807792c`-`0x0807792f`, followed by its own 4-byte literal-pool word
+  `0x08671BB0` (`b0 1b 67 08`) at `0x08077930`-`0x08077933`, referenced by
+  `ldr r0,[pc,#68]` at `0x080778ea` (and by the identical tail pool of `spawnChildActorForScriptStepAlt`).
+  Its true extent is therefore **`[0x08077758, 0x08077934) = 476 bytes / 238 Thumb pseudo-insns`**, not 472
+  (the earlier size omitted the literal word) and not 474 (which stops on the upper half of that literal).
+- `sub_08077932`'s real entry is the 4-byte-aligned **`0x08077934`**: `f0 b5 47 46 80 b4`
+  (`push {r4-r7,lr}; mov r7,r8; push {r7}`). Starting it at `0x08077932` exposed the upper halfword `0867`
+  of the predecessor's literal as a bogus `lsrs r7,r4,#1` prologue. It was moved to `0x08077934` while
+  keeping its end `0x08077AAA`: **`[0x08077934, 0x08077AAA) = 374 bytes / 187 Thumb pseudo-insns`**
+  (previously 376 bytes / 188 pseudo-insns). The two bytes at `0x08077AAA`-`0x08077AAB` are alignment pad
+  before `sub_08077AAC` at `0x08077AAC`.
+- The repair was applied manually in the app-closed batch because GBA boundary actions are MIPS-only.
+  Backups were written to `backups/` on real disk first:
+  `2.sqlite3.pre-08077758-08077932-repair.20261216-202127.bak` and
+  `decompdecomp.json.pre-08077758-08077932-repair.20261216-202127.bak`. One DB transaction updated the two
+  function rows and their `symbols` rows, rebuilt targets and relocations from the corrected starts
+  (`sub_08077758`: 15 relocations including a type-2 literal at offset 472 for `0x08671BB0`;
+  `sub_08077932`: 9 call relocations rebased by -2 plus a type-2 literal at offset 340 for `0x02025FF0`),
+  rebuilt the assembly headings/tail, added `boundary_decision` metadata, kept `status='open'`, cleared
+  `best_score`/`seed`/`seed_key`, and preserved `best_source`/`best_agent_id`. The manifest layout entries
+  were mirrored and validated with `progress._manifest(...)`. The app was restarted detached and the
+  repaired extents/assembly/status were confirmed through `/api/function`.
+- Cleanup through the app's supported channels: dismissed stale compiler suggestions **212**
+  (`sub_0806BCD8` truncated-listing claim), **299** (missing `0x0806D160`/phantom `sub_0806D244`; that
+  boundary was already repaired on 2026-12-08 and both entries are now correct), **300** (`sub_08032604`
+  false cut-short claim; extent `[0x08032604,0x08032768)` = 356 B is correct, per correction note) and
+  **301** (`0x080019EA`/`0x080019E0`; `sub_080019E0` exists, `sub_080019EA` was already removed/replaced
+  and `sub_080019EC` is the real entry). Removed 11 obsolete boundary/missing-474 notes on `sub_08077932`
+  and added one corrective note preserving the useful matching evidence (struct-field access on
+  `D_02025FF0` with `f18C2`/`f173A`/`f14ED` forcing the two-literal pattern; two-pointer regression;
+  residual EAEC-family allocator rotation). Dismissed 47 stale pending agent proposals; 10 non-stale
+  proposals remain pending for explicit review (SDK set-aside proposals and two `sub_0807EC4C` proposals).
+- `sub_0806BCD8` was reclassified as a **decoder/listing limitation**, not corruption and not
+  hand-written assembly: its extent `[0x0806BCD8, 0x0806C49C) = 1988 bytes / 994 stored pseudo-insns`
+  is preserved, it stays `open`, and is not set aside. Its stored linear/luvdis Thumb listing stops after
+  258 lines at the first inline literal pool (~`0x0806BD20`), misrenders other inline pool words as
+  instructions, and prints absolute branch targets (so m2c fails at `beq #0x806bd1a`). The workaround is
+  to decode the raw Thumb bytes from `read_data` and split the CFG at literal-pool boundaries (at least
+  six inline pools; live code/tables resume through about `+0x7b2`, epilogue near `+0x7b0`). The stale
+  `not_c` vote in its meta and five obsolete blocker/corruption notes were removed, a corrective note was
+  added, and its suggestion was dismissed. No PC-port duplicate-symbol work was touched.
+
+### Prevention checklist
+
+1. **Read all bytes at both sides of a proposed boundary from the ROM**, never from an old note or from a
+   halfword-only decode. Check whether the trailing bytes are a literal-pool word referenced by the
+   function's own `ldr rX,[pc,#imm]` (or the next function's prologue), and account for all 4 bytes.
+2. **Do not trust a 2-byte-aligned Thumb "prologue"** until it is checked against the 4-byte literal
+   ownership: `lsrs r7,r4,#1` at `0x08077932` was just the upper halfword `0867` of `0x08671BB0`.
+   Thumb function entries in this ROM are 4-byte aligned real prologues (`push`/`mov`/`push`).
+3. **Check for an existing predecessor before inventing a missing function.** If a real predecessor row
+   exists and is only missing its trailing pool word, extend that row; do not create/report a gap function.
+   Verify computed byte arithmetic (`end - start`) against the ROM, not against notes (474 vs 476 here).
+4. **When repairing a GBA extent manually**, back up the DB and manifest to `backups/` on real disk first;
+   in one transaction update the function row(s) and symbol row(s), rebuild `target`, `relocs`, `asm`,
+   `size`, `n_insns`, update meta, and mirror layout entries in the manifest. Recompute relocations from
+   the corrected start (aligned literal words now resolve) and rebase existing call offsets; reset
+   `status='open'`, `best_score`/`seed`/`seed_key` while preserving `best_source`/`best_agent_id`.
+5. **Validate with `progress._manifest(...)` before restarting**; restart detached and verify the live
+   app's function view. Prefer supported UI/REST cleanup channels over hand-editing config/notes; if a
+   stale `not_c` meta vote drives a wrong assembly verdict, remove it as part of the corrective
+   reclassification and document the reason in a note.
+6. **Clean reports, notes and pending proposals after the underlying repair.** Dismiss stale suggestions
+   via `/api/suggestion`, remove/supersede stale notes via `/api/note`, and dismiss stale pending
+   proposals via `/api/agent-proposals`; verify the resulting pending/note lists.
+7. **For luvdis/linear disassembly truncating at inline literal pools, classify it as a decoder/listing
+   limitation** - not corruption, not hand-written assembly, no set-aside. Preserve the extent and use raw
+   Thumb byte decoding split at literal-pool boundaries. Do not let stale `not_c` votes accumulate toward
+   an automatic set-aside.
+
+## Set-aside (`status='asm'`) review, 2026-12-16
+
+Reviewed the **51** currently set-aside rows (the old "20 asm" update was stale). One was actually
+matchable and is now matched; the remaining **50** are correctly set aside (or documented compiler walls):
+
+- **Matched: `sub_080BFB88` (46 B).** The long-standing "terminal stock-agbcc Thumb `tst` peephole wall"
+  (`ROM movs r0,#0xC7; tst r0,r1` vs stock agbcc `ands+cmp`) is solved by the already-registered custom
+  fork **`agbcc-own-d09e520d`** (own-gba, folder `kl-gba-prologuefix`): compile the plain list-walk C
+  with `-mthumb-interwork -O2 -fno-strength-reduce -ftst`. ROM comparison is exact 46/46 bytes and the
+  app saved a function-only profile/source bundle (`progress/src/sub_080BFB88.c`, 23 insns, score 0);
+  neighbours keep their profiles. The matched source is only `sub_080BFB88` plus
+  `extern void sub_080BFB68(void *p);` (older best sources bundled unrelated siblings).
+- **Mislabeled as "hand-written asm" but actually ordinary C + allocator wall: `sub_080BFC34` (20 B).**
+  It is already set aside with `-fprologue-bugfix` range and score 40; the 10-instruction sequence is
+  exact, only the register coloring differs (ROM `n=r2, addr=r3`, value r2, r0 untouched; agbcc uses r0).
+  Rechecked stock/old/own-gba and `-ftst`/`-fcaller-saved-preference`/`-ffixed-r0`: no exact match.
+  Experimental offline `agbcc-decomp-reg-v6 -fdecomp-alloc-profile=2` reaches 18/20 B (only `adds`/`ldr`
+  r2 vs target r3). It stays set aside as a compiler register-coloring wall, NOT hand-written assembly.
+  A corrective note was added.
+- **Remaining 23 MP2K/m4a Thumb entries** (`sub_080BFBB8`, `chk_adr_r2`, `ld_r3_tp_adr_i`, `sub_080BFBF8`,
+  `sub_080BFC18`, `sub_080BFC34`, `sub_080BFC48`, `sub_080BFC78`, `sub_080BFC84`, `sub_080BFC98`,
+  `sub_080BFCAC`, `sub_080BFCDC`, `sub_080BFCF0`, `sub_080BFD04`, `sub_080BFD18`, `MP2K_event_lfodl`,
+  `sub_080BFD38`, `sub_080BFD50`, `MP2K_event_port`, `sub_080BFDB4`, `sub_080C02CC`, `sub_080C02D8`,
+  `sub_080C02EC`): hand-written ABI/calling-convention code (`mov ip,lr`/`bx ip`, r3-returning helpers,
+  r0-preserving push/pop, bare tail `b` sibling branches, shared literal pools). `sub_080BFC18` was
+  re-tested with own-gba `-ftst -fprologue-bugfix` and `noreturn`: agbcc has no Thumb sibling-call path,
+  so the frameless two-tail-branch form remains unattainable. `sub_080BFDB4` uses the next function's
+  literal `0x68736D53` in its own PC-relative load and a conditional tail branch to `sub_080BFDBE`.
+- **2 non-C ARM/veneer entries:** `sub_080BF7B8` (`add r2,pc,#0; bx r2` Thumb->ARM veneer) and
+  `sub_080BF7BC` (ARM `umull` sum-high helper; agbcc is Thumb-only).
+- **8 BIOS/CRT stubs:** `sub_080C0740` (`swi 0x2A; bx lr`), `sub_080C2F1C` (`swi 0x0B`), `divideInt`
+  (`swi 6`), `moduloInt` (`swi 6; mov r0,r1; bx lr`), `sub_080C2F2C` (`swi 0x11`), `sub_080C2F30`
+  (`swi 0x0F`), `sub_080C2F34` (reset stub: literal pool, `mov sp,r1`, `swi #1`, `swi #0`),
+  `sub_080C2F4C` (`swi 8`). No compiler emits `svc`/`mov sp` from C.
+- **14 interworking/stack trampolines:** `_call_via_r0`, `_call_via_r1`, `_call_via_r3`..`_call_via_r12`
+  (`bx rN`), the `0x080C31E4` row currently renamed `startScriptStep` (still a `bx r2` `_call_via_r2`
+  thunk; name is misleading but status asm is correct), and `sub_080C3210` (`bx sp`).
+- **3 libgcc library entries:** `sub_080C36E0` (`mov pc,lr` __div0 + 2 pad bytes), `signedRemainder`
+  (__modsi3) and `sub_080C389C` (__umodsi3), all hand-written Thumb runtime assembly.
+
+No other row is matchable with registered compilers; `sub_080BFB88` was the only confirmed
+misclassification that could be promoted. `progress/docs/MATCHING_FINDINGS.md` notes the stale count;
+the app manifest now has 50 set-aside entries.
+
+## Open-function non-matching audit and repair, 2026-12-16
+
+Re-evaluated the 507 open functions for structural/data defects separate from matching. Applied in one
+app-closed batch after backups to `dracula-agb1/backups/`
+(`2.sqlite3.pre-open-extent-relocs-repair.20261216-225756.bak` and matching manifest backup):
+
+- **7 open functions had omitted trailing literal-pool words (extent truncations).** Each gap word was verified
+  as the target of an in-extent pc-relative `ldr`. Extended sizes and rebuilt target/relocs/asm/n_insns:
+  - `sub_0802939C` 580 → 588 (+8; words `0xFFFFA000`, `0x08671BB0`)
+  - `sub_0802AC18` 616 → 624 (+8; `0xFFFFE000`, `0x08671BB0`)
+  - `sub_0802B2B0` 612 → 620 (+8; `0xFFFF8000`, `0x08671BB0`)
+  - `sub_0802D7E8` 612 → 620 (+8; `0xFFFF8000`, `0x08671BB0`)
+  - `sub_0803CE00` 148 → 164 (+16; `0xFFF80000`, `0xFFF00000`, `0x080CF3BC`, `0x08671BB0`)
+  - `sub_0804725C` 744 → 752 (+8; `0xFFFFC000`, `0x08671BB0`)
+  - `sub_080840A8` 372 → 392 (+20; `0x1728`, `0x02025FF0`, `0x172C`, `0xFFF60000`, `0x08671BB0`)
+  Best score/seed reset while best source/agent preserved; `boundary_decision` metadata and manifest layout
+  sizes updated; those manifest `functions` entries removed (score NULL).
+- **212 open rows had missing or stale target relocations.** 205 rows had empty `relocs` despite non-empty
+  call/literal references (mostly missed functions added without relocation extraction); 7 rows had stale
+  non-empty offsets (e.g., pre-repoint `sub_0805B878` / `sub_080654A0`, partial `sub_0805F194`,
+  `sub_08084500`, `computeTerrainSegment`, `sub_0801797C`, `sub_0801B120`). Recomputed with
+  `consoles.gba.split._refs` for all 212 (the 7 extent repairs plus 205 reloc-only updates). Existing best
+  scores/sources left intact for the 205 reloc-only rows.
+- **5 open functions had stale symbol sizes** (extents were already corrected/re-scored but `symbols.size`
+  not synced): `sub_0800F7CC` 510 → 520, `sub_0802BEF4` 644 → 668, `sub_0807C9E4` 688 → 684,
+  `sub_080ACCA4` 412 → 424, `sub_080B0F1C` 148 → 304.
+- **Removed 6 inappropriate open-function `not_c` metadata votes** and added corrective notes:
+  `sub_08006680`, `sub_0800DE50`, `sub_0800F124`, `sub_080654A0` (stale pre-prologue claim after re-point
+  to `0x080654A4`), `sub_0806F4C0`, and `sub_080BF570` (normal agbcc high-register save prologue, not
+  hand-written asm). None were genuine no-C verdicts; remains open.
+- **Dismissed 2 invalid pending set-aside proposals on `sub_0807EC4C`** whose own evidence described a C
+  prologue/allocation wall, not hand-written assembly. Left the 7 pending SDK/MP2K proposals for user
+  review (6 are `dp-bit`/`fp-bit`/`_divdi3` compiler-generated C library objects; `MP2K_event_nxx` is m4a
+  driver code with conflicting notes).
+- Remaining low-priority cosmetic items: two open functions still have pre-repoint names (`sub_0805B878`
+  at `0x0805B87C`, `sub_080654A0` at `0x080654A4`); six open functions still carry `assembly_review` review
+  flags; no open/live overlaps, no >2-byte unexplained gaps after the 7 fixes, and manifest validation
+  (`progress._manifest`) passed. After restart: 57 asm, 4,391 matched, 507 open.
