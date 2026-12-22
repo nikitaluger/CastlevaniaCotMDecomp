@@ -1,7 +1,7 @@
 extern u8 gMainWorkspace[];
-extern u8 gScriptCmdCallbackTable[];
+extern u8 gScriptCallbackTable[];
 extern s32 applyAreaEffectBehavior(void *, void *, void *);
-extern s32 sub_0808D7BC(s32, s32, u32, u8);
+extern s32 createScriptedObjectFromDef(s32, s32, u32, u8);
 extern void playSound(u16);
 extern void sub_08003AC8(void *, s32, void *);
 extern void setSpriteScreenPosition(void *);
@@ -42,7 +42,7 @@ void sub_0806FF38(u8 *entity_in)
     if ((delta_1 & 0x3F) == 0)
     {
       do { do { do { do { do {
-  s32 temp; temp = delta_1 >> 6; sub_0808D7BC((*((s32 *) (work + 4))) - 0x10000, (((((((((((((*((s32 *) (vec + 4))) - 0xC0000) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF, temp - 1, 2); } while (0); } while (0); } while (0); } while (0); } while (0);
+  s32 temp; temp = delta_1 >> 6; createScriptedObjectFromDef((*((s32 *) (work + 4))) - 0x10000, (((((((((((((*((s32 *) (vec + 4))) - 0xC0000) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF, temp - 1, 2); } while (0); } while (0); } while (0); } while (0); } while (0);
       if ((*((u32 *) (vec + 0x10))) & 0x40)
       {
         playSound(0x92);

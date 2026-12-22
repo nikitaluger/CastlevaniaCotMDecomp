@@ -1,9 +1,9 @@
 extern void sub_0800168C(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void sub_08097CD4(void);
 extern u8 D_02025FF0[];
-extern u16 D_020213DC;
+extern u16 gObjCount;
 extern u8 D_08101368[];
 extern void *D_08671BB0;
 
@@ -35,7 +35,7 @@ void sub_08097AB0(u8 *arg0)
   pd = (u16 *) (p + 0x108);
   zero = 0;
   *pd = zero;
-  D_020213DC = zero;
+  gObjCount = zero;
   off = 0xC6 << 5;
   pd2 = (u16 *) (D_02025FF0 + off);
   one = 1;
@@ -46,7 +46,7 @@ void sub_08097AB0(u8 *arg0)
   {
     void **lit = &D_08671BB0;
     base = arg0 + 0x18;
-    startScriptStep(base, arg0 + 0x22, *lit);
+    invokeScriptStep(base, arg0 + 0x22, *lit);
   }
   idx = *((s16 *) (arg0 + 0x22));
   arg0[(idx * 2) + 0x19]++;

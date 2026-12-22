@@ -1,8 +1,8 @@
 extern void startEffectTimer(void *a, s32 b, void *c);
 extern void sub_080C31E0(void *a, void *b);
-extern void startScriptStep(void *a, void *b, void *c);
+extern void invokeScriptStep(void *a, void *b, void *c);
 extern s32 signedRemainder(s32 a, s32 b);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u8 entityConfigTable[];
 extern u32 entityColorTable[];
 extern u8 entityGfxData[];
@@ -52,9 +52,9 @@ extern u8 entityGfxData[];
     actionIdx = *(s16 *)(self + 0x22);
     *(self + actionIdx * 2 + 0x19) = 0;
 
-    pAnimStep = &gScriptCmdCallbackTable;
+    pAnimStep = &gScriptCallbackTable;
     stepBase = self + 0x18;
-    startScriptStep(stepBase, self + 0x22, (void *)*pAnimStep);
+    invokeScriptStep(stepBase, self + 0x22, (void *)*pAnimStep);
 
     nextIdx = *(s16 *)(self + 0x22);
     (*(u8 *)(nextIdx * 2 + self + 0x19))++;

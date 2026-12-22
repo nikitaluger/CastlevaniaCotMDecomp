@@ -2,9 +2,9 @@ extern void stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_08005E80(s32);
 extern void sub_0806D588(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 D_084FEBF0[];
-extern u8 gScriptCmdCallbackTable[];
+extern u8 gScriptCallbackTable[];
 struct S_02025FF0
 {
   u8 pad0[0x1C];
@@ -74,8 +74,8 @@ extern struct S_02025FF0 gMainWorkspace;
   startEffectTimer(effectPos, 0, D_084FEBF0);
   gMainWorkspace.field_1C = 2;
   *(u8 *) ((self + ((*(s16 *) (self + 0x22)) * 2)) + 0x19) = 0;
-  msgPtr = (s32 *) gScriptCmdCallbackTable;
-  startScriptStep(self + 0x18, self + 0x22, *msgPtr);
+  msgPtr = (s32 *) gScriptCallbackTable;
+  invokeScriptStep(self + 0x18, self + 0x22, *msgPtr);
   end:
   stepDelayTimer(effectPos, effect);
 

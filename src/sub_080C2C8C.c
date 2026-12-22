@@ -1,4 +1,4 @@
-extern void sub_080C25B8(void *src, void *dst);
+extern void unpackFloatBits(void *src, void *dst);
 extern s32 compareDecodedFloats(void *a, void *b);
 
 struct DecodedFloat { u32 type; u32 sign; u32 exponent; u32 mantissa; };
@@ -12,8 +12,8 @@ s32 sub_080C2C8C(s32 aBits, s32 bBits)
     volatile s32 aBitsMem = aBits, bBitsMem = bBits;
     s32 aIsNaN, bIsNaN;
 
-    sub_080C25B8(&aBitsMem, &decodedA);
-    sub_080C25B8(&bBitsMem, &decodedB);
+    unpackFloatBits(&aBitsMem, &decodedA);
+    unpackFloatBits(&bBitsMem, &decodedB);
 
     aIsNaN = 0;
     if (decodedA.type <= 1) aIsNaN = 1;

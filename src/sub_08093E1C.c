@@ -1,5 +1,5 @@
 void sub_08005E80(s32 songId);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 extern u8 D_08100818[];
 extern u8 D_081007D0[];
 
@@ -20,7 +20,7 @@ void sub_08093E1C(void *obj) {
         *(u8 *)((u8 *)obj + (*(s16 *)((u8 *)obj + 0x22)) * 2 + 0x19) = 0;
         {
             s32 *popState = (s32 *)0x08671BB0;
-            startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *popState);
+            invokeScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *popState);
         }
     }
 }

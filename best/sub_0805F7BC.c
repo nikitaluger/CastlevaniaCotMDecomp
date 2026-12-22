@@ -7,11 +7,11 @@ typedef struct {
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern SpawnRec gSpawnRecs[];
-extern s32 gActiveObjectId;
+extern s32 gActiveObjectPoolHead;
 extern u16 D_02027858;
 extern s32 D_02027870;
 extern void *sub_0805FA88(s32 parent, s32 type);
-extern void *sub_0805FB24(s32 parent, s32 type);
+extern void *spawnObject(s32 parent, s32 type);
 extern void sub_0805FB88(void *);
 extern void sub_0805FB5C(void *);
 
@@ -70,8 +70,8 @@ void sub_0805F7BC(void *arg0)
                 newObj = sub_0805FA88((*__base_gActiveObjectId), v);
                 cb = sub_0805FB88;
             } else {
-                __base_gActiveObjectId = &gActiveObjectId;
-                { s32 *__fence___base_gActiveObjectId; do { __fence___base_gActiveObjectId = __base_gActiveObjectId; } while (0); newObj = sub_0805FB24((*__fence___base_gActiveObjectId), v); }
+                __base_gActiveObjectId = &gActiveObjectPoolHead;
+                { s32 *__fence___base_gActiveObjectId; do { __fence___base_gActiveObjectId = __base_gActiveObjectId; } while (0); newObj = spawnObject((*__fence___base_gActiveObjectId), v); }
                 cb = sub_0805FB5C;
             }
         } else {

@@ -7,7 +7,7 @@ extern void (*gScriptStepCallbacks[])(void *, void *, u32);
 s32 stepDelayTimer(void *, s32);
 s32 getMapTileAttribute(s32, s32, s32);
 s32 syncViewPosition(struct AttachedEffectEntity *, u8 *);
-void resetActionResultState(void *, void *, void *, void *);
+void resetActionResultState(void *,  void *);
 void *spawnKind2CEntity(void *, u32, s32, s32);
 void sub_0806AB04(void *, void *, void *, void *);
 void setEntityForm(void *, void *, s32);
@@ -26,6 +26,7 @@ void sub_080646A0(struct AttachedEffectEntity *arg0)
     s32 n;
     s32 attr;
     s32 step;
+    u8 *temp;
 
     p = arg0->parts;
     a = p + 4;
@@ -34,7 +35,7 @@ void sub_080646A0(struct AttachedEffectEntity *arg0)
     if (syncViewPosition(arg0, a) != 0)
         return;
 
-    resetActionResultState(arg0, w, a, a);
+    do { resetActionResultState(arg0,  w); } while (0);
 
     *(s32 *)(a + 0x6C) = *(s32 *)(a + 0x6C) + 1;
     if ((*(s32 *)(a + 0x6C) & 3) == 0)
@@ -53,7 +54,8 @@ void sub_080646A0(struct AttachedEffectEntity *arg0)
 
     n = *(s32 *)(a + 8);
     if (n >= 0) {
-        n += *(s32 *)(gEnemyParamTable + 0x4C + 0x58 * *(s32 *)(a + 0x44)) * step;
+        temp = (void *)(gEnemyParamTable); temp = (void *)((char *)temp + (s32)(0x4C));
+        n += *(s32 *)(temp + 0x58 * *(s32 *)(a + 0x44)) * step;
         *(s32 *)(a + 8) = n;
         if (n < 0)
             *(s32 *)(a + 8) = 0;

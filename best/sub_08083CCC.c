@@ -4,9 +4,9 @@ extern u16 scalePercentSaturate16(u16, u16);
 extern void startEffectTimer(void *, s32, void *);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 void sub_08083CCC(void *entity)
 {
   unsigned char *__repair_loop_constant;
@@ -116,7 +116,7 @@ void sub_08083CCC(void *entity)
       }
     }
     *((u8 *) ((((u8 *) entity) + ((*((s16 *) (((u8 *) entity) + 0x22))) * 2)) + 0x19)) = 0;
-    startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *gScriptCmdCallbackTable);
+    invokeScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *gScriptCallbackTable);
   }
   do
   {

@@ -3,11 +3,11 @@ s32 getSpriteFacingSign(s32);
 s32 rollProbability(s16);
 void raiseTurnChance(s32, s32);
 void lowerTurnChance(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 struct S_02025FF0_174C { u8 _0x000[0x174C]; u32 referenceX; };
 extern struct S_02025FF0_174C gMainWorkspace;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Patrol AI: ticks a countdown; on expiry it randomly nudges the turn chance,
  * steps around the reference point within bounds, applies facing speed, resets
@@ -57,8 +57,8 @@ void updatePatrolState(void *patroller) {
         *(u16 *)(control + 0x16) = 5;
         *(u8 *)(actor + (s32)*(s16 *)(actor + 0x22) * 2 + 0x19) = clear;
         {
-            u32 *scriptCmds = &gScriptCmdCallbackTable;
-            startScriptStep(actor + 0x18, actor + 0x22, *scriptCmds);
+            u32 *scriptCmds = &gScriptCallbackTable;
+            invokeScriptStep(actor + 0x18, actor + 0x22, *scriptCmds);
         }
     }
 }

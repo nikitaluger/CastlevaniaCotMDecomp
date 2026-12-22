@@ -6,8 +6,8 @@ extern s32 isGameStatusFlagSet(s32);
 extern void *createChildObject(void *, s32);
 extern void sub_080014D0(s32, s32);
 extern void sub_0808BBE0(void *, s32);
-extern void sub_0808C238(void *, u32);
-extern void startScriptStep(void *, void *);
+extern void updateMenuPaletteDmaType2(void *, u32);
+extern void invokeScriptStep(void *, void *);
 void sub_0808B688(void *arg)
 {
   u8 *obj = (u8 *) arg;
@@ -92,30 +92,30 @@ void sub_0808B688(void *arg)
   if (((((((((((((key == 0x513) || (key == 0x202)) || (key == 0x10B)) || (key == 0x810)) || (key == 0xA08)) || (key == 0x902)) || (key == 0x111)) || (key == 0x311)) || (key == 0x305)) || (key == 0x506)) || (key == 0x710)) || (key == 0x707)) || (key == 0x71B))
   {
     do { createChildObject(arg, 0x2F); } while (0);
-    sub_0808C238((void *) (ws + 0x14AC), key);
+    updateMenuPaletteDmaType2((void *) (ws + 0x14AC), key);
   }
   else
     if (!(key == 0x105))
   {
     if ((key == 0xA0C) || (key == 0xC07))
     {
-      sub_0808C238((void *) key, key);
+      updateMenuPaletteDmaType2((void *) key, key);
     }
     else
     {
-      sub_0808C238((void *) 0x105, key);
+      updateMenuPaletteDmaType2((void *) 0x105, key);
     }
   }
   else
   {
     isGameStatusFlagSet(0xB3);
-    sub_0808C238(*((void **) (st + 0x58)), key);
+    updateMenuPaletteDmaType2(*((void **) (st + 0x58)), key);
   }
   do { sub_0808BBE0(arg, 0); } while (0);
   sub_080014D0(*((s32 *) (ws + 0x186C)), 0x85);
   *((u32 *) (ws + 0x1890)) += 1;
   do { { s32 andMask = ~0x400000; andMask &= *((u32 *) (ws + 0x1844)); *((u32 *) (ws + 0x1844)) = andMask; } } while (0);
   *((u8 *) ((((u8 *) arg) + ((*((u32 *) (((u8 *) arg) + 0x68))) << 1)) + 0x19)) = 0;
-  startScriptStep((void *) (obj + 0x18), (void *) (((u8 *) arg) + 0x22));
+  invokeScriptStep((void *) (obj + 0x18), (void *) (((u8 *) arg) + 0x22));
 }
 

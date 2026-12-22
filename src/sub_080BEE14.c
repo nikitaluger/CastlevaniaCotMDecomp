@@ -1,5 +1,5 @@
 void updateProjectileOffset(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* EWRAM scene/transition state: the current transition step and the saved
  * color/frame/display values used by the fade-in family. */
@@ -31,7 +31,7 @@ void sub_080BAF88(void *arg0) {
         {
             s32 *nv;
             nv = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *nv);
+            invokeScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }

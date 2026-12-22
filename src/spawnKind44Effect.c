@@ -2,7 +2,7 @@ extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct Kind44GfxEntry gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 gKind44EffectLayerAttrs[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -11,7 +11,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 /* Spawns the kind-0x44 effect: allocate the sprite and work state, set up their
@@ -74,9 +74,9 @@ ok:
     s16 stepIndex = *(s16 *)(parent + 0x22);
     *(u8 *)(parent + (u32)stepIndex * 2 + 0x19) = 0;
   }
-  callbackTable = &gScriptCmdCallbackTable;
+  callbackTable = &gScriptCallbackTable;
   slotArea = parent + 0x18;
-  startScriptStep(slotArea, parent + 0x22, *callbackTable);
+  invokeScriptStep(slotArea, parent + 0x22, *callbackTable);
   {
     s16 stepIndex = *(s16 *)(parent + 0x22);
     *(u8 *)(parent + (u32)stepIndex * 2 + 0x19) += 1;

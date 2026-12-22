@@ -2,7 +2,7 @@ extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void sub_0806D588(void *, void *);
 extern void stepDelayTimer(void *);
 extern void cullOffscreenEntity(void *, void *);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
 struct GlobalState {
   u8 _0[0x10];
@@ -41,7 +41,7 @@ extern struct GlobalState gMainWorkspace;
   hit = *((u8 **) (body + 0x2C));
   if (((*((u16 *) (hit + 0x14))) & 1) && (!((*((u16 *) (hit + 0x14))) & 2)))
   {
-    sub_0808DBF8(newX, *((u32 *) (body + 4)), 0);
+    spawnEffectAt(newX, *((u32 *) (body + 4)), 0);
   }
   *((u16 *) ((*((u8 **) (work + 0x2C))) + 0x14)) = 0;
   gs = &gMainWorkspace;

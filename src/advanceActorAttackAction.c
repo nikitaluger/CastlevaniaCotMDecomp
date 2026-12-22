@@ -4,7 +4,7 @@
 extern s32 randomSignedOffset(s32);
 extern void advanceAimMotionSequence(void *, void *, void *, void *);
 extern void sub_080B089C(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u16 gCrossfadeGfxState[];
 
 /* Advance an actor's attack action: set state flags, apply one sequence step, write two global registers, spawn/configure a projectile with a randomized offset, and finish the script when its byte reaches 0xB4. */ void advanceActorAttackAction(void *actor)
@@ -37,6 +37,6 @@ extern u16 gCrossfadeGfxState[];
         *(u16 *)(state + 2) = flags;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         dispatchArg = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *dispatchArg);
+        invokeScriptStep(self + 0x18, self + 0x22, *dispatchArg);
     }
 }

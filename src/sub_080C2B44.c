@@ -1,4 +1,4 @@
-extern void sub_080C25B8(s32 *src, void *dst);
+extern void unpackFloatBits(s32 *src, void *dst);
 extern s32 compareDecodedFloats(void *a, void *b);
 
 /* Compare two floats given as IEEE-754 bit patterns: decode each into a
@@ -11,7 +11,7 @@ s32 sub_080C2B44(s32 aBits, s32 bBits) {
 
     aBitsMem = aBits;
     bBitsMem = bBits;
-    sub_080C25B8(&aBitsMem, decodedA);
-    sub_080C25B8(&bBitsMem, decodedB);
+    unpackFloatBits(&aBitsMem, decodedA);
+    unpackFloatBits(&bBitsMem, decodedB);
     return compareDecodedFloats(decodedA, decodedB);
 }

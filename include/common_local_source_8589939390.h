@@ -2945,7 +2945,7 @@ struct LimbTransform {
     u32 angles[2];                /* 0x58 */
 };
 
-/* Camera position in 16.16 fixed point (set by sub_08003650) and the 8.8
+/* Camera position in 16.16 fixed point (set by setCameraPosition) and the 8.8
  * view matrix rebuilt each frame by sub_08005258 from the camera angles.
  * isWorldPointVisible multiplies a camera-relative point by the three rows. */
 extern s32 gCameraPosX, gCameraPosY, gCameraPosZ;
@@ -3259,7 +3259,7 @@ struct CrossfadeColorTableMode2 {
  *   0x16/0x18 tail fields. Values come from the global status state at
  *   0x02025368: a display-active byte at +0x2D9, the mode at +0x8C and a
  *   percentage at +0x2DE scaled into the palette by scalePercentSaturate16.
- * gScriptStepCallbacks (0x08671BD0) and gScriptCmdCallbackTable (0x08671BB0)
+ * gScriptStepCallbacks (0x08671BD0) and gScriptCallbackTable (0x08671BB0)
  * supply the callback passed to the indirect-call helpers on a step restart. */
 #define STATUS_MODE_ALTERNATE     1
 #define STATUS_SCALE_LIMIT_ALT    0x8D

@@ -6,9 +6,9 @@ s32 updateMotionState(void *, void *, void *);
 void clearMotionSpriteOverride(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 _call_via_r1(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 D_0866DEF0;
 
 /* Update a scripted entity attachment: sync its sprite attributes and work
@@ -45,9 +45,9 @@ void updateAttachedEffectScripted(void *arg0) {
             entry = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
             *(u8 *)(entry + 0x19) = 0;
         }
-        callbackTable = &gScriptCmdCallbackTable;
+        callbackTable = &gScriptCallbackTable;
         callbackArgs = entity + 0x18;
-        startScriptStep(callbackArgs, entity + 0x22, *callbackTable);
+        invokeScriptStep(callbackArgs, entity + 0x22, *callbackTable);
         {
             u8 *entry;
             entry = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);

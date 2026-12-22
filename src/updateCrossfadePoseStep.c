@@ -1,9 +1,9 @@
 extern void initCrossfadeGfxState(void);
 extern void copyPoseAttrs(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 extern u8 gCrossfadePoseAttrs[];
 
 struct S_03000830 {
@@ -60,9 +60,9 @@ void updateCrossfadePoseStep(void *entity)
         *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = (u8)zero;
 
         {
-            s32 *p = &gScriptCmdCallbackTable;
+            s32 *p = &gScriptCallbackTable;
             stepPtr = (u8 *)entity + 0x18;
-            startScriptStep(stepPtr, (u8 *)entity + 0x22, *p);
+            invokeScriptStep(stepPtr, (u8 *)entity + 0x22, *p);
         }
 
         pcOffset = *(s16 *)((u8 *)entity + 0x22);

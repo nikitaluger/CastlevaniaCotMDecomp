@@ -2,7 +2,7 @@ void sub_08006588(s32, s32, s32);
 void sub_08006858(s32, s32, s32);
 void sub_08006888(s32, s32, s32);
 void sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 struct S_02025FF0 { u8 _0[0x1848]; u32 f1848; u8 _1[0x18C5 - 0x184C]; u8 f18C5; u8 f18C6; };
 extern struct S_02025FF0 gMainWorkspace;
@@ -10,7 +10,7 @@ extern struct S_02025FF0 gMainWorkspace;
 struct Dma3 { vu32 src, dst, ctrl; };
 #define REG_DMA3 (*(volatile struct Dma3 *)0x040000D4)
 
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 /* Trigger a one-shot visual effect: set up the graphics layers and DMA the
  * effect gfx into its buffer, mark the global state flags, clear then bump the
@@ -31,9 +31,9 @@ extern s32 gScriptCmdCallbackTable;
     gMainWorkspace.f18C5 = 1;
     *(u8 *)(self + (s16)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     {
-        void **effectTable = (void **)&gScriptCmdCallbackTable;
+        void **effectTable = (void **)&gScriptCallbackTable;
         childPtr = self + 0x18;
-        startScriptStep(childPtr, self + 0x22, (s32)*effectTable);
+        invokeScriptStep(childPtr, self + 0x22, (s32)*effectTable);
     }
     childAddr = (s16)*(s16 *)(self + 0x22);
     childAddr <<= 1;

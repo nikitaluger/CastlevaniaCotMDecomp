@@ -1,8 +1,8 @@
-extern void sub_08040AB0(void *actor, void *sprite, void *work);
-extern s32 sub_08040A1C(void *sprite, void *animState, void *work, void *steer);
+extern void spawnStepEffect(void *actor, void *sprite, void *work);
+extern s32 updateSteeringVelocityOnHeadingChange(void *sprite, void *animState, void *work, void *steer);
 extern void setAnimationFrame(void *sprite, void *animState, s16 animIndex, s32 arg);
-extern void startScriptStep(void *scriptData, void *scriptIndex, s32 callback);
-extern s32 gScriptCmdCallbackTable[];
+extern void invokeScriptStep(void *scriptData, void *scriptIndex, s32 callback);
+extern s32 gScriptCallbackTable[];
 extern s16 gProjectileEffectIds[];
 
 /* Spawns a child effect when the trigger is clear, advances the actor's animation,
@@ -18,9 +18,9 @@ extern s16 gProjectileEffectIds[];
   u8 *trigger = self + 0x4C;
   if ((*((u8 *) trigger)) == 0)
   {
-    sub_08040AB0(self, sprite, work);
+    spawnStepEffect(self, sprite, work);
   }
-  if (sub_08040A1C(sprite, animState, work, steer) != 0)
+  if (updateSteeringVelocityOnHeadingChange(sprite, animState, work, steer) != 0)
   {
  do { } while (0);
     if ((*((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19))) > 0x78)
@@ -30,8 +30,8 @@ extern s16 gProjectileEffectIds[];
       *((s32 *) (work + 0x0C)) += 0x00010000;
       *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
       {
-        s32 *callbacks = gScriptCmdCallbackTable;
-        startScriptStep(self + 0x18, self + 0x22, *callbacks);
+        s32 *callbacks = gScriptCallbackTable;
+        invokeScriptStep(self + 0x18, self + 0x22, *callbacks);
       }
     }
   }

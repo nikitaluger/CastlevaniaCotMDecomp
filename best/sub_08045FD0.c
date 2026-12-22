@@ -4,8 +4,8 @@ extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFacingToTarget(void *, s32);
 extern void executeMoveCommand(void *, volatile unsigned long long, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void startScriptStep(void *, void *, void (*)(void *, void *));
-extern void (*gScriptCmdCallbackTable)(void *, void *);
+extern void invokeScriptStep(void *, void *, void (*)(void *, void *));
+extern void (*gScriptCallbackTable)(void *, void *);
 extern s16 D_080CF85E[];
 void sub_08045FD0(void *arg0)
 {
@@ -38,8 +38,8 @@ void sub_08045FD0(void *arg0)
             step[0x19] = 0;
           }
           {
-            void (**callback)(void *, void *) = &gScriptCmdCallbackTable;
-            startScriptStep(arg + 0x18, arg + 0x22, *callback);
+            void (**callback)(void *, void *) = &gScriptCallbackTable;
+            invokeScriptStep(arg + 0x18, arg + 0x22, *callback);
           }
           return;
         }

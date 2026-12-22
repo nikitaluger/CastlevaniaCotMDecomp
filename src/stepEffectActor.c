@@ -2,7 +2,7 @@ extern void stepDelayTimer(void *timer, void *gfx);
 extern void sub_08005E80(s32 resourceId);
 extern void setGameStatusBit(s32 flag);
 extern void sub_0806D588(void *gfx, void *state);
-extern void startScriptStep(void *scriptData, void *scriptIndex, s32 handler);
+extern void invokeScriptStep(void *scriptData, void *scriptIndex, s32 handler);
 extern s32 divInt32(s32 dividend, u8 divisor);
 
 struct S_02025FF0 { u8 _0[0x1C]; s32 globalEffect; };
@@ -35,7 +35,7 @@ extern struct S_02025FF0 gMainWorkspace;
         *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
         {
             s32 *handler = (s32 *)0x08671BB0;
-            startScriptStep(actor + 0x18, actor + 0x22, *handler);
+            invokeScriptStep(actor + 0x18, actor + 0x22, *handler);
         }
     }
 

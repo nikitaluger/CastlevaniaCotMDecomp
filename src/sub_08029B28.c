@@ -1,5 +1,5 @@
-s32 sub_0808DBF8(s32, s32, s32);
-void startScriptStep(void *, void *, s32);
+s32 spawnEffectAt(s32, s32, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Spawn a level-8 effect at the work object's position while the current
  * script step counter is exactly 1; once that counter passes 5, reset it and
@@ -12,12 +12,12 @@ void sub_08029B28(void *arg0)
     work = *((void **)((u8 *)arg0 + 0x3C));
     if (*((u8 *)(((*(s16 *)((u8 *)arg0 + 0x22)) * 2) + (u8 *)arg0) + 0x19) == 1)
     {
-        sub_0808DBF8(*((s32 *)((u8 *)work + 8)), *((s32 *)((u8 *)work + 0xC)), 8);
+        spawnEffectAt(*((s32 *)((u8 *)work + 8)), *((s32 *)((u8 *)work + 0xC)), 8);
     }
     if ((u32)(*((u8 *)(((*(s16 *)((u8 *)arg0 + 0x22)) * 2) + (u8 *)arg0) + 0x19)) > 5U)
     {
         *((u8 *)(((*(s16 *)((u8 *)arg0 + 0x22)) * 2) + (u8 *)arg0) + 0x19) = 0U;
         handlerTable = &(*((s32 *)0x08671BB0));
-        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *handlerTable);
+        invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *handlerTable);
     }
 }

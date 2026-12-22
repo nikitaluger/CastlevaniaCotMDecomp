@@ -1,9 +1,9 @@
-void sub_08000520(void);
+void saveVideoRegisters(void);
 void sub_08000D6C(void);
 void sub_080C03A4(void);
 void sub_08003AA0(void);
 void sub_08006268(void);
-void sub_080036CC(void);
+void initDisplayEngine(void);
 void initSaveData(void);
 void sub_08057C8(u32);
 void sub_08002B80(u32);
@@ -33,7 +33,7 @@ void sub_0800022C(void)
   *reg |= 0x14;
   *reg |= 0xA0;
   *reg |= 0x500;
-  sub_08000520();
+  saveVideoRegisters();
   l.zero = 0;
   {
     volatile u32 *dma = (volatile u32 *) 0x040000D4;
@@ -97,7 +97,7 @@ void sub_0800022C(void)
       }
       sub_08003AA0();
       sub_08006268();
-      sub_080036CC();
+      initDisplayEngine();
       initSaveData();
       seedRng(0x146C);
       sub_08002B80(0);

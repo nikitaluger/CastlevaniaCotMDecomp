@@ -2958,7 +2958,7 @@ struct LimbTransform {
     u32 angles[2];                /* 0x58 */
 };
 
-/* Camera position in 16.16 fixed point (set by sub_08003650) and the 8.8
+/* Camera position in 16.16 fixed point (set by setCameraPosition) and the 8.8
  * view matrix rebuilt each frame by sub_08005258 from the camera angles.
  * isWorldPointVisible multiplies a camera-relative point by the three rows. */
 extern s32 gCameraPosX, gCameraPosY, gCameraPosZ;
@@ -3272,7 +3272,7 @@ struct CrossfadeColorTableMode2 {
  *   0x16/0x18 tail fields. Values come from the global status state at
  *   0x02025368: a display-active byte at +0x2D9, the mode at +0x8C and a
  *   percentage at +0x2DE scaled into the palette by scalePercentSaturate16.
- * gScriptStepCallbacks (0x08671BD0) and gScriptCmdCallbackTable (0x08671BB0)
+ * gScriptStepCallbacks (0x08671BD0) and gScriptCallbackTable (0x08671BB0)
  * supply the callback passed to the indirect-call helpers on a step restart. */
 #define STATUS_MODE_ALTERNATE     1
 #define STATUS_SCALE_LIMIT_ALT    0x8D
@@ -3653,3 +3653,22 @@ struct RingSpawnCtrl {
     s32 spawnCount;  /* 0x30: rings spawned so far; the step message fires at 9 */
     s32 cooldown;    /* 0x34: frames until the next ring may spawn */
 };
+
+/* Camera state block inside gMainWorkspace at 0x02021E90, updated each frame
+ * by camera_update. Offsets are byte offsets from the workspace base. */
+struct CameraState {
+    u8 pad0[0x143C];
+    u8 current;       /* 0x143C: latched camera value */
+    u8 pad1[7];
+    u8 target;        /* 0x1444: camera target value copied into current */
+    u8 pad2[15];
+    s32 frames;       /* 0x1454: incremented each time the timer expires */
+    u8 pad3[2];
+    u16 timer;        /* 0x145A: 60-frame camera timer */
+    u8 flags;         /* 0x145C: bit0 active, bit1 latch request, bit2 latched */
+};
+
+#define CAMERA_TIMER_RELOAD   0x3C   /* 60 frames */
+#define CAMERA_FLAG_ACTIVE    1      /* camera is busy */
+#define CAMERA_FLAG_LATCH_REQ 2      /* latch target into current at expiry */
+#define CAMERA_FLAG_LATCHED   4      /* latched flag, cleared when copied */

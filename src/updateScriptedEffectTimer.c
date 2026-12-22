@@ -2,7 +2,7 @@ s32 getSpriteFacingSign(s32);
 void spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
 void spawnVariant2Effect(s32, s32, s32);
 void _call_via_r1(void *, s32);
-u8 sub_080C389C(u8, s32);
+u8 remainderU8(u8, s32);
 
 /* Advance a scripted effect's step timer: dispatch the current table entry,
  * then spawn a jittered particle burst on frame 6 and a follow-up effect after
@@ -31,7 +31,7 @@ void updateScriptedEffectTimer(void *arg0) {
     {
         u32 entryOffset = (u32)(((s16)*(u16 *)((u8 *)arg0 + 0x22)) * 2);
         u8 *entry = (u8 *)(entryOffset + (u32)arg0);
-        if (sub_080C389C(entry[0x19], 6) == 1) {
+        if (remainderU8(entry[0x19], 6) == 1) {
             if (getSpriteFacingSign(handle) < 0) {
                 spawnJitteredParticles(1, 1, *(s32 *)((u8 *)state + 0x08) + 0xFFF80000, *(s32 *)((u8 *)state + 0x0C) + 0xFFF00000, 0xA0000, 0x140000);
             } else {

@@ -1,4 +1,4 @@
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 void setAnimationFrame(u32, void *, u32, u32);
 
 struct MainObj {
@@ -28,6 +28,6 @@ void sub_0801C914(struct MainObj *arg0) {
         p = (u32 *)0x08671BB0;
         a = (u8 *)arg0 + 0x18;
         b = (u8 *)arg0 + 0x22;
-        startScriptStep(a, b, *p);
+        invokeScriptStep(a, b, *p);
     }
 }

@@ -2,7 +2,7 @@ extern s32 sub_08005E80(s32);
 extern s32 updateProjectileOffset(void *, void *);
 extern s32 sub_080BE824(s32);
 extern s32 sub_080BE82C(s32, s32, s8);
-extern s32 startScriptStep(void *, void *, s32);
+extern s32 invokeScriptStep(void *, void *, s32);
 extern s32 sub_080C31E8(void *, void *, s32, s32);
 
 /* Effect-actor script step: tick the body animation and clear its counter; on
@@ -39,6 +39,6 @@ extern s32 sub_080C31E8(void *, void *, s32, s32);
     }
     *((s8 *) ((s8 *) script + (*((s16 *) ((s8 *) script + 0x22)) * 2) + 0x19)) = 0;
     litTable2 = (s32 *)0x08671BB0;
-    startScriptStep(script + 0x18, script + 0x22, *litTable2);
+    invokeScriptStep(script + 0x18, script + 0x22, *litTable2);
   }
 }

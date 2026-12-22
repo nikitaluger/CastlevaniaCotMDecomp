@@ -1,7 +1,7 @@
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void sub_08091B80(s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 extern s32 signedRemainder(s16, s32);
 
 extern u8 D_08100860[];
@@ -37,7 +37,7 @@ extern u8 D_08100860[];
             *(u8 *)(effect + *(s16 *)(effect + 0x22) * 2 + 0x19) = 0;
             {
                 s32 *lit = (s32 *)0x08671BB0;
-                startScriptStep(effect + 0x18, effect + 0x22, *lit);
+                invokeScriptStep(effect + 0x18, effect + 0x22, *lit);
             }
         }
     }

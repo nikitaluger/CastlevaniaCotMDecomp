@@ -1,6 +1,6 @@
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /* Returns zero; kept as a helper so the compiler materialises the constant at
  * the point the original code did. */
@@ -27,9 +27,9 @@ void sub_0800223C(void *entity)
     stepIndex = *(s16 *)((u8 *)entity + 0x22);
     stepPtr = (u8 *)((stepIndex * 2) + (u32)entity) + 0x19;
     *stepPtr = zeroByte();
-    interpreter = &gScriptCmdCallbackTable;
+    interpreter = &gScriptCallbackTable;
     stepBase = (u8 *)entity + 0x18;
-    startScriptStep(stepBase, (u8 *)entity + 0x22, *interpreter);
+    invokeScriptStep(stepBase, (u8 *)entity + 0x22, *interpreter);
     stepIndex = *(s16 *)((u8 *)entity + 0x22);
     *(u8 *)((u8 *)entity + stepIndex * 2 + 0x19) += 1;
     stepIndex = *(s16 *)((u8 *)entity + 0x22);

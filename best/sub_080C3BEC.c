@@ -23,9 +23,8 @@ void sub_080C3BEC(u32 arg0)
     {
       u32 temp;
       mask = 0xFFFFF;
-      temp = arg0 & mask;
-      parent = n >> 1;
-      if (temp < ((*((u32 *) (((u32) arr) + (parent << 2)))) & mask))
+      do { temp = arg0 & mask;
+      if (temp < ((*((u32 *) (((u32) arr) + ((parent = n >> 1) << 2)))) & mask))
       {
         do
         {
@@ -43,7 +42,7 @@ void sub_080C3BEC(u32 arg0)
           parent >>= 1;
         }
         while (((short) (curval & mask)) < ((*((u32 *) (((u32) base) + (parent * 4)))) & mask));
-      }
+      } } while (0);
     }
   }
 }

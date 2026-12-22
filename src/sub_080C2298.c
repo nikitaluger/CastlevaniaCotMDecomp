@@ -1,5 +1,5 @@
 /* Alias of sub_080C224C. */
-extern void sub_080C18AC(void *src, void *dst);
+extern void unpackDouble(void *src, void *dst);
 extern s32 compareScriptValues(void *a, void *b);
 
 /* Compare two two-word values after normalising them; returns -1 when either
@@ -11,8 +11,8 @@ s32 sub_080C2298(s32 v0, s32 v1, s32 v2, s32 v3)
     volatile s32 a0 = v0, a1 = v1, a2 = v2, a3 = v3;
     s32 badFirst, badSecond;
 
-    sub_080C18AC(&a0, first);
-    sub_080C18AC(&a2, second);
+    unpackDouble(&a0, first);
+    unpackDouble(&a2, second);
 
     badFirst = 0;
     if (first[0] <= 1) badFirst = 1;

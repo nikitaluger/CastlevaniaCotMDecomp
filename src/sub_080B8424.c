@@ -1,6 +1,6 @@
 void setSpriteFacingToTarget(void *, s32);
-s32 sub_080B9824(s32);
-void startScriptStep(void *, void *, s32);
+s32 isEffectPartIdle(s32);
+void invokeScriptStep(void *, void *, s32);
 
 struct GameState10 {
     u8 _0[0x10];
@@ -21,11 +21,11 @@ void sub_080B8424(void *arg0) {
         u8 newFlags = *flags | 0x40;
         *flags = newFlags;
     }
-    if (sub_080B9824(*(s32 *)((u8 *)work + 0x48)) != 0) {
+    if (isEffectPartIdle(*(s32 *)((u8 *)work + 0x48)) != 0) {
         s32 *scriptTable;
         gMainWorkspace.state = 0xC;
         *(u8 *)(entity + (*(s16 *)(entity + 0x22) * 2) + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        startScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
+        invokeScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
     }
 }

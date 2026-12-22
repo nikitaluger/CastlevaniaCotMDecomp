@@ -1,5 +1,5 @@
 extern s32 _call_via_r1(u8 *, s32);
-extern void sub_0808DBF8(s32, s32);
+extern void spawnEffectAt(s32, s32);
 
 typedef struct Rec_sub_080AD6BC_lay {
     u8 pad0[0x8];
@@ -37,7 +37,7 @@ void sub_080AD6BC(u8 *obj_in)
     do { sum = obj + 0x4C;
     if (*(u8 *)(obj + 0x94) != 0) {
         if (*(u8 *)(obj + 0x90) != 0) {
-            sub_0808DBF8(*(s32 *)(obj + 0x5C), 8);
+            spawnEffectAt(*(s32 *)(obj + 0x5C), 8);
         }
         goto repair_exit;
     }

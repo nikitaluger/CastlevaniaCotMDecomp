@@ -1,9 +1,9 @@
 extern s32 randomSignedOffset(s32);
 extern s32 getAngleFromDelta(s32, s32);
 extern s32 sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern u32 gTrigFuncTable;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 struct S_02025FF0 { u8 _0[0x174C]; s32 targetX; s32 targetY; };
 extern struct S_02025FF0 gMainWorkspace;
@@ -29,9 +29,9 @@ extern struct S_02025FF0 gMainWorkspace;
 
   *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
   {
-    u32 *pStepCounter = &gScriptCmdCallbackTable;
+    u32 *pStepCounter = &gScriptCallbackTable;
     u8 *stepBase = self + 0x18;
-    startScriptStep(stepBase, self + 0x22, (void *)*pStepCounter);
+    invokeScriptStep(stepBase, self + 0x22, (void *)*pStepCounter);
     {
       s16 stepIdx = *(s16 *)(self + 0x22);
       (*(u8 *)(stepIdx * 2 + self + 0x19))++;

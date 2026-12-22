@@ -1,6 +1,6 @@
 extern void sub_080C31E0(void *a, void *b);
-extern void startScriptStep(void *a, void *b, s32 c);
-extern s32 gScriptCmdCallbackTable[];
+extern void invokeScriptStep(void *a, void *b, s32 c);
+extern s32 gScriptCallbackTable[];
 extern void sub_08072270(void);
 
 /* Switch the entity to its next state: remember the current state handler in
@@ -16,9 +16,9 @@ void sub_08072140(void *arg0)
     *(u32 *)(self + 0x24) = (u32)sub_08072270;
 
     *(u8 *)(self + (s16)*(u16 *)(self + 0x22) * 2 + 0x19) = 0;
-    callback = gScriptCmdCallbackTable;
+    callback = gScriptCallbackTable;
     script = self + 0x18;
-    startScriptStep(script, self + 0x22, *callback);
+    invokeScriptStep(script, self + 0x22, *callback);
 
     *(u8 *)(self + (s16)*(u16 *)(self + 0x22) * 2 + 0x19) += 1;
     script += (s16)*(u16 *)(self + 0x22) * 2;

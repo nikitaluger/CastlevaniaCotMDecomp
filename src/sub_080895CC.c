@@ -1,6 +1,6 @@
 struct S_D { u8 _0[0x10]; u32 f10; u32 f14; u8 _1[0x1824]; };
 extern struct S_D gMainWorkspace;
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void startEffectTimer(void *, s32, s32);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
@@ -19,7 +19,7 @@ void sub_080895CC(void *actor) {
         startEffectTimer(body + 0x20, 0, 0x08506444);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptData = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *scriptData);
+        invokeScriptStep(self + 0x18, self + 0x22, *scriptData);
     }
     stepDelayTimer(body + 0x20, owner);
     sub_0806D588(owner, bodyDyn);

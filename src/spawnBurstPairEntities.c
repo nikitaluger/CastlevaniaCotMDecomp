@@ -8,7 +8,7 @@ s32 syncViewPosition(void *, void *);
 void resetActionResultState(void *, void *, void *, void *);
 void sub_0806C6B0(void *, void *, void *, void *);
 void *spawnEntity(void *, s32, s32, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Spawn a paired burst of objects around an entity using its component data,
    then reset the current script step and advance the command script. */
@@ -62,7 +62,7 @@ void startScriptStep(void *, void *, s32);
                 *((u8 *)(((2 * ((u32)((s16)(*((u16 *)(((u8 *)entity) + 0x22)))))) + ((u32)entity)) + 0x19)) = zero;
                 {
                     void **litPtr = (void **)0x08671BB0;
-                    startScriptStep(scriptSteps, scriptIndex, (s32)(*litPtr));
+                    invokeScriptStep(scriptSteps, scriptIndex, (s32)(*litPtr));
                 }
             }
         }

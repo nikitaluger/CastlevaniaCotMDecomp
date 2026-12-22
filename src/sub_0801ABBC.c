@@ -1,6 +1,6 @@
 s32 getSpriteFacingSign(s32);
 void fillEntityDirectionTablesAndSpawnChildren(void);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 void sub_080008A0(void *, s32);
 
 /* Step: refresh the entity's child objects, then move it up or down (velocity
@@ -34,5 +34,5 @@ void sub_0801ABBC(void *arg0)
   *((u16 *) (delay + 0x16)) = 5;
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zero;
   scriptCb = (void **) 0x08671BB0;
-  startScriptStep(self + 0x18, self + 0x22, (s32) (*scriptCb));
+  invokeScriptStep(self + 0x18, self + 0x22, (s32) (*scriptCb));
 }

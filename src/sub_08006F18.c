@@ -1,8 +1,8 @@
 extern void updateObjectTree(void *objectList);
-extern void sub_0808C18C(void);
-extern void startScriptStep(void *, void *, s32);
+extern void updatePaletteDmaForMenuState(void);
+extern void invokeScriptStep(void *, void *, s32);
 extern u32 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 /* Finishes a stage/room: frees the two child-object lists, bumps the room
  * counter, and once the actor has no children left runs the palette/screen
@@ -23,9 +23,9 @@ void sub_08006F18(void *arg0)
     if (child == 0) {
         s32 zero = 0;
         s32 *advanceTable;
-        sub_0808C18C();
+        updatePaletteDmaForMenuState();
         *(u8 *)(self + (*(s16 *)(self + 0x22) * 2) + 0x19) = zero;
-        advanceTable = &gScriptCmdCallbackTable;
-        startScriptStep(self + 0x18, self + 0x22, *advanceTable);
+        advanceTable = &gScriptCallbackTable;
+        invokeScriptStep(self + 0x18, self + 0x22, *advanceTable);
     }
 }

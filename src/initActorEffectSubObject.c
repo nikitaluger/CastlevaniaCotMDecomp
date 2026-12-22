@@ -1,8 +1,8 @@
 extern void startEffectTimer(void *, s32, const void *);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void releaseActorEffectParts(void);
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern const void D_084A3DA4;
 extern const void D_084A3E44;
 extern const void D_084A3E5C;
@@ -44,9 +44,9 @@ extern const void D_084A3E5C;
     ((u8 *)arg0)[index * 2 + 0x19] = 0;
 
     {
-        void **effectIds = &gScriptCmdCallbackTable;
+        void **effectIds = &gScriptCallbackTable;
         paramPtr = (u8 *)arg0 + 0x18;
-        startScriptStep(paramPtr, (u8 *)arg0 + 0x22, *effectIds);
+        invokeScriptStep(paramPtr, (u8 *)arg0 + 0x22, *effectIds);
     }
 
     index = *(s16 *)((u8 *)arg0 + 0x22);

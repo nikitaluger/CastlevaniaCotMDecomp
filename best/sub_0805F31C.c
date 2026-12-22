@@ -3,7 +3,7 @@ extern s32 isGameStatusFlagSet(u32 flag);
 extern void sub_08000900(u8 *src, u8 *dst, u32 size);
 extern void decompressToVram(u32 *src, void *dst);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 extern u16 D_020279F0[];
 extern u16 D_020226EC[];
@@ -136,7 +136,7 @@ afterDma2:
 callbacks:
     i = *(s16 *)(arg + 0x22);
     *(u8 *)(arg + i * 2 + 0x19) = 0;
-    startScriptStep(arg + 0x18, arg + 0x22, *(void **)D_06014000);
+    invokeScriptStep(arg + 0x18, arg + 0x22, *(void **)D_06014000);
     *(u8 *)(arg + i * 2 + 0x19) = 1;
     {
         u32 b2 = *(u8 *)(arg + 0x18 + i * 2);

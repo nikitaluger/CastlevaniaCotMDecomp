@@ -3,7 +3,7 @@ struct EffectPool {
     s32 registryHead;
     s32 activeHead;
 };
-extern struct EffectPool D_020279D0;
+extern struct EffectPool gObjectRegistry;
 extern s32 D_02020BC4;
 extern s32 D_02020BCC;
 
@@ -20,7 +20,7 @@ void sub_08016950(void)
         sub_080168C4();
         return;
     }
-    node = D_020279D0.activeHead;
+    node = gObjectRegistry.activeHead;
     while (node != 0) {
         if (*(u32 *)node == key) {
             D_02020BC4 = node;

@@ -5,7 +5,7 @@ extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E8(void *, void *, s32);
 extern u8 gMainWorkspace[];
 extern u8 gTilemapPages[];
-extern s32 *gScriptCmdCallbackTable;
+extern s32 *gScriptCallbackTable;
 extern u8 D_08100A4C[];
 void sub_0809552C(u8 *entity)
 {
@@ -43,8 +43,8 @@ void sub_0809552C(u8 *entity)
   *((u16 *) (entity + 2)) = newFlags;
   *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) = zero;
   {
-    s32 **slot = &gScriptCmdCallbackTable;
-    startScriptStep(entity + 0x18, entity + 0x22, (s32) (*slot));
+    s32 **slot = &gScriptCallbackTable;
+    invokeScriptStep(entity + 0x18, entity + 0x22, (s32) (*slot));
   }
   *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) += 1;
   {

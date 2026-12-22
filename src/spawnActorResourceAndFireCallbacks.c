@@ -1,11 +1,11 @@
 struct Global18C2 { u8 pad[0x18C2]; u16 initialValue; };
 extern struct Global18C2 gMainWorkspace;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void *allocSpriteObject(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Allocate the actor's slot-3 resource and a fresh draw object, attach it to
  * the actor, seed its value and flag-derived attribute bit, then fire the
@@ -39,9 +39,9 @@ extern void startScriptStep(void *, void *, s32);
         break;
     }
     (actor + *(s16 *)(actor + 0x22) * 2)[0x19] = 0;
-    { void **callback = &gScriptCmdCallbackTable;
+    { void **callback = &gScriptCallbackTable;
       cbParam = actor + 0x18;
-      startScriptStep(cbParam, actor + 0x22, (s32)*callback); }
+      invokeScriptStep(cbParam, actor + 0x22, (s32)*callback); }
     (actor + *(s16 *)(actor + 0x22) * 2)[0x19]++;
     cbParam += *(s16 *)(actor + 0x22) * 2;
     sub_080C31E0(actor, *(s32 *)((cbParam[0] * 4) + *(u32 *)(actor + 0x14)));

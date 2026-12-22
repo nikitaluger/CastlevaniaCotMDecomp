@@ -1,9 +1,9 @@
 s32 nextRandomWord(void);
 s32 getAngleFromDelta(s32, s32);
 void setSpriteFacingToTarget(void *, s32);
-void sub_0809E32C(void *, void *, void *, void *);
+void applyAnimFrameEvent(void *, void *, void *, void *);
 void sub_0809E490(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Shared player position, stored as 16.16 fixed point. */
 struct PlayerPos {
@@ -33,7 +33,7 @@ struct AimState {
   ai = *((void **) (((u8 *) entity) + 0x3C));
   anim = ((u8 *) ai) + 0x34;
   state = (struct AimState *)(((u8 *) ai) + 0x48);
-  sub_0809E32C(gfx, anim, ai, state);
+  applyAnimFrameEvent(gfx, anim, ai, state);
   setSpriteFacingToTarget(gfx, *((s32 *) (((u8 *) ai) + 8)));
   if ((*((u8 *) ((((u8 *) entity) + ((*((s16 *) (((u8 *) entity) + 0x22))) * 2)) + 0x19))) == 0x1E)
   {
@@ -53,7 +53,7 @@ struct AimState {
     *((u8 *) ((((u8 *) entity) + ((*((s16 *) (((u8 *) entity) + 0x22))) * 2)) + 0x19)) = 0;
     {
       s32 *lit = (s32 *) 0x08671BB0;
-      startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *lit);
+      invokeScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *lit);
     }
   }
 }

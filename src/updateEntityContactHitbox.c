@@ -1,5 +1,5 @@
 extern u8 D_080CAB88[];
-extern u8 D_0863E7DC[];
+extern u8 gSubGfxData[];
 /* Pick an entity's contact/hitbox data from its facing index and the actor's
  * contact flags, and set or clear the actor's contact-enable bit. */
 /* Pick an entity's contact/hitbox data from its facing index and the actor's contact flags, and set or clear the actor's contact-enable bit. */ void updateEntityContactHitbox(u8 *entity) {
@@ -21,7 +21,7 @@ extern u8 D_0863E7DC[];
             u32 base = (u32)D_080CAB88;
             s32 dirOffset = *(s8 *)(entity + 0x44) * 2;
             u16 recordOffset = *(u16 *)(dirOffset + (contactFlag << 4) + base);
-            *(u32 *)(sprite + 0x24) = (u32)D_0863E7DC + recordOffset * 8;
+            *(u32 *)(sprite + 0x24) = (u32)gSubGfxData + recordOffset * 8;
             *(u32 *)(sprite + 0x14) = (contactFlag == 2) ? *(s8 *)(entity + 0x44) * 0xD0000 : 0;
         }
         break;

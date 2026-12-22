@@ -4,6 +4,11 @@ void *spawnBudgetedEffect(s32, s32);
 
 /* Spawns a type-0x207 object under the given root and fills in its position,
  * timer pair and three extra init fields. */
+/**
+ * Spawns a type-0x207 effect object under the main workspace root and fills in its position (x, y),
+ * heading, a timer/duration pair and two extra init fields. Returns the new object, or NULL when none
+ * could be spawned.
+ */
 void *spawnType207Effect(s32 x, s32 y, s32 heading, s32 param8C, s32 param9C, u16 duration, u16 timer) {
     void *object = spawnBudgetedEffect(gMainWorkspace.v1874, 0x207);
     if (object == NULL) return NULL;

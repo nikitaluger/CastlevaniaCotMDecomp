@@ -1,9 +1,9 @@
 s32 scaleByRandom(s32);
 void setAnimationFrame(s32, void *, u16, u8);
 void setSpriteFlip(void *, s32);
-s32 sub_08014A04(void *, s32, s32, s32, s32);
+s32 isPointWithinRange(void *, s32, s32, s32, s32);
 void sub_08014B1C(void *, void *, s32, s32);
-void sub_0804EA20(void *);
+void stepFlickeringEffect(void *);
 void *spawnBudgetedEffect(s32, s32);
 extern u8 gMainWorkspace[];
 
@@ -49,8 +49,8 @@ extern u8 gMainWorkspace[];
             }
         }
     }
-    if (sub_08014A04(obj, *(s32 *)(state + 8), *(s32 *)(state + 0xC), 0x80000, 0x80000) == 1) {
-        sub_0804EA20(entity);
+    if (isPointWithinRange(obj, *(s32 *)(state + 8), *(s32 *)(state + 0xC), 0x80000, 0x80000) == 1) {
+        stepFlickeringEffect(entity);
     }
     sub_08014B1C(obj, state + 0x14, *(s32 *)(state + 8), *(s32 *)(state + 0xC));
     setSpriteFlip((void *)parent, *(s32 *)(state + 0x18));

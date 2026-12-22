@@ -4,12 +4,12 @@ struct GlobalState {
     u32 playerY;
 };
 extern struct GlobalState gMainWorkspace;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 s32 getAngleFromDelta(s32, s32);
 void setAnimationFrame(void *, void *, s32, s32);
 void setPolarOffset(void *, s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 /* Pick the entity's animation pose, then, when its tracking flag is set, aim its
  * velocity at the player's position and advance to the next AI state. */
@@ -41,7 +41,7 @@ void startScriptStep(void *, void *, u32);
         angle = getAngleFromDelta(dy, dx);
         setPolarOffset(work, angle, 0x90 << 10);
         *(u8 *)((u8 *)self + (*(s16 *)((u8 *)self + 0x22)) * 2 + 0x19) = 0;
-        ptr = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *ptr);
+        ptr = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *ptr);
     }
 }

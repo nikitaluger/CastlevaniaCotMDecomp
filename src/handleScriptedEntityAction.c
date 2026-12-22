@@ -2,8 +2,8 @@ extern void setObjectAnimation(void *, void *, s32, s32);
 extern void sub_08005E80(s32);
 extern void setPartsPeriodicSignalFlag(s32);
 extern void *sub_0809C598(void *, s32, s32, s32);
-extern void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 extern u32 nextRandomWord(void);
 
 /* Handle a scripted entity action: advance its base position, fire a periodic signal at random, run collision probes at state 0x3C, then reset animation and dispatch the script step. */ void handleScriptedEntityAction(void *actor)
@@ -43,6 +43,6 @@ extern u32 nextRandomWord(void);
     }
     setObjectAnimation(sprite, anim, 9, 0);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
-    handlerTable = &gScriptCmdCallbackTable;
-    startScriptStep(self + 0x18, self + 0x22, *handlerTable);
+    handlerTable = &gScriptCallbackTable;
+    invokeScriptStep(self + 0x18, self + 0x22, *handlerTable);
 }

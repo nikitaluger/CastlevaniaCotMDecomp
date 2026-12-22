@@ -5,7 +5,7 @@ extern u8 D_000018C2[];
 extern u8 D_0000173A[];
 extern u8 D_000014ED[];
 extern s32 checkGlobalStateChange(void *, void *, void *);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern s16 divInt32(s32, s16);
 extern void stepDelayTimer(void *, void *);
 extern void setSpriteScreenPosition(void *, void *);
@@ -65,7 +65,7 @@ void sub_0807CEF8(void *arg0)
   new_var2 = 0;
   if (*((u16 *) ((*((u8 **) (r6 + 0x2C))) + 0x14)))
   {
-    do { sub_0808DBF8(*((s32 *) (r8 + 4)), r2, 0); } while (0);
+    do { spawnEffectAt(*((s32 *) (r8 + 4)), r2, 0); } while (0);
     _call_via_r1((u32) r9, *(new_var3 = (u32 *) (r9 + 0x24)));
     return;
   }
@@ -73,7 +73,7 @@ void sub_0807CEF8(void *arg0)
   r2 = ((*((u8 *) r2_1)) << 6) + ((u32) gTilemapPages);
   if ((getTileTerrainB(r2, *((s32 *) (r8 + 4))) << 0x10) != 0)
   {
-    do { sub_0808DBF8(*((s32 *) (r8 + 4)), *new_var, 0); } while (0);
+    do { spawnEffectAt(*((s32 *) (r8 + 4)), *new_var, 0); } while (0);
     _call_via_r1((u32) r9, *new_var3);
   }
   else

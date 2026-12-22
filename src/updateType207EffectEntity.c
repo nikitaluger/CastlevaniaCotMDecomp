@@ -1,7 +1,7 @@
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void spawnType207Effect(s32, s32, s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 D_08100818[];
 
 /* Look up a value from D_08100818 into the FX object, spawn a randomly offset
@@ -41,7 +41,7 @@ extern u8 D_08100818[];
             stepAddr += (u32)entity;
             *(u8 *)(stepAddr + 0x19) = 0;
             msgPtr = (s32 *)0x08671BB0;
-            startScriptStep(entity + 0x18, entity + 0x22, *msgPtr);
+            invokeScriptStep(entity + 0x18, entity + 0x22, *msgPtr);
         }
     }
 }

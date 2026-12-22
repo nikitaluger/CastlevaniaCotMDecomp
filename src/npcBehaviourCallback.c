@@ -1,11 +1,11 @@
 extern u8 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 extern void *spawnBudgetedEffect(s32, s32);
 s32 stepAnimationTrack(s32, s32);
 s32 addFacingOffsetToX(void *, s32, s32);
-void sub_0803B140(u32, void *, void *, void *);
-void sub_0803B194(void *);
-s32 startScriptStep(void *, void *, s32);
+void lookupAndCopyPoseAttrs(u32, void *, void *, void *);
+void enableThreeGraphicSlots(void *);
+s32 invokeScriptStep(void *, void *, s32);
 
 /* NPC behaviour callback: reset the owner's anim flags and request a move/anim on the
  * target; when the target matches id 0x49, spawn an attack object (id 0xEB) whose
@@ -19,7 +19,7 @@ s32 startScriptStep(void *, void *, s32);
     u8 *ownerData = (u8 *)owner + 0x48;
     void *proj;
     u8 objParam;
-    sub_0803B194((u8 *)owner + 0x54);
+    enableThreeGraphicSlots((u8 *)owner + 0x54);
     stepAnimationTrack((s32)target, ownerInfo);
     if (*(u16 *)((u8 *)target + 0x28) == 0x49 && *(u8 *)(ownerData + 0x18) == 0) {
         *(u8 *)(ownerData + 0x18) = 1;
@@ -45,7 +45,7 @@ s32 startScriptStep(void *, void *, s32);
         s32 *callbackTable;
         *(u8 *)(self + scriptIdx * 2 + 0x19) = 0;
         callbackTable = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *callbackTable);
+        invokeScriptStep(self + 0x18, self + 0x22, *callbackTable);
     }
-    sub_0803B140(8, target, ownerData + 0x0C, (void *)0x080CEFAA);
+    lookupAndCopyPoseAttrs(8, target, ownerData + 0x0C, (void *)0x080CEFAA);
 }

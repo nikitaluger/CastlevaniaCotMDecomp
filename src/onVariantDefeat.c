@@ -1,10 +1,10 @@
 extern void setGameStatusBit(u16);
 extern void playSound(u16);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 gGameStatus[];
 extern u8 gVariantOutcomeTable[];
-extern u8 gScriptCmdCallbackTable[];
+extern u8 gScriptCallbackTable[];
 
 struct VS { u16 flags; u16 pad; u8 *sub; };
 
@@ -43,9 +43,9 @@ void onVariantDefeat(u8 *entity) {
     } else {
         slot = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + slot * 2 + 0x19) = 0;
-        cbSlot = (u32 **)&gScriptCmdCallbackTable;
+        cbSlot = (u32 **)&gScriptCallbackTable;
         r4b = (u8 *)((char *)entity + 0x18);
-        startScriptStep(r4b, (char *)entity + 0x22, (s32)*cbSlot);
+        invokeScriptStep(r4b, (char *)entity + 0x22, (s32)*cbSlot);
         slot = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + slot * 2 + 0x19) += 1;
         slot = *(s16 *)(entity + 0x22);

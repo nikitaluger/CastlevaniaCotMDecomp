@@ -1,5 +1,5 @@
 extern void decompressToVram(void *, void *);
-extern void sub_08097DF8(void *);
+extern void uploadSheetPalette(void *);
 extern u32 gCameraState[];
 
 /* Load a sprite graphics sheet: decompress its tiles into VRAM at 0x0600E000,
@@ -23,5 +23,5 @@ void sub_0809C6EC(void)
     dma3[1] = vramDst;
     dma3[2] = 0x81002000;
     (void)dma3[2];
-    sub_08097DF8((void *)0x083C6B84);
+    uploadSheetPalette((void *)0x083C6B84);
 }

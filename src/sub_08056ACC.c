@@ -1,6 +1,6 @@
 extern void playSound(u16);
 extern void *spawnVariant2Effect(s32, s32, u16);
-extern void *sub_0808DBF8(s32, s32, u16);
+extern void *spawnEffectAt(s32, s32, u16);
 extern void _call_via_r1(void *, void *);
 
 struct VariantEntry {
@@ -35,7 +35,7 @@ void sub_08056ACC(u8 *obj)
         break;
     case 2:
     case 3:
-        sub_0808DBF8(*(s32 *)(work + 8), *(s32 *)(work + 0xC) + ((struct IndexedTable3 *)&D_080CFBF8)->entries[r3].v, 8);
+        spawnEffectAt(*(s32 *)(work + 8), *(s32 *)(work + 0xC) + ((struct IndexedTable3 *)&D_080CFBF8)->entries[r3].v, 8);
         break;
     }
     _call_via_r1(obj, *(void **)(obj + 0x24));

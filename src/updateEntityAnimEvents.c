@@ -3,7 +3,7 @@ M2C_UNK playSound(s32);
 M2C_UNK setObjectAnimation(s32, s32, s32, s32);
 M2C_UNK advanceAnimTrack(s32, s32);
 M2C_UNK enableEffectPart(s32);
-M2C_UNK startScriptStep(void *, void *, s32);
+M2C_UNK invokeScriptStep(void *, void *, s32);
 
 struct FrameWord { u8 _0x0[2]; u16 value; };
 struct FrameWordVolatile { u8 _0x0[2]; volatile u16 value; };
@@ -52,6 +52,6 @@ void updateEntityAnimEvents(void *arg0)
     if (2 & *((u8 *)((s8 *)stateAddr + 0))) {
         *((s8 *)(((s8 *)(((*((s16 *)(((s8 *)arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
         pStepCounter = 0x08671BB0;
-        startScriptStep(arg0 + 0x18, arg0 + ((unsigned int)0x22), *((s32 *)pStepCounter));
+        invokeScriptStep(arg0 + 0x18, arg0 + ((unsigned int)0x22), *((s32 *)pStepCounter));
     }
 }

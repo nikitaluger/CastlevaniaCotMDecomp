@@ -8,8 +8,8 @@ extern void setSpriteFlipForDirection(void *, s32);
 extern void setPolarOffset(void *, s32, s32);
 extern void updateRotatedPointProjection(void *, void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 
 struct S_02025FF0 {
     u8 pad[0x174C];
@@ -45,9 +45,9 @@ extern struct S_02025FF0 gMainWorkspace;
         stepIndex = *(s16 *)(entity + 0x22);
         *(u8 *)(entity + stepIndex * 2 + 0x19) = 0;
 
-        scriptTable = &gScriptCmdCallbackTable;
+        scriptTable = &gScriptCallbackTable;
         stepPtr = entity + 0x18;
-        startScriptStep(stepPtr, entity + 0x22, *scriptTable);
+        invokeScriptStep(stepPtr, entity + 0x22, *scriptTable);
 
         stepIndex = *(s16 *)(entity + 0x22);
         {

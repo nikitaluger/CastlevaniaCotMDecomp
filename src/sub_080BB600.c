@@ -1,6 +1,6 @@
-extern void sub_080BB940(s32, s32);
-extern void sub_080BE8D0(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void advanceObjectFrame(s32, s32);
+extern void setFadeLevel(s32, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct GameState { u8 pad[0x10]; s32 mode; };
 
@@ -19,19 +19,19 @@ void sub_080BB600(void *arg0) {
     actor = arg0;
     control = *((void **)((s8 *)actor + 0x3C)) + 0x48;
 
-    sub_080BB940(*((s32 *)((s8 *)actor + 0x3C)), *((s32 *)((s8 *)actor + 0x4C)));
+    advanceObjectFrame(*((s32 *)((s8 *)actor + 0x3C)), *((s32 *)((s8 *)actor + 0x4C)));
     value = *((s32 *)((s8 *)control + 0x40)) + (0x80 << 2);
     *((s32 *)((s8 *)control + 0x40)) = value;
     max = 0x80 << 9;
     if (value > max) {
         *((s32 *)((s8 *)control + 0x40)) = max;
     }
-    sub_080BE8D0(*((s32 *)((s8 *)control + 0x34)), *((s32 *)((s8 *)control + 0x40)));
+    setFadeLevel(*((s32 *)((s8 *)control + 0x34)), *((s32 *)((s8 *)control + 0x40)));
     if (*((s32 *)((s8 *)control + 0x40)) == max) {
         ((struct GameState *)0x02025FF0)->mode = 0x0D;
         idx = *((s16 *)((s8 *)actor + 0x22));
         *((u8 *)((s8 *)actor + idx * 2 + 0x19)) = 0;
         scriptTable = (s32 *)0x08671BB0;
-        startScriptStep((s8 *)actor + 0x18, (s8 *)actor + 0x22, *scriptTable);
+        invokeScriptStep((s8 *)actor + 0x18, (s8 *)actor + 0x22, *scriptTable);
     }
 }

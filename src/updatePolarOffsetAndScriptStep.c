@@ -1,5 +1,5 @@
 extern void setAnimationFrame(s32, void *, u16, u8);
-extern void startScriptStep(u8 *, u8 *, u32);
+extern void invokeScriptStep(u8 *, u8 *, u32);
 extern void setPolarOffset(u8 *, s32, s32);
 
 /* Sets animation 0x11, adjusts the value at work+0x48 toward a clamp, and either updates the polar offset or advances the script step. */ void updatePolarOffsetAndScriptStep(u8 *self)
@@ -28,7 +28,7 @@ extern void setPolarOffset(u8 *, s32, s32);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     {
         u32 *cb = (u32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *cb);
+        invokeScriptStep(self + 0x18, self + 0x22, *cb);
     }
     return;
 polar:

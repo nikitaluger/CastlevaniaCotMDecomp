@@ -1,10 +1,10 @@
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void spawnType207Effect(s32, s32, s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern s16 signedRemainder(s16, s32);
 extern u16 D_08100818[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 /* Looks up a value from D_08100818 into the FX object, spawns a randomly offset
  * effect when the table check succeeds, and ticks a countdown that, on expiry,
@@ -41,8 +41,8 @@ extern u32 gScriptCmdCallbackTable[];
                 stepOffset += (u32)self;
                 *(u8 *)(stepOffset + 0x19) = 0;
             }
-            msgPtr = (u32 *)gScriptCmdCallbackTable;
-            startScriptStep(self + 0x18, self + 0x22, *msgPtr);
+            msgPtr = (u32 *)gScriptCallbackTable;
+            invokeScriptStep(self + 0x18, self + 0x22, *msgPtr);
         }
     }
 }

@@ -6,7 +6,7 @@ extern s32 allocWorkSlot(u8 *entity, s32 heapId, s32 size, s32 slot);
 extern s32 isGameStatusFlagSet(s32 flag);
 extern void setGameStatusBit(s32 flag);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 void sub_0805F194(u8 *obj) {
     u8 *gs = gGameStatus;
@@ -16,6 +16,7 @@ void sub_0805F194(u8 *obj) {
     u32 zero;
     u32 *tbl;
     u8 *p18;
+    int temp;
 
     allocWorkSlot(obj, 0, 12, 0);
     state = (u8 *)(*(u32 *)(obj + 0x3c));
@@ -49,11 +50,12 @@ void sub_0805F194(u8 *obj) {
     }
     }
     zero = 0;
-    *(u16 *)(obj + 2) = 0x1000 | *(u16 *)(obj + 2);
+    temp = 0x1000 | *(u16 *)(obj + 2);
+    *(u16 *)(obj + 2) = temp;
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
     tbl = (u32 *)0x08671BB0;
     p18 = obj + 0x18;
-    startScriptStep(p18, obj + 0x22, *tbl);
+    invokeScriptStep(p18, obj + 0x22, *tbl);
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) += 1;
     p18 += *(s16 *)(obj + 0x22) * 2;
     sub_080C31E0(obj, ((u32 *)*(u32 *)(obj + 0x14))[*(u8 *)p18]);

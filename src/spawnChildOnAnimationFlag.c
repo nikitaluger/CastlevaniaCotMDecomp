@@ -1,6 +1,6 @@
 void stepAnimationTrack(s32, void *);
-void *sub_0805FB24(void *, s32);
-void startScriptStep(void *, void *, s32);
+void *spawnObject(void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* When the enemy's animation flags signal a spawn, create a child object and
  * copy over the owner id, coordinates, state byte and sprite flip, then reset
@@ -15,7 +15,7 @@ void startScriptStep(void *, void *, s32);
   stepAnimationTrack((s32) actor, enemyData);
   if ((*enemyData) & 2)
   {
-    void *child = sub_0805FB24(self, 0xF1);
+    void *child = spawnObject(self, 0xF1);
     if (child != 0)
     {
       u8 ownerId = self[0x4C];
@@ -45,7 +45,7 @@ void startScriptStep(void *, void *, s32);
     self[((*((s16 *)(self + 0x22))) * 2) + 0x19] = 0;
     {
       s32 *lit = (s32 *) 0x08671BB0;
-      startScriptStep(self + 0x18, self + 0x22, *lit);
+      invokeScriptStep(self + 0x18, self + 0x22, *lit);
     }
   }
 }

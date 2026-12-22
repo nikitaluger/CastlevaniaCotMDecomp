@@ -1,6 +1,6 @@
 extern s16 scalePercentSaturate16(u16, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct S_02025368 { u8 _pad[0x2DE]; u16 v; };
 extern struct S_02025368 gGameStatus;
@@ -56,7 +56,7 @@ struct B_6EC60 { u8 _0[0x3C]; struct A_6EC60 *p; };
     *(u8 *)(effect + *(s16 *)(effect + 0x22) * 2 + 0x19) = zero;
     cmdTable = (s32 *)0x08671BB0;
     scriptPos = effect + 0x18;
-    startScriptStep(scriptPos, effect + 0x22, *cmdTable);
+    invokeScriptStep(scriptPos, effect + 0x22, *cmdTable);
     *(u8 *)(effect + *(s16 *)(effect + 0x22) * 2 + 0x19) += 1;
     scriptPos += *(s16 *)(effect + 0x22) * 2;
     sub_080C31E0(arg0, *(s32 *)(*(s32 *)(effect + 0x14) + *(u8 *)scriptPos * 4));

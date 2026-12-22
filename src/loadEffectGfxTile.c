@@ -10,6 +10,11 @@ struct GfxSourceTable { u32 gfx0, gfx1, gfx2; };
  * gCameraState+0x12F4: gfxIndex 1-3 copy one of three sources from D_08101990
  * with postDisplaySprite, while index 0 fills with the constant 0x8080 via
  * postVramFill. */
+/**
+ * Load a 0x100-byte graphics tile into the buffer whose address is held at gCameraState+0x12F4:
+ * gfxIndex 1-3 copy one of three sources from D_08101990 with postDisplaySprite, while index 0 fills
+ * with the constant 0x8080 via postVramFill.
+ */
 void loadEffectGfxTile(u8 gfxIndex)
 {
     u8 index = gfxIndex;

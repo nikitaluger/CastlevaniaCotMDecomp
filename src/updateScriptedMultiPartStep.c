@@ -3,7 +3,7 @@ extern u8 D_0083FC00;
 extern s32 sub_08005F1C(u16 id);
 extern void stopAllSounds(void);
 extern void sub_080C08D0(s32 mode);
-extern void startScriptStep(void *state, void *step, s32 data);
+extern void invokeScriptStep(void *state, void *step, s32 data);
 extern void sub_080C31E0(void *actor, s32 handler);
 
 /* Handles the multi-part sprite's script step: in the pause menu (gMenuState==2)
@@ -18,7 +18,7 @@ void updateScriptedMultiPartStep(u8 *actor) {
             *(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) = 0;
             {
                 s32 *scriptTable = (s32 *)0x08671BB0;
-                startScriptStep(actor + 0x18, actor + 0x22, *scriptTable);
+                invokeScriptStep(actor + 0x18, actor + 0x22, *scriptTable);
             }
         }
         return;
@@ -30,7 +30,7 @@ void updateScriptedMultiPartStep(u8 *actor) {
             {
                 s32 *scriptTable = (s32 *)0x08671BB0;
                 u8 *actionList = actor + 0x18;
-                startScriptStep(actionList, actor + 0x22, *scriptTable);
+                invokeScriptStep(actionList, actor + 0x22, *scriptTable);
                 *(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) =
                     *(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) + 1;
                 {

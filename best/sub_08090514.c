@@ -8,14 +8,14 @@ extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 getTrackedSpriteBehaviorIndex(s32);
 extern u8 *sub_08015914(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(void *, void *);
+extern void invokeScriptStep(void *, void *);
 extern void sub_08094324(void);
 extern void releaseTrackerAndDispatch(void);
 extern void sub_08092374(void);
 extern void sub_0801131C(void *, void *, void *);
 extern u32 gTrackedSpriteMotionTable[];
 extern u8 gTrackedSpriteInitTable[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 struct TrackerFields { u8 f0; u8 f1; u16 f2; u16 f4; u16 f6; u16 f8; u16 fA; u32 fC; };
 
@@ -105,7 +105,7 @@ main:
     *(u8 *)(entity + 0x19 + scratch * 2) = 0;
     scratch = *(s16 *)(entity + 0x22);
     stepPtr = entity + 0x18;
-    do { do { do { startScriptStep(stepPtr, entity + 0x22); } while (0); } while (0); } while (0);
+    do { do { do { invokeScriptStep(stepPtr, entity + 0x22); } while (0); } while (0); } while (0);
     scratch = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + scratch * 2) += 1;
     do { do { do { sub_080C31E0(entity, *(u32 *)(*(u32 *)(entity + 0x14) + (stepPtr[((*(s16 *)(entity + 0x22)) << 1)]) * 4)); } while (0); } while (0); } while (0);

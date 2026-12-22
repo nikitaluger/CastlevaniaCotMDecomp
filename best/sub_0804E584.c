@@ -7,10 +7,10 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void setSpriteFlip(u8 *);
 extern void registerScriptObject(u8 *, s32);
 extern s16 scaleByRandom(s32);
-extern void sub_0804EA20(u8 *);
+extern void stepFlickeringEffect(u8 *);
 extern void sub_0804E9F0(void);
 extern void sub_080C31E0(void *, u32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct E
 {
   u8 _0;
@@ -157,7 +157,7 @@ void sub_0804E584(struct Arg0 *arg0)
     *((s32 *) (r4b + 4)) = r5->fC;
     *((u16 *) (r4b + 0x10)) = zero;
     check_0: *((u16 *) (r4b + 0x12)) = scaleByRandom(0xB4);
-    sub_0804EA20((u8 *) arg0);
+    stepFlickeringEffect((u8 *) arg0);
     new_var = *((s16 *) (r4b + 0x10));
     r2b = ((u8 *) r5) + 0x5C;
     *((u32 *) (((u8 *) r5) + 0x5C)) = zero;
@@ -200,7 +200,7 @@ void sub_0804E584(struct Arg0 *arg0)
     s32 *lit;
     p18 = ((u8 *) arg0) + 0x18;
     lit = (s32 *) 0x08671BB0;
-    startScriptStep(p18, ((u8 *) arg0) + 0x22, *lit);
+    invokeScriptStep(p18, ((u8 *) arg0) + 0x22, *lit);
     *((u8 *) ((((u8 *) new_var2) + (2 * arg0->f22)) + 0x19)) = (*((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19))) + 1;
     p18 = p18 + (2 * arg0->f22);
     sub_080C31E0((u8 *) new_var2, *((u32 *) ((*((u32 *) (((u8 *) new_var2) + 0x14))) + (4 * (*((u8 *) p18))))));

@@ -3,7 +3,7 @@ extern s32 stepDelayTimer(s32, void *);
 extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern s32 sub_0806D588(void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /*
  * Handles position mode for an entity: defers to the callback when a mode is
@@ -32,7 +32,7 @@ extern void startScriptStep(void *, void *, s32);
             *(u8 *)(arg0 + (*(s16 *)(arg0 + 0x22)) * 2 + 0x19) = 0;
             {
                 const u32 *effectIds = (const u32 *)0x08671BB0;
-                startScriptStep(arg0 + 0x18, arg0 + 0x22, *effectIds);
+                invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *effectIds);
             }
         }
         stepDelayTimer((s32)subObj + 0x20, ctx);

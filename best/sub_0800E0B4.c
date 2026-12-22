@@ -1,6 +1,6 @@
 extern void sub_08005E80(s32);
-extern s32 sub_0800F414(s8);
-extern void sub_0800F464(u8);
+extern s32 getCharacterGraphicFlag(s8);
+extern void loadCharacterGraphics(u8);
 extern void sub_0805FDF0(void);
 extern void sub_0805FE28(s32, s32);
 extern void sub_080C31E4(void *, void *, s32);
@@ -43,7 +43,7 @@ void sub_0800E0B4(void *arg0)
     }
     if (*(s8 *)cursor != old) {
         sub_08005E80(0x139);
-        sub_0800F464(*(u8 *)cursor);
+        loadCharacterGraphics(*(u8 *)cursor);
     }
     off146C = 0x146C;
     flags = *(u16 *)(cam + off146C);
@@ -55,7 +55,7 @@ void sub_0800E0B4(void *arg0)
         *(u8 *)(slot + 0x17) = 0;
         callback = (u32 *)0x08671BD8;
         sub_080C31E8(self + 0x18, self + 0x22, 0xE, *callback);
-    } else if ((flags & 1) != 0 && sub_0800F414(*(s8 *)cursor) != 0) {
+    } else if ((flags & 1) != 0 && getCharacterGraphicFlag(*(s8 *)cursor) != 0) {
         sub_08005E80(0x13B);
         sub_0805FDF0();
         sub_0805FE28(0, 2);

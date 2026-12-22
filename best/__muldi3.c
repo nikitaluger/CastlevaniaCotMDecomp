@@ -29,9 +29,9 @@ u64 __muldi3(volatile u32 a0, volatile u32 a1, volatile u32 b0, volatile u32 b1)
   t1 = b0;
   bl = t1 & mask; bh = t1 >> 16;
  do { p00 = al * bl; p10 = ah * bl; } while (0);
-  p01 = al * bh;
+  do { do { p01 = al * bh; } while (0); } while (0);
   p11 = ah * bh;
-  bh = (p01 + (p00 >> 16)) + p10;
+  bh = (p01 + (p00 >> 16)); bh += p10;
   if (bh < p10)
   {
     p11 += 0x10000;

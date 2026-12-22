@@ -12,10 +12,10 @@ void syncSpriteToWorldPosition(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
 void clearMotionSpriteOverride(void *, void *);
 s32 _call_via_r1(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 extern u32 gMainObjectStepHandlers;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 void updateMainObject(void *entity) {
     void *sprite;
@@ -51,9 +51,9 @@ void updateMainObject(void *entity) {
             stepData = (u8 *)((u32)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)entity);
             *(u8 *)(stepData + 0x19) = 0;
         }
-        timerCallback = (u32 *)&gScriptCmdCallbackTable;
+        timerCallback = (u32 *)&gScriptCallbackTable;
         steps = (u8 *)entity + SCRIPT_STEP_BASE_OFFSET;
-        startScriptStep(steps, (u8 *)entity + SCRIPT_STEP_INDEX_OFFSET, *timerCallback);
+        invokeScriptStep(steps, (u8 *)entity + SCRIPT_STEP_INDEX_OFFSET, *timerCallback);
         {
             u8 *stepData;
             stepData = (u8 *)((u32)(*(s16 *)((u8 *)entity + SCRIPT_STEP_INDEX_OFFSET)) * 2 + (u32)entity);

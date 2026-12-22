@@ -1,9 +1,9 @@
 s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void sub_08072270(void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 struct T {
     u16 attr0; u8 pad02[2]; u16 attr1; u16 attr2; u16 attr3;
     u8 pad0A[0x14 - 0x0A]; u32 param0; u32 param1; u32 mode;
@@ -44,7 +44,7 @@ struct B19 { u8 pad[0x19]; u8 stateFlag; };
   {
     const u32 *scriptId = (const u32 *) 0x08671BB0;
     void *scriptPtr = entity + 0x18;
-    startScriptStep(scriptPtr, entity + 0x22, *scriptId);
+    invokeScriptStep(scriptPtr, entity + 0x22, *scriptId);
     *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) += 1;
     scriptPtr = ((u8 *) scriptPtr) + ((*((s16 *) (entity + 0x22))) * 2);
     sub_080C31E0(entity, *((u32 *) ((*((u32 *) (entity + 0x14))) + ((*((u8 *) scriptPtr)) * 4))));

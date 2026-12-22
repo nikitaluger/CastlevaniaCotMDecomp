@@ -2,9 +2,9 @@ extern u32 nextRandomWord(void);              /* pseudo-random number */
 extern s32 randomSignedOffset(s32);                /* random in [0, arg) */
 extern void callOnMatchingObjects(s32, s32, s32, s32, void *);
 extern void spawnVariant2Effect(s32, s32, s32);     /* spawn a particle at x, y */
-extern void sub_08098428(s32, s32);          /* scale OBJ palettes by arg1/0x10000 */
+extern void applyPaletteColorScale(s32, s32);          /* scale OBJ palettes by arg1/0x10000 */
 extern s32 sub_080C31E0(s32, s32);           /* call the sine table entry */
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern s32 sub_080C0384;
 
 /* Shared game state block: a state request at 0x10 and the current mode at 0x40. */
@@ -28,7 +28,7 @@ void updateFadingParticleEffect(void *effect) {
     } else {
         *(s32*)((u8*)bodyWork+8) = *(s32*)((u8*)bodyWork+8) + 0xFFFF0000;
     }
-    sub_08098428(0x30, *(s32*)((u8*)fadeState+0x0C));
+    applyPaletteColorScale(0x30, *(s32*)((u8*)fadeState+0x0C));
     fadeLevel = *(s32*)((u8*)fadeState+0x0C) + 0xFFFFFEC0;
     *(s32*)((u8*)fadeState+0x0C) = fadeLevel;
     if (fadeLevel < 0) *(s32*)((u8*)fadeState+0x0C) = 0;
@@ -50,6 +50,6 @@ void updateFadingParticleEffect(void *effect) {
         *childAnimFlag = 1;
         *((u8*)effect + *(s16*)((u8*)effect+0x22)*2 + 0x19) = zero;
         callbackSlot = (s32*)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        startScriptStep((u8*)effect+0x18, (u8*)effect+0x22, *callbackSlot);
+        invokeScriptStep((u8*)effect+0x18, (u8*)effect+0x22, *callbackSlot);
     }
 }

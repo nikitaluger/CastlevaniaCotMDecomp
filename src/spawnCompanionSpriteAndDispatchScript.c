@@ -5,9 +5,9 @@ extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
 extern s32 findKindIndex(s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 struct S_02025FF0 { u8 _[0x18C2]; u16 w; };
 extern struct S_02025FF0 gMainWorkspace;
 
@@ -42,10 +42,10 @@ ok:
     *(u16 *)((u8 *)entity + 2) |= 0x1000;
     *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = 0;
     {
-        s32 *handlerTablePtr = &gScriptCmdCallbackTable;
+        s32 *handlerTablePtr = &gScriptCallbackTable;
         u8 *stepTable = (u8 *)entity + 0x18;
         s16 stepIndex;
-        startScriptStep(stepTable, (u8 *)entity + 0x22, *handlerTablePtr);
+        invokeScriptStep(stepTable, (u8 *)entity + 0x22, *handlerTablePtr);
         stepIndex = *(s16 *)((u8 *)entity + 0x22);
         *(u8 *)((u8 *)entity + stepIndex * 2 + 0x19) += 1;
         stepIndex = *(s16 *)((u8 *)entity + 0x22);

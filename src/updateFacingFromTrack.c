@@ -1,6 +1,6 @@
 extern void advanceAnimTrackByDelta(void *a, void *b, void *c);
 extern void advanceMotion(void *a, s32 b);
-extern void sub_080A1744(void *a, void *b);
+extern void updateSpriteFacingByDistance(void *a, void *b);
 
 struct FlipObj {
     u8 pad0[2];
@@ -73,7 +73,7 @@ extern void *D_0866FDEC[];
         {
             changed = 1;
             facing->changeCount++;
-            sub_080A1744(entity, motion);
+            updateSpriteFacingByDistance(entity, motion);
         }
         facing->prevDir = direction;
     }

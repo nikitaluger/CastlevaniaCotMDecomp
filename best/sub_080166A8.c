@@ -1,5 +1,5 @@
 void sub_08016B88(void);
-s32 sub_08014114(s32, s32, s32, s32, s32, s32);
+s32 isObjectInView(s32, s32, s32, s32, s32, s32);
 void *sub_08016AD8(void *);
 
 extern void *D_02020BD4;
@@ -9,7 +9,7 @@ struct S_020279D0 {
     void *unk4;
     void *unk8;
 };
-extern struct S_020279D0 D_020279D0;
+extern struct S_020279D0 gObjectRegistry;
 
 void sub_080166A8(void)
 {
@@ -21,7 +21,7 @@ void sub_080166A8(void)
     do { r8 = 0;
     sub_08016B88();
 
-    r6 = D_020279D0.unk4;
+    r6 = gObjectRegistry.unk4;
     while (r6)
     {
         void *r4 = *(void **)r6;
@@ -54,7 +54,7 @@ void sub_080166A8(void)
             *(s32 *)((u8 *)r4 + 0x10) = *(s32 *)(r5 + 0xC);
         }
 
-        if (sub_08014114(*(s32 *)((u8 *)r4 + 0xC), *(s32 *)((u8 *)r4 + 0x10), 0, 0, 0, 0) == 1)
+        if (isObjectInView(*(s32 *)((u8 *)r4 + 0xC), *(s32 *)((u8 *)r4 + 0x10), 0, 0, 0, 0) == 1)
         {
             void *ret;
             *(u16 *)((u8 *)r4 + 2) |= 1;
@@ -62,7 +62,7 @@ void sub_080166A8(void)
             if (r4 == r7 || r8 == 1)
             {
                 if (ret == 0)
-                    D_02020BD4 = D_020279D0.unk8;
+                    D_02020BD4 = gObjectRegistry.unk8;
                 else
                     D_02020BD4 = ret;
                 r8 = 0;
@@ -79,5 +79,5 @@ void sub_080166A8(void)
     } } while (0);
 
     if (D_02020BD4 == 0)
-        D_02020BD4 = D_020279D0.unk8;
+        D_02020BD4 = gObjectRegistry.unk8;
 }

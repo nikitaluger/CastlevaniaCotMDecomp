@@ -4,7 +4,7 @@ extern void installUpdateHandler(u8 *, u8 *, s32);
 extern void initSpawnedObject(u8 *, u8 *, u8 *, u32, s32);
 extern void sub_080A012C(u8 *, u8 *, s32, s32);
 extern void setObjectAnimation(u8 *, u8 *, s32, s32);
-extern void sub_08097EF4(s32, s32, s32, s32);
+extern void uploadObjPaletteBlock(s32, s32, s32, s32);
 extern void *allocEffectPart(void);
 extern u8 *spawnBudgetedEffect(u8 *, s32);
 extern void sub_080A0154(u8 *, u8 *, u8 *, u8);
@@ -13,7 +13,7 @@ extern void sub_080A01E0(u8 *, u8 *, s32);
 extern void sub_080A03C8(u8 *, u8 *, u8 *, u8);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 struct TBL2
 {
   u16 f0;
@@ -31,7 +31,8 @@ void sub_0809C930(u8 *arg0)
 {
   u32 savedAC;
   u8 *obj;
-  u8 *new_var;
+  u8 *new_var_1;
+  u8 *new_var_2;
   u8 *P;
   u8 *p34;
   u8 *p48;
@@ -72,9 +73,9 @@ void sub_0809C930(u8 *arg0)
   p8p = *((u8 ***) (p34 + 8));
   v = (*((s16 *) (p34 + 0x0E))) + (*((u8 *) (p34 + 1)));
   *((u16 *) (p48 + 0x3E)) = ((struct F3 *) (((*p8p) + (v * 4)) - 4))->f2;
-  sub_08097EF4(0, 0x083CEA4C, 0, 1);
-  sub_08097EF4(0, 0x083CEA6C, 1, 1);
-  sub_08097EF4(0, 0x083CEA8C, 2, 1);
+  uploadObjPaletteBlock(0, 0x083CEA4C, 0, 1);
+  uploadObjPaletteBlock(0, 0x083CEA6C, 1, 1);
+  uploadObjPaletteBlock(0, 0x083CEA8C, 2, 1);
   tiles = (u8 *) 0x0810199C;
   attribs = allocEffectPart();
   *((u32 *) (P + 0x28)) = (u32) attribs;
@@ -108,16 +109,16 @@ void sub_0809C930(u8 *arg0)
   *((u32 *) (p48 + 0x24)) = (u32) spawnBudgetedEffect(arg0, 0x186);
   sub_080A01E0(*((u8 **) (p48 + 0x24)), P, -(*((s32 *) new_var2)));
   *((u32 *) (p48 + 0x28)) = (u32) spawnBudgetedEffect(arg0, 0x188);
-  new_var = arg0;
-  new_var = new_var + 2;
+  do { new_var_1 = arg0; } while (0);
+  new_var_2 = new_var_1 + 2;
   sub_080A03C8(*((u8 **) (p48 + 0x28)), obj, P, *((u8 *) (p48 + 0x0D)));
   *((u16 *) (p48 + 0x2C)) = (*((s32 *) ((*((u8 **) (arg0 + 0x3C))) + 0x18))) >> 1;
   registerScriptObject(arg0, 0);
-  *((u16 *) (arg0 + 2)) = 0x1000 | (*((u16 *) new_var));
+  *((u16 *) (arg0 + 2)) = 0x1000 | (*((u16 *) new_var_2));
   *((u8 *) ((arg0 + ((*((s16 *) (arg0 + 0x22))) * 2)) + 0x19)) = 0;
   cbTable = (u32 *) 0x08671BB0;
   entries = arg0 + 0x18;
-  startScriptStep(entries, arg0 + 0x22, *cbTable);
+  invokeScriptStep(entries, arg0 + 0x22, *cbTable);
   {
     s16 slot = *((s16 *) (arg0 + 0x22));
     u8 *p19;

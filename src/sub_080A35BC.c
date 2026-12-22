@@ -1,6 +1,6 @@
 s32 objectWithinFocusRadius(void *, s32);
 void updateAnimationTowardTarget(s32, void *, void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 struct S_02025FF0 { u8 pad[0x3C]; u16 w; };
 extern struct S_02025FF0 gMainWorkspace;
@@ -21,7 +21,7 @@ void sub_080A35BC(void *entity) {
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
             {
                 s32 *scriptTable = (s32 *)0x08671BB0;
-                startScriptStep(self + 0x18, self + 0x22, *scriptTable);
+                invokeScriptStep(self + 0x18, self + 0x22, *scriptTable);
             }
         }
     }

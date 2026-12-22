@@ -1,7 +1,7 @@
 /* Load an actor's per-action parameters from tables indexed by its action byte
  * (self+0x4C) into its work struct, then step and dispatch its behavior script. */
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct ActionParam {
   u32 value;
@@ -31,7 +31,7 @@ extern s32 gActionStepTable[];
   *((u8 *) ((actorBytes + ((*((s16 *) (actorBytes + 0x22))) * 2)) + 0x19)) = zero;
   dispatchArg = (s32 *) 0x08671BB0;
   scriptPtr = actorBytes + 0x18;
-  startScriptStep(scriptPtr, actorBytes + 0x22, *dispatchArg);
+  invokeScriptStep(scriptPtr, actorBytes + 0x22, *dispatchArg);
   *((u8 *) ((actorBytes + ((*((s16 *) (actorBytes + 0x22))) * 2)) + 0x19)) += 1;
   scriptPtr = scriptPtr + ((*((s16 *) (actorBytes + 0x22))) * 2);
   sub_080C31E0(actor, *((void **) ((*((u32 *) (actorBytes + 0x14))) + ((*((u8 *) scriptPtr)) * 4))));

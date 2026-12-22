@@ -1,5 +1,5 @@
-void sub_080B9818(void *obj, s32 value);
-void startScriptStep(void *base, void *index, s32 table);
+void moverRestart(void *obj, s32 value);
+void invokeScriptStep(void *base, void *index, s32 table);
 
 /* Script-step handler for a travelling object: once the current trail slot's
  * counter reaches 0x1E, restart the mover with its stored step value, clear the
@@ -9,9 +9,9 @@ void sub_080B83E0(void *arg0) {
     u8 *mover = *(u8 **)(self + 0x3C);
     s32 *lit;
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0x1E) {
-        sub_080B9818(*(s32 *)(mover + 0x48), *(s32 *)(mover + 8));
+        moverRestart(*(s32 *)(mover + 0x48), *(s32 *)(mover + 8));
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         lit = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *lit);
+        invokeScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

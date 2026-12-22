@@ -4,7 +4,7 @@ struct SceneFlags
   u16 f18C2;
 };
 extern struct SceneFlags gMainWorkspace;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 struct ScriptEntity
 {
@@ -42,7 +42,7 @@ extern s32 findKindIndex(void);
 extern void installUpdateHandler(void *, void *, void *);
 extern void sub_080AA9C8(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
 
 /* Initialise a scripted entity with a fresh sprite, set its actor's action,
@@ -100,9 +100,9 @@ extern void releaseActorEffectSubObject(void);
   stepArray = (u16 *) entity;
   ((u8 *) (&stepArray[stepIndex]))[0x19] = 0;
   {
-    u32 *scriptCallbacks = &gScriptCmdCallbackTable;
+    u32 *scriptCallbacks = &gScriptCallbackTable;
     stepBase = ((u8 *) entity) + 0x18;
-    startScriptStep(stepBase, ((u8 *) entity) + 0x22, *scriptCallbacks);
+    invokeScriptStep(stepBase, ((u8 *) entity) + 0x22, *scriptCallbacks);
   }
   stepIndex = entity->f22;
   stepArray = (u16 *) entity;

@@ -9,13 +9,13 @@ extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
-extern void sub_08011408(u8 *, u8 *, s32, s32, s32);
+extern void changeAnimationFrame(u8 *, u8 *, s32, s32, s32);
 extern s32 signOf(s32);
 extern void registerScriptObject(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 extern s32 _call_via_r1(u8 *, s32);
 extern void sub_0802E8EC(void);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Kind-table records: a 4-byte pair holding a signed motion value, and a
  * 14-byte per-kind record holding tile/palette ids. */
@@ -115,14 +115,14 @@ void spawnKind29ScriptSprite(struct Kind29Entity *entity) {
     state->extra = 0;
     if (signOf(state->worldX) > 0)
         *(u16 *)(sprite + 2) = (u16)(*(u16 *)(sprite + 2) | 0x10);
-    sub_08011408(sprite, gfxInit, 0, state->extra, one);
+    changeAnimationFrame(sprite, gfxInit, 0, state->extra, one);
     registerScriptObject((u8 *)entity, 0);
     entity->flags |= 0x1000;
     scriptEntry = (u8 *)(entity->scriptStep * 2 + (u32)entity);
     scriptEntry[0x19] = 0;
-    callbackPtr = &gScriptCmdCallbackTable;
+    callbackPtr = &gScriptCallbackTable;
     scriptPtr = (u8 *)entity + 0x18;
-    startScriptStep(scriptPtr, (u8 *)entity + 0x22, *callbackPtr);
+    invokeScriptStep(scriptPtr, (u8 *)entity + 0x22, *callbackPtr);
     scriptEntry2 = (u8 *)(entity->scriptStep * 2 + (u32)entity);
     scriptEntry2[0x19] = (u8)(scriptEntry2[0x19] + 1);
     scriptPtr += entity->scriptStep * 2;

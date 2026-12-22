@@ -2,7 +2,7 @@ extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 extern u8 gSpriteAnimDataTable[];
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 inline static short __repair_store_halfword(int x)
 {
   x = ((unsigned int) x) << 16;
@@ -214,7 +214,7 @@ s32 __repair_web_y;
     frame = *((s16 *) (self + 0x22));
     *((u16 *) (self + 0x22)) = frame + 1;
     ((struct __rows_self_2 *) self)->e[frame].m1 += 1;
-    startScriptStep((void *) self, (void *) (self + 0x22), *((void **) 0x08671BB0));
+    invokeScriptStep((void *) self, (void *) (self + 0x22), *((void **) 0x08671BB0));
     frame = *((s16 *) (self + 0x22));
     *((u16 *) (self + 0x22)) = frame - 1;
     step_web1 = *((s16 *) (self + 0x22));

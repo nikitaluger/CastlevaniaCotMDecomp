@@ -2,7 +2,7 @@ s32 stepDelayTimer(void *, s32);
 s32 cullOffscreenEntity(void *, void *);
 s32 checkGlobalStateChange();
 void sub_0806D588(void *, void *);
-void sub_08084428(void *, s16, s16);
+void configureEffectPart(void *, s16, s16);
 extern void _call_via_r1(void *, s32);
 struct S_02025FF0
 {
@@ -42,7 +42,7 @@ extern struct S_02025FF0 gMainWorkspace;
     {
       goto fee;
     }
-    sub_08084428(position, (s16) (0x19A + (*((u16 *) (position + 0x20)))), 0);
+    configureEffectPart(position, (s16) (0x19A + (*((u16 *) (position + 0x20)))), 0);
     sub_0806D588(sprite, position);
     if (state->f173A == 0x1C)
     {

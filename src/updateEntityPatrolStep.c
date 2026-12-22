@@ -2,8 +2,8 @@ extern s32 nextRandomWord(void);
 extern void setPartsPeriodicSignalFlag(s32);
 extern void setSpriteFacingToTarget(void *, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
-extern void startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable;
 extern u32 gPoseScriptCallbacks;
 
 /* Patrols an entity horizontally, randomly signaling parts and occasionally switching to a pose or resetting the script on opcode 0x3C. */ void updateEntityPatrolStep(void *scriptThread)
@@ -33,15 +33,15 @@ extern u32 gPoseScriptCallbacks;
             if ((nextRandomWord() & 1) == 0) {
                 idx2 = *((s16 *) (((u8 *) thread) + 0x22));
                 *((u8 *) ((((u8 *) thread) + (idx2 * 2)) + 0x19)) = 0;
-                handlerAddr = &gScriptCmdCallbackTable;
-                startScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *handlerAddr);
+                handlerAddr = &gScriptCallbackTable;
+                invokeScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *handlerAddr);
             } else {
                 setSpriteFacingToTarget(sprite, *((s32 *) (((u8 *) work) + 8)));
                 setObjectAnimation(sprite, animTrack, 0, 0);
                 idx2 = *((s16 *) (((u8 *) thread) + 0x22));
                 *((u8 *) ((((u8 *) thread) + (idx2 * 2)) + 0x19)) = 0;
                 handlerAddr = &gPoseScriptCallbacks;
-                startScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *handlerAddr);
+                invokeScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *handlerAddr);
             }
         }
     }

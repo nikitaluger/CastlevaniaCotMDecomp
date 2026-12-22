@@ -18,7 +18,7 @@ struct Ws714
 extern struct Ws714 gMainWorkspace;
 
 extern s32 applyAreaEffectBehavior(void *, void *, void *);
-extern void sub_0808D7BC(s32, s32, s32, s32);
+extern void createScriptedObjectFromDef(s32, s32, s32, s32);
 extern void sub_080722E0(void *, s32);
 extern void *sub_08016A2C(void);
 extern void sub_080C31E8(void *, void *, s32, s32);
@@ -28,7 +28,7 @@ extern s32 stepDelayTimer(void *, void *);
 extern s32 sub_080C364C(s32, s32);
 extern void _call_via_r1(void *, void *);
 extern s32 gScriptStepCallbacks;
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 void sub_080714C4(u8 *entity)
 {
@@ -39,6 +39,7 @@ void sub_080714C4(u8 *entity)
   u8 *workState = work;
   u8 *entry;
   s32 counter;
+  u8 temp;
 
   if (applyAreaEffectBehavior(entity, target, work) != 0)
   {
@@ -58,7 +59,7 @@ void sub_080714C4(u8 *entity)
   if ((counter & 0x3F) == 0)
   {
     sum = work + 4;
-    sub_0808D7BC(*((s32 *) (brain + 4)) - 0x10000, *((s32 *) sum) - 0xC00,
+    createScriptedObjectFromDef(*((s32 *) (brain + 4)) - 0x10000, *((s32 *) sum) - 0xC00,
                  (counter >> 6) - 1, 2);
   }
 
@@ -70,7 +71,8 @@ void sub_080714C4(u8 *entity)
   if (*((s32 *) (work + 0x10)) == 0)
   {
     *((s32 *) (work + 0x1C)) = 0x40000;
-    *((u8 *) (work + 0x20)) = *((u8 *) (entry + 0x10));
+    temp = *((u8 *) (entry + 0x10));
+    *((u8 *) (work + 0x20)) = temp;
     *((u8 *) (work + 0x21)) = 4;
     do { sub_080722E0(workState, *((u8 *) (work + 0x20))); } while (0);
     *((u8 *) (*((u32 *) (work + 0x3C))) + 1) = gMainWorkspace.field1510 & 5;
@@ -89,7 +91,7 @@ void sub_080714C4(u8 *entity)
         __rise = *((u8 *) p + 1);
         *((u8 *) (work + 0x44)) = __rise;
         (entity + ((*((s16 *) (entity + 0x22))) * 2))[0x19] = 0;
-        { const s32 *gScriptCmdCallbackTable_ptr = &gScriptCmdCallbackTable; sub_080C31E4(entity + 0x18, entity + 0x22, *gScriptCmdCallbackTable_ptr); }
+        { const s32 *gScriptCmdCallbackTable_ptr = &gScriptCallbackTable; sub_080C31E4(entity + 0x18, entity + 0x22, *gScriptCmdCallbackTable_ptr); }
       }
     }
   }

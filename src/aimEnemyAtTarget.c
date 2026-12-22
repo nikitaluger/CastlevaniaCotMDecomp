@@ -8,7 +8,7 @@ extern struct S_02025FF0_BD84 gMainWorkspace;
 extern s32 getAngleFromDelta(s32, s32);
 extern void setSpriteFlip(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Point the enemy toward a target position: compute the reversed angle to the
  * target stored in the shared state, save it, set the sprite's facing and
@@ -36,7 +36,7 @@ extern void startScriptStep(void *, void *, s32);
   {
     s32 *lit = (s32 *) 0x08671BB0;
     u8 *base18 = ((u8 *) arg0) + 0x18;
- do { startScriptStep(base18, ((u8 *) arg0) + 0x22, *lit); *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) += 1; base18 = base18 + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2); } while (0);
+ do { invokeScriptStep(base18, ((u8 *) arg0) + 0x22, *lit); *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) += 1; base18 = base18 + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2); } while (0);
     sub_080C31E0(arg0, *((void **) ((*((u32 *) (((u8 *) arg0) + 0x14))) + ((*((u8 *) base18)) * 4))));
   }
 }

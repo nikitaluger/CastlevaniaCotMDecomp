@@ -2,7 +2,7 @@ extern void setObjectAnimation(s32, void *, u16, u8);
 extern void advanceAnimTrack(s32, void *);
 extern void assignRandomSpawnCoordinate(void *, void *);
 extern void setTrackAnimFrame(s32, void *, u16, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 /* Advance the spawn effect's step counter, perturb its world Y on selected
  * frames, then advance the animation and randomise a child part's position;
  * when that part reaches its final frame, clear the entity flag and start
@@ -35,7 +35,7 @@ void updateSpawnEffectStep(u8 *entity)
         *(u8 *)(entity + (*(s16 *)(entity + 0x22) * 2) + 0x19) = 0;
         {
             s32 *lit = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-            startScriptStep(entity + 0x18, entity + 0x22, *lit);
+            invokeScriptStep(entity + 0x18, entity + 0x22, *lit);
         }
     }
 }

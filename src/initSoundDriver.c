@@ -1,4 +1,4 @@
-void sub_080C082C(u32);
+void setSoundFrequency(u32);
 void sub_080C2F1C(u32 *, void *, u32);
 void MP2K_event_nxx(void);
 void sub_080C1760(void);
@@ -29,6 +29,6 @@ void sub_080C1760(void);
     *(void**)((u8*)sound + 0x30) = (void*)0x080C1761;
     *(void**)((u8*)sound + 0x3C) = (void*)0x080C1761;
     *(u32*)((u8*)sound + 0x34) = 0x0810C738;
-    sub_080C082C(0x40000);
+    setSoundFrequency(0x40000);
     *(u32*)sound = 0x68736D53;
 }

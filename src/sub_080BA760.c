@@ -1,8 +1,8 @@
 void updateProjectileOffset(void *, void *);
 void sub_080BBA08(void *);
-void sub_080BB940(void *, void *);
+void advanceObjectFrame(void *, void *);
 s32 sub_08098754(void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
 
 /* Run one step of the entity's command script; command 0x78 clears the current
@@ -16,7 +16,7 @@ void sub_080BA760(void *arg0) {
         {
             s32 *lit;
             lit = (s32 *)0x08671BB0;
-            startScriptStep(obj + 0x18, obj + 0x22, *lit);
+            invokeScriptStep(obj + 0x18, obj + 0x22, *lit);
         }
     }
 }
@@ -31,7 +31,7 @@ void sub_080BA79C(void *arg0) {
         {
             s32 *nv;
             nv = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *nv);
+            invokeScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }
@@ -39,7 +39,7 @@ void sub_080BA79C(void *arg0) {
 void sub_080BA7DA(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *r4 = *(void **)(self + 0x4C);
-    sub_080BB940(*(void **)(self + 0x3C), r4);
+    advanceObjectFrame(*(void **)(self + 0x3C), r4);
     if (sub_08098754(r4) != 0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x17) = 0;
         {
@@ -54,14 +54,14 @@ void sub_080BA644(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *r0 = *(void **)(self + 0x3C);
     void *r4 = *(void **)(self + 0x4C);
-    sub_080BB940(r0, r4);
+    advanceObjectFrame(r0, r4);
     if (*(u8 *)((u8 *)r4 + 0x25) == 2) {
         *(s32 *)((u8 *)r0 + 0x68) = 0;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *nv;
             nv = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *nv);
+            invokeScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }

@@ -1,7 +1,7 @@
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u16 gCameraState[];
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 
 /* Copy a value from the parent object into this script actor, refresh the
  * display state, then dispatch and advance to the next script step. */
@@ -21,7 +21,7 @@ extern s32 gScriptCmdCallbackTable[];
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
     lit = (s32 *)0x08671BB0;
     entry = self + 0x18;
-    startScriptStep(entry, self + 0x22, *lit);
+    invokeScriptStep(entry, self + 0x22, *lit);
     (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19))++;
     entry += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(s32 *)((u8 *)*(void **)(self + 0x14) + *entry * 4));

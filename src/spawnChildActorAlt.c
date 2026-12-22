@@ -11,7 +11,7 @@ s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void cleanupFailedEffectSpawn(void *);
 void sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 struct ST { u8 pad[2]; u16 f2; };
 /* Spawn a fresh child actor for this script step after a capacity check: set a flag bit and a global display value on it, clear the current script slot, then dispatch the next command in the table. */ void spawnChildActorAlt(void *scriptStep)
 {
@@ -38,7 +38,7 @@ struct ST { u8 pad[2]; u16 f2; };
   *((u8 *) ((((u8 *) scriptStep) + ((*((s16 *) (((u8 *) scriptStep) + 0x22))) * 2)) + 0x19)) = zero;
   {
     s32 *paramPtr = (s32 *) 0x08671BB0;
-    startScriptStep(scriptStep + 0x18, scriptStep + 0x22, *paramPtr);
+    invokeScriptStep(scriptStep + 0x18, scriptStep + 0x22, *paramPtr);
   }
   {
     u8 *slotPtr = (u8 *) ((((u32) (*((s16 *) (((u8 *) scriptStep) + 0x22)))) * 2) + ((u32) scriptStep));

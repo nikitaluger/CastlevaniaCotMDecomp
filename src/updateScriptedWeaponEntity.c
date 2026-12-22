@@ -1,5 +1,5 @@
 extern void restoreSpriteAttrNibbleOffset(void *);
-extern void sub_080A820C(void *, void *, void *, void *, void *);
+extern void updateWeaponPartLayout(void *, void *, void *, void *, void *);
 extern s32 sub_080C31E0(s32, s32);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
@@ -41,7 +41,7 @@ extern u8 gMainWorkspace[];
     }
 
     *(u16 *)(self + 0x22) = *(u16 *)(self + 0x22) - 1;
-    sub_080A820C(self, owner, workSub, work, workState);
+    updateWeaponPartLayout(self, owner, workSub, work, workState);
     restoreSpriteAttrNibbleOffset(owner);
 
     camera = gCameraState;

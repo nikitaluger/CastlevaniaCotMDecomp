@@ -1,6 +1,6 @@
 extern s32 updateObjectDisplayState(void *, void *);
-extern void sub_08098428(s32);
-extern void sub_080984C4(s32);
+extern void applyPaletteColorScale(s32);
+extern void loadMaskedGraphicsBlocks(s32);
 extern void sub_080C31E0(void *, s32);
 
 struct ScriptState { u8 pad[0x18]; u8 handlers[8]; };
@@ -37,16 +37,16 @@ struct ScriptState { u8 pad[0x18]; u8 handlers[8]; };
         *(s32 **)((u8 *)arg0 + 0x6C) = handlerTable;
         switch (*(s8 *)oldState) {
         case 0:
-            sub_08098428(0x11);
-            sub_080984C4(0);
+            applyPaletteColorScale(0x11);
+            loadMaskedGraphicsBlocks(0);
             break;
         case 1:
-            sub_08098428(0x15);
-            sub_080984C4(4);
+            applyPaletteColorScale(0x15);
+            loadMaskedGraphicsBlocks(4);
             break;
         case 2:
-            sub_08098428(0x1F);
-            sub_080984C4(6);
+            applyPaletteColorScale(0x1F);
+            loadMaskedGraphicsBlocks(6);
             break;
         }
     }

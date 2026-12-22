@@ -1,8 +1,8 @@
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern void *D_0201E8A0;
 s32 getSpriteFacingSign(s32);
 void fillEntityDirectionTables(void);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 void sub_080008A0(void *, s32);
 
 void sub_080172DC(void *arg0) {
@@ -23,10 +23,10 @@ void sub_080172DC(void *arg0) {
     *(u16 *)(r7 + 0x16) = 5;
     *(u8 *)(p + *(s16 *)(p + 0x22) * 2 + 0x19) = zero;
     pp = (void **)0x08671BB0;
-    startScriptStep(p + 0x18, p + 0x22, (s32)*pp);
+    invokeScriptStep(p + 0x18, p + 0x22, (s32)*pp);
 }
 
-void sub_08016160(void) {
+void resetObjectPool(void) {
     *(s32 *)0x020202A8 = 0;
     *(s32 *)0x020202AC = 0;
     *(s32 *)0x020202B0 = 0;

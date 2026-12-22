@@ -4,9 +4,9 @@ s32 executeMoveCommand(void *, s32, s32);
 s32 setSpriteFlipForDirection(s32, s32);
 s32 signOf(s32);
 u32 scaleByRandom(u32);
-s32 sub_0803B0D8(void *, void *, s32);
-s32 sub_0803B0F8(void *, s32, void *, s32);
-s32 startScriptStep(void *, void *, s32);
+s32 setSpeedTowardPlayer(void *, void *, s32);
+s32 checkRoomEntryTransition(void *, s32, void *, s32);
+s32 invokeScriptStep(void *, void *, s32);
 extern s16 D_080CF1D2[];
 
 /* Set up the entity's sprite state and animation; in AI mode 2, face the
@@ -26,8 +26,8 @@ extern s16 D_080CF1D2[];
   s32 stepOffset;
   u32 randIdx;
   s32 zero;
-  sub_0803B0D8(ctx, track, 0x4000);
-  sub_0803B0F8(ctx, owner, track, 0x080CF1C8);
+  setSpeedTowardPlayer(ctx, track, 0x4000);
+  checkRoomEntryTransition(ctx, owner, track, 0x080CF1C8);
   executeMoveCommand(ctx, 0x16C1, 0);
   stepAnimationTrack(owner, bodyOff);
   xPosPtr = ((u8 *) ctx) + 8;
@@ -50,6 +50,6 @@ extern s16 D_080CF1D2[];
     stepOffset = ((*((s16 *) (((u8 *) self) + 0x22))) * 2) + ((s32) self);
     *((u8 *) (stepOffset + 0x19)) = zero;
     lit = (s32 *) 0x08671BB0;
-    startScriptStep((void *) (((u8 *) self) + 0x18), (void *) (((u8 *) self) + 0x22), *lit);
+    invokeScriptStep((void *) (((u8 *) self) + 0x18), (void *) (((u8 *) self) + 0x22), *lit);
   }
 }

@@ -9,7 +9,7 @@ extern void sub_080C31E0(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
 extern void *gScriptEventCallbackTable;
 extern void sub_08013C8C(void *, void *);
-extern void sub_080547E0(void *, void *);
+extern void applyDirectionalHitbox(void *, void *);
 extern void sub_08054864(void *, void *, s32);
 extern void advanceMotion(void *, s32);
 
@@ -66,6 +66,6 @@ void updateScriptedEnemyWithCounter(u8 *arg0) {
         sub_08054864(owner, status, counterValue);
         advanceMotion(comp, 0);
     }
-    sub_080547E0(owner, comp);
+    applyDirectionalHitbox(owner, comp);
     sub_08013C8C(arg0, owner);
 }

@@ -1,7 +1,7 @@
 
 
 
-extern void sub_080C25B8(u32 *src, s32 *dst);
+extern void unpackFloatBits(u32 *src, s32 *dst);
 
 s32 sub_080C2D7C(u32 arg0)
 {
@@ -13,7 +13,7 @@ s32 sub_080C2D7C(u32 arg0)
     s32 r;
     s32 big;
 
-    sub_080C25B8(&arg0, v);
+    unpackFloatBits(&arg0, v);
     t1 = 0;
     if (v[0] == 2) {
         t1 = 1;

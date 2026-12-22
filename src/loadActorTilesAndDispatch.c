@@ -1,6 +1,6 @@
 extern s32 setEntityForm(s32, s32, s32);
 extern void *spawnEntity(void *, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 inline int addScrollOrigin(int addr)
 {
@@ -43,7 +43,7 @@ inline int addScrollOrigin(int addr)
   {
     const u32 *animCmd = (const u32 *) 0x08671BB0;
     void *sequence = self + 0x18;
-    startScriptStep(sequence, self + 0x22, *animCmd);
+    invokeScriptStep(sequence, self + 0x22, *animCmd);
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
     work = 2;
     step = *((s16 *) (self + 0x22));

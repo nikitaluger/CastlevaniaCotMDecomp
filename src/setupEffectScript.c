@@ -4,7 +4,7 @@ extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void *allocSpriteObject(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Initialize a scripted effect: allocate its body and animation controller, set
  * sprite attributes from a position offset, then start its script callbacks. */
@@ -30,7 +30,7 @@ extern void startScriptStep(void *, void *, s32);
     {
         s32 *lit = (s32 *)0x08671BB0;
         u8 *scriptPos = self + 0x18;
-        startScriptStep(scriptPos, self + 0x22, *lit);
+        invokeScriptStep(scriptPos, self + 0x22, *lit);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         scriptPos = scriptPos + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0((void *)self, *(void **)(*(u32 *)(self + 0x14) + *(u8 *)scriptPos * 4));

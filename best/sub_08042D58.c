@@ -2,7 +2,7 @@ extern void stepAnimationTrack(void *, void *);
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern s32 signOf(s32);
 extern s32 signedRemainder(s32, s32);
-extern s32 sub_08014114(s32, s32, s32, s32, s32, s32);
+extern s32 isObjectInView(s32, s32, s32, s32, s32, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u8 gMainWorkspace[];
 extern void *gScriptStepCallbacks;
@@ -53,7 +53,7 @@ void sub_08042D58(u8 *mainObj)
   }
   if (result == 10)
   {
-    do { do { do { chunk = sub_08014114(*((s32 *) (st + 8)), *((s32 *) (st + 0xC)) + (s32) 0xFFF00000, 0, 0, 0, 0); } while (0); } while (0); } while (0);
+    do { do { do { chunk = isObjectInView(*((s32 *) (st + 8)), *((s32 *) (st + 0xC)) + (s32) 0xFFF00000, 0, 0, 0, 0); } while (0); } while (0); } while (0);
     if (chunk == 1)
     {
       *((u16 *) (frame + 2)) = chunk;

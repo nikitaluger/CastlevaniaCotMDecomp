@@ -1,5 +1,5 @@
-extern s32 sub_08097EF4(s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern s32 uploadObjPaletteBlock(s32, s32, s32, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Uploads the direction-specific palette fragment for the entity's current
  * animation slot: the slot byte's low bits pick one of the four tables at
@@ -18,15 +18,15 @@ extern void startScriptStep(void *, void *, s32);
         case 6: paletteSource = 0x083D5A18; break;
         }
         if (!(*(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) & 1)) {
-            sub_08097EF4(1, paletteSource, zero, 1);
+            uploadObjPaletteBlock(1, paletteSource, zero, 1);
         }
     } else {
-        sub_08097EF4(1, 0x083D5998, zero, 1);
+        uploadObjPaletteBlock(1, 0x083D5998, zero, 1);
         *(s8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
         {
             const u32 *animTable = (const u32 *)0x08671BC0;
             void *animSlot = entity + 0x18;
-            startScriptStep(animSlot, entity + 0x22, *animTable);
+            invokeScriptStep(animSlot, entity + 0x22, *animTable);
         }
     }
 }

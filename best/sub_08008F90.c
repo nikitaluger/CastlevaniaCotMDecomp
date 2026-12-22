@@ -6,7 +6,7 @@ extern void sub_08000E98(s32, const void *, u32, s32, s32);
 extern void sub_0805FE8C(u8, u8, u8);
 extern void sub_0805FEB4(u8);
 extern void sub_08005EE4(u16);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 extern void sub_080C31E0(u8 *, s32);
 extern u32 D_08671BB0;
 extern u8 D_02021E90[];
@@ -89,7 +89,7 @@ void sub_08008F90(u8 *arg0)
   {
     u32 *ep = &D_08671BB0;
     t = arg0 + 0x18;
-    startScriptStep(t, arg0 + 0x22, *ep);
+    invokeScriptStep(t, arg0 + 0x22, *ep);
   }
   idx = *((s16 *) (t + 0x22));
   ((u8 *) (arg0 + (idx * 2)))[0x19]++;

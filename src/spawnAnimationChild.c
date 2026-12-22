@@ -1,6 +1,6 @@
 void stepAnimationTrack(s32, void *);
-void *sub_0805FB24(void *, s32);
-void startScriptStep(void *, void *, s32);
+void *spawnObject(void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Spawned-child object: state byte at 0x7C, second byte at 0x84. */
 struct SpawnedChild { u8 _0[0x7C]; u8 state; u8 pad[7]; u8 unk_84; };
@@ -18,7 +18,7 @@ struct SpawnedChild { u8 _0[0x7C]; u8 state; u8 pad[7]; u8 unk_84; };
   stepAnimationTrack((s32) actor, enemyData);
   if ((*enemyData) & 2)
   {
-    void *child = sub_0805FB24(self, 0xF4);
+    void *child = spawnObject(self, 0xF4);
     if (child != 0)
     {
       u8 ownerId = self[0x4C];
@@ -48,7 +48,7 @@ struct SpawnedChild { u8 _0[0x7C]; u8 state; u8 pad[7]; u8 unk_84; };
     self[((*((s16 *)(self + 0x22))) * 2) + 0x19] = 0;
     {
       s32 *lit = (s32 *) 0x08671BB0;
-      startScriptStep(self + 0x18, self + 0x22, *lit);
+      invokeScriptStep(self + 0x18, self + 0x22, *lit);
     }
   }
 }

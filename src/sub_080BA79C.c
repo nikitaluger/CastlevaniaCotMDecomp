@@ -1,6 +1,6 @@
 void updateProjectileOffset(void *, void *);
 void sub_080BBA08(void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 void sub_080BA79C(void *arg0) {
   u8 *actor = (u8 *)arg0;
@@ -11,6 +11,6 @@ void sub_080BA79C(void *arg0) {
   if (*(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) == 0x18) {
     *(u8 *)(actor + (*(s16 *)(actor + 0x22)) * 2 + 0x19) = 0;
     advanceCb = (s32 *)0x08671BB0;
-    startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
+    invokeScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
   }
 }

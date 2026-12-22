@@ -1,10 +1,10 @@
 extern void startEffectTimer(void *a, s32 b, void *c);
 extern void spawnEntity(void *a, s32 b, s32 c, s32 d);
 extern void sub_080C31E0(void *a, void *b);
-extern void startScriptStep(void *a, void *b, void *c);
+extern void invokeScriptStep(void *a, void *b, void *c);
 extern void releaseActorEffectParts(void);
 extern void queuePaletteEffect(s32, s32, s32);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Sets up an entity's appearance (graphics/palette/animation) and its destruction
  * callback, then runs the first step of its script/behavior table. */
@@ -33,9 +33,9 @@ extern u32 gScriptCmdCallbackTable;
 
     *(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     {
-        u32 *pAnimStep = &gScriptCmdCallbackTable;
+        u32 *pAnimStep = &gScriptCallbackTable;
         u8 *stepBase = self + 0x18;
-        startScriptStep(stepBase, self + 0x22, (void *)*pAnimStep);
+        invokeScriptStep(stepBase, self + 0x22, (void *)*pAnimStep);
         {
             s16 stepIdx = *(s16 *)(self + 0x22);
             (*(u8 *)(stepIdx * 2 + self + 0x19))++;

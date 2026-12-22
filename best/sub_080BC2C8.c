@@ -63,7 +63,7 @@ struct BD
 extern struct BD gEffectGfxTable[];
 extern u16 D_08102F10[];
 extern u16 D_08102F1C[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 void *allocSpriteObject(void);
 void allocWorkSlot(void *, s32, s32, s32);
 s32 nextRandomWord(void);
@@ -76,7 +76,7 @@ void installUpdateHandler(void *, void *, void *);
 void *allocEffectPart(void);
 void updateRotatedPointProjection(void *, void *, void *);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 void updateActorEffectSubObject(void);
 void sub_080BC2C8(struct Actor *actor)
 {
@@ -153,9 +153,9 @@ ok:
     s16 idx = actor->f22;
     *((u8 *)(((u32)idx * 2) + (u32)actor + 0x19)) = 0;
   }
-  scriptTablePtr = &gScriptCmdCallbackTable;
+  scriptTablePtr = &gScriptCallbackTable;
   scriptPtr = ((u8 *)actor) + 0x18;
-  startScriptStep(scriptPtr, ((u8 *)actor) + 0x22, *scriptTablePtr);
+  invokeScriptStep(scriptPtr, ((u8 *)actor) + 0x22, *scriptTablePtr);
   {
     s16 idx = actor->f22;
     *((u8 *)(((u32)idx * 2) + (u32)actor + 0x19)) += 1;

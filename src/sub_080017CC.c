@@ -1,4 +1,4 @@
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 
 void sub_080017CC(u8 *a0)
 {
@@ -7,6 +7,6 @@ void sub_080017CC(u8 *a0)
     if ((a0 + (*(s16 *)(a0 + 0x22)) * 2)[0x19] == 3) {
         (a0 + (*(s16 *)(a0 + 0x22)) * 2)[0x19] = 0;
         handlerTable = (void **)0x08671BB0;
-        startScriptStep(a0 + 0x18, a0 + 0x22, *handlerTable);
+        invokeScriptStep(a0 + 0x18, a0 + 0x22, *handlerTable);
     }
 }

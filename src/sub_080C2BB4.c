@@ -1,8 +1,8 @@
 /* Compare two IEEE-754 single-precision floats given as raw bit patterns.
- * Each pattern is decoded by sub_080C25B8 into {type, sign, exponent, mantissa};
+ * Each pattern is decoded by unpackFloatBits into {type, sign, exponent, mantissa};
  * if either operand is a NaN (decoded type <= 1) the comparison reports
  * unordered (1), otherwise compareDecodedFloats orders the two decoded values. */
-extern void sub_080C25B8(void *src, void *dst);
+extern void unpackFloatBits(void *src, void *dst);
 extern s32 compareDecodedFloats(void *a, void *b);
 
 s32 sub_080C2BB4(s32 bitsA, s32 bitsB)
@@ -12,8 +12,8 @@ s32 sub_080C2BB4(s32 bitsA, s32 bitsB)
     volatile s32 rawA = bitsA, rawB = bitsB;
     s32 isNanA, isNanB;
 
-    sub_080C25B8(&rawA, decodedA);
-    sub_080C25B8(&rawB, decodedB);
+    unpackFloatBits(&rawA, decodedA);
+    unpackFloatBits(&rawB, decodedB);
 
     isNanA = 0;
     if (decodedA[0] <= 1) isNanA = 1;

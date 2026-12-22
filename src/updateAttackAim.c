@@ -12,8 +12,8 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 M2C_UNK stepAnimationTrack(void *, s32);
 M2C_UNK advanceMotion(void *, s32);
-M2C_UNK sub_0809856C(s32, void *, s32);
-M2C_UNK sub_080B72CC(void *);
+M2C_UNK playSoundPeriodically(s32, void *, s32);
+M2C_UNK releaseHeldObject(void *);
 M2C_UNK sub_080C31E0(void *, s32);
 
 /* Aims an attacking entity at its target, integrates its motion, nudges its
@@ -39,7 +39,7 @@ M2C_UNK sub_080C31E0(void *, s32);
   body = *((void **) (((s8 *) arg0) + 0x3C));
   aim = body + 0x34;
   targetBody = *((void **) (((s8 *) (*((void **) (((s8 *) arg0) + 0x28)))) + 0x3C));
-  sub_0809856C(0x18E, arg0 + 0x7C, 0xA);
+  playSoundPeriodically(0x18E, arg0 + 0x7C, 0xA);
   stepAnimationTrack(target, aim);
   advanceMotion(body, 0);
   velocity = *((s32 *) (((s8 *) body) + 0x10));
@@ -52,7 +52,7 @@ M2C_UNK sub_080C31E0(void *, s32);
     newVelocity = velocity + 0xFFFFF400;
   }
   *((s32 *) (((s8 *) body) + 0x10)) = newVelocity;
-  sub_080B72CC(arg0);
+  releaseHeldObject(arg0);
   delay = *((u16 *) (((s8 *) arg0) + 0x74));
   if (delay != 0)
   {

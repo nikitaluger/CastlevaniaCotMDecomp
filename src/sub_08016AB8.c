@@ -1,8 +1,8 @@
-extern u32 gScriptCmdCallbackTable;
-extern u8 D_020279D0[];
+extern u32 gScriptCallbackTable;
+extern u8 gObjectRegistry[];
 extern u8 D_020207C0[];
 
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 void *sub_08016AB8(void);
 
 void sub_08016B88(void)

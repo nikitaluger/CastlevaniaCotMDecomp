@@ -2,7 +2,7 @@ s32 checkActorViewBounds(void *, void *);
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Behaviour-script callback: on a contact request hand control back to the
  * owner; when the owner is active, fire an effect at the acting child and
@@ -30,7 +30,7 @@ void startScriptStep(void *, void *, s32);
         effectTable = (s32 *)0x08671BB0;
         cmdArray = self;
         cmdArray += 0x18;
-        startScriptStep(cmdArray, self + 0x22, *effectTable);
+        invokeScriptStep(cmdArray, self + 0x22, *effectTable);
         scriptOff = *(s16 *)(self + 0x22) * 2;
         *(u8 *)((u32)scriptOff + (u32)self + 0x19) = *(u8 *)((u32)scriptOff + (u32)self + 0x19) + 1;
         scriptOff = *(s16 *)(self + 0x22) * 2;

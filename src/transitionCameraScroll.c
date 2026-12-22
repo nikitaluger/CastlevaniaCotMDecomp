@@ -7,12 +7,12 @@ struct S_040000D4 {
     vu32 f8;
 };
 extern struct S_040000D4 D_040000D4;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void setEntityForm(void *, void *, s32);
 extern void *spawnEntity(void *, s32, s32, s32);
 extern void sub_0808D2FC(u32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 /* Camera/scroll transition for an entity */ void transitionCameraScroll(u8 *entity) {
     u8 *cam = *(u8 **)(entity + 0x6C);
@@ -37,9 +37,9 @@ extern void startScriptStep(void *, void *, void *);
     sub_0808D2FC(*(u32 *)(view + 0x14));
     (entity + *(s16 *)(entity + 0x22) * 2)[0x19] = (u8)zero;
     {
-        void **callback = &gScriptCmdCallbackTable;
+        void **callback = &gScriptCallbackTable;
         statePtr = entity + 0x18;
-        startScriptStep(statePtr, entity + 0x22, *callback);
+        invokeScriptStep(statePtr, entity + 0x22, *callback);
     }
     {
         u8 *stateBytePtr = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);

@@ -1,8 +1,8 @@
 extern s32 sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gTrigFuncTable;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 gScriptEventCallbackTable;
 struct S_02025FF0_CC { u8 _0[0x18A8]; u8 f18A8; };
 extern struct S_02025FF0_CC gMainWorkspace;
@@ -45,10 +45,10 @@ void updateCompanionSpriteStep(u8 *actor)
         slotPtr = (u8 *)(*(s16 *)(actor + 0x22) * 2 + (u32)actor);
         zero = 0;
         slotPtr[0x19] = (u8)zero;
-        timerHandlerPtr = &gScriptCmdCallbackTable;
+        timerHandlerPtr = &gScriptCallbackTable;
         scriptPtr = actor + 0x18;
         stepIndexPtr = actor + 0x22;
-        startScriptStep(scriptPtr, stepIndexPtr, (s32)*timerHandlerPtr);
+        invokeScriptStep(scriptPtr, stepIndexPtr, (s32)*timerHandlerPtr);
         flagPtr = (u8 *)(*(s16 *)(actor + 0x22) * 2 + (u32)actor);
         flagPtr[0x1B] = (u8)zero;
         sub_080C31E8(scriptPtr, stepIndexPtr, 0, (s32)gScriptEventCallbackTable);

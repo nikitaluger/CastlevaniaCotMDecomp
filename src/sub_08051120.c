@@ -7,7 +7,7 @@ extern void *allocEffectPart(void);
 extern void installUpdateHandler(u8 *, u8 *, void *);
 extern void updateScriptedEffectObject(void);
 extern void sub_080C31E0(u8 *, void *);
-extern void startScriptStep(u8 *, u8 *, u32);
+extern void invokeScriptStep(u8 *, u8 *, u32);
 
 struct EffectPart
 {
@@ -76,7 +76,7 @@ extern struct ScrollState gCameraState;
 extern u8 gSpriteKindTable[];
 extern u16 D_080CFAA0[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 void sub_08051120(struct ScriptedObject *arg0)
 {
@@ -175,9 +175,9 @@ main:
   arg0->flags |= 0x1000;
   scriptBytePtr = (u8 *)((u32)(2 * arg0->index) + (u32)arg0) + 0x19;
   *scriptBytePtr = (u8)zero;
-  scriptOps = gScriptCmdCallbackTable;
+  scriptOps = gScriptCallbackTable;
   scriptPtr = (u8 *)arg0 + 0x18;
-  startScriptStep(scriptPtr, (u8 *)arg0 + 0x22, *scriptOps);
+  invokeScriptStep(scriptPtr, (u8 *)arg0 + 0x22, *scriptOps);
   scriptBytePtr = (u8 *)((u32)(2 * arg0->index) + (u32)arg0) + 0x19;
   *scriptBytePtr = (u8)(*scriptBytePtr + 1);
   scriptPtr += (u32)(2 * arg0->index);

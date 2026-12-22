@@ -1,6 +1,6 @@
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern void sub_080918B0(s32, s32, s32, s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
 extern s32 signedRemainder(s32, s32);
@@ -40,7 +40,7 @@ extern struct FrameState gMainWorkspace;
     if ((frameParity & 1) == 0) {
         sub_080918B0(posX, posYFinal, spreadX, spreadY, 0x16C1,
             (s16)(((s32)(frameParity + (s32)((u32)frameParity >> 31)) >> 1) - (((((s32)(frameParity + (s32)((u32)frameParity >> 31)) >> 1) + (s32)((u32)(frameParity + (s32)((u32)frameParity >> 31)) >> 31)) >> 1) << 1) + 1));
-        sub_0808DBF8(posX, posYFinal, 8);
+        spawnEffectAt(posX, posYFinal, 8);
     }
     if ((u32)*(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) > 0x20) {
         sub_080C31E0(entity, *(s32 *)(entity + 0x24));

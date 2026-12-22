@@ -1,4 +1,4 @@
-void sub_08062394(s32, u8);
+void uploadGraphicAndSetupScene(s32, u8);
 
 void uploadPendingSpriteGraphic(void *arg0, void *arg1) {
     void *r3 = *(void **)((u8 *)arg0 + 0x3C);
@@ -8,7 +8,7 @@ void uploadPendingSpriteGraphic(void *arg0, void *arg1) {
         if (!(0x20 & r2)) {
             if ((0x3 & r2) || (0x1 & *(u16 *)((u8 *)arg1 + 0x14))) {
                 *(u16 *)r3 = (u16)(0x20 | r2);
-                sub_08062394(0, *(u8 *)((u8 *)r3 + 0x1C));
+                uploadGraphicAndSetupScene(0, *(u8 *)((u8 *)r3 + 0x1C));
             }
         }
     }

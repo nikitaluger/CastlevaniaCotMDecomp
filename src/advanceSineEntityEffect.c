@@ -1,8 +1,8 @@
 extern s32 sub_080C31E0(s32, s32);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void decelerateTargetX(void *, void *);
 extern void refreshMotionTrail(void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /* Advances a sine-driven entity effect: derives X/Y offsets from a base angle
  * and the entity's per-state lifetime, sets a movement phase from that
@@ -37,9 +37,9 @@ extern void *gScriptCmdCallbackTable;
         *ctrlFlag = 1;
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = (u8)zero;
         {
-            void **effectTable = &gScriptCmdCallbackTable;
+            void **effectTable = &gScriptCallbackTable;
             u8 *msgArgs = entity + 0x18;
-            startScriptStep(msgArgs, entity + 0x22, *effectTable);
+            invokeScriptStep(msgArgs, entity + 0x22, *effectTable);
         }
     }
 }

@@ -1,8 +1,8 @@
 extern void sub_0802279C(void);
 extern void unlinkAndFreeObject(void *);
 extern void sub_080C31E0(void *, s32);
-extern s32 sub_08014114(s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern s32 isObjectInView(s32, s32, s32, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 void releaseProjectileSlots(void *arg0)
 {
@@ -53,14 +53,14 @@ void sub_08022DD4(void *arg0)
 
     if (*(s16 *)(r5 + 0x0A) != 0)
     {
-        if (sub_08014114(*(s32 *)(r1 + 8), *(s32 *)(r1 + 0x0C), -0x30, 0x30) != 0)
+        if (isObjectInView(*(s32 *)(r1 + 8), *(s32 *)(r1 + 0x0C), -0x30, 0x30) != 0)
         {
             u8 *p = (u8 *)arg0;
             *(u16 *)(r5 + 0x0C) = 0;
             *(u8 *)(p + *(s16 *)(p + 0x22) * 2 + 0x19) = 0;
             {
                 void **pp = (void **)0x08671BB0;
-                startScriptStep(p + 0x18, p + 0x22, (s32)*pp);
+                invokeScriptStep(p + 0x18, p + 0x22, (s32)*pp);
             }
         }
     }
@@ -79,6 +79,6 @@ void sub_08022FBC(void *arg0)
     *(u8 *)(p + *(s16 *)(p + 0x22) * 2 + 0x19) = zero;
     {
         void **pp = (void **)0x08671BB0;
-        startScriptStep(p + 0x18, p + 0x22, (s32)*pp);
+        invokeScriptStep(p + 0x18, p + 0x22, (s32)*pp);
     }
 }

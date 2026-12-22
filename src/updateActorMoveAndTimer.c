@@ -1,7 +1,7 @@
 struct MoveParam { s32 increment; s32 maximum; u8 pad[0x50]; };
 struct MoveParamTable { struct MoveParam entries[1]; };
 extern struct MoveParamTable gEnemyParamTable;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
 extern void sub_0806AB04(void *, void *, void *, void *);
@@ -9,7 +9,7 @@ extern void stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, s32);
 extern void sub_0806A884(void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 /* Per-frame actor update: refresh camera/mode state, tick the actor's timer,
  * accumulate its capped movement value, and on timer expiry reset its fields
@@ -40,7 +40,7 @@ extern void startScriptStep(void *, void *, void *);
                 *(s32 *)(obj + 0x0C) = timerVal;
                 startEffectTimer(state + 0x2C, 0, 0x0846FEBC);
                 (actor + *(s16 *)(actor + 0x22) * 2)[0x19] = (u8)timerVal;
-                { void **callback = &gScriptCmdCallbackTable; startScriptStep(actor + 0x18, actor + 0x22, *callback); }
+                { void **callback = &gScriptCallbackTable; invokeScriptStep(actor + 0x18, actor + 0x22, *callback); }
             }
         }
         sub_0806A884(position, obj);

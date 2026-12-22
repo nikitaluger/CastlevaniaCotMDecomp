@@ -1,7 +1,7 @@
 /* identical to sub_080172DC (matched), with its names changed by decompdecomp */
 s32 getSpriteFacingSign(s32);
 void fillEntityDirectionTables(void);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 void sub_080008A0(void *, s32);
 
 /* Pick the actor's signed velocity from its facing, then set its animation
@@ -32,7 +32,7 @@ void sub_08017418(void *arg0)
   *((u16 *) (fx + 0x16)) = 5;
   *((u8 *) ((p + ((*((s16 *) (p + 0x22))) * 2)) + 0x19)) = zero;
   pp = (void **) 0x08671BB0;
-  startScriptStep(p + 0x18, p + 0x22, (s32) (*pp));
+  invokeScriptStep(p + 0x18, p + 0x22, (s32) (*pp));
 }
 
 void unlinkAndFreeObject(void *arg0);

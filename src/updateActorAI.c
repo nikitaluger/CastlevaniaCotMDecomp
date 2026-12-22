@@ -4,9 +4,9 @@ void sub_08005E80(s32);
 s32 sub_08013B5C(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 gDefaultScriptCmdTable;
 
 struct ObjFlag { u16 flag; };
@@ -45,9 +45,9 @@ void updateActorAI(void *arg0) {
             scriptStep = (u8 *)((u32)(*(s16 *)(obj + 0x22)) * 2 + (u32)obj);
             *(u8 *)(scriptStep + 0x19) = 0;
         }
-        litPtr = &gScriptCmdCallbackTable;
+        litPtr = &gScriptCallbackTable;
         scriptBase = obj + 0x18;
-        startScriptStep(scriptBase, obj + 0x22, *litPtr);
+        invokeScriptStep(scriptBase, obj + 0x22, *litPtr);
         {
             u8 *scriptStep;
             scriptStep = (u8 *)((u32)(*(s16 *)(obj + 0x22)) * 2 + (u32)obj);

@@ -1,8 +1,8 @@
 extern void sub_08006210(void);
-extern void sub_08061E60(void);
+extern void clampScrollToBounds(void);
 extern void sub_08061ED0(s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Screen overlay parameters kept in IWRAM. */
 struct ScreenParams { u8 _0[4]; u16 param0; u16 param1; };
@@ -20,7 +20,7 @@ struct ScrollInput { u8 _0[0x10]; u8 scrollXEnabled; u8 scrollYEnabled; };
 extern struct ScreenParams gCrossfadeGfxState;
 extern struct ScrollState gCameraState;
 extern struct ScrollInput gMessageBanner;
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 /* Sub-state byte at task + index*2 + 0x19. */
 struct TaskSubState { u8 _0[0x19]; u8 subState; };
@@ -48,9 +48,9 @@ void updateMessageBannerScreen(struct ScreenTask *task)
     sub_08006210();
     ((struct TaskSubState *)((u8 *)task + task->stateIndex * 2))->subState = 0;
     {
-      s32 *callback = &gScriptCmdCallbackTable;
+      s32 *callback = &gScriptCallbackTable;
       stateArgs = (u8 *)task + 0x18;
-      startScriptStep(stateArgs, (u8 *)task + 0x22, *callback);
+      invokeScriptStep(stateArgs, (u8 *)task + 0x22, *callback);
     }
     ((struct TaskSubState *)((u8 *)task + task->stateIndex * 2))->subState++;
     stateOffset = task->stateIndex * 2;
@@ -60,11 +60,11 @@ void updateMessageBannerScreen(struct ScreenTask *task)
   if (gMessageBanner.scrollXEnabled) {
     if (gCameraState.inputBits & 0x10) gCameraState.scrollX += 0x10000;
     if (gCameraState.inputBits & 0x20) gCameraState.scrollX += (s32)0xFFFF0000;
-    sub_08061E60();
+    clampScrollToBounds();
   }
   if (gMessageBanner.scrollYEnabled) {
     if (gCameraState.inputBits & 0x80) gCameraState.scrollY += 0x10000;
     if (gCameraState.inputBits & 0x40) gCameraState.scrollY += (s32)0xFFFF0000;
-    sub_08061E60();
+    clampScrollToBounds();
   }
 }

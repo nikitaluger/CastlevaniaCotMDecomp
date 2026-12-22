@@ -4,7 +4,7 @@ extern void scanSaveSlotFlags(void *, s32);
 extern void redrawMenuEntry(s8, s32, s32);
 extern void sub_080103A0(u8, u8);
 extern s32 sub_080103F0(u8);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Global input state; the two key-input words live at +0x146C and +0x1470. */
@@ -24,7 +24,7 @@ struct SaveCopyMenuEntity {
     u8 _51[3];
     s8 destSlot;
 };
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 extern u32 gPoseScriptCallbacks[];
 extern u32 gScriptStepCallbacks[];
 
@@ -89,7 +89,7 @@ void updateSaveCopyMenu(struct SaveCopyMenuEntity *menu)
         *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = 0;
         {
             u32 *tbl = &gPoseScriptCallbacks;
-            startScriptStep((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
+            invokeScriptStep((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
         }
         return;
     }
@@ -104,8 +104,8 @@ void updateSaveCopyMenu(struct SaveCopyMenuEntity *menu)
             playSoundAndLoadTiles(0x81D8, 0x270, 0x600);
             *((u8 *)((u8 *)menu + *(s16 *)((u8 *)menu + 0x22) * 2 + 0x19)) = cancelPressed;
             {
-                u32 *tbl = &gScriptCmdCallbackTable;
-                startScriptStep((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
+                u32 *tbl = &gScriptCallbackTable;
+                invokeScriptStep((u8 *)menu + 0x18, (u8 *)menu + 0x22, *tbl);
             }
             return;
         }

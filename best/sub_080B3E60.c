@@ -12,10 +12,10 @@ extern void *gMenuScriptCallback;
 void sub_080B3E60(u8 *arg0)
 {
   u8 *__base_gMainWorkspace;
-  s32 sprite = *((s32 *) (arg0 + 0x38));
-  u8 *work = *((u8 **) (arg0 + 0x3c));
-  u8 *animator = work + 0x34;
-  u8 *stepState = work + 0x48;
+  s32 sprite;
+  u8 *work;
+  u8 *animator;
+  u8 *stepState;
   s32 *frameTable;
   s32 frameSum;
   s32 frame;
@@ -23,6 +23,10 @@ void sub_080B3E60(u8 *arg0)
   s32 x;
   s16 slot;
   u8 temp;
+  sprite = *((s32 *) (arg0 + 0x38));
+  work = *((u8 **) (arg0 + 0x3c));
+  animator = work + 0x34;
+  stepState = work + 0x48;
   setObjectAnimation(sprite, animator);
   advanceAnimTrack(sprite, animator);
   executeMoveCommand(work, 0x4000, 0);
@@ -36,11 +40,12 @@ void sub_080B3E60(u8 *arg0)
   }
   if (stepState[0x1e] == ((float) 0))
   {
-    temp = *((u8 *) (animator + 1));
+    do { temp = *((u8 *) (animator + 1)); } while (0);
     frameTable = *((s32 **) (animator + 8));
     diff = (*((s16 *) (animator + 0xe))); frameSum = diff + temp;
     {
-      s32 tableFrame = *frameTable;
+      s32 tableFrame;
+      tableFrame = *frameTable;
       frame = ((frameSum * 4) + tableFrame) - 4;
     }
     if ((*((u16 *) (frame + 2))) != 0x1f)
@@ -55,10 +60,11 @@ void sub_080B3E60(u8 *arg0)
         diff = (*((s32 *) (work + 0xc))) - (*((s32 *) (__base_gMainWorkspace + 0x1750)));
         if (diff > 0x500000)
         {
-          s32 flagVal = *((u8 *) (work + 0x69));
+          
           playSound(0x191);
           sub_080B7350(arg0, 0);
-          if (flagVal == 1)
+          diff = *((u8 *) (work + 0x69));
+          if (diff == 1)
           {
             sub_080B7350(arg0, 1);
           }

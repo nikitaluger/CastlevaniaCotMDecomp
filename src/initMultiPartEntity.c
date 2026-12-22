@@ -1,12 +1,12 @@
 extern void startEffectTimer(void *a, s32 b, void *c);
 extern void queuePaletteEffect(s32 a, s32 b, s32 c);
 extern void sub_080C31E0(void *a, void *b);
-extern void startScriptStep(void *a, void *b, void *c);
+extern void invokeScriptStep(void *a, void *b, void *c);
 extern void releaseActorEffectParts(void);
 
 extern u8 D_084F0914[];
 extern u8 D_084F0BB4[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Initializes a multi-part entity: clears its five sub-object slots, installs
  * the cleanup callback and sprite graphics, queues a palette effect, then runs
@@ -40,9 +40,9 @@ extern u32 gScriptCmdCallbackTable;
         *(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = (u8)zero;
     }
     {
-        u32 *eventTable = &gScriptCmdCallbackTable;
+        u32 *eventTable = &gScriptCallbackTable;
         u8 *scriptStep = entity + 0x18;
-        startScriptStep(scriptStep, entity + 0x22, (void *)*eventTable);
+        invokeScriptStep(scriptStep, entity + 0x22, (void *)*eventTable);
         {
             s16 step = *(s16 *)(entity + 0x22);
             (*(u8 *)(step * 2 + entity + 0x19))++;

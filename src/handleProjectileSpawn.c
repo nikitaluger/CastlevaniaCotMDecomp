@@ -3,7 +3,7 @@
 s32 setFacingDirection(void *, s32);
 s32 updateProjectileOffset(void *, void *);
 s32 spawnProjectile(s32, s32, s8);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 void handleProjectileSpawn(void *entity) {
     u8 *entityPtr;
@@ -50,7 +50,7 @@ block_4:
         if (counterPtr[0x19] == 0xF0) {
             counterPtr[0x19] = 0;
             callbackPtr = (s32 *)0x08671BB0;
-            startScriptStep(entityPtr + 0x18, entityPtr + 0x22, *callbackPtr);
+            invokeScriptStep(entityPtr + 0x18, entityPtr + 0x22, *callbackPtr);
         }
     }
 }

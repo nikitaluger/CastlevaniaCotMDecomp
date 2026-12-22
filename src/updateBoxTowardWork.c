@@ -1,6 +1,6 @@
 extern s32 fixedPointDistance(s32, s32);
 extern s32 getAngleFromDelta(s32, s32);
-extern void sub_080269A8(void *, s32);
+extern void setSlotObjectFlags(void *, s32);
 extern s32 (*gTrigFuncTable[])(s32);
 extern void (*gMenuScriptCallback)(void *, void *, s32);
 
@@ -26,7 +26,7 @@ extern void (*gMenuScriptCallback)(void *, void *, s32);
     if (*(u8 *)(self + step * 2 + 0x19) > 0xA) {
         *(s32 *)(box + 0x70) = 0;
         *(s32 *)(box + 0x74) = 0;
-        sub_080269A8(self, 0x20);
+        setSlotObjectFlags(self, 0x20);
         step = *(s16 *)(self + 0x22);
         *(u8 *)(self + step * 2 + 0x17) = 0;
         gMenuScriptCallback(self + 0x18, self + 0x22, 1);

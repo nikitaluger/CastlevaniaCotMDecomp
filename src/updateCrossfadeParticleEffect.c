@@ -1,5 +1,5 @@
 extern void spawnJitteredParticles(s32,s32,s32,s32,s32,s32);
-extern void sub_080BE99C(void);
+extern void applyCrossfadePalette(void);
 extern void sub_080BEA94(void);
 extern s32 divideInt(s32,s32);
 extern u16 gCrossfadeGfxState[];
@@ -35,7 +35,7 @@ extern u16 gCrossfadeGfxState[];
         s32 baseY;
         s32 spawnY;
         *count += 1;
-        sub_080BE99C();
+        applyCrossfadePalette();
         shift = (divideInt(*count, 8) << 19) + (s32)0xFFC00000;
         baseY = *(s32 *)(state + 0xC);
         spawnY = baseY - shift;

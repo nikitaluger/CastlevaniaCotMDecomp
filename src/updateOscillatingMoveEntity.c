@@ -20,7 +20,7 @@ s32 applyAreaSpecialBehavior(void *, void *, void *);
 void setDirectionVector(void *, u8);
 void stepDelayTimer(void *, void *);
 void sub_0806D588(void *, void *);
-void sub_080719EC(void *, void *, void *);
+void spawnPendingEffect(void *, void *, void *);
 void sub_080C31E0(void *, s32);
 
 void updateOscillatingMoveEntity(void *entity)
@@ -55,7 +55,7 @@ void updateOscillatingMoveEntity(void *entity)
     *(s32 *)((s8 *)work + 0x54) = (*(s32 *)((s8 *)work + 0x54) + 4) & 0xFF;
     stepDelayTimer((s8 *)state + 0x30, other);
     sub_0806D588(other, work);
-    sub_080719EC(entity, work, work);
+    spawnPendingEffect(entity, work, work);
     if (gMainWorkspace.field14FC == 0) goto Lcheck;
 Lcall1:
     sub_080C31E0(entity, *(s32 *)((s8 *)entity + 0x24));

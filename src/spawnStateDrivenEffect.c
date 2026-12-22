@@ -10,13 +10,13 @@ extern void *allocEffectPart(void);
 extern void sub_08032290(void);
 extern void sub_080322B0(u8 *, void *);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, void *);
+extern void invokeScriptStep(u8 *, u8 *, void *);
 
 extern struct ScriptedEffectWorkspace gMainWorkspace;
 extern struct ScriptedEffectScroll gCameraState;
 extern struct StateDrivenEffectKindEntry gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 void spawnStateDrivenEffect(struct StateDrivenEffectEntity *entity) {
     u8 *sprite;
@@ -82,9 +82,9 @@ body:
     entity->flags |= THREAD_FLAG_WAIT_SPRITE;
     *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = zero;
     {
-        void **callbackTable = &gScriptCmdCallbackTable;
+        void **callbackTable = &gScriptCallbackTable;
         u8 *cmdPtr = (u8 *)entity + 0x18;
-        startScriptStep(cmdPtr, (u8 *)entity + 0x22, *callbackTable);
+        invokeScriptStep(cmdPtr, (u8 *)entity + 0x22, *callbackTable);
         {
             u8 *stateBytePtr = (u8 *)(*(s16 *)((u8 *)entity + 0x22) * 2);
             u8 *scriptBytePtr = cmdPtr;

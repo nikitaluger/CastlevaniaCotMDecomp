@@ -1,4 +1,4 @@
-extern void sub_0803B194(void *);
+extern void enableThreeGraphicSlots(void *);
 extern void sub_0803B1A4(void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
@@ -9,7 +9,7 @@ void sub_080358B4(void *actor) {
     const u32 *callbackTable;
 
     flags = *(u32 *)((u8 *)actor + 0x3C) + 0x54;
-    sub_0803B194(flags);
+    enableThreeGraphicSlots(flags);
     if (*(u8 *)(actor + (s32)*(s16 *)(actor + 0x22) * 2 + 0x19) == 0x1E) {
         sub_0803B1A4(flags);
         *(u8 *)(actor + (s32)*(s16 *)(actor + 0x22) * 2 + 0x19) = 0;

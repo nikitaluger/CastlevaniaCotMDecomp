@@ -61,7 +61,7 @@ struct BD
 };
 extern struct BD gEffectGfxTable[];
 extern u16 gLayerParams[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -70,7 +70,7 @@ extern void initThreePartSpriteGfx(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_08097D90(void);
 extern void updateActorEffectSubObject(void);
 
@@ -144,9 +144,9 @@ void spawnKind66ThreePartEffect(struct Sarg *parent)
     s16 stateIdx = parent->f22;
     *((u8 *) (((((u32) stateIdx) * 2) + ((u32) parent)) + 0x19)) = 0;
   }
-  callbackTable = &gScriptCmdCallbackTable;
+  callbackTable = &gScriptCallbackTable;
   slotArea = ((u8 *) parent) + 0x18;
-  startScriptStep(slotArea, ((u8 *) parent) + 0x22, (s32) (*callbackTable));
+  invokeScriptStep(slotArea, ((u8 *) parent) + 0x22, (s32) (*callbackTable));
   {
     s16 stateIdx = parent->f22;
     *((u8 *) (((((u32) stateIdx) * 2) + ((u32) parent)) + 0x19)) += 1;

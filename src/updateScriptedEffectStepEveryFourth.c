@@ -2,7 +2,7 @@ extern u8 D_08100860[];
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void sub_08091B80(s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 
 /* Run a scripted effect step: publish a per-kind value to the FX object, spawn a
  * projectile every fourth frame, and count down a timer that resets the step and
@@ -51,7 +51,7 @@ extern void startScriptStep(void *, void *, u32);
         effect[stepIdx * 2 + 0x19] = 0;
         {
             u32 litbase = (u32)0x08671BB0;
-            startScriptStep(effect + 0x18, effect + 0x22, *(u32 *)litbase);
+            invokeScriptStep(effect + 0x18, effect + 0x22, *(u32 *)litbase);
         }
     }
 }

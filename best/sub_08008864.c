@@ -1,8 +1,8 @@
 void playSound(s32);
-void sub_08006044(s32, s32, s32, s32, void *);
+void callOnNonMatchingObjects(s32, s32, s32, s32, void *);
 void sub_080060C4(s32, s32, s32, s32);
 unsigned char sub_08007FE0(void);
-void sub_080102F0(s32);
+void readSaveSlot(s32);
 void sub_080C31E8(void *, void *, s32, s32);
 void sub_080C0384(void);
 extern u8 gCameraState[];
@@ -23,6 +23,7 @@ void sub_08008864(void *arg0)
   u32 r0;
   u32 r3;
   u16 w2;
+  u16 w2_b1;
   u16 w3;
   u32 r6;
   u32 r4v;
@@ -74,17 +75,17 @@ void sub_08008864(void *arg0)
   loc_88CC:
   r3 = *((u32 *) (r7 + 0x4C));
 
-  q2 = gCameraState;
-  q2 = q2 + 0x1470;
+  do { q2 = gCameraState;
+  q2 = q2 + 0x1470; } while (0);
   new_var2 = &(*((u16 *) q2));
-  w2 = *new_var2;
-  r0 = w2 & 0x30;
+  w2_b1 = *new_var2;
+  r0 = w2_b1 & 0x30;
   if (r0 == 0x30)
   {
     goto loc_8904;
   }
   r0 = 0x20;
-  r0 = w2 & r0;
+  r0 = w2_b1 & r0;
   if (r0 == 0)
   {
     goto loc_88EA;
@@ -136,11 +137,11 @@ void sub_08008864(void *arg0)
   r6 = 0;
   r4v = 0xC1 << 1;
   playSound(r4v);
-  sub_08006044(0, r4v, 0x06, 0, sub_080C0384);
+  callOnNonMatchingObjects(0, r4v, 0x06, 0, sub_080C0384);
   *((u32 *) 0x020278D0) = 6;
   r4b = (u8 *) 0x02025FF0;
   b = r4b[0x08];
-  sub_080102F0(b);
+  readSaveSlot(b);
   r5 = r4b[0x08];
   sub_08007FE0();
   r4b[0x08] = r5;
@@ -153,7 +154,7 @@ void sub_08008864(void *arg0)
   loc_899C:
   playSound(0x73);
 
-  sub_08006044(0, 0x73, 0x0C, 0, sub_080C0384);
+  callOnNonMatchingObjects(0, 0x73, 0x0C, 0, sub_080C0384);
   sub_080060C4(0, 0x0C, 0, (s32) sub_080C0384);
   s = *((s16 *) (r7 + 0x22));
   ;

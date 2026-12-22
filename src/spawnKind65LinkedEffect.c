@@ -8,7 +8,7 @@ struct HostObject {
 struct SpawnParams { u8 _0[8]; u16 f8; u16 fA; u8 _C[0x1C]; };
 extern struct SpawnParams gEffectGfxTable[];
 extern u16 D_08102710[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -17,7 +17,7 @@ extern void setupSpriteGraphics(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
 
 /*
@@ -73,10 +73,10 @@ cont:
     *(u16 *)(gfx + 2) |= 0x400;
     *(u16 *)(arg0 + 2) |= 0x1000;
     *(u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0 + 0x19) = 0;
-    scriptTablePtr = &gScriptCmdCallbackTable;
+    scriptTablePtr = &gScriptCallbackTable;
     scriptPtr = arg0;
     scriptPtr += 0x18;
-    startScriptStep(scriptPtr, arg0 + 0x22, (s32)*scriptTablePtr);
+    invokeScriptStep(scriptPtr, arg0 + 0x22, (s32)*scriptTablePtr);
     *(u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0 + 0x19) += 1;
     scriptEntry = scriptPtr + (u32)(*(s16 *)(arg0 + 0x22)) * 2;
     sub_080C31E0(arg0, *(void **)(*(u8 **)(arg0 + 0x14) + *(u8 *)scriptEntry * 4));

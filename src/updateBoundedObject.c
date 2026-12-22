@@ -1,5 +1,5 @@
 extern s32 checkGlobalStateChange(void *, void *, void *);
-extern void sub_080719EC(void *, void *, void *);
+extern void spawnPendingEffect(void *, void *, void *);
 extern void sub_080C31E0(void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_08005E80(s32);
@@ -21,7 +21,7 @@ struct StatePair { u32 unused; s32 posX; };
 
     if (checkGlobalStateChange(arg0, parent, objectData) != 0)
         return;
-    sub_080719EC(arg0, objectData, objectData);
+    spawnPendingEffect(arg0, objectData, objectData);
 
     if (*(s32 *)(objectData + 0x10) == 0) {
         u8 *base = gMainWorkspace;

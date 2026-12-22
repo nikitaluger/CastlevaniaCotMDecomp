@@ -1,6 +1,6 @@
 void reloadStatusGraphics(void);
 void drawStatusHud(void);
-void sub_08062418(u8, u8);
+void startMessageScene(u8, u8);
 
 extern u8 D_02027A00[];
 
@@ -17,7 +17,7 @@ void sub_08061F88(void) {
     reloadStatusGraphics();
     drawStatusHud();
     if (D_02027A00[HUD_MSG_PENDING] != 0) {
-        sub_08062418(D_02027A00[HUD_MSG_SCENE], D_02027A00[HUD_MSG_SCRIPT]);
+        startMessageScene(D_02027A00[HUD_MSG_SCENE], D_02027A00[HUD_MSG_SCRIPT]);
         D_02027A00[HUD_MSG_PENDING] = 0;
     }
 }

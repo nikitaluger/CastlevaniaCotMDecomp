@@ -1,10 +1,10 @@
 extern s32 getAngleFromDelta(s32, s32);
 extern void advanceAnimTrack(void *, void *);
 extern void sub_0809E4F8(void *);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 typedef struct { s32 v[8]; } S32x8;
 extern const S32x8 D_081019B4;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Refreshes the actor's animation, then on script step 0x10 picks a direction
  * vector from an eight-entry table using the angle to the player, stores it as
@@ -48,7 +48,7 @@ extern u32 gScriptCmdCallbackTable;
       *((s32 *) (((u8 *) state) + 0x44)) = zero;
       *((u8 *) ((((u8 *) self) + ((*((s16 *) (((u8 *) self) + 0x22))) * 2)) + 0x19)) = (u8) zero;
     }
-    msgPtr = &gScriptCmdCallbackTable;
-    startScriptStep(((u8 *) self) + 0x18, ((u8 *) self) + 0x22, *msgPtr);
+    msgPtr = &gScriptCallbackTable;
+    invokeScriptStep(((u8 *) self) + 0x18, ((u8 *) self) + 0x22, *msgPtr);
   }
 }

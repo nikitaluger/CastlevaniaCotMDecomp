@@ -2,8 +2,8 @@ extern void startEffectTimer(void *a, s32 b, void *c);
 extern void stepDelayTimer(void *a, void *b);
 extern void sub_0806D588(void *a);
 extern void sub_080C31E0(void *a, void *b);
-extern void startScriptStep(void *a, void *b, void *c);
-extern u32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *a, void *b, void *c);
+extern u32 gScriptCallbackTable;
 struct P38
 {
   u8 _0[2];
@@ -31,9 +31,9 @@ struct P38
   sub_0806D588(effect);
   *((u8 *) ((((u8 *) actor) + ((*((s16 *) (((u8 *) actor) + 0x22))) * 2)) + 0x19)) = 0;
   {
-    u32 *pBB0 = &gScriptCmdCallbackTable;
+    u32 *pBB0 = &gScriptCallbackTable;
     msgBase = ((u8 *) actor) + 0x18;
-    do { do { do { startScriptStep(msgBase, ((u8 *) actor) + 0x22, (void *) (*pBB0)); } while (0); } while (0); } while (0);
+    do { do { do { invokeScriptStep(msgBase, ((u8 *) actor) + 0x22, (void *) (*pBB0)); } while (0); } while (0); } while (0);
     idx = *((s16 *) (((u8 *) actor) + 0x22));
     (*((u8 *) (((idx * 2) + ((u8 *) actor)) + 0x19)))++;
     idx = *((s16 *) (((u8 *) actor) + 0x22));

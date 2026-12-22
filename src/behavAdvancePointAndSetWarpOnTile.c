@@ -1,6 +1,6 @@
 extern u8 gMainWorkspace[];
 extern u8 gTilemapPages[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 extern s32 sub_08005E80(s32);
 extern s32 getTileTerrainB(s32, s32, s32);
 extern void cullOffscreenEntity(void *, void *);
@@ -8,7 +8,7 @@ extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void sub_0806D588(void *, void *);
 extern void spawnKind2CEntity(s32, s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct WarpTarget { u8 _0[4]; u16 x; u16 y; u16 flag; };
 
 /* Behaviour callback: advance the point along its velocity, and on a tile contact set
@@ -52,8 +52,8 @@ struct WarpTarget { u8 _0[4]; u16 x; u16 y; u16 flag; };
             sub_08005E80(0x90);
             *(u8 *)((u8 *)behav + (*(s16 *)((u8 *)behav + 0x22)) * 2 + 0x19) = zero;
             {
-                s32 *cmdTable = &gScriptCmdCallbackTable;
-                startScriptStep((u8 *)behav + 0x18, (u8 *)behav + 0x22, *cmdTable);
+                s32 *cmdTable = &gScriptCallbackTable;
+                invokeScriptStep((u8 *)behav + 0x18, (u8 *)behav + 0x22, *cmdTable);
             }
         }
         cullOffscreenEntity(behav, target);

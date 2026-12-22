@@ -4,7 +4,7 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 /* Starts the effect: reserve slot 3, allocate the graphics object, initialise
  * its fields, then run the setup callback and dispatch the first callback.
@@ -43,7 +43,7 @@ void sub_0808A974(void *arg0)
     {
         const u32 *cbTable = (const u32 *)0x08671BB0;
         void *frameEntry = self + 0x18;
-        startScriptStep(frameEntry, self + 0x22, *cbTable);
+        invokeScriptStep(frameEntry, self + 0x22, *cbTable);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         frameEntry = (u8 *)frameEntry + *(s16 *)(self + 0x22) * 2;
         _call_via_r1(arg0, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)frameEntry * 4));

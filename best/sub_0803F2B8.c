@@ -7,7 +7,7 @@ extern void *allocEffectPart(void);
 extern void sub_0803F7CC(u8 *);
 extern void copyEffectAffineParams(u8 *, u8 *);
 extern void _call_via_r1(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 extern void sub_080C31E0(u8 *, s32);
 extern void sub_0801D5F8(void);
 
@@ -137,7 +137,7 @@ void sub_0803F2B8(struct MainObj *obj) {
     obj->flags |= 0x1000;
     *(u8 *)((u8 *)obj + 2 * obj->index + 0x19) = zero;
     callbackTable = (s32 *)0x08671BB0;
-    startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
+    invokeScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
     return;
     _call_via_r1((u8 *)obj, *(s32 *)((u8 *)obj + 0x24));
 }

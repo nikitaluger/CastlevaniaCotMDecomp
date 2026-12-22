@@ -80,10 +80,10 @@ u8 *__repair_phase_sp18;
   temp_r2 = temp_r1 + 0x78;
   new_var = (short) (sub_08005820(0x80) + 0x80);
   temp_r0_3 = temp_r0_2 + 8;
-  sp1C = temp_r2;
   sp10 = temp_r0_3 + 0x48;
   sp20 = temp_r2 + 0x18;
   sp14 = temp_r0_3;
+  sp1C = temp_r2;
   do
   {
     sp0 = 0;
@@ -152,9 +152,9 @@ u8 *__repair_phase_sp18;
   while (0);
   sp24 = sp18;
   __repair_phase_sp18 = sp10;
-  var_r5_2 = sp20;
-  var_r10_2 = sp14;
   var_r4_2 = sp1C;
+  var_r10_2 = sp14;
+  var_r5_2 = sp20;
   var_r8 = temp;
   loop_1:
   {

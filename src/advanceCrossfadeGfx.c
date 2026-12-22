@@ -1,8 +1,8 @@
 extern void updateObjectTree(void *obj);
 extern void *createChildObject(void *parent, s32 kind);
-extern void startScriptStep(void *stepData, void *stepIndex, s32 callback);
+extern void invokeScriptStep(void *stepData, void *stepIndex, s32 callback);
 extern u32 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 struct S_03000830 { u8 pad[8]; u16 count; };
 extern struct S_03000830 gCrossfadeGfxState;
@@ -33,8 +33,8 @@ extern struct S_03000830 gCrossfadeGfxState;
         *(u32 *)((u8 *)gMainWorkspace + newObjOff) = (u32)createChildObject(0, 0x10);
         *(u8 *)(self + (*(s16 *)(self + 0x22) * 2) + 0x19) = 0;
         {
-            s32 *scriptCb = &gScriptCmdCallbackTable;
-            startScriptStep(self + 0x18, self + 0x22, *scriptCb);
+            s32 *scriptCb = &gScriptCallbackTable;
+            invokeScriptStep(self + 0x18, self + 0x22, *scriptCb);
         }
     }
 }

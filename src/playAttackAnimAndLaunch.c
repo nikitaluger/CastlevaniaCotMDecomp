@@ -1,7 +1,7 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern s32 getSpriteFacingSign(s32);
 extern u32 scaleByRandom(u32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Sets the attack animation; on the launch frame, sets horizontal/vertical velocity based on attack kind and facing, then dispatches the next script step. */ void playAttackAnimAndLaunch(void *arg0)
 {
@@ -41,7 +41,7 @@ extern void startScriptStep(void *, void *, s32);
             step = *(s16 *)(self + 0x22);
             *(u8 *)(self + step * 2 + 0x19) = 0;
             scriptTable = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *scriptTable);
+            invokeScriptStep(self + 0x18, self + 0x22, *scriptTable);
         }
     }
 }

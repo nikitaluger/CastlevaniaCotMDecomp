@@ -8,12 +8,12 @@ extern s32 signOf(s32);
 extern void setTwoSubObjectHitboxOffsets(u8 *, u8 *);
 extern void registerScriptObject(u8 *, s32);
 extern void _call_via_r1(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 extern void sub_0803BAC0(void);
 extern u8 gSpriteKindTable[];
 extern u16 gTwoHitboxOffsetTable[];
 extern u16 D_080CBDD0[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u8 gMainWorkspace[];
 
 
@@ -146,7 +146,7 @@ s32 __repair_result___repair_result_slot;
     registerScriptObject(thread_in, 1);
     *(u16 *)(thread_in + 2) |= 0x1000;
     *(u8 *)(thread_in + *(s16 *)(thread_in + 0x22) * 2 + 0x19) = 0;
-    do { do { startScriptStep(thread_in + 0x18, thread_in + 0x22, *(s32 *)gScriptCmdCallbackTable); } while (0); } while (0);
+    do { do { invokeScriptStep(thread_in + 0x18, thread_in + 0x22, *(s32 *)gScriptCallbackTable); } while (0); } while (0);
     *(u8 *)(thread_in + *(s16 *)(thread_in + 0x22) * 2 + 0x19) += 1;
     {
         u8 *p;

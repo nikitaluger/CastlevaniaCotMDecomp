@@ -7,14 +7,14 @@ extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
 extern void registerScriptObject(void *, s32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 extern void updateScriptedEffectObject(void);
 
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 gScriptedEffectPartAttrs[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 struct Part {
     u8 _0; u8 f1; u8 f2; u8 f3;
@@ -107,9 +107,9 @@ body:
     }
     *(u8 *)((u32)(*(s16 *)(scriptObj + 0x22) * 2) + (u32)scriptObj + 0x19) = (u8)workParam;
     {
-        u32 *scriptCallback = (u32 *)gScriptCmdCallbackTable;
+        u32 *scriptCallback = (u32 *)gScriptCallbackTable;
         u8 *scriptState = scriptObj + 0x18;
-        startScriptStep(scriptState, scriptObj + 0x22, *scriptCallback);
+        invokeScriptStep(scriptState, scriptObj + 0x22, *scriptCallback);
         {
             u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(scriptObj + 0x22) * 2) + (u32)scriptObj + 0x19);
             *stepBytePtr = (u8)(*stepBytePtr + 1);

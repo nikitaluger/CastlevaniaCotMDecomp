@@ -1,10 +1,10 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern s32 divInt32(s32, s32);
 extern s32 sub_080C31E0(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u32 gTrigFuncTable;
 extern u8 D_0866E748[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Run one step of a scripted effect: set its animation frame and draw offset,
  * dispatch the current script command through the callback table, and end the
@@ -58,7 +58,7 @@ extern u32 gScriptCmdCallbackTable;
         *(u8 *)(self + scriptIdx * 2 + 0x19) = 0;
         {
             s32 *nv = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *nv);
+            invokeScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }

@@ -1,6 +1,6 @@
 s32 setAnimationFrame(void *, void *, s32, s32);
 s32 signOf(s32);
-s32 sub_08014114(s32, s32, s32, s32, s32, s32);
+s32 isObjectInView(s32, s32, s32, s32, s32, s32);
 void sub_080C31E8(void *, void *, s32, s32);
 
 /* Points the entity's body at its target, runs a countdown that toggles a
@@ -27,7 +27,7 @@ void sub_080C31E8(void *, void *, s32, s32);
         }
     }
     if ((s16)*(u16 *)(state + 0x04) < 0) {
-        if (sub_08014114(*(s32 *)(body + 0x08), *(s32 *)(body + 0x0C), -0x12, 0x12, -0x28, -8) == 1) {
+        if (isObjectInView(*(s32 *)(body + 0x08), *(s32 *)(body + 0x0C), -0x12, 0x12, -0x28, -8) == 1) {
             u8 *animData = *(u8 **)(state + 0x08);
             u16 newCountdown = *(u16 *)(animData + 0x00);
             zero = 0;

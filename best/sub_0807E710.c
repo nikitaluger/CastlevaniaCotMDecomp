@@ -8,8 +8,8 @@ void startEffectTimer(void *a, s32 b, void *c);
 void setDirectionVector(void *a, u8 b);
 void *sub_08016A2C(void);
 void sub_080C31E0(void *a, void *b);
-void startScriptStep(void *a, void *b, s32 c);
-extern s32 gScriptCmdCallbackTable[];
+void invokeScriptStep(void *a, void *b, s32 c);
+extern s32 gScriptCallbackTable[];
 void sub_0807E710(void *arg0)
 {
   u8 new_var3;
@@ -97,12 +97,12 @@ void sub_0807E710(void *arg0)
     }
   }
   *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) = 0;
-  new_var2 = (u32 *) gScriptCmdCallbackTable;
+  new_var2 = (u32 *) gScriptCallbackTable;
   {
     u8 *p18 = ((u8 *) arg0) + 0x18;
     u32 *wp = new_var2;
     new_var = 2;
-    startScriptStep(p18, ((u8 *) arg0) + 0x22, *wp);
+    invokeScriptStep(p18, ((u8 *) arg0) + 0x22, *wp);
     {
       u8 *q = (u8 *) ((((u32) ((*((s16 *) (((u8 *) arg0) + 0x22))) * new_var)) + ((u32) arg0)) + 0x19);
       *q = (u8) ((*q) + 1);

@@ -44,9 +44,9 @@ Rec_sub_0808EEC8___repair_phase_dst *__repair_phase_dst;
         (*(u16 *)(work + 2) & 0x104) != 0 &&
         (tmp = *(s16 *)(state + 0xC)) == 0)
     {
-        dst_1_ = *(u8 **)((u8 *)arg1 + 0x1C);
+        do { dst_1_ = *(u8 **)((u8 *)arg1 + 0x1C);
         *(u16 *)dst_1_ = *(u16 *)((u8 *)arg1 + 2);
-        x = *(u32 *)(work + 8);
+        x = *(u32 *)(work + 8); } while (0);
         y = *(u32 *)(work + 0xC);
         if (*(s32 *)((u8 *)arg1 + 0x14) > 0) { *(u32 *)(work + 0x10) = 0x4000; } else { *(u32 *)(work + 0x10) = 0xFFFFC000; }
 
@@ -65,24 +65,27 @@ Rec_sub_0808EEC8___repair_phase_dst *__repair_phase_dst;
         }
         else
         {
-            dst = *(u8 **)((u8 *)arg1 + 0x1C);
+u32 __repair_branch_x_0 = x;
+
+            Rec_sub_0808EEC8_dst *dst_a1;
+            dst_a1 = *(u8 **)((u8 *)arg1 + 0x1C);
             t0_1 = *(u32 *)((u8 *)arg1 + 0xC) - (*(u32 *)((u8 *)arg1 + 4) + *(u32 *)((u8 *)arg1 + 0x14));
-            t1 = (*(u32 *)(work + 8) & 0xFFFF0000) - (x & 0xFFFF0000);
-            dst->m4 = t0_1 + t1;
+            t1 = (*(u32 *)(work + 8) & 0xFFFF0000) - (__repair_branch_x_0 & 0xFFFF0000);
+            dst_a1->m4 = t0_1 + t1;
             t0_2 = *(u32 *)((u8 *)arg1 + 8) + *(u32 *)((u8 *)arg1 + 0x18);
-            dst->m8 = *(u32 *)((u8 *)arg1 + 0x10) - t0_2;
+            dst_a1->m8 = *(u32 *)((u8 *)arg1 + 0x10) - t0_2;
             dst_1 = *(u8 **)(state + 4);
             dst_1->m4 = (*(u32 *)(work + 8) & 0xFFFF0000) >> 16;
             __repair_phase_dst = *(u8 **)(state + 4);
-            __repair_phase_dst->m6 = ((*(u32 *)(work + 0xC) & 0xFFFF0000) >> 16) - 0xF;
+            __repair_branch_x_0 = ((*(u32 *)(work + 0xC) & 0xFFFF0000) >> 16); __repair_phase_dst->m6 = __repair_branch_x_0 - 0xF;
         }
 
         dst = *(u8 **)((u8 *)arg1 + 0x1C);
+        *(u32 *)(work + 0x10) = 0;
         *(u16 *)dst |= 0x100;
         *(u16 *)(state + 0xC) = 1;
-        *(u32 *)(work + 0x10) = 0;
-        dst->m10 = 0;
-        dst->mC = 0;
+        do { dst->m10 = 0; } while (0);
+        do { do { do { dst->mC = 0; } while (0); } while (0); } while (0);
         if (*(u16 *)(work + 2) & 0x601)
         {
             if (*(s16 *)(state + 0xE) == 2)

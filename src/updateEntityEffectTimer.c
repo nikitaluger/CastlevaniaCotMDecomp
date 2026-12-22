@@ -1,10 +1,10 @@
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void spawnType207Effect(s32, s32, s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern s32 signedRemainder(s16, s32);
 extern u8 D_08100818[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Entity FX update: copies a value looked up from D_08100818 (indexed by the
  * entity's field 0x34) into the FX object, spawns a positioned effect when a
@@ -47,7 +47,7 @@ extern u32 gScriptCmdCallbackTable;
     if ((timerVal << 16) <= 0) {
         *(u16 *)(timer + 0x0C) = 8;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
-        msgPtr = &gScriptCmdCallbackTable;
-        startScriptStep(self + 0x18, self + 0x22, *msgPtr);
+        msgPtr = &gScriptCallbackTable;
+        invokeScriptStep(self + 0x18, self + 0x22, *msgPtr);
     }
 }

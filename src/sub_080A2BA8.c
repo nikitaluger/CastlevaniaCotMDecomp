@@ -1,5 +1,5 @@
 extern void sub_08005E80(u16 songId);
-extern void *sub_0808DBF8(s32, s32, u16);
+extern void *spawnEffectAt(s32, s32, u16);
 extern void sub_080C31E0(void *, s32);
 
 /* Actor position block (16.16 fixed point). */
@@ -22,6 +22,6 @@ void sub_080A2BA8(struct Actor *actor) {
     struct Pos *pos = actor->pos;
 
     sub_08005E80(0x189);
-    sub_0808DBF8(pos->x, pos->y, 8);
+    spawnEffectAt(pos->x, pos->y, 8);
     sub_080C31E0(actor, actor->update);
 }

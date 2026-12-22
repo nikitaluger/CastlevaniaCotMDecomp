@@ -1,8 +1,8 @@
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *spawnBudgetedEffect(void *, s32);
 extern s32 divideInt(s32, s32);
 extern void sub_080C31E0(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Spawns a companion object for the entity, initializes its parent link and two
  * body counters, then advances the script to the next step. */
@@ -26,9 +26,9 @@ extern void startScriptStep(void *, void *, s32);
         *(s32 *)(body + 0x150) = -divideInt(*(s32 *)(body + 0x100), 0xC);
         *(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
-            void **fnaddr = &gScriptCmdCallbackTable;
+            void **fnaddr = &gScriptCallbackTable;
             stepBase = self + 0x18;
-            startScriptStep(stepBase, self + 0x22, (s32)*fnaddr);
+            invokeScriptStep(stepBase, self + 0x22, (s32)*fnaddr);
         }
         *(self + *(s16 *)(self + 0x22) * 2 + 0x19) = *(self + *(s16 *)(self + 0x22) * 2 + 0x19) + 1;
         stepIdx = *(s16 *)(self + 0x22);

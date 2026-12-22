@@ -6,8 +6,8 @@ extern void sub_080AACCC(void *);
 extern void sub_080C050C(s32);
 extern void sub_08005E80(s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable;
 
 struct S_02025FF0 {
     u8 _0[0x1754];
@@ -68,7 +68,7 @@ struct Target { u8 _0[0x24]; u32 f24; };
     sub_08005E80(0xBC << 1);
     ((struct ScriptStep *)((u8 *)arg + arg->f22 * 2))->f19 = 0;
     {
-        u32 *pb = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)arg + 0x18, (u8 *)arg + 0x22, *pb);
+        u32 *pb = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)arg + 0x18, (u8 *)arg + 0x22, *pb);
     }
 }

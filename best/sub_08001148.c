@@ -18,7 +18,7 @@ s32 sub_08001148(s32 arg0)
   u8 *new_var2;
   S_1148_Node *cur;
   S_1148_Node *prev;
-  u16 v6;
+  s32 v6;
   void *result;
   u16 idx;
   u16 temp;
@@ -63,7 +63,8 @@ s32 sub_08001148(s32 arg0)
       return (s32) result;
     }
     prev = cur;
-    { u8 *__fence_D; do { __fence_D = D; } while (0); cur = (S_1148_Node *) (__fence_D + ((*((s16 *) (((u8 *) cur) + 6))) * 8)); }
+    { u8 *__fence_D; __repair_rows: { __fence_D = D; }
+if (0) goto __repair_rows; cur = (S_1148_Node *) (__fence_D + ((*((s16 *) (((u8 *) cur) + 6))) * 8)); }
     temp2 = (u16)(*((u16 *) (((u8 *) cur) + 6)));
     v6 = temp2;
     if ((*((s16 *) (((u8 *) cur) + 6))) == key_copy)

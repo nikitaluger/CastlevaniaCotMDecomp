@@ -6,9 +6,9 @@ extern void copyBytes(s32, s32, s32);
 extern void sub_08061E04(void);
 extern void sub_08061E34(void);
 extern s32 _call_via_r1(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern vu16 gCrossfadeGfxState;
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 
 struct CrossfadeWorkspace
 {
@@ -82,5 +82,5 @@ void setupMainObjectCrossfadeEffect(u8 *obj)
   while (((u32) i) <= limit);
   postDisplaySprite(1, ramp, gCameraState.f1274, 0xA80, 0x10);
   *((u8 *) (((((u32) ((s16) (*((s16 *) (obj + 0x22))))) * 2) + ((u32) obj)) + 0x19)) = 0;
-  startScriptStep(cbArg0, cbArg1, gScriptCmdCallbackTable[0]);
+  invokeScriptStep(cbArg0, cbArg1, gScriptCallbackTable[0]);
 }

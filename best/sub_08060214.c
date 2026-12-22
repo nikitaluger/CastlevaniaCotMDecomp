@@ -71,8 +71,8 @@ s32 sub_08060214(void)
     {
       *flagPtr = (flags = f & 0xFD);
       p21E90->unk143C = (&D_02021E90)->unk1444;
-      f = *flagPtr;
     }
+    f = *flagPtr;
     *flagPtr = (flags = f & 0xFE);
   }
   (&D_02021E90)->unk1454++;

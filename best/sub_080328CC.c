@@ -2,7 +2,7 @@ void stepAnimationTrack(void *, void *);
 void *spawnBudgetedEffect(s32, s32);
 void setObjectAnimationFrame(s32, s32, s32, s32);
 void _call_via_r3(void *, void *, s32, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 extern u32 gScriptStepCallbacks;
 
 typedef struct { u8 v; } Field_u8;
@@ -77,7 +77,7 @@ void sub_080328CC(u8 *self)
             *(u8 *)((*(s16 *)((u8 *)self + 0x22) * 2 + (s32)self) + 0x19) = 0;
             {
                 u32 *callbacks = (u32 *)0x08671BB0;
-                do { do { startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *callbacks); } while (0); } while (0);
+                do { do { invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *callbacks); } while (0); } while (0);
             }
         }
     }

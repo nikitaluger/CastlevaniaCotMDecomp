@@ -1,7 +1,7 @@
 s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void cleanupFailedEffectSpawn(void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
 
 struct S_02025FF0 {
@@ -10,7 +10,7 @@ struct S_02025FF0 {
 };
 extern struct S_02025FF0 gMainWorkspace;
 
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 /* Entity setup: checks a spawn condition, allocates and initializes a display object,
    then runs the entity script and dispatches its handler. */
@@ -52,7 +52,7 @@ extern u32 gScriptCmdCallbackTable[];
     {
         const u32 *scriptId = (const u32 *)0x08671BB0;
         void *scriptPtr = obj + 0x18;
-        startScriptStep(scriptPtr, obj + 0x22, *scriptId);
+        invokeScriptStep(scriptPtr, obj + 0x22, *scriptId);
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) += 1;
         scriptPtr = (u8 *)scriptPtr + *(s16 *)(obj + 0x22) * 2;
         sub_080C31E0(entity, *(u32 *)(*(u32 *)(obj + 0x14) + *(u8 *)scriptPtr * 4));

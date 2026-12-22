@@ -1,8 +1,8 @@
 s32 nextRandomWord();
 s32 sub_08005E80(s32);
 s32 spawnObjectAtAngle(void *, void *, s32, s32);
-s32 startScriptStep(void *, void *, s32);
-extern void *gScriptCmdCallbackTable;
+s32 invokeScriptStep(void *, void *, s32);
+extern void *gScriptCallbackTable;
 
 /* Script tick: cue a sound on the first slot, cycle a counter that spawns a
  * radial burst, nudge the enemy horizontally per the slot flag, then finish
@@ -39,7 +39,7 @@ extern void *gScriptCmdCallbackTable;
         *(s32 *)((u8 *)enemy + 0x10) = 0;
         sub_08005E80(0x8A);
         *(u8 *)(*(s16 *)((u8 *)script + 0x22) * 2 + (u8 *)script + 0x19) = 0;
-        paramPtr = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)script + 0x18, (u8 *)script + 0x22, *(s32 *)paramPtr);
+        paramPtr = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)script + 0x18, (u8 *)script + 0x22, *(s32 *)paramPtr);
     }
 }

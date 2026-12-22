@@ -6,7 +6,7 @@ extern void *allocEffectPart(void);
 extern void setAnimationFrame(s32, void *, u16, u8);
 extern s32 sub_08013B38(void *);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 extern s32 registerScriptObject(void *, u16);
 extern void sub_08024AD0(void);
 extern u16 D_080CE8B4[];
@@ -214,7 +214,7 @@ void sub_080240B8(u8 *entity)
       {
         do
         {
-          startScriptStep(inline_fn(entity), entity + 0x22, *cb);
+          invokeScriptStep(inline_fn(entity), entity + 0x22, *cb);
         }
         while (0);
       }

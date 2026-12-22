@@ -1,4 +1,4 @@
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *gMenuScriptCallback;
 struct S_02021E90 { u8 _0[0x146C]; u16 f146C; };
 extern struct S_02021E90 gCameraState;
@@ -6,7 +6,7 @@ extern void sub_08005E80(s32);
 extern void playSoundAndLoadTiles(s32, s32, s32);
 extern s32 updateMenuCursor(void *, s32);
 extern s32 sub_080103F0(u8);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Confirms a menu-style selection for an entity when available (playing a
@@ -27,7 +27,7 @@ extern void sub_080C31E8(void *, void *, s32, s32);
                     playSoundAndLoadTiles(0x81DB, 0x270, 0x600);
                     scriptIndex = *(s16 *)(self + 0x22);
                     *(self + scriptIndex * 2 + 0x19) = state;
-                    { void **fnaddr = &gScriptCmdCallbackTable; startScriptStep(self + 0x18, self + 0x22, (s32)*fnaddr); }
+                    { void **fnaddr = &gScriptCallbackTable; invokeScriptStep(self + 0x18, self + 0x22, (s32)*fnaddr); }
                 }
             }
         }

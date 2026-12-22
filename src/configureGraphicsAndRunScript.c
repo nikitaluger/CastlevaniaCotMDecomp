@@ -4,7 +4,7 @@ struct Obj { u8 _0; u8 f1; u8 f2; u8 f3; u16 f4; u16 f6; u16 f8; u16 fA; u16 fC;
 struct Outer { u8 _pad[0x3C]; struct Obj *obj; };
 u16 scalePercentSaturate16(u16, s32);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Configure an object's graphics and animation parameters from the global
  * settings, then run the next step of its behavior script. */
@@ -37,7 +37,7 @@ void startScriptStep(void *, void *, s32);
     *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = 0;
     {
         s32 *table = (s32 *)0x08671BB0;
-        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *table);
+        invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *table);
     }
     {
         u8 *script = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);

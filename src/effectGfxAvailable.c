@@ -11,25 +11,29 @@ extern struct Entry gEffectGfxTable[];
 
 /* Look up an entry's kind by index and, according to the global mode, return
  * whether it is available: 0 when blocked by the mode, mask or kind, else 1. */
+/**
+ * Reports whether effect gfx entry index is available: mode 0 always blocks; mode 1 blocks kind 2, and
+ * kind 1 when blockMask bit 0 is set; mode 2 blocks kind 3, and kind 2 when blockMask bit 0 is set.
+ */
 s32 effectGfxAvailable(u16 index)
 {
-    s32 value = 0;
+    s32 kindVal = 0;
 
     switch (gMainWorkspace.mode) {
     case 0:
         goto ret_zero;
     case 1:
-        value = gEffectGfxTable[(s16)index].kind;
+        kindVal = gEffectGfxTable[(s16)index].kind;
         break;
     case 2:
-        value = gEffectGfxTable[(s16)index].kind - 1;
+        kindVal = gEffectGfxTable[(s16)index].kind - 1;
         break;
     }
-    if (value == 1) goto mask_check;
-    if (value != 2) return 1;
+    if (kindVal == 1) goto mask_check;
+    if (kindVal != 2) return 1;
 ret_zero:
     return 0;
 mask_check:
-    if (gMainWorkspace.blockMask & value) goto ret_zero;
+    if (gMainWorkspace.blockMask & kindVal) goto ret_zero;
     return 1;
 }

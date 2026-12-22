@@ -3,7 +3,7 @@ extern struct S_02025FF0_7274 gMainWorkspace;
 extern s32 setEntityForm(s32, s32, s32);
 extern void *spawnEntity(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Entity setup: configures sprite graphics, allocates a helper object, DMA-loads
    tile data into VRAM, then starts the entity script and dispatches its handler. */
@@ -30,7 +30,7 @@ extern void startScriptStep(void *, void *, s32);
     {
         const u32 *scriptId = (const u32 *)0x08671BB0;
         void *scriptPtr = obj + 0x18;
-        startScriptStep(scriptPtr, obj + 0x22, *scriptId);
+        invokeScriptStep(scriptPtr, obj + 0x22, *scriptId);
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) += 1;
         scriptPtr = (u8 *)scriptPtr + *(s16 *)(obj + 0x22) * 2;
         sub_080C31E0(entity, *(u32 *)(*(u32 *)(obj + 0x14) + *(u8 *)scriptPtr * 4));

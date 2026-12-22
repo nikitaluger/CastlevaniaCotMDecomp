@@ -11,10 +11,10 @@ extern void registerScriptObject(u8 *, s32);
 extern void setSpriteFlip(u8 *, s32);
 extern s32 signOf(s32);
 extern void sub_080C31E0(void *, u32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 gSpriteAnimDataTable[];
 extern u8 gSpriteDefaultAttrs[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 struct SpriteDef {
   u8 _0;
@@ -201,9 +201,9 @@ void scriptCmdSpawnSprite(struct ScriptThread *thread)
   {
     u8 *cmdState;
     s32 *callbackEntry;
-    callbackEntry = (s32 *) gScriptCmdCallbackTable;
+    callbackEntry = (s32 *) gScriptCallbackTable;
     cmdState = ((u8 *) thread) + 0x18;
-    startScriptStep(cmdState, ((u8 *) thread) + 0x22, *callbackEntry);
+    invokeScriptStep(cmdState, ((u8 *) thread) + 0x22, *callbackEntry);
     *((u8 *) ((((u8 *) thread) + (2 * thread->menuIndex)) + 0x19)) += 1;
     cmdState = cmdState + (2 * thread->menuIndex);
     sub_080C31E0((u8 *) thread, *((u32 *) ((*((u32 *) (((u8 *) thread) + 0x14))) + (4 * (*((u8 *) cmdState))))));

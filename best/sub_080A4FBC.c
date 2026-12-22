@@ -37,7 +37,7 @@ void sub_080A4FBC(void *arg0)
     }
     do
     {
-      setPolarOffset(work, *((u16 *) (self + 0x7C)), *((s32 *) (self + 0x6C)));
+      do { setPolarOffset(work, *((u16 *) (self + 0x7C)), *((s32 *) (self + 0x6C))); } while (0);
       advanceMotion(work, 0);
     }
     while (0);

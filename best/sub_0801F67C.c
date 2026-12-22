@@ -63,7 +63,7 @@ blockB:
         u16 storeval;
         u8 *r1fin;
         u8 *r0p4;
-        s16 sh3;
+        unsigned int sh3;
         u32 r0sh3;
         u32 r1val3;
         s32 r2fin;
@@ -133,10 +133,10 @@ blockB:
           *(u16 *)r1q = storeval_2;
         }
         
-        r1fin = r8b + 0x1750;
         r5v2 = r9v * 4;
         r0p4 = (u8 *)(0x080CE7AC + 2 + r5v2);
         sh3 = *(s16 *)r0p4;
+        r1fin = r8b + 0x1750;
         r0sh3 = (u32)sh3 << 16;
         r1val3 = *(u32 *)r1fin;
         r2fin = r1val3 + r0sh3;

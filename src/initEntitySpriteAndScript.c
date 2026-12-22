@@ -3,7 +3,7 @@ extern void *allocSpriteObject(void);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void initSharedSpriteGraphics(void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 word18C2; };
 extern struct S_02025FF0 gMainWorkspace;
 
@@ -50,7 +50,7 @@ extern struct S_02025FF0 gMainWorkspace;
   {
     void **scriptTable = (void **) 0x08671BB0;
     actionList = ((char *) entity) + 0x18;
-    startScriptStep(actionList, ((char *) entity) + 0x22, (s32) (*scriptTable));
+    invokeScriptStep(actionList, ((char *) entity) + 0x22, (s32) (*scriptTable));
   }
   {
     u8 *stepFlagPtr = (u8 *) ((((s16) (*((s16 *) (((char *) entity) + 0x22)))) * 2) + ((u32) entity));

@@ -2,10 +2,10 @@ extern void setObjectAnimation(void *, void *, s32, s32);
 extern void advanceAnimTrackByDelta(void *, void *, void *);
 extern void sub_080A2DC8(void *);
 extern void playSound(s32);
-extern void sub_0808D0A4(s32);
-extern void startScriptStep(void *, void *, void *);
+extern void SetWorkspaceFlagsByState(s32);
+extern void invokeScriptStep(void *, void *, void *);
 extern void _call_via_r1(void *, void *);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 D_0866FDEC[];
 
 #define STATE ((u8)(*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19)))
@@ -51,10 +51,10 @@ void sub_080A1434(u8 *self) {
         _call_via_r1(p, (void *)p[0x24 / 4]);
     }
     playSound(0xC3 << 1);
-    sub_0808D0A4(0xD);
+    SetWorkspaceFlagsByState(0xD);
     STATE = 0;
-    slot = &gScriptCmdCallbackTable;
-    startScriptStep(self + 0x18, self + 0x22, (void *)*slot);
+    slot = &gScriptCallbackTable;
+    invokeScriptStep(self + 0x18, self + 0x22, (void *)*slot);
     STATE++;
     _call_via_r1(self, (void *)*(u32 **)((u8 *)(*(u32 ***)(self + 0x14))[*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 2)]));
 }

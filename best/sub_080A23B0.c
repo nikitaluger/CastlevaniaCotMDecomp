@@ -20,7 +20,6 @@ void sub_080A23B0(u8 *arg0) {
     volatile u32 *child_slot;
     void *r8res;
     u8 *p;
-    struct TableEntry *tablebase;
     u8 *r4;
     s32 r3;
     void *res;
@@ -38,7 +37,7 @@ void sub_080A23B0(u8 *arg0) {
         r8res = tmp;
     }
     if (r8res == 0) {
-sub_080C31E0(arg0, *(s32 *)(arg0 + 0x24));
+do { sub_080C31E0(arg0, *(s32 *)(arg0 + 0x24)); } while (0);
 return;
 }
     *(u32 *)(arg0 + 0x38) = (u32)r8res;
@@ -64,7 +63,7 @@ main:
     *(s32 *)(p + 0x08) = zero32;
     *(s32 *)(p + 0x0C) = zero32;
     r3 = 0;
-    tablebase = D_080CBDD0;
+    
 do {
     r4 = (u8 *)D_08101A70 + r3 * 8;
     res = sub_08016190();
@@ -77,12 +76,12 @@ return;
     ((u8 *)res)[1] = zero8;
     ((u8 *)*child_slot)[2] = 8;
     ((u8 *)*child_slot)[3] = 1;
-    *(u16 *)((u8 *)*child_slot + 4) = tablebase[*(s16 *)(p + 0x1C)].f0C;
+    *(u16 *)((u8 *)*child_slot + 4) = D_080CBDD0[*(s16 *)(p + 0x1C)].f0C;
     *(u16 *)((u8 *)*child_slot + 6) = *(u16 *)(r4 + 0);
     *(u16 *)((u8 *)*child_slot + 8) = *(u16 *)(r4 + 2);
     *(u16 *)((u8 *)*child_slot + 10) = *(u16 *)(r4 + 4);
     *(u16 *)((u8 *)*child_slot + 12) = *(u16 *)(r4 + 6);
-    *(u16 *)((u8 *)*child_slot + 14) = tablebase[*(s16 *)(p + 0x1C)].f0E;
+    *(u16 *)((u8 *)*child_slot + 14) = D_080CBDD0[*(s16 *)(p + 0x1C)].f0E;
     {
         u32 child = *child_slot++;
         *(u32 *)((u8 *)child + 0x10) = (u32)r8res;
@@ -97,8 +96,7 @@ return;
     *(u16 *)(arg0 + 0x02) |= 0x1000;
     idx2 = *(s16 *)(arg0 + 0x22);
     *(arg0 + ((idx2 << 1) + 0x19)) = zero8;
-    scriptPtr = arg0 + 0x18;
-    sub_080C31E4(scriptPtr, arg0 + 0x22, D_08671BB0);
+    { const u32 *D_08671BB0_ptr = &D_08671BB0; sub_080C31E4((scriptPtr = arg0 + 0x18), arg0 + 0x22, *D_08671BB0_ptr); }
     idx3 = *(s16 *)(arg0 + 0x22);
     *(arg0 + idx3 * 2 + 0x19) = *(arg0 + (idx3 << 1) + 0x19) + 1;
     idx4 = *(s16 *)(arg0 + 0x22);

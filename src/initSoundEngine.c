@@ -5,12 +5,12 @@ extern void sub_080C02D8(void);
 extern void sub_080C02EC(void);
 extern void sub_080C1640(void);
 extern void sub_080C0270(void);
-extern void sub_080C082C(void);
+extern void setSoundFrequency(void);
 extern void sub_080C0020(void);
 extern void sub_080C0BB0(void);
-extern void sub_080C0C30(void);
+extern void UpdateChannelVolPitch(void);
 extern void sub_080C0E58(void);
-extern void sub_080C0DA0(void);
+extern void ClearSoundChannelRegs(void);
 extern void interpolateSoundTable(void);
 extern u8 D_00000000[];
 
@@ -59,14 +59,14 @@ void initSoundEngine(void *player)
         *(u32 *)(table + 0x4C) = (u32)sub_080C02EC;
         *(u32 *)(table + 0x70) = (u32)sub_080C1640;
         *(u32 *)(table + 0x74) = (u32)sub_080C0270;
-        *(u32 *)(table + 0x78) = (u32)sub_080C082C;
+        *(u32 *)(table + 0x78) = (u32)setSoundFrequency;
         *(u32 *)(table + 0x7C) = (u32)sub_080C0020;
         *(u32 *)(table + 0x80) = (u32)sub_080C0BB0;
-        *(u32 *)(table + 0x84) = (u32)sub_080C0C30;
+        *(u32 *)(table + 0x84) = (u32)UpdateChannelVolPitch;
 
         engine[0x1C/4] = (u32)player;
         engine[0x28/4] = (u32)sub_080C0E58;
-        engine[0x2C/4] = (u32)sub_080C0DA0;
+        engine[0x2C/4] = (u32)ClearSoundChannelRegs;
         engine[0x30/4] = (u32)interpolateSoundTable;
         engine[0x34/4] = (u32)work;
 

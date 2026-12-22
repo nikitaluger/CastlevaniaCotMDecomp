@@ -6,11 +6,11 @@ extern void *allocEffectPart(void);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080300B8(void *);
 extern void sub_080C31E0(u8 *, void *);
-extern s32 startScriptStep(u8 *, u8 *, s32);
+extern s32 invokeScriptStep(u8 *, u8 *, s32);
 extern void updateFacingFlipTimer(void *, void *, u16 *, int, s32);
 extern void setAnimationFrame(s32, void *, u16, u8);
 extern void *sub_080301E8(void *, s32);
-extern void *sub_0805FB24(void *, s32);
+extern void *spawnObject(void *, s32);
 struct SpriteDef
 {
   u8 _0;
@@ -106,44 +106,55 @@ void sub_0802F93C(struct ScriptThread *thread)
   u8 *spriteDefPtr;
   s32 kindIndex;
   u32 attrs;
+  u32 attrs_web;
   s32 *lit;
   u8 *temp;
-  do { refHolder = thread->refHolder; } while (0);
+    u16 f;
+    u8 *base;
+    void **slot;
+    void *obj;
+    u8 *stateBytePtr;
+    u8 *stateByte;
+  { refHolder = thread->refHolder; }
   sprite = allocSpriteObject();
   if (sprite == NULL)
   {
-    goto fail;
+    sub_080C31E0((u8 *) thread, *((void **) (((u8 *) thread) + 0x24)));
+    return;
   }
-  do { do { thread->sprite = sprite; } while (0); } while (0);
-  do { do { allocWorkSlot((u8 *) thread, 0, 0x58, 0); } while (0); } while (0);
-  do { do { newWork = thread->state; } while (0); } while (0);
+  do { { thread->sprite = sprite; } } while (0);
+  do { { allocWorkSlot((u8 *) thread, 0, 0x58, 0); } } while (0);
+  do { { newWork = thread->state; } } while (0);
   if (newWork == NULL)
   {
-    goto fail;
+    sub_080C31E0((u8 *) thread, *((void **) (((u8 *) thread) + 0x24)));
+    return;
   }
   work = newWork;
   anim = ((u8 *) work) + 0x34;
-  do { do { work->callback = *((u32 *) (((u8 *) thread) + 0x24)); } while (0); } while (0);
+  do { { work->callback = *((u32 *) (((u8 *) thread) + 0x24)); } } while (0);
   *((u32 *) (((u8 *) thread) + 0x24)) = (u32) sub_080300B8;
   zero = 0;
   work->kind = 0x0A;
   temp = (u8 *) gSpriteKindTable;
   kindTable = temp;
   work->frameIndex = ((struct KindTable *) kindTable)[work->kind].frame;
-  work->x = ((s16) refHolder->ref->value0) << 16;
+  attrs = ((s16) refHolder->ref->value0); work->x = attrs << 16;
   work->y = ((s16) refHolder->ref->value1) << 16;
   kindIndex = findKindIndex(work->kind);
   work->kindIndex = kindIndex;
   if (((s32) (kindIndex << 16)) < 0)
   {
-    goto fail;
+    sub_080C31E0((u8 *) thread, *((void **) (((u8 *) thread) + 0x24)));
+    return;
   }
   initSpriteGraphics(sprite, anim, ((s32) gSpriteAnimDataTable) + (work->kind * 0xC));
   spriteDefPtr = allocEffectPart();
   work->spriteDef = (struct SpriteDef *) spriteDefPtr;
   if (spriteDefPtr == NULL)
   {
-    goto fail;
+    sub_080C31E0((u8 *) thread, *((void **) (((u8 *) thread) + 0x24)));
+    return;
   }
   work->spriteDef->kind = 0;
   work->spriteDef->subkind = 8;
@@ -182,7 +193,6 @@ void sub_0802F93C(struct ScriptThread *thread)
   
   updateFacingFlipTimer((void *) sprite, (void *) work, (u16 *) (((u8 *) work) + 0x52), 0x3C, 0x5A);
   {
-    u16 f;
     f = refHolder->ref->flags;
     if ((f & 2) == 0)
     {
@@ -199,63 +209,54 @@ void sub_0802F93C(struct ScriptThread *thread)
   }
   setAnimationFrame((s32) sprite, (void *) anim, 0, 1);
   {
-    u8 *base;
-    void **slot;
-    void *obj;
     base = (u8 *) &gMainWorkspace;
     slot = (void **) (base + 0x1870);
 
-    carry = *slot;
+    carry = sub_080301E8((*slot), 0xD6);
 
-    carry = sub_080301E8(carry, 0xD6);
-
-    do { obj = carry; } while (0);
+    { obj = carry; carry = obj; }
     *((void **) (((u8 *) work) + 0x48)) = obj;
     if (obj == NULL)
     {
-      goto cleanup_thread;
+      sub_080C31E0((u8 *) thread, *((void **) (((u8 *) thread) + 0x24)));
+      return;
     }
-    obj = sub_0805FB24(*slot, 0xD6);
+    obj = spawnObject(*slot, 0xD6);
     *((void **) (((u8 *) work) + 0x4C)) = obj;
     if (obj != NULL)
     {
       goto both_ok;
     }
     sub_080C31E0(*((u8 **) (((u8 *) work) + 0x48)), *((void **) (*((u8 **) (((u8 *) work) + 0x48)) + 0x24)));
-    goto cleanup_thread;
+    sub_080C31E0((u8 *) thread, *((void **) (((u8 *) thread) + 0x24)));
+    return;
   }
 both_ok:
   *((u16 *) (*((u8 **) (((u8 *) work) + 0x48)) + 0x6C)) = 1;
   *((u16 *) (*((u8 **) (((u8 *) work) + 0x4C)) + 0x6C)) = 2;
-  do { do { registerScriptObject((u8 *) thread, 0); } while (0); } while (0);
-  do { do { thread->flags |= 0x1000; } while (0); } while (0);
+  do { { registerScriptObject((u8 *) thread, 0); } } while (0);
+  do { { thread->flags |= 0x1000; } } while (0);
   *((u8 *) ((((u8 *) thread) + (2 * thread->stateIndex)) + 0x19)) = 0;
   lit = (s32 *) 0x08671BB0;
-  do { do { startScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *lit); } while (0); } while (0);
+  do { { invokeScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *lit); } } while (0);
   {
     
-    u8 *stateBytePtr;
     do { do { attrs = ((u32) thread->stateIndex); carry = 2 * attrs; } while (0); } while (0);
-    do { do { carry += (u32) thread; } while (0); } while (0);
-    stateBytePtr = (u8 *) carry;
-    attrs = (*((u8 *) (stateBytePtr + 0x19))); *((u8 *) (stateBytePtr + 0x19)) = attrs + 1;
+    do { { carry += (u32) thread; } } while (0);
+    do { stateBytePtr = (u8 *) carry; } while (0);
+    attrs_web = (*((u8 *) (stateBytePtr + 0x19))); *((u8 *) (stateBytePtr + 0x19)) = attrs_web + 1;
   }
   {
-    u8 *stateByte;
     stateByte = ((u8 *) thread) + 0x18;
     stateByte += thread->stateIndex * 2;
     do
     {
-      do
       {
         sub_080C31E0((u8 *) thread, (void *) (*((s32 *) ((*((u8 **) (((u8 *) thread) + 0x14))) + ((*stateByte) * 4)))));
       }
-      while (0);
     }
     while (0);
   }
   return;
-fail:
-cleanup_thread:
   sub_080C31E0((u8 *) thread, *((void **) (((u8 *) thread) + 0x24)));
 }

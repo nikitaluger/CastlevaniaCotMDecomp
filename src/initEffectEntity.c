@@ -2,9 +2,9 @@ extern void startEffectTimer(void *, s32, void *);
 extern s32 stepDelayTimer(void *, void *);
 extern void spawnEntity(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 /* Initializes an effect entity's child object fields and dispatches its script callback. */ void initEffectEntity(u8 *entity) {
     u32 zero;
@@ -40,10 +40,10 @@ extern s32 gScriptCmdCallbackTable;
     spawnEntity(entity, 0x62, 0x0A, 0x12);
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = (u8)zero;
     {
-        s32 *lit = &gScriptCmdCallbackTable;
+        s32 *lit = &gScriptCallbackTable;
         u8 *a18 = entity;
         a18 += 0x18;
-        startScriptStep(a18, entity + 0x22, *lit);
+        invokeScriptStep(a18, entity + 0x22, *lit);
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) + 1;
         a18 += *(s16 *)(entity + 0x22) * 2;
         {

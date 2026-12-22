@@ -1,13 +1,13 @@
 void sub_08002D7C(void);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 struct S_02025FF0 { u8 _0[0x18C0]; u16 w; };
 extern struct S_02025FF0 gMainWorkspace;
 struct S_020213DC { s16 v; };
-extern struct S_020213DC D_020213DC;
+extern struct S_020213DC gObjCount;
 
-s32 sub_08097DF8(s32 arg0) {
+s32 uploadSheetPalette(s32 arg0) {
     vu32 *dma = (vu32 *)0x040000D4;
     u32 r2;
     u32 r3;
@@ -28,7 +28,7 @@ s32 sub_08097DF8(s32 arg0) {
     return (s32)dma[2];
 }
 
-void sub_08097CF4(void) {
+void releaseScriptObject(void) {
     u16 a;
     u16 b;
     a = *(u16 *)0x020279E0;
@@ -46,17 +46,17 @@ void sub_08097CD4(void *arg0) {
     sub_080C31E0(arg0, *(void **)((u8 *)r3 + 4));
 }
 
-/* When the countdown timer at D_020213DC expires, switch the script state to
+/* When the countdown timer at gObjCount expires, switch the script state to
  * 2, reset the current command slot's step counter, and restart the command
  * script from the token table at 0x08671BB0. */
 void sub_08097C88(void *obj) {
-    if (D_020213DC.v <= 0) {
+    if (gObjCount.v <= 0) {
         gMainWorkspace.w = 2;
         *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)obj + 0x22)) * 2 + (u32)obj) + 0x19) = 0;
         {
             u32 *tokenTable;
             tokenTable = (u32 *)0x08671BB0;
-            startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *tokenTable);
+            invokeScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *tokenTable);
         }
     }
 }

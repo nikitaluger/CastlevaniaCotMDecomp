@@ -10,10 +10,10 @@ extern void registerScriptObject(u8 *, s32);
 extern void updateFacingFlipTimer(void *, void *, u16 *, u16, s32);
 extern s32 getSpriteFacingSign(void *);
 extern void sub_0802B148(void);
-extern void sub_0802B178(void *, void *);
+extern void applyAnimationOffsetTable(void *, void *);
 extern void sub_080C31E0(void *, u32);
-extern void startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable[];
+extern void invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable[];
 
 struct SpriteDef { u8 _0; u8 kind; u8 subkind; u8 state; u16 tile; u16 attr0; u16 attr1; u16 attr2; u16 attr3; u16 mode; u32 sprite; u16 zero; };
 struct SpawnedObject { u8 _0[8]; s32 x; s32 y; u32 f10; u32 f14; u32 frameIndex; s16 kind; u8 _1E[4]; s16 kindIndex; u32 callback; struct SpriteDef *spriteDef; };
@@ -101,12 +101,12 @@ void sub_0802AC18(struct ScriptThread *thread)
     }
     (((Field_u16 *) ((u8 *)spawned + 4))->v) = 8;
     setAnimationFrame(sprite, animState, 0, 1);
-    sub_0802B178(sprite, spawned);
+    applyAnimationOffsetTable(sprite, spawned);
     registerScriptObject((u8 *)thread, 0);
     thread->flags |= THREAD_FLAG_WAIT_SPRITE;
     *(u8 *)((u8 *)thread + 2 * thread->menuIndex + 0x19) = 0;
-    callbackEntry = (s32 *)gScriptCmdCallbackTable;
-    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackEntry);
+    callbackEntry = (s32 *)gScriptCallbackTable;
+    invokeScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackEntry);
     {
         u32 stateAddr = 2 * (u32)thread->menuIndex;
         u8 *stateByte;

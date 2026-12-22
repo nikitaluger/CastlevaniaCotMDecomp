@@ -1,6 +1,6 @@
-void sub_0804C674(void *, void *, void *);
-void startScriptStep(void *, void *, s32);
-extern s32 gScriptCmdCallbackTable;
+void pickRandomBounceVelocity(void *, void *, void *);
+void invokeScriptStep(void *, void *, s32);
+extern s32 gScriptCallbackTable;
 
 /* If the pose block is active, re-arm the script step: set a 360-frame delay,
  * give the actor a fresh random bounce direction and velocity, clear the
@@ -17,9 +17,9 @@ void sub_0804C0A4(u8 *obj)
         s32 *scriptTable;
         delay <<= 1;
         *(u16 *)(pose + 0x16) = delay;
-        sub_0804C674(obj, pose + 0xC, work + 0x58);
+        pickRandomBounceVelocity(obj, pose + 0xC, work + 0x58);
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
-        scriptTable = &gScriptCmdCallbackTable;
-        startScriptStep(obj + 0x18, obj + 0x22, *scriptTable);
+        scriptTable = &gScriptCallbackTable;
+        invokeScriptStep(obj + 0x18, obj + 0x22, *scriptTable);
     }
 }

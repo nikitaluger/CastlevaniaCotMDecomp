@@ -1,4 +1,4 @@
-extern s32 sub_08011408(s32, void *, s32, s32, s32);
+extern s32 changeAnimationFrame(s32, void *, s32, s32, s32);
 extern s32 getSpriteFacingSign(s32);
 extern void *spawnMarkerEffect(s32, s32);
 extern void sub_080C31E8(void *, void *, s32, void *);
@@ -23,7 +23,7 @@ extern void *gScriptStepCallbacks;
     {
         s32 step = *(s32 *)(data + 0x48);
         zero = 0;
-        sub_08011408(ownerRef, actionData, 9, step, zero);
+        changeAnimationFrame(ownerRef, actionData, 9, step, zero);
     }
     if (getSpriteFacingSign(ownerRef) < 0) {
         offset = *(s32 *)(data + 0x10);

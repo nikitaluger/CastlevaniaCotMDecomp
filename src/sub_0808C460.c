@@ -1,13 +1,13 @@
 void stepDelayTimer(void *, void *);
 void startEffectTimer(void *, s32, void *);
-void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 extern u8 gMainWorkspace[];
 
 /* Readable aliases for the game's helpers (preprocessor-only, no code effect). */
 #define RunSpriteTimer  stepDelayTimer
 #define InitFxRequest   startEffectTimer
-#define AdvanceScript   startScriptStep
+#define AdvanceScript   invokeScriptStep
 
 /*
  * Mover script step: run the sprite countdown timer, then when the mover's two
@@ -32,7 +32,7 @@ void sub_0808C460(void *arg0)
                 s16 idx = *(s16 *)(self + 0x22);
                 self[idx * 2 + 0x19] = 0;
                 {
-                    void **lit = &gScriptCmdCallbackTable;
+                    void **lit = &gScriptCallbackTable;
                     AdvanceScript(self + 0x18, self + 0x22, *lit);
                 }
             }

@@ -1,10 +1,10 @@
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void spawnType207Effect(s32, s32, s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern s32 signedRemainder(s16, s32);
 extern u8 D_081007D0[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Selects an animation value from a table by index, periodically spawns a
  * child effect at a jittered position, then counts the timer down and advances
@@ -45,7 +45,7 @@ extern u32 gScriptCmdCallbackTable;
     if ((timer << 16) <= 0) {
         *(u16 *)(timerPtr + 0x0C) = 0x10;
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = 0;
-        eventPtr = &gScriptCmdCallbackTable;
-        startScriptStep(arg0 + 0x18, arg0 + 0x22, *eventPtr);
+        eventPtr = &gScriptCallbackTable;
+        invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *eventPtr);
     }
 }

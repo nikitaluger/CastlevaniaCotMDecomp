@@ -1,6 +1,6 @@
 void setRandomMotionOffsets(void *, void *);
-void sub_080269A8(void *, u16);
-void startScriptStep(void *, void *, s32);
+void setSlotObjectFlags(void *, u16);
+void invokeScriptStep(void *, void *, s32);
 
 struct AnimState {
     u8 _0[0x1C];
@@ -21,9 +21,9 @@ void sub_08026158(void *arg0) {
         setRandomMotionOffsets((u8 *)anim + 0x50, (u8 *)anim + 0x54);
         zero = 0;
         state->delay = 0x168;
-        sub_080269A8(arg0, 0x22);
+        setSlotObjectFlags(arg0, 0x22);
         *(u8 *)((u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0) + 0x19) = zero;
         scriptTable = (u32 *)0x08671BB0;
-        startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
+        invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
     }
 }

@@ -1,11 +1,11 @@
-extern void sub_0809856C(s32, void *, s32);
+extern void playSoundPeriodically(s32, void *, s32);
 extern void advanceAnimTrack(void *, void *);
 extern void sub_0809E4F8(void *);
 extern void advanceMotion(void *, s32);
-extern void sub_080A042C(void *, void *);
-extern void sub_080A040C(s32);
+extern void spawnRandomizedPanSound(void *, void *);
+extern void markObjectRemoved(s32);
 extern u32 sub_080133A4(s32, s32);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 typedef void (*callback_t)(void *, void *);
 
@@ -27,14 +27,14 @@ void sub_0809DA88(void *arg0) {
     bodyData = ((u8 *)body) + 0x34;
     motion = ((u8 *)body) + 0x48;
 
-    sub_0809856C(0x16F, ((u8 *)body) + 0x8C, 0xC);
+    playSoundPeriodically(0x16F, ((u8 *)body) + 0x8C, 0xC);
     advanceAnimTrack(view, bodyData);
     sub_0809E4F8(arg0);
     advanceMotion(body, 0);
 
     state = *((u8 *)(((u8 *)arg0) + ((*(s16 *)(((u8 *)arg0) + 0x22)) * 2) + 0x19)) & 1;
     if (state == 0) {
-        sub_080A042C(arg0, body);
+        spawnRandomizedPanSound(arg0, body);
     }
     i = ++*((u32 *)(((u8 *)arg0) + 4));
     if (i <= 0xA0) goto tail;
@@ -51,11 +51,11 @@ void sub_0809DA88(void *arg0) {
     }
     v = *((s32 *)(((u8 *)body) + 0x10));
     if (v == 0) {
-        sub_080A040C(*((s32 *)(((u8 *)motion) + 0x28)));
+        markObjectRemoved(*((s32 *)(((u8 *)motion) + 0x28)));
         *((s32 *)(motion + 8)) = *((s32 *)(((u8 *)body) + 0xC));
         *((s32 *)(motion + 0x44)) = v;
         *((u8 *)(((u8 *)arg0) + ((*(s16 *)(((u8 *)arg0) + 0x22)) * 2) + 0x19)) = (u8)v;
-        msgPtr = gScriptCmdCallbackTable;
+        msgPtr = gScriptCallbackTable;
         ((callback_t)(*msgPtr))(((u8 *)arg0) + 0x18, ((u8 *)arg0) + 0x22);
     }
 tail:

@@ -1,9 +1,9 @@
 extern void setEntityForm(s32, s32, s32);
 extern void *spawnEntity(void *, s32, s32, s32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 extern void sub_080C31E0(void *, void *);
 
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Initialize a scripted actor: assign its kind, allocate a main object and
  * four child objects, DMA its graphics into VRAM, run the script callback,
@@ -46,7 +46,7 @@ extern u32 gScriptCmdCallbackTable;
 
     *(u8 *)((u8 *)script + *(s16 *)((u8 *)script + 0x22) * 2 + 0x19) = 0;
 
-    startScriptStep(p18, p22, gScriptCmdCallbackTable);
+    invokeScriptStep(p18, p22, gScriptCallbackTable);
 
     (*(u8 *)((u8 *)script + *(s16 *)((u8 *)script + 0x22) * 2 + 0x19))++;
 

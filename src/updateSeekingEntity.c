@@ -1,15 +1,15 @@
-extern void sub_0809E32C(void *, void *, void *, void *);
+extern void applyAnimFrameEvent(void *, void *, void *, void *);
 extern void setSpriteFlip(void *, s32);
 extern void sub_0809E490(void *, void *);
 extern void setSpriteFacingToTarget(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern s32 getAngleFromDelta(s32, s32);
 extern s32 angleWithinRange(s32, s32, s32);
 extern s32 fixedPointDistance(s32, s32);
 extern s32 getAngleTurnDirection(s32, s32);
 extern void setPolarOffset(u8 *, s32, s32);
 extern void advanceMotion(void *, s32);
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 /* Per-frame update for an entity that turns toward a target: until aligned it ramps up its speed and steers toward the target's angle; once aligned it charges, then returns to the step script. */ void updateSeekingEntity(u8 *self)
 {
@@ -23,7 +23,7 @@ extern u32 gScriptCmdCallbackTable[];
   ai = *(u8 **)(self + 0x3c);
   anim = ai + 0x34;
   state = ai + 0x48;
-  sub_0809E32C(gfx, anim, ai, state);
+  applyAnimFrameEvent(gfx, anim, ai, state);
   setSpriteFlip(gfx, *(u16 *)(state + 0x2e));
   if (*(u8 *)((u8 *)(self + (*(s16 *)(self + 0x22)) * 2) + 0x19) == 0x78)
   {
@@ -40,8 +40,8 @@ extern u32 gScriptCmdCallbackTable[];
       setSpriteFacingToTarget(gfx, *(s32 *)(ai + 8));
       *(u32 *)(state + 0x30) = 0;
       *(u8 *)((u8 *)(self + (*(s16 *)(self + 0x22)) * 2) + 0x19) = 0;
-      lit = gScriptCmdCallbackTable;
-      startScriptStep(self + 0x18, self + 0x22, *lit);
+      lit = gScriptCallbackTable;
+      invokeScriptStep(self + 0x18, self + 0x22, *lit);
     }
   }
   else

@@ -1,6 +1,6 @@
 extern s32 stepAnimationTrack(void *a, void *b);
 extern void advanceMotion(void *a, s32 b);
-extern void sub_080B72CC(void *a);
+extern void releaseHeldObject(void *a);
 
 /* Updates an entity's animation and physics: advances the animation, integrates
  * motion with gravity, tweaks a sprite field, then clears the ground-contact
@@ -12,5 +12,5 @@ void sub_080B69A8(u8 *self) {
     stepAnimationTrack(anim, motion + 0x34);
     advanceMotion(motion, 0x4000);
     *(u16 *)(anim + 8) = (u16)(*(u16 *)(anim + 8) + 0xF400);
-    sub_080B72CC(self);
+    releaseHeldObject(self);
 }

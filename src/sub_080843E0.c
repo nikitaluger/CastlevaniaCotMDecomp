@@ -1,4 +1,4 @@
-extern void sub_08084428(void *, s16, s16);
+extern void configureEffectPart(void *, s16, s16);
 extern s16 D_080E1648[];
 
 /* Set up an effect's five display parts for the given frame group: each slot
@@ -18,7 +18,7 @@ void sub_080843E0(void *arg0, s32 arg1) {
     do {
         partId = *idPtr;
         if (partId != -1) {
-            sub_08084428(arg0, partId, (s16)i);
+            configureEffectPart(arg0, partId, (s16)i);
         } else {
             off = i * 4;
             partSlot = (u32 *)((u8 *)arg0 + 0x2C);

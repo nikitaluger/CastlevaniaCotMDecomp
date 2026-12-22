@@ -45,7 +45,7 @@
         scriptCallbacks = (s32 *)0x08671BB0;
         stepBase = entity;
         stepBase += 0x18;
-        startScriptStep(stepBase, entity + 0x22, *scriptCallbacks);
+        invokeScriptStep(stepBase, entity + 0x22, *scriptCallbacks);
         stepOffset = *(s16 *)(entity + 0x22) * 2;
         *(u8 *)((u32)stepOffset + (u32)entity + 0x19) = *(u8 *)((u32)stepOffset + (u32)entity + 0x19) + 1;
         stepOffset = *(s16 *)(entity + 0x22) * 2;

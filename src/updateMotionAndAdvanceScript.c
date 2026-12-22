@@ -1,7 +1,7 @@
 extern s32 moduloInt(u8 arg0, s32 arg1);
 extern void advanceMotion(void *arg0, s32 arg1);
 extern void advanceAnimationOffset(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void startScriptStep(void *arg0, void *arg1, s32 arg2);
+extern void invokeScriptStep(void *arg0, void *arg1, s32 arg2);
 /* Update an object's motion and animation, and on a counter reaching 0x1E reset velocity and start a script step. */ void updateMotionAndAdvanceScript(void *arg0)
 {
   u8 *self = arg0;
@@ -45,7 +45,7 @@ extern void startScriptStep(void *arg0, void *arg1, s32 arg2);
     *((u8 *) ((((u8 *) self) + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zero;
     {
       s32 *nv = (s32 *) 0x08671BB0;
-      startScriptStep(self + 0x18, self + 0x22, *nv);
+      invokeScriptStep(self + 0x18, self + 0x22, *nv);
     }
   } } while (0);
 }

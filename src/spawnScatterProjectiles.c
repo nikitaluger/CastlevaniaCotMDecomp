@@ -1,6 +1,6 @@
 extern s32 randomSignedOffset(s32 range);
 extern u32 scaleByRandom(u32 factor);
-extern void *sub_08055CC4(s32 xFixed, s32 yFixed, s32 value5C, s32 value6C, s32 value7C, s32 value8C);
+extern void *spawnSeededEffect(s32 xFixed, s32 yFixed, s32 value5C, s32 value6C, s32 value7C, s32 value8C);
 extern void sub_080C31E0(void *entity, s32 cb);
 
 /* Spawns scatter projectiles with randomized positions/velocities, decrementing a counter, and advances the script when finished. */ void spawnScatterProjectiles(void *arg0)
@@ -38,7 +38,7 @@ extern void sub_080C31E0(void *entity, s32 cb);
     {
         r7 = -r7;
     }
-    sub_08055CC4(x, y, r7, r3, (s16)parts[3], *(s16 *)(work + 0x1C));
+    spawnSeededEffect(x, y, r7, r3, (s16)parts[3], *(s16 *)(work + 0x1C));
     if ((s16)parts[3] <= 0)
     {
         sub_080C31E0(arg0, *(s32 *)((u8 *)arg0 + 0x24));

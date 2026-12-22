@@ -1,7 +1,7 @@
 extern void stepAnimationTrack(void *, void *);
 extern void setObjectAnimationFrame(void *, void *, s32, s32);
-extern void startScriptStep(void *, void *, s32);
-extern s32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, s32);
+extern s32 gScriptCallbackTable;
 
 /* Global list head held in the shared work area at offset 0x1870. */
 struct WorkAreaList { u8 pad[0x1870]; void *head; };
@@ -45,8 +45,8 @@ extern struct WorkAreaList gMainWorkspace;
         *(u32 *)(self + 0x30) = zero;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
         {
-            s32 *pTable = &gScriptCmdCallbackTable;
-            startScriptStep(self + 0x18, self + 0x22, *pTable);
+            s32 *pTable = &gScriptCallbackTable;
+            invokeScriptStep(self + 0x18, self + 0x22, *pTable);
         }
     }
 }

@@ -2,7 +2,7 @@ extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 absXFromFocus(s32);
 extern s32 signOf(s32);
 extern s32 getSpriteFacingSign(void *);
-extern void sub_08048074(s32, s32, s32, s32, s32);
+extern void spawnEffectAtFixedCoords(s32, s32, s32, s32, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 /* Script-step handler for a projectile: advance the animation track to frame
@@ -42,9 +42,9 @@ void scriptStepSpawnFacingProjectile(void *self) {
             speed = 0x6000;
         }
         if (getSpriteFacingSign(sprite) < 0) {
-            sub_08048074(*(s32 *)((u8 *)work + 8) + 0xFFE80000, *(s32 *)((u8 *)work + 0x0C) + 0xFFDC0000, -speed, 0xFFFFE000, *(s16 *)((u8 *)work + 0x1C));
+            spawnEffectAtFixedCoords(*(s32 *)((u8 *)work + 8) + 0xFFE80000, *(s32 *)((u8 *)work + 0x0C) + 0xFFDC0000, -speed, 0xFFFFE000, *(s16 *)((u8 *)work + 0x1C));
         } else {
-            sub_08048074(*(s32 *)((u8 *)work + 8) + 0x180000, *(s32 *)((u8 *)work + 0x0C) + 0xFFDC0000, speed, 0xFFFFE000, *(s16 *)((u8 *)work + 0x1C));
+            spawnEffectAtFixedCoords(*(s32 *)((u8 *)work + 8) + 0x180000, *(s32 *)((u8 *)work + 0x0C) + 0xFFDC0000, speed, 0xFFFFE000, *(s16 *)((u8 *)work + 0x1C));
         }
     }
     if (*(u8 *)anim & 0x02) {

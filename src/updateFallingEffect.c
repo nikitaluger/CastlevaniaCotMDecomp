@@ -1,7 +1,7 @@
 extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void cullOffscreenEntity(void *, void *);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
 struct S_02025FF0
 {
@@ -55,7 +55,7 @@ inline s32 *inline_fn(u8 *base, int offset, u32 index)
                 indexByte += 0x18A8;
                 coordOffset = (((u32)(*indexByte)) + 1) * 0x40;
                 xCoordTable = coordTable + 0x1278;
-                sub_0808DBF8((*((s32 *)(entity + 0x14))) + (*((s32 *)(xCoordTable + coordOffset))), newY + (*inline_fn(coordTable, 0x127C, coordOffset)), 0);
+                spawnEffectAt((*((s32 *)(entity + 0x14))) + (*((s32 *)(xCoordTable + coordOffset))), newY + (*inline_fn(coordTable, 0x127C, coordOffset)), 0);
                 sub_080C31E0(owner, *((void **)(owner + 0x24)));
                 return;
             }

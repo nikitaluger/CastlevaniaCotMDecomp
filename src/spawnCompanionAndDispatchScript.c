@@ -7,10 +7,10 @@ extern void releaseActorEffectSubObject(void);
 extern s32 findKindIndex(void);
 extern void sub_0809C2F0(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct S_02025FF0 { u8 _0[0x18C2]; u16 f18C2; };
 extern struct S_02025FF0 gMainWorkspace;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 struct Obj {
   u8 _0[2];
   u16 f02;
@@ -72,9 +72,9 @@ dispatch:
   ((u8 *) (&stepIndexPtr[stepIndex]))[0x19] = 0;
   objBytes = (u8 *) objSelf;
   {
-    u32 *pbb0 = &gScriptCmdCallbackTable;
+    u32 *pbb0 = &gScriptCallbackTable;
     stepTable = objBytes + 0x18;
-    startScriptStep((s32) stepTable, (s32) (objBytes + 0x22), (s32) (*pbb0));
+    invokeScriptStep((s32) stepTable, (s32) (objBytes + 0x22), (s32) (*pbb0));
   }
   dispatchObj = objSelf;
   stepIndex = objSelf->f22;

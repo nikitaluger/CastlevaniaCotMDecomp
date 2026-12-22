@@ -8,7 +8,7 @@ extern s32 sub_08014964(s32);
 extern s32 divInt32(s32 num, s32 den);
 extern s32 scaleByRandom(u32 arg);
 extern void sub_080C31E8(void *, void *, s32);
-extern u8 gScriptCmdCallbackTable[];
+extern u8 gScriptCallbackTable[];
 void sub_0802C4C4(u8 *self)
 {
   u8 *sprite;
@@ -18,11 +18,14 @@ void sub_0802C4C4(u8 *self)
   s32 facing;
   s32 sign;
   s32 y;
+  s32 y_b2;
   s32 __repair_phase_y;
   s32 r8;
   s32 r8_b1;
   s32 absy;
+  s32 y_2;
   s32 r2;
+  u8 *new_var;
   s32 t;
   s32 ay;
   s32 __repair_phase_ay;
@@ -52,16 +55,16 @@ void sub_0802C4C4(u8 *self)
         s32 raw;
         raw = absXFromFocus(*((s32 *) (actor + 8)));
         __repair_phase_y = (raw < 0) ? ((raw + 0xFFFF) >> 16) : (raw >> 16);
-        raw = absYFromFocus(*((s32 *) (actor + 0xC)));
+        raw = absYFromFocus(*((s32 *) (new_var = actor + 0xC)));
         y = (raw < 0) ? ((raw + 0xFFFF) >> 16) : (raw >> 16);
       }
       if (__repair_phase_y > 0xA0)
       {
-        __repair_phase_y = 0xA0;
+        /*__repair_loop_weight*/do { __repair_phase_y = 0xA0; } while (0);
       }
       if (y > 0x78)
       {
-        y = 0x78;
+        do { do { do { y = 0x78; } while (0); } while (0); } while (0);
       }
       if (sign == facing)
       {
@@ -73,7 +76,7 @@ void sub_0802C4C4(u8 *self)
         absy = sub_08014964(*((s32 *) (actor + 0xC)));
         if (absy < 0)
         {
-          r2 = (divInt32(((__repair_phase_y + y) * 3) << 15, 0xF80000) << 16) + 0x20000;
+          do { do { do { r2 = (divInt32(((__repair_phase_y + y) * 3) << 15, 0xF80000) << 16) + 0x20000; } while (0); } while (0); } while (0);
         }
         else
         {
@@ -81,28 +84,29 @@ void sub_0802C4C4(u8 *self)
         }
         if (facing > 0)
         {
-          y = *((s32 *) (actor + 8));
-          if (y < 0)
+          s16 val_a1;
+          y_2 = *((s32 *) (actor + 8));
+          if (y_2 < 0)
           {
-            y += 0xFFFF;
+            do { y_2 += 0xFFFF; } while (0);
           }
-          y >>= 16;
-          y += 0x0E;
+          y_b2 = y_2 >> 16;
+          do { do { do { y_b2 += 0x0E; } while (0); } while (0); } while (0);
           do
           {
-            *((s16 *) (((u8 *) effect) + 0x4C)) = (s16) y;
+            *((s16 *) (((u8 *) effect) + 0x4C)) = (s16) y_b2;
             *((s32 *) (((u8 *) effect) + 0x5C)) = r8_b1;
             ay = *((s32 *) (actor + 0x0C));
             if (ay < 0)
             {
-              ay += 0xFFFF;
+              do { ay += 0xFFFF; } while (0);
             }
             ay >>= 16;
-            ay -= 0x18;
+            do { ay -= 0x18; } while (0);
             *((s16 *) (((u8 *) effect) + 0x54)) = (s16) ay;
             *((s32 *) (((u8 *) effect) + 0x6C)) = -r2;
-            val = *((s16 *) (actor + 0x1C));
-            *((s16 *) (((u8 *) effect) + 0x7C)) = val;
+            val_a1 = *((s16 *) (actor + 0x1C));
+            *((s16 *) (((u8 *) effect) + 0x7C)) = val_a1;
           }
           while (0);
         }
@@ -111,20 +115,20 @@ void sub_0802C4C4(u8 *self)
           ;
           if ((*((s32 *) (actor + 8))) < 0)
           {
-            __repair_phase_y += 0xFFFF;
+            do { __repair_phase_y += 0xFFFF; } while (0);
           }
           __repair_phase_y >>= 16;
-          __repair_phase_y -= 0x0E;
+          do { __repair_phase_y -= 0x0E; } while (0);
           *((s16 *) (((u8 *) effect) + 0x4C)) = (s16) __repair_phase_y;
-          y = 0x5C;
+          do { y = 0x5C; } while (0);
           *((s32 *) (((u8 *) effect) + y)) = -r8_b1;
           __repair_phase_ay = *((s32 *) (actor + 0x0C));
           if (__repair_phase_ay < 0)
           {
-            __repair_phase_ay += 0xFFFF;
+            do { __repair_phase_ay += 0xFFFF; } while (0);
           }
           __repair_phase_ay >>= 16;
-          __repair_phase_ay -= 0x18;
+          do { __repair_phase_ay -= 0x18; } while (0);
           *((s16 *) (((u8 *) effect) + 0x54)) = (s16) __repair_phase_ay;
           *((s32 *) (((u8 *) effect) + 0x6C)) = -r2;
           val = *((s16 *) (actor + 0x1C));
@@ -137,7 +141,8 @@ void sub_0802C4C4(u8 *self)
   step = self + (2 * (*((s16 *) (self + 0x22))));
   *((u8 *) (step + 0x19)) = 0;
   {
-    s32 **slot = (s32 **) 0x08671BB0;
+    s32 **slot;
+    slot = (s32 **) 0x08671BB0;
     do
     {
       do

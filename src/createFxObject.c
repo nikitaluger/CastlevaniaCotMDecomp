@@ -1,11 +1,11 @@
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void sub_080A0340(void *, s32);
 extern void sub_080A04B4(void);
-extern void sub_080A04E0(void);
-extern void *gScriptCmdCallbackTable;
+extern void loadGraphicsSheet(void);
+extern void *gScriptCallbackTable;
 
 /* Allocates and initializes an FX object for this entity and its component,
  * loads the visual resources, clears the current script step, posts a message
@@ -40,7 +40,7 @@ extern void *gScriptCmdCallbackTable;
   zero = 0;
   *((u16 *) (component + 0x1C)) = 0x4C;
   sub_080A04B4();
-  sub_080A04E0();
+  loadGraphicsSheet();
   sub_080A0340(entity, 0);
   (entity + 0x70)[0] = zero;
   (entity + 0x74)[0] = zero;
@@ -49,9 +49,9 @@ extern void *gScriptCmdCallbackTable;
   stepIdx = *((s16 *) (entity + 0x22));
   entity[(stepIdx * 2) + 0x19] = zero;
   {
-    void **lit = &gScriptCmdCallbackTable;
+    void **lit = &gScriptCallbackTable;
     stepBase = entity + 0x18;
-    startScriptStep(stepBase, entity + 0x22, *lit);
+    invokeScriptStep(stepBase, entity + 0x22, *lit);
   }
   stepIdx = *((s16 *) (entity + 0x22));
   entity[(stepIdx * 2) + 0x19]++;

@@ -22,13 +22,17 @@ s32 sub_08005910(s16, s16);                         /* extern */
 s32 sub_080059DC(s32, s32);                         /* extern */
 s32 sub_080114DC(void *, s32, s16, s32);        /* extern */
 s16 sub_08013C2C();                                 /* extern */
-s32 sub_08014288(void *, void *, s32 *);    /* extern */
+s32 sub_08014288(void *);    /* extern */
 void *sub_08016190();                               /* extern */
 s32 sub_080B05EC(void *, s32, u8, s32);         /* extern */
 s32 sub_080C31E0(void *);                       /* extern */
 extern s32 sub_080AFBA4;
 
+typedef struct { unsigned char pad_0[2]; unsigned short field_2; unsigned char pad_4[16]; int field_14; unsigned char pad_18[10]; short field_22; unsigned char pad_24[40]; unsigned char field_4C; unsigned char pad_4D[3]; unsigned char field_50; unsigned char pad_51[11]; signed char field_5C; } __repair_record_arg0;
+typedef struct { u8 pad[0x810255c]; struct { u8 b[0x18]; } r[1]; } sub_080AF390_view1;
 void sub_080AF390(void *arg0) {
+    u16 __repair_narrow_0;
+    u16 size2;
 char *__repair_addr;
 
     void *sp0;
@@ -40,7 +44,8 @@ char *__repair_addr;
     s32 (*var_r1)(void *);
     s16 temp_r0_3;
     s32 temp_r4_7;
-    u16 var_r0;
+    s32 temp_r4_7_1;
+s32 __repair_phase_temp_r4_7;
     u32 var_r7;
     void *temp_r0;
     void *temp_r0_2;
@@ -78,13 +83,13 @@ char *__repair_addr;
         var_r1 = (*(s32 (**)(void *))((s8 *)arg0 + 0x24));
         goto block_22;
     }
-__repair_addr = (char *)(0x08102654 + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 4) + ((*(s8 *)((s8 *)arg0 + 0x5C)) * 0x10) + ((*(u8 *)((s8 *)arg0 + 0x4C)) << 5)));
+__repair_addr = (char *)(0x08102654 + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 4) + ((((__repair_record_arg0*)arg0)->field_5C) * 0x10) + ((((__repair_record_arg0*)arg0)->field_4C) << 5)));
 
     (*(s32 *)((s8 *)sp0 + 0x1C)) = (s32) *(s32 *)(__repair_addr);
     temp_r7 = (*(s32 **)((s8 *)arg0 + 0x3C));
     sp4 = temp_r7 + 0x34;
     temp_r0_2 = temp_r7 + 0x48;
-    sub_08014288(arg0, temp_r7, &sub_080AFBA4);
+    sub_08014288(arg0);
     (*(s16 *)((s8 *)temp_r7 + 0x1C)) = 0x64;
     temp_r0_3 = sub_08013C2C();
     (*(s16 *)((s8 *)temp_r7 + 0x22)) = temp_r0_3;
@@ -93,22 +98,27 @@ __repair_addr = (char *)(0x08102654 + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 4) 
         var_r1 = (*(s32 (**)(void *))((s8 *)arg0 + 0x24));
         goto block_22;
     }
-    (*(u16 *)((s8 *)sp0 + 0)) = (u16) ((*(u16 *)((s8 *)sp0 + 0)) | *(u16 *)0x020278B2);
-    sub_080B05EC(sp0, sp4, *(s32 *)(0x08102694 + (s32) (((*(u8 *)((s8 *)arg0 + 0x4C)) * 4) + (*(u8 *)((s8 *)arg0 + 0x50)))), 2);
-    sub_080114DC(sp0, sp4, *(s32 *)(0x08102634 + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 4) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x10))), 0);
-    if ((*(u8 *)((s8 *)arg0 + 0x4C)) != 0) {
+    __repair_narrow_0 = (u16) ((*(u16 *)((s8 *)sp0 + 0)) | *(u16 *)0x020278B2);
+    (*(u16 *)((s8 *)sp0 + 0)) = __repair_narrow_0;
+    sub_080B05EC(sp0, sp4, *(s32 *)(0x08102694 + (s32) (((((__repair_record_arg0*)arg0)->field_4C) * 4) + (((__repair_record_arg0*)arg0)->field_50))), 2);
+    sub_080114DC(sp0, sp4, *(s32 *)(0x08102634 + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 4) + ((((__repair_record_arg0*)arg0)->field_4C) * 0x10))), 0);
+    if ((((__repair_record_arg0*)arg0)->field_4C) != 0) {
         goto block_17;
     }
-    if ((*(u8 *)((s8 *)arg0 + 0x50)) != 3) {
+    if ((((__repair_record_arg0*)arg0)->field_50) != 3) {
+s32 temp_r4_7_1_a1;
+void *var_r2_a1;
+u16 var_r0_a1;
+do { size2 = 8; } while (0);
 block_17:
-        temp_r4 = (((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + 0x0810255C) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60);
+        temp_r4 = (((((__repair_record_arg0*)arg0)->field_50) * 0x18) + 0x0810255C) + ((((__repair_record_arg0*)arg0)->field_4C) * 0x60);
         temp_r0_4 = sub_08016190();
         (*(s32 **)((s8 *)temp_r7 + 0x28)) = temp_r0_4;
         if (temp_r0_4 == NULL) {
             goto block_18;
         }
-        (*(u8 *)((s8 *)temp_r0_4 + 1)) = (u8) *(s32 *)(0x0810261C + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 3) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0xC)));
-        (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 2)) = 8;
+        (*(u8 *)((s8 *)temp_r0_4 + 1)) = (u8) *(s32 *)(0x0810261C + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 3) + ((((__repair_record_arg0*)arg0)->field_4C) * 0xC)));
+        (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 2)) = size2;
         (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 3)) = 1;
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 4)) = (u16) *(s32 *)(0x080CB2B8 + ((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 6)) = (u16) (*(u16 *)((s8 *)temp_r4 + 0));
@@ -117,30 +127,30 @@ block_17:
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 0xC)) = (u16) (*(u16 *)((s8 *)temp_r4 + 6));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 0xE)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14) + 0x080CB2B8) + 4));
         (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 0x10)) = sp0;
-        temp_r5 = ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60) + (((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + 0x0810255C);
+        temp_r4_7_1_a1 = ((((__repair_record_arg0*)arg0)->field_4C) * 0x60); temp_r5 = &(((sub_080AF390_view1 *) temp_r4_7_1_a1)->r[((__repair_record_arg0*)arg0)->field_50]);
         temp_r4_2 = temp_r5 + 8;
         temp_r0_5 = sub_08016190();
         (*(s32 **)((s8 *)temp_r7 + 0x48)) = temp_r0_5;
         if ((temp_r0_5 == NULL)) {
             var_r1 = (*(s32 (**)(void *))((s8 *)arg0 + 0x24));
             goto block_22;
-        } else if (((*(u8 *)((s8 *)temp_r0_5 + 1)) = (u8) *(s32 *)(0x0810261D + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 3) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0xC))), (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 2)) = 8, (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 3)) = 1, (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 4)) = (u16) *(s32 *)(0x080CB2B8 + ((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 6)) = (u16) (*(u16 *)((s8 *)temp_r5 + 8)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 8)) = (u16) (*(u16 *)((s8 *)temp_r4_2 + 2)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xA)) = (u16) (*(u16 *)((s8 *)temp_r4_2 + 4)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xC)) = (u16) (*(u16 *)((s8 *)temp_r4_2 + 6)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xE)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14) + 0x080CB2B8) + 4)), (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0x10)) = sp0, temp_r5_2 = ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60) + (((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + 0x0810255C), temp_r4_3 = temp_r5_2 + 0x10, temp_r0_6 = sub_08016190(), (*(s32 **)((s8 *)temp_r0_2 + 4)) = temp_r0_6, (temp_r0_6 == NULL))) {
+        } else if (((*(u8 *)((s8 *)temp_r0_5 + 1)) = (u8) *(s32 *)(0x0810261D + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 3) + ((((__repair_record_arg0*)arg0)->field_4C) * 0xC))), (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 2)) = 8, (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 3)) = 1, (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 4)) = (u16) *(s32 *)(0x080CB2B8 + ((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 6)) = (u16) (*(u16 *)((s8 *)temp_r5 + 8)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 8)) = (u16) (*(u16 *)((s8 *)temp_r4_2 + 2)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xA)) = (u16) (*(u16 *)((s8 *)temp_r4_2 + 4)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xC)) = (u16) (*(u16 *)((s8 *)temp_r4_2 + 6)), (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xE)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14) + 0x080CB2B8) + 4)), (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0x10)) = sp0, temp_r5_2 = ((((__repair_record_arg0*)arg0)->field_4C) * 0x60) + (((((__repair_record_arg0*)arg0)->field_50) * 0x18) + 0x0810255C), temp_r4_3 = temp_r5_2 + 0x10, temp_r0_6 = sub_08016190(), (*(s32 **)((s8 *)temp_r0_2 + 4)) = temp_r0_6, (temp_r0_6 == NULL))) {
             var_r1 = (*(s32 (**)(void *))((s8 *)arg0 + 0x24));
             goto block_22;
         }
-        (*(u8 *)((s8 *)temp_r0_6 + 1)) = (u8) *(s32 *)(0x0810261E + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 3) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0xC)));
-        (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 2)) = 8;
+        do { (*(u8 *)((s8 *)temp_r0_6 + 1)) = (u8) *(s32 *)(0x0810261E + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 3) + ((((__repair_record_arg0*)arg0)->field_4C) * 0xC)));
+        (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 2)) = size2; } while (0);
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 4)) = (u16) *(s32 *)(0x080CB2B8 + ((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14));
         (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 3)) = 1;
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 6)) = (u16) (*(u16 *)((s8 *)temp_r5_2 + 0x10));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 8)) = (u16) (*(u16 *)((s8 *)temp_r4_3 + 2));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 0xA)) = (u16) (*(u16 *)((s8 *)temp_r4_3 + 4));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 0xC)) = (u16) (*(u16 *)((s8 *)temp_r4_3 + 6));
-        var_r2 = (*(s32 **)((s8 *)temp_r0_2 + 4));
-        var_r0 = (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14) + 0x080CB2B8) + 4));
-        goto block_24;
+        var_r0_a1 = (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x14) + 0x080CB2B8) + 4));
+        var_r2_a1 = (*(s32 **)((s8 *)temp_r0_2 + 4));
+        (*(u16 *)((s8 *)var_r2_a1 + 0xE)) = var_r0_a1; goto block_24;
     }
-    temp_r4_4 = (((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + 0x0810255C) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60);
+    temp_r4_4 = (((((__repair_record_arg0*)arg0)->field_50) * 0x18) + 0x0810255C) + ((((__repair_record_arg0*)arg0)->field_4C) * 0x60);
     temp_r0_7 = sub_08016190();
     (*(s32 **)((s8 *)temp_r7 + 0x28)) = temp_r0_7;
     if (temp_r0_7 == NULL) {
@@ -148,7 +158,7 @@ block_18:
         (*(s32 (**)())((s8 *)arg0 + 0x24))();
         return;
     }
-    (*(u8 *)((s8 *)temp_r0_7 + 1)) = (u8) *(s32 *)(0x0810261C + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 3) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0xC)));
+    (*(u8 *)((s8 *)temp_r0_7 + 1)) = (u8) *(s32 *)(0x0810261C + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 3) + ((((__repair_record_arg0*)arg0)->field_4C) * 0xC)));
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 2)) = 8;
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 3)) = 1;
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 4)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x28) + 0x080CBDD0) + 0x10));
@@ -158,7 +168,7 @@ block_18:
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 0xC)) = (u16) (*(u16 *)((s8 *)temp_r4_4 + 6));
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 0xE)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x28) + 0x080CBDD0) + 0x12));
     (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x28)) + 0x10)) = sp0;
-    temp_r4_7 = ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60); temp_r5_3 = temp_r4_7 + (((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + 0x0810255C);
+    temp_r4_7 = ((((__repair_record_arg0*)arg0)->field_4C) * 0x60); temp_r5_3 = temp_r4_7 + (((((__repair_record_arg0*)arg0)->field_50) * 0x18) + 0x0810255C);
     temp_r4_5 = temp_r5_3 + 8;
     temp_r0_8 = sub_08016190();
     (*(s32 **)((s8 *)temp_r7 + 0x48)) = temp_r0_8;
@@ -166,7 +176,7 @@ block_18:
         var_r1 = (*(s32 (**)(void *))((s8 *)arg0 + 0x24));
         goto block_22;
     }
-    (*(u8 *)((s8 *)temp_r0_8 + 1)) = (u8) *(s32 *)(0x0810261D + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 3) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0xC)));
+    (*(u8 *)((s8 *)temp_r0_8 + 1)) = (u8) *(s32 *)(0x0810261D + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 3) + ((((__repair_record_arg0*)arg0)->field_4C) * 0xC)));
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 2)) = 8;
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 3)) = 1;
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 4)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x28) + 0x080CBDD0) + 0x10));
@@ -176,7 +186,7 @@ block_18:
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xC)) = (u16) (*(u16 *)((s8 *)temp_r4_5 + 6));
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0xE)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x28) + 0x080CBDD0) + 0x12));
     (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_r7 + 0x48)) + 0x10)) = sp0;
-    temp_r5_4 = ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60) + (((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + 0x0810255C);
+    __repair_phase_temp_r4_7 = ((((__repair_record_arg0*)arg0)->field_4C) * 0x60); temp_r4_7 = (((((__repair_record_arg0*)arg0)->field_50) * 0x18) + 0x0810255C); temp_r5_4 = temp_r4_7 + __repair_phase_temp_r4_7;
     temp_r4_6 = temp_r5_4 + 0x10;
     temp_r0_9 = sub_08016190();
     (*(s32 **)((s8 *)temp_r0_2 + 4)) = temp_r0_9;
@@ -187,7 +197,7 @@ block_22:
         var_r1(arg0);
         return;
     }
-    (*(u8 *)((s8 *)temp_r0_9 + 1)) = (u8) *(s32 *)(0x0810261E + (s32) (((*(u8 *)((s8 *)arg0 + 0x50)) * 3) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0xC)));
+    do { (*(u8 *)((s8 *)temp_r0_9 + 1)) = (u8) *(s32 *)(0x0810261E + (s32) (((((__repair_record_arg0*)arg0)->field_50) * 3) + ((((__repair_record_arg0*)arg0)->field_4C) * 0xC)));
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 2)) = 8;
     (*(s8 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 3)) = 1;
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 4)) = (u16) (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x28) + 0x080CBDD0) + 0x10));
@@ -196,32 +206,31 @@ block_22:
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 0xA)) = (u16) (*(u16 *)((s8 *)temp_r4_6 + 4));
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 0xC)) = (u16) (*(u16 *)((s8 *)temp_r4_6 + 6));
     var_r2 = (*(s32 **)((s8 *)temp_r0_2 + 4));
-    var_r0 = (*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x28) + 0x080CBDD0) + 0x12));
+(*(u16 *)((s8 *)var_r2 + 0xE)) = ((*(u16 *)((s8 *)(((*(s16 *)((s8 *)temp_r7 + 0x1C)) * 0x28) + 0x080CBDD0) + 0x12))); } while (0);
 block_24:
-    (*(u16 *)((s8 *)var_r2 + 0xE)) = var_r0;
     (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_r0_2 + 4)) + 0x10)) = sp0;
-    var_r7 = 0;
+    /*__repair_loop_weight*/do {do {do { var_r7 = 0; } while (0);} while (0);} while (0);
     sp8 = arg0 + 0x54;
     sp10_entry = temp_r0_2 + 0x14;
-    var_r8 = temp_r0_2 + 8;
+    do { var_r8 = temp_r0_2 + 8; } while (0);
     for (;;) {
-        temp_r4_7 = var_r7 * 8;
-        temp_r1 = temp_r4_7 + ((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60) + 0x0810255C;
         temp_r1_2 = var_r8 + 4;
+        temp_r4_7_1 = var_r7 * 8;
+        temp_r1 = temp_r4_7_1 + ((((__repair_record_arg0*)arg0)->field_50) * 0x18) + ((((__repair_record_arg0*)arg0)->field_4C) * 0x60) + 0x0810255C;
         var_r8 = temp_r1_2;
         *(s32 *)(temp_r1_2 - 4) = sub_08005910((*(s16 *)((s8 *)temp_r1 + 6)), (*(s16 *)((s8 *)temp_r1 + 4)));
-        temp_r4_8 = temp_r4_7 + ((*(u8 *)((s8 *)arg0 + 0x50)) * 0x18) + ((*(u8 *)((s8 *)arg0 + 0x4C)) * 0x60) + 0x0810255C;
+        var_r7 += 1;
+        temp_r4_8 = temp_r4_7_1 + ((((__repair_record_arg0*)arg0)->field_50) * 0x18) + ((((__repair_record_arg0*)arg0)->field_4C) * 0x60) + 0x0810255C;
         *sp10 = sub_080059DC((*(s16 *)((s8 *)temp_r4_8 + 4)) << 0x10, (*(s16 *)((s8 *)temp_r4_8 + 6)) << 0x10);
         sp10 += 4;
-        var_r7 += 1;
 if (!(var_r7 <= 2U)) {
-if (((*(u8 *)((s8 *)arg0 + 0x4C)) == 0) && (*spC == 1)) {
+if (((((__repair_record_arg0*)arg0)->field_4C) == 0) && (*spC == 1)) {
         (*(u16 *)((s8 *)sp0 + 0)) = (u16) ((0xFFF & (*(u16 *)((s8 *)sp0 + 0))) | 0xFFFFF000);
     }
     *sp8 = 0;
-    (*(u16 *)((s8 *)arg0 + 2)) = (u16) (0x1000 | (*(u16 *)((s8 *)arg0 + 2)) | 0x800);
-    (*(s32 *)((s8 *)arg0 + 0x14)) = 0x080AF955;
-    (*(s16 *)((s8 *)arg0 + 0x22)) = 1;
+    (((__repair_record_arg0*)arg0)->field_2) = (u16) (0x1000 | (((__repair_record_arg0*)arg0)->field_2) | 0x800);
+    (((__repair_record_arg0*)arg0)->field_14) = 0x080AF955;
+    (((__repair_record_arg0*)arg0)->field_22) = 1;
     sub_080C31E0(arg0);
 break;
 }

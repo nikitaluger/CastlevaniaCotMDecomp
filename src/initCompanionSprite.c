@@ -5,9 +5,9 @@ extern s16 findKindIndex(void);
 extern void setupSpriteGraphics(void *, void *, s32, s32);
 extern void setObjectAnimation(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void releaseActorEffectSubObject(void);
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 struct S_02025FF0 {
     u8 _0x000[0x18C2];
@@ -63,11 +63,11 @@ ready:
     }
 
     {
-        s32 *handlerPtr = &gScriptCmdCallbackTable;
+        s32 *handlerPtr = &gScriptCallbackTable;
         u8 *stepTable = (u8 *)actor + 0x18;
         s16 stepIndex;
 
-        startScriptStep(stepTable, (u8 *)actor + 0x22, *handlerPtr);
+        invokeScriptStep(stepTable, (u8 *)actor + 0x22, *handlerPtr);
 
         stepIndex = *(s16 *)((u8 *)actor + 0x22);
         *(u8 *)((u8 *)actor + stepIndex * 2 + 0x19) += 1;

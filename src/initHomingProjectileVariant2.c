@@ -1,9 +1,9 @@
 extern void startEffectTimer(void *a, s32 b, void *c);
 extern void stepDelayTimer(void *a, void *b);
 extern void sub_0806D588(void *a, void *b);
-extern void startScriptStep(void *a, void *b, s32 c);
+extern void invokeScriptStep(void *a, void *b, s32 c);
 extern void sub_080C31E0(void *a, void *b);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 struct P38 { u16 f0; u8 _2[0x22]; u32 f24; };
 
 /* Sets a flag and pointer on the FX object, spawns an effect from the child, seeds
@@ -31,9 +31,9 @@ struct P38 { u16 f0; u8 _2[0x22]; u32 f24; };
   *(u32 *)(childData + 4) = 0xC70000;
   sub_0806D588(fx, childData);
   *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
-  msgPtr = &gScriptCmdCallbackTable;
+  msgPtr = &gScriptCallbackTable;
   step = self + 0x18;
-  startScriptStep(step, self + 0x22, *msgPtr);
+  invokeScriptStep(step, self + 0x22, *msgPtr);
   stepIdx = *(s16 *)(self + 0x22);
   (*(u8 *)(stepIdx * 2 + self + 0x19))++;
   stepIdx = *(s16 *)(self + 0x22);

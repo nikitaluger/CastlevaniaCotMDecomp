@@ -1,7 +1,7 @@
 void setSpriteFacingToTarget(s32, s32);
 void setObjectAnimation(s32, s32, s32, s32);
-void sub_0809E278(s32, s32, void *, s32);
-void startScriptStep(void *, void *, s32);
+void advanceAnimScript(s32, s32, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /*
  * Script step: face the sprite toward the player, start its animation and
@@ -15,12 +15,12 @@ void sub_0809D078(void *arg0) {
     u8 *body = work + 0x48;
     setSpriteFacingToTarget(sprite, *(s32 *)(work + 0x08));
     setObjectAnimation(sprite, (s32)animator, 0, 1);
-    sub_0809E278(sprite, (s32)animator, work, (s32)body);
+    advanceAnimScript(sprite, (s32)animator, work, (s32)body);
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0x1E) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *lit);
+            invokeScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

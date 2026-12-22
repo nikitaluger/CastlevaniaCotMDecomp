@@ -1,7 +1,7 @@
 void *sub_08016AB8(void);
 
 /* Take a free node from the object pool and append it, pointing at `owner`,
-   to the list at D_020279D0, bumping that list's element count. */
+   to the list at gObjectRegistry, bumping that list's element count. */
 void *sub_08016AD8(void *owner)
 {
     void *ownerCopy = owner;

@@ -1,7 +1,7 @@
 extern s32 scaleByRandom(s32);
 extern s32 getAngleTurnDirection(s32, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Pick a renewed facing angle from the actor's angle-range table that differs
  * from its last chosen angle, save it and its turn direction on the actor's
@@ -48,7 +48,7 @@ extern void startScriptStep(void *, void *, s32);
         scriptCallbackTable = (s32 *)0x08671BB0;
         stepBase = entity;
         stepBase += 0x18;
-        startScriptStep(stepBase, entity + 0x22, *scriptCallbackTable);
+        invokeScriptStep(stepBase, entity + 0x22, *scriptCallbackTable);
         stepOffset = *(s16 *)(entity + 0x22) * 2;
         *(u8 *)((u32)stepOffset + (u32)entity + 0x19) = *(u8 *)((u32)stepOffset + (u32)entity + 0x19) + 1;
         stepOffset = *(s16 *)(entity + 0x22) * 2;

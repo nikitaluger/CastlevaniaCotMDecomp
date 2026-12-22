@@ -9,9 +9,9 @@ extern s32 scaleByRandom(s32);
 extern void applyFivePartSpriteAttributes(u8 *, u8 *);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void registerScriptObject(u8 *, s32);
-extern s32 startScriptStep(u8 *, u8 *, s32);
+extern s32 invokeScriptStep(u8 *, u8 *, s32);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 startScriptStep(u8 *, u8 *, s32);
+extern s32 invokeScriptStep(u8 *, u8 *, s32);
 struct E5
 {
   u8 _0;
@@ -95,7 +95,7 @@ extern struct TBL6 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 D_080CFE3C[];
 extern u16 D_080CFE44[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 typedef struct { unsigned char pad[36]; int value; } __repair_field_24;
 void sub_0805C3B4(struct Arg5 *arg0)
 {
@@ -269,7 +269,7 @@ u32 __repair_phase_attrs;
   {
     s32 *st = (s32 *) 0x08671BB0;
     table2 = ((u8 *) arg0) + 0x18;
-    startScriptStep(table2, ((u8 *) arg0) + 0x22, *st);
+    invokeScriptStep(table2, ((u8 *) arg0) + 0x22, *st);
   }
   {
     u32 idx2 = 2 * ((u32) arg0->index);

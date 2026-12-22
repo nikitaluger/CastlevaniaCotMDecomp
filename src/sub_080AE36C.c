@@ -1,6 +1,6 @@
 extern void setObjectAnimation(void *, void *, s32, s32);
-extern void sub_0809856C(s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void playSoundPeriodically(s32, s32, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Actor step: cycle a work counter (freeing resource 0x17A on wrap), then
  * advance a saturating sprite frame counter; once it passes 0xFF, clamp it,
@@ -19,7 +19,7 @@ void sub_080AE36C(void *actor) {
     work = *((void **)((s8 *)self + 0x3C));
     anim = work + 0x34;
 
-    sub_0809856C(0xBD << 1, (s8 *)work + 0x50, 0x0F);
+    playSoundPeriodically(0xBD << 1, (s8 *)work + 0x50, 0x0F);
     counter = *((u16 *)((s8 *)sprite + 4)) + 0x0C;
     *((u16 *)((s8 *)sprite + 4)) = counter;
     *((u16 *)((s8 *)sprite + 6)) = counter;
@@ -31,6 +31,6 @@ void sub_080AE36C(void *actor) {
         idx = *((s16 *)((s8 *)self + 0x22));
         *((u8 *)((s8 *)self + idx * 2 + 0x19)) = 0;
         handlerTable = (s32 *)0x08671BB0;
-        startScriptStep((s8 *)self + 0x18, (s8 *)self + 0x22, *handlerTable);
+        invokeScriptStep((s8 *)self + 0x18, (s8 *)self + 0x22, *handlerTable);
     }
 }

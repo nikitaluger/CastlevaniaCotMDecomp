@@ -80,7 +80,7 @@ void sub_0802A128(void *arg0) {
     s16 temp_r0_3;
     s16 temp_r0_4;
     s16 var_r0;
-    u16 temp_r2;
+    s32 temp_r2;
     void *temp_r0;
     void *temp_r0_2;
     void *temp_r0_5;
@@ -89,15 +89,17 @@ void sub_0802A128(void *arg0) {
     void *temp_r1_2;
     void *temp_r4;
 
-    temp_r4 = (((Rec_sub_0802A128_arg0 *) arg0)->mAC);
+    do { temp_r4 = (((Rec_sub_0802A128_arg0 *) arg0)->mAC); } while (0);
     temp_r0 = sub_0800355C();
     if (temp_r0 != NULL) {
         (((Rec_sub_0802A128_arg0 *) arg0)->m38) = temp_r0;
-        sub_0800168C(arg0,  0);
-        temp_r1 = (((Rec_sub_0802A128_arg0 *) arg0)->m3C);
+        do { sub_0800168C(arg0,  0); } while (0);
+        do { temp_r1 = (((Rec_sub_0802A128_arg0 *) arg0)->m3C); } while (0);
         if (temp_r1 != NULL) {
+            void *temp;
+            temp = (void *) ((0x34) + (s32) temp_r1);
             temp_r0 = temp_r1;
-            temp_r0_2 = (void *) ((0x34) + (s32) temp_r1);
+            temp_r0_2 = temp;
             (*(s32 (**)(void *))((s8 *)temp_r1 + 0x24)) = (s32 (*)(void *)) (*(s32 (**)(void *))((s8 *)arg0 + 0x24));
             (*(s32 (**)(void *))((s8 *)arg0 + 0x24)) = sub_0802A774;
             temp_r0_3 = (*(s16 *)((s8 *)(((Rec_sub_0802A128_temp_r4 *) temp_r4)->m4) + 4));
@@ -139,25 +141,25 @@ void sub_0802A128(void *arg0) {
                 (*(u16 *)((s8 *)(((Rec_sub_0802A128_temp_r1 *) temp_r1)->m28) + 0xE)) = __repair_narrow_5;
                 temp_r0_6 = (((Rec_sub_0802A128_temp_r1 *) temp_r1)->m28);
                 (((Rec_sub_0802A128_temp_r0_6 *) temp_r0_6)->m10) = temp_r0;
-                temp_r2 = (0xC00 & (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m0)) | ((((((Rec_sub_0802A128_temp_r1 *) temp_r1)->m22) << 6) + 0x200) | (((u16) (((Rec_sub_0802A128_temp_r1 *) temp_r1)->m22) + 8) << 0xC));
                 (((Rec_sub_0802A128_temp_r0_6 *) temp_r0_6)->m14) = 0;
-                (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m0) = temp_r2;
+                temp_r2 = (0xC00 & (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m0)) | ((((((Rec_sub_0802A128_temp_r1 *) temp_r1)->m22) << 6) + 0x200) | (((u16) (((Rec_sub_0802A128_temp_r1 *) temp_r1)->m22) + 8) << 0xC));
+                (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m0) = ((u16) temp_r2);
                 (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m0) = (u16) (temp_r2 | *(u16 *)0x020278B2);
                 (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m1C) = 0x8000000A;
                 (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m14) = (s32) ((((Rec_sub_0802A128_temp_r1 *) temp_r1)->m8) - ((*(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + 0x8000) & 0xFFFF0000));
                 (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m18) = (s32) ((((Rec_sub_0802A128_temp_r1 *) temp_r1)->mC) - ((*(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000));
                 (((Rec_sub_0802A128_temp_r0_2 *) temp_r0_2)->m14) = 0;
                 (*(s16 *)((s8 *)(temp_r0_2 + 0x14) + 2)) = 0;
-                sub_08011368(temp_r0, temp_r0_2, 0xD, 0);
+                do { sub_08011368(temp_r0, temp_r0_2, 0xD, 0); } while (0);
                 sub_0802A7A4(temp_r0, temp_r1);
                 if (sub_08014938((((Rec_sub_0802A128_temp_r1 *) temp_r1)->m8)) > 0) {
                     (((Rec_sub_0802A128_temp_r0 *) temp_r0)->m2) = (u16) ((((Rec_sub_0802A128_temp_r0 *) temp_r0)->m2) | 0x10);
                 }
-                sub_08016664(arg0, 0);
+                do { sub_08016664(arg0, 0); } while (0);
                 (((Rec_sub_0802A128_arg0 *) arg0)->m2) = (u16) ((((Rec_sub_0802A128_arg0 *) arg0)->m2) | 0x1000);
                 (*(s8 *)((s8 *)(((((Rec_sub_0802A128_arg0 *) arg0)->m22) * 2) + arg0) + 0x19)) = 0;
-                temp_r0_6 = (void *) ((0x18) + (s32) arg0);
-                sub_080C31E4(temp_r0_6, arg0 + 0x22, *(s32 *)0x08671BB0);
+                do { temp_r0_6 = (void *) ((0x18) + (s32) arg0); } while (0);
+                do { sub_080C31E4(temp_r0_6, arg0 + 0x22, *(s32 *)0x08671BB0); } while (0);
                 temp_r1_2 = (void *) ((((((Rec_sub_0802A128_arg0 *) arg0)->m22) * 2)) + (s32) arg0);
                 (((Rec_sub_0802A128_temp_r1_2 *) temp_r1_2)->m19) = (u8) ((((Rec_sub_0802A128_temp_r1_2 *) temp_r1_2)->m19) + 1);
                 ((void (*)()) *((s32 *)(((u32)(*(u8 *)((s8 *)temp_r0_6 + (((((Rec_sub_0802A128_arg0 *) arg0)->m22) << 1))) * 4) + (((Rec_sub_0802A128_arg0 *) arg0)->m14)))))(arg0);

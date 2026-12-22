@@ -1,14 +1,14 @@
 extern u8 D_08102EA8[];
 extern u16 D_08102EC8[];
 extern u32 D_08670598[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 gMenuScriptCallback;
 extern s32 scaleByRandom(u8);
 extern void markType1D6Objects(s32);
 extern void markType1D7Objects(void);
 extern void markType1DAObjects(void);
 extern void sub_080C31E0(s32, s32);
-extern void startScriptStep(s32, s32, s32);
+extern void invokeScriptStep(s32, s32, s32);
 extern void sub_080C31E8(s32, s32, u16, s32);
 
 struct BossState {
@@ -91,7 +91,7 @@ dispatch:
         base[0x19] = 0;
     }
     {
-        u32 *pbb0 = &gScriptCmdCallbackTable;
-        startScriptStep((s32)((u8 *)obj + 0x18), (s32)((u8 *)obj + 0x22), (s32)*pbb0);
+        u32 *pbb0 = &gScriptCallbackTable;
+        invokeScriptStep((s32)((u8 *)obj + 0x18), (s32)((u8 *)obj + 0x22), (s32)*pbb0);
     }
 }

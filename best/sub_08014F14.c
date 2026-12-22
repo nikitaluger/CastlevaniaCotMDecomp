@@ -21,12 +21,13 @@ void sub_080158BC(void *, void *);               /* extern */
 void *sub_08016238(void *);                         /* extern */
 u16 sub_0806D5C4(s32, u16);                         /* extern */
 u16 sub_0806D5F8(u16, u16);                         /* extern */
-s32 sub_0808D7BC(s32, s32, u32, u8);           /* extern */
+s32 createScriptedObjectFromDef(s32, s32, u32, u8);           /* extern */
 s16 sub_080C36E4(s16, s32);                         /* extern */
 
 typedef struct { unsigned short field_0; unsigned char pad_2[6]; int field_8; int field_C; unsigned char pad_10[8]; int field_18; short field_1C; unsigned char pad_1E[2]; short field_20; } __repair_record_arg1;
 typedef struct { unsigned char pad_0[1]; unsigned char field_1; unsigned char pad_2[2]; unsigned short field_4; } __repair_record_arg3;
 s32 sub_08014F14(s32 arg0, void *arg1, void *arg2, void *arg3_in) {
+  u32 compared;
   void * arg3;
     u16 size2;
     s32 temp_r0;
@@ -34,11 +35,13 @@ s32 sub_08014F14(s32 arg0, void *arg1, void *arg2, void *arg3_in) {
     s16 temp_r2;
     
     s32 temp_r4;
-    s32 var_r0;
+    s32 var_r0_1;
+    s32 var_r0_2;
+    s32 var_r0_3_;
     s32 var_r0_3;
-    s32 var_r1;
+    
     s32 var_r2;
-    s32 var_r7_2;
+    
     u16 temp_r8;
     u16 var_r6_2;
     u32 var_r6;
@@ -64,25 +67,21 @@ s32 sub_08014F14(s32 arg0, void *arg1, void *arg2, void *arg3_in) {
     if ((s32) temp_r0 > 0)
     {
         temp_r0_2 = sub_080C36E4(temp_r0, 3);
-        if (temp_r0_2 != 0)
+        switch (temp_r0_2)
         {
-            if (temp_r0_2 != 1)
-            {
-            }
-            else
-            {
-                var_r1 = 0xFFF & *(u16 *)arg0;
-                var_r0 = 0xC000;
-                goto block_9;
-            }
-        }
-        else
-        {
-            var_r1 = 0xFFF & *(u16 *)arg0;
-            var_r0 = 0xD000;
-block_9:
-            *(u16 *)arg0 = var_r1 | var_r0;
-        }
+    case 0:
+        temp_r0 = 0xFFF & *(u16 *)arg0;
+        var_r0_1 = 0xD000;
+        *(u16 *)arg0 = temp_r0 | var_r0_1;
+        break;
+
+    case 1:
+        temp_r0 = 0xFFF & *(u16 *)arg0;
+        var_r0_2 = 0xC000;
+        *(u16 *)arg0 = temp_r0 | var_r0_2;
+        break;
+
+}
         (((__repair_record_arg1*)arg1)->field_20) = (s16) (temp_r8 - 1);
         (*(u16 *)((s8 *)arg2 + 4)) = (u16) ((*(u16 *)((s8 *)arg2 + 4)) | 0x200);
         (((__repair_record_arg3*)arg3)->field_4) = (u16) (0x200 | (((__repair_record_arg3*)arg3)->field_4));
@@ -120,7 +119,8 @@ block_32:
                 var_r8 = temp_r0_5;
                 if (temp_r0_5 == NULL)
                 {
-                    goto block_2;
+                    __shared_return_0:
+    return 0;
                 }
                 var_r7 = arg3;
                 goto block_37;
@@ -130,9 +130,9 @@ block_32:
               var_r8 = temp_r0_4;
             }
             var_r7 = arg2;
-block_37:
-            temp_r4 = 0xF & (*(u16 *)((s8 *)var_r8 + 0x2A));
-            var_r1 = (*(u16 *)((s8 *)var_r7 + 0x2A)); arg0 = 0xF & var_r1;
+temp_r0 = (*(u16 *)((s8 *)var_r8 + 0x2A)); block_37:
+            temp_r4 = 0xF & temp_r0;
+            temp_r0 = (*(u16 *)((s8 *)var_r7 + 0x2A)); arg0 = 0xF & temp_r0;
             if ((arg0 != 0) && (temp_r4 == arg0))
             {
                 var_r6 = (u32) (sub_0806D5F8((*(u16 *)((s8 *)var_r8 + 0x2C)), (*(u16 *)((s8 *)(((((__repair_record_arg1*)arg1)->field_1C) * 0x14) + 0x080CB2B8) + 6))) << 0x10) >> 0x11;
@@ -158,7 +158,7 @@ block_37:
             {
                 do { var_r2 = (0x8000 + *(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + ((*(s16 *)((s8 *)var_r7 + 0x26)) << 0x10)) + (((*(s16 *)((s8 *)var_r7 + 0x30)) << 0x10)); } while (0);
             }
-            do { do { do { sub_0808D7BC(var_r2, (((*(s16 *)((s8 *)var_r7 + 0x32)) << 0x10) + 0xFFFF8000 + *(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6))) - ((*(s16 *)((s8 *)var_r7 + 0x28)) << 0x10), (u16) var_r6, 0); } while (0); } while (0); } while (0);
+            do { do { do { createScriptedObjectFromDef(var_r2, (((*(s16 *)((s8 *)var_r7 + 0x32)) << 0x10) + 0xFFFF8000 + *(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6))) - ((*(s16 *)((s8 *)var_r7 + 0x28)) << 0x10), (u16) var_r6, 0); } while (0); } while (0); } while (0);
             temp_r0_7 = (*(s32 **)((s8 *)arg1 + 0x30));
             if (temp_r0_7 != NULL)
             {
@@ -201,7 +201,8 @@ block_37:
             {
                 (((__repair_record_arg1*)arg1)->field_0) = (u16) (2 | (((__repair_record_arg1*)arg1)->field_0));
             }
-            { u32 compared = (s16) (*(u16 *)((s8 *)var_r8 + 0x2E)); if (compared != 0)
+            { 
+ compared = (s16) (*(u16 *)((s8 *)var_r8 + 0x2E)); if (compared != 0)
             {
                 (((__repair_record_arg1*)arg1)->field_20) = compared;
             }
@@ -221,13 +222,13 @@ block_37:
         temp_r2 = (*(s16 *)((s8 *)arg2 + 0x30));
         if ((s32) *(s32 *)0x0202773C < (s32) temp_r2)
         {
-            var_r1 = ((temp_r2 << 0x10) + 0x8000 + *(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6))); var_r7_2 = var_r1 - ((*(s16 *)((s8 *)arg2 + 0x26)) << 0x10);
+            temp_r0 = ((temp_r2 << 0x10) + 0x8000 + *(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6))); compared = temp_r0 - ((*(s16 *)((s8 *)arg2 + 0x26)) << 0x10);
         }
         else
         {
-            var_r0 = (0x8000 + *(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + ((*(s16 *)((s8 *)arg2 + 0x26)) << 0x10)); var_r7_2 = var_r0 + ((temp_r2 << 0x10));
+            var_r0_3_ = (0x8000 + *(s32 *)(0x02023108 + ((*(u8 *)0x02027898 + 1) << 6)) + ((*(s16 *)((s8 *)arg2 + 0x26)) << 0x10)); do { compared = var_r0_3_ + ((temp_r2 << 0x10)); } while (0);
         }
-        sub_0808D7BC(var_r7_2, (((*(s16 *)((s8 *)arg2 + 0x32)) << 0x10) + 0xFFFF8000 + *(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6))) - ((*(s16 *)((s8 *)arg2 + 0x28)) << 0x10), var_r6_2, 0);
+        createScriptedObjectFromDef(compared, (((*(s16 *)((s8 *)arg2 + 0x32)) << 0x10) + 0xFFFF8000 + *(s32 *)(0x0202310C + ((*(u8 *)0x02027898 + 1) << 6))) - ((*(s16 *)((s8 *)arg2 + 0x28)) << 0x10), var_r6_2, 0);
         if ((s32) (((__repair_record_arg1*)arg1)->field_18) > 0)
         {
           s32 var_r0_3_1;
@@ -246,6 +247,6 @@ block_37:
         goto block_2;
     }
 block_2:
-    return 0;
+    goto __shared_return_0;
 }
 

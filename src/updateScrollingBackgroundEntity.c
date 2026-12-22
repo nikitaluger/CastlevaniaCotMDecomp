@@ -2,9 +2,9 @@ s32 applyAreaSpecialBehavior(void *, void *, void *);
 void stepDelayTimer(void *, s32);
 void sub_0806D588(void *, void *);
 void sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 struct S_02025FF0 {
     u8 pad0[0x10];
@@ -49,8 +49,8 @@ extern struct S_02025FF0 gMainWorkspace;
             }
             *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
             {
-                s32 *effectData = &gScriptCmdCallbackTable;
-                startScriptStep(self + 0x18, self + 0x22, *effectData);
+                s32 *effectData = &gScriptCallbackTable;
+                invokeScriptStep(self + 0x18, self + 0x22, *effectData);
             }
         }
     }

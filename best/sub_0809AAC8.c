@@ -8,7 +8,7 @@ extern struct S_02025FF0 gMainWorkspace;
 extern u32 sub_080133A4(s32, s32);
 extern void *sub_0808E05C(s32, s32, int, u16);
 extern void loadEffectGfxTile(u8);
-extern void sub_0809C7B4(s32, s32, u16);
+extern void worldToCameraCoords(s32, s32, u16);
 extern s32 _call_via_r1(s32, s32);
 
 void sub_0809AAC8(u8 *arg0) {
@@ -102,7 +102,7 @@ u32 __repair_phase_i;
         }
         *(u16 *)((u8 *)sp4 + 2) = *sp8;
     }
-    sub_0809C7B4(*(s32 *)((u8 *)temp_r1 + 8), *(s32 *)((u8 *)temp_r1 + 0xC), *sp8);
+    worldToCameraCoords(*(s32 *)((u8 *)temp_r1 + 8), *(s32 *)((u8 *)temp_r1 + 0xC), *sp8);
     base = (u8 *)&gCameraState;
     i = 0x1278;
     *(u32 *)((u8 *)sp0 + 0x14) = *(s32 *)((u8 *)temp_r1 + 8) - ((*(u32 *)(base + i + ((gMainWorkspace.f18A8 + 1) << 6)) + 0x8000) & 0xFFFF0000);

@@ -4,7 +4,7 @@ extern s32 sub_08014990(s32);
 extern s32 sub_080C364C(s16, s32);
 extern void *spawnKindA8Effect(s32, s32, s32, s32, s32);
 extern s32 (*gTrigFuncTable[])(s32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 inline static int inline_fn(s32 arg0)
 {
   return (gTrigFuncTable[0](arg0 + 0x4000) << 4) + 0xFFEC0000;
@@ -75,7 +75,7 @@ void sub_080245EC(void *arg0)
       s16 step;
       step = *((s16 *) (self + 0x22));
       *((u8 *) ((self + (step * 2)) + 0x19)) = 0;
-      do { startScriptStep(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0)); } while (0);
+      do { invokeScriptStep(self + 0x18, self + 0x22, *((u32 *) 0x08671BB0)); } while (0);
     }
   }
 }

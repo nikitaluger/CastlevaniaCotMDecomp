@@ -7,12 +7,12 @@ extern void cleanupFailedEffectSpawn(void *);
 extern s16 scalePercentSaturate16(u16, s32);
 extern void releaseAiEffectGroup(void);
 extern void _call_via_r1(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u32 gAiVariantAnimSequence;
 extern u32 gAiVariantTimerData;
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 void spawnEntityAiEffectVariant(u8 *entity) {
     u32 zero;
@@ -71,9 +71,9 @@ void spawnEntityAiEffectVariant(u8 *entity) {
     *(u32 *)(brainCtx + 0x4C) = *(u32 *)(entity + 0x7C);
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = zero;
     {
-        s32 *scriptTable = &gScriptCmdCallbackTable;
+        s32 *scriptTable = &gScriptCallbackTable;
         u8 *scriptPtr = entity + 0x18;
-        startScriptStep(scriptPtr, entity + 0x22, *scriptTable);
+        invokeScriptStep(scriptPtr, entity + 0x22, *scriptTable);
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) + 1;
         scriptPtr += *(s16 *)(entity + 0x22) * 2;
         {

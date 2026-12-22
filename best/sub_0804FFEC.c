@@ -43,7 +43,7 @@ extern struct S_02025FF0 gMainWorkspace;
 extern u8 gCameraState[];
 extern struct E *hitTestEntities(void *);
 extern u32 sub_0806D5F8(u16, u16);
-extern void sub_0808D7BC(s32, s32, u32, u32);
+extern void createScriptedObjectFromDef(s32, s32, u32, u32);
 extern void sub_080158BC(void *, void *);
 static inline u32 *inline_fn(volatile int arg0)
 {
@@ -147,7 +147,7 @@ void *sub_0804FFEC(void *unused, struct A1 *arg1, struct A23 *arg2, struct A23 *
   }
   off2 = new_var;
   base = (((u32) ((s16) var_r7->f32)) << 16) + 0xFFFF8000;
-  sub_0808D7BC(var_r2, (base + (*((u32 *) ((gCameraState + off2) + (((gMainWorkspace.f18A8 + 1) << 5) << 1))))) - (((u32) ((s16) var_r7->f28)) << 16), var_r5, 0);
+  createScriptedObjectFromDef(var_r2, (base + (*((u32 *) ((gCameraState + off2) + (((gMainWorkspace.f18A8 + 1) << 5) << 1))))) - (((u32) ((s16) var_r7->f28)) << 16), var_r5, 0);
   {
     void *fp = arg1->f30;
     if (fp != NULL)

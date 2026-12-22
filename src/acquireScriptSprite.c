@@ -2,10 +2,10 @@ s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void cleanupFailedEffectSpawn(void *);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 extern u8 gMainWorkspace[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Acquire a sprite slot for the script, falling back to its current object;
  * allocate and link a new object, copy flags and a template value into it,
@@ -50,9 +50,9 @@ extern u32 gScriptCmdCallbackTable;
     idx = *(s16 *)((u8 *)script + 0x22);
     *(u8 *)((u8 *)script + idx * 2 + 0x19) = (u8)zero;
 
-    pd = &gScriptCmdCallbackTable;
+    pd = &gScriptCallbackTable;
     base = (u8 *)script + 0x18;
-    startScriptStep(base, (u8 *)script + 0x22, *pd);
+    invokeScriptStep(base, (u8 *)script + 0x22, *pd);
 
     idx = *(s16 *)((u8 *)script + 0x22);
     (*(u8 *)((u8 *)script + idx * 2 + 0x19))++;

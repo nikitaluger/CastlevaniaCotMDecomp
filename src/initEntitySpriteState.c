@@ -1,8 +1,8 @@
 extern void startEffectTimer(s32, s32, s32);
 extern void sub_08005E80(s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 struct S_02025FF0_B8 { u8 _0[0x14D8]; u16 f14D8; u8 _1[0x1754 - 0x14DA]; s32 f1754; };
 extern struct S_02025FF0_B8 gMainWorkspace;
 
@@ -24,8 +24,8 @@ extern struct S_02025FF0_B8 gMainWorkspace;
     gMainWorkspace.f14D8 = 0xFFF5;
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
     {
-        s32 *eventPtr = gScriptCmdCallbackTable;
-        startScriptStep(entity + 0x18, entity + 0x22, *eventPtr);
+        s32 *eventPtr = gScriptCallbackTable;
+        invokeScriptStep(entity + 0x18, entity + 0x22, *eventPtr);
     }
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) += 1;
     {

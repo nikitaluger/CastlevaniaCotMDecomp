@@ -1,6 +1,6 @@
 /* Decode two packed 8-byte values into 5-word records; if either record's
  * leading word is <= 1 treat it as invalid, otherwise compare the records. */
-extern void sub_080C18AC(void *src, void *dst);
+extern void unpackDouble(void *src, void *dst);
 extern s32 compareScriptValues(void *a, void *b);
 
 s32 sub_080C2200(s32 left0, s32 left1, s32 right0, s32 right1)
@@ -13,8 +13,8 @@ s32 sub_080C2200(s32 left0, s32 left1, s32 right0, s32 right1)
     volatile s32 rawRight1 = right1;
     s32 invalidLeft, invalidRight;
 
-    sub_080C18AC(&rawLeft0, recordLeft);
-    sub_080C18AC(&rawRight0, recordRight);
+    unpackDouble(&rawLeft0, recordLeft);
+    unpackDouble(&rawRight0, recordRight);
 
     invalidLeft = 0;
     if (recordLeft[0] <= 1) invalidLeft = 1;

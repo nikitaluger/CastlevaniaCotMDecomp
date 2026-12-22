@@ -1,5 +1,5 @@
 void updateProjectileOffset(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 struct S_02021E90_all {
     u8 _0x000[0x125C];
@@ -30,7 +30,7 @@ void sub_080BAF88(void *arg0) {
         {
             s32 *lit;
             lit = (s32 *)0x08671BB0;
-            startScriptStep(obj + 0x18, obj + 0x22, *lit);
+            invokeScriptStep(obj + 0x18, obj + 0x22, *lit);
         }
     }
 }

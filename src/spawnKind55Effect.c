@@ -4,9 +4,9 @@ extern s32 findKindIndex(s32);
 extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
-extern void sub_08019254(u8 *, u8 *);
+extern void applyEffectLayerAttrs(u8 *, u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 startScriptStep(u8 *, u8 *, s32);
+extern s32 invokeScriptStep(u8 *, u8 *, s32);
 extern void sub_080191DC(void *);
 
 /* Render layer allocated by allocEffectPart and hung off the effect's work state. */
@@ -105,11 +105,11 @@ void spawnKind55Effect(struct MainObj *entity) {
     { u32 offset = BEHAVIOR_SCROLL_X_OFFSET; *(u32 *)(sprite + 0x14) = work->worldX - ((*(u32 *)(scrollRows + offset + ((gMainWorkspace.scrollIndex + 1) << 6)) + BEHAVIOR_SCROLL_BIAS_X) & BEHAVIOR_FRAC_MASK); }
     { u32 offset = BEHAVIOR_SCROLL_Y_OFFSET; *(u32 *)(sprite + 0x18) = work->worldY - ((*(u32 *)(scrollRows + offset + ((gMainWorkspace.scrollIndex + 1) << 6)) + BEHAVIOR_SCROLL_BIAS_Y) & BEHAVIOR_FRAC_MASK); }
     setAnimationFrame(sprite, animState, KIND55_EFFECT_ANIM_FRAME, 0);
-    sub_08019254((u8 *)entity, sprite);
+    applyEffectLayerAttrs((u8 *)entity, sprite);
     entity->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->index + 0x19) = zero;
     {
         s32 *timerCallbackWord = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
+        invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *timerCallbackWord);
     }
 }

@@ -13,7 +13,7 @@ extern void _call_via_r3(void *, void *, s32, void *);
 extern void *gScriptEventCallbackTable;
 extern void *gContactEnemyStepHandlers[];
 extern s32 sub_080457E0(void *);
-extern void sub_08045970(void *, s32);
+extern void updateEntitySubPalettes(void *, s32);
 
 /* Per-frame update for the contact enemy: clear both effect flags, run the
  * view and hit checks, dispatch the current script step through its handler
@@ -88,7 +88,7 @@ void updateContactEnemy(u8 *entity)
     stepAnimationTrack(sprite, animState);
     executeMoveCommand(state, 0x16C1, 0);
   }
-  sub_08045970(entity, sprite);
+  updateEntitySubPalettes(entity, sprite);
   if (!((*((u16 *) state)) & 0x0D))
   {
     if ((*((u16 *) (sprite + 0x28))) == 0x16)

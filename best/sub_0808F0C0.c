@@ -4,14 +4,14 @@ extern s32 sub_0808F61C(s32);
 extern u8 *allocMotionTracker(void);
 extern u8 *allocEffectPart(void);
 extern s32 sub_080C31E0(s32, s32);
-extern s32 startScriptStep(s32, s32, s32);
+extern s32 invokeScriptStep(s32, s32, s32);
 extern void sub_0808F590(void *entity);
 extern void sub_0808F5BC(void *entity);
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
 extern u32 D_0866F900[];
 extern u16 D_08100338[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 void sub_0808F0C0(u8 *entity)
 {
@@ -48,7 +48,7 @@ void sub_0808F0C0(u8 *entity)
     u32 yAdj;
     s32 *__base_gScriptCmdCallbackTable;
 
-    __base_gScriptCmdCallbackTable = &gScriptCmdCallbackTable;
+    __base_gScriptCmdCallbackTable = &gScriptCallbackTable;
 
     source = *(u8 **)(entity + 0xAC);
     sprite_entry = allocSpriteObject();
@@ -151,8 +151,8 @@ main:
     *(u16 *)(entity + 2) |= 0x1000;
     slot_1 = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + slot_1 * 2) = (u8)zero1;
-    callbacks = gScriptCmdCallbackTable;
-    startScriptStep((s32)(entity + 0x18), (s32)(entity + 0x22), *callbacks);
+    callbacks = gScriptCallbackTable;
+    invokeScriptStep((s32)(entity + 0x18), (s32)(entity + 0x22), *callbacks);
     slot_2 = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + 0x19 + slot_2 * 2) += 1;
     slot_3 = *(s16 *)(entity + 0x22);

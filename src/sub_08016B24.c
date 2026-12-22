@@ -4,7 +4,7 @@ typedef struct {
     u8 pad[6];
     void *head;
 } NodeList;
-extern NodeList D_020279D0;
+extern NodeList gObjectRegistry;
 
 typedef struct Node {
     s32 key;
@@ -18,7 +18,7 @@ extern Node *D_02020BD4;
  * Iteration stops after that removal because node->next is read back after
  * having been zeroed. */
 void sub_08016B24(u32 key) {
-    NodeList *list = &D_020279D0;
+    NodeList *list = &gObjectRegistry;
     Node *node = list->head;
     Node *prev = NULL;
     if (node != NULL) {

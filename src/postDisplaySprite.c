@@ -1,4 +1,4 @@
-extern const u32 D_080C420C[];
+extern const u32 gEffectCategoryAttributes[];
 void sub_08000DF8(void *a, void *b, void *c, u32 d);
 u32 divInt32(u32 a, u32 b);
 
@@ -11,7 +11,7 @@ volatile int postDisplaySprite(void *listKey, void *x, void *y, u32 value, u32 c
   s32 cat;
   cat = (s32) category;
   attr = 0x80000000U;
-  attr |= D_080C420C[cat >> 5];
+  attr |= gEffectCategoryAttributes[cat >> 5];
   attr |= divInt32(value, (u32) (cat >> 3));
   sub_08000DF8(listKey, x, y, attr);
 }

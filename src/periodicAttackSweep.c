@@ -1,10 +1,10 @@
 s32 setAnimationFrame(s32, s32, s32, s32);
 s32 sub_080199B0(void *, s32, s32, s16, s32);
 s32 sub_080C31E0(s32, s32);
-s32 startScriptStep(void *, void *, s32);
+s32 invokeScriptStep(void *, void *, s32);
 s32 divInt32(s32, s32);
 s32 signedRemainder(s16, s32);
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 /* Periodic attack: sweep an angle, spawn a shot every few ticks, then advance state. */
 /* Periodic attack: sweep an angle, spawn a shot every few ticks, then advance state. */ void periodicAttackSweep(void *arg0) {
@@ -34,7 +34,7 @@ extern u32 gScriptCmdCallbackTable[];
         u32 *lit2;
         *((s16 *) (((s8 *) attack) + 0x16)) = 0xB4;
         *((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22)) * 2) + arg0)) + 0x19) = 0;
-        lit2 = gScriptCmdCallbackTable;
-        startScriptStep(arg0 + 0x18, arg0 + 0x22, *lit2);
+        lit2 = gScriptCallbackTable;
+        invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *lit2);
     }
 }

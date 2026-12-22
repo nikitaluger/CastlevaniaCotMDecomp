@@ -1,4 +1,4 @@
-s32 sub_08014114(s32, s32, s32, s32, s32, s32);
+s32 isObjectInView(s32, s32, s32, s32, s32, s32);
 void sub_080C31E0(void *self, void *fn);
 s32 updateObjectDisplayState(void *, void *);
 void stepAnimationTrack(void *, void *);
@@ -25,7 +25,7 @@ extern u8 gMainWorkspace[];
         *(u8 *)(flagPtr + 1) = flags;
     }
 
-    if (sub_08014114(*(s32 *)(state + 8), *(s32 *)(state + 0xC), -0x30, 0x30, -0x30, 0x30) == 0) {
+    if (isObjectInView(*(s32 *)(state + 8), *(s32 *)(state + 0xC), -0x30, 0x30, -0x30, 0x30) == 0) {
         sub_080C31E0(obj, *(void **)(obj + 0x24));
         return;
     }

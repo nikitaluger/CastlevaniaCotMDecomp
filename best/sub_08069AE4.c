@@ -1,6 +1,6 @@
 extern void sub_0806C5EC(void *, void *, void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
-extern void sub_08010320(u8);
+extern void writeSaveSlot(u8);
 extern void sub_080C31E4(void *, void *, s32);
 
 void sub_08069AE4(u8 *self)
@@ -43,8 +43,8 @@ void sub_08069AE4(u8 *self)
     table = (u16 *)0x08521F10;
     for (i = 15; i >= 0; i--) {
         u16 temp;
-        i = *table;
-        temp = (u16)i;
+        do { do { i = *table; } while (0); } while (0);
+        do { temp = (u16)i; } while (0);
         r = ((temp & 0x1F) * (*(u32 *)(g + off) + 1)) >> 4;
         b = ((((u16)i & 0x7C00) >> 0xA) * (*(u32 *)(g + off) + 1)) >> 4;
         gch = ((((u16)i & 0x3E0) >> 5) * (*(u32 *)(g + off) + 1)) >> 4;
@@ -57,7 +57,7 @@ void sub_08069AE4(u8 *self)
         if (b > 0x1F) {
             b = 0x1F;
         }
-        *pal = (s16)(r | (gch << 5) | (b << 0xA));
+        *pal = (s16)((gch << 5) | (r | (b << 0xA)));
         pal++;
         table++;
     }
@@ -69,7 +69,7 @@ void sub_08069AE4(u8 *self)
     (void)dma[2];
 
     if (*(u32 *)(g + off) > 0x7F) {
-        sub_08010320(*(u8 *)(g + 8));
+        writeSaveSlot(*(u8 *)(g + 8));
         *(u8 *)(self + ((*(s16 *)(self + 0x22)) * 2) + 0x19) = 0;
         callback = (u32 *)0x08671BB0;
         sub_080C31E4(self + 0x18, self + 0x22, (s32)*callback);

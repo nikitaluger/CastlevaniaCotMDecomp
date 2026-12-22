@@ -26,14 +26,14 @@ extern s32 findKindIndex(s16 kind);
 extern void initSpriteGraphics(void *sprite, void *init, s32 desc);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(u8 *, void *);
-extern void startScriptStep(u8 *, u8 *, u32);
+extern void invokeScriptStep(u8 *, u8 *, u32);
 extern void registerScriptObject(void *, s32);
 extern struct EffectTemplate gEffectGfxTable[];
 extern u32 gSpriteAnimDataTable[];
 extern u16 gScriptedSpriteAffineParams[];
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 void sub_0803A478(u8 *arg0) {
 int __repair_literal;
@@ -123,9 +123,9 @@ body:
     }
     *(u8 *)((u32)(*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0 + 0x19) = 0;
     {
-        u32 *scriptCallback = (u32 *)gScriptCmdCallbackTable;
+        u32 *scriptCallback = (u32 *)gScriptCallbackTable;
         u8 *scriptState = arg0 + 0x18;
-        startScriptStep(scriptState, arg0 + 0x22, *scriptCallback);
+        invokeScriptStep(scriptState, arg0 + 0x22, *scriptCallback);
         {
             u8 *stepBytePtr = (u8 *)((u32)(*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0 + 0x19);
             *stepBytePtr = (u8)(*stepBytePtr + 1);

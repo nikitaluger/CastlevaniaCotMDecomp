@@ -7,7 +7,7 @@ void *hitTestEntities(void *);
 s32 terrainHasSolidFlags(u32, u32);
 s32 sub_0806D5C4(u16, u16);
 s32 sub_0806D5F8(u16, u16);
-void sub_0808D7BC(s32, s32, s32, s32);
+void createScriptedObjectFromDef(s32, s32, s32, s32);
 void sub_080158BC(void *, void *);
 struct C13558
 {
@@ -138,7 +138,7 @@ u8 *__repair_phase_p;
             }
             temp = (((d->f32 << 16) + 0xFFFF8000) + (*((u32 *) ((gCameraState + 0x127C) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << 6))))); r1 = temp - (d->f28 << 16);
           }
-          sub_0808D7BC(__repair_phase___repair_phase_r12, r1, __repair_phase_r12, 0);
+          createScriptedObjectFromDef(__repair_phase___repair_phase_r12, r1, __repair_phase_r12, 0);
           if (((s32) c->f18) <= 0)
           {
             c->f18 = 0;
@@ -198,7 +198,7 @@ u8 *__repair_phase_p;
     r1 = (idx_1 + (*((u32 *) ((gCameraState + 0x1278) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << new_var2))))); __repair_phase___repair_phase_r12 = r1 + (d->f26 << 16);
   }
   r1 = (((d->f32 << 16) + 0xFFFF8000) + (*((u32 *) ((gCameraState + 0x127C) + ((((u8) (*(gMainWorkspace + 0x18A8))) + 1) << new_var2))))) - (d->f28 << 16);
-  sub_0808D7BC(__repair_phase___repair_phase_r12, r1, __repair_phase_r12, 0);
+  createScriptedObjectFromDef(__repair_phase___repair_phase_r12, r1, __repair_phase_r12, 0);
   if (c->f30 != 0)
   {
     *((u32 *) (c->f30 + 8)) = (u32) e;

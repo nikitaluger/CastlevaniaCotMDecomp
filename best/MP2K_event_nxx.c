@@ -1,195 +1,187 @@
-extern void MP2K_voice_reset(void *);
-extern void sub_080C1510();
-extern void sub_080C1280(u8 *, u8 *);
-extern void sub_080C0E7C(u32, u32, u32, u32);
-extern void sub_080C0E00(u32, u32, u32);
+struct S2 {
+    u8 f00; u8 _01[3];
+    u32 f04;
+    s8 f08; u8 f09; u8 _0A[6]; u8 f10; u8 f11; u8 _12[3];
+    u8 f15; u8 _16[5]; u8 f1B; u8 f1C; u8 f1D; u16 f1E;
+    void *f20; u8 f24; u8 _25[3]; void *f28; void *f2C; u8 _30[0x10]; u8 *f40;
+};
+struct B2 { u8 f0; u8 f1; u8 f2; u8 f3; u32 f4; u32 f8; };
+struct Entry {
+    u8 f00; u8 f01; s8 f02; s8 f03; u32 f04; u8 f08; u8 _09[3];
+    u16 f0C; u8 _0E[2]; u32 f10; u8 _14[10]; u8 f1E; u8 f1F;
+    u32 f20; u32 f24; u8 _28[4];
+    struct S2 *f2C; struct Entry *f30; struct Entry *f34;
+};
+struct SP4 { u8 _0[6]; u8 f06; u8 _07[0x15]; void *f1C; u8 _20[0x10]; void *f30; u8 _34[0x1C]; struct Entry f50[1]; };
+s32 sub_080C0010(s32, s32, u8, void *);
+void sub_080C02B0(u8, void *);
+s32 sub_080C0300(u32, s32, u8);
+void sub_080C0744(void *);
+void sub_080C0C30(void *, void *);
+extern u8 D_0810C8AC[];
 
-void MP2K_event_nxx(u32 idx, u8 * song_in, u8 * trk_in)
-{
-    u8 * song;
-    u8 * trk;
-    u32 *state;
-    u8 *notes;
-    u8 *entry;
-    u8 *rec;
-    u8 *best;
+void MP2K_event_nxx(void *arg0, void *arg1, void *arg2) {
+  s32 wide_sum;
+    void *volatile sp0 = arg1;
+    void *volatile sp4 = *(void **)0x03007FF0;
+    volatile u32 sp8, spC, sp10;
+    struct S2 *a2 = arg2;
     u8 *p;
-    u32 prio;
-    u32 cnt;
-    u32 k;
-    u32 v;
-    u32 c;
-    u32 c_1;
-    u32 c_2;
-    u32 c_b5;
-    u32 *temp;
-    song = song_in;
-    trk = trk_in;
+    u32 b, flags, idx, v, mode, tmp, ret;
+    u32 r3val;
+    u32 minval, found;
+    s32 i;
+    struct B2 *r9, *work;
+    struct Entry *ent, *bestEnt;
+    struct S2 *best;
+    
+    u8 st;
 
-    temp = *(u32 **)0x03007FF0;
-    state = temp;
-    trk[4] = *(u8 *)(0x0810ACC8 + idx);
-    notes = *(u8 **)(trk + 0x40);
-    { u32 compared = notes[0]; if (compared < 0x80) {
-        trk[5] = compared;
-        /*__repair_loop_weight*/do { notes++; } while (0);
-        { u32 compared_ = notes[0]; if (compared_ < 0x80) {
-            s32 temp2;
-            trk[6] = compared_;
-            do { notes++; } while (0);
-            temp2 = notes[0];
-            if (temp2 < 0x80) {
-                { __typeof__(trk[4]) t0 = trk[4], t1 = notes[0]; trk[4] = t0 + t1; }
-                do { notes++; } while (0);
+    ((u8 *)&a2->f04)[0] = D_0810C8AC[(s32)arg0];
+    p = a2->f40;
+    b = (u32)p[0];
+    if (0x80U <= b) goto no_parse;
+    ((u8 *)&a2->f04)[1] = (u8)b;
+    p++;
+    b = (u32)p[0];
+    if (0x80U <= b) goto store_p;
+    ((u8 *)&a2->f04)[2] = (u8)b;
+    p++;
+    b = (u32)p[0];
+    if (0x80U > b) {
+        wide_sum = ((u8 *)&a2->f04)[0] + b;
+        ((u8 *)&a2->f04)[0] = (u8) wide_sum;
+        p++;
+    }
+store_p:
+    a2->f40 = p;
+no_parse:
+    flags = (u32)*((u8 *)a2 + 0x24);
+    if (0xC0u & flags) {
+        u32 temp;
+        u8 *temp2;
+        u32 temp3;
+        temp2 = (u8 *)&a2->f04;
+        temp = (u32)temp2[1];
+        idx = temp;
+        if (0x40u & flags) idx = (u32)*((u8 *)a2->f2C + idx);
+        r9 = (struct B2 *)((u8 *)a2->f28 + idx * 12);
+        temp3 = (u32)r9->f0;
+        if (0xC0u & temp3) goto end;
+        if (0x80u & flags) {
+            v = (u32)r9->f3;
+            if (0x80u & v) {
+                a2->f15 = (u8)((v - 0xC0) << 1);
+                a2->f00 = (u8)(a2->f00 | 3);
             }
-        } }
-        *(u8 **)(trk + 0x40) = notes;
-    } }
-    c_1 = trk[0x24];
-    if ((c_1 & 0xC0) != 0) {
-        if ((c_1 & 0x40) != 0) {
-            cnt = trk[5];
-            v = ((u8 *)(trk + 0x2C))[cnt];
+            r3val = (u32)r9->f1;
         } else {
-            v = trk[5];
-        }
-        entry = (u8 *)(*(u32 *)(trk + 0x28) + v * 12);
-        if ((entry[0] & 0xC0) != 0) {
-            return;
-        }
-        if ((c_1 & 0x80) != 0) {
-            if ((entry[3] & 0x80) != 0) {
-                trk[21] = (u8)((entry[3] - 0xC0) << 1);
-                trk[0] = trk[0] | 3;
-            }
-            prio = entry[1];
-            do { v = (u32)prio; } while (0);
-        } else {
-            prio = trk[5];
-            do { v = (u32)prio; } while (0);
+            r3val = (u32)((u8 *)&a2->f04)[1];
         }
     } else {
-        entry = (u8 *)(trk + 0x24);
-        prio = trk[5];
-        do { v = (u32)prio; } while (0);
+        r9 = (struct B2 *)((u8 *)a2 + 0x24);
+        r3val = (u32)((u8 *)&a2->f04)[1];
     }
-    c = (song[9]) + ((u32)trk[29]);
-    if (c > 255) {
-        do { c = 255; } while (0);
-    }
-    k = entry[0] & 7;
-    best = 0;
-    if (k != 0) {
-        rec = *(u8 **)((u8 *)state + 0x1C);
-        if (rec == 0) {
-            return;
+    sp8 = r3val;
+    sp10 = (u32)((struct S2 *)sp0)->f09 + (u32)a2->f1D;
+    if (sp10 > 0xFF) sp10 = 0xFF;
+    mode = (u32)r9->f0 & 7u;
+    spC = mode;
+    if (mode != 0) {
+        struct Entry *e;
+        if (((struct SP4 *)sp4)->f1C == NULL) goto end;
+        e = (struct Entry *)((u8 *)((struct SP4 *)sp4)->f1C + ((mode - 1) << 6));
+        st = e->f00;
+        if (!(0xC7u & (u32)st)) goto end;
+        if (0x40u & (u32)st) goto end;
+        if ((u32)((u8 *)&e->f10)[3] < sp10) goto alloc;
+        if ((u32)((u8 *)&e->f10)[3] == sp10) {
+            if ((u32)e->f2C < (u32)a2) goto alloc;
         }
-        rec += (k - 1) << 6;
-        c_2 = rec[0];
-        if ((c_2 & 0xC7) == 0) {
-            goto found;
-        }
-        if ((c_2 & 0x40) != 0) {
-            goto found;
-        }
-        if (rec[19] < v) {
-            goto found;
-        }
-        if (rec[19] != v) {
-            return;
-        }
-        if (*(u32 *)(rec + 0x2C) >= (u32)trk) {
-            goto found;
-        }
-        return;
-    }
-    p = (u8 *)trk;
-    cnt = c;
-    k = 0;
-    best = 0;
-    rec = (u8 *)((u8 *)state + 0x50);
-    do { c = 0; } while (0);
-    do {
-        if ((rec[0] & 0xC7) == 0) {
-            goto found;
-        }
-        if ((rec[0] & 0x40) != 0) {
-            if (k != 0) {
-                goto cmp2;
-            }
-            k = 1;
-            cnt = rec[19];
-            p = *(u8 **)(rec + 0x2C);
-        } else {
-            if (k != 0) {
-                goto next;
-            }
-        cmp2:
-            if (rec[19] < cnt) {
-                cnt = rec[19];
-                p = *(u8 **)(rec + 0x2C);
-            } else if (rec[19] > cnt) {
-                goto next;
-            } else {
-                if (*(u32 *)(rec + 0x2C) > (u32)p) {
-                    p = *(u8 **)(rec + 0x2C);
-                } else if (*(u32 *)(rec + 0x2C) < (u32)p) {
+        goto end;
+    } else {
+        minval = sp10;
+        best = a2;
+        found = 0;
+        bestEnt = NULL;
+        i = (s32)((struct SP4 *)sp4)->f06;
+        ent = (struct Entry *)((u8 *)sp4 + 0x50);
+        while (1) {
+            st = ent->f00;
+            if (0xC7u & (u32)st) {
+                if (0x40u & (u32)st) {
+                    if (found == 0) {
+                        found = 1;
+                        minval = (u32)((u8 *)&ent->f10)[3];
+                        best = ent->f2C;
+                        goto mark;
+                    }
                     goto next;
                 }
+                if (found == 0) {
+                    v = (u32)((u8 *)&ent->f10)[3];
+                    if (v < minval) {
+                        minval = v;
+                        best = ent->f2C;
+                        goto mark;
+                    }
+                    if (v == minval) {
+                        if ((u32)ent->f2C > (u32)best) {
+                            best = ent->f2C;
+                            goto mark;
+                        }
+                        if ((u32)ent->f2C == (u32)best) {
+mark:                           bestEnt = ent;
+                        }
+                    }
+                }
+next:
+                ent = (struct Entry *)((u8 *)ent + 0x40);
+                i--;
+                if (i > 0) continue;
+                ent = bestEnt;
+                if (ent == NULL) goto end;
+                goto alloc;
             }
+            goto alloc;
         }
-        best = rec;
-    next:
-        rec += 0x40;
-        do { c = c + 1; } while (0);
-    } while (c < v);
-    rec = best;
-    if (rec == 0) {
-        return;
     }
-found:
-    MP2K_voice_reset(rec);
-    *(u32 *)(rec + 0x30) = 0;
-    *(u32 *)(rec + 0x34) = *(u32 *)(trk + 0x20);
-    if (*(u32 *)(trk + 0x20) != 0) {
-        *(u32 *)(*(u32 *)(trk + 0x20) + 0x30) = (u32)rec;
-    }
-    *(u32 *)(trk + 0x20) = (u32)rec;
-    *(u32 *)(rec + 0x2C) = (u32)trk;
-    trk[28] = trk[27];
-    if (trk[28] != 0) {
-        do { do { do { sub_080C1510(trk); } while (0); } while (0); } while (0);
-    }
-    do { do { do { sub_080C1280(song, trk); } while (0); } while (0); } while (0);
-    *(u32 *)(rec + 0x10) = *(u32 *)(trk + 4);
-    rec[19] = (u8)v;
-    rec[8] = (u8)prio;
-    rec[1] = entry[0];
-    *(u32 *)(rec + 0x24) = *(u32 *)(entry + 4);
-    *(u32 *)(rec + 4) = *(u32 *)(entry + 8);
-    *(u16 *)(rec + 12) = *(u16 *)(trk + 30);
-    c_b5 = rec[0x12];
-    rec[2] = (u8)((trk[0x10] * c_b5) >> 7);
-    rec[3] = (u8)((trk[0x11] * c_b5) >> 7);
-    k = (u32)rec[8] + (u32)(s8)trk[8];
-    if ((s32)k < 0) {
-        k = 0;
-    }
-    if (prio != 0) {
-        rec[30] = entry[2];
-        v = entry[3];
-        if ((v & 0x80) != 0) {
-            rec[31] = (u8)v;
-        } else if ((v & 0x70) == 0) {
-            rec[31] = 8;
-        } else {
-            rec[31] = (u8)v;
-        }
-        do { do { do { do { do { sub_080C0E7C(prio, k, trk[9], *(u32 *)((u8 *)state + 0x30)); } while (0); } while (0); } while (0); } while (0); } while (0);
+alloc:
+    sub_080C0744(ent);
+    ent->f30 = NULL;
+    ent->f34 = a2->f20;
+    if (ent->f34 != NULL) ent->f34->f30 = ent;
+    a2->f20 = ent;
+    a2->f1C = a2->f1B;
+    ent->f2C = a2;
+    if (a2->f1B != 0) sub_080C02B0(a2->f1B, a2);
+    sub_080C0C30(sp0, a2);
+    ent->f10 = a2->f04;
+    ((u8 *)&ent->f10)[3] = (u8)sp10;
+    ent->f08 = (u8)sp8;
+    ent->f01 = r9->f0;
+    tmp = r9->f8;
+    ent->f04 = tmp;
+    tmp = r9->f4;
+    ent->f24 = tmp;
+    ent->f0C = a2->f1E;
+    ent->f02 = (s8)(((s32)(u8)((u8 *)&ent->f10)[2] * (s32)(u8)a2->f10) >> 7);
+    ent->f03 = (s8)(((s32)(u8)((u8 *)&ent->f10)[2] * (s32)(u8)a2->f11) >> 7);
+    r3val = (s32)(u8)ent->f08 + (s32)(s8)a2->f08;
+    r3val = (r3val < 0) ? 0 : r3val;
+    if (spC != 0) {
+        u8 v2;
+        ent->f1E = r9->f2;
+        v2 = r9->f3;
+        if ((0x80u & (u32)v2) || !(0x70u & (u32)v2)) v2 = 8;
+        ent->f1F = v2;
+        ret = (u32)sub_080C0010((s32)spC, r3val, a2->f09, ((struct SP4 *)sp4)->f30);
     } else {
-        do { do { sub_080C0E00(p, k, trk[9]); } while (0); } while (0);
+        ret = (u32)sub_080C0300(r9->f4, r3val, a2->f09);
     }
-    *(u32 *)(rec + 0x20) = (u32)v;
-    rec[0] = 0x80;
-    trk[0] = trk[0] & 0xF0;
+    ent->f20 = ret;
+    ent->f00 = 0x80;
+    a2->f00 = (u8)(a2->f00 & 0xF0);
+end:
+    ;
 }

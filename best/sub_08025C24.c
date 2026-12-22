@@ -5,18 +5,18 @@ extern void sub_0801131C(void *, void *, s32);
 extern void sub_08011368(void *, void *, s32, s32);
 extern void *sub_08016190(void);
 extern void sub_080C31E0(void *, u32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 extern void sub_08016664(void *, s32);
 extern s32 sub_08014938(s32);
 extern void sub_0801468C(void *);
-extern void *sub_0805FB24(void *, s32);
+extern void *spawnObject(void *, s32);
 extern void sub_08026920(void);
 extern u16 gSpriteAnimDataTable[];
 extern u16 D_080CE908[];
 extern u16 gSpriteKindTable[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 void sub_08025C24(u8 *entity)
 {
   u32 key;
@@ -123,7 +123,7 @@ void sub_08025C24(u8 *entity)
   *((u32 *) (gfxInit + 0x5C)) = 0x280;
   sub_0801468C(sprite);
   sub_08011368(sprite, gfxInit, 0, 1);
-  do { layer = sub_0805FB24(*((u32 *) (__base_gMainWorkspace + 0x1870)), 0xB1); } while (0);
+  do { layer = spawnObject(*((u32 *) (__base_gMainWorkspace + 0x1870)), 0xB1); } while (0);
   *((u32 *) (gfxInit + 0x34)) = (u32) layer;
   if (layer == NULL)
   {
@@ -151,7 +151,7 @@ void sub_08025C24(u8 *entity)
     p = (void *) ((((*((s16 *) (entity + 0x22))) * 2)) + (s32) entity);
     *((u8 *) (p + 0x19)) = 0;
   }
-  startScriptStep(entity + 0x18, entity + 0x22, gScriptCmdCallbackTable[0]);
+  invokeScriptStep(entity + 0x18, entity + 0x22, gScriptCallbackTable[0]);
   {
     u8 *p;
     do { p = (void *) ((((*((s16 *) (entity + 0x22))) * 2)) + (s32) entity);

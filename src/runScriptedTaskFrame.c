@@ -1,5 +1,5 @@
 extern void applySpritePaletteVariant(void *, void *);
-extern void sub_08035DB4(void *, void *, void *);
+extern void syncEffectPosAndFacing(void *, void *, void *);
 extern s32 checkActorViewBounds(void *, void *);
 extern s32 sub_08013558(void *, void *, void *);
 extern void spawnContactEffectOnHit(void *, void *);
@@ -10,7 +10,7 @@ extern void sub_0803B1F4(void *, void *, void *);
 extern s32 updateObjectDisplayState(void *, void *);
 extern void syncSpriteToWorldPosition(void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* byte at task + stepOffset + 0x19: the sub-state of the current step */
 struct SubState { u8 _0[0x19]; u8 state; };
@@ -27,7 +27,7 @@ struct SubState { u8 _0[0x19]; u8 state; };
     u8 *stateData;
 
     applySpritePaletteVariant(task, actor);
-    sub_08035DB4(task, subject, actor);
+    syncEffectPosAndFacing(task, subject, actor);
     if (checkActorViewBounds(actor, subject) == 1) return;
     if (sub_08013558(actor, subject, *(void **)(subject + 0x28)) != 0)
         spawnContactEffectOnHit(task, *(void **)(subject + 0x28));
@@ -47,7 +47,7 @@ struct SubState { u8 _0[0x19]; u8 state; };
             endCallbacks = (s32 *)0x08671BB0;
             stateEntry = self;
             stateEntry += 0x18;
-            startScriptStep(stateEntry, self + 0x22, *endCallbacks);
+            invokeScriptStep(stateEntry, self + 0x22, *endCallbacks);
             stepOffset = *(s16 *)(self + 0x22) * 2;
             *(u8 *)((u32)stepOffset + (u32)self + 0x19) = *(u8 *)((u32)stepOffset + (u32)self + 0x19) + 1;
             stepOffset = *(s16 *)(self + 0x22) * 2;

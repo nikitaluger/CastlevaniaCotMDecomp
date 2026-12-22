@@ -2,14 +2,14 @@ extern s32 checkGlobalStateChange(void *a, void *b, void *c);
 extern void stepDelayTimer(void *a, void *b);
 extern void sub_0806D588(void *a, void *b);
 extern void cullOffscreenEntity(void *a, void *b);
-extern void startScriptStep(void *a, void *b, void *c);
+extern void invokeScriptStep(void *a, void *b, void *c);
 extern void sub_080C31E0(void *a, void *b);
 struct Mover { u8 _0[4]; s32 posY; s32 velX; s32 velY; u8 _10[0x2C-0x10]; void *moveCtrl; u8 _30[0x48-0x30]; s32 timer; };
 struct Actor { u8 _0[4]; s32 posX; s32 posY; s32 velX; s32 velY; u8 _14[0x2C-0x14]; void *moveCtrl; u8 _30[0x48-0x30]; s32 timer; };
 struct Script { u8 _0[0x22]; s16 step; void *callback; u8 _28[0x38-0x28]; void *world; u8 _3C[0x6C-0x3C]; struct Actor *actor; };
 struct GameState { u8 _0[0x10]; s32 field10; u8 _1[0x14ED-0x14]; u8 field14ED; u8 _2[0x173A-0x14EE]; u8 field173A; u8 _3[0x18C2-0x173B]; u16 field18C2; };
 extern struct GameState gMainWorkspace;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /* One frame of a scripted actor: skip it while an area movement override is
  * active, otherwise integrate velocity, count down the script timer (restoring
@@ -41,8 +41,8 @@ extern void *gScriptCmdCallbackTable;
     timer = 0x19;
     *((u8 *)(mover->moveCtrl) + 1) = zero;
     *((u8 *)((u8 *)script + script->step * 2) + timer) = zero;
-    cmdTable = &gScriptCmdCallbackTable;
-    startScriptStep((u8 *)script + 0x18, (u8 *)script + 0x22, *cmdTable);
+    cmdTable = &gScriptCallbackTable;
+    invokeScriptStep((u8 *)script + 0x18, (u8 *)script + 0x22, *cmdTable);
   }
   stepDelayTimer((u8 *)actor + 0x20, world);
   sub_0806D588(world, mover);

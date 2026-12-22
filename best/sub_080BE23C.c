@@ -48,24 +48,26 @@ void sub_080BE23C(Actor *arg0)
     pSrc = src;
     *(s32 *)(obj + 4) = 3;
     *(s32 *)(obj + 8) = 1;
-    i = 0;
+    do { i = 0; } while (0);
     pR = rr;
     pG = gg;
     if (i <= 3) {
-        pB = bb;
+        do { pB = bb; } while (0);
         do {
             u8 *temp;
             j = i + 1;
             if (j == 4) {
                 j = 0;
             }
-            src[0] = D_08670760[i];
+            do { do { do { src[0] = D_08670760[i]; } while (0); } while (0); } while (0);
             temp = D_08670760[j];
-            off = i * 0x300;
+            do { do { do { off = i * 0x300; } while (0); } while (0); } while (0);
             src[1] = temp;
             for (k = 0; k <= 0x3F; k++) {
-                u32 *qR = pR;
-                u32 *qG = pG;
+                u32 *qR;
+                u32 *qG;
+                qR = pR;
+                qG = pG;
                 for (m = 0; m <= 1; m++) {
                     h = *(u16 *)(pSrc[m] + k * 2);
                     t = h << 16;
@@ -73,11 +75,11 @@ void sub_080BE23C(Actor *arg0)
                     *qG++ = ((t >> 21) & 0x1F) << 16;
                     bb[m] = ((t >> 26) & 0x1F) << 16;
                 }
-                *(u32 *)(obj + 0x38C + off + k * 12) = (rr[1] - rr[0]) >> 5;
+                do { *(u32 *)(obj + 0x38C + off + k * 12) = (rr[1] - rr[0]) >> 5;
                 *(u32 *)(obj + 0x390 + off + k * 12) = (gg[1] - gg[0]) >> 5;
-                *(u32 *)(obj + 0x394 + off + k * 12) = (pB[1] - pB[0]) >> 5;
+                *(u32 *)(obj + 0x394 + off + k * 12) = (pB[1] - pB[0]) >> 5; } while (0);
             }
-            i++;
+            do { do { do { i++; } while (0); } while (0); } while (0);
         } while (i <= 3);
     }
     arg0->f2 = 0x800 | arg0->f2;

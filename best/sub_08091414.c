@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 sub_08005820(s32);                              /* extern */
 s32 sub_0800583C();                              /* extern */
 M2C_UNK sub_0805D92C(s32, s32, u16);                /* extern */
-M2C_UNK sub_0808DBF8(s32, s32, s32);                /* extern */
+M2C_UNK spawnEffectAt(s32, s32, s32);                /* extern */
 M2C_UNK sub_080918B0(s32, s32, s32, s32);           /* extern */
 M2C_UNK sub_080C31E4(void *, void *, s32);          /* extern */
 s32 sub_080C36E4(s32, s32);                         /* extern */
@@ -53,25 +53,28 @@ void sub_08091414(void *arg0) {
     s32 temp_r4;
     s32 temp_r6_2;
     s32 temp_r7_2;
-    u16 var_r2;
+    s32 var_r2;
     u8 temp_r0;
     void *temp_r5;
     void *temp_r7;
+    u32 temp;
 
+    {
     temp_r7 = (((Rec_sub_08091414_arg0 *) arg0)->mAC);
     temp_r5 = (((Rec_sub_08091414_arg0 *) arg0)->m3C);
-    var_r2 = M2C_FIELD((((Rec_sub_08091414_temp_r7 *) temp_r7)->m4), u16 *, 6);
-    if ((u32) var_r2 <= 4U) {
+    do { var_r2 = M2C_FIELD((((Rec_sub_08091414_temp_r7 *) temp_r7)->m4), u16 *, 6); temp = (u32) ((u16) var_r2); } while (0);
+    }
+    if (temp <= 4U) {
         temp_r0 = *(u8 *)0x02025640;
-        if ((temp_r0 != 0) && (var_r2 == *(s32 *)(0x081005C4 + ((temp_r0 - 1) * 2))) && ((*(s16 *)0x020253F4 != 1) || ((u16) *(u8 *)0x02025640 != 1))) {
+        if ((temp_r0 != 0) && (((u16) var_r2) == *(s32 *)(0x081005C4 + ((temp_r0 - 1) * 2))) && ((*(s16 *)0x020253F4 != 1) || ((u16) *(u8 *)0x02025640 != 1))) {
             var_r2 = 6;
         }
     }
-    sub_0805D92C((((Rec_sub_08091414_temp_r5 *) temp_r5)->m4), (((Rec_sub_08091414_temp_r5 *) temp_r5)->m8) + 0xFFF00000, var_r2);
+    sub_0805D92C((((Rec_sub_08091414_temp_r5 *) temp_r5)->m4), (((Rec_sub_08091414_temp_r5 *) temp_r5)->m8) + 0xFFF00000, ((u16) var_r2));
     (((Rec_sub_08091414_sp0 *) sp0)->m8) = 0;
     (((Rec_sub_08091414_temp_r7 *) temp_r7)->m0) = (u16) (4 | (((Rec_sub_08091414_temp_r7 *) temp_r7)->m0));
     temp_r7_2 = (((Rec_sub_08091414_temp_r5 *) temp_r5)->m4) + sub_0800583C(0x40000);
-    sub_0808DBF8(temp_r7_2, (((Rec_sub_08091414_temp_r5 *) temp_r5)->m8) + sub_0800583C(), 8);
+    spawnEffectAt(temp_r7_2, (((Rec_sub_08091414_temp_r5 *) temp_r5)->m8) + sub_0800583C(), 8);
     temp_r6_2 = (((Rec_sub_08091414_temp_r5 *) temp_r5)->m4) + sub_0800583C(0xC0000);
     temp_r7_2 = (((Rec_sub_08091414_temp_r5 *) temp_r5)->m8) + sub_0800583C(0xC0000) + 0xFFF00000;
     temp_r4 = (sub_080C36E4(*(s32 *)0x02027888, 5) - 2) << 0xE;

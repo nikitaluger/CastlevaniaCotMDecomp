@@ -3,7 +3,7 @@ extern void sub_080C31E0(void *, void *);
 extern void advanceRoomScroll(void *, s32);
 extern void setSpriteScreenPosition(void *, void *);
 extern void playSound(u16);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct GameWorkspace
 {
   u8 _0[0x1510];
@@ -130,7 +130,7 @@ void sub_0806F1D0(void *self_in)
   playSound(0x94);
   {
     *((u8 *) ((s + ((*((s16 *) (s + 0x22))) * 2)) + 0x19)) = 0;
-    startScriptStep(s + 0x18, s + 0x22, *((s32 *) 0x08671BB0));
+    invokeScriptStep(s + 0x18, s + 0x22, *((s32 *) 0x08671BB0));
   }
 }
 

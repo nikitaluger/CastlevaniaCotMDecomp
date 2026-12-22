@@ -2,7 +2,7 @@ extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern s32 scalePercentSaturate16(s32, s32);
 extern void startEffectTimer(void *, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void _call_via_r1(void *, void *);
 extern void releaseActorEffectParts(void);
 extern u8 gGameStatus[];
@@ -13,7 +13,7 @@ extern struct ChildEffectPermutedWorkspace gMainWorkspace;
 
 extern u8 gActorChildEffectPermutationTable[];
 extern u8 gActorChildEffectParamTable[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Turn a variant byte into an offset into the 0x20-stride parameter table. */
 inline u32 paramRowOffset(u8 *table, u32 index) { return ((u32) table[index]) << 5; }
@@ -71,9 +71,9 @@ void spawnActorChildEffectPermuted(void *arg0)
     stepDesc[0x19] = (u8) zero;
   }
   {
-    u32 *callbackSlot = &gScriptCmdCallbackTable;
+    u32 *callbackSlot = &gScriptCallbackTable;
     u8 *scriptPtr = ((u8 *) arg0) + 0x18;
-    startScriptStep(scriptPtr, ((u8 *) arg0) + 0x22, *callbackSlot);
+    invokeScriptStep(scriptPtr, ((u8 *) arg0) + 0x22, *callbackSlot);
     {
       u8 *stepDesc2;
       stepOffset = *((s16 *) (((u8 *) arg0) + 0x22));

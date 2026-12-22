@@ -1,7 +1,7 @@
 void sub_08005E80(s32);
 void sub_080C31E8(void *, void *, s32, s32);
-void sub_0809C510(s32, s32, s32);
-void startScriptStep(void *, void *, s32);
+void updateVoicePanGains(s32, s32, s32);
+void invokeScriptStep(void *, void *, s32);
 
 void sub_08096D64(void *arg0) {
     u8 *self = (u8 *)arg0;
@@ -44,7 +44,7 @@ void sub_08099E2C(void *arg0) {
     u8 *r4 = *(u8 **)(self + 0x3C) + 0x48;
     u16 v;
     u32 shifted;
-    sub_0809C510(*(s32 *)(r4 + 0x08), *(s32 *)(r4 + 0x18), 2);
+    updateVoicePanGains(*(s32 *)(r4 + 0x08), *(s32 *)(r4 + 0x18), 2);
     v = *(u16 *)(r4 + 0x24) - 0x80;
     *(u16 *)(r4 + 0x24) = v;
     shifted = v << 16;
@@ -52,7 +52,7 @@ void sub_08099E2C(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *lit);
+            invokeScriptStep(self + 0x18, self + 0x22, *lit);
         }
     }
 }

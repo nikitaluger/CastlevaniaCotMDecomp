@@ -1,7 +1,7 @@
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern u16 gCrossfadeGfxState[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /* Drives a scripted sound effect: resets the script when its sound object is
  * gone, otherwise ramps an audio parameter up to its cap and restarts the
@@ -23,9 +23,9 @@ extern void *gScriptCmdCallbackTable;
         step = *(s16 *)((u8 *)arg0 + 0x22);
         ((u8 *)arg0)[step * 2 + 0x19] = zero;
         {
-            void **lit = &gScriptCmdCallbackTable;
+            void **lit = &gScriptCallbackTable;
             scriptPc = (u8 *)arg0 + 0x18;
-            startScriptStep(scriptPc, (u8 *)arg0 + 0x22, *lit);
+            invokeScriptStep(scriptPc, (u8 *)arg0 + 0x22, *lit);
         }
         step = *(s16 *)((u8 *)arg0 + 0x22);
         ((u8 *)arg0)[step * 2 + 0x19]++;
@@ -47,8 +47,8 @@ extern void *gScriptCmdCallbackTable;
             step = *(s16 *)((u8 *)arg0 + 0x22);
             ((u8 *)arg0)[step * 2 + 0x19] = 0;
             {
-                void **lit = &gScriptCmdCallbackTable;
-                startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *lit);
+                void **lit = &gScriptCallbackTable;
+                invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *lit);
             }
         }
     }

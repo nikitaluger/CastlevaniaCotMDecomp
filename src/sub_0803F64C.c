@@ -1,5 +1,5 @@
 s32 getSpriteFacingSign(void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Dash horizontally toward the target; after 20 frames stop, reset the step
  * counter and advance the command stream. */
@@ -16,7 +16,7 @@ void sub_0803F64C(void *obj) {
         {
             s32 *stepHandler;
             stepHandler = (s32 *)0x08671BB0;
-            startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *stepHandler);
+            invokeScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *stepHandler);
         }
     }
 }

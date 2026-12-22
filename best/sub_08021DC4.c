@@ -1,5 +1,5 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void *spawnBudgetedEffect(s32, s32);
 extern s32 getSpriteFacingSign(void *);
 
@@ -40,7 +40,7 @@ void sub_08021DC4(void *arg0)
         }
         temp = obj + 0x19;
         *(u8 *)(temp + *(s16 *)(obj + 0x22) * 2) = 0;
-        startScriptStep(stepPtr1, stepPtr2, (s32)*scriptTable);
+        invokeScriptStep(stepPtr1, stepPtr2, (s32)*scriptTable);
         return;
     }
     {

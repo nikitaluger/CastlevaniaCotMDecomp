@@ -8,13 +8,13 @@ struct MWS
 };
 extern struct MWS gMainWorkspace;
 extern u8 gGameStatus[];
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 void *allocEffectPart(void);
 void cleanupFailedEffectSpawn(void *a);
 u16 scalePercentSaturate16(u16 a, u16 b);
 void startEffectTimer(void *a, s32 b, void *c);
 void sub_080C31E0(void *a, void *b);
-void startScriptStep(void *a, void *b, s32 c);
+void invokeScriptStep(void *a, void *b, s32 c);
 void sub_0807DAD0(void *entity)
 {
   s32 sum;
@@ -71,7 +71,7 @@ void sub_0807DAD0(void *entity)
   *((s32 *) (m + 0xC)) = 0;
   *((u8 *) ((((u8 *) entity) + ((*((s16 *) (((u8 *) entity) + 0x22))) * 2)) + 0x19)) = 0;
   {
-    s32 *wp = gScriptCmdCallbackTable;
+    s32 *wp = gScriptCallbackTable;
     u8 * volatile sp[2];
     s16 idx;
     void *tbl;
@@ -80,7 +80,7 @@ void sub_0807DAD0(void *entity)
     {
       do
       {
-        startScriptStep(sp[0], ((u8 *) entity) + 0x22, *wp);
+        invokeScriptStep(sp[0], ((u8 *) entity) + 0x22, *wp);
       }
       while (0);
     }

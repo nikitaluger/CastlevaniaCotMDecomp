@@ -14,7 +14,7 @@ extern struct
 } gMainWorkspace;
 extern void startEffectTimer(struct Timer *timer, u8 handler, s32 data);
 extern void releaseActorEffectParts(void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, void *);
 void sub_080749E4(void *arg0)
 {
@@ -90,7 +90,7 @@ void sub_080749E4(void *arg0)
     {
       s32 *paramPtr = (s32 *) 0x08671BB0;
       u8 *cmdArray = self + 0x18;
-      startScriptStep(cmdArray, self + 0x22, *paramPtr);
+      invokeScriptStep(cmdArray, self + 0x22, *paramPtr);
       *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
       cmdArray = cmdArray + ((*((s16 *) (self + 0x22))) * 2);
       sub_080C31E0(self, *((void **) ((*((u32 *) (self + 0x14))) + ((*((u8 *) cmdArray)) * 4))));

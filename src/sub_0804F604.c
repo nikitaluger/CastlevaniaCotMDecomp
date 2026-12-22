@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0808DBF8(s32, s32, s32);                /* extern */
+M2C_UNK spawnEffectAt(s32, s32, s32);                /* extern */
 M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
 
 void sub_0804F604(void *arg0) {
     void *temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, M2C_UNK **, 0x3C);
-    sub_0808DBF8(M2C_FIELD(temp_r4, s32 *, 8) + 0xFFFC0000, M2C_FIELD(temp_r4, s32 *, 0xC) + 0xC0000, 8);
-    sub_0808DBF8(M2C_FIELD(temp_r4, s32 *, 8) + 0x40000, M2C_FIELD(temp_r4, s32 *, 0xC) + 0xC0000, 8);
+    spawnEffectAt(M2C_FIELD(temp_r4, s32 *, 8) + 0xFFFC0000, M2C_FIELD(temp_r4, s32 *, 0xC) + 0xC0000, 8);
+    spawnEffectAt(M2C_FIELD(temp_r4, s32 *, 8) + 0x40000, M2C_FIELD(temp_r4, s32 *, 0xC) + 0xC0000, 8);
     sub_080C31E0(arg0, M2C_FIELD(arg0, s32 *, 0x24));
 }

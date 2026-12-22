@@ -13,8 +13,8 @@ void setDirectionVector(void *, u32);
 s32 stepDelayTimer(void *, void *);
 void setSpriteScreenPosition(void *);
 void spawnVariant2Effect(s32, s32, u32);
-extern void *gScriptCmdCallbackTable;
-extern void startScriptStep(u32, u32, s32);
+extern void *gScriptCallbackTable;
+extern void invokeScriptStep(u32, u32, s32);
 extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void updateDisplayAndPalette(s32, s32, s32);
 
@@ -184,6 +184,6 @@ skip:
     setSpriteScreenPosition(v38);
     if (*(u8 *)(__base_gMainWorkspace + 0x14ED) == 0x84) return;
     spawnVariant2Effect(*(s32 *)p5, *(s32 *)(p5 + 4), 0);
-    startScriptStep((u32)(s + 0x18), (u32)(s + 0x22), (s32)gScriptCmdCallbackTable);
+    invokeScriptStep((u32)(s + 0x18), (u32)(s + 0x22), (s32)gScriptCallbackTable);
 }
 

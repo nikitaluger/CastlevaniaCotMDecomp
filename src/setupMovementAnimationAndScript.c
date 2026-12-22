@@ -3,7 +3,7 @@ extern void setSpriteFlipForDirection(s32, s32);
 extern void sub_0803B0D0(void *);
 extern void sub_0803B0D8(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Sets up a movement and animation from the entity's data block, updates the
  * facing flag, then dispatches the entity's current script step and its
@@ -32,7 +32,7 @@ extern void startScriptStep(void *, void *, s32);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
     scriptTable = (s32 *)0x08671BB0;
     scriptArgs = self + 0x18;
-    startScriptStep(scriptArgs, self + 0x22, *scriptTable);
+    invokeScriptStep(scriptArgs, self + 0x22, *scriptTable);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     scriptArgs += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(arg0, *(s32 *)(*(s32 *)(self + 0x14) + *(u8 *)scriptArgs * 4));

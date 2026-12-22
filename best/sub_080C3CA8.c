@@ -51,16 +51,16 @@ void sub_080C3CA8(void)
                   node = (u32 *) (((u32) inline_fn((u32 *) 0x03002700)) + (two << 3));
                   if ((inline_fn(node) & mask) > (inline_fn(node + 1) & mask))
                   {
-                    child += 1;
+                    do { do { child += 1; } while (0); } while (0);
                   }
                 }
               }
               while (0);
-              do { do { chat = (u32 *) (((u32) inline_fn((u32 *) 0x03002700)) + (child << 2)); } while (0); } while (0);
+              do { do { do { do { do { do { do { do { chat = (u32 *) (((u32) inline_fn((u32 *) 0x03002700)) + (child << 2)); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
               {
                 childval = inline_fn(chat);
               }
-              parp = (u32 *) (((u32) inline_fn((u32 *) 0x03002700)) + (two << 2));
+              do { parp = (u32 *) (((u32) inline_fn((u32 *) 0x03002700)) + (two << 2)); } while (0);
               if ((inline_fn(parp) & mask) <= (childval & mask))
               {
                 break;
@@ -71,7 +71,7 @@ void sub_080C3CA8(void)
               {
                 break;
               }
-              two = child;
+              do { two = child; } while (0);
             }
 
           }

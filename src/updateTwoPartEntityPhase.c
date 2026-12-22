@@ -2,9 +2,9 @@ extern s32 scaleByRandom(s32 a);
 extern void setGameStatusBit(s32 a);
 extern void initCrossfadeGfxState(void);
 extern void sub_080AAB74(u8 a);
-extern void startScriptStep(void *a, void *b, void *c);
+extern void invokeScriptStep(void *a, void *b, void *c);
 extern u8 gMainWorkspace[];
-extern u8 gScriptCmdCallbackTable[];
+extern u8 gScriptCallbackTable[];
 
 /* Per-frame update for a two-part entity: mirror two input flags onto its child
  * objects, count down a random timer that toggles the active phase (firing a
@@ -37,8 +37,8 @@ extern u8 gScriptCmdCallbackTable[];
           *(u16 *)(world + 0x3C) = 2;
           initCrossfadeGfxState();
           *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
-          { u8 *effectTable = gScriptCmdCallbackTable;
-            startScriptStep(self + 0x18, self + 0x22, (void *)*(u32 *)effectTable); } }
+          { u8 *effectTable = gScriptCallbackTable;
+            invokeScriptStep(self + 0x18, self + 0x22, (void *)*(u32 *)effectTable); } }
       }
       skip_tail: ; }
 }

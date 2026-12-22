@@ -1,6 +1,6 @@
-extern void sub_08097E38(s32, s32, s32, s32);
-extern void sub_08097EF4(s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void uploadPaletteBlock(s32, s32, s32, s32);
+extern void uploadObjPaletteBlock(s32, s32, s32, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Set entity palette from custom palette or default tables, advancing its animation slot. */ void updateEntityPalette(u8 *entity) {
     s32 paletteSrc = 0;
@@ -14,17 +14,17 @@ extern void startScriptStep(void *, void *, s32);
         case 6: paletteSrc = 0x0841FC24; break;
         }
         if (!(*(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) & 1)) {
-            sub_08097E38(1, paletteSrc, 0, 1);
-            sub_08097EF4(1, paletteSrc, 0, 1);
+            uploadPaletteBlock(1, paletteSrc, 0, 1);
+            uploadObjPaletteBlock(1, paletteSrc, 0, 1);
         }
     } else {
-        sub_08097E38(1, 0x0841FBA4, 0, 1);
-        sub_08097EF4(1, 0x0841FB84, 0, 1);
+        uploadPaletteBlock(1, 0x0841FBA4, 0, 1);
+        uploadObjPaletteBlock(1, 0x0841FB84, 0, 1);
         *(s8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
         {
             const u32 *animTable = (const u32 *)0x08671BC0;
             void *animSlot = entity + 0x18;
-            startScriptStep(animSlot, entity + 0x22, *animTable);
+            invokeScriptStep(animSlot, entity + 0x22, *animTable);
         }
     }
 }

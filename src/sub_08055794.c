@@ -21,5 +21,5 @@ void sub_08055794(void *arg0)
   *((u16 *) (timers + 6)) = 40 ^ (*((u16 *) (timers + 6)));
   ((u8 *) (actor + ((*((s16 *) (actor + 0x22))) * 2)))[0x19] = zero_byte();
   handlerTable = (void **) 0x08671BB0;
-  startScriptStep(actor + sign, actor + 0x22, *handlerTable);
+  invokeScriptStep(actor + sign, actor + 0x22, *handlerTable);
 }

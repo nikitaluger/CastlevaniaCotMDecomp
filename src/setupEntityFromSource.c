@@ -1,7 +1,7 @@
 void allocWorkSlot(void *, s32, s32, s32);
 s32 scaleByRandom(s32);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Set up an entity from a source object: map the source's kind to a work type,
  * seed a randomized work parameter, reset the state timer and dispatch a state. */
@@ -39,7 +39,7 @@ void startScriptStep(void *, void *, s32);
     handlerSlot = (u32 *)0x08671BB0;
     stateByte = self + 0x18;
     stateIdxPtr = self + 0x22;
-    startScriptStep(stateByte, stateIdxPtr, *handlerSlot);
+    invokeScriptStep(stateByte, stateIdxPtr, *handlerSlot);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     stateByte += *(s16 *)(self + 0x22) * 2;
     sub_080C31E0(self, *(void **)(*(u8 *)stateByte * 4 + *(u32 *)(self + 0x14)));

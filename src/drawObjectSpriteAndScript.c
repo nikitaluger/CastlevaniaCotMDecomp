@@ -3,12 +3,12 @@ extern struct S02025FF0 gMainWorkspace;
 struct S03000830 { u8 _0[4]; u16 f4; u16 f6; };
 extern struct S03000830 gCrossfadeGfxState;
 extern u8 gCameraState[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 extern void sub_08005E80(u16);
 extern void resetActionResultState(u8 *, u8 *, u8 *, u8 *);
 extern void sub_0806C6B0(u8 *, u8 *, u8 *, u8 *);
-extern void startScriptStep(u8 *, u8 *, u32);
+extern void invokeScriptStep(u8 *, u8 *, u32);
 
 /* Draw an object's sprite within the graphics pass; in one particular scene
  * state also update the display setup, play a sound and advance its script. */
@@ -36,8 +36,8 @@ extern void startScriptStep(u8 *, u8 *, u32);
         state->f14A8 = 0;
         sub_08005E80(0xDD << 1);
         *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = zero;
-        table = &gScriptCmdCallbackTable;
-        startScriptStep(obj + 0x18, obj + 0x22, *table);
+        table = &gScriptCallbackTable;
+        invokeScriptStep(obj + 0x18, obj + 0x22, *table);
     }
     sub_0806C6B0(obj, sprite, gfxData, gfxData);
 }

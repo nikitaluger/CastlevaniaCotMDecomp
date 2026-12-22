@@ -8,7 +8,7 @@ void applySpritePaletteVariant(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 checkActorViewBounds(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
-void sub_0802B178(void *, void *);
+void applyAnimationOffsetTable(void *, void *);
 void sub_080C31E0(void *, void *);
 void sub_080C31E8(void *, void *, s32, void *);
 extern void *gScriptEventCallbackTable;
@@ -63,6 +63,6 @@ void updateChildSprite(void *obj) {
         stepAnimationTrack(sprite, ownerWork);
         moveObjectHorizontally(owner, 0x80000, 0x80000);
     }
-    sub_0802B178(sprite, owner);
+    applyAnimationOffsetTable(sprite, owner);
     sub_08013C8C(obj, sprite);
 }

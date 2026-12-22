@@ -3,12 +3,12 @@ extern void unlinkAndFreeObject(void *);
 extern void cleanupFailedEffectSpawn(void *);
 extern u32 scalePercentSaturate16(u32, u32);
 extern void startEffectTimer(void *, u32, void *);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 extern void sub_080C31E0(void *, u32);
 extern void releaseActorEffectParts(void);
 extern u8 gGameStatus[];
 extern u8 D_084DFF10[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 struct Sprite
 {
   u8 pad0;
@@ -158,8 +158,8 @@ void sub_0807B1C4(struct Obj *arg0)
   ;
   *((((u8 *) r6) + (r6->idx * 2)) + 0x19) = 0;
   {
-    const u32 *D_08671BB0_ptr = &gScriptCmdCallbackTable;
-    startScriptStep(inline_fn(r6), (void *) (&r6->idx), *D_08671BB0_ptr);
+    const u32 *D_08671BB0_ptr = &gScriptCallbackTable;
+    invokeScriptStep(inline_fn(r6), (void *) (&r6->idx), *D_08671BB0_ptr);
   }
   new_var = r6->idx;
   *((((u8 *) r6) + (new_var * 2)) + 0x19) = (*((((u8 *) r6) + (new_var * 2)) + 0x19)) + 1;

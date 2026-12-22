@@ -59,7 +59,7 @@ extern u8 D_080CF9DC[];
 extern u8 D_080CF9FC[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, u32, u32, u32);
 extern s32 findKindIndex(s32);
@@ -72,7 +72,7 @@ extern void updateFacingFlipTimer(u8 *, u8 *, u16 *, s32, s32);
 extern s32 getSpriteFacingSign(u8 *);
 extern void sub_0804E410(void *);
 extern void sub_080C31E0(void *, u32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 struct __rows_ext_4
 {
   char pad[0x8];
@@ -236,7 +236,7 @@ int __repair_constant = 8;
   entity->flags |= 0x1000;
   ext = (u8 *) (((u32) entity) + (((u32) entity->step) * 2));
   ext[0x19] = 0;
-  startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, gScriptCmdCallbackTable[0]);
+  invokeScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, gScriptCallbackTable[0]);
   ext[0x19] = (u8) (ext[0x19] + 1);
   ext = (((u8 *) entity) + (((u32) entity->step) * 2)) + 0x18;
   do

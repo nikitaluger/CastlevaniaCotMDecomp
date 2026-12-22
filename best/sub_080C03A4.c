@@ -4,7 +4,7 @@ void sub_080BF7C8(void);
 void sub_080C0614(s32);
 void sub_080C076C(s32);
 void sub_080C08D0(s32);
-void sub_080C0A44(void *, s32, u8);
+void openMusicPlayer(void *, s32, u8);
 void sub_080C2F1C(s32, s32, s32);
 
 void sub_080C03A4(void)
@@ -27,7 +27,7 @@ void sub_080C03A4(void)
             u32 base4 = (u32)base + 4;
             s32 arg1 = *(s32 *)(offset + base4);
             u8 arg2 = *(u8 *)((u8 *)ptr + 8);
-            sub_080C0A44(obj, arg1, arg2);
+            openMusicPlayer(obj, arg1, arg2);
             *(s32 *)((u8 *)obj + 0x18) = 0x03003000;
             ptr = (void *)((u8 *)ptr + 0xC);
             offset += 0xC;

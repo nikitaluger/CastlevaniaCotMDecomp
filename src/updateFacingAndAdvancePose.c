@@ -8,7 +8,7 @@ extern struct S_02025FF0 gMainWorkspace;
 s32 nextRandomWord(void);
 s32 getAngleFromDelta(s32 a, s32 b);
 s32 sub_080C31E0(void *arg0, s32 a);
-s32 startScriptStep(void *a, void *b, s32 c);
+s32 invokeScriptStep(void *a, void *b, s32 c);
 struct S_3C
 {
   u8 _0[8];
@@ -46,7 +46,7 @@ struct S_48
   {
     s32 *scriptTable = (s32 *) 0x08671BB0;
     u8 *poseBase = self + 0x18;
-    startScriptStep(poseBase, self + 0x22, *scriptTable);
+    invokeScriptStep(poseBase, self + 0x22, *scriptTable);
   }
   {
     u8 *p;

@@ -3,7 +3,7 @@ extern void playSoundAndLoadTiles(u16, u16, s32);
 extern void redrawMenuEntry(s32, s32, void *);
 extern void sub_0800BDBC(void *, void *, u32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u16 gCameraState[];
 extern u16 gMenuSoundTable[];
 
@@ -64,7 +64,7 @@ void updateSaveMenuActor(void *arg0) {
     *(u8 *)(bytes + *(s16 *)(bytes + 0x22) * 2 + 0x19) = 0;
     callbacks = (s32 *)0x08671BB0;
     timerEntry = bytes + 0x18;
-    startScriptStep(timerEntry, bytes + 0x22, *callbacks);
+    invokeScriptStep(timerEntry, bytes + 0x22, *callbacks);
     (*(u8 *)(bytes + *(s16 *)(bytes + 0x22) * 2 + 0x19))++;
     timerEntry += *(s16 *)(bytes + 0x22) * 2;
     sub_080C31E0(bytes, *(s32 *)((u8 *)*(void **)(bytes + 0x14) + *timerEntry * 4));

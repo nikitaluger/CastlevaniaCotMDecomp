@@ -1,11 +1,11 @@
-extern void sub_0803B194(void *);
+extern void enableThreeGraphicSlots(void *);
 extern void sub_080113A8(void *, void *);
 extern void executeMoveCommand(void *, s32, s32);
 extern void sub_08012704(s32, s32, s32, s32, void *);
 extern s32 findFloorOffset(s32, s32, s32);
 extern void *spawnBudgetedEffect(s32, s32);
 extern void sub_080931E4(void *, void *, s32);
-extern void sub_0803B140(u32, void *, void *, void *);
+extern void lookupAndCopyPoseAttrs(u32, void *, void *, void *);
 extern u8 gMainWorkspace[];
 
 struct sub_08036304_Result {
@@ -27,7 +27,7 @@ void sub_08036304(void *entity) {
     struct sub_08036304_Result res;
     void *target;
 
-    sub_0803B194(component + 0x54);
+    enableThreeGraphicSlots(component + 0x54);
     sub_080113A8(sprite, animator);
     if (*(u16 *)((u8 *)sprite + 0x28) == 0x1C && *(u8 *)(pose + 0x18) == 0) {
         if (*(u16 *)((u8 *)sprite + 2) & 0x10)
@@ -72,5 +72,5 @@ set_state:
             ((void (*)(void *, void *))(*(u32 *)0x080CEF8A))(self + 0x18, self + 0x22);
         }
     }
-    sub_0803B140(3, sprite, pose + 0xC, (void *)0x080CEF8A);
+    lookupAndCopyPoseAttrs(3, sprite, pose + 0xC, (void *)0x080CEF8A);
 }

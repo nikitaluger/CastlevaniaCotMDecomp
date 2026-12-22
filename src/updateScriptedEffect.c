@@ -3,7 +3,7 @@ extern void copyPoseAttrs(void *, void *);
 extern void setAnimationFrame(s32, void *, u16, u8);
 extern void stepAnimationTrack(s32, void *);
 extern void spawnEffectSprites(u16 *, void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 gScriptedEffectPartAttrs[];
 
 /* Move the effect object, advance its animation, and on animation trigger spawn the effect sprites. */ void updateScriptedEffect(u8 *effect) {
@@ -36,7 +36,7 @@ extern u8 gScriptedEffectPartAttrs[];
         copyPoseAttrs(*(void **)(target + 0x28), (void *)(gScriptedEffectPartAttrs + *(u8 *)(targetState + 4) * 8));
         *(u8 *)(effect + *(s16 *)(effect + 0x22) * 2 + 0x19) = 0;
         handlerTable = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-        startScriptStep((u8 *)effect + 0x18, (u8 *)effect + 0x22, *handlerTable);
+        invokeScriptStep((u8 *)effect + 0x18, (u8 *)effect + 0x22, *handlerTable);
     }
     spawnEffectSprites((u16 *)parentObj, target, targetState);
 }

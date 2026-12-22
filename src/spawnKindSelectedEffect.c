@@ -13,15 +13,15 @@ extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void releaseEffectState(void);
 extern void unregisterEffectEntity(u8 *);
 /* Indirect-call trampolines: _call_via_r1 calls its second argument with the first,
- * startScriptStep calls its third argument with the first two. */
+ * invokeScriptStep calls its third argument with the first two. */
 extern void _call_via_r1(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 
 extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct FixedEffectScroll gCameraState;
 extern struct KindEffectGfxEntry gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 
 void spawnKindSelectedEffect(struct KindEffectEntity *entity) {
     u8 *sprite;
@@ -101,6 +101,6 @@ void spawnKindSelectedEffect(struct KindEffectEntity *entity) {
     setAnimationFrame(sprite, gfxState, EFFECT_ANIM_FRAME, 0x01);
     entity->flags |= EFFECT_SPRITE_READY;
     *(u8 *)((u8 *)entity + 2 * entity->stateIndex + 0x19) = zeroWord;
-    callbackTable = gScriptCmdCallbackTable;
-    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
+    callbackTable = gScriptCallbackTable;
+    invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callbackTable);
 }

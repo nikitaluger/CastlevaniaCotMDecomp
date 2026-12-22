@@ -1,10 +1,10 @@
-extern s32 sub_08014A04(void *, s32, s32, s32, s32);
+extern s32 isPointWithinRange(void *, s32, s32, s32, s32);
 extern s32 sub_08014B1C(s32, s32, s32, s32);
 extern s32 sub_080C31E0(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern s32 gTrigFuncTable;
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 extern s32 gScriptStepCallbacks;
 static inline s32 add2(s32 a, s32 b) { return a + b; }
 static inline u16 zeroU16(void) { return 0; }
@@ -32,7 +32,7 @@ static inline u16 zeroU16(void) { return 0; }
   targetX = add2(*((s32 *) baseXPtr), speed * cosVal);
   trigVal = sub_080C31E0(*((u16 *) ((*((u8 **) (motionEx + 0x58))) + 2)), *trigFunc);
   targetY = add2(*((s32 *) (globals + 0x172C)), speed * trigVal);
-  if (sub_08014A04(motion, targetX, targetY, 0x80000, 0x80000) == 1)
+  if (isPointWithinRange(motion, targetX, targetY, 0x80000, 0x80000) == 1)
   {
     u8 *attackState = motion + 0x74;
     s32 z = 0;
@@ -50,7 +50,7 @@ static inline u16 zeroU16(void) { return 0; }
       *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) = (u8) zz;
     }
     successFunc = (s32 *) 0x08671BB0;
-    startScriptStep(entity + 0x18, entity + 0x22, *successFunc);
+    invokeScriptStep(entity + 0x18, entity + 0x22, *successFunc);
     return;
   }
   {

@@ -1,4 +1,4 @@
-extern void sub_08097EF4(s32, s32, s32, s32);
+extern void uploadObjPaletteBlock(s32, s32, s32, s32);
 extern void sub_08097F70(s32, s32);
 extern u16 D_0866FDE4[];
 extern u8 D_080CDAA8[];
@@ -23,7 +23,7 @@ void sub_080A0340(void *arg0, s32 variant) {
     assetIndex = *entry;
     palState[3] = assetIndex;
     assets = D_080CDAA8;
-    sub_08097EF4(0, *(s32 *)(assets + (u32)((*entry) << 4)), 3, 1);
+    uploadObjPaletteBlock(0, *(s32 *)(assets + (u32)((*entry) << 4)), 3, 1);
     {
         u16 assetIndex2;
         u32 assetOffset;

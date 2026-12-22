@@ -1,7 +1,7 @@
 s32 scaleByRandom(s32);
 s32 randomSignedOffset(s32);
 s32 signedRemainder(s32, s32);
-void sub_08054E88(s32, s32, s32, s32, s32, s32);
+void spawnEffectObject(s32, s32, s32, s32, s32, s32);
 
 struct S_Tbl546F0 {
     u8 pad0;
@@ -54,7 +54,7 @@ extern s32 gMainWorkspace[];
     velY = 0x8000 - scaleByRandom(0x20000);
     angle = signedRemainder(gMainWorkspace[1575], 7);
     sp0 = (s32)(s16)angle;
-    sub_08054E88(spawnX, spawnY, velX, velY, sp0, (s32)(s16)obj->f1C);
+    spawnEffectObject(spawnX, spawnY, velX, velY, sp0, (s32)(s16)obj->f1C);
     if (*(u8 *)((u8 *)self + (s32)self->f22 * 2 + 0x19) > 6) {
         self->f24(self);
     }

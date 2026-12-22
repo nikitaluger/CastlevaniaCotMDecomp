@@ -1,7 +1,7 @@
 s32 sub_080C36E4(s32, volatile int);
-void sub_08004484(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void sub_08004484(void *arg0, s32 arg1, s32 arg2_in, s32 arg3, s32 arg4)
 {
-  char sp0;
+  s32 arg2;
   s32 sp4;
   s32 sp8;
   s32 sp14;
@@ -39,9 +39,9 @@ void sub_08004484(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   u16 var_r10;
   u16 var_r10_2;
   u16 temp;
-  sp0 = arg1;
   sp4 = arg3;
-  sp10 = *((u16 *) (((char *) arg0) + 0)); temp = 0x100 & sp10;
+  arg2 = arg2_in;
+  do { sp10 = *((u16 *) (((char *) arg0) + 0)); } while (0); do { temp = 0x100 & sp10; } while (0);
   if (!temp)
   {
     s32 sp30_arm;
@@ -83,11 +83,11 @@ void sub_08004484(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
       if (var_r3_2 <= arg4)
       {
         sp24 = ((s32) (0x20 & var_r3_2)) >> sp20;
-        var_r2 = var_r3_2 >> 2;
+        do { var_r2 = var_r3_2 >> 2; } while (0);
         if ((*((u16 *) (((char *) arg0) + 0))) & 0x200)
         {
-          var_r10 = 1;
           temp_r4 = *((s16 *) (((char *) arg0) + 0x12));
+          var_r10 = 1;
           sp30_arm = var_r3_2;
           var_r2 = sub_080C36E4(var_r2, temp_r4);
           if (var_r2 < 0)
@@ -107,8 +107,8 @@ void sub_08004484(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
             var_r10 = 1;
           }
         }
-        temp_r8 = sp28 + (((*((s16 *) (((char *) arg0) + 0x10))) * var_r2) * 2);
-        var_r5 = sp0;
+        do { temp_r8 = sp28 + (((*((s16 *) (((char *) arg0) + 0x10))) * var_r2) * 2); } while (0);
+        var_r5 = arg1;
         sp2C_arm = var_r3_2 + 1;
         if (var_r5 <= sp4)
         {
@@ -167,7 +167,7 @@ void sub_08004484(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   temp_r1_2 = 0x10 << (((u16) (*((u16 *) (((char *) arg0) + 2)))) >> 0xE);
   spC = temp_r1_2;
   sp8 = temp_r1_2 - 1;
-  sp10 = *((s32 *) (((char *) arg0) + 4));
+  do { sp10 = *((s32 *) (((char *) arg0) + 4)); } while (0);
   var_r3_2 = arg2;
   if ((var_r3_2 - 1) >= arg4)
   {
@@ -201,7 +201,7 @@ void sub_08004484(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   }
   temp_r8_2 = (*((s32 *) (((char *) arg0) + 0xC))) + (((*((s16 *) (((char *) arg0) + 0x10))) * var_r2_3) * 2);
   temp_r9_2 = (*((s32 *) (((char *) arg0) + 0x14))) + (spC * (var_r3_2 & sp8));
-  var_r5_2 = sp0;
+  var_r5_2 = arg1;
   sp2C = var_r3_2 + 1;
   if (var_r5_2 <= sp4)
   {

@@ -1,7 +1,7 @@
 void sub_08005E80(s32);
 void sub_08014414(void *);
 void sub_08051D3C(void *, void *, u16, s32);
-void sub_0808DBF8(s32, s32, s32);
+void spawnEffectAt(s32, s32, s32);
 void spawnVariant2Effect(s32, s32, s32);
 void sub_080C31E0(void *, s32);
 
@@ -24,7 +24,7 @@ void sub_080C31E0(void *, s32);
     *(u16 *)body48 = (*(u16 *)body48 + 0x12) & 0xFF;
     if ((*(u8 *)((u8 *)self + (*(s16 *)((u8 *)self + 0x22)) * 2 + 0x19) & 3) == 0) {
         sub_08005E80(0x88);
-        sub_0808DBF8(*(s32 *)((u8 *)body + 8), *(s32 *)((u8 *)body + 0xC) + (0x80 << 12), 8);
+        spawnEffectAt(*(s32 *)((u8 *)body + 8), *(s32 *)((u8 *)body + 0xC) + (0x80 << 12), 8);
     }
     if (*(u8 *)((u8 *)self + (*(s16 *)((u8 *)self + 0x22)) * 2 + 0x19) == 0xB4) {
         spawnVariant2Effect(*(s32 *)((u8 *)body + 8), *(s32 *)((u8 *)body + 0xC) + (0x80 << 12), 8);

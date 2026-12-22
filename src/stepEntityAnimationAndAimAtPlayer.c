@@ -1,13 +1,13 @@
 struct S_02025FF0_40830 { u8 _0[0x174C]; u32 f174C; u32 f1750; };
 extern struct S_02025FF0_40830 gMainWorkspace;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern s32 nextRandomWord(void);
 extern s32 getAngleFromDelta(s32, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void stepAnimationTrack(void *, void *);
 extern void setPolarOffset(void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 /* Step the entity's animation; when its track flags request it, aim a movement
  * at the player with a random bias, copy the sprite attribute and advance the
@@ -44,7 +44,7 @@ extern void startScriptStep(void *, void *, void *);
               u8 zero = 0;
               *(u16 *)gfxCopy = spriteAttr;
               (entity + *(s16 *)(entity + 0x22) * 2)[0x19] = zero; }
-            { void **handlerTable = &gScriptCmdCallbackTable; startScriptStep(entity + 0x18, entity + 0x22, *handlerTable); }
+            { void **handlerTable = &gScriptCallbackTable; invokeScriptStep(entity + 0x18, entity + 0x22, *handlerTable); }
         }
     }
 }

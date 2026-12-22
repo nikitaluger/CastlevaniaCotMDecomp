@@ -1,9 +1,9 @@
 extern s32 getAngleFromDelta(s32, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct S_02025FF0_174C { u8 _0[0x174C]; u32 x; u32 y; };
 extern struct S_02025FF0_174C gMainWorkspace;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 struct Z { u32 w; u8 b; };
 
 /* Animate the sprite (frame 0x0B until started, then 0x0E) and, when flag 1
@@ -72,8 +72,8 @@ void updateTrackingEffectStep(u8 *actor)
             *((actor + (stepIndex * 2)) + 0x19) = clearByte;
         }
         {
-            void **timerHandler = &gScriptCmdCallbackTable;
-            startScriptStep(actor + 0x18, actor + 0x22, (s32) (*timerHandler));
+            void **timerHandler = &gScriptCallbackTable;
+            invokeScriptStep(actor + 0x18, actor + 0x22, (s32) (*timerHandler));
         }
     }
 }

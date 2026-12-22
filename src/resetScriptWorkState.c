@@ -1,4 +1,4 @@
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Reset the global work-state block at 0x02025FF0+0x1800 (two 0xFFFF fields,
  * a counter and a set of flags), clear the actor's current script byte, then
@@ -32,6 +32,6 @@ void startScriptStep(void *, void *, s32);
 
     {
         s32 *callbackArg = (s32 *)0x08671BB0;
-        startScriptStep(actor + 0x18, actor + 0x22, *callbackArg);
+        invokeScriptStep(actor + 0x18, actor + 0x22, *callbackArg);
     }
 }

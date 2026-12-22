@@ -10,7 +10,7 @@ extern void loadStateGraphicsSet(u8 *a);
 extern void sub_0800EDAC(s32 a);
 extern void loadMenuGfx(s32 a);
 extern void copyBytes(u8 *src, u8 *dst, s32 n);
-extern void startScriptStep(u8 *a, u8 *b, u32 fn);
+extern void invokeScriptStep(u8 *a, u8 *b, u32 fn);
 extern void sub_080C31E4(u8 *a, u8 *b, u32 fn);
 extern void sub_080C31E8(u8 *a, u8 *b, u32 fn, s32 c);
 extern void sub_080C31E0(u8 *a, u32 fn);

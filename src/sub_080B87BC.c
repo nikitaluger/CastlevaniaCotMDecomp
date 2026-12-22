@@ -1,5 +1,5 @@
 void stepAnimationTrack(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Keep the linked body's animation in sync with its sprite; when the body's
  * hitbox reports contact (bit 1), raise the hit flag, clear this script step's
@@ -16,7 +16,7 @@ void sub_080B87BC(void *arg0) {
         *(u8 *)(actor + (*(s16 *)(actor + 0x22) * 2) + 0x19) = zero;
         {
             s32 *advanceCb = (s32 *)0x08671BB0;
-            startScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
+            invokeScriptStep(actor + 0x18, actor + 0x22, *advanceCb);
         }
     }
 }

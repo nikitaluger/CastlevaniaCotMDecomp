@@ -1,6 +1,6 @@
 extern s32 sub_080ACCA4(s32, s32, void *, void *);
 extern void spawnTimedRandomEffect(u8, void *);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 
 /* Effect-actor update: tick the animation table, apply action-byte flags, map the
  * body kind to a child direction flag, run two hit checks, and advance the
@@ -43,7 +43,7 @@ extern void startScriptStep(void *, void *, u32);
         arg0[stepIdx * 2 + 0x19] = 0;
         {
             u32 litbase = (u32)0x08671BB0;
-            startScriptStep(arg0 + 0x18, arg0 + 0x22, *(u32 *)litbase);
+            invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *(u32 *)litbase);
         }
     }
 }

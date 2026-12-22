@@ -3,7 +3,7 @@ extern s32 sub_0800168C(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
 extern void sub_080C31E4(void *, void *, s32);
 extern void sub_08096794(void);
-extern void sub_080967BC(void);
+extern void updateSpawnedEffect(void);
 extern s32 sub_0809683C(void);
 extern void sub_0801131C(void *, void *, s32);
 extern void sub_08011368(void *, void *, s16, s32);
@@ -136,7 +136,7 @@ void sub_080960F4(struct Arg96104 *owner)
   sub->fC = logic->fC;
   sub->f10 = zero;
   sub->f12 = 1;
-  owner->f9C = sub_080967BC;
+  owner->f9C = updateSpawnedEffect;
   sub_08011368(sprite, coords, D_08100B1C[logic->f48], 1);
   sub_08005E80(0x1BE);
   {

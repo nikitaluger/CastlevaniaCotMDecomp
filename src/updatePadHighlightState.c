@@ -1,6 +1,6 @@
 extern void forceAnimationFrame(void *, void *, u16, u8);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Toggle the pad's highlight state, reposition its body relative to a tracked entity, and advance its script step. */ void updatePadHighlightState(void *arg0) {
     u8 *self = arg0;
@@ -28,7 +28,7 @@ extern void startScriptStep(void *, void *, s32);
             {
                 s32 *scriptTable = (s32 *)0x08671BB0;
                 u8 *stepData = self + 0x18;
-                startScriptStep(stepData, self + 0x22, *scriptTable);
+                invokeScriptStep(stepData, self + 0x22, *scriptTable);
                 stepIndex = *(s16 *)(self + 0x22);
                 *(u8 *)(self + stepIndex * 2 + 0x19) += 1;
                 stepIndex = *(s16 *)(self + 0x22);

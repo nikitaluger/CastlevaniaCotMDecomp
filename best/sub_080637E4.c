@@ -3,7 +3,7 @@
  * select the "form" transition, and the delayed-step tail. */
 extern s32 syncViewPosition(u8 *, u8 *);
 extern void resetActionResultState(void *, u8 *, u8 *, u8 *);
-extern s32 sub_0806B5B0(void *, u8 *, u8 *, u8 *);
+extern s32 tryActorInteraction(void *, u8 *, u8 *, u8 *);
 extern s32 getTileAttrAtPos(u8 *, s32, s32);
 extern void setEntityForm(u8 *, u8 *, s32);
 extern s32 stepDelayTimer(u8 *, u8 *);
@@ -90,7 +90,7 @@ setBit:
         *(u16 *)(ctx + 2) |= 0x10;
     }
 skipSet:
-    if (sub_0806B5B0(obj, ctx, st, pos) != 0) goto tail;
+    if (tryActorInteraction(obj, ctx, st, pos) != 0) goto tail;
 
     if (gMainWorkspace.f24 != 0) {
         mask = gMainWorkspace.f2A;

@@ -1,7 +1,7 @@
 extern void forceAnimationFrame(void *sprite, void *animData, u16 anim, u8 arg);
 extern void sub_080C31E0(void *arg, void *func);
-extern void startScriptStep(void *stepData, void *stepIndex, s32 callback);
-extern u32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *stepData, void *stepIndex, s32 callback);
+extern u32 gScriptCallbackTable;
 inline int inline_fn(u8 *arg0)
 {
   return (*((s16 *) (arg0 + 0x22))) * 2;
@@ -42,8 +42,8 @@ inline int inline_fn(u8 *arg0)
     }
     while (i <= 0x31);
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
-    scriptCb = &gScriptCmdCallbackTable;
-    startScriptStep(stepData, stepIndex, *scriptCb);
+    scriptCb = &gScriptCallbackTable;
+    invokeScriptStep(stepData, stepIndex, *scriptCb);
     (*((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)))++;
     stepCmd = *((u8 *) (stepData + inline_fn(self)));
     sub_080C31E0(self, *((void **) ((*((u8 **) (self + 0x14))) + (stepCmd * 4))));

@@ -2,7 +2,7 @@
  * refresh its animation, and either clear a script sub-state byte and fire the
  * arrival callback, or turn toward the target and latch the sub-state flag. */
 extern s32 setAnimationFrame(s32, s32, s32, s32);
-extern s32 sub_08014A04(s32, s32, s32, s32, s32);
+extern s32 isPointWithinRange(s32, s32, s32, s32, s32);
 extern s32 sub_08014A6C(s32, s32, s32, s32);
 extern void sub_08014B1C(s32, s32, s32, s32);
 extern void _call_via_r3(void *, void *, s32, s32);
@@ -44,7 +44,7 @@ extern void _call_via_r3(void *, void *, s32, s32);
     }
     else
     {
-        if (sub_08014A04((s32)motion, targetX, targetY, 0x100000, 0x100000) == 1)
+        if (isPointWithinRange((s32)motion, targetX, targetY, 0x100000, 0x100000) == 1)
         {
             *(s16 *)(steer + 0x10) = 1;
         }

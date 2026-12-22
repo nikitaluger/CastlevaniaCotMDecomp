@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sub_0808DBF8(s32, s32, s32);                /* extern */
+M2C_UNK spawnEffectAt(s32, s32, s32);                /* extern */
 M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
 
 /* Spawn a kind-1 effect at the anchor's position shifted down by 0xB0000
@@ -21,6 +21,6 @@ void sub_08053634(void *obj) {
     void *anchor;
 
     anchor = M2C_FIELD(obj, void **, 0x3C);
-    sub_0808DBF8(M2C_FIELD(anchor, s32 *, 8), M2C_FIELD(anchor, s32 *, 0xC) + 0xB0000, 8);
+    spawnEffectAt(M2C_FIELD(anchor, s32 *, 8), M2C_FIELD(anchor, s32 *, 0xC) + 0xB0000, 8);
     sub_080C31E0(obj, M2C_FIELD(obj, s32 *, 0x24));
 }

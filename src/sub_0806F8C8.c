@@ -4,13 +4,13 @@ extern u8 D_08472AF0[];
 extern u32 D_08671BB0;
 
 extern s32 sub_0806D518(void *, void *, void *);
-extern void sub_080719EC(void *, void *, void *);
+extern void spawnPendingEffect(void *, void *, void *);
 extern u16 sub_08007DD8(s32, s32, s32);
 extern void sub_0806D588(void *, void *);
 extern void sub_08003A6C(void *, s32, void *);
 extern s32 sub_08003740(void *, void *);
 extern void sub_08005E80(s32);
-extern s32 startScriptStep(void *, s32, s32);
+extern s32 invokeScriptStep(void *, s32, s32);
 extern void sub_0806D2F8(void *, void *);
 
 void sub_0806F8C8(void *arg0) {
@@ -29,7 +29,7 @@ void sub_0806F8C8(void *arg0) {
         return;
     }
 
-    sub_080719EC(r6, r4, r4);
+    spawnPendingEffect(r6, r4, r4);
     r1 = *(s32 *)((u8 *)r4 + 0x48);
     r7 = (u8 *)r5 + 0x30;
 
@@ -68,7 +68,7 @@ if (t != 0) goto __repair_rows;
     if (r5c == 0) {
         { void *__fence_r7; { __fence_r7 = r7; } sub_08003A6C(__fence_r7, 0, (void *)D_08472AF0); }
         *(u8 *)((u8 *)r6 + (*(s16 *)((u8 *)r6 + 0x22)) * 2 + 0x19) = (u8)r5c;
-        { const u32 *D_08671BB0_ptr = &D_08671BB0; startScriptStep((u8 *)r6 + 0x18, (s32)((u8 *)r6 + 0x22), *D_08671BB0_ptr); }
+        { const u32 *D_08671BB0_ptr = &D_08671BB0; invokeScriptStep((u8 *)r6 + 0x18, (s32)((u8 *)r6 + 0x22), *D_08671BB0_ptr); }
     }
 
     sub_08003740(r7, r8);

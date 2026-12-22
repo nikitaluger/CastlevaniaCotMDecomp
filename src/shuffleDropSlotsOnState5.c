@@ -1,8 +1,8 @@
 u16 scaleByRandom(s32);
 void sub_0805030C(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 /* On animation state 5/count 1, roll random values, shuffle the actor's 10-slot table, then end the state. */
 /* On animation state 5/count 1, roll random values, shuffle the actor's 10-slot table, then end the state. */ void shuffleDropSlotsOnState5(void *arg0)
@@ -39,6 +39,6 @@ extern u32 gScriptCmdCallbackTable[];
             s32 slot = *(s16 *)(self + 0x22);
             *(u8 *)(self + slot * 2 + 0x19) = 0;
         }
-        startScriptStep(cbArg0, cbArg1, gScriptCmdCallbackTable[0]);
+        invokeScriptStep(cbArg0, cbArg1, gScriptCallbackTable[0]);
     }
 }

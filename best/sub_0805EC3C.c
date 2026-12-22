@@ -2,7 +2,7 @@ extern void *allocSpriteObject(void);
 extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_0805EF90(void);
 struct Sprite5EC3C { u8 _0; u8 f1; u8 f2; u8 f3; u16 f4; u16 f6; u16 f8; u16 fA; u16 fC; u16 fE; u32 f10; u16 f14; };
 struct Ent5EC3C { u8 _0[8]; s32 f8; s32 fC; u8 _10[8]; s32 f18; u8 _1C[8]; s32 f24; struct Sprite5EC3C *f28; };
@@ -14,7 +14,7 @@ extern struct { u8 _0[0x2C]; u16 f2C; } gGfxIdIndexTable;
 extern vu32 D_040000D4[];
 extern u8 gSpriteGfxInfoTable[];
 extern u8 gSpriteGfxTileBank[];
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 void sub_0805EC3C(struct Arg5EC3C *arg0)
 {
     u8 *__base_D_0865E2F4;
@@ -27,6 +27,9 @@ void sub_0805EC3C(struct Arg5EC3C *arg0)
     s32 *fp;
     u16 w;
     void *temp;
+    u16 upd1;
+    u16 upd2;
+    u8 upd3;
     temp = arg0->fAC;
     r8ptr = temp;
     obj = allocSpriteObject();
@@ -59,18 +62,17 @@ cont:
     ent->f28->fE = zero;
     ent->f28->f10 = (u32)obj;
     ent->f28->f14 = zero;
-    *(u16 *)obj |= gMainWorkspace.f18C2;
+    *(u16 *)obj = (u16) ((*(u16 *)obj) | gMainWorkspace.f18C2);
     *(u32 *)((u8 *)obj + 0x1C) = 0x80000007;
     {
         u8 *base = (u8 *)&gCameraState;
-        u32 k = 0x1278;
-        *(u32 *)((u8 *)obj + 0x14) = ent->f8 - ((*(u32 *)(base + k + ((gMainWorkspace.f18A8 + 1) << 6)) + 0x8000) & 0xFFFF0000);
+        *(u32 *)((u8 *)obj + 0x14) = ent->f8 - ((*(u32 *)(base + ((u32) (0x1278)) + ((gMainWorkspace.f18A8 + 1) << 6)) + 0x8000) & 0xFFFF0000);
     }
-    do { {
+    { {
         u8 *base = (u8 *)&gCameraState;
         u32 k = 0x127C;
         *(u32 *)((u8 *)obj + 0x18) = ent->fC - ((*(u32 *)(base + k + ((gMainWorkspace.f18A8 + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000);
-    } } while (0);
+    } }
     do { {
         u32 v = gGfxIdIndexTable.f2C << 3;
         u8 *t = gSpriteGfxInfoTable + v;
@@ -84,13 +86,17 @@ cont:
     } } while (0);
     *(u32 *)((u8 *)obj + 0x24) = (u32)0x080D00E4;
     *(u16 *)((u8 *)obj + 0x28) = zero;
-    *(u16 *)obj |= (u16)(w & 0xF000);
+    /*__repair_chain_scope*/do { upd2 = *(u16 *)obj;
+    upd2 |= (u16)(w & 0xF000); } while (0);
+    /*__repair_chain_scope*/do { *(u16 *)obj = upd2; } while (0);
     arg0->f2 |= 0x1000;
     *(u8 *)((u8 *)arg0 + arg0->f22 * 2 + 0x19) = zero;
-    fp = gScriptCmdCallbackTable;
+    fp = gScriptCallbackTable;
     __base_D_0865E2F4 = (u8 *)arg0 + 0x18;
-    startScriptStep(__base_D_0865E2F4, &arg0->f22, *fp);
-    *(u8 *)((u8 *)arg0 + arg0->f22 * 2 + 0x19) += 1;
+    invokeScriptStep(__base_D_0865E2F4, &arg0->f22, *fp);
+    upd3 = *(u8 *)((u8 *)arg0 + arg0->f22 * 2 + 0x19);
+    upd3 += 1;
+    *(u8 *)((u8 *)arg0 + arg0->f22 * 2 + 0x19) = upd3;
     __base_D_0865E2F4 += arg0->f22 * 2;
     sub_080C31E0(arg0, arg0->f14[*__base_D_0865E2F4]);
 }

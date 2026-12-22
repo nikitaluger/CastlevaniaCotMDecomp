@@ -2,7 +2,7 @@ extern s32 randomSignedOffset(s32);
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern s32 findFloorOffset(s32, s32, s32);
 extern void spawnResultObject(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern s32 signedRemainder(s16, s32);
 
 /* On a periodic trigger, spawn two result objects at mirrored offsets; advance
@@ -54,6 +54,6 @@ extern s32 signedRemainder(s16, s32);
         stepCounterPtr = (u8 *) ((((u32) (*((s16 *) (actor + 0x22)))) * 2) + ((u32) actor));
         *((u8 *) (stepCounterPtr + 0x19)) = 0;
         timerHandlers = (s32 *) 0x08671BB0;
-        startScriptStep(actor + 0x18, actor + 0x22, *timerHandlers);
+        invokeScriptStep(actor + 0x18, actor + 0x22, *timerHandlers);
     }
 }

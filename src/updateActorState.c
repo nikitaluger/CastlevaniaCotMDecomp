@@ -4,7 +4,7 @@ extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern s32 sub_0806D588(void *, void *);
 extern void sub_08005E80(s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Update an actor: bail out on the early condition, copy a global value into
  * its sprite, count down a timer and reset its motion when it expires, then
@@ -33,7 +33,7 @@ extern void startScriptStep(void *, void *, s32);
             *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = 0;
             {
                 const u32 *animCmd = (const u32 *)0x08671BB0;
-                startScriptStep(self + 0x18, self + 0x22, *animCmd);
+                invokeScriptStep(self + 0x18, self + 0x22, *animCmd);
             }
         }
         stepDelayTimer((s32)object + 0x20, sprite);

@@ -1,10 +1,10 @@
 struct S_02025FF0 { u8 _[0x18C2]; u16 w; };
 extern struct S_02025FF0 gMainWorkspace;
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 s32 allocWorkSlot(u8 *, s32, s32, s32);
 void *allocSpriteObject(void);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 typedef struct Rec_sub_0808A744_gfx {
     u8 pad0[0x2];
@@ -40,9 +40,9 @@ void sub_0808A744(u8 *arg0)
     gfx->m8 = 0;
     gfx->m2 = gfx->m2 | 0x10;
     *(u8 *)(arg0 + (*(s16 *)(arg0 + 0x22)) * 2 + 0x19) = 0;
-    cbTable = (void **)gScriptCmdCallbackTable;
+    cbTable = (void **)gScriptCallbackTable;
     ctx = arg0 + 0x18;
-    startScriptStep(ctx, arg0 + 0x22, *cbTable);
+    invokeScriptStep(ctx, arg0 + 0x22, *cbTable);
     *(u8 *)(arg0 + (*(s16 *)(arg0 + 0x22)) * 2 + 0x19) += 1;
     frameEntry = ctx + (*(s16 *)(arg0 + 0x22)) * 2;
     opcode = *(u8 *)frameEntry;

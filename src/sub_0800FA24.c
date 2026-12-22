@@ -1,6 +1,6 @@
 extern s8 gMenuState[];
 extern u16 D_080CB214[];
-extern u8 D_086426B4[];
+extern u8 gMenuGfxRecords[];
 
 /* Set a display flag on the actor's sprite, then point its graphics at the
  * 8-byte entry selected by its direction byte (and whether that direction
@@ -32,5 +32,5 @@ void sub_0800FA24(u8 *actor)
   dirSign = (s8)*((u8 *)(actor + 0x44));
   idx = signBit + (dirSign << 2);
   val = *((u16 *)(tbl + idx));
-  *((u32 *)(sprite + 0x24)) = (val << 3) + (u32)(&D_086426B4);
+  *((u32 *)(sprite + 0x24)) = (val << 3) + (u32)(&gMenuGfxRecords);
 }

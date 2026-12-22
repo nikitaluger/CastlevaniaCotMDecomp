@@ -1,4 +1,4 @@
-extern void sub_080C25B8(s32 *src, u32 *dst);
+extern void unpackFloatBits(s32 *src, u32 *dst);
 extern s32 compareDecodedFloats(u32 *a, u32 *b);
 
 /* Decode two float bit patterns and compare them; a NaN or zero operand
@@ -13,8 +13,8 @@ s32 sub_080C2BFC(s32 aBits, s32 bBits) {
 
     aRaw = aBits;
     bRaw = bBits;
-    sub_080C25B8(&aRaw, aParts);
-    sub_080C25B8(&bRaw, bParts);
+    unpackFloatBits(&aRaw, aParts);
+    unpackFloatBits(&bRaw, bParts);
 
     aInvalid = 0;
     if (aParts[0] <= 1)

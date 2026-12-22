@@ -4,14 +4,14 @@ void sub_0806D2D0(void *);
 u16 scalePercentSaturate16(u16, s32);
 void sub_08003A6C(void *, s32, void *);
 void sub_0808449C(void);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u32 D_0202771C;
 extern u8 D_084DFB30[];
 extern u8 D_084DFBC0[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 inline u8 inline_fn()
 {
   return gMainWorkspace[0x14EF];
@@ -90,9 +90,9 @@ inline u8 inline_fn()
     u32 *scriptTableArg;
     scriptIdx = *((s16 *) (actorPtr + 0x22));
     *((u8 *) ((actorPtr + (scriptIdx * 2)) + 0x19)) = 0;
-    scriptTableArg = gScriptCmdCallbackTable;
+    scriptTableArg = gScriptCallbackTable;
     scriptPtr = actorPtr + 0x18;
-    startScriptStep(scriptPtr, actorPtr + 0x22, (void *) (*scriptTableArg));
+    invokeScriptStep(scriptPtr, actorPtr + 0x22, (void *) (*scriptTableArg));
     scriptIdx = *((s16 *) (actorPtr + 0x22));
     *((u8 *) ((actorPtr + (scriptIdx * 2)) + 0x19)) += 1;
     scriptIdx = *((s16 *) (actorPtr + 0x22));

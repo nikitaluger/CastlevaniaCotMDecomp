@@ -4,14 +4,14 @@ extern s16 sub_08013C2C(s32);
 extern void sub_0801131C(void *, void *, s32);
 extern void *sub_08016190(void);
 extern void sub_080C31E0(void *, u32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 extern void sub_080428B8(void);
 extern u16 gSpriteAnimDataTable[];
 extern u16 gEffectGfxTable[];
 extern u16 gSpriteKindTable[];
 extern u16 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 extern u32 D_080CF4FC[];
 extern u32 D_080CF52C[];
 extern u32 D_080CF538[];
@@ -139,7 +139,7 @@ int __repair_constant = 8;
   {
     *((u8 *) (((u8 *) (entity + ((*((s16 *) (entity + 0x22))) * 2))) + 0x19)) = 0U;
   }
-  startScriptStep(entity + 0x18, entity + 0x22, D_080CF538[0]);
+  invokeScriptStep(entity + 0x18, entity + 0x22, D_080CF538[0]);
   {
     u8 *p;
     p = entity + ((*((s16 *) (entity + 0x22))) * 2);

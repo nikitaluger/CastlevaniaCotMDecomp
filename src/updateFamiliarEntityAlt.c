@@ -4,7 +4,7 @@ s32 sub_08013558(void *, void *, void *);
 void spawnContactEffectOnHit(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
 void updateActorWorldPosition(void *);
-void sub_080269A8(void *, s32);
+void setSlotObjectFlags(void *, s32);
 void sub_080C31E8(void *, void *, s32, u32);
 s32 updateObjectDisplayState(void *, void *);
 void sub_080C31E0(u8 *, s32);
@@ -69,7 +69,7 @@ extern u32 gScriptEventCallbackTable[];
         {
             u32 *animFn;
             updateActorWorldPosition(self);
-            sub_080269A8(self, 0x40);
+            setSlotObjectFlags(self, 0x40);
             *((u32 *) (extra + 0x04)) = 0xB60;
             *((u32 *) (anim + 0x14)) = 0;
             t = *((s32 *) (anim + 0x10));

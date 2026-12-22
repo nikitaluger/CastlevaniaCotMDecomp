@@ -1,6 +1,6 @@
 extern s8 gMenuState[];
 extern u16 D_080CB200[];
-extern u8 D_086426B4[];
+extern u8 gMenuGfxRecords[];
 
 /* Set the sprite's 0x40 flag and point its graphic at the tile data for
  * the object's facing, choosing the mirrored variant when the facing
@@ -32,5 +32,5 @@ void sub_0800F9D4(u8 *obj)
   dir = (s8)*((u8 *)(obj + 0x44));
   tileOfs = mirrored + (dir << 2);
   tile = *((u16 *)(tiles + tileOfs));
-  *((u32 *)(sprite + 0x24)) = (tile << 3) + (u32)(&D_086426B4);
+  *((u32 *)(sprite + 0x24)) = (tile << 3) + (u32)(&gMenuGfxRecords);
 }

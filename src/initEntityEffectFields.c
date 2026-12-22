@@ -1,8 +1,8 @@
 extern void releaseActorEffectParts(void);
 extern void startEffectTimer(void *, s32, void *);
 extern void _call_via_r1(void *, void *);
-extern void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 
@@ -51,9 +51,9 @@ extern u8 gMainWorkspace[];
     actionIdx = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + actionIdx * 2 + 0x19) = 0;
 
-    animDef = &gScriptCmdCallbackTable;
+    animDef = &gScriptCallbackTable;
     animList = entity + 0x18;
-    startScriptStep(animList, entity + 0x22, *animDef);
+    invokeScriptStep(animList, entity + 0x22, *animDef);
 
     actionIdx = *(s16 *)(entity + 0x22);
     *(u8 *)(entity + actionIdx * 2 + 0x19) += 1;

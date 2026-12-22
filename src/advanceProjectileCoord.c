@@ -4,7 +4,7 @@ s32 checkGlobalStateChange(void *, void *, void *);
 s32 sub_0806D588(void *, void *);
 void sub_080C31E0(void *, s32);
 s32 getTileTerrainB(s32, s32, s32);
-s32 sub_0808DBF8(s32, s32, s32);
+s32 spawnEffectAt(s32, s32, s32);
 
 /* Object at +0x6C of the entity: an accumulator at +4 and a timer block at +0x20. */
 struct MotionBase {
@@ -54,14 +54,14 @@ extern u8 gTilemapPages[];
     s32 newCoord = motion->coord + m->delta;
     motion->coord = newCoord;
     if ((m->hit->flags & 1) != 0) {
-      sub_0808DBF8(newCoord, m->subCoord, 0);
+      spawnEffectAt(newCoord, m->subCoord, 0);
       sub_080C31E0(entity, entity->handler);
       return;
     }
     {
       u8 *room = gTilemapPages + (gMainWorkspace.roomIndex << 6);
       if ((getTileTerrainB((s32) room, newCoord, m->subCoord) << 16) != 0) {
-        sub_0808DBF8(motion->coord, m->subCoord, 0);
+        spawnEffectAt(motion->coord, m->subCoord, 0);
         sub_080C31E0(entity, entity->handler);
         return;
       }

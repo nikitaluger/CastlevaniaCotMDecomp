@@ -2,10 +2,10 @@ extern s32 _call_via_r1(void *, s32);
 extern void forceAnimationFrame(void *, void *, s32, s32);
 extern void setEffectBehavior(void *, s32);
 extern void loadEffectGfxTile(void);
-extern void sub_0808D0A4(s32);
+extern void SetWorkspaceFlagsByState(s32);
 extern void playSound(s32);
-extern s32 startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable;
+extern s32 invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable;
 
 /*
  * Tears down a companion effect: clears its motion and pending-cancel bits,
@@ -74,7 +74,7 @@ void finalizeCompanionEffect(void *arg0)
     forceAnimationFrame(owner, anim, COMPANION_FINAL_FRAME, 0);
     setEffectBehavior(*(void **)(timers + 0x08), COMPANION_FINAL_BEHAVIOR);
     playSound(COMPANION_FINAL_SFX);
-    sub_0808D0A4(COMPANION_FINAL_PARAM);
+    SetWorkspaceFlagsByState(COMPANION_FINAL_PARAM);
 
     {
         s16 poseIndex = *(s16 *)(self + 0x22);
@@ -84,7 +84,7 @@ void finalizeCompanionEffect(void *arg0)
         u8 *poseBase = self + 0x18;
         u8 *poseIndexPtr = self + 0x22;
         s32 *handlerTable = (s32 *)0x08671BB0;
-        startScriptStep(poseBase, poseIndexPtr, *handlerTable);
+        invokeScriptStep(poseBase, poseIndexPtr, *handlerTable);
     }
     {
         s16 poseIndex = *(s16 *)(self + 0x22);

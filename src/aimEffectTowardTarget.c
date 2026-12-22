@@ -8,7 +8,7 @@ extern struct S_02025FF0 gMainWorkspace;
 s32 getAngleFromDelta(s32, s32);
 void setPolarOffset(void *, s32, s32);
 s32 signOf(s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 /* Aim an effect toward a target position and dispatch the next script step. */ void aimEffectTowardTarget(void *self)
 {
   s32 angle;
@@ -38,7 +38,7 @@ s32 __repair_phase_new_var;
   *((u8 *) ((__repair_phase_new_var + (int)self) + 0x19)) = 0;
   {
     s32 *lit = (s32 *) 0x08671BB0;
-    startScriptStep(((u8 *) self) + 0x18, ((u8 *) self) + 0x22, *lit);
+    invokeScriptStep(((u8 *) self) + 0x18, ((u8 *) self) + 0x22, *lit);
  do { } while (0);
   }
 }

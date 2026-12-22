@@ -4,8 +4,8 @@ extern void sub_0805D92C(s32, s32, s32);
 extern void sub_0805E6A8(s32, s32, u16, s16);
 extern void sub_0805EBB8(s32, s32, u16);
 extern s32 divInt32(s32, s32);
-extern u16 sub_080C3824(u16, s32);
-extern u16 sub_080C389C(u16, s32);
+extern u16 divideUnsigned(u16, s32);
+extern u16 remainderU8(u16, s32);
 extern u8 gMainWorkspace[];
 struct Entry { u8 pad0[0x0C]; u16 unk0C; s16 unk0E; u16 unk10; s16 unk12; };
 void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
@@ -75,8 +75,8 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
             u16 a;
             u16 b;
             t = r10v - 0x37;
-            a = sub_080C389C(t, 10);
-            b = sub_080C3824(t, 10);
+            a = remainderU8(t, 10);
+            b = divideUnsigned(t, 10);
             {
                 u8 *bp;
                 bp = sp0;
@@ -113,8 +113,8 @@ void sub_08013CF4(void *arg0, s32 arg1, s32 arg2)
                 u16 a;
                 u16 b;
                 t = sp4v - 0x37;
-                a = sub_080C389C(t, 10);
-                b = sub_080C3824(t, 10);
+                a = remainderU8(t, 10);
+                b = divideUnsigned(t, 10);
                 {
                     u8 *bp;
                     bp = sp0;

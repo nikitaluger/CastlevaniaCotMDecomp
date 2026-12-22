@@ -1,6 +1,6 @@
 extern u32 gTrigFuncTable[];
 extern void stepAnimationTrack(void *, void *);
-extern void sub_0804ACB0(void *, void *);
+extern void applySpritePose(void *, void *);
 
 typedef s32 (*Fn1)(s32);
 
@@ -19,5 +19,5 @@ void sub_0804AC24(void *actor) {
     *(s32 *)(work + 0xC) = *(s32 *)(work + 0x48) + (wave << 2);
     *(s32 *)(motion + 4) = *(s32 *)(motion + 4) + 0x200;
     stepAnimationTrack(sprite, anim);
-    sub_0804ACB0(work, sprite);
+    applySpritePose(work, sprite);
 }

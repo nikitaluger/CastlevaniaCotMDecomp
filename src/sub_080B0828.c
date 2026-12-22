@@ -3,7 +3,7 @@ extern struct S_02025FF0_1870 gMainWorkspace;
 extern void *spawnBudgetedEffect(void *, s32);
 extern void sub_080C31E0(void *, s32);
 
-void sub_080B074C(s32 arg0, s32 arg1)
+void spawnEffectAtPosition(s32 arg0, s32 arg1)
 {
     void *r = spawnBudgetedEffect((void *)gMainWorkspace.v, 0x1AA);
     if (r != 0) {
@@ -35,7 +35,7 @@ void sub_080B0828(s32 value1, s32 value2, u8 flag)
     }
 }
 
-void sub_080B0860(void)
+void updateType1ABObjects(void)
 {
     void *r4 = *(void **)((u8 *)(void *)gMainWorkspace.v + 0x30);
     while (r4 != 0) {

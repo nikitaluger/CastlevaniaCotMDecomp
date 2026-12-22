@@ -7,7 +7,7 @@ s32 allocWorkSlot(void *, s32, s32, s32);
 void *allocSpriteObject(void);
 void cleanupFailedEffectSpawn(void *);
 void sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 /* Spawn a fresh actor for this script step after a capacity check: inherit the parent's sprite flip bit and a global display value, reset the current slot, then dispatch the next command in the table. */ void spawnScriptChildActor(void *arg0) {
     void *newActor;
     u8 zero;
@@ -30,7 +30,7 @@ void startScriptStep(void *, void *, s32);
     *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = zero;
     {
         s32 *paramPtr = (s32 *)0x08671BB0;
-        startScriptStep(arg0 + 0x18, arg0 + 0x22, *paramPtr);
+        invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *paramPtr);
     }
     {
         u8 *slotPtr = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);

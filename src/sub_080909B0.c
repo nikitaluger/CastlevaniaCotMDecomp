@@ -1,5 +1,5 @@
 extern s32 isGameStatusFlagSet(u16);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct Work { u8 pad[0x14]; s32 velocity; };
 struct MoveState { u8 pad[0x10]; s16 active; };
 
@@ -17,7 +17,7 @@ void sub_080909B0(void *entity) {
         {
             s32 *advanceCb;
             advanceCb = (s32 *)0x08671BB0;
-            startScriptStep(entity + 0x18, entity + 0x22, *advanceCb);
+            invokeScriptStep(entity + 0x18, entity + 0x22, *advanceCb);
         }
     }
 }

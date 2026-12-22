@@ -1,5 +1,5 @@
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct EntryData { u8 _0[6]; u16 angle; };
 
 /* Initialize a scripted object's fixed-point fields from an entry-table record,
@@ -43,7 +43,7 @@ struct EntryData { u8 _0[6]; u16 angle; };
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = zero;
   pTable = (s32 *) 0x08671BB0;
   cmdArgs = self + 0x18;
-  startScriptStep(cmdArgs, self + 0x22, *pTable);
+  invokeScriptStep(cmdArgs, self + 0x22, *pTable);
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
   cmdArgs = cmdArgs + ((*((s16 *) (self + 0x22))) * 2);
   sub_080C31E0(self, *((void **) ((*((u32 *) (self + 0x14))) + ((*((u8 *) cmdArgs)) * 4))));

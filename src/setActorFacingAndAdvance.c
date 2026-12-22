@@ -1,6 +1,6 @@
 extern s32 getAngleFromDelta(s32, s32);
 void sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 extern s32 gActionParamTable[][1];
 extern s32 gActionStepTable[];
 
@@ -25,7 +25,7 @@ extern s32 gActionStepTable[];
     {
       s32 *msgPtr = (s32 *) 0x08671BB0;
       u8 *step = self + 0x18;
-      startScriptStep(step, self + 0x22, *msgPtr);
+      invokeScriptStep(step, self + 0x22, *msgPtr);
       *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
       step += (*((s16 *) (self + 0x22))) * 2;
       sub_080C31E0(self, *((s32 *) ((*((u32 *) (self + 0x14))) + ((*((u8 *) step)) * 4))));

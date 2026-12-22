@@ -42,6 +42,7 @@ typedef struct Node
 } Node;
 s32 probeEntityCollision(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, f32 unused_parameter, Out *out)
 {
+  Res __repair_entry_res;
   Cand cand;
   Res res;
   s32 s4C;
@@ -69,8 +70,7 @@ s32 probeEntityCollision(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, f32 unused_pa
   {
     goto done;
   }
-  do
-  {
+  loop_0: {
     if (sub_08015BA8(node, a0, a1, a2, a3, &s4C, &s50, &res, mask) == 0)
     {
       goto next;
@@ -84,8 +84,9 @@ s32 probeEntityCollision(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, f32 unused_pa
     cand.field14 = a2;
     cand.field18 = a3;
     cand.field1C = &res.field4;
-    temp2 = *((u8 **) (node->owner + 0x9C));
+    do { temp2 = *((u8 **) (node->owner + 0x9C)); } while (0);
     impl = temp2;
+    temp2 = impl;
     if (impl == 0)
     {
       sub_0801604C(&cand);
@@ -102,7 +103,7 @@ s32 probeEntityCollision(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, f32 unused_pa
       out->y = res.field8;
       goto next;
     }
-    y2 = node->cx - node->hx; nx1 = node->cx + node->hx; nx2 = nx1 << 16;
+    y2 = node->cx - node->hx; nx1 = (node->hx) + (node->cx); nx2 = nx1 << 16;
     nx1 = y2 << 16;
     y2 = (node->cy + node->hy) << 16;
     px1 = (prev->cx - prev->hx) << 16;
@@ -146,13 +147,14 @@ s32 probeEntityCollision(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, f32 unused_pa
       }
       if (y2 > py2)
       {
+        __repair_entry_res = res;
         if (nx1 > px1)
         {
           goto next;
         }
-        out->flags = (out->flags | res.field0) & 0xFF77;
-        out->y = res.field8;
-        prev = node;
+        do { out->flags = (out->flags | __repair_entry_res.field0) & 0xFF77;
+        out->y = __repair_entry_res.field8;
+        prev = node; } while (0);
         goto next;
       }
       if (nx1 < px1)
@@ -203,8 +205,7 @@ s32 probeEntityCollision(s32 a0, s32 a1, s32 a2, s32 a3, u16 mask, f32 unused_pa
     next:
     node = node->next;
 
-  }
-  while (node != 0);
+  } if (node != 0) { goto loop_0; }
   done:
   t = out->flags;
 

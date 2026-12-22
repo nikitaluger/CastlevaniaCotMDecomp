@@ -1,10 +1,10 @@
 struct S { u8 f00; u8 f01; u8 pad02[2]; u8 f04,f05,f06,f07,pad08; u8 f09,f0A,f0B,f0C,f0D; u8 pad0E[0x0B]; u8 f19,f1A,f1B,f1C,f1D,f1E,f1F; s32 f20; u8 *f24; u8 *f28; };
 struct P { u8 pad00[0x0A]; u8 f0A; u8 pad0B[0x11]; struct S *f1C; };
-extern struct P *D_03007FF0;
-extern vu8 D_04000060,D_04000061,D_04000062,D_04000063,D_04000068,D_04000069,D_04000070,D_04000071,D_04000072,D_04000073,D_04000078,D_04000079,D_04000081,D_04000089;
+extern struct P *gSoundInfo;
+extern vu8 D_04000060,D_04000061,D_04000062,D_04000063,D_04000068,D_04000069,D_04000070,D_04000071,D_04000072,D_04000073,D_04000078,D_04000079,D_04000081,gSoundControlReg;
 extern vu32 D_04000090;
 extern u8 D_0810C9CE[];
-void sub_080C0DA0(u32); void sub_080C0DF0(struct S *);
+void ClearSoundChannelRegs(u32); void sub_080C0DF0(struct S *);
 
 void sub_080C0E58(void) {
 int __repair_constant = 3;
@@ -16,7 +16,7 @@ int __repair_constant = 3;
     u8 temp_r5,temp_r0_3,temp_r0_7,temp_r0_8,temp_r0_9,temp_r0_10;
     u8 temp_r1,var_r1,var_r0_2,var_r0_3;
     register struct S *var_r4,*var_r8; register s32 var_r6,var_r9;
-    sp4 = D_03007FF0;
+    sp4 = gSoundInfo;
     if (sp4->f0A == 0) goto block_2;
     sp4->f0A = (u8)(sp4->f0A - 1);
     goto block_3;
@@ -83,7 +83,7 @@ block_39:
             var_r9 = var_r6_sum; var_r8 = (struct S *)((u8 *)var_r4 + 0x40);
             if ((s32)(temp_r0_3<<0x18)<=0) goto block_42;
             goto block_73;
-        block_42: sub_080C0DA0((u32)(u8)var_r6); var_r4->f00=0; goto block_90;
+        block_42: ClearSoundChannelRegs((u32)(u8)var_r6); var_r4->f00=0; goto block_90;
 block_43:
             var_r9 = var_r6_sum; var_r8 = (struct S *)((u8 *)var_r4 + 0x40);
             if (!(0x40&temp_r1)) goto block_47;
@@ -137,9 +137,9 @@ block_73:
             if (!(2&var_r4->f1D)) goto block_85;
             if (var_r6>3) goto block_81;
             if (!(8&var_r4->f01)) goto block_81;
-            temp_r0_9=D_04000089;
+            temp_r0_9=gSoundControlReg;
             if ((s32)temp_r0_9>0x3F) goto block_78;
-            var_r0_4=var_r4->f20+2; temp_r0_6=0x7FC; goto block_80;
+            temp_r0_6=0x7FC; var_r0_4=var_r4->f20+2; goto block_80;
 block_78:
             if ((s32)temp_r0_9>0x7F) goto block_81;
             var_r0_4=var_r4->f20+1; temp_r0_6=0x7FE;
@@ -153,7 +153,7 @@ block_85:
             if (var_r6!=3) goto block_89;
             *var_r10=D_0810C9CE[var_r4->f09];
             if (!(0x80&var_r4->f1A)) goto block_90;
-            *sp8=0x80; *sp10=var_r4->f1A; var_r4->f1A=(u8)(0x7F&var_r4->f1A); goto block_90;
+            *sp10=var_r4->f1A; *sp8=0x80; var_r4->f1A=(u8)(0x7F&var_r4->f1A); goto block_90;
 block_89:
             *var_r10=(0xF&*var_r10)+(var_r4->f09*0x10); *sp10=0x80|var_r4->f1A;
         block_90: var_r4->f1D=0;

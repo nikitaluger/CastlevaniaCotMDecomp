@@ -1,9 +1,9 @@
 extern void setAnimationFrame(s32, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void *spawnBudgetedEffect(s32, s32);
 extern s32 getSpriteFacingSign(s32);
 extern u8 D_02025FF0[];
-extern u32 *gScriptCmdCallbackTable;
+extern u32 *gScriptCallbackTable;
 struct __rows_script_2
 {
   char pad[0x18];
@@ -77,10 +77,10 @@ void sub_0801E160(void *arg0)
 
       {
         __repair_narrow_0 = *((s16 *) (script + 0x22));
-        __branch_pgMainObjTimerCallbacks = gScriptCmdCallbackTable;
+        __branch_pgMainObjTimerCallbacks = gScriptCallbackTable;
         ((struct __rows_script_2 *) ((u8 *) arg0))->e[((s16) __repair_narrow_0)].m1 = (__repair_probe = __branch_pgMainObjTimerCallbacks, 0);
       }
-      startScriptStep(script + 0x18, script + 0x22, (s32) (*__repair_probe));
+      invokeScriptStep(script + 0x18, script + 0x22, (s32) (*__repair_probe));
       return;
     }
   }
@@ -216,8 +216,8 @@ do {
         step = *((s16 *) (script + 0x22));
         ((struct __rows_script_2 *) script)->e[step].m1 = 0;
       }
-      pgMainObjTimerCallbacks = gScriptCmdCallbackTable;
-      startScriptStep(script + 0x18, script + 0x22, (s32) (*pgMainObjTimerCallbacks));
+      pgMainObjTimerCallbacks = gScriptCallbackTable;
+      invokeScriptStep(script + 0x18, script + 0x22, (s32) (*pgMainObjTimerCallbacks));
     }
 
   }

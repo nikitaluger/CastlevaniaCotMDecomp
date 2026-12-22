@@ -9,10 +9,10 @@ void *spawnEntity(void *a, s32 b, s32 c, s32 d);
 void stepDelayTimer(void *a, void *b);
 void startEffectTimer(void *a, s32 b, s32 c);
 void sub_0806C6B0(void *a, void *b, void *c, void *d);
-void startScriptStep(void *a, void *b, s32 c);
+void invokeScriptStep(void *a, void *b, s32 c);
 
 extern s32 gActorResourceTable[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 /* Per-frame camera/scroll update for an entity */ void updateCameraScroll(void *entity)
 {
@@ -49,8 +49,8 @@ extern s32 gScriptCmdCallbackTable;
             *(s32 *)((u8 *)pos + 0x10C) = *(s32 *)((u8 *)pos + 0x104);
             *(u8 *)((u8 *)self + *(s16 *)((u8 *)self + 0x22) * 2 + 0x19) = 0;
             {
-                s32 *effectData = &gScriptCmdCallbackTable;
-                startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *effectData);
+                s32 *effectData = &gScriptCallbackTable;
+                invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *effectData);
             }
         }
     }

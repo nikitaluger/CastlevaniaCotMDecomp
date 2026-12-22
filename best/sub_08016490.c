@@ -4,9 +4,9 @@ typedef struct MemBlock {
     u16 avail;
 } MemBlock;
 
-extern MemBlock D_020202B8;
-extern u8 D_06010000[];
-void sub_08000BE8(void *);
+extern MemBlock gVramFreeList;
+extern u8 gVramBase[];
+void freeHeapBlock(void *);
 
 void sub_08016490(u8 *ptr)
 {
@@ -22,20 +22,20 @@ void sub_08016490(u8 *ptr)
 
     if (ptr == 0)
         return;
-    cur = &D_020202B8;
+    cur = &gVramFreeList;
     do { prev = 0; } while (0);
     while (1) {
         f = cur->flags;
         m = ~0x8000;
         __index_D_06010000 = (u32)f & m;
-        __base_D_06010000 = D_06010000;
+        __base_D_06010000 = gVramBase;
         addr = (u32)(__base_D_06010000 + __index_D_06010000 * 32);
         if ((u32)ptr == addr) {
             cur->flags = f & 0x7FFF;
-            if (cur->next != &D_020202B8 && (cur->next->flags & 0x8000) == 0) {
+            if (cur->next != &gVramFreeList && (cur->next->flags & 0x8000) == 0) {
                 cur->avail = cur->avail + cur->next->avail;
                 cur->next = cur->next->next;
-                sub_08000BE8(cur->next);
+                freeHeapBlock(cur->next);
             }
             if (prev == 0)
                 return;
@@ -43,7 +43,7 @@ void sub_08016490(u8 *ptr)
                 return;
             prev->avail = prev->avail + cur->avail;
             prev->next = cur->next;
-            sub_08000BE8(cur);
+            freeHeapBlock(cur);
             return;
         }
         prev = cur;

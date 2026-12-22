@@ -1,10 +1,10 @@
 extern u32 gMainWorkspace[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 void stepDelayTimer(void *, void *);
 void sub_0806D588(void *, void *);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 /* Refresh an entity's display: redraw it from its sprite in the normal mode,
  * or update only its render object's screen position in the special mode. */

@@ -28,7 +28,7 @@ s32 sub_08097A48(void) {
     return -1;
 }
 
-s32 sub_08098400(void) {
+s32 isScreenFadeActive(void) {
     u16 *p = (u16 *)0x03000830;
     u16 v = p[2] & 0xDFC0;
     if (v == 0x80 || v == 0xC0) {
@@ -37,7 +37,7 @@ s32 sub_08098400(void) {
     return 0;
 }
 
-void sub_08098534(s32 arg0, u16 *arg1, u32 arg2) {
+void applyRowMask(s32 arg0, u16 *arg1, u32 arg2) {
     u32 i = 0;
     u32 count = arg2 >> 1;
     u16 *tbl = (u16 *)0x081013AC;

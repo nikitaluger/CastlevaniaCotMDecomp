@@ -9,8 +9,8 @@ s32 setGameStatusBit(s32); /* queue a sound effect */
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
-void sub_080A2E98(void *, void *, void *);
+void invokeScriptStep(void *, void *, u32);
+void applyPoseAttrsFromFrame(void *, void *, void *);
 void updatePaletteBlocks(s32, void *);
 extern u32 gMultiPartStateHandlers[];
 
@@ -49,7 +49,7 @@ void updateScriptedMultiPartObject(u8 *entity) {
         }
         timerCallback = (u32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
         stepStream = entity + 0x18;
-        startScriptStep(stepStream, entity + 0x22, *timerCallback);
+        invokeScriptStep(stepStream, entity + 0x22, *timerCallback);
         {
             u8 *stepData;
             stepData = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);
@@ -82,7 +82,7 @@ void updateScriptedMultiPartObject(u8 *entity) {
         sub_080C31E0((s32)entity, *(s32 *)((u32)(stateId * 4) + *(u32 *)(entity + 0x14)));
         *(u16 *)(entity + 0x22) = *(u16 *)(entity + 0x22) - 1;
     }
-    sub_080A2E98(gfxInit, *(void **)((u8 *)work + 0x28), *(void **)((u8 *)work + 0x48));
+    applyPoseAttrsFromFrame(gfxInit, *(void **)((u8 *)work + 0x28), *(void **)((u8 *)work + 0x48));
     updatePaletteBlocks(1, sprite);
     sub_08013C8C(entity, sprite);
 }

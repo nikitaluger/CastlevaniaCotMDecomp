@@ -1,8 +1,8 @@
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 s32 randomSignedOffset(void);
 void sub_080B089C(s32, s32);
 void divideInt(s32, s16);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 
 /* Updates an effect entity: clears a sprite flag, runs two countdowns, spawns a
  * child at a jittered position, writes hardware registers, and advances the
@@ -42,8 +42,8 @@ void startScriptStep(void *, void *, void *);
     {
       *((u8 *) ((entity + ((*((s16 *) (entity + 0x22))) * 2)) + 0x19)) = step;
       {
-        void **eventPtr = &gScriptCmdCallbackTable;
-        startScriptStep(entity + 0x18, entity + 0x22, *eventPtr);
+        void **eventPtr = &gScriptCallbackTable;
+        invokeScriptStep(entity + 0x18, entity + 0x22, *eventPtr);
       }
     }
     {

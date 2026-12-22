@@ -1,5 +1,5 @@
 extern u8 gGameStatus[];
-extern void sub_0808D7BC(s32, s32, s32, s32);
+extern void createScriptedObjectFromDef(s32, s32, s32, s32);
 extern s32 divInt32(s32, s32);
 extern s32 getMapTileAttribute(s32, s32, s32);
 
@@ -49,7 +49,7 @@ void sub_0806D7B4(struct Vec *pos, s32 amount) {
             *p = *cap;
         }
     }
-    sub_0808D7BC(pos->x, pos->y + 0xFFE00000, amount >> 16, 2);
+    createScriptedObjectFromDef(pos->x, pos->y + 0xFFE00000, amount >> 16, 2);
 }
 
 /* Scales amount by the cap at gGameStatus+0x2C8 divided by 100, with a minimum

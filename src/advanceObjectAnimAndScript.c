@@ -1,9 +1,9 @@
 extern void stepAnimationTrack(void *, void *);
 extern void spawnForwardEffect(void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *gScriptStepCallbacks;
 
 /* Advance an object's animation, spawning an effect when its sprite enters a
@@ -33,8 +33,8 @@ void advanceObjectAnimAndScript(void *obj)
             setAnimationFrame(sprite, anim, 5, 0);
             ((u8 *)obj)[*(s16 *)((u8 *)obj + 0x22) * 2 + 0x19] = zero;
             {
-                void **table = &gScriptCmdCallbackTable;
-                startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *table);
+                void **table = &gScriptCallbackTable;
+                invokeScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *table);
             }
         } else {
             setAnimationFrame(sprite, anim, 3, 1);

@@ -7,12 +7,12 @@ void updateActorWorldPosition(void *);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 void sub_08097F88(s32, void *, void *, void *);
 void setGameStatusBit(s32);
 void updatePaletteBlocks(s32, void *);
 
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 gEntityScriptHandlers;
 
 /* Refresh an entity's graphics state, then dispatch the current script
@@ -53,7 +53,7 @@ extern u32 gEntityScriptHandlers;
         }
         callbackTable = (u32 *)0x08671BB0;
         scriptPtr = self + 0x18;
-        startScriptStep(scriptPtr, self + 0x22, *callbackTable);
+        invokeScriptStep(scriptPtr, self + 0x22, *callbackTable);
         {
             u8 *scriptBase;
             scriptBase = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);

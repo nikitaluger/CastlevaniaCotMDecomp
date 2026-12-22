@@ -3,7 +3,7 @@ void setAnimationFrame(void *, void *, s32, s32);
 s32 getSpriteFacingSign(s32);
 void sub_0801D618(s32, s32, s32, s32);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 s32 signedRemainder(s16, s32);
 
 /* Every six ticks spawns projectile 0x92 on either side of the parent,
@@ -68,7 +68,7 @@ s32 signedRemainder(s16, s32);
     dispatchPtr = (s32 *) 0x08671BB0;
     {
       s32 *nv = dispatchPtr;
-      startScriptStep(entity + 0x18, entity + 0x22, *nv);
+      invokeScriptStep(entity + 0x18, entity + 0x22, *nv);
     }
   }
 }

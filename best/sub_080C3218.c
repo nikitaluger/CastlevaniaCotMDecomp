@@ -1,5 +1,5 @@
-extern u32 sub_080C3824(u32, u32);
-extern u32 sub_080C389C(u32, u32);
+extern u32 divideUnsigned(u32, u32);
+extern u32 remainderU8(u32, u32);
 s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
 {
     
@@ -77,8 +77,8 @@ s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
       }
       while (0);
     }
-    rem1 = sub_080C389C(p1, d);
-    x = sub_080C3824(p1, d);
+    rem1 = remainderU8(p1, d);
+    x = divideUnsigned(p1, d);
     do { y = (rem1 << 16) | (alo >> 16);
     low16 = d & 0xFFFF;
     p2 = x * low16;
@@ -101,8 +101,8 @@ s64 sub_080C3218(u32 p0, u32 p1, u32 p2, u32 p3)
         goto loop_goto_1;
     }
     __repair_phase_bhi = x * low16; y -= __repair_phase_bhi;
-    p1 = sub_080C389C(y, d);
-    blo = sub_080C3824(y, d);
+    p1 = remainderU8(y, d);
+    blo = divideUnsigned(y, d);
     y = (p1 << 16) | (alo & 0xFFFF);
     if (y < rem1)
     {

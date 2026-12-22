@@ -1,8 +1,8 @@
 /* Trail emitter: records recent positions, spawns two linked trail segments,
  * initializes a small descriptor and dispatches a message. */
 void *spawnBudgetedEffect(void *, s32);
-void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 struct ZeroPair { u32 word; u8 byte; };
 /* Initializes trail position history, spawns two linked trail segments, and dispatches the main-object timer callback. */ void InitTrailEmitter(void *entity) {
     u8 *state = *(u8 **)((u8 *)entity + 0x3C);
@@ -64,7 +64,7 @@ struct ZeroPair { u32 word; u8 byte; };
         *((u8 *)entity + index * 2 + 0x19) = zeroByte;
     }
     {
-        void **msgTable = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *msgTable);
+        void **msgTable = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *msgTable);
     }
 }

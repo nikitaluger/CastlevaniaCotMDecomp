@@ -1,7 +1,7 @@
 extern s32 setAnimationFrame(s32, void *, s32, s32);
 extern s32 getSpriteFacingSign(s32);
-extern void sub_08043320(s32, s32, s32, s32, s32);
-extern void sub_080435EC(s32, s32, s32, s32, s32);
+extern void spawnFixedPointEffect(s32, s32, s32, s32, s32);
+extern void spawnFixedPointEffect113(s32, s32, s32, s32, s32);
 extern void sub_080438BC(s32, s32, s16, s16);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
@@ -56,7 +56,7 @@ struct ActionAnim {
       velX = (s32) 0xFFF80000;
     }
     effectY = st->y + ((s32) 0xFFF20000);
-    sub_08043320(baseX, effectY, velX, 0, st->z);
+    spawnFixedPointEffect(baseX, effectY, velX, 0, st->z);
     sub_080438BC(baseX, effectY, (s16) facing16, st->z);
   }
   if ((anim->frame == 3) && (anim->counter == 1))
@@ -72,7 +72,7 @@ struct ActionAnim {
       velX2 = st->x + ((s32) 0xFFF80000);
       velX3 = (s32) 0xFFFFC000;
     }
-    sub_080435EC(velX2, st->y + ((s32) 0xFFF70000), velX3, (s32) 0xFFFF0000, st->z);
+    spawnFixedPointEffect113(velX2, st->y + ((s32) 0xFFF70000), velX3, (s32) 0xFFFF0000, st->z);
   }
   flags = anim->flags;
   mask = 2;

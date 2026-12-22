@@ -45,7 +45,7 @@ void sub_08077CF4(void *arg0)
     (void)&flags;
     flags = *((u16 *)(part + 0x14));
     if ((flags & 1) && !(flags & 2))
-      sub_0808DBF8(*((s32 *)(((u8 *)body) + 4)), *((s32 *)(vec + 4)), 0);
+      spawnEffectAt(*((s32 *)(((u8 *)body) + 4)), *((s32 *)(vec + 4)), 0);
     *((u16 *)(part + 0x14)) = 0;
   }
   do { *((u16 *)stateObj) = gMainWorkspace.f18C2; } while (0);
@@ -53,7 +53,7 @@ void sub_08077CF4(void *arg0)
   {
     *((u8 *)(*((u8 **) (vec + 0x2C)) + 1)) = 0;
     ((u8 *)entity)[0x19 + (*((s16 *)((u8 *)entity + 0x22))) * 2] = 0;
-    startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *(void **)0x08671BB0);
+    invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *(void **)0x08671BB0);
   }
   stepDelayTimer(vec + 0x1C, stateObj);
   sub_0806D588(stateObj, vec);

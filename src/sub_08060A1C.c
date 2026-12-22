@@ -9,7 +9,7 @@ struct S_02021E90_609 {
     u8 *f1454;
 };
 extern struct S_02021E90_609 gCameraState;
-void sub_08060A50(u16 gfxId);
+void loadTileGraphic(u16 gfxId);
 void loadSide0GfxTiles(u16 gfxId);
 
 /* Dispatch graphic/tile loading for the selected map-script side: side 0 uses
@@ -17,6 +17,6 @@ void loadSide0GfxTiles(u16 gfxId);
 void sub_08060A1C(u16 gfxId) {
     switch (gCameraState.side) {
         case 0: loadSide0GfxTiles(gfxId); break;
-        case 1: sub_08060A50(gfxId); break;
+        case 1: loadTileGraphic(gfxId); break;
     }
 }

@@ -8,7 +8,7 @@ extern s32 stepDelayTimer(void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
 extern void *spawnEntity(void *, s32, s32, s32);
 extern s32 sub_0808D330();
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /*
  * Updates an entity: refreshes its world position, advances a periodic spawn
@@ -43,7 +43,7 @@ extern void startScriptStep(void *, void *, s32);
             *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
             {
                 const u32 *effectIds = (const u32 *)0x08671BB0;
-                startScriptStep(entity + 0x18, entity + 0x22, *effectIds);
+                invokeScriptStep(entity + 0x18, entity + 0x22, *effectIds);
             }
         }
         sub_0806C6B0(entity, ctx, obj, pos);

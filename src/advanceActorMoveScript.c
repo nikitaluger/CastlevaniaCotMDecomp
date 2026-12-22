@@ -1,4 +1,4 @@
-void sub_0803B194(void *);
+void enableThreeGraphicSlots(void *);
 void sub_080113A8(void *, void *);
 void sub_0803B140(s32, void *, void *, s32);
 void executeMoveCommand(void *, s32, s32);
@@ -13,7 +13,7 @@ extern u32 gScriptStepCallbacks;
     void *animState = (u8 *)work + 0x34;
     void *moveState = (u8 *)work + 0x48;
 
-    sub_0803B194((u8 *)work + 0x54);
+    enableThreeGraphicSlots((u8 *)work + 0x54);
     sub_080113A8(sprite, animState);
     sub_0803B140(7, sprite, (u8 *)work + 0x54, 0x080CED6E);
     if (*(s32 *)((u8 *)work + 0x10) != 0)

@@ -4,7 +4,7 @@ extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct Kind67ChainedGfxEntry gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 gKind67ChainedLayerAttrs[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -15,7 +15,7 @@ extern void setSpriteFlipForDirection(void *, s32);
 extern void spawnChainedEffectObjects(void *, s32, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 /* Spawns the kind-0x67 chained script effect: allocate the sprite and work block,
@@ -79,9 +79,9 @@ ok:
     s16 stepIndex = *(s16 *)(script + 0x22);
     *(u8 *)(script + (u32)stepIndex * 2 + 0x19) = 0;
   }
-  callbackTable = &gScriptCmdCallbackTable;
+  callbackTable = &gScriptCallbackTable;
   scriptStream = script + 0x18;
-  startScriptStep(scriptStream, script + 0x22, *callbackTable);
+  invokeScriptStep(scriptStream, script + 0x22, *callbackTable);
   {
     s16 stepIndex = *(s16 *)(script + 0x22);
     *(u8 *)(script + (u32)stepIndex * 2 + 0x19) += 1;

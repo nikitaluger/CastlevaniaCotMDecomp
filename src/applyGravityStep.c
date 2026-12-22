@@ -14,7 +14,7 @@ extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern void cullOffscreenEntity(void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
 
 /* Gravity step: if no special area behaviour claims the entity, accelerate its
@@ -51,7 +51,7 @@ extern void sub_080C31E0(void *, void *);
     {
       goto skip;
     }
-    sub_0808DBF8(*((s32 *) (((u8 *) body) + 4)), newY, 0);
+    spawnEffectAt(*((s32 *) (((u8 *) body) + 4)), newY, 0);
     goto block_9;
     skip:
     ;

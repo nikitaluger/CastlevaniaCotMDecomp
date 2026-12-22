@@ -1,4 +1,4 @@
-void sub_08010DF8(void *entity, void *track, s32 entry);
+void advanceAnimationTrack(void *entity, void *track, s32 entry);
 
 struct FrameTable {
     s32 base;
@@ -18,11 +18,11 @@ struct AnimTrack {
     s32 field10;
 };
 
-/* Step an animation track: hand sub_08010DF8 the entity, the track state and
+/* Step an animation track: hand advanceAnimationTrack the entity, the track state and
  * the track's current frame entry (table base + frame * 4). */
 void stepAnimationTrack(void *entity, struct AnimTrack *track) {
     struct FrameTable *table;
 
     table = track->table;
-    sub_08010DF8(entity, track, table->base + track->frame * 4);
+    advanceAnimationTrack(entity, track, table->base + track->frame * 4);
 }

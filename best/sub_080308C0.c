@@ -5,7 +5,7 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void *allocEffectPart(void);
 extern u32 scaleByRandom(u32);
 extern void _call_via_r1(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteKindTable[];
 extern u16 gSpriteAnimDataTable[];
 extern u16 gSpriteAffineParams[];
@@ -164,7 +164,7 @@ void sub_080308C0(u8 *thread)
   *((u16 *) (thread + 2)) |= 0x1000;
   *((u16 *) (work + 4)) = 8;
   *((u32 *) (work + 0x14)) = 0x08671BB0;
-  startScriptStep(thread + 0x18, thread + 0x22, *((s32 *) 0x08671BB0));
+  invokeScriptStep(thread + 0x18, thread + 0x22, *((s32 *) 0x08671BB0));
   *((u8 *) ((thread + ((*((s16 *) (thread + 0x22))) * 2)) + 0x19)) += 1;
   {
     u8 *stepByte;

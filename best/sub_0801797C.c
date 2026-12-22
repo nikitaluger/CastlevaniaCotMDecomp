@@ -4,7 +4,7 @@ void setAnimationFrame(void *, void *, s32, s32);
 s32 getSpriteFacingSign(void *);
 s32 divInt32(s32, s32);
 s32 sub_080C31E0(s32, void *);
-void sub_080C31E4(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 void sub_0801797C(void *arg0) {
     s32 r0_a1;
@@ -16,7 +16,6 @@ void sub_0801797C(void *arg0) {
     u32 *t1;
     u32 *t2;
     s32 r0;
-    
     s32 p;
 
     setAnimationFrame(v38, p34, 9, 0);
@@ -35,10 +34,10 @@ void sub_0801797C(void *arg0) {
         *(u16 *)(r5 + 0x16) = 0;
 
     if (*(s32 *)(p + 0x172C) < *(s32 *)(v3C + 0x0C) + (s32)0xFFDC0000) {
-        u32 *t2_a1;
-        
+        s32 t2_a1;
         *(s32 *)(v3C + 0x14) = (s32)0xFFFF6000;
-        do { t2_a1 = (void *) *(s32 *)(r5 + 0x0C); } while (0); r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
+        t2_a1 = *(s32 *)(r5 + 0x0C);
+        r0_a1 = (u32) t2_a1 + (s32)0xFFC80000;
         if (*(s32 *)(v3C + 0x0C) <= r0_a1) {
             *(s32 *)(v3C + 0x0C) = r0_a1;
             *(s32 *)(v3C + 0x14) = 0;
@@ -74,6 +73,6 @@ void sub_0801797C(void *arg0) {
         *(u16 *)(r5 + 0x24) = r0_a1;
         *(u8 *)(self + (s32)*(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         t2 = (u32 *)0x08671BB0;
-        sub_080C31E4(self + 0x18, self + 0x22, *t2);
+        invokeScriptStep(self + 0x18, self + 0x22, *t2);
     }
 }

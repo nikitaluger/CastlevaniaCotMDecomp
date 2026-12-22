@@ -4,7 +4,7 @@
  * handler selected by the script. */
 extern void startEffectTimer(void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void releaseActorEffectParts(void);
 
 /* Initialize an actor's sprite state and advance its action script: clear the sprite's resource slots and install the cleanup callback, set its state table and animation params, then clear and bump the script counter and dispatch the handler selected by the script. */ void initActorSpriteAndScript(u8 *actor) {
@@ -39,7 +39,7 @@ extern void releaseActorEffectParts(void);
     *(u8 *)(clearOff + 0x19) = zero;
     argTable = (s32 *)0x08671BB0;
     script = actor + 0x18;
-    startScriptStep(script, actor + 0x22, *argTable);
+    invokeScriptStep(script, actor + 0x22, *argTable);
     stepOff = *(s16 *)(actor + 0x22);
     stepOff <<= 1;
     stepOff += (u32)actor;

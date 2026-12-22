@@ -14,7 +14,7 @@ struct S_02025FF0
 extern struct S_02025FF0 gMainWorkspace;
 extern u32 gTilemapPages;
 extern u32 D_084DD0AC;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 void stepDelayTimer(void *);
 void startEffectTimer(void *, s32, void *);
 void playSound(s32);
@@ -24,7 +24,7 @@ void releaseEntityIfOffscreen(void *, void *);
 s32 checkGlobalStateChange(void *, void *, void *);
 void setSpriteScreenPosition(void *, void *);
 s32 sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 inline u8 *inline_fn(void **arg0)
 {
   return (u8 *) (*arg0);
@@ -80,8 +80,8 @@ void sub_0807936C(void *arg0)
     }
 
     *((u8 *) ((((u8 *) arg0) + ((((__repair_record_arg0*)arg0)->field_22) * 2)) + 0x19)) = 0;
-    gMainObjTimerCallbacks_stage = gScriptCmdCallbackTable;
-    startScriptStep(new_var + 0x18, new_var + 0x22, gMainObjTimerCallbacks_stage);
+    gMainObjTimerCallbacks_stage = gScriptCallbackTable;
+    invokeScriptStep(new_var + 0x18, new_var + 0x22, gMainObjTimerCallbacks_stage);
   }
   *((u16 *) (((__repair_record_arg0*)arg0)->field_38)) = gMainWorkspace.f18C2;
   new_var4 = (u8 *) r4;

@@ -1,7 +1,7 @@
 s32 randomSignedOffset(s32);
 void sub_080AAB04(s32, s32, s32);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Spawn a child actor at a script-selected position while the script flag's
  * low bits are clear; when the flag reaches 0x30, clear it, raise a script
@@ -31,7 +31,7 @@ void startScriptStep(void *, void *, s32);
         *(u8 *)((u8 *)self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = 0;
         {
             s32 *eventPtr = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *eventPtr);
+            invokeScriptStep(self + 0x18, self + 0x22, *eventPtr);
         }
         {
             u8 *scriptPtr = (u8 *)((u32)(*(s16 *)(self + 0x22)) * 2 + (u32)self);

@@ -1,4 +1,4 @@
-void *sub_0805FB24(u32, s32);
+void *spawnObject(u32, s32);
 
 struct S_02025FF0_1870
 {
@@ -19,7 +19,7 @@ void *sub_08018CB0(void *parent, s32 x, s32 y)
     u32 parentPtr = (u32)parent;
     s32 sx = x;
     s32 sy = y;
-    void *obj = sub_0805FB24(gMainWorkspace.v, 0x88);
+    void *obj = spawnObject(gMainWorkspace.v, 0x88);
 
     if (obj == 0)
     {

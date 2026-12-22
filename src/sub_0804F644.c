@@ -3,7 +3,7 @@ void freeMotionTracker(void);
 void unlinkAndFreeObject(void);
 void sub_08016678(void *);
 void sub_080C31E0(void *, u32);
-void sub_08062394(s32, u8);
+void uploadGraphicAndSetupScene(s32, u8);
 s32 isOutsideCameraBounds(s32, s32);
 
 struct MainObj {
@@ -45,7 +45,7 @@ void uploadPendingSpriteGraphic(void *arg0, void *arg1) {
         temp_r2 = *(u16 *)temp_r3;
         if (!(0x20 & temp_r2) && ((3 & temp_r2) || (1 & *(u16 *)((u8 *)arg1 + 0x14)))) {
             *(u16 *)temp_r3 = (u16)(0x20 | temp_r2);
-            sub_08062394(0, *(u8 *)((u8 *)temp_r3 + 0x1C));
+            uploadGraphicAndSetupScene(0, *(u8 *)((u8 *)temp_r3 + 0x1C));
         }
     }
 }

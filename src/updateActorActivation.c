@@ -2,9 +2,9 @@ extern u32 nextRandomWord(void);
 extern void setAnimationReq(void *, void *, void *, s32);
 extern void copyPoseAttrs(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void *gScriptStepCallbacks;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 struct MainWorkspace {
     u8 _0[0x174C];
@@ -92,7 +92,7 @@ void updateActorActivation(u8 *actor)
         *(u32 *)(work + 0x14) = (u32)-0xC000;
         stepB = (void *) (((*(s16 *)(self + 0x22) * 2)) + (s32) self);
         stepB->stepTime = zero;
-        callback = &gScriptCmdCallbackTable;
-        startScriptStep(self + 0x18, self + 0x22, *(void **)callback);
+        callback = &gScriptCallbackTable;
+        invokeScriptStep(self + 0x18, self + 0x22, *(void **)callback);
     }
 }

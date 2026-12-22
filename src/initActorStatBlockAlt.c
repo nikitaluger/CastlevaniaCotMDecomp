@@ -1,6 +1,6 @@
 extern s16 scalePercentSaturate16(u16, s32);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct Inner {
     u8 _0;
@@ -62,7 +62,7 @@ struct Outer {
     {
         s32 *lit = (s32 *)0x08671BB0;
         u8 *base18 = self + 0x18;
-        startScriptStep(base18, self + 0x22, *lit);
+        invokeScriptStep(base18, self + 0x22, *lit);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         base18 += *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(self, *(s32 *)(*(s32 *)(self + 0x14) + *base18 * 4));

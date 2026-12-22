@@ -58,11 +58,11 @@ void sub_0806A884(s32 *arg0, struct Arg1_0806 *arg1)
       t2 = (arg1->f4 & 0xFFFF0000) - (p->f1C + k2);
       if (t2 < 0)
       {
-        t2 += 3;
+        do { t2 += 3; } while (0);
       }
-      t2 >>= 2;
+      do { do { t2 >>= 2; } while (0); } while (0);
       p->f18 += t1;
-      p->f1C += t2;
+      do { do { p->f1C += t2; } while (0); } while (0);
     }
     else
     {
@@ -78,7 +78,7 @@ void sub_0806A884(s32 *arg0, struct Arg1_0806 *arg1)
     {
       p->f18 = 0;
     }
-    mn = (fl->f1 << 24) + 0xFF100000;
+    mn = (fl->f1 << 24) + 0xFF100000; 
     if (p->f18 > mn)
     {
       p->f18 = mn;

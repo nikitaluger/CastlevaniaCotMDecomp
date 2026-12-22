@@ -1,6 +1,6 @@
 extern s32 sub_08061C78(void);
 extern s32 divInt32(s32, s32);
-extern s32 sub_080C3824(s32, s32);
+extern s32 divideUnsigned(s32, s32);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u8 D_080E08C4[];
@@ -101,7 +101,7 @@ void sub_0806D930(u8 *arg0)
     volatile int flag = *flagp;
     if (flag != 0)
     {
-      *((s16 *) (arg0 + 0x1C)) = sub_080C3824((*((s16 *) (arg0 + 0x1C))) * ((s32) (*((s16 *) (entry + 8)))), 100);
+      *((s16 *) (arg0 + 0x1C)) = divideUnsigned((*((s16 *) (arg0 + 0x1C))) * ((s32) (*((s16 *) (entry + 8)))), 100);
     }
     switch (flag)
     {
@@ -114,7 +114,7 @@ void sub_0806D930(u8 *arg0)
       case 0x24:
       {
         x = sub_08061C78();
-        *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) + sub_080C3824(x * 3, 10);
+        *((s16 *) (arg0 + 0x24)) = (*((s16 *) (arg0 + 0x24))) + divideUnsigned(x * 3, 10);
         break;
       }
       case 0x27:
@@ -123,7 +123,7 @@ void sub_0806D930(u8 *arg0)
       case 0x28:
       {
         x = sub_08061C78();
-        *((s16 *) (arg0 + 0x1C)) = (*((s16 *) (arg0 + 0x1C))) + sub_080C3824(x * 3, 10);
+        *((s16 *) (arg0 + 0x1C)) = (*((s16 *) (arg0 + 0x1C))) + divideUnsigned(x * 3, 10);
         break;
       }
       case 0x29:
@@ -141,7 +141,7 @@ void sub_0806D930(u8 *arg0)
       default:
         break;
     }
-    *((s16 *) (arg0 + 0x1E)) = sub_080C3824((*((s16 *) (arg0 + 0x1E))) * ((s32) (*((s16 *) (entry + 8)))), 100);
+    *((s16 *) (arg0 + 0x1E)) = divideUnsigned((*((s16 *) (arg0 + 0x1E))) * ((s32) (*((s16 *) (entry + 8)))), 100);
   }
   if ((*((s16 *) (arg0 + 0x18))) <= 0)
   {

@@ -2,7 +2,7 @@ extern s32 gTrigFuncTable;
 extern s32 gPoseScriptCallbacks;
 
 s32 _call_via_r1(s32, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 struct ScriptEntity {
     u8 _00[0x14];
@@ -85,7 +85,7 @@ void updatePoseTargets(struct ScriptEntity *entity)
         }
 
         *(u8 *)((u8 *)entity + (s32)entity->stepIndex * 2 + 0x19) = 0;
-        startScriptStep(stepArgs, stepIndexPtr, *scriptFunc);
+        invokeScriptStep(stepArgs, stepIndexPtr, *scriptFunc);
         {
             s16 stepIndex = *(s16 *)((u8 *)entity + 0x22);
             u8 *stepCounter = (u8 *)((s32)stepIndex * 2 + (u32)entity);

@@ -1,7 +1,7 @@
 extern s32 getSpriteFacingSign(void *);
-extern void *sub_08028938(s32, s32, s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
-extern s32 gScriptCmdCallbackTable;
+extern void *spawnPositionedObject(s32, s32, s32, s32, s32, s32, s32);
+extern void invokeScriptStep(void *, void *, s32);
+extern s32 gScriptCallbackTable;
 void sub_080282EC(u8 *obj)
 {
   u8 *sprite;
@@ -51,13 +51,13 @@ void sub_080282EC(u8 *obj)
     }
     while (0);
     x = (*((s32 *) (state + 8))) + (0xa0 << 13);
-    sub_08028938(x, base2, (u16) (0x3000 - (idx << 11)), -1, base1, 0x100, *((s16 *) (state + 0x1c)));
+    spawnPositionedObject(x, base2, (u16) (0x3000 - (idx << 11)), -1, base1, 0x100, *((s16 *) (state + 0x1c)));
   }
   else
   {
     
     x = (*((s32 *) (state + 8))) - (0xa0 << 13);
-    sub_08028938(x, base2, (u16) (((idx << 27) + (0xa0 << 23)) >> 16), 1, base1, 0x100, *((s16 *) (state + 0x1c)));
+    spawnPositionedObject(x, base2, (u16) (((idx << 27) + (0xa0 << 23)) >> 16), 1, base1, 0x100, *((s16 *) (state + 0x1c)));
   }
   do
   {
@@ -78,8 +78,8 @@ void sub_080282EC(u8 *obj)
     s16 slot;
     slot = *((s16 *) (obj + 0x22));
     *((u8 *) ((obj + (slot * 2)) + 0x19)) = 0;
-    lit = &gScriptCmdCallbackTable;
-    startScriptStep(obj + 0x18, obj + 0x22, *lit);
+    lit = &gScriptCallbackTable;
+    invokeScriptStep(obj + 0x18, obj + 0x22, *lit);
   }
   return;
   inc12:

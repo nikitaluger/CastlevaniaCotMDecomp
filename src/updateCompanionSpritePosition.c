@@ -1,9 +1,9 @@
 /* identical to updateCompanionSpriteStep (matched), with its names changed by decompdecomp */
 extern s32 sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern u32 gTrigFuncTable;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 gScriptEventCallbackTable;
 struct S_02025FF0_CC { u8 _0[0x18A8]; u8 f18A8; };
 extern struct S_02025FF0_CC gMainWorkspace;
@@ -44,10 +44,10 @@ void updateCompanionSpritePosition(u8 *obj)
         stepCounterPtr = (u8 *)(*(s16 *)(obj + 0x22) * 2 + (u32)obj);
         zero = 0;
         stepCounterPtr[0x19] = (u8)zero;
-        handlerTablePtr = &gScriptCmdCallbackTable;
+        handlerTablePtr = &gScriptCallbackTable;
         scriptPtr = obj + 0x18;
         stepIndexPtr = obj + 0x22;
-        startScriptStep(scriptPtr, stepIndexPtr, (s32)*handlerTablePtr);
+        invokeScriptStep(scriptPtr, stepIndexPtr, (s32)*handlerTablePtr);
         stepFlagPtr = (u8 *)(*(s16 *)(obj + 0x22) * 2 + (u32)obj);
         stepFlagPtr[0x1B] = (u8)zero;
         sub_080C31E8(scriptPtr, stepIndexPtr, 0, (s32)gScriptEventCallbackTable);

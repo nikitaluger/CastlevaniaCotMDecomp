@@ -7,7 +7,7 @@ extern void *spawnEntity(s32, s32, s32, s32);
 extern void spawnScaledEffect(s32, s32);
 extern void recordSpawnEvent(void);                /* records the spawn in the global table */
 extern void playSound(s32);
-extern s32 sub_080C3824(s32, s32);             /* saturating divide */
+extern s32 divideUnsigned(s32, s32);             /* saturating divide */
 
 extern struct ActionStepWorkspace gMainWorkspace;
 extern struct ActionStepGameState gGameStatus;
@@ -109,7 +109,7 @@ u32 __repair_result_r6;
         u32 *current = &gs->trackedValue;
         if (*current > (u32)gMainWorkspace.trackedSnapshot) {
             currentValue = *current;
-            gs->trackedValue = currentValue + sub_080C3824(currentValue - gMainWorkspace.trackedSnapshot, 5);
+            gs->trackedValue = currentValue + divideUnsigned(currentValue - gMainWorkspace.trackedSnapshot, 5);
             spawned = spawnEntity(actor, SPRITE_KIND_JITTERED_SPAWN, 0xA, 0x12);
             if (spawned != NULL) {
                 ((struct ActionStepSpawn *)spawned)->animFlags = 0;

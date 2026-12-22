@@ -7,13 +7,13 @@ extern u8 *allocEffectPart(u32 a);
 extern void _call_via_r1(u8 *a, u32 b);
 extern u8 *sub_08059EEC(u8 *a, u32 b);
 extern void sub_080C8F50(u32 a, u32 b, u32 c);
-extern u32 sub_08098744(u8 *a, u32 b, u32 c, u32 d, u32 e, u32 f);
+extern u32 sub_08098744(u8 *a,  u32 b,  u32 c);
 extern u32 sub_08098754(u8 *a);
 extern u32 sub_08098684(u8 *a, u32 b, u32 c);
 extern u32 registerScriptObject(u8 *a, u32 b);
 extern void sub_080BEA24(void);
 extern void sub_080BEA50(void);
-extern void startScriptStep(u8 *a, u8 *b, u32 c);
+extern void invokeScriptStep(u8 *a, u8 *b, u32 c);
 extern u16 gSpriteKindTable[];
 extern u16 D_08102E20[];
 extern u8 *gCameraState;
@@ -129,12 +129,13 @@ typedef struct Rec_sub_080B9930_gMainWorkspace {
     u32 m4C;
 } Rec_sub_080B9930_gMainWorkspace;
 extern Rec_sub_080B9930_gMainWorkspace *gMainWorkspace;
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 extern u32 D_08670770;
 extern u32 D_0600A000;
 
 void sub_080B9930(u8 *obj)
 {
+    u16 *__base_gSpriteKindTable;
     Rec_sub_080B9930_gMainWorkspace *__repair_gptr0;
     u8 *obj7 = obj;
     u8 *state;
@@ -142,6 +143,7 @@ void sub_080B9930(u8 *obj)
     u8 *sl;
     Rec_sub_080B9930_r8w *r8w;
     u8 *layer;
+    u8 *layer_entry;
     u8 *layer_1;
     u8 *layer_2;
     u8 *layer_3;
@@ -175,7 +177,6 @@ void sub_080B9930(u8 *obj)
     u8 *newobj_21;
     u16 *entry;
     u16 *src;
-    u16 kind;
     u32 sp4;
     u32 idx_1;
 
@@ -195,19 +196,18 @@ void sub_080B9930(u8 *obj)
     state = *(u8 **)(obj7 + 0x3C);
     r8w = state + 0x48;
     sp4 = *(u32 *)(obj7 + 0x4C);
-    installUpdateHandler(obj7);
-    initSpawnedObject((u32)obj7, (u32)sl, (u32)state, vAC, 0x68, sp4);
+    do { do { installUpdateHandler(obj7);
+    initSpawnedObject((u32)obj7, (u32)sl, (u32)state, vAC, 0x68, sp4); } while (0); } while (0);
     loadEffectPalette(0xB2B80000);
-    layer = allocEffectPart(0x2E20080C);
-    *(u32 *)(state + 0x28) = (u32)layer;
-    if (layer == 0)
+    layer_entry = allocEffectPart(0x2E20080C);
+    *(u32 *)(state + 0x28) = (u32)layer_entry;
+    if (layer_entry == 0)
     {
         _call_via_r1(obj7, *(u32 *)(obj7 + 0x24));
         return;
     }
 
-    kind = *(s16 *)(state + 0x1C);
-    entry = (u16 *)((u8 *)gSpriteKindTable + 5 * (u32)kind);
+    
     src = (u16 *)vAC;
     layer_1 = *(u8 **)(state + 0x28);
     layer_1[1] = 0;
@@ -216,15 +216,24 @@ void sub_080B9930(u8 *obj)
     layer_3 = *(u8 **)(state + 0x28);
     layer_3[3] = 1;
     layer_4 = *(u8 **)(state + 0x28);
-    layer_4->m4 = entry[0];
+    __base_gSpriteKindTable = gSpriteKindTable;
+    loop_goto_1:
+    {
+ entry = (u16 *)((u8 *)__base_gSpriteKindTable + 5 * (u32)(*(s16 *)(state + 0x1C)));
+    do { do { layer_4->m4 = entry[0];
     layer_5 = *(u8 **)(state + 0x28);
     layer_5->m6 = src[0];
     layer_6 = *(u8 **)(state + 0x28);
     layer_6->m8 = src[1];
     layer_7 = *(u8 **)(state + 0x28);
     layer_7->mA = src[2];
-    layer_8 = *(u8 **)(state + 0x28);
+    layer_8 = *(u8 **)(state + 0x28); } while (0); } while (0);
     layer_8->mC = src[3];
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     layer_9 = *(u8 **)(state + 0x28);
     layer_9->mE = entry[2];
     layer_10 = *(u8 **)(state + 0x28);
@@ -260,8 +269,8 @@ void sub_080B9930(u8 *obj)
     newobj_11->m5C = 0;
     newobj_11->m14 = (u32)newobj_11;
     sl = sub_08059EEC(obj7, (u32)(obj7) + idx_1);
-    *(u32 *)(sl + 0x18) = (u32)sl;
     sl[0x5C] = 1;
+    *(u32 *)(sl + 0x18) = (u32)sl;
     newobj_13 = sub_08059EEC(obj7, 0x1D3);
     newobj_13->m20 = (u32)newobj_13;
     sub_080C8F50(0, 0, (u32)state);
@@ -270,9 +279,9 @@ void sub_080B9930(u8 *obj)
     do {
 sub_080C8F50(0, 0, 0);
     newobj_15 = sub_08059EEC(obj7, (u32)(obj7) + ((u32) (idx_1 - 3)));
-    newobj_15->m24 = (u32)newobj_15;
     newobj_16 = newobj_15->m14;
     newobj_16->m4C = 0;
+    newobj_15->m24 = (u32)newobj_15;
     newobj_17 = sub_08059EEC(obj7, (u32)(obj7) + ((u32) (idx_1 - 3)));
     newobj_17->m28 = (u32)newobj_17;
     newobj_18 = newobj_17->m18;
@@ -285,13 +294,13 @@ sub_080C8F50(0, 0, 0);
     do {
 sub_080C8F50(0, 0, 0);
 } while (0);
-    do {
+    {
 sub_080C8F50(0, 0, 0);
     sub_080BEA24();
     sub_080BEA50();
     (void)D_08670770;
     (void)D_0600A000;
-    sub_08098744(*(u8 **)(obj7 + 0x4C), 1, 0, 0, 0, 0);
+    sub_08098744(*(u8 **)(obj7 + 0x4C),  1,  0);
     do {
 sub_08098754(*(u8 **)(obj7 + 0x4C));
 } while (0);
@@ -300,19 +309,19 @@ sub_08098754(*(u8 **)(obj7 + 0x4C));
     sub_08098684(*(u8 **)(obj7 + 0x4C), 1, 1);
     r8w->m3C = 0;
     __repair_gptr0 = gMainWorkspace;
-    r8w->m3C = 0;
     r8w->m40 = 0x10000;
-r8w->m38 = (u32)(*(u32 *)(state + 0x18) + (u32)r8w);
-    __repair_gptr0->m40 = 0;
+    r8w->m38 = (u32)(*(u32 *)(state + 0x18) + (u32)r8w);
+__repair_gptr0->m40 = 0;
     __repair_gptr0->m44 = 0;
     __repair_gptr0->m48 = 0;
     __repair_gptr0->m4C = 0;
     newobj_21 = (u8 *)registerScriptObject(obj7, 0);
     *(u16 *)(obj7 + 2) = (*(u16 *)(obj7 + 2) | 0x1000);
     *(u8 *)(obj7 + ((u32)(s16)*(u16 *)(obj7 + 0x22) * 2) + 0x19) = 0;
+    r8w->m3C = 0;
     *(u8 *)(obj7 + ((u32)(s16)*(u16 *)(obj7 + 0x22) * 2) + 0x19) += 1;
-    startScriptStep(obj7, obj7 + 0x18, gScriptCmdCallbackTable[0]);
+    invokeScriptStep(obj7, obj7 + 0x18, gScriptCallbackTable[0]);
     (void)gCameraState;
 } while (0);
-} while (0);
+}
 }

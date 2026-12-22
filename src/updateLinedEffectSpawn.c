@@ -1,7 +1,7 @@
 s32 randomSignedOffset(s32);
 s32 findFloorOffset(s32, s32, s32);
 void sub_0805077C(s32, s32, s16);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 s32 signedRemainder(s16, s32);
 
 /* Every 12 ticks, place one of ten type-0x142 entities at a tile-spaced X
@@ -87,6 +87,6 @@ void updateLinedEffectSpawn(void *arg0)
     *((s16 *) body) = 0xB4;
     *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) = 0;
     timerCallbacks = (s32 *)0x08671BB0;
-    startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *timerCallbacks);
+    invokeScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *timerCallbacks);
   }
 }

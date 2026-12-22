@@ -7,9 +7,9 @@ void updateActorWorldPosition(void *);
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 _call_via_r1(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 gStepScriptTable;
 
 /* Actor step-script interpreter: applies the sprite palette, culls off-screen
@@ -44,9 +44,9 @@ void updateActorStepScript(void *actor) {
             slot = (u8 *)((u32)(*(s16 *)((u8 *)actor + 0x22)) * 2 + (u32)actor);
             *(u8 *)(slot + 0x19) = 0;
         }
-        scriptCmds = &gScriptCmdCallbackTable;
+        scriptCmds = &gScriptCallbackTable;
         stepBase = (u8 *)actor + 0x18;
-        startScriptStep(stepBase, (u8 *)actor + 0x22, *scriptCmds);
+        invokeScriptStep(stepBase, (u8 *)actor + 0x22, *scriptCmds);
         {
             u8 *slot;
             slot = (u8 *)((u32)(*(s16 *)((u8 *)actor + 0x22)) * 2 + (u32)actor);

@@ -1,5 +1,5 @@
 extern void advanceAnimTrackByDelta(void *, void *, s32);
-extern void sub_0809E300(void *, void *, void *);
+extern void startAnimationCAndCaptureFrame(void *, void *, void *);
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern s32 gScriptStepCallbacks[];
 
@@ -24,7 +24,7 @@ void sub_0809D834(void *arg0)
     }
     advanceAnimTrackByDelta(sprite, anim, (s32)0xFFFF0000);
     if (anim[0] & 2) {
-        sub_0809E300(sprite, anim, action);
+        startAnimationCAndCaptureFrame(sprite, anim, action);
         *(u8 *)(self + (*(s16 *)(self + 0x22) * 2) + 0x19) = 0;
         {
             s32 *dp = gScriptStepCallbacks;

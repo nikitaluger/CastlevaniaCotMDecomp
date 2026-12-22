@@ -30,24 +30,23 @@ typedef struct
 extern Rows_D_080E5054 D_080E5054;
 void sub_0807DF60(void *self)
 {
+    s32 dy;
+    s32 vy;
   register u8 *s = (u8 *) self;
   register u8 *comp = *((u8 **) (s + 0x6C));
   register u8 *ctx = comp + 4;
   register s32 stateObj = *((s32 *) (s + 0x38));
-  s32 sum;
   s32 action = applyAreaSpecialBehavior(self, (void *) stateObj, ctx);
   if (action != 0)
   {
     return;
   }
-  sum = ctx + 0x10;
   *((s32 *) (ctx + 0x10)) = (*((s32 *) (ctx + 0x10))) + 1;
   if ((*((s32 *) (ctx + 0x4c))) != 0)
   {
     do
     {
-      sum = ctx + 0x4c;
-      if ((*((u8 *) ((*((u8 **) sum)) + 1))) == (*((u8 *) (comp + 0x54))))
+      if ((*((u8 *) ((*((u8 **) (ctx + 0x4c))) + 1))) == (*((u8 *) (comp + 0x54))))
       {
         return;
       }
@@ -60,23 +59,27 @@ void sub_0807DF60(void *self)
     s32 deltaX = D_080E5054.r[idx].m0;
     s32 deltaY = D_080E5054.r[idx].m4;
     u8 *workspace = (u8 *)&gMainWorkspace;
+    s32 targetY = *((s32 *)(workspace + 0x172c));
     s32 flags = *((u16 *)(workspace + 0x1738));
     s32 targetX = *((s32 *)(workspace + 0x1728));
-    s32 targetY = *((s32 *)(workspace + 0x172c));
-    s32 x = *((s32 *)ctx);
     s32 y = *((s32 *)(ctx + 4));
-    s32 range, dx, dy, scale, vx, vy;
-    if (flags & 0x10) {
-      targetX -= deltaX;
+    s32 x = *((s32 *)ctx);
+    s32 range, dx;
+    do { if (flags & 0x10) {
+do {
       targetY -= deltaY;
-    } else {
+      targetX -= deltaX;
+} while (0);
+} else {
       targetX += deltaX;
       targetY += deltaY;
     }
-    turnHeadingToward(ctx, targetX, targetY, ctx + 0x40);
+    do { turnHeadingToward(ctx, targetX, targetY, ctx + 0x40); } while (0);
     range = *((s32 *)(ctx + 0x40)) << 6;
     dx = targetX - x;
-    if (dx < 0) dx = -dx;
+    do {
+        if (dx < 0) dx = -dx;
+    } while (0);
     dy = targetY - y;
     if (dy < 0) dy = -dy;
     if (dx > range)
@@ -84,11 +87,10 @@ void sub_0807DF60(void *self)
     else if (dy > range)
       *((s32 *)(ctx + 0x40)) = (dy - range) << 8;
     setDirectionVector(ctx, *((u8 *)(ctx + 0x44)));
-    scale = *((s32 *)(ctx + 0x40)) >> 8;
-    vx = *((s32 *)(ctx + 8));
-    vy = *((s32 *)(ctx + 0xC));
-    *((s32 *)ctx) = x + ((scale * vx) >> 8);
-    *((s32 *)(ctx + 4)) = y + ((scale * vy) >> 8);
+    range = *((s32 *)(ctx + 0x40)) >> 8; } while (0);
+    dy = *((s32 *)(ctx + 0xC));
+    *((s32 *)ctx) = x + ((range * (*((s32 *)(ctx + 8)))) >> 8);
+    *((s32 *)(ctx + 4)) = y + ((range * dy) >> 8);
   }
   {
     u8 *owner = *((u8 **)(ctx + 0x2c));
@@ -98,21 +100,19 @@ void sub_0807DF60(void *self)
       u8 *base = gGameStatus;
       s32 offA = 0xB3;
       s32 offB = 0xC1;
-      s32 *dst;
-      s32 value;
-      s32 xIndex, yIndex, xOffset, yOffset;
+      
+      s32 yIndex, xOffset;
       offA <<= 2;
       if (offA == 0) offA = 0;
-      dst = (s32 *)(base + offA);
-      value = *dst;
+      dy = *((s32 *)(base + offA));
       offB <<= 2;
       if (offB == 0) offB = 0;
-      xIndex = *((u8 *)(base + offB)) - 1;
-      xOffset = ((xIndex << 1) + xIndex) << 2;
+      dy = *((u8 *)(base + offB)) - 1;
+      xOffset = ((dy << 1) + dy) << 2;
       yIndex = *((u8 *)(base + offB + 1)) - 1;
-      yOffset = ((yIndex << 4) - yIndex) << 3;
-      value -= *((s32 *)(gRoomCounterAdjustTable + 4 + yOffset + xOffset));
-      *dst = value;
+      yIndex = ((yIndex << 4) - yIndex) << 3;
+      dy -= *((s32 *)(gRoomCounterAdjustTable + 4 + yIndex + xOffset));
+      *((s32 *)(base + offA)) = dy;
     }
   }
   {

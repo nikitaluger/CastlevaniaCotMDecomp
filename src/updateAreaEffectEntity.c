@@ -5,10 +5,10 @@ void startEffectTimer(s32, s32, s32);
 void setSpriteScreenPosition(s32, void *);
 void spawnVariant2Effect(s32, s32, s32);
 void _call_via_r1(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 extern u8 gAreaEffectTimerData[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 struct S_02025FF0 {
     u8 pad0[0x14ED];
@@ -42,8 +42,8 @@ void updateAreaEffectEntity(u8 *entity)
             gMainWorkspace.field14F8 = result;
             *(u8 *)(entity + (s32)*(s16 *)(entity + 0x22) * 2 + 0x19) = (u8)result;
             {
-                s32 *hookSlot = &gScriptCmdCallbackTable;
-                startScriptStep(entity + 0x18, entity + 0x22, *hookSlot);
+                s32 *hookSlot = &gScriptCallbackTable;
+                invokeScriptStep(entity + 0x18, entity + 0x22, *hookSlot);
             }
         }
         stepDelayTimer((s32)timer, stateObj);

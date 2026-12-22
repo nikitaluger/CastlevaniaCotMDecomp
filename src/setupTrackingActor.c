@@ -2,7 +2,7 @@ void spawnTimedRandomEffect(u8, void *);
 void sub_080ACCA4(s32, void *, void *, void *);
 s32 signOf(s32);
 void setSpriteFacingToTarget(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Set up a tracking actor: prepare both facing animations, compute its direction toward the target, and when nonzero pick the facing animation and finish the state. */
 /* Set up a tracking actor: prepare both facing animations, compute its direction toward the target, and when nonzero pick the facing animation and finish the state. */ void setupTrackingActor(void *entity)
@@ -29,6 +29,6 @@ void startScriptStep(void *, void *, s32);
     *((s8 *) (((u8 *) state) + 0x1D)) = (*((u16 *) (((u8 *) gfx) + 2)) & 0x10) ? 1 : -1;
     *((s8 *)(((s16 *)((u8 *)entity + 0x22))[0] * 2 + (u8 *)entity + 0x19)) = 0;
     cbTable = (s32 *) 0x08671BB0;
-    startScriptStep((u8 *) entity + 0x18, (u8 *) entity + 0x22, *cbTable);
+    invokeScriptStep((u8 *) entity + 0x18, (u8 *) entity + 0x22, *cbTable);
   }
 }

@@ -40,7 +40,7 @@ void sub_080B722C(void *self)
 
 extern void moveEntityWithCollision(void *, s32);
 extern void stepAnimationTrack(s32, void *);
-extern void sub_080B72CC(void *);
+extern void releaseHeldObject(void *);
 extern void sub_080C31E0(void *, s32);
 
 /* Falling-object update: applies gravity to the child object, hands its
@@ -52,7 +52,7 @@ void sub_080B6DD4(void *self)
     u8 *pos = (u8 *)*(void **)((u8 *)self + 0x3C) + 0x34;
     moveEntityWithCollision(*(void **)((u8 *)self + 0x3C), 0x4000);
     stepAnimationTrack(parent, pos);
-    sub_080B72CC(self);
+    releaseHeldObject(self);
     if (pos[0] & 2) {
         sub_080C31E0(self, *(s32 *)((u8 *)self + 0x24));
     }

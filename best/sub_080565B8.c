@@ -57,13 +57,13 @@ extern void initSpriteGraphics(struct SpawnSprite *a, u8 *b, u8 *desc);
 extern void setAnimationFrame(s32 obj, void *anim, s16 frame, u8 mode);
 extern struct SpawnEntity *allocEffectPart(void);
 extern void sub_08056B30(void *anim, s8 lastFrame, void *durations, u8 minDelay, u8 maxDelay);
-extern void startScriptStep(u8 *a, s16 *b, u32 c);
+extern void invokeScriptStep(u8 *a, s16 *b, u32 c);
 extern void updateScriptedEffectObject(void);
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u16 D_080CFBF8[];
 void sub_080565B8(void *owner)
 {
@@ -149,8 +149,8 @@ void sub_080565B8(void *owner)
   }
   *((u16 *) (((u8 *) owner) + 0x02)) = 0x1000 | (*((u16 *) (((u8 *) owner) + 0x02)));
   *((u8 *) (((u8 *) owner) + (0x19 + (((s16) (*((u16 *) (((u8 *) owner) + 0x22)))) * 2)))) = zero;
-  cmdTable = &gScriptCmdCallbackTable; __repair_phase_animData = ((u8 *) owner) + 0x18;
-  startScriptStep(__repair_phase_animData, (s16 *) (((u8 *) owner) + 0x22), *cmdTable);
+  cmdTable = &gScriptCallbackTable; __repair_phase_animData = ((u8 *) owner) + 0x18;
+  invokeScriptStep(__repair_phase_animData, (s16 *) (((u8 *) owner) + 0x22), *cmdTable);
   {
     s16 slot = *((s16 *) (((u8 *) owner) + 0x22));
     u8 *counterPtr = (u8 *) ((((s32) slot) * 2) + ((u32) owner));

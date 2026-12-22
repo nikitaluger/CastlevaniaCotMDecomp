@@ -1,6 +1,6 @@
 extern u8 *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
-extern u8 *sub_08090F70(void *);
+extern u8 *GetGameStateTableEntry(void *);
 extern s32 isGameStatusFlagSet(s32);
 extern void spawnTilemapEffect(void *, s32, s32, s32);
 extern void sub_08090F50(void *);
@@ -75,7 +75,7 @@ u8 *__repair_phase_tbl;
         while (0);
       }
       while (0);
-      *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - ((v2 + 0xFFFF8000) & 0xFFFF0000); ret = sub_08090F70(a);
+      *((u32 *) (sprite + 0x18)) = (*((u32 *) (work + 0xC))) - ((v2 + 0xFFFF8000) & 0xFFFF0000); ret = GetGameStateTableEntry(a);
     }
 
     if (!(0))

@@ -1,4 +1,4 @@
-extern void sub_080C18AC(void *src, void *dst);
+extern void unpackDouble(void *src, void *dst);
 extern s32 compareScriptValues(void *a, void *b);
 
 /* Builds two internal comparison values from the argument pairs and
@@ -12,7 +12,7 @@ void sub_080C2188(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     volatile s32 pair1Lo = arg2;
     volatile s32 pair1Hi = arg3;
 
-    sub_080C18AC(&pair0Lo, value0);
-    sub_080C18AC(&pair1Lo, value1);
+    unpackDouble(&pair0Lo, value0);
+    unpackDouble(&pair1Lo, value1);
     compareScriptValues(value0, value1);
 }

@@ -1,3 +1,4 @@
+/* Draft from identical target sub_0801A104, retargeted and judged independently. */
 struct Entity
 {
   u8 _0[2];
@@ -57,22 +58,25 @@ extern void *gTrigFuncTable;
 extern struct S_02025FF0 gMainWorkspace;
 extern u8 gCameraState[];
 extern void *D_0866D730[];
-inline static u8 *inline_fn(u8 *arg0)
+inline static u32 inline_fn(u8 *arg0, int arg1)
 {
-  return arg0 + 0x127C;
+  return *((u32 *) (arg0 + (arg1 << 6)));
 }
 
 void sub_0801D8A8(struct Entity *arg0)
 {
+    
+    u32 value_2;
+    u32 carry;
   struct Sprite *sprite = (struct Sprite *) arg0->sprite;
   struct GfxState *state = (struct GfxState *) arg0->gfxState;
   u8 *anim = ((u8 *) state) + 0x34;
   u8 *extra = ((u8 *) state) + 0x48;
-  s32 scaled;
-  u32 animData_1;
-  u32 animData_2;
+  u32 animData;
   u32 *trigAddr;
   s32 ret;
+s32 __repair_phase_ret;
+  u32 temp;
   arg0->callbackTable = (u32) D_0866D730;
   arg0->childIndex = arg0->childIndex + 1;
   {
@@ -114,19 +118,19 @@ void sub_0801D8A8(struct Entity *arg0)
     trigAddr = (u32 *) (&gTrigFuncTable);
     q = divInt32(absolute, 0x70);
     ret = ((TrigFn) (*trigAddr))(q + 0x4000);
-    t = (ret * 5) * 4;
+    t = ret * 20;
     if (t < 0)
     {
       t = t - 0x4000;
     }
-    scaled = t >> 16;
-    ret = ((TrigFn) (*trigAddr))((s32) (*((u32 *) (extra + 0xC))));
-    state->x = state->posX + ((u32) (ret * scaled));
+    absolute = t >> 16;
+    __repair_phase_ret = ((TrigFn) (*trigAddr))((s32) (*((u32 *) (extra + 0xC))));
+    state->x = state->posX + ((u32) (__repair_phase_ret * absolute));
   }
-  animData_1 = *((u32 *) (extra + 0xC));
-  animData_2 = (animData_1 + 0x800) & 0xFFFF;
-  *((u32 *) (extra + 0xC)) = animData_2;
-  if (((u32) (animData_2 - 0x4000)) <= 0x7FFF)
+  temp = *((u32 *) (extra + 0xC));
+  animData = (temp + 0x800) & 0xFFFF;
+  *((u32 *) (extra + 0xC)) = animData;
+  if (((u32) (animData - 0x4000)) <= 0x7FFF)
   {
     sprite->attr |= gMainWorkspace.f18C2;
     sprite->unk1C = 0x80000007;
@@ -139,6 +143,7 @@ void sub_0801D8A8(struct Entity *arg0)
   {
     u8 *coordBase;
     u32 adjX;
+  u32 adjX_web;
     do
     {
       do
@@ -153,13 +158,17 @@ void sub_0801D8A8(struct Entity *arg0)
     }
     while (0);
     {
-      adjX = *((u32 *) ((coordBase + 0x1278) + ((gMainWorkspace.f18A8 + 1) << 6)));
+      carry = gMainWorkspace.f18A8 + 1;
+      carry = inline_fn(coordBase + 0x1278, carry);
+      adjX = carry;
     }
     adjX = (adjX + 0x8000) & 0xFFFF0000;
     sprite->screenX = state->x - adjX;
     {
       u32 adjY;
-      ret = (*((u32 *) (inline_fn(coordBase) + ((gMainWorkspace.f18A8 + 1) << 6)))); adjX = ret + 0xFFFF8000; adjY = adjX & 0xFFFF0000;
+      carry = gMainWorkspace.f18A8 + 1;
+      value_2 = inline_fn(coordBase + 0x127C, carry) + 0xFFFF8000;
+      adjX_web = value_2; adjY = adjX_web & 0xFFFF0000;
       sprite->screenY = state->y - adjY;
     }
   }

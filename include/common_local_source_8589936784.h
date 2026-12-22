@@ -2958,7 +2958,7 @@ struct LimbTransform {
     u32 angles[2];                /* 0x58 */
 };
 
-/* Camera position in 16.16 fixed point (set by sub_08003650) and the 8.8
+/* Camera position in 16.16 fixed point (set by setCameraPosition) and the 8.8
  * view matrix rebuilt each frame by sub_08005258 from the camera angles.
  * isWorldPointVisible multiplies a camera-relative point by the three rows. */
 extern s32 gCameraPosX, gCameraPosY, gCameraPosZ;
@@ -3272,7 +3272,7 @@ struct CrossfadeColorTableMode2 {
  *   0x16/0x18 tail fields. Values come from the global status state at
  *   0x02025368: a display-active byte at +0x2D9, the mode at +0x8C and a
  *   percentage at +0x2DE scaled into the palette by scalePercentSaturate16.
- * gScriptStepCallbacks (0x08671BD0) and gScriptCmdCallbackTable (0x08671BB0)
+ * gScriptStepCallbacks (0x08671BD0) and gScriptCallbackTable (0x08671BB0)
  * supply the callback passed to the indirect-call helpers on a step restart. */
 #define STATUS_MODE_ALTERNATE     1
 #define STATUS_SCALE_LIMIT_ALT    0x8D
@@ -3391,10 +3391,33 @@ extern u16 gTimedHitboxEnd[];
 #define ENTITY_VIEW_CONTACT         1
 #define ENTITY_SCRIPT_SPECIAL_STEP  5
 
+/* Camera scroll state within the shared work buffer at gCameraState
+ * (0x02021E90). The camera fields live at offsets 0x1443-0x145C; the rest of
+ * the buffer is shared with other subsystems. */
+struct CameraState {
+    u8 _0[0x1443];
+    u8 scrollFlag;        /* 0x1443: cleared each frame by advanceCameraScroll */
+    u8 _1444[0x1448 - 0x1444];
+    u32 scrollNext;       /* 0x1448: next scroll value (computed, then copied back) */
+    u32 scrollX;          /* 0x144C: current scroll value */
+    u8 _1450[4];
+    u32 scrollFrame;      /* 0x1454: frame counter, incremented each frame */
+    u8 _1458[4];
+    u8 scrollCtrl;        /* 0x145C: bit 3 selects fast scroll speed */
+};
+
+/* Camera control flag: bit 3 selects the fast scroll speed. */
+#define CAMERA_FLAG_FAST_SCROLL 8
+
+/* Per-frame scroll increment (16.16 fixed point). */
+#define CAMERA_SCROLL_SPEED_FAST 0x2E0
+#define CAMERA_SCROLL_SPEED_SLOW 0x2A0
+
 /* Render part of the scripted multi-part actor. Each part carries a kind byte
  * at +1 (cleared to 0 to disable the part for a pose) and four u16 tile/affine
  * words at +0x06..+0x0C copied from a pose-specific tile table. The three parts
- * live at work+0x28, work+0x4C and work+0x50. */
+ * live at work+0x28, work+0x4C and work+0x50.
+ */
 struct ScriptedPartTileAttrs {
     u8 pad0[1];
     u8 kind;   /* 0x01: render-part kind, 0 disables the part */

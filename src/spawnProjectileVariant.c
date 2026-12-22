@@ -3,8 +3,8 @@ extern u32 scaleByRandom(u32);
 extern s32 signedRemainder(s32, s32);
 extern void spawnType207Effect();
 extern void sub_0808E05C(s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable;
 struct S_02025FF0_c { u8 _0[0x1898]; s32 v1898; };
 extern struct S_02025FF0_c gMainWorkspace;
 
@@ -27,7 +27,7 @@ extern struct S_02025FF0_c gMainWorkspace;
     stepIndex = *((s16 *) (((u8 *) thread) + 0x22));
     if (*((u8 *) ((((u8 *) thread) + (stepIndex * 2)) + 0x19)) > 0xA) {
         *((u8 *) ((((u8 *) thread) + (stepIndex * 2)) + 0x19)) = 0;
-        handlerAddr = &gScriptCmdCallbackTable;
-        startScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *handlerAddr);
+        handlerAddr = &gScriptCallbackTable;
+        invokeScriptStep(((u8 *) thread) + 0x18, ((u8 *) thread) + 0x22, *handlerAddr);
     }
 }

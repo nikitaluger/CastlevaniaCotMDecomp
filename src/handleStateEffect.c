@@ -1,9 +1,9 @@
 extern void setObjectAnimation(s32, s32, s32, s32);
 extern void initCrossfadeGfxState(void);
 extern void setEffectBehavior(void *, s32);
-extern void sub_0809C510(void *, s32, s32);
+extern void updateVoicePanGains(void *, s32, s32);
 extern void sub_080C050C(s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Handle a state effect: based on its id spawn a projectile or play a sound, tick a counter, and on wrap set the end animation, refresh the HUD, and finish the state. */
 /* Handle a state effect: based on its id spawn a projectile or play a sound, tick a counter, and on wrap set the end animation, refresh the HUD, and finish the state. */ void handleStateEffect(void *entity)
@@ -18,13 +18,13 @@ extern void startScriptStep(void *, void *, s32);
   {
     if (stateId <= 7)
     {
-      sub_0809C510(*(void **)(state + 0x08), *(s32 *)(state + 0x18), 1);
+      updateVoicePanGains(*(void **)(state + 0x08), *(s32 *)(state + 0x18), 1);
     }
     else
     {
       sub_080C050C(0x166);
       setEffectBehavior(*(void **)(state + 0x08), 0);
-      sub_0809C510(*(void **)(state + 0x08), *(s32 *)(state + 0x18), 0);
+      updateVoicePanGains(*(void **)(state + 0x08), *(s32 *)(state + 0x18), 0);
     }
     {
       s32 counter = (s32)*(u16 *)(state + 0x24) + 0x80;
@@ -42,7 +42,7 @@ extern void startScriptStep(void *, void *, s32);
         {
           s32 *cbTable = (s32 *)0x08671BB0;
           u8 *cbArg = (u8 *)p + 0x18;
-          startScriptStep(cbArg, (u8 *)p + 0x22, *cbTable);
+          invokeScriptStep(cbArg, (u8 *)p + 0x22, *cbTable);
         }
       }
     }

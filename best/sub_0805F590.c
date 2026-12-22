@@ -3,13 +3,13 @@ extern u8 gSpawnRecs[];
 extern u8 D_02027850[];
 extern u8 D_02027858[];
 extern u8 D_02027870[];
-extern void *gScriptCmdCallbackTable[];
-extern void *gActiveObjectId[];
+extern void *gScriptCallbackTable[];
+extern void *gActiveObjectPoolHead[];
 extern void *sub_0805FB88(void);
 extern void *sub_0805FB5C(void);
 extern void *sub_0805FA88(s32, s32);
 extern void *sub_08007624(void *, s32);
-extern void startScriptStep(s32, s32, s32);
+extern void invokeScriptStep(s32, s32, s32);
 struct EntityState
 {
   u8 *item;
@@ -166,7 +166,7 @@ void sub_0805F590(struct Entity *obj)
     }
     else
     {
-      ent = *((void **) gActiveObjectId); cb = (void *) ent;
+      ent = *((void **) gActiveObjectPoolHead); cb = (void *) ent;
       if (((u16) (kind - 0x10074)) > 0x69)
       {
         ent = sub_08007624(cb, kind);
@@ -202,6 +202,6 @@ void sub_0805F590(struct Entity *obj)
   }
 
   *((u8 *) ((((u8 *) obj) + ((*((s16 *) (((u8 *) obj) + 0x22))) * 2)) + 0x19)) = 0;
-  startScriptStep(bounds[4], bounds[5], *((s32 *) gScriptCmdCallbackTable));
+  invokeScriptStep(bounds[4], bounds[5], *((s32 *) gScriptCallbackTable));
 }
 

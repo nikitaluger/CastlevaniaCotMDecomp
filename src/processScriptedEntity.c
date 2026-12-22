@@ -6,7 +6,7 @@ extern void applyScrollOffsets(void *, void *);
 extern void startEffectTimer(void *, s32, s32);
 extern s32 stepDelayTimer(void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Scripted entity update: if no special camera/position mode is active, reset
  * result state and scroll offsets, tick a timer; on expiry initialise a param
@@ -30,7 +30,7 @@ extern void startScriptStep(void *, void *, s32);
             *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = result;
             {
                 const u32 *lit = (const u32 *)0x08671BB0;
-                startScriptStep(entity + 0x18, entity + 0x22, *lit);
+                invokeScriptStep(entity + 0x18, entity + 0x22, *lit);
             }
         }
         sub_0806C6B0(arg0, mainObj, pos, pos);

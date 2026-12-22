@@ -1,5 +1,5 @@
 void playSound(s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 extern u8 D_08100818[];
 extern u8 D_081007D0[];
 void sub_08093E1C(void *arg0);

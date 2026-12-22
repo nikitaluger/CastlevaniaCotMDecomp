@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 void sub_080ACCA4(s32, s32, void *, void *);
 extern M2C_UNK spawnTimedRandomEffect(u8, void *);
-extern M2C_UNK startScriptStep(void *, void *, s32);
+extern M2C_UNK invokeScriptStep(void *, void *, s32);
 
 void spawnAndClampEffects(void *entity)
 {
@@ -83,7 +83,7 @@ void spawnAndClampEffects(void *entity)
     s32 *lit;
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) entity) + 0x22))) * 2) + entity)) + 0x19)) = 0;
     lit = (s32 *) 0x08671BB0;
-    startScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *lit);
+    invokeScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *lit);
   }
 }
 

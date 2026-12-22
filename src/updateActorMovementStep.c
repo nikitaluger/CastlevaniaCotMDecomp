@@ -3,7 +3,7 @@ extern s32 startEffectTimer(void *, s32, void *);
 extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern void sub_0806D588(void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct GlobalState_83A84 {
     u8 _pad0[0x10];
@@ -55,7 +55,7 @@ extern u8 D_084FACEC[];
             timerResult = startEffectTimer(timer, 0, D_084FACEC);
             *(u8 *)((u8 *)actor + (s32)(*(s16 *)((u8 *)actor + 0x22) * 2) + 0x19) = 0;
             scriptTable = (s32 *)0x08671BB0;
-            startScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *scriptTable);
+            invokeScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *scriptTable);
             return;
         }
     }

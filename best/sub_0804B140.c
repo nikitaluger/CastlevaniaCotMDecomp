@@ -1,5 +1,5 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
-extern s32 sub_08014114(s32, s32, s32, s32, s32, s32);
+extern s32 isObjectInView(s32, s32, s32, s32, s32, s32);
 extern s32 scaleByRandom(s32);
 extern s32 getSpriteFacingSign(s32);
 extern s32 signOf(s32);
@@ -22,7 +22,7 @@ void sub_0804B140(u8 *entity) {
     *(u16 *)(p48 + 2) = t;
     if ((t << 16) < 0) {
         *(u16 *)(p48 + 2) = 0xB4;
-        if (sub_08014114(*(s32 *)(state + 8), *(s32 *)(state + 0xC), -0x12, 0x12, -0x10, -8) == 1) {
+        if (isObjectInView(*(s32 *)(state + 8), *(s32 *)(state + 0xC), -0x12, 0x12, -0x10, -8) == 1) {
             *(u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity + 0x19) = 0;
             { void **callback = &gScriptStepCallbacks;
               sub_080C31E8(entity + 0x18, entity + 0x22, 2, *callback); }

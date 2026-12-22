@@ -3,7 +3,7 @@ extern s32 randomSignedOffset(s32);
 extern s32 signedRemainder(u32, s32);
 extern void sub_0808E05C(s32, s32, s16, s32);
 extern void spawnType207Effect(s32, s32, s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u32 gMainWorkspace[];
 
 /*
@@ -66,7 +66,7 @@ extern u32 gMainWorkspace[];
       s32 *callback;
       (state + ((*((s16 *) (state + 0x22))) * 2))[0x19] = 0;
       callback = (s32 *) 0x08671BB0;
-      startScriptStep(state + 0x18, state + 0x22, *callback);
+      invokeScriptStep(state + 0x18, state + 0x22, *callback);
     }
   }
 }

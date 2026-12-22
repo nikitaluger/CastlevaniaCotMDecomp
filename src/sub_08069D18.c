@@ -3,8 +3,8 @@
  * then run the ordinary actor update. */
 void resetActionResultState(void *, s32, s32, s32);
 void sub_0806C6B0(void *, s32, s32, s32);
-void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 
 /* The word at 0x14AC selects the current game mode. */
 struct GameMode { u8 _0[0x14AC]; u32 mode; };
@@ -22,12 +22,12 @@ void sub_08069D18(void *arg0)
     if (gMainWorkspace.mode == 5) {
         ((struct ActionSlot *)(self + *(s16 *)(self + 0x22) * 2))->phase = 0;
         {
-            void **scriptCb = &gScriptCmdCallbackTable;
+            void **scriptCb = &gScriptCallbackTable;
             u8 *stepBase = self;
             u8 *stepIndex = self;
             stepBase += 0x18;
             stepIndex += 0x22;
-            startScriptStep(stepBase, stepIndex, *scriptCb);
+            invokeScriptStep(stepBase, stepIndex, *scriptCb);
         }
     }
     sub_0806C6B0(arg0, sprite, work, work);

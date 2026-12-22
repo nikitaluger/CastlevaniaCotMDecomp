@@ -1,6 +1,6 @@
 extern void _call_via_r1(void *, void *);
-extern void startScriptStep(void *, void *, void *, s32);
-extern void *gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, void *, s32);
+extern void *gScriptCallbackTable;
 
 void sub_08030578(void *arg0)
 {
@@ -59,7 +59,7 @@ void sub_08030578(void *arg0)
     stepState[0x19] = 0;
   }
   {
-    void **callbacks = &gScriptCmdCallbackTable;
-    startScriptStep(script + 0x18, script + 0x22, *callbacks, 0U);
+    void **callbacks = &gScriptCallbackTable;
+    invokeScriptStep(script + 0x18, script + 0x22, *callbacks, 0U);
   }
 }

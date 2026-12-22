@@ -3,6 +3,10 @@ extern void stepAnimationTrack(s32, void *);
 /* Recoils a homing entity vertically whenever the animation-driven contact
  * code carried on the sprite changes, then caches the new code in the steer
  * block. Returns 1 only for a code-0 contact. */
+/**
+ * Applies a vertical recoil to a homing entity when its contact code changes, caches the new contact
+ * code, and returns 1 only for contact code 0.
+ */
 s32 applyHomingContactRecoil(s32 sprite, void *animState, void *motion, void *steer) {
     s32 impulse = 0;
     s32 rebounded = impulse;

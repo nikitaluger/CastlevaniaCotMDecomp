@@ -1,6 +1,6 @@
 extern void sub_08005E80(u16);
 extern void sub_08010214(void);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 struct S_02021E90 {
     u8 pad[0x146C];
@@ -11,7 +11,7 @@ struct S_02021E90 {
 
 extern struct S_02021E90 gCameraState;
 extern u16 gCrossfadeGfxState[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /* Forces the entity's mode byte (+0x60) from the global state flags, plays a
  * sound when it changes, and on a trigger flag runs the spawn/action sequence. */
@@ -64,8 +64,8 @@ extern void *gScriptCmdCallbackTable;
                 *((s8 *)entity + stepIndex * 2 + 0x19) = 0;
             }
             {
-                void **callback = &gScriptCmdCallbackTable;
-                startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+                void **callback = &gScriptCallbackTable;
+                invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
             }
         }
     }

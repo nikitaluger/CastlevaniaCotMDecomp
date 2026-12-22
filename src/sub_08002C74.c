@@ -1,4 +1,4 @@
-extern void sub_08002E34(void);
+extern void updateTimedObjectList(void);
 extern void updateObjectTree(void *root);
 extern void sub_08003AC8(void);
 extern void updateVirtualInputFromRaw(void);
@@ -19,7 +19,7 @@ struct MainObj {
  * rooted at mainObj->root and update every live object, refresh the affine/input
  * state, then project entities to screen space and build the display lists. */
 void sub_08002C74(struct MainObj *mainObj) {
-    sub_08002E34();
+    updateTimedObjectList();
     updateObjectTree(mainObj->root);
     sub_08003AC8();
     updateVirtualInputFromRaw();

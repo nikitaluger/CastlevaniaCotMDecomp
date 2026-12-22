@@ -2909,7 +2909,7 @@ struct LimbTransform {
     u32 angles[2];                /* 0x58 */
 };
 
-/* Camera position in 16.16 fixed point (set by sub_08003650) and the 8.8
+/* Camera position in 16.16 fixed point (set by setCameraPosition) and the 8.8
  * view matrix rebuilt each frame by sub_08005258 from the camera angles.
  * isWorldPointVisible multiplies a camera-relative point by the three rows. */
 extern s32 gCameraPosX, gCameraPosY, gCameraPosZ;

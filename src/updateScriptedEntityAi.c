@@ -11,7 +11,7 @@ void updateScriptedEntityAi(u8 *entity) {
     s32 visible;
 
     applySpritePaletteVariant(entity, sprite);
-    visible = sub_08014114(*(s32 *)(actor + 8), *(s32 *)(actor + 0xC), -0x10, 0x10, -0x30, 0x30);
+    visible = isObjectInView(*(s32 *)(actor + 8), *(s32 *)(actor + 0xC), -0x10, 0x10, -0x30, 0x30);
     if (visible == 0) {
         *(u8 *)(*(u8 **)(actor + 0x28) + 1) = (u8)visible;
     }

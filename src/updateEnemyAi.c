@@ -15,8 +15,8 @@ extern u16 sub_0806BCD8(void *, void *, void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void startScriptStep(void *, void *, s32);
-extern void *gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, s32);
+extern void *gScriptCallbackTable;
 extern void *gScriptStepCallbacks;
 extern void *gMenuScriptCallback;
 
@@ -61,7 +61,7 @@ void updateEnemyAi(struct Enemy *enemy) {
             loadActorDefinition(work, 0x88);
             *(u8 *)((u32)enemy->f22 * 2 + (u32)enemy + 0x19) = status;
             scriptTable = (s32 *)0x08671BB0;
-            startScriptStep((u8 *)enemy + 0x18, (u8 *)enemy + 0x22, *scriptTable);
+            invokeScriptStep((u8 *)enemy + 0x18, (u8 *)enemy + 0x22, *scriptTable);
             break;
         }
     }

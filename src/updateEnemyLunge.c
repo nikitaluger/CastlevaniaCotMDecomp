@@ -1,8 +1,8 @@
 s32 setAnimationFrame(s32, s32, s32, s32);
 s32 getSpriteFacingSign(s32);
-s32 startScriptStep(void *, void *, s32);
+s32 invokeScriptStep(void *, void *, s32);
 
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Enemy lunge update: start the wind-up animation, and when the animation
  * control flags fire, step the enemy in its facing direction with a velocity,
@@ -40,6 +40,6 @@ extern u32 gScriptCmdCallbackTable;
     setAnimationFrame(actor, (s32)enemyData, 8, 0);
     paramIndex = *(s16 *)((u8 *)self + 0x22);
     *((u8 *)self + paramIndex * 2 + 0x19) = (u8)zero;
-    pCallback = &gScriptCmdCallbackTable;
-    startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *pCallback);
+    pCallback = &gScriptCallbackTable;
+    invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *pCallback);
 }

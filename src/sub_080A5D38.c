@@ -4,7 +4,7 @@ extern void sub_08013C8C(void *, void *);
 extern void sub_080142C0(void *, void *);
 extern void sub_08097F88(s32, void *, void *, void *);
 extern void sub_080983E8(void *);
-extern void sub_080A820C(void *, void *, void *, void *, void *);
+extern void updateWeaponPartLayout(void *, void *, void *, void *, void *);
 extern void sub_080A84AC(void *, void *, void *, void *);
 extern void sub_080A8BA8(void *, void *);
 extern void sub_080C31E0(void *, void *);
@@ -73,7 +73,7 @@ void sub_080A5D38(u8 *arg0)
         sub_080C31E0(arg0, *(void **)(b * 4 + *(u32 *)(arg0 + 0x14)));
         *(u16 *)(arg0 + 0x22) = *(u16 *)(arg0 + 0x22) - 1;
     }
-    sub_080A820C(arg0, a, r10, p, r9);
+    updateWeaponPartLayout(arg0, a, r10, p, r9);
     sub_080A84AC(a, r10, p, r9);
     sub_080983E8(a);
     sub_08013C8C(arg0, a);

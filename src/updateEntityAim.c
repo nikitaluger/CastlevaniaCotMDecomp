@@ -2,10 +2,10 @@
    animation, then, while the global mode is active and the target is in range,
    stores the aim angle and calls the entity's behavior callback. */
 extern void setSpriteFacingToTarget(s32, s32);
-extern void sub_0809E278(s32, s32, void *, void *);
+extern void advanceAnimScript(s32, s32, void *, void *);
 extern s32 objectWithinFocusRadius(void *, s32);
 extern s32 getAngleFromDelta(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct AimGameState {
     u8 _0[0x3C];
@@ -44,7 +44,7 @@ struct AimEffect {
     effect = (struct AimEffect *)((u8 *)work + 0x48);
     *(u8 *)((u8 *)work + 0x89) = 0;
     setSpriteFacingToTarget((s32)gfx, work->posX);
-    sub_0809E278((s32)gfx, (s32)anim, (u8 *)work, (u8 *)effect);
+    advanceAnimScript((s32)gfx, (s32)anim, (u8 *)work, (u8 *)effect);
 
     if (gMainWorkspace.mode != 0) {
         if (objectWithinFocusRadius(work, 0x700000) != 0 || (work->flags & 2) != 0) {
@@ -57,7 +57,7 @@ struct AimEffect {
             }
             {
                 s32 *callback = (s32 *)0x08671BB0;
-                startScriptStep(entity + 0x18, entity + 0x22, *callback);
+                invokeScriptStep(entity + 0x18, entity + 0x22, *callback);
             }
         }
     }

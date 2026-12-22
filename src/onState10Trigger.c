@@ -1,6 +1,6 @@
 extern void sub_08005E80(s32);
 extern void setObjectAnimation(s32, void *, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct S_02025FF0_174C { u8 _0[0x174C]; s32 v; };
 extern struct S_02025FF0_174C gMainWorkspace;
 
@@ -24,6 +24,6 @@ extern struct S_02025FF0_174C gMainWorkspace;
         setObjectAnimation((s32)gfx, anim, 0x26, 0);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         cbTable = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *cbTable);
+        invokeScriptStep(self + 0x18, self + 0x22, *cbTable);
     }
 }

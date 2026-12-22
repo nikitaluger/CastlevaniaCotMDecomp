@@ -2,7 +2,7 @@ extern s32 sub_0805FEC8(u16);
 extern void resetMapRender(void);
 extern void setScreenTransition(u8);
 extern void postVramFill(void *a, void *b, void *c, u32 d, u32 e);
-extern void startScriptStep(void *a, void *b, u32 c);
+extern void invokeScriptStep(void *a, void *b, u32 c);
 
 extern s8 gMenuState[];
 extern u8 D_080CB1AE[];
@@ -54,7 +54,7 @@ extern u32 gPoseScriptCallbacks;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = (u8)result;
         {
             u32 *fnaddr = &gPoseScriptCallbacks;
-            startScriptStep(self + 0x18, self + 0x22, *fnaddr);
+            invokeScriptStep(self + 0x18, self + 0x22, *fnaddr);
         }
     }
 }

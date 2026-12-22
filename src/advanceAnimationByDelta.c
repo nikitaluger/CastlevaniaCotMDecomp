@@ -10,7 +10,7 @@ struct AnimFrame {
     u16 frame;
 };
 
-extern s32 sub_080111D0(void *, s32, s32, s32);
+extern s32 emitSpriteCommand(void *, s32, s32, s32);
 
 /* Advance an animation by delta ticks, looping or stopping at the end marker
  * and submitting each new frame's data through the entity's graphic callback. */
@@ -29,7 +29,7 @@ void advanceAnimationByDelta(void *entity, struct AnimState *anim, struct AnimFr
                     anim->duration = frame->duration;
                     anim->timer = timer - durationFixed;
                     anim->index++;
-                    sub_080111D0(entity, frame->frame * 8 + frameData, tableA, tableB);
+                    emitSpriteCommand(entity, frame->frame * 8 + frameData, tableA, tableB);
                     continue;
                 }
                 if (anim->flags & 1) {
@@ -54,7 +54,7 @@ void advanceAnimationByDelta(void *entity, struct AnimState *anim, struct AnimFr
                         while (!(frameTable[anim->index].duration & 0x8000))
                             anim->index++;
                     }
-                    sub_080111D0(entity, frame->frame * 8 + frameData, tableA, tableB);
+                    emitSpriteCommand(entity, frame->frame * 8 + frameData, tableA, tableB);
                     continue;
                 }
                 if (anim->flags & 1) {

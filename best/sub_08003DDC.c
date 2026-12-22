@@ -30,24 +30,29 @@ void sub_08003DDC(struct S_3DDC *a)
     u8 *tm;
     u32 a18, a1C;
     s32 tileY, tileX;
+    u32 temp;
+    s32 temp2;
+    s32 temp3;
 
-    a18 = a->f18 + 0x8000;
+    temp = a->f18 + 0x8000;
+    a18 = temp;
     a1C = a->f1C + 0x8000;
     xend = (s32)a18 >> 16;
     yend = (s32)a1C >> 16;
     a->f3C = xend;
     a->f3E = yend;
-    xend = xend + a->f20 - 1;
+    temp2 = xend + a->f20 - 1;
     yend = yend + a->f22 - 1;
     xc = ((s32)a18 >> 19) & -4;
     yc = ((s32)a1C >> 19) & -4;
-    xend = (xend >> 3) & -4;
+    xend = (temp2 >> 3) & -4;
     yend = (yend >> 3) & -4;
 
-    if (a->f00 & 0x100) {
+    temp3 = a->f00;
+    if (((u16) temp3) & 0x100) {
         p14 = a->f14;
         p04 = a->f04;
-        st = 16 << (a->f02 >> 14);
+        temp = (a->f02 >> 14); st = 16 << temp;
         m = st - 1;
         p0C = a->f0C;
 
@@ -121,6 +126,7 @@ void sub_08003DDC(struct S_3DDC *a)
                 src += a->f10 * 2;
             }
         }
+    a->f00 |= 0x4000;
     } else {
         tm = a->f14;
         p04 = a->f04;
@@ -202,6 +208,6 @@ void sub_08003DDC(struct S_3DDC *a)
             }
         }
 #undef BASE
-    }
     a->f00 |= 0x4000;
+    }
 }

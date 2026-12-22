@@ -1,6 +1,6 @@
-extern s32 sub_08011408(s32, void *, s32, s32, s32);
+extern s32 changeAnimationFrame(s32, void *, s32, s32, s32);
 extern s32 sub_0802F89C(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 void sub_0802F238(void *arg0) {
     u8 *self = (u8 *)arg0;
     s32 sprite = *(s32 *)(self + 0x38);
@@ -12,7 +12,7 @@ void sub_0802F238(void *arg0) {
     u32 zeroWord;
     zeroWord = 0;
     *(s32 *)(work + 0x48) = zeroWord;
-    sub_08011408(sprite, animator, 0, 0, 1);
+    changeAnimationFrame(sprite, animator, 0, 0, 1);
     ticks = *(u16 *)(effect + 8);
     ticks = ticks + 1;
     *(u16 *)(effect + 8) = ticks;
@@ -22,7 +22,7 @@ void sub_0802F238(void *arg0) {
         zeroByte = 0;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zeroByte;
         scriptTable = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *scriptTable);
+        invokeScriptStep(self + 0x18, self + 0x22, *scriptTable);
     }
 }
 

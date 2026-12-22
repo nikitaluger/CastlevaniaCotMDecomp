@@ -36,7 +36,7 @@ struct R4
   u8 _0[4];
   struct R6Sub *f04;
 };
-extern u8 D_08100B98[];
+extern u8 actorStateAnimationTable[];
 void sub_08097524(u8 *arg0)
 {
   s32 r9;
@@ -61,7 +61,7 @@ s32 __repair_phase_funcptr;
   r9 = sub_080979EC(arg0);
   if (r9 == 1)
   {
-    u8 *tbl = D_08100B98;
+    u8 *tbl = actorStateAnimationTable;
     sub_08011344((s32) r8, (s32) r7, *((s16 *) (tbl + (r6->f00 << 2))), 0);
     r6->f04->f01 = 0;
     zero = 0;
@@ -70,7 +70,7 @@ s32 __repair_phase_funcptr;
   }
   if (r4->f04->f06 & 1)
   {
-    u8 *tbl = D_08100B98;
+    u8 *tbl = actorStateAnimationTable;
     sub_08011344((s32) r8, (s32) r7, *((s16 *) (tbl + (r6->f00 << 2))), 0);
     r6->f04->f01 = 0;
     zero = 0;
@@ -100,7 +100,7 @@ s32 __repair_phase_funcptr;
     sub->f06 = (v >> 16) - 0x1F;
   }
   {
-    u8 *tbl = D_08100B98;
+    u8 *tbl = actorStateAnimationTable;
     u8 *tbl2 = tbl + 2;
     sub_08011344((s32) r8, (s32) r7, *((s16 *) (tbl2 + (r6->f00 << 2))), 0);
   }

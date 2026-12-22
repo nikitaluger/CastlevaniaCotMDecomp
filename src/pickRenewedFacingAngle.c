@@ -1,10 +1,10 @@
 extern u32 angleRangeTable[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern s32 getAngleFromDelta(s32 a, s32 b);
 extern u32 scaleByRandom(u32 a);
 extern s32 getAngleTurnDirection(s32 a, s32 b);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 /* Pick a renewed facing angle that differs from the current one, store it and
  * its turn direction on the actor's tracker, then run the current script step. */
@@ -62,9 +62,9 @@ extern void startScriptStep(void *, void *, void *);
   r0 = ((u8 *) entity) + (stepOffset * 2);
   *((u8 *) (r0 + 0x19)) = 0;
   {
-    void **lit = &gScriptCmdCallbackTable;
+    void **lit = &gScriptCallbackTable;
     void *stepBase = ((u8 *) entity) + 0x18;
-    startScriptStep(stepBase, ((u8 *) entity) + 0x22, *lit);
+    invokeScriptStep(stepBase, ((u8 *) entity) + 0x22, *lit);
     actor = stepBase;
   }
   stepOffset = *((s16 *) (((u8 *) entity) + 0x22));

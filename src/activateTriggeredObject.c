@@ -1,7 +1,7 @@
 extern void sub_08005E80(s32 resourceId);
 extern void setObjectAnimationFrame(void *sprite, void *animState, s32 animIndex, s32 zero);
 extern void sub_080C31E0(void *actor, s32 handler);
-extern void startScriptStep(void *scriptData, void *scriptIndex, s32 callback);
+extern void invokeScriptStep(void *scriptData, void *scriptIndex, s32 callback);
 
 struct P2A { u8 pad[0x2A]; u8 f2A; };
 static inline u8 zero8(void) { return 0; }
@@ -33,7 +33,7 @@ static inline u8 zero8(void) { return 0; }
         {
             s32 *callbacks = (s32 *)0x08671BB0;
             scriptData = arg0 + 0x18;
-            startScriptStep(scriptData, arg0 + 0x22, *callbacks);
+            invokeScriptStep(scriptData, arg0 + 0x22, *callbacks);
         }
         {
             u8 *scriptEntry = (u8 *)((u32)(*(s16 *)(arg0 + 0x22) * 2) + (u32)arg0);

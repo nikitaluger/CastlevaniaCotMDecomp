@@ -1,7 +1,7 @@
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern void setSpriteFlip(s32, s32);
 extern s32 absXFromFocus(s32);
-extern s32 sub_08014A04(void *, s32, s32, s32, s32);
+extern s32 isPointWithinRange(void *, s32, s32, s32, s32);
 extern s32 sub_08014A6C(void *, s32, s32, s32);
 extern void sub_08014B1C(void *, void *, s32, s32);
 extern s32 divInt32(s32, s32);
@@ -38,7 +38,7 @@ void updateActorWaypointApproach(u8 *actor) {
         targetX = *(s32 *)(scrollXBase + scrollRow) + WAYPOINT_SCREEN_X_BIAS;
     }
     targetY = *(s32 *)(steer + 0x20);
-    if (sub_08014A04(work, targetX, targetY, WAYPOINT_NEAR_DX, WAYPOINT_NEAR_DY) == 1) {
+    if (isPointWithinRange(work, targetX, targetY, WAYPOINT_NEAR_DX, WAYPOINT_NEAR_DY) == 1) {
         if (*(s16 *)(steer + 0xA) == 1) *(u16 *)(steer + 0xC) = 1;
     }
     if (*(u8 *)(animTrack + 1) == 1 && *(s32 *)(animTrack + 4) == 1) {

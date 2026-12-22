@@ -13,14 +13,14 @@ extern void sub_08053DCC(void *);
 extern s32 sub_08013C2C(s32);
 extern void setTimedActorHitbox(void);
 extern void _call_via_r1(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 extern u8 gSpriteKindTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u16 gTimedHitboxDefault[];
 extern struct FixedEffectWorkspace gMainWorkspace;
 extern struct FixedEffectScroll gCameraState;
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 
 struct TimedActor {
     u8 _0[2];
@@ -53,13 +53,14 @@ void sub_080537AC(struct TimedActor *thread)
     struct TimedActorWork *work;
     u8 *anim;
     u8 *kindTable;
-    s32 slot;
     u32 oamAttrs;
     u8 *scrollRows;
     s32 *callbackTable;
     s32 kind;
     s32 mapped;
     void *payload;
+    u8 *temp;
+    int temp2;
 
     payload = thread->payload;
     sprite = allocSpriteObject();
@@ -76,9 +77,9 @@ void sub_080537AC(struct TimedActor *thread)
          kindTable = (u8 *)gSpriteKindTable,
          work->param = *(s32 *)(kindTable + work->kind * 0x14 + 2),
          work->x = *(s16 *)(*(void **)(payload + 4)) << 16,
-         work->y = *(s16 *)(*(void **)(payload + 4) + 2) << 16,
-         slot = findKindIndex(work->kind),
-         work->slot = slot, ((s32)(slot << 16) < 0)) ||
+         work->y = *(s16 *)(*(void **)((thread->payload) + 4) + 2) << 16,
+         kind = findKindIndex(work->kind),
+         work->slot = kind, ((s32)(kind << 16) < 0)) ||
         (initSpriteGraphics(sprite, anim, (s32)gSpriteAnimDataTable + work->kind * 0xC),
          work->part = allocEffectPart(), work->part == NULL)) {
         _call_via_r1((u8 *)thread, *(s32 *)((u8 *)thread + 0x24));
@@ -101,16 +102,17 @@ void sub_080537AC(struct TimedActor *thread)
     *(u16 *)sprite = oamAttrs;
     *(u16 *)sprite = oamAttrs | gMainWorkspace.gfxFlags;
     *(u32 *)(sprite + 0x1C) = 0x8000000E;
-    scrollRows = (u8 *)&gCameraState;
-    *(u32 *)(sprite + 0x14) = work->x - ((*(u32 *)(scrollRows + 0x1278 + ((gMainWorkspace.frameCounter + 1) << 6)) + 0x8000) & 0xFFFF0000);
-    *(u32 *)(sprite + 0x18) = work->y - ((*(u32 *)(scrollRows + 0x127C + ((gMainWorkspace.frameCounter + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000);
+    *(u32 *)(sprite + 0x14) = work->x - ((*(u32 *)((scrollRows = (u8 *)&gCameraState) + 0x1278 + ((gMainWorkspace.frameCounter + 1) << 6)) + 0x8000) & 0xFFFF0000);
+    temp2 = (gMainWorkspace.frameCounter + 1) << 6;
+    temp = scrollRows + 0x127C;
+    *(u32 *)(sprite + 0x18) = work->y - ((*(u32 *)(temp + temp2) + 0xFFFF8000) & 0xFFFF0000);
     *(u32 *)(anim + 0x14) = (u32)0;
     setAnimationFrame(sprite, anim, 0, 1);
     setTimedActorHitbox();
     registerScriptObject((u8 *)thread, 0);
+    callbackTable = gScriptCallbackTable;
     thread->flags |= 0x1000;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
-    callbackTable = gScriptCmdCallbackTable;
-    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackTable);
+    invokeScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackTable);
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) += 1;
 }

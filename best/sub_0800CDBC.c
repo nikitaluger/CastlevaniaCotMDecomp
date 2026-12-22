@@ -2,7 +2,7 @@ extern u8 gCameraState[];
 extern u8 D_020278D0[];
 extern u8 D_080CAFA8[];
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 inline static int inline_fn(u8 arg0)
 {
   return (arg0 * 4) + 2;
@@ -43,7 +43,7 @@ void sub_0800CDBC(u8 *self)
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
     lit = (void **) 0x08671BB0;
     r4 = self + 0x18;
-    startScriptStep(r4, self + 0x22, *lit);
+    invokeScriptStep(r4, self + 0x22, *lit);
     (*((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)))++;
   }
   while (0);

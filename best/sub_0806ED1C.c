@@ -4,7 +4,7 @@ extern void setSpriteScreenPosition(void *, void *);
 extern void setDirectionVector(void *, u32);
 extern void *sub_08016A2C(s32, void *, void *);
 extern void playSound(s32);
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *gScriptStepCallbacks;
 struct GameWorkspace
 {
@@ -109,7 +109,7 @@ void sub_0806ED1C(void *arg0)
     *((u8 *) (work + 0x44)) = inline_fn(result + 1);
     idx_b = *((s16 *) (work + 0x22));
     *((u8 *) ((a + (idx_b * 2)) + 0x19)) = zero;
-    ((void (*)(void *, void *)) (*((void **) gScriptCmdCallbackTable)))(a + 0x18, a + 0x22);
+    ((void (*)(void *, void *)) (*((void **) gScriptCallbackTable)))(a + 0x18, a + 0x22);
   }
   playSound(0x8F);
 }

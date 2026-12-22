@@ -1,7 +1,7 @@
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void advanceMotion(void *, s32);
 extern void setSpriteFlip(u8 *, u32);
-extern s32 sub_08014A04(u8 *, s32, s32, s32, s32);
+extern s32 isPointWithinRange(u8 *, s32, s32, s32, s32);
 extern void sub_08014B1C(u8 *, u8 *, s32, s32);
 extern void setRandomMotionOffsets(u8 *, u8 *);
 extern s32 sub_080C31E0(s32, s32);
@@ -30,7 +30,7 @@ extern struct S_02025FF0_1728 gMainWorkspace;
     setAnimationFrame(targetObj, stateTail, 0, 1);
     posX = gMainWorkspace.worldX + *((u32 *)(ctrl + 0x08));
     posY = gMainWorkspace.worldY + *((u32 *)(ctrl + 0x0C));
-    if (sub_08014A04(state, posX, posY, 0x80 << 13, 0x80 << 13) == 1) {
+    if (isPointWithinRange(state, posX, posY, 0x80 << 13, 0x80 << 13) == 1) {
         setRandomMotionOffsets(state + 0x50, state + 0x54);
     }
     sub_08014B1C(state, state + 0x7C, posX, posY);

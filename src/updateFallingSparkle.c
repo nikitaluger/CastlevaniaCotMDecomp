@@ -1,5 +1,5 @@
 extern void advanceMotion(void *, s32);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
 
 /* Falling sparkle: recolour the sprite (it blinks palette 14 once the effect
@@ -25,12 +25,12 @@ extern void sub_080C31E0(void *, s32);
         *(u32 *)(entity + 0x5C) = *(u32 *)(motion + 0xC);
         if (entity[*(s16 *)(entity + 0x22) * 2 + 0x19] == startFrame + 0x1E)
         {
-            sub_0808DBF8(*(s32 *)(motion + 8), *(s32 *)(motion + 0xC) + 0x50000, 8);
+            spawnEffectAt(*(s32 *)(motion + 8), *(s32 *)(motion + 0xC) + 0x50000, 8);
             sub_080C31E0(entity, *(s32 *)(entity + 0x24));
         }
         else if ((entity[*(s16 *)(entity + 0x22) * 2 + 0x19] & 7) == 0)
         {
-            sub_0808DBF8(*(s32 *)(motion + 8), *(s32 *)(motion + 0xC) + 0x50000, 8);
+            spawnEffectAt(*(s32 *)(motion + 8), *(s32 *)(motion + 0xC) + 0x50000, 8);
         }
     }
 }

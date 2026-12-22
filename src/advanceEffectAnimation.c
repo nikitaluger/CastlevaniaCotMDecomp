@@ -1,6 +1,6 @@
 extern s16 D_0810063C[][2];
 extern void setAnimationFrame(void *, void *, s16, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Drive an object's animation from a per-kind action table, nudge its counter when
  * a sub-step finishes, and advance the script step / post a message on completion. */
@@ -31,7 +31,7 @@ extern void startScriptStep(void *, void *, s32);
         effect[*(s16 *)(effect + 0x22) * 2 + 0x19] = zero;
         {
             s32 *lit = (s32 *)0x08671BB0;
-            startScriptStep(effect + 0x18, effect + 0x22, *lit);
+            invokeScriptStep(effect + 0x18, effect + 0x22, *lit);
         }
     }
 }

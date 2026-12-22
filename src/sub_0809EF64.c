@@ -1,5 +1,5 @@
 s32 advanceMotion(void *, s32);
-s32 sub_0808DBF8(s32, s32, s32);
+s32 spawnEffectAt(s32, s32, s32);
 s32 spawnVariant2Effect(s32, s32, s32);
 s32 sub_080C31E0(void *, s32);
 
@@ -15,7 +15,7 @@ void sub_0809EF64(void *arg0) {
     *(s32 *)(self + 0x4C) = (s32)*(s32 *)(work + 8);
     *(s32 *)(self + 0x5C) = (s32)*(s32 *)(work + 0xC);
     if (!(3 & *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19))) {
-        sub_0808DBF8(*(s32 *)(work + 8), *(s32 *)(work + 0xC) + 0x80000, 8);
+        spawnEffectAt(*(s32 *)(work + 8), *(s32 *)(work + 0xC) + 0x80000, 8);
     }
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) == 0x14) {
         spawnVariant2Effect(*(s32 *)(work + 8), *(s32 *)(work + 0xC) + 0x80000, 8);

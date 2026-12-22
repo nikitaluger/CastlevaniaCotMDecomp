@@ -5,10 +5,10 @@ extern s32 syncViewPosition(void *arg0, void *arg1);
 extern void resetActionResultState(void *arg0, void *arg1, void *arg2, void *arg3);
 extern void sub_0806C6B0(void *arg0, void *arg1, void *arg2, void *arg3);
 extern u32 sub_0806BCD8(void *arg0, void *arg1, void *arg2, void *arg3);
-extern void startScriptStep(void *arg0, void *arg1, s32 arg2);
+extern void invokeScriptStep(void *arg0, void *arg1, s32 arg2);
 extern void sub_080C31E8(void *arg0, void *arg1, s32 arg2, void *arg3);
 extern u8 gEnemyParamTable[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *gMenuScriptCallback;
 void sub_080653B0(u8 *arg0)
 {
@@ -50,8 +50,8 @@ void sub_080653B0(u8 *arg0)
       }
       *((s32 *) (r5 + 8)) = val;
       *((u8 *) ((arg0 + ((*((s16 *) (arg0 + 0x22))) * 2)) + 0x19)) = (u8) tr;
-      pd = &gScriptCmdCallbackTable;
-      startScriptStep(arg0 + 0x18, arg0 + 0x22, *pd);
+      pd = &gScriptCallbackTable;
+      invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *pd);
     }
     {
       u32 res;

@@ -24,7 +24,7 @@ void sub_08029998(void *actor) {
 
 /* Spawn a projectile from an origin point, offsetting its X by the sprite's
  * horizontal-flip direction and copying the origin's Y. */
-void sub_08040B34(s32 unused, void *sprite, void *origin) {
+void spawnDirectionalProjectileEffect(s32 unused, void *sprite, void *origin) {
     void *shot = spawnBudgetedEffect(gMainWorkspace.v, 0x108);
     if (shot != NULL) {
         s32 facingOffset;

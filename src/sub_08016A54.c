@@ -1,5 +1,5 @@
 extern void sub_080008A0(void *, s32);
-extern u8 D_020279D0[];
+extern u8 gObjectRegistry[];
 
 /* Allocate one of the 64 0x14-byte entries of the effect pool at 0x020202C0:
  * clear it, mark it used, tag it with the next serial id (1..255) and return
@@ -18,10 +18,10 @@ void *sub_08016A54(void)
             tmp = flags[0];
             tmp |= usedFlag;
             flags[0] = tmp;
-            flags[1] = D_020279D0[0];
-            D_020279D0[0]++;
-            if (D_020279D0[0] == 0)
-                D_020279D0[0] = 1;
+            flags[1] = gObjectRegistry[0];
+            gObjectRegistry[0]++;
+            if (gObjectRegistry[0] == 0)
+                gObjectRegistry[0] = 1;
             return slot;
         }
         flags += 0x14;

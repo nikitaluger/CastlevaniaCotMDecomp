@@ -13,7 +13,6 @@ void sub_08004314(void *arg0) {
     s32 sp20;
     s16 temp_r2;
     s16 temp_r3;
-    s32 var_r9;
     s32 var_r8;
     s32 var_r10;
     s32 var_r12;
@@ -26,6 +25,7 @@ void sub_08004314(void *arg0) {
     s32 var_r5;
     s32 t10;
     s32 n1;
+    s32 var_r9;
 
     temp_r6 = *(s32 *)((u8 *)arg0 + 0x18) + 0x8000;
     sp4 = temp_r6 >> 0x10;
@@ -42,15 +42,15 @@ void sub_08004314(void *arg0) {
     spC = temp_r5 >> 0x13;
     var_r9 = n1 >> 3;
     sp10 = t10 >> 3;
-    var_r10 = (*(u16 *)((u8 *)arg0 + 0x3C) << 16) >> 0x13;
-    sp14 = (*(u16 *)((u8 *)arg0 + 0x3E) << 16) >> 0x13;
+    var_r10 = (*(volatile u16 *)((u8 *)arg0 + 0x3C) << 16) >> 0x13;
+    sp14 = (*(volatile u16 *)((u8 *)arg0 + 0x3E) << 16) >> 0x13;
     var_r12 = (temp_r2 + *(s16 *)((u8 *)arg0 + 0x3C) - 1) >> 3;
     sp18 = (*(s16 *)((u8 *)arg0 + 0x3E) + temp_r3 - 1) >> 3;
     if (0x100 & *(u16 *)((u8 *)arg0 + 0)) {
         var_r8 &= ~1;
-        var_r12 &= ~1;
-        var_r10 &= ~1;
         var_r9 &= ~1;
+        var_r10 &= ~1;
+        var_r12 &= ~1;
         var_r0 = 2;
     } else {
         var_r0 = 1;

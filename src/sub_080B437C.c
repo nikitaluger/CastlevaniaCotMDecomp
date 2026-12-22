@@ -1,7 +1,7 @@
 void setObjectAnimation(s32, void *, s32, s32);
 void sub_08005E80(s32);
-void sub_080B719C(s32);
-void startScriptStep(void *, void *, s32);
+void setWorkFlag(s32);
+void invokeScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
 
 /* Entity update: run animation 0x52.  When local state reaches 0x0F, play
@@ -22,7 +22,7 @@ void sub_080B437C(void *arg0)
     {
         sub_08005E80(0x194);
         setObjectAnimation(gfx, anim, 0x54, 0);
-        sub_080B719C(*(s32 *)(actorSub + 0x0C));
+        setWorkFlag(*(s32 *)(actorSub + 0x0C));
 
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
@@ -30,7 +30,7 @@ void sub_080B437C(void *arg0)
             void *statePtr;
             stateFunc = (const u32 *)0x08671BB0;
             statePtr = self + 0x18;
-            startScriptStep(statePtr, self + 0x22, *stateFunc);
+            invokeScriptStep(statePtr, self + 0x22, *stateFunc);
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
             statePtr = (u8 *)statePtr + *(s16 *)(self + 0x22) * 2;
             sub_080C31E0(arg0, *(u32 *)(*(u32 *)(self + 0x14) + *(u8 *)statePtr * 4));

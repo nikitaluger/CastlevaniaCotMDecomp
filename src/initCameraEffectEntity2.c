@@ -4,12 +4,12 @@
 extern void startEffectTimer(void *, s32, void *);
 extern void setDirectionVector(void *, u8);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void releaseActorEffectParts(void);
 extern u8 gMainWorkspace[];
 extern u32 D_084E8090;
 extern u32 D_084E80D8;
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 /* Initialize an entity controlled by the camera/effect system (variant 2): clear position state, install callbacks and data pointers, spawn an effect, set velocity/state, then dispatch callbacks. */ void initCameraEffectEntity2(u8 *entity) {
     u32 zero;
@@ -44,10 +44,10 @@ extern s32 gScriptCmdCallbackTable;
     *(u32 *)(pos + 0x54) = zero;
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = zero;
     {
-        s32 *callback = &gScriptCmdCallbackTable;
+        s32 *callback = &gScriptCallbackTable;
         u8 *statePtr = entity;
         statePtr += 0x18;
-        startScriptStep(statePtr, entity + 0x22, *callback);
+        invokeScriptStep(statePtr, entity + 0x22, *callback);
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) + 1;
         statePtr += *(s16 *)(entity + 0x22) * 2;
         {

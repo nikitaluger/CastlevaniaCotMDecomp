@@ -1,38 +1,43 @@
 extern u16 gKind87EffectLayerAttrs[];
-extern u16 D_080CE690[];
-extern u16 D_080CE698[];
+extern u16 gKind87EffectLayerAttrsB[];
+extern u16 gKind87EffectLayerAttrsC[];
 
 struct S_1C9F8 {
     u8 pad[0x28];
     u8 * volatile field28;
 };
 
-void setKind87EffectLayerAttrs(u8 *arg0, u8 *arg1)
+/**
+ * Applies a Kind87 effect layer's attributes: selects a four-word attribute record from
+ * gKind87EffectLayerAttrs (or one of two alternates) from the part's kind value, copies it into the
+ * layer, and for two kinds also clears a layer flag.
+ */
+void setKind87EffectLayerAttrs(u8 *object, u8 *part)
 {
-    u16 *r3;
-    struct S_1C9F8 *r2;
-    s32 idx;
+    u16 *attrs;
+    struct S_1C9F8 *state;
+    s32 kind;
 
-    r2 = *(struct S_1C9F8 **)(arg0 + 0x3C);
-    r3 = gKind87EffectLayerAttrs;
-    idx = *(u16 *)(arg1 + 0x28) - 0x32;
+    state = *(struct S_1C9F8 **)(object + 0x3C);
+    attrs = gKind87EffectLayerAttrs;
+    kind = *(u16 *)(part + 0x28) - 0x32;
 
-    switch (idx) {
+    switch (kind) {
     case 0:
     case 1:
-        r2->field28[1] = 0;
+        state->field28[1] = 0;
         break;
     case 9:
-        r3 = D_080CE690;
+        attrs = gKind87EffectLayerAttrsB;
         break;
     case 2:
     case 4:
-        r3 = D_080CE698;
+        attrs = gKind87EffectLayerAttrsC;
         break;
     }
 
-    *(u16 *)(r2->field28 + 6) = r3[0];
-    *(u16 *)(r2->field28 + 8) = r3[1];
-    *(u16 *)(r2->field28 + 0xA) = r3[2];
-    *(u16 *)(r2->field28 + 0xC) = r3[3];
+    *(u16 *)(state->field28 + 6) = attrs[0];
+    *(u16 *)(state->field28 + 8) = attrs[1];
+    *(u16 *)(state->field28 + 0xA) = attrs[2];
+    *(u16 *)(state->field28 + 0xC) = attrs[3];
 }

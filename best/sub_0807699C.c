@@ -5,7 +5,7 @@ extern s32 cullOffscreenEntity(void *, void *);
 extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void setSpriteScreenPosition(void *, void *);
 extern void spawnKind2CEntity(s32, s32, s32, s32);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
 struct T
 {
@@ -68,7 +68,7 @@ void sub_0807699C(void *arg0)
   *((s32 *) (((u8 *) r4) + 4)) += *((s32 *) (((u8 *) r4) + 0x0C));
   if (((*((u16 *) (((u8 *) (*((void **) (((u8 *) r4) + 0x2C)))) + 0x14))) & 1) && (!((*((u16 *) (((u8 *) (*((void **) (((u8 *) r4) + 0x2C)))) + 0x14))) & 2)))
   {
-    sub_0808DBF8(*((s32 *) (((u8 *) p6C) + 4)), *((s32 *) (((u8 *) r4) + 4)), 0);
+    spawnEffectAt(*((s32 *) (((u8 *) p6C) + 4)), *((s32 *) (((u8 *) r4) + 4)), 0);
     if (tbl->f38 != 0)
     {
       goto fail;
@@ -79,7 +79,7 @@ void sub_0807699C(void *arg0)
   {
     if ((getTileTerrainB((0x02023130) + (((s32) gMainWorkspace.f18A8) << 6), *((s32 *) (((u8 *) r4) + 0)), *((s32 *) (((u8 *) r4) + 4))) << 16) != 0)
     {
-      sub_0808DBF8(*((s32 *) (((u8 *) r4) + 0)), *((s32 *) (((u8 *) r4) + 4)), 0);
+      spawnEffectAt(*((s32 *) (((u8 *) r4) + 0)), *((s32 *) (((u8 *) r4) + 4)), 0);
       if (tbl->f40 != 0)
       {
         playSound();

@@ -1,6 +1,6 @@
 extern void *spawnBudgetedEffect(u32, s32);
 extern s32 getSpriteFacingSign(void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
 
 /* Spawns a budgeted pose-result effect above/below the actor and advances the script step. */
@@ -56,5 +56,5 @@ void spawnEffectAndAdvanceScript(void *self)
 tail:
     ((u8 *)self)[(*(s16 *)((u8 *)self + 0x22) * 2) + 0x19] = 0;
     lit = (s32 *)0x08671BB0;
-    startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *lit);
+    invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *lit);
 }

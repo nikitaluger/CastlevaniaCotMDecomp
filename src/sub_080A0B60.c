@@ -1,7 +1,7 @@
 void advanceAnimTrack(void *, void *);
 s32 objectWithinFocusRadius(void *, s32);
-void sub_080A1744(void *, void *);
-void startScriptStep(void *, void *, s32);
+void updateSpriteFacingByDistance(void *, void *);
+void invokeScriptStep(void *, void *, s32);
 
 struct S_02025FF0_3C {
     u8 pad[0x3C];
@@ -18,13 +18,13 @@ void sub_080A0B60(void *actor) {
     s32 *handlerTable;
 
     advanceAnimTrack(sprite, (u8 *)work + 0x34);
-    sub_080A1744(sprite, work);
+    updateSpriteFacingByDistance(sprite, work);
     if (gMainWorkspace.globalFlag != 0) {
         if (objectWithinFocusRadius(work, 0x600000) != 0 || (*(u16 *)work & 2)) {
             s32 idx = *(s16 *)((u8 *)actor + 0x22);
             *(u8 *)((u8 *)actor + idx * 2 + 0x19) = 0;
             handlerTable = (s32 *)0x08671BB0;
-            startScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *handlerTable);
+            invokeScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *handlerTable);
         }
     }
 }

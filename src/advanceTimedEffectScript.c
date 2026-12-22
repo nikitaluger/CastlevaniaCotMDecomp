@@ -1,5 +1,5 @@
 extern void spawnTimedRandomEffect(u8, void *);
-extern void startScriptStep(void *, void *, s32, s32);
+extern void invokeScriptStep(void *, void *, s32, s32);
 
 /* Advance a timed effect: spawn random effect, adjust paired values with clamping, decrement position, and advance script when done. */ void advanceTimedEffectScript(void *obj) {
     u8 *self = (u8 *)obj;

@@ -1,9 +1,9 @@
 extern void postDisplaySprite(s32, s32, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern u8 D_080CAFA8[];
 extern u32 D_0866CEF4[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 struct RoomState { u8 _0[0x64]; u8 state, prevState, mirror; };
 extern struct RoomState gMenuState;
 
@@ -38,9 +38,9 @@ extern struct RoomState gMenuState;
             off += (u32)entity;
             *(u8 *)(off + 0x19) = zero;
             {
-                void **scriptCallbacks = &gScriptCmdCallbackTable;
+                void **scriptCallbacks = &gScriptCallbackTable;
                 u8 *base = entity + 0x18;
-                startScriptStep(base, entity + 0x22, *scriptCallbacks);
+                invokeScriptStep(base, entity + 0x22, *scriptCallbacks);
             }
             {
                 s32 off2 = *(s16 *)(entity + 0x22);

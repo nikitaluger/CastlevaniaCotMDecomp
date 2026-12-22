@@ -1,4 +1,4 @@
-s32 sub_0803B194(s32);
+s32 enableThreeGraphicSlots(s32);
 s32 sub_0803B1A4(s32);
 void sub_080C31E8(void *, void *, s32, s32);
 
@@ -9,7 +9,7 @@ void sub_08034D4C(void *arg0)
   s32 gfxSlots = (*((s32 *) (((u8 *) arg0) + 0x3C))) + 0x54;
   s32 *handlerTable;
 
-  sub_0803B194(gfxSlots);
+  enableThreeGraphicSlots(gfxSlots);
   if ((*((u8 *) (((u8 *) (((*((s16 *) (((u8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19))) == 0x1E)
   {
     sub_0803B1A4(gfxSlots);

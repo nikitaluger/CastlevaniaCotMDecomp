@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 M2C_UNK refreshMotionTrail(void *, s32);
 s32 sub_080C31E0(s32, s32);
-M2C_UNK startScriptStep(void *, void *, s32);
+M2C_UNK invokeScriptStep(void *, void *, s32);
 
 /* Updates a shrinking spiral effect: advances a radius by a sine step, derives
  * X/Y offsets from that radius and a base angle via a sine lookup, updates the
@@ -34,6 +34,6 @@ M2C_UNK startScriptStep(void *, void *, s32);
     *((s32 *) (((s8 *) state) + 0x144)) = (s32) (((*((s32 *) (((s8 *) state) + 0x144))) + 0x8000) & 0xFFFF0000);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) entity) + 0x22))) * 2) + entity)) + 0x19)) = 0;
     effectTable = (s32 *)0x08671BB0;
-    startScriptStep(entity + 0x18, entity + 0x22, *effectTable);
+    invokeScriptStep(entity + 0x18, entity + 0x22, *effectTable);
   }
 }

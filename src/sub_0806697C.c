@@ -1,7 +1,7 @@
 void startEffectTimer(void *, s32, u32);
 void *spawnEntity(void *, s32, s32, s32);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 struct ResourceEntry { u32 first; u32 second; };
 extern struct ResourceEntry gActorResourceTable[];
@@ -44,7 +44,7 @@ void sub_0806697C(u8 *arg0) {
         *(u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0 + 0x19) = 0;
         callTarget = (u32 *)0x08671BB0;
         scriptPtr = arg0 + 0x18;
-        startScriptStep(scriptPtr, arg0 + 0x22, *callTarget);
+        invokeScriptStep(scriptPtr, arg0 + 0x22, *callTarget);
         {
             u8 *stepPtr;
             stepPtr = (u8 *)((u32)(*(s16 *)(arg0 + 0x22)) * 2 + (u32)arg0);

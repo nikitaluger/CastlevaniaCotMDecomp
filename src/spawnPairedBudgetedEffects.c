@@ -3,7 +3,7 @@ extern void sub_080036C0(s32);
 extern void *spawnBudgetedEffect(void *, s32);
 extern void loadEffectPalette(s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 /* Allocates a work slot, spawns two budgeted effects with distinct speeds, sets up their step counter, and dispatches the script callback. */ void spawnPairedBudgetedEffects(u8 *arg0)
 {
   u32 c1C00000;
@@ -58,7 +58,7 @@ extern void startScriptStep(void *, void *, s32);
   *((u8 *) (off1 + 0x19)) = zero;
   lit = (u32 *) 0x08671BB0;
   r4b = self + 0x18;
-  startScriptStep(r4b, self + 0x22, *lit);
+  invokeScriptStep(r4b, self + 0x22, *lit);
   off2 = *((s16 *) (self + 0x22));
   off2 <<= 1;
   off2 += (u32) self;

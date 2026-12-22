@@ -1,5 +1,5 @@
 extern s32 setAnimationFrame(void *, void *, s32, s32);
-extern void sub_0808DBF8(s32, s32, s32);
+extern void spawnEffectAt(s32, s32, s32);
 extern void spawnVariant2Effect(s32, s32, s32);
 extern s32 sub_080C31E0(s32, s32);
 extern s16 signedRemainder(s16, s32);
@@ -21,7 +21,7 @@ extern s16 signedRemainder(s16, s32);
     spawnX = *(s32 *)(data + 8) + sinVal * 0x14;
     spawnY = *(s32 *)(data + 0xC) - *frameCount * 0x3000 + (0x80 << 0xA);
     if (signedRemainder(*frameCount, 6) == 1) {
-        sub_0808DBF8(spawnX, spawnY, 8);
+        spawnEffectAt(spawnX, spawnY, 8);
     }
     if (*frameCount == 0x5A) {
         spawnVariant2Effect(*(s32 *)(data + 8), *(s32 *)(data + 0xC) + (s32)0xFFF00000, 8);

@@ -2,7 +2,7 @@
  * animation step, then handle the finish branch with a facing-dependent
  * speed and a follow-up script. */
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern void sub_080269A8(void *, s32);
+extern void setSlotObjectFlags(void *, s32);
 extern void setRandomMotionOffsets(void *, void *);
 extern s32 getSpriteFacingSign(void *);
 extern void sub_080269D4(void *, s32);
@@ -30,7 +30,7 @@ extern struct S_02025FF0 gMainWorkspace;
     }
     setAnimationFrame(sprite, motion, 5, 0);
     if (motion[1] == 2 && *((u32 *) (motion + 4)) == 1)
-        sub_080269A8(effect, 8);
+        setSlotObjectFlags(effect, 8);
     if (motion[0] & 2) {
         s32 speed;
         s32 facing;

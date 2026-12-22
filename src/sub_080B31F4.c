@@ -1,4 +1,4 @@
-extern void sub_08097DF8(s32);
+extern void uploadSheetPalette(s32);
 
 /* Work area: +0x1334 holds the destination pointer for the DMA fill. */
 struct GfxWorkArea {
@@ -19,5 +19,5 @@ void sub_080B31F4(void) {
     dma[1] = gCameraState.fillDest;
     dma[2] = 0x81001000;
     (void)dma[2];
-    sub_08097DF8(0x083FF548);
+    uploadSheetPalette(0x083FF548);
 }

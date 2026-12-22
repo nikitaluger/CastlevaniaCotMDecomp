@@ -1,5 +1,5 @@
 extern void computePosePlacementOffset(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void moveEntityWithCollision(void *, s32);
 extern void setAnimationFrame(s32, void *, s32, s32);
 extern void sub_080C31E0(void *, s32);
@@ -16,7 +16,7 @@ void sub_080AA828(void *arg0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *nv = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *nv);
+            invokeScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }
@@ -35,7 +35,7 @@ void sub_080AA860(void *arg0) {
     }
 }
 
-void *sub_080AA9F0(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
+void *spawnProjectileWithAngle(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     void *r = spawnBudgetedEffect((void *)gMainWorkspace.p, 0xCE << 1);
     if (r == NULL) return NULL;
     {

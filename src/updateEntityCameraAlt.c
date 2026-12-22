@@ -8,10 +8,10 @@ extern void applyScrollOffsets(s32 a, void *b);
 extern s32 stepDelayTimer(void *a, s32 b);
 extern void startEffectTimer(void *a, s32 b, s32 c);
 extern void sub_0806C6B0(void *a, s32 b, void *c, void *d);
-extern void startScriptStep(void *a, void *b, s32 c);
+extern void invokeScriptStep(void *a, void *b, s32 c);
 
 extern u8 gActorResourceTable[];
-extern u8 gScriptCmdCallbackTable[];
+extern u8 gScriptCallbackTable[];
 
 /* Per-frame camera/scroll update for an entity: bail when special camera mode owns position, otherwise reset and re-track scroll position, ease scroll coord toward target, fire timed effect on countdown expiry, run final camera update. */ void updateEntityCameraAlt(void *entity)
 {
@@ -50,8 +50,8 @@ extern u8 gScriptCmdCallbackTable[];
         effectTable += 0x704;
         startEffectTimer(timer, 0, *(s32 *)effectTable);
         *(s8 *)((u8 *)entity + (*(s16 *)((u8 *)entity + 0x22) * 2) + 0x19) = (s8)timerResult;
-        effectData = gScriptCmdCallbackTable;
-        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *(s32 *)effectData);
+        effectData = gScriptCallbackTable;
+        invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *(s32 *)effectData);
     }
 
     sub_0806C6B0(entity, view, pos, pos);

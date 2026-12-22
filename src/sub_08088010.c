@@ -9,7 +9,7 @@ struct GameState {
 };
 extern struct GameState gMainWorkspace;
 
-void startScriptStep(void *, void *, s32); /* startScriptStep */
+void invokeScriptStep(void *, void *, s32); /* invokeScriptStep */
 void startEffectTimer(void *, s32, s32); /* initialize a sub-script runner */
 void stepDelayTimer(void *, void *); /* step a sub-script runner */
 
@@ -26,7 +26,7 @@ void sub_08088010(void *arg0) {
         *(u8 *)((u8 *)arg0 + (*(s16 *)((u8 *)arg0 + 0x22)) * 2 + 0x19) = 0;
         {
             s32 *stream = (s32 *)0x08671BB0;
-            startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stream);
+            invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *stream);
         }
     }
 }

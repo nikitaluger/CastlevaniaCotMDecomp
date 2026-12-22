@@ -16,7 +16,7 @@ extern void sub_0809C490(s32, u8 *, u8 *, u8 *);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080992DC(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 struct E
 {
   u8 _0;
@@ -176,7 +176,7 @@ void sub_080989BC(struct Arg0 *arg0)
   arg0->f2 |= 0x1000;
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) = *((u8 *) (&sp4[2]));
   base = ((u8 *) arg0) + 0x18;
-  startScriptStep(base, ((u8 *) arg0) + 0x22, *((s32 *) 0x08671BB0));
+  invokeScriptStep(base, ((u8 *) arg0) + 0x22, *((s32 *) 0x08671BB0));
   *((u8 *) ((((u8 *) arg0) + (2 * arg0->f22)) + 0x19)) += 1;
   sub_080C31E0((u8 *) arg0, *((s32 *) (arg0->f14 + (base[2 * arg0->f22] * 4))));
   end:

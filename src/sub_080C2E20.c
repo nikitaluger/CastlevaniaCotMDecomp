@@ -1,4 +1,4 @@
-extern void sub_080C25B8(s32 *src, void *dst);
+extern void unpackFloatBits(s32 *src, void *dst);
 extern s32 sub_080C2494(s32 a, s32 b, s32 c, s32 d, s32 e);
 
 union U { u64 q; struct { u32 lo; u32 hi; } s; };
@@ -12,7 +12,7 @@ s32 sub_080C2E20(s32 value) {
     union U mantissa;
 
     src = value;
-    sub_080C25B8(&src, parts);
+    unpackFloatBits(&src, parts);
     classCode = parts[0];
     sign = parts[1];
     exponent = parts[2];

@@ -13,7 +13,7 @@ extern void sub_0809C490(void *, void *, void *, void *);      /* collision quer
 extern void updatePaletteBlocks(s32, void *);                 /* set sprite flags */
 extern void sub_08013C8C(void *, void *);              /* finish part update */
 extern void sub_080C31E0(void *, void *);              /* indirect call */
-extern void startScriptStep(void *, void *, s32);         /* indirect call */
+extern void invokeScriptStep(void *, void *, s32);         /* indirect call */
 extern u32 gCompositeStateHandlers[];
 
 struct Entity
@@ -62,7 +62,7 @@ void updateCompositeEnemy(u8 *entity)
     timerCallback = (void **) MAIN_OBJ_TIMER_CALLBACK_TABLE;
     stepData = entity;
     stepData += 0x18;
-    startScriptStep(stepData, entity + 0x22, (s32) (*timerCallback));
+    invokeScriptStep(stepData, entity + 0x22, (s32) (*timerCallback));
     stepOffset = self->stateIndex * 2;
     *((u8 *) ((((u32) stepOffset) + ((u32) self)) + 0x19)) = (*((u8 *) ((((u32) stepOffset) + ((u32) self)) + 0x19))) + 1;
     stepOffset = self->stateIndex * 2;

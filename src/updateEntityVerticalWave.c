@@ -2,9 +2,9 @@ s32 setAnimationFrame(s32, s32, s32, s32);
 s32 stepAnimationTrack(s32, s32);
 s32 setSpriteFacingToTarget(s32, s32);
 s32 sub_080C31E0(s32, s32);
-s32 startScriptStep(void *, void *, s32);
+s32 invokeScriptStep(void *, void *, s32);
 
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u32 gTrigFuncTable;
 
 /* Entity update: offset the enemy's vertical position from a script parameter
@@ -44,7 +44,7 @@ extern u32 gTrigFuncTable;
         *(s32 *)((u8 *)enemy + 0x14) = 0xFFF9C000;
         paramIndex = *(s16 *)((u8 *)self + 0x22);
         *((u8 *)self + paramIndex * 2 + 0x19) = 0;
-        pCallbackFn = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *pCallbackFn);
+        pCallbackFn = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *pCallbackFn);
     }
 }

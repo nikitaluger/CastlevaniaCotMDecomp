@@ -3,7 +3,7 @@ extern s32 fixedPointDistance(s32 dx, s32 dy);
 extern void stepAnimationTrack(s32 sprite, void *moverData);
 extern void advanceMotion(void *mover, s32 accel);
 extern void setPolarOffset(void *mover, s32 angle, s32 speed);
-extern void sub_0808D7BC(s32 x, s32 y, u32 id, u8 kind);
+extern void createScriptedObjectFromDef(s32 x, s32 y, u32 id, u8 kind);
 extern void sub_080C31E0(void *arg, void *func);
 
 /* Chase script step: steers the mover toward the linked object and integrates its
@@ -37,7 +37,7 @@ extern void sub_080C31E0(void *arg, void *func);
         maxDelta = *(s32 *)(target + 0x5C);
         if (delta > maxDelta) delta = maxDelta;
         *(s32 *)(targetMover + 0x18) = cur + delta;
-        sub_0808D7BC(*(s32 *)(targetMover + 8), *(s32 *)(targetMover + 0xC) + yOffset, delta, 2);
+        createScriptedObjectFromDef(*(s32 *)(targetMover + 8), *(s32 *)(targetMover + 0xC) + yOffset, delta, 2);
         sub_080C31E0(self, *(void **)(self + 0x24));
     }
 }

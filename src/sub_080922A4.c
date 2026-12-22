@@ -1,4 +1,4 @@
-extern void startScriptStep(void *a, void *b, s32 c);
+extern void invokeScriptStep(void *a, void *b, s32 c);
 
 /*
  * Command script step: when the work state's +0xE value reaches 1, latch it
@@ -14,6 +14,6 @@ void sub_080922A4(void *entity) {
         *(s16 *)(state + 0xC) = value;
         *(u8 *)((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2 + 0x19) = zero;
         scriptTable = (void **)0x08671BB0;
-        startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)*scriptTable);
+        invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, (s32)*scriptTable);
     }
 }

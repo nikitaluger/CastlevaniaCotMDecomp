@@ -1,5 +1,5 @@
 extern s32 signOf(s32); /* sign(target - pos): 1, 0 or -1 */
-extern void startScriptStep(void *, void *, s32); /* startScriptStep */
+extern void invokeScriptStep(void *, void *, s32); /* invokeScriptStep */
 extern void sub_080C31E8(void *, void *, s32, s32);
 extern void setAnimationFrame(s32, s32, s32, s32);
 extern void sub_080C31E0(void *, s32);
@@ -37,7 +37,7 @@ void sub_080299F0(void *arg0)
     self[(idx * 2) + 0x19] = 0;
   }
   stream = (s32 *) 0x08671BB0;
-  startScriptStep(self + 0x18, self + 0x22, *stream);
+  invokeScriptStep(self + 0x18, self + 0x22, *stream);
 }
 
 void sub_08029A44(void *arg0);

@@ -10,17 +10,18 @@ inline static int inline_fn(s32 arg0, s32 arg1)
 void sub_080050E4(u8 *a, u32 b, u32 c, u32 flags)
 {
   s32 row;
+  s32 colLo;
   s32 rowLo;
   s32 rowHi;
   s32 col;
-  s32 colLo;
   s32 colHi;
-  s32 k;
+  
   s32 cnt;
   u8 *ent;
   s32 ok;
   u8 *p;
-  u32 temp;
+  s32 temp;
+s32 __repair_phase_temp;
   do
   {
     if (flags != 0)
@@ -62,12 +63,14 @@ void sub_080050E4(u8 *a, u32 b, u32 c, u32 flags)
   {
     for (col = colLo; col <= colHi; col++)
     {
-      temp = *((u32 *) 0x02025BC4);
-      ent = *((u8 **) ((temp + (((*((u32 *) 0x02025FE4)) * row) << 3)) + (col * 8)));
+      u32 temp3;
+      temp3 = (*((u32 *) 0x02025FE4)) * row;
+      __repair_phase_temp = *((u32 *) 0x02025BC4);
+      ent = *((u8 **) ((__repair_phase_temp + (temp3 * 8)) + (col * 8)));
       cnt = *((s32 *) ((((*((u32 *) 0x02025BC4)) + (((*((u32 *) 0x02025FE4)) * row) << 3)) + (col << 3)) + 4));
-      for (k = 0; k < cnt; k++)
+      for (temp = 0; temp < cnt; temp++)
       {
-        if (((*((u32 *) inline_fn(col, row))) & (1u << k)) != 0)
+        if (((*((u32 *) inline_fn(col, row))) & (1u << temp)) != 0)
         {
           goto next;
         }
@@ -95,8 +98,8 @@ void sub_080050E4(u8 *a, u32 b, u32 c, u32 flags)
         {
           goto next;
         }
-        *((u32 *) (p + 0x4C)) = ((col << 8) | row) | (k << 16);
-        *((u32 *) inline_fn(col, row)) |= 1u << k;
+        __repair_phase_temp = ((col << 8) | row); *((u32 *) (p + 0x4C)) = __repair_phase_temp | (temp << 16);
+        *((u32 *) inline_fn(col, row)) |= 1u << temp;
         next:
         ent = ent + 12;
 

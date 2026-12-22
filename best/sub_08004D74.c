@@ -24,7 +24,7 @@ s32 __repair_phase_v20;
     s32 div2;
     s32 c48;
     s32 d52;
-    s32 pack;
+    
     s32 g64;
     s32 e56;
     s32 w;
@@ -39,20 +39,24 @@ s32 __repair_phase_v20;
     s32 tb1;
     s32 endAng;
     s32 t;
+    s32 t_1_;
+    s32 t_1;
     s32 n;
+    s32 n_1;
     s32 row;
     s32 cur;
+    s32 scratch;
     u32 *dma;
 
     a0 = 0;
     dma = (u32 *)0x040000D4;
     dma[0] = (u32)&a0;
-    dma[1] = (u32)dst + (start << 4);
+    cur = (start << 4); dma[1] = (u32)dst + cur;
     dma[2] = ((endrow - start + 1) << 2) | 0x85000000;
 
     w = *(s32 *)(st + 0x0C) - *(s32 *)(st + 0x00);
     h = *(s32 *)(st + 0x10) - *(s32 *)(st + 0x04);
-    dep = *(s32 *)(st + 0x14) - *(s32 *)(st + 0x08);
+    t = *(s32 *)(st + 0x14); dep = t - *(s32 *)(st + 0x08);
 
     v16 = getAngleFromDelta(dep, w);
     v12 = getAngleFromDelta(fixedPointDistance(w, dep), h);
@@ -64,18 +68,18 @@ s32 __repair_phase_v20;
     ang = v12 - half;
     endAng = (s32)((u32)(step * (endrow - mid)) >> 16) + v12;
 
-    if (v12 > 0x4000) {
-        ia = getAngleFromDelta(*(s32 *)(st + 0x1C), h);
-        if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
-            ib = getAngleFromDelta(*(s32 *)(st + 0x18), h);
-        else
-            ib = -1;
-    } else {
+    if (v12 <= 0x4000) {
         ib = getAngleFromDelta(*(s32 *)(st + 0x1C), h);
         if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
             ia = getAngleFromDelta(*(s32 *)(st + 0x18), h);
         else
             ia = -1;
+    } else {
+        ia = getAngleFromDelta(*(s32 *)(st + 0x1C), h);
+        if ((h < 0 ? -h : h) < *(s32 *)(st + 0x18))
+            ib = getAngleFromDelta(*(s32 *)(st + 0x18), h);
+        else
+            ib = -1;
     }
 
 
@@ -92,9 +96,10 @@ s32 __repair_phase_v20;
     e56 = ang - v12;
 
     if (ib != -1) {
+
         endAng <<= 16;
-        t = ib << 16;
-        while ((u32)t < (u32)endAng) {
+        ib = ib << 16;
+        while ((u32)ib < (u32)endAng) {
             endAng -= step;
             endrow--;
         }
@@ -103,34 +108,34 @@ s32 __repair_phase_v20;
 
     v20 = TRIGA(v16 + 0x4000);
     v24 = TRIGA(v16);
-    c48 = ((s32) (h >> 16)) * TRIGB(*(s16 *)(st + 0x20));
-    d52 = c48 >> 11;
+    scratch = ((s32) (h >> 16)) * TRIGB(*(s16 *)(st + 0x20));
+    d52 = scratch >> 11;
 
     a32 = *(s32 *)(st + 0x00);
-    a36 = *(s32 *)(st + 0x08);
     b32 = a32;
+    a36 = *(s32 *)(st + 0x08);
     b36 = a36;
 
     t = TRIGC(ang);
-    n = TRIGA(e56 + 0x4000);
-    t = (d52 * t) >> 16;
-    n = (n * t) >> 16;
+    n_1 = TRIGA(e56 + 0x4000);
+    t_1_ = (d52 * t) >> 16;
+    n = (n_1 * t_1_) >> 16;
+
+    a36 -= (n * v20) >> 5;
+    tb1 = TRIGC(endAng);
 
     a32 += (n * v24) >> 5;
-    a36 -= (n * v20) >> 5;
-
-    t = TRIGC(endAng);
     n = TRIGA((endAng - v12) + 0x4000);
-    t = (d52 * t) >> 16;
-    n = (t * n) >> 16;
+    t_1_ = (d52 * tb1); t_1 = t_1_ >> 16;
+    n = (t_1 * n) >> 16;
     b32 += (v24 * n) >> 5;
     b36 -= (v20 * n) >> 5;
 
     tb0 = (TRIGB(ang) * ((s32) (h >> 16))) >> 16;
-    tb1 = (TRIGB(endAng) * ((s32) (h >> 16))) >> 16;
+    do { tb1 = (TRIGB(endAng) * ((s32) (h >> 16))) >> 16;
 
     a32 += tb0 * v20;
-    a36 += tb0 * v24;
+    a36 += tb0 * v24; } while (0);
     b32 += v20 * tb1;
     b36 += v24 * tb1;
 
@@ -139,22 +144,23 @@ s32 __repair_phase_v20;
     div2 = divInt32(b36 - a36, e56);
 
     t = v20;
+    (void)&__repair_phase_v20;
     __repair_phase_v20 = -v24;
     v24 = t;
 
     c48 = divInt32(c48, 0x78) >> 4;
 
     ang = g64;
-    pack = endrow << 16;
     row = start;
+    g64 = endrow << 16;
     if (start > endrow)
         goto done;
     rowPtr = dst + (start << 4);
     do {
         cur = (u32)ang >> 16;
         t = TRIGC(cur);
-        n = TRIGA((cur - v12) + 0x4000);
-        t = (c48 * t) >> 16;
+        v20 = TRIGA((cur - v12) + 0x4000);
+        v16 = (c48 * t); t = v16 >> 16;
         n = (t * n) >> 15;
 
         *(u16 *)(rowPtr + 0) = (n * __repair_phase_v20) >> 21;
@@ -173,5 +179,5 @@ s32 __repair_phase_v20;
         row++;
     } while (row <= endrow);
 done:
-    return pack | start;
+    return g64 | start;
 }

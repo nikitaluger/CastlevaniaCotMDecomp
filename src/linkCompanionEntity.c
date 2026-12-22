@@ -1,7 +1,7 @@
 extern void forceAnimationFrame(void *, void *, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 D_08102CAC[];
-extern u8 gScriptCmdCallbackTable[];
+extern u8 gScriptCallbackTable[];
 
 /* Links or unlinks a companion entity: when linked, mirror its position and
  * shared sprite flags, select its graphics state, run the script command and
@@ -36,7 +36,7 @@ extern u8 gScriptCmdCallbackTable[];
         t = 2;
         forceAnimationFrame(sprite, animDesc, 0x78, 0);
         *((s8 *) ((((u8 *) world) + ((s32) ((*((s16 *) (((u8 *) world) + 0x22))) * 2))) + 0x19)) = zero;
-        { void **fnaddr = (void **) gScriptCmdCallbackTable; startScriptStep(((u8 *) world) + 0x18, ((u8 *) world) + 0x22, (s32) (*fnaddr)); }
+        { void **fnaddr = (void **) gScriptCallbackTable; invokeScriptStep(((u8 *) world) + 0x18, ((u8 *) world) + 0x22, (s32) (*fnaddr)); }
     }
     else
     {

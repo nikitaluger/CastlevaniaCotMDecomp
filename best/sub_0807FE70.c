@@ -4,7 +4,7 @@ extern s16 scalePercentSaturate16(u16, s32);
 extern void startEffectTimer(void *, s32, void *);
 extern s32 stepDelayTimer(void *, s32);
 extern void _call_via_r1(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void releaseActorEffectParts(void);
 
 struct ActorChildWorkspace {
@@ -125,7 +125,7 @@ void sub_0807FE70(u8 *entity) {
     *((u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity) + 0x19) = 0;
     callbackSlot = (u32 *)0x08671BB0;
     ctrlBase = entity + 0x18;
-    startScriptStep(ctrlBase, entity + 0x22, *callbackSlot);
+    invokeScriptStep(ctrlBase, entity + 0x22, *callbackSlot);
     {
         u8 *desc = (u8 *)((s16)*(s16 *)(entity + 0x22) * 2 + (u32)entity);
         *(u8 *)(desc + 0x19) = (u8)(*(u8 *)(desc + 0x19) + 1);

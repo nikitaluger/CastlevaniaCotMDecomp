@@ -1,8 +1,8 @@
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void releaseActorEffectParts(void);
 extern u8 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 struct T55 { u8 pad[0x55]; u8 f55; };
 
@@ -56,10 +56,10 @@ struct T55 { u8 pad[0x55]; u8 f55; };
     stepIdx = *(s16 *)(obj + 0x22);
     *(u8 *)(obj + stepIdx * 2 + 0x19) = zero;
 
-    msgPtr = &gScriptCmdCallbackTable;
+    msgPtr = &gScriptCallbackTable;
     step = obj;
     step += 0x18;
-    startScriptStep(step, obj + 0x22, *msgPtr);
+    invokeScriptStep(step, obj + 0x22, *msgPtr);
 
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) + 1;
 

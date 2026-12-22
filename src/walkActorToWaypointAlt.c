@@ -1,6 +1,6 @@
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void setSpriteFlip(u8 *, u32);
-extern s32 sub_08014A04(u8 *, s32, s32, s32, s32);
+extern s32 isPointWithinRange(u8 *, s32, s32, s32, s32);
 extern s32 sub_08014A6C(u8 *, u32, s32, s32);
 extern void sub_08014B1C(u8 *, u8 *, s32, s32);
 extern s32 sub_080C31E0(s32, s32);
@@ -48,7 +48,7 @@ struct WaypointState { u8 _0[0x19]; u8 state; };
   coordEntry = coordBase + 0x127C;
   coordY = *((u32 *) (coordOffset + (*coordEntryRef)));
   targetY = coordY + (0x9E << 14);
-  if (sub_08014A04(motion, targetX, targetY, 0x80 << 13, 0x80 << 13) == 1)
+  if (isPointWithinRange(motion, targetX, targetY, 0x80 << 13, 0x80 << 13) == 1)
   {
     angleDiff = *((s16 *) (steer + 0xA));
     if (angleDiff == 1)

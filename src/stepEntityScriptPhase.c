@@ -6,7 +6,7 @@ extern void applyScrollOffsets(void *, void *);
 extern void startEffectTimer(void *, s32, s32);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Entity script step: advances the active animation block and, when its countdown
    reaches zero, resets the state and starts the next script phase. */
@@ -29,7 +29,7 @@ extern void startScriptStep(void *, void *, s32);
             *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = countdown;
             {
                 const u32 *scriptId = (const u32 *)0x08671BB0;
-                startScriptStep(obj + 0x18, obj + 0x22, *scriptId);
+                invokeScriptStep(obj + 0x18, obj + 0x22, *scriptId);
             }
         }
         stepDelayTimer(state, sprite);

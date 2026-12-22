@@ -3,9 +3,9 @@ extern void sub_080C31E0(void *, void *);
 extern void sub_08071A20(void *, s32);
 extern void setSpriteScreenPosition(void *, void *);
 extern void startEffectTimer(void *, s32, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 typedef struct Rec_sub_0806F4C0_other {
     u8 pad0[0x38];
@@ -98,5 +98,5 @@ void sub_0806F4C0(u8 *entity) {
         p = (void *) ((0x22 + *(s16 *)(entity + 0x22) * 2) + (s32) entity);
         p->m19 = 0;
     }
-    { const s32 *gMainObjTimerCallbacks_ptr = &gScriptCmdCallbackTable; startScriptStep(entity + 0x18, entity + 0x22, *gMainObjTimerCallbacks_ptr); }
+    { const s32 *gMainObjTimerCallbacks_ptr = &gScriptCallbackTable; invokeScriptStep(entity + 0x18, entity + 0x22, *gMainObjTimerCallbacks_ptr); }
 }

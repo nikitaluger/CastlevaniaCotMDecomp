@@ -1,6 +1,6 @@
 extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern s32 sub_0806D588(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 struct S_02025FF0_x {
     u8 _0[0x10]; s32 v10;
@@ -32,7 +32,7 @@ extern struct T8 D_080E00E8[];
         *(s32 *)(pos + 0x5C) = D_080E00E8[*(s32 *)(pos + 0x60)].val;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         tablePtr = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *tablePtr);
+        invokeScriptStep(self + 0x18, self + 0x22, *tablePtr);
     }
     if (gMainWorkspace.v14FC != 0) {
         sub_080C31E0(script, *(s32 *)((u8 *)script + 0x24));

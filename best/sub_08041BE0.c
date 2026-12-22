@@ -1,6 +1,6 @@
 extern void sub_080148D8(void *, s32);
 extern void sub_080C31E8(void *, void *, s32, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void sub_080C31E0(void *, void *);
 extern s32 absXFromFocus(s32);
 extern s32 sub_080145D8(s32, s32, s32, s32);
@@ -70,7 +70,7 @@ do {
       {
         void **timerTable;
         timerTable = (void **) 0x08671BB0;
-        startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *timerTable);
+        invokeScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *timerTable);
       }
         do {  upd2 = (*((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19))) + 1; 
   *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) = upd2; } while (0);

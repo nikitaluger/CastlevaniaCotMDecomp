@@ -1,8 +1,8 @@
 extern void resolveHorizontalMove(void *);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 extern void stepDelayTimer(void *, void *);
 extern void setSpriteScreenPosition(void *, void *);
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 void sub_08089030(void *arg0)
 {
@@ -15,8 +15,8 @@ void sub_08089030(void *arg0)
     resolveHorizontalMove(motion);
     if (*(s32 *)(actor + 4) > 0xDFFFFF) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
-        new_var = gScriptCmdCallbackTable;
-        startScriptStep(self + 0x18, self + 0x22, new_var[0]);
+        new_var = gScriptCallbackTable;
+        invokeScriptStep(self + 0x18, self + 0x22, new_var[0]);
     } else {
         do { stepDelayTimer(actor + 0x20, view); } while (0);
         setSpriteScreenPosition(view, motion);

@@ -1,5 +1,5 @@
 extern void *spawnBudgetedEffect(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct Fill { u16 a; u8 pad1[8]; u16 b; };
 struct ObjFields {
@@ -57,5 +57,5 @@ static inline s32 fixedToInt(s32 xval) { if (xval < 0) xval += 0xFFFF; return xv
     }
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
     scriptTable = (s32 *)0x08671BB0;
-    startScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
+    invokeScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
 }

@@ -4,7 +4,7 @@ extern u64 __muldi3(s32, s32, s32, s32);
 /* Polar to cartesian: look up sin(angle+0x4000)=cos(angle) and sin(angle) from
  * the sine function pointed to by 0x08671BFC, scale each by length with the
  * 64-bit multiply helper, and store the results at out+0x10 and out+0x14. */
-void setPolarOffset(u8 *out, s32 angle, s32 length) {
+void setPolarOffset(u8 *output, s32 angle, s32 length) {
     s32 *sinFn;
     s32 trig, trigHi, lenLow, lenHigh;
     volatile s32 len, lenHi;
@@ -22,6 +22,6 @@ void setPolarOffset(u8 *out, s32 angle, s32 length) {
     lenLow = len;
     lenHigh = lenHi;
     y = (u32)(__muldi3(trig, trigHi, lenLow, lenHigh) >> 16);
-    *(u32 *)(out + 0x10) = x;
-    *(u32 *)(out + 0x14) = y;
+    *(u32 *)(output + 0x10) = x;
+    *(u32 *)(output + 0x14) = y;
 }

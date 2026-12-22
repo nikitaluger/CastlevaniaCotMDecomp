@@ -1,6 +1,6 @@
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
-extern s32 gScriptCmdCallbackTable[];
+extern void invokeScriptStep(void *, void *, s32);
+extern s32 gScriptCallbackTable[];
 
 /* Script step for two linked actors: when the first one's flag 8 is set, set
  * flag 0x10 on both and run a handler; otherwise, when both have flag 0x1000,
@@ -33,9 +33,9 @@ extern s32 gScriptCmdCallbackTable[];
     if ((*(u16 *)(actorA + 2) & 0x1000) != 0 && (*(u16 *)(*(u8 **)(links + 4) + 2) & 0x1000) != 0)
     {
         *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = flag8;
-        scriptEvent = gScriptCmdCallbackTable;
+        scriptEvent = gScriptCallbackTable;
         stepData = self + 0x18;
-        startScriptStep(stepData, self + 0x22, *scriptEvent);
+        invokeScriptStep(stepData, self + 0x22, *scriptEvent);
         *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) += 1;
         stepData += (*(s16 *)(self + 0x22)) * 2;
         sub_080C31E0(self, *(void **)(*(u32 *)(self + 0x14) + (*stepData) * 4));

@@ -84,7 +84,7 @@ void sub_080489BC(void *arg0)
     r2 = 0x08671BB0;
     {
       s32 *tp = (s32 *) r2;
-      startScriptStep(((u8 *) r9) + 0x18, ((u8 *) r9) + 0x22, *tp);
+      invokeScriptStep(((u8 *) r9) + 0x18, ((u8 *) r9) + 0x22, *tp);
     }
   }
 }

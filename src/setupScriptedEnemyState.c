@@ -3,7 +3,7 @@ void sub_0803B0D8(void *, void *, s32);
 void setObjectAnimationFrame(void *, void *, s32, s32);
 void setSpriteFlipForDirection(void *, void *);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Scripted entity setup/update: reset and configure the enemy's state block,
  * seed its data pointer, run the actor's display step, then dispatch one script
@@ -31,7 +31,7 @@ void startScriptStep(void *, void *, s32);
   pScriptParam = (u32 *) 0x08671BB0;
   pCmdArray = self + 0x18;
   pScriptIndex = self + 0x22;
-  startScriptStep(pCmdArray, pScriptIndex, *pScriptParam);
+  invokeScriptStep(pCmdArray, pScriptIndex, *pScriptParam);
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
   do { pCmdArray += (*((s16 *) (self + 0x22))) * 2; sub_080C31E0(self, *((void **) (((*((u8 *) pCmdArray)) * 4) + (*((u32 *) (self + 0x14)))))); } while (0);
 }

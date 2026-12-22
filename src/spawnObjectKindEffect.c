@@ -5,9 +5,9 @@ extern void initSpriteGraphics(u8 *, u8 *, s32);
 extern void setAnimationFrame(u8 *, u8 *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_0805075C(void);
-extern void sub_080507E0(u8 *, u8 *);
+extern void applyObjectKindAffineParams(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 
 /* Graphics/animation descriptor hung off the spawned effect object. */
 struct EffectGfx {
@@ -58,7 +58,7 @@ struct EffectDef { u8 _0[4]; u16 gfxIndex; u16 palette; u8 _8[0x28 - 0x08]; };
 extern struct EffectDef gEffectGfxTable[];
 extern u16 gObjectKindEffectAffineParams[];
 extern u8 gSpriteAnimDataTable[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Spawn a graphics effect from a main object: allocate a free object, build its
    EffectGfx from gEffectGfxTable/gObjectKindEffectAffineParams, and place it at the object's world coords. */
@@ -109,9 +109,9 @@ void spawnObjectKindEffect(struct MainObj *arg0) {
     { u32 offset = 0x1278; *(u32 *)(effect + 0x14) = owner->worldX - ((*(u32 *)(scrollTable + offset + ((gMainWorkspace.scrollIndex + 1) << 6)) + 0x8000) & 0xFFFF0000); }
     { u32 offset = 0x127C; *(u32 *)(effect + 0x18) = owner->worldY - ((*(u32 *)(scrollTable + offset + ((gMainWorkspace.scrollIndex + 1) << 6)) + 0xFFFF8000) & 0xFFFF0000); }
     setAnimationFrame(effect, anim, 0xE, 0);
-    sub_080507E0(effect, (u8 *)owner);
+    applyObjectKindAffineParams(effect, (u8 *)owner);
     arg0->flags |= 0x1000;
     *(u8 *)((u8 *)arg0 + 2 * arg0->index + 0x19) = zero;
     audioCmd = (s32 *)0x08671BB0;
-    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *audioCmd);
+    invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *audioCmd);
 }

@@ -12,20 +12,25 @@ extern struct GameState gMainWorkspace;
 
 extern void sub_080C31E0(void *, s32);
 
-s32 checkGlobalStateChange(void *arg0) {
+/**
+ * Checks the global state-change flags for an actor update: returns 1 for a pause/leave request, runs
+ * the actor's interrupt handler and returns -2, -3 or -4 for the other requests, and 0 when the actor
+ * may keep updating.
+ */
+s32 checkGlobalStateChange(void *actor) {
     u32 change = gMainWorkspace.change;
     if ((change & 0xF0) == 0) return 0;
     if (change & 0x80) return 1;
     if (change & 0x10) {
-        sub_080C31E0(arg0, *(s32 *)((char *)arg0 + 0x24));
+        sub_080C31E0(actor, *(s32 *)((char *)actor + 0x24));
         return -2;
     }
     if (change & 0x20) {
-        sub_080C31E0(arg0, *(s32 *)((char *)arg0 + 0x24));
+        sub_080C31E0(actor, *(s32 *)((char *)actor + 0x24));
         return -3;
     }
     if (change & 0x40) {
-        sub_080C31E0(arg0, *(s32 *)((char *)arg0 + 0x24));
+        sub_080C31E0(actor, *(s32 *)((char *)actor + 0x24));
         return -4;
     }
     return 0;

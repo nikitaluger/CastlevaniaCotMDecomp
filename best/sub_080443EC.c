@@ -16,7 +16,6 @@ extern struct D21E90_443EC gCameraState;
 void sub_080443EC(void *arg0)
 {
   s32 r4;
-  s32 b;
   void *r5;
   u8 *p;
   s32 v;
@@ -62,6 +61,7 @@ s32 __repair_phase_lo;
     return;
   }
   {
+    s32 b;
     u8 *p1;
     do { p1 = (u8 *) (&gCameraState);
     v = gMainWorkspace.idx;
@@ -88,14 +88,14 @@ s32 __repair_phase_lo;
       upper = (new_var2 = hi);
     }
     else
-      if ((((s32) tmp) + 0xF08000) <= b)
+      if ((((s32) tmp) + 0xF08000) > b)
     {
-      base = __repair_phase_lo;
-      do { upper = new_var2; } while (0);
+      base = __repair_phase_lo;__repair_phase_lo=0;
     }
     else
     {
       base = __repair_phase_lo;
+      do { upper = new_var2; } while (0);
     }
     compute:
     *((u32 *) (((u8 *) r5) + 0x4C)) = (u32) (scaleByRandom((u32) (upper - base)) + base);

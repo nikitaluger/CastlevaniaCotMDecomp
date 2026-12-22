@@ -1,9 +1,9 @@
 extern u32 nextRandomWord(void);
 extern void setPartsOneShotSignalFlag(void *);
 extern void setSpriteFacingToTarget(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern s32 objectWithinFocusRadius(void *, s32);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u8 gMainWorkspace[];
 
 typedef struct {
@@ -35,7 +35,7 @@ typedef struct {
             *(u32 *)(work + 0x10) = (0x10 & *(u16 *)(sprite + 2)) ? (0x80 << 8) : 0xFFFF8000;
             stepIndex = *(s16 *)(scriptThread + 0x22);
             ((u8 *)((u32)(stepIndex * 2) + (u32)scriptThread))[0x19] = 0;
-            { const u32 *p = &gScriptCmdCallbackTable; startScriptStep(scriptThread + 0x18, scriptThread + 0x22, *p); }
+            { const u32 *p = &gScriptCallbackTable; invokeScriptStep(scriptThread + 0x18, scriptThread + 0x22, *p); }
         }
     }
     else
@@ -49,7 +49,7 @@ typedef struct {
                 *(u32 *)(work + 0x10) = (0x10 & *(u16 *)(sprite + 2)) ? (0x80 << 8) : 0xFFFF8000;
                 stepIndex = *(s16 *)(scriptThread + 0x22);
                 ((u8 *)((u32)(stepIndex * 2) + (u32)scriptThread))[0x19] = savedKind;
-                { const u32 *p = &gScriptCmdCallbackTable; startScriptStep(scriptThread + 0x18, scriptThread + 0x22, *p); }
+                { const u32 *p = &gScriptCallbackTable; invokeScriptStep(scriptThread + 0x18, scriptThread + 0x22, *p); }
             }
         }
     }

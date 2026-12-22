@@ -1,5 +1,5 @@
 extern unsigned char D_080CAFCC[]; /* palette per comparison result */
-void sub_0800FE64(unsigned int a, unsigned char b, int c, int d, int e);
+void drawNumberTiles(unsigned int a, unsigned char b, int c, int d, int e);
 
 /* Draw a 4-digit number at tilemap 0x511C, using a palette picked by comparing
  * value with limit (below: 0x07, equal: 0x05, above: 0x06); returns -1/0/1 for
@@ -18,7 +18,7 @@ int drawComparisonNumber(unsigned int value, unsigned int limit, int dest)
         paletteIndex = 0;
         comparison = -1;
     }
-    sub_0800FE64(value, D_080CAFCC[paletteIndex], 4, 0x511C, dest);
+    drawNumberTiles(value, D_080CAFCC[paletteIndex], 4, 0x511C, dest);
     return comparison;
 }
 

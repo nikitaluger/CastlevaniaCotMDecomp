@@ -1,6 +1,6 @@
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
-void sub_08097EF4(s32, void *, s32, s32);
+void uploadObjPaletteBlock(s32, void *, s32, s32);
 void sub_08097F70(void *, s32);
 /* Hold-timer step: add 0x34 per frame to the sprite's +4 timer; past 0x3FF,
  * clear the sprite flag 0x40, reset the effect byte at self+0x7C and the script

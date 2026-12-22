@@ -1,6 +1,6 @@
 extern void stepAnimationTrack(void *, void *);
 extern void advanceMotion(void *, void *);
-extern s32 sub_08014114(s32, s32, s32, s32, s32, s32);
+extern s32 isObjectInView(s32, s32, s32, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
 
 extern u8 gCameraState[];
@@ -24,7 +24,7 @@ extern u8 gMainWorkspace[];
     extra = state;
     extra += 0x48;
 
-    if (sub_08014114(*(s32 *)(state + 8), *(s32 *)(state + 0xC), -8, 8, -8, 8) == 0) {
+    if (isObjectInView(*(s32 *)(state + 8), *(s32 *)(state + 0xC), -8, 8, -8, 8) == 0) {
         sub_080C31E0(arg0, *(void **)((u8 *)arg0 + 0x24));
         return;
     }

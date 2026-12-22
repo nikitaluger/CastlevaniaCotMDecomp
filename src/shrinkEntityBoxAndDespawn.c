@@ -1,9 +1,9 @@
 s32 checkGlobalStateChange(void *, void *, void *);
 void sub_0806D588(void *, void *);
 void sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 s16 divInt32(s32, s32);
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 struct S_02025FF0
 {
   u8 pad0[0x10];
@@ -43,8 +43,8 @@ extern struct S_02025FF0 gMainWorkspace;
     {
       *((u8 *) ((entity + (((s32) (*((s16 *) (entity + 0x22)))) * 2)) + 0x19)) = 0;
       {
-        s32 *pd = &gScriptCmdCallbackTable;
-        startScriptStep(entity + 0x18, entity + 0x22, *pd);
+        s32 *pd = &gScriptCallbackTable;
+        invokeScriptStep(entity + 0x18, entity + 0x22, *pd);
       }
     }
     *((s32 *) (subObj + 4)) += *((s32 *) (obj + 8));

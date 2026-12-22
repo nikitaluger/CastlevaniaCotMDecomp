@@ -1,7 +1,7 @@
 void *spawnBudgetedEffect(void *, s32);   /* spawn an effect object */
 void refreshMotionTrail(void *, void *);
 s32 sub_080C31E0(s32, s32);        /* call the sine table entry */
-s32 sub_080C3824(s32, s32);        /* unsigned divide */
+s32 divideUnsigned(s32, s32);        /* unsigned divide */
 
 /* Build an 8-segment chain/tail attached to the head object arg0: spawn the
  * segment objects (type 0x19B) for slots 0..6 and use the head itself for slot
@@ -37,7 +37,7 @@ s32 sub_080C3824(s32, s32);        /* unsigned divide */
             *(s32 *)(xBase + segOff) = segX;
             angleTable = (s32 *)((u8 *)tailData + 0x118);
             angleTable = (s32 *)((u8 *)angleTable + headOff);
-            *angleTable = sub_080C3824(angle, 0x740000);
+            *angleTable = divideUnsigned(angle, 0x740000);
         } else {
             headPtrBase = tailData + 0x10;
             *(void **)(headPtrBase + segOff) = headObj;

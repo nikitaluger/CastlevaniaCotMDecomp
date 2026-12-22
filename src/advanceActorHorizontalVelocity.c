@@ -3,7 +3,7 @@ extern s32 advanceMotion(void *, s32);
 extern s32 spawnJitteredParticles(s32, s32, s32, s32, s32, s32);
 extern s32 sub_080BB8C0(void *, void *);
 extern s32 sub_080BB900(void *, void *);
-extern s32 sub_080BBB60(void *);
+extern s32 steerVerticalVelocity(void *);
 extern s32 sub_080BE8B8(s32);
 extern s32 sub_080BE8C0(s32);
 
@@ -21,7 +21,7 @@ extern s32 sub_080BE8C0(s32);
     component = *((void **)((s8 *)arg0 + 0x3C));
     componentData = (void *)((s8 *)component + 0x48);
     control = *((void **)((s8 *)arg0 + 0x4C));
-    sub_080BBB60(component);
+    steerVerticalVelocity(component);
     oldVelocity = *((s32 *)((s8 *)component + 0x10));
     *((s32 *)((s8 *)component + 0x10)) = (s32)(oldVelocity + (*((s8 *)((s8 *)control + 0x35)) * 0x2800));
     advanceMotion(component, 0);

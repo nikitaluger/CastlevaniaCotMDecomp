@@ -16,7 +16,7 @@ M2C_UNK sub_08097F88(s32, u16 *, void *, void *);   /* extern */
 M2C_UNK sub_08098338(s32, u16 *);                   /* extern */
 M2C_UNK sub_08098748(s32);                          /* extern */
 M2C_UNK sub_08098764(u16 *, void *, s32);           /* extern */
-M2C_UNK sub_080BB828(s32, void *, void **);         /* extern */
+M2C_UNK applyPoseTable(s32, void *, void **);         /* extern */
 M2C_UNK sub_080BE550(s32, s32, void *);             /* extern */
 M2C_UNK sub_080BE8B8(s32);                          /* extern */
 M2C_UNK sub_080C31E0(void *, s32);                  /* extern */
@@ -91,7 +91,7 @@ void sub_080B9C28(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x22) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x22) - 1);
     }
     sub_08098764(unk38, p, unk4C);
-    sub_080BB828(unk4C, p, arr);
+    applyPoseTable(unk4C, p, arr);
     sub_08098338(0x19, unk38);
     sub_08013C8C(arg0, unk38);
 }

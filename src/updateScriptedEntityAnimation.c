@@ -2,8 +2,8 @@ s32 checkActorViewBounds(void *, void *);
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
-extern u32 gScriptCmdCallbackTable;
+void invokeScriptStep(void *, void *, u32);
+extern u32 gScriptCallbackTable;
 
 /* Animation update: mirrors a child-object flag into the entity's state, dispatches a
  * handler, then calls the function selected by the per-animation state byte. */
@@ -27,9 +27,9 @@ void updateScriptedEntityAnimation(void *entity) {
         u8 funcIndex;
         s32 idx;
         ((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2)[0x19] = 0;
-        handlerSlot = &gScriptCmdCallbackTable;
+        handlerSlot = &gScriptCallbackTable;
         statePtr = (u8 *)entity + 0x18;
-        startScriptStep(statePtr, (u8 *)entity + 0x22, *handlerSlot);
+        invokeScriptStep(statePtr, (u8 *)entity + 0x22, *handlerSlot);
         ((u8 *)entity + *(s16 *)((u8 *)entity + 0x22) * 2)[0x19]++;
         idx = (s32)(s16)(*(s16 *)((u8 *)entity + 0x22)) * 2;
         statePtr += idx;

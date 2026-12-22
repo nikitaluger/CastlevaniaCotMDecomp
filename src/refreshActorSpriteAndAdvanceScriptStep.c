@@ -1,9 +1,9 @@
 extern void spawnVariant2Effect(s32, s32, s32);
 extern void sub_080A860C(void *, void *);
 extern void decelerateTargetX(u16 *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void *gPoseScriptCallbacks;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /* Refresh an actor's sprite attributes, tracker angle and speed from its AI
  * step flags, spawn an effect when flagged, then advance its script step from
@@ -48,14 +48,14 @@ extern void *gScriptCmdCallbackTable;
                 *(u8 *)((u8 *)arg0 + stepIndex * 2 + 0x19) = 0;
                 {
                     void **scriptTable = &gPoseScriptCallbacks;
-                    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
+                    invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
                 }
             } else {
                 stepIndex = *(s16 *)((u8 *)arg0 + 0x22);
                 *(u8 *)((u8 *)arg0 + stepIndex * 2 + 0x19) = 0;
                 {
-                    void **scriptTable = &gScriptCmdCallbackTable;
-                    startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
+                    void **scriptTable = &gScriptCallbackTable;
+                    invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *scriptTable);
                 }
             }
         }

@@ -23,7 +23,7 @@ extern s32 allocWorkSlot(u8 *, s32, s32, s32);
 extern s32 sub_08094374(s32);
 extern u8 *allocMotionTracker(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_08094324(void);
 extern void sub_08094344(void);
 extern u32 D_0866FA4C[];
@@ -33,7 +33,7 @@ typedef struct
   u8 pad[2];
 } Row_D_08100818;
 extern Row_D_08100818 D_08100818[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 struct __rows_D_0866FA4C_4
 {
   struct 
@@ -135,8 +135,8 @@ void sub_08093B78(u8 *a)
   *((u16 *) (a + 2)) |= 0x1000;
   slot_1 = *((s16 *) (a + 0x22));
   *((u8 *) ((a + 0x19) + (slot_1 * 2))) = 0;
-  callbacks = gScriptCmdCallbackTable;
-  startScriptStep(a + 0x18, a + 0x22, *callbacks);
+  callbacks = gScriptCallbackTable;
+  invokeScriptStep(a + 0x18, a + 0x22, *callbacks);
   slot_2 = *((s16 *) (a + 0x22));
   *((u8 *) ((a + 0x19) + (slot_2 * 2))) += 1;
   slot_3 = *((s16 *) (a + 0x22));

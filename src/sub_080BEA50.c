@@ -1,4 +1,4 @@
-extern void sub_08097DF8(s32 song);
+extern void uploadSheetPalette(s32 song);
 struct S_12B4 { u8 pad[0x12B4]; u32 v; };
 extern struct S_12B4 gCameraState;
 
@@ -14,5 +14,5 @@ void sub_080BEA50(void) {
     dma[1] = gCameraState.v;
     dma[2] = 0x81001000;
     (void)dma[2];
-    sub_08097DF8(0x0841FBA4);
+    uploadSheetPalette(0x0841FBA4);
 }

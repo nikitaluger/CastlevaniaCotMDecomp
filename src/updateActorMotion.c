@@ -1,4 +1,4 @@
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 /* Global run state: offsets are the fields this entity system reads. */
 struct GameState {
@@ -18,7 +18,7 @@ extern s32 stepDelayTimer(s32, void *);
 extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern void setSpriteScreenPosition(void *, void *);
 extern void _call_via_r1(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Timed entity-motion update: apply the area's special-motion rules, count down
  * the per-move timer, fire the script callback when it expires, then snap the
@@ -50,8 +50,8 @@ void updateActorMotion(void *actor) {
         *(s8 *)((u8 *)*(void **)((u8 *)work + 0x30) + 1) = (s8)(1 & workspace->f1510);
         *(s8 *)((u8 *)*(void **)((u8 *)work + 0x34) + 1) = (s8)(1 & workspace->f1510);
         *((u8 *)actor + ((*(s16 *)((u8 *)actor + 0x22)) * 2) + 0x19) = 0;
-        callbackTable = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *callbackTable);
+        callbackTable = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)actor + 0x18, (u8 *)actor + 0x22, *callbackTable);
     }
     stepDelayTimer((s32)moveData + 0x20, sprite);
     setSpriteScreenPosition(sprite, work);

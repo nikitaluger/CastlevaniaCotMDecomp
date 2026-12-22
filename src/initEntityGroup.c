@@ -7,14 +7,14 @@ struct S_02025FF0_698DC {
     u8 f18C6;
 };
 extern struct S_02025FF0_698DC gMainWorkspace;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void resetActionResultState(void *, void *, void *, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
 extern void *createChildObject(void *, s32);
 extern void sub_0806D894(void);
 extern void sub_0806D8C0(void);
 extern void sub_08005E80(s32);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 /*
  * Initialises a spawned entity group: resets its state, spawns three child
@@ -47,7 +47,7 @@ extern void startScriptStep(void *, void *, void *);
     index = *(s16 *)(arg0 + 0x22);
     (arg0 + index * 2)[0x19] = 0;
     {
-        void **effectIds = &gScriptCmdCallbackTable;
-        startScriptStep(arg0 + 0x18, arg0 + 0x22, *effectIds);
+        void **effectIds = &gScriptCallbackTable;
+        invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *effectIds);
     }
 }

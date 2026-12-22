@@ -3,9 +3,9 @@ extern void setSpriteScreenPosition(void *, void *);
 extern void advanceRoomScroll(void *, s32);
 extern void playSound(s32);
 extern void _call_via_r1(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 
 struct SaveData { u8 _0[0x1510]; u8 parity; };
 extern struct SaveData gMainWorkspace;
@@ -111,6 +111,6 @@ void sub_0806E9CC(u8 *actor)
   playSound(0x8F);
 
   *(u8 *)(actor + *(s16 *)(actor + 0x22) * 2 + 0x19) = 0;
-  callbacks = (u32 *)&gScriptCmdCallbackTable;
-  startScriptStep(actor + 0x18, actor + 0x22, *callbacks);
+  callbacks = (u32 *)&gScriptCallbackTable;
+  invokeScriptStep(actor + 0x18, actor + 0x22, *callbacks);
 }

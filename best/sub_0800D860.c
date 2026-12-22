@@ -21,7 +21,7 @@ struct St {
 extern struct In gCameraState;
 extern struct St gMenuState;
 extern u32 gGameStatus[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *gPoseScriptCallbacks;
 
 void playSound(s32);
@@ -33,7 +33,7 @@ void sub_0800F3C8(u32, u32);
 void sub_0806D930(struct St *);
 void copyBytes(struct St *, u8 *, u32);
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 
 void sub_0800D860(u8 *a)
 {
@@ -180,7 +180,7 @@ D9A4:
             d[0x19] = 0;
         }
         __base_gPoseScriptCallbacks = &gPoseScriptCallbacks;
-        do { startScriptStep(a + 0x18, a + 0x22, *(void **)__base_gPoseScriptCallbacks); } while (0);
+        do { invokeScriptStep(a + 0x18, a + 0x22, *(void **)__base_gPoseScriptCallbacks); } while (0);
         return;
     }
     t = 1;
@@ -188,8 +188,8 @@ D9A4:
     if (t != 0) {
         u8 *d;
         d = a + ((s16)*(u16 *)(a + 0x22) << 1);
-        __base_gMainObjTimerCallbacks = &gScriptCmdCallbackTable;
+        __base_gMainObjTimerCallbacks = &gScriptCallbackTable;
         d[0x19] = 0;
-        startScriptStep(a + 0x18, a + 0x22, *(void **)__base_gMainObjTimerCallbacks);
+        invokeScriptStep(a + 0x18, a + 0x22, *(void **)__base_gMainObjTimerCallbacks);
     }
 }

@@ -1,7 +1,7 @@
 struct Ent { u8 _0, f1, f2, f3; u16 f4, f6, f8, fA, fC, fE; u32 f10; };
 struct DefBB { u8 _00[4]; u16 f4; u16 f6; };
 extern u16 D_081017D8[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -10,7 +10,7 @@ extern void sub_0809C6C0(void);
 extern void sub_0809C6EC(void);
 extern void sub_0809ACAC(void);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 static inline u8 andBF(u8 b) { u32 m = 0xBF; m &= b; return (u8)m; }
 
@@ -77,7 +77,7 @@ cont:
     {
         u32 *cb = (u32 *)0x08671BB0;
         __repair_phase_arr = arg0_in + 0x18;
-        do { do { startScriptStep(__repair_phase_arr, arg0_in + 0x22, *cb); } while (0); } while (0);
+        do { do { invokeScriptStep(__repair_phase_arr, arg0_in + 0x22, *cb); } while (0); } while (0);
     }
     *(u8 *)((u32)(*(s16 *)(arg0_in + 0x22)) * 2 + (u32)arg0_in + 0x19) += 1;
     __repair_phase_arr += (u32)(*(s16 *)(arg0_in + 0x22)) * 2;

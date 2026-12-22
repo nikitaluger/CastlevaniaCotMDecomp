@@ -3,7 +3,7 @@ void sub_08002EA8(void)
     u32 *base;
     u32 *flagp;
     u32 val;
-    u16 lo;
+    s32 lo;
     base = (u32 *)0x02021E90;
     flagp = base + 0x156;
     val = *flagp;
@@ -21,11 +21,11 @@ void sub_08002EA8(void)
     {
         u32 *base2;
         u32 *flagp2;
-        u32 val2;
+        
         u16 lo2;
         base2 = base;
         flagp2 = base2 + 0x156;
-        val2 = *flagp2;
+        lo = *flagp2;
         lo2 = *(u16 *)flagp2;
         if (lo2 != 0)
         {
@@ -35,7 +35,7 @@ void sub_08002EA8(void)
             dma[1] = 0x05000000;
             dma[2] = 0x80000100;
         }
-        else if ((val2 & 0xFFFF0000) != 0)
+        else if ((lo & 0xFFFF0000) != 0)
         {
             vu32 *dma;
             dma = (vu32 *)0x040000D4;

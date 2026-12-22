@@ -6,7 +6,7 @@ s32 updateObjectDisplayState(void *, void *);
 void applySpritePaletteVariant(void *, void *);
 void sub_08013C8C(void *, void *);
 void sub_08013CF4(void *, s32, s32);
-s32 sub_08014114(s32, s32, s32, s32, s32, s32);
+s32 isObjectInView(s32, s32, s32, s32, s32, s32);
 void uploadPendingSpriteGraphic(void *, void *);
 void freeMotionTracker(void *);
 void sub_08058978(void *, void *);
@@ -31,7 +31,7 @@ struct Flags2 { u16 f0; u16 f2; };
     anim = *(void **)((u8 *)self + 0x3C);
     animData = (u8 *)anim + 0x34;
     applySpritePaletteVariant(self, gfxObj);
-    if (sub_08014114(*(s32 *)((u8 *)anim + 8), *(s32 *)((u8 *)anim + 0xC), -0x20, 0x20, -0x60, 0x20) == 0) {
+    if (isObjectInView(*(s32 *)((u8 *)anim + 8), *(s32 *)((u8 *)anim + 0xC), -0x20, 0x20, -0x60, 0x20) == 0) {
         sub_080C31E0(self, *(s32 *)((u8 *)self + 0x24));
         return;
     }

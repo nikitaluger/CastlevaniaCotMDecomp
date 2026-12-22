@@ -5,7 +5,7 @@ void setGameStatusBit(s32);
 s32 updateObjectDisplayState(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 void sub_080A0154(s32, void *, void *, u8);
 void sub_080A0194(s32, void *, void *, s32);
 void sub_080A01E0(s32, void *, s32);
@@ -50,7 +50,7 @@ void updateEnemyMotionEntity(u8 *entity) {
         }
         scriptFn = (u32 *)0x08671BB0;
         stepTable = entity + 0x18;
-        startScriptStep(stepTable, entity + 0x22, *scriptFn);
+        invokeScriptStep(stepTable, entity + 0x22, *scriptFn);
         {
             u8 *stepData;
             stepData = (u8 *)((u32)(*(s16 *)(entity + 0x22)) * 2 + (u32)entity);

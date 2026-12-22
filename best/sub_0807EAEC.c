@@ -29,7 +29,7 @@ void sub_0807EAEC(u8 *arg0) {
     res = sub_08016190();
     s->res = res;
     if (res == NULL) {
-        sub_0806D2D0(arg0);
+        do { do { do { sub_0806D2D0(arg0); } while (0); } while (0); } while (0);
         return;
     }
     z = 0;
@@ -69,7 +69,7 @@ void sub_0807EAEC(u8 *arg0) {
     {
         s32 *g;
         g = (s32 *)0x08671BB0;
-        sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *g);
+        do { do { do { sub_080C31E4(arg0 + 0x18, arg0 + 0x22, *g); } while (0); } while (0); } while (0);
     }
     *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) + 1;
     {
@@ -78,6 +78,6 @@ void sub_0807EAEC(u8 *arg0) {
         base = arg0 + 0x18;
         idx = *(s16 *)(arg0 + 0x22) * 2;
         base += idx;
-        sub_080C31E0(arg0, *(s32 *)(*(u8 *)base * 4 + *(u32 *)(arg0 + 0x14)));
+        do { do { do { sub_080C31E0(arg0, *(s32 *)(*(u8 *)base * 4 + *(u32 *)(arg0 + 0x14))); } while (0); } while (0); } while (0);
     }
 }

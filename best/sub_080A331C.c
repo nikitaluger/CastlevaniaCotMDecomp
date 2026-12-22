@@ -5,7 +5,7 @@ void sub_08013C8C(void *, void *);
 void sub_080142C0(void *, void *);
 void sub_08097F88(s32, void *, void *, void *);
 void sub_08098338(s32, void *);
-s32 sub_08098400(void);
+s32 isScreenFadeActive(void);
 void sub_080A3D8C(s32, void *, void *);
 void sub_080A3E4C(void *, void *);
 s32 sub_080C31E0(s32, s32);
@@ -69,7 +69,7 @@ void sub_080A331C(u8 *arg0) {
         return;
     }
 
-    if (sub_08098400() == 0) {
+    if (isScreenFadeActive() == 0) {
         D_03000830[2] = 0x3F40;
         D_03000830[3] = 0x060A;
     }

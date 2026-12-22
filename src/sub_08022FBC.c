@@ -1,4 +1,4 @@
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 struct Z { u8 b; u16 h; };
 static inline u8 zero_b(void) { u8 v = 0; return v; }
 static inline u16 zero_h(void) { u16 v = 0; return v; }
@@ -19,6 +19,6 @@ void sub_08022FBC(void *arg0)
     *(u8 *)(obj + *(s16 *)(obj + 0x22) * 2 + 0x19) = byteZero;
     {
         void **pp = (void **)0x08671BB0;
-        startScriptStep(obj + 0x18, obj + 0x22, (s32)*pp);
+        invokeScriptStep(obj + 0x18, obj + 0x22, (s32)*pp);
     }
 }

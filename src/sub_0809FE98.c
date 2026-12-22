@@ -1,6 +1,6 @@
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 void sub_080C31E8(void *, void *, s32, s32);
-void sub_08097EF4(s32, s32, s32, s32);
+void uploadObjPaletteBlock(s32, s32, s32, s32);
 void sub_08097F70(s32, s32);
 
 /* Sets the entity's +0x7C mode to 2; if the current script command is 0x14,
@@ -13,7 +13,7 @@ void sub_0809FE98(void *entity)
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptArg = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *scriptArg);
+            invokeScriptStep(self + 0x18, self + 0x22, *scriptArg);
         }
     }
 }
@@ -53,7 +53,7 @@ void sub_0809FE54(void *entity)
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *scriptArg = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *scriptArg);
+            invokeScriptStep(self + 0x18, self + 0x22, *scriptArg);
         }
     }
     *(u16 *)(gfx + 6) = *(u16 *)(gfx + 4);
@@ -71,6 +71,6 @@ void sub_080A0340(void *entity, s8 variant)
     *(u8 *)(self + 0x6C) = variant;
     palette = variantToPalette[index];
     *(u16 *)((u8 *)0x020279F0 + 6) = palette;
-    sub_08097EF4(0, *(s32 *)((u8 *)0x080CDAA8 + palette * 0x10), 3, 1);
+    uploadObjPaletteBlock(0, *(s32 *)((u8 *)0x080CDAA8 + palette * 0x10), 3, 1);
     sub_08097F70(*(s32 *)((u8 *)0x080CDAA8 + palette * 0x10 + 4), 3);
 }

@@ -1,6 +1,6 @@
 extern void postDisplaySprite(u32, u32, u32, u32, u32);
 extern void sub_08004D74(void *);
-extern void sub_08000EDC(void);
+extern void postDisplayEffect(void);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 

@@ -1,8 +1,8 @@
 extern void clearActorPool(void);
 extern void postDisplaySprite(s32, const void *, u32, s32, s32);
 extern s32 decompressToVram(void *, void *);
-extern s32 startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable;
+extern s32 invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable;
 extern u8 gCameraState[];
 extern vu16 gCrossfadeGfxState;
 extern vu32 D_040000D4[];
@@ -68,7 +68,7 @@ void initMainObjectGraphics(u8 *obj) {
     {
         s16 stepIndex = *(s16 *)(obj + 0x22);
         *(u8 *)(obj + stepIndex * 2 + 0x19) = 0;
-        callback = &gScriptCmdCallbackTable;
-        startScriptStep(obj + 0x18, obj + 0x22, (s32)*callback);
+        callback = &gScriptCallbackTable;
+        invokeScriptStep(obj + 0x18, obj + 0x22, (s32)*callback);
     }
 }

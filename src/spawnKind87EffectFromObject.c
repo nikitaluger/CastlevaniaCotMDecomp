@@ -12,7 +12,7 @@ extern void *allocEffectPart(void);
 extern void registerScriptObject(u8 *, s32);
 extern void copyEffectAffineParams(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 extern void sub_0801D5F8(void);
 
 /* Graphics/animation descriptor hung off the spawned effect object. */
@@ -120,5 +120,5 @@ void spawnKind87EffectFromObject(struct MainObj *obj) {
     obj->flags |= CHILD_SPRITE_READY;
     *(u8 *)((u8 *)obj + 2 * obj->index + 0x19) = zero;
     callbackTable = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    startScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
+    invokeScriptStep((u8 *)obj + 0x18, (u8 *)obj + 0x22, *callbackTable);
 }

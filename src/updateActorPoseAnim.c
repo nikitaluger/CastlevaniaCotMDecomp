@@ -1,6 +1,6 @@
 void advanceAnimTrack(void *, void *);
 void copyPoseAttrs(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Runs the actor controller, maps a code read from a per-frame table to a
  * variant, copies the matching 8-byte parameter block into the sprite, then
@@ -55,6 +55,6 @@ void startScriptStep(void *, void *, s32);
         *(u8 *)(entity + 0x4C) = 0;
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
         eventPtr = (s32 *)0x08671BC0;
-        startScriptStep(entity + 0x18, entity + 0x22, *eventPtr);
+        invokeScriptStep(entity + 0x18, entity + 0x22, *eventPtr);
     }
 }

@@ -9,7 +9,7 @@ extern s32 objectWithinFocusRadius(void *, s32);
 extern void setSpriteFlipForDirection(void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 /* Moves an actor toward focus and dispatches its script callback. */ void updateActorApproach(void *arg0)
 {
   u8 *self = (u8 *) arg0;
@@ -49,7 +49,7 @@ extern void startScriptStep(void *, void *, void *);
   scriptTable = (u32 *) 0x08671BB0;
   actionList = self + 0x18;
   scriptIndexPtr = self + 0x22;
-  startScriptStep(actionList, scriptIndexPtr, (void *) (*scriptTable));
+  invokeScriptStep(actionList, scriptIndexPtr, (void *) (*scriptTable));
   {
     s16 step = *((s16 *) (self + 0x22));
     (*((u8 *) (step * 2 + self + 0x19)))++;

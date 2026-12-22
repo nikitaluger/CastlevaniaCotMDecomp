@@ -1,4 +1,4 @@
-extern u16 D_080C98D0[][8][8];
+extern u16 gTileAttributeGrid[][8][8];
 extern s32 getMetatileAttribute(s32, s32, s32);
 
 /* Reads the low 6 bits of the map tile attribute at (x, y), but only when the
@@ -7,6 +7,6 @@ s32 sub_08007C90(s32 map, s32 x, s32 y) {
     s32 pixel = getMetatileAttribute(map, x, y);
     if (pixel == -1)
         return 0;
-    pixel = D_080C98D0[pixel][(y >> 16) & 7][(x >> 16) & 7];
+    pixel = gTileAttributeGrid[pixel][(y >> 16) & 7][(x >> 16) & 7];
     return (pixel & 0x400) ? (pixel & 0x3F) : 0;
 }

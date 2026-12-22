@@ -1,10 +1,10 @@
 extern void sub_080BE5A4(void);
-extern void sub_080BE8D0(s32, s32);
+extern void setFadeLevel(s32, s32);
 extern s32 getAngleFromDelta(s32, s32);
 extern s32 nextRandomWord(void);
 extern s32 fixedPointDistance(s32, s32);
 extern void setObjectModeWord(s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Computes launch angle and distance for an effect and dispatches its script. */ void updateEffectLaunch(u8 *entity) {
     u8 *sprite = *(u8 **)(entity + 0x3c);
@@ -19,7 +19,7 @@ s32 __repair_phase_v;
     v = *(s32 *)(state + 0x40) + 0x800;
     *(s32 *)(state + 0x40) = v;
     if (v > 0x10000) *(s32 *)(state + 0x40) = 0x10000;
-    sub_080BE8D0(*(s32 *)(state + 0x34), *(s32 *)(state + 0x40));
+    setFadeLevel(*(s32 *)(state + 0x34), *(s32 *)(state + 0x40));
     if (*(s32 *)(state + 0x40) != 0x10000) return;
 
     a = *(s32 *)(sprite + 8) + 0xFF000000;
@@ -43,5 +43,5 @@ done:
     setObjectModeWord(*(s32 *)(state + 0x1c), 2);
     *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) = 0;
     scriptTable = (s32 *)0x08671BB0;
-    startScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
+    invokeScriptStep(entity + 0x18, entity + 0x22, *scriptTable);
 }

@@ -6,9 +6,9 @@ extern void callOnMatchingObjects(s32, s32, s32, s32, void *);
 extern void sub_080C0384(void);
 extern void sub_080C050C(s32);
 extern s64 sub_080C1BF0(s64, s64);
-extern s64 sub_080C1C58(s64, s64);
-extern s64 sub_080C237C(s32);
-extern s32 sub_080C23F8(void);
+extern s64 multiplyDouble(s64, s64);
+extern s64 convertIntToDouble(s32);
+extern s32 doubleToIntSaturating(void);
 extern u8 *moduloInt(s32, s32);
 extern void (*gScriptStepCallbacks)(void *, void *, s32);
 extern s32 gMenuState;
@@ -28,7 +28,7 @@ extern struct S_02021E90b gCameraState;
 void updateCrossfadeEffect(u8 *self)
 {
   s32 frame = ++(*((s32 *) (self + 4)));
-  s64 frameFloat = sub_080C237C(frame);
+  s64 frameFloat = convertIntToDouble(frame);
   u8 *waveIndex;
   u8 blend;
   u8 zero;
@@ -37,8 +37,8 @@ void updateCrossfadeEffect(u8 *self)
   {
     frameFloat = sub_080C1BF0(frameFloat, 0x0000000041F00000ULL);
   }
-  sub_080C1C58(frameFloat, 0x000000003FE00000ULL);
-  waveIndex = moduloInt(sub_080C23F8(), 0x2E);
+  multiplyDouble(frameFloat, 0x000000003FE00000ULL);
+  waveIndex = moduloInt(doubleToIntSaturating(), 0x2E);
   zero = 0;
   gCrossfadeGfxState.color = 0xFD << 6;
   blend = *((u8 *) (gCrossfadeBlendWave + ((u32) waveIndex)));

@@ -2,7 +2,7 @@ s32 isGameStatusFlagSet(s32);
 void setObjectAnimationFrame(void *, void *, s32, s32);
 void playSound(s32);
 void _call_via_r3(void *, void *, s32, void *);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 
 typedef struct Rec_sub_08090100_target {
     u8 pad0[0x6];
@@ -17,17 +17,20 @@ void sub_08090100(u8 *entity)
     u8 *state;
     u8 *animTrack;
     u8 *temp;
+    u8 *temp2;
+    s32 temp3;
 
-    do { temp = *(u8 **)(entity + 0x38); } while (0);
+    do { temp2 = *(u8 **)(entity + 0x38); temp = temp2; } while (0);
     sprite = temp;
     state = *(u8 **)(entity + 0x3C);
     animTrack = state + 0x20;
 
     if (isGameStatusFlagSet(*(u16 *)(*(u8 **)(state + 0x1C) + 2)) != 0) {
-        s16 frame;
+        s32 frame;
         Rec_sub_08090100_target *target;
 
-        frame = *(s16 *)((u8 *)0x081003E4 + *(s32 *)state * 4 + 2);
+        temp3 = *(s32 *)state * 4 + 2;
+        frame = *(s16 *)((u8 *)0x081003E4 + temp3);
         setObjectAnimationFrame(sprite, animTrack, frame, 0);
 
         target = *(u8 **)(state + 4);
@@ -52,7 +55,7 @@ void sub_08090100(u8 *entity)
             playSound(0x1B2);
 
             *(u8 *)((u32)entity + (u32)(*(s16 *)(entity + 0x22)) * 2 + 0x19) = 0;
-            do { do { startScriptStep(entity + 0x18, entity + 0x22, *(void **)0x08671BB0); } while (0); } while (0);
+            do { do { invokeScriptStep(entity + 0x18, entity + 0x22, *(void **)0x08671BB0); } while (0); } while (0);
         }
     }
 }

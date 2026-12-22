@@ -2,9 +2,9 @@ s32 sub_08005E80(s32);
 s32 setEntityForm(void *, void *, s32);
 s32 queuePaletteEffect(s32, s32, s32);
 void sub_080C31E0(void *, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 extern u8 gMainWorkspace[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /*
  * Sets up the entity's effect (id 0x57), copies its position, applies the
@@ -37,9 +37,9 @@ extern void *gScriptCmdCallbackTable;
   }
   *((u8 *) (((char *) arg0) + (*((s16 *) (((char *) arg0) + 0x22))) * 2 + 0x19)) = 0;
   {
-    void **effectIds = &gScriptCmdCallbackTable;
+    void **effectIds = &gScriptCallbackTable;
     u8 *paramPtr = ((char *) arg0) + 0x18;
-    startScriptStep(paramPtr, ((char *) arg0) + 0x22, (s32) *effectIds);
+    invokeScriptStep(paramPtr, ((char *) arg0) + 0x22, (s32) *effectIds);
     *((u8 *) (((char *) arg0) + (*((s16 *) (((char *) arg0) + 0x22))) * 2 + 0x19)) += 1;
     {
       s16 index = *((s16 *) (((char *) arg0) + 0x22));

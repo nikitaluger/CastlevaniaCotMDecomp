@@ -8,7 +8,7 @@ void applySpritePaletteVariant(void *, void *);
 void sub_08013C8C(void *, void *);
 s32 checkActorViewBounds(void *, void *);
 void uploadPendingSpriteGraphic(void *, void *);
-void sub_0803DDF0(void *, void *);
+void applySpriteFrameOffsets(void *, void *);
 s32 sub_080C31E0(s32, s32);
 void sub_080C31E8(void *, void *, u32, u32);
 
@@ -69,6 +69,6 @@ void sub_0803D588(void *obj) {
         stepAnimationTrack(sprite, ownerWork);
         executeMoveCommand(owner, 0x16C1, 0);
     }
-    sub_0803DDF0(sprite, owner);
+    applySpriteFrameOffsets(sprite, owner);
     sub_08013C8C(obj, sprite);
 }

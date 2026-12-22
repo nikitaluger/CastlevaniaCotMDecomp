@@ -119,7 +119,7 @@ align_loop:
       *((u8 *) p) = 0;
       __repair_phase___repair_phase_size = leftover << 8;
       *((u32 *) p) = ((*((u32 *) p)) & ff) | __repair_phase___repair_phase_size;
-      *((u32 *) cur) = (arg1 << 8) | ((*((u32 *) cur)) & ff);
+      __repair_phase___repair_phase_size = (arg1 << 8); *((u32 *) cur) = ((*((u32 *) cur)) & ff) | __repair_phase___repair_phase_size;
     }
     *((u8 *) cur) = 0x80;
     return (s32) (p + 4);

@@ -1,6 +1,6 @@
 void sub_08005E80(s32);
-void sub_0809C510(s32, s32, s32);
-void startScriptStep(void *, void *, s32);
+void updateVoicePanGains(s32, s32, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Drives the stereo panning of this effect's looping sound: plays SE 0x166 when
  * the phase counter hits 10, refreshes the voice panning while the counter is
@@ -26,14 +26,14 @@ void sub_08099DCC(u8 *arg0) {
         phasePtr2 = (u8 *)phaseOffset2;
         phase = *(phasePtr2 + 0x19);
         if (phase <= 0x14) {
-            sub_0809C510(*(s32 *)(soundState + 8), *(s32 *)(soundState + 0x18), 3);
+            updateVoicePanGains(*(s32 *)(soundState + 8), *(s32 *)(soundState + 0x18), 3);
             return;
         }
         if (phase == 0x24) {
             *(phasePtr2 + 0x19) = 0;
             {
                 s32 *stepTable = (s32 *)0x08671BB0;
-                startScriptStep(arg0 + 0x18, arg0 + 0x22, *stepTable);
+                invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *stepTable);
             }
         }
     }

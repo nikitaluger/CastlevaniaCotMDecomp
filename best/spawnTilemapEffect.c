@@ -30,33 +30,32 @@ void spawnTilemapEffect(struct B479C *a, s32 b, s32 c, u16 d)
   s32 sp24[4];
   s32 sp34[4];
   u8 flags[4];
-  s32 i;
-  s32 tileY1;
-  s32 tileX0_1;
-  
-  s32 tileX0_2;
-  s32 __repair_phase_tileX0;
-  s32 tileY0;
-u16 temp;
-  s32 temp2;
   s32 *pD;
   s32 *pB;
+  s32 i;
+  s32 tileX1;
+  s32 tileY1;
+  s32 tileX0;
+  s32 tileY0;
+  u16 temp;
+  s32 temp2;
   sub_080C2EC8(flags, 0, 4);
   flags[0] = 1;
   {
     u16 *p = a->f0C;
     p += b;
-    tileX0_1 = c * a->f10; p += tileX0_1;
+    tileX0 = c * a->f10; p += tileX0;
     *p = d;
   }
-  __repair_rows: {
+  do
+  {
     temp2 = b << 2;
     tileY0 = temp2;
   }
-if (0) goto __repair_rows;
-  __repair_phase_tileX0 = c << 2;
+  while (0);
+  tileX0 = c << 2;
   tileY1 = tileY0 + 3;
-  tileX0_2 = __repair_phase_tileX0 + 3; 
+  tileX1 = tileX0; tileX1 += 3;
   sp04[0] = ((s16) a->f3C) >> 3;
   sp14[0] = ((s16) a->f3E) >> 3;
   sp24[0] = ((((s16) a->f3C) + ((s16) a->f20)) - 1) >> 3;
@@ -165,17 +164,17 @@ if (0) goto __repair_rows;
       sp34[3] = sp34[2];
     }
   }
-  i = 0;
   pD = sp34;
+  i = 0;
   if (i < 4) {
       pB = sp14;
       do {
         if (flags[i] == sentinel_const0)
         {
           s32 ty0 = tileY0;
-          s32 tx0 = __repair_phase_tileX0;
+          s32 tx0 = tileX0;
           s32 ty1 = tileY1;
-          s32 tx1 = tileX0_2;
+          s32 tx1 = tileX1;
           s32 *pC = &sp24[i];
           s32 *pA = &sp04[i];
           if ((((ty1 >= (*pA)) && (ty0 <= (*pC))) && (tx1 >= inline_fn(pB))) && (tx0 <= inline_fn(pD)))

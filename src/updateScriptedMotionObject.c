@@ -5,10 +5,10 @@ extern void stepDelayTimer(void *, void *);
 extern void releaseEntityIfOffscreen(void *, void *);
 extern void sub_0806D588(void *, void *);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void playSound(u16);
 extern struct MotionObjectWorkspace gMainWorkspace;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 static inline u32 bitOne(u16 v) {
     u32 m = 1;
@@ -47,8 +47,8 @@ void updateScriptedMotionObject(u8 *entity) {
         *(u16 *)(*(void **)((u8 *)motion + 0x2C) + 0x08) = MOTION_OBJ_HIT_ANIM;
         playSound(MOTION_OBJ_HIT_SFX);
         *(u8 *)((u8 *)self + (*(s16 *)((u8 *)self + 0x22) * 2) + 0x19) = zeroByte;
-        callbacks = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *callbacks);
+        callbacks = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *callbacks);
     }
     *(u16 *)sprite = gMainWorkspace.gfxFlags;
     stepDelayTimer((u8 *)stateBase + 0x1C, sprite);

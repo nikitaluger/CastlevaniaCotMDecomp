@@ -4,7 +4,7 @@
 s32 updateObjectDisplayState(void *, void *);
 void syncSpriteToWorldPosition(void *, void *);
 s32 sub_080C31E0(s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 /* Advance an entity's behavior script: latch a halt flag from its state, dispatch the current state callback, or run the normal script step and then update the entity's position from the camera coordinate table. */ void updateEntityScriptState(void *arg0) {
     void *script;
@@ -33,7 +33,7 @@ void startScriptStep(void *, void *, u32);
         }
         callbackTable = (u32 *)0x08671BB0;
         statePtr = (u8 *)arg0 + 0x18;
-        startScriptStep(statePtr, (u8 *)arg0 + 0x22, *callbackTable);
+        invokeScriptStep(statePtr, (u8 *)arg0 + 0x22, *callbackTable);
         {
             u8 *stateBytePtr;
             stateBytePtr = (u8 *)((u32)(*(s16 *)((u8 *)arg0 + 0x22)) * 2 + (u32)arg0);

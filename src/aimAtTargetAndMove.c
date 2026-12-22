@@ -7,7 +7,7 @@ struct S_02025FF0 {
 extern struct S_02025FF0 gMainWorkspace;
 
 extern void setAnimationFrame(void *, void *, s32, s32);
-extern s32 sub_08014A04(void *, s32, s32, s32, s32);
+extern s32 isPointWithinRange(void *, s32, s32, s32, s32);
 extern s32 getAngleFromDelta(s32, s32);
 extern s32 sub_080C31E0(s32, void *);
 extern s32 randomSignedOffset(s32);
@@ -31,7 +31,7 @@ extern void *gTrigFuncTable;
 
     setAnimationFrame(sprite, anim, 0, 1);
 
-    if (sub_08014A04(body, *(s32 *)((u8 *)extra + 8), *(s32 *)((u8 *)extra + 0xC), 0x100000, 0x100000) == 1) {
+    if (isPointWithinRange(body, *(s32 *)((u8 *)extra + 8), *(s32 *)((u8 *)extra + 0xC), 0x100000, 0x100000) == 1) {
         struct S_02025FF0 *p = &gMainWorkspace;
         s32 angle = getAngleFromDelta(p->targetY - *(s32 *)((u8 *)body + 0x0C),
                                   p->targetX - *(s32 *)((u8 *)body + 0x08));

@@ -1,5 +1,5 @@
 void sub_080C31E0(void *, void *);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 struct S_D02025FF0_h { u8 _0[0x10]; u32 enableFlag; };
 extern struct S_D02025FF0_h gMainWorkspace;
@@ -14,7 +14,7 @@ void sub_08086F44(void *entity) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         scriptTable = (s32 *)0x08671BB0;
         stepCursor = self + 0x18;
-        startScriptStep(stepCursor, self + 0x22, *scriptTable);
+        invokeScriptStep(stepCursor, self + 0x22, *scriptTable);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
         stepCursor = stepCursor + *(s16 *)(self + 0x22) * 2;
         sub_080C31E0(entity, *(void **)((u32)*stepCursor * 4 + *(u32 *)(self + 0x14)));

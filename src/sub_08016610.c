@@ -1,5 +1,5 @@
 struct S_020279D0 { u8 _0x0[2]; u16 count; void *head; };
-extern struct S_020279D0 D_020279D0;
+extern struct S_020279D0 gObjectRegistry;
 
 void sub_08016AAC(void *); /* release an object's memory */
 void sub_08016B24(void *); /* unregister an object from the keyed list */
@@ -8,7 +8,7 @@ void sub_08016B24(void *); /* unregister an object from the keyed list */
  * matching entry, unregister its payload, release the payload, unlink and clear
  * the entry, and decrement the list count. */
 void sub_08016610(s32 arg0) {
-    u8 *cur = (u8 *)D_020279D0.head;
+    u8 *cur = (u8 *)gObjectRegistry.head;
     u8 *prev = NULL;
     void *payload;
 
@@ -21,13 +21,13 @@ void sub_08016610(s32 arg0) {
                 sub_08016B24(payload);
                 sub_08016AAC(*(void **)(cur + 0));
                 if (prev == NULL) {
-                    D_020279D0.head = *(void **)(cur + 4);
+                    gObjectRegistry.head = *(void **)(cur + 4);
                 } else {
                     *(void **)(prev + 4) = *(void **)(cur + 4);
                 }
                 *(u32 *)(cur + 0) = 0;
                 *(u32 *)(cur + 4) = 0;
-                D_020279D0.count = D_020279D0.count - 1;
+                gObjectRegistry.count = gObjectRegistry.count - 1;
             }
             cur = *(u8 **)(cur + 4);
         } while (cur != NULL);

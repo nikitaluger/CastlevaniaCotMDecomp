@@ -1,6 +1,6 @@
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern s32 signedRemainder(s32, s32);
 extern u32 D_080E5E58[];
 extern u32 D_080E5E88[];
@@ -41,6 +41,6 @@ extern u32 D_080E5E88[];
   {
     u32 *effectIds = (u32 *) 0x08671BB0;
     u8 *base18 = entity + 0x18;
- do { startScriptStep(base18, entity + 0x22, (void *) (*effectIds)); { s16 index = *((s16 *) (entity + 0x22)); (*((u8 *) (((index * 2) + entity) + 0x19)))++; index = *((s16 *) (entity + 0x22)); base18 += index * 2; { u8 callbackIndex = *base18; void **callbackTable = *((void ***) (entity + 0x14)); sub_080C31E0(entity, callbackTable[callbackIndex]); } } } while (0);
+ do { invokeScriptStep(base18, entity + 0x22, (void *) (*effectIds)); { s16 index = *((s16 *) (entity + 0x22)); (*((u8 *) (((index * 2) + entity) + 0x19)))++; index = *((s16 *) (entity + 0x22)); base18 += index * 2; { u8 callbackIndex = *base18; void **callbackTable = *((void ***) (entity + 0x14)); sub_080C31E0(entity, callbackTable[callbackIndex]); } } } while (0);
   }
 }

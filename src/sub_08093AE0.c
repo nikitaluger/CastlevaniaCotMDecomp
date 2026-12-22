@@ -1,6 +1,6 @@
 void sub_0801604C(void *);
 void sub_08005E80(s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 extern u8 D_08100818[];
 extern u8 D_081007D0[];

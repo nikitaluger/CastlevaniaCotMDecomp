@@ -2,7 +2,7 @@ extern void setAnimationFrame(s32, void *, u16, u8);
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern s32 sub_08013D38(s32);
-extern void *sub_08058D60(s32, s32, s32, s32, u16, u16);
+extern void *createEffectObject(s32, s32, s32, s32, u16, u16);
 void sub_08057FF0(u8 *entity)
 {
   u8 *anim;
@@ -86,11 +86,11 @@ void sub_08057FF0(u8 *entity)
         c_arm = randomSignedOffset(0x10000) + 0xFFFF8000;
         if (randomSignedOffset(*((s32 *) (actor + 8))) < 0)
       {
-        sub_08058D60(x, y, rnd, c_arm, 3, 2);
+        createEffectObject(x, y, rnd, c_arm, 3, 2);
       }
       else
       {
-        sub_08058D60(x, y, -rnd, c_arm, 3, 2);
+        createEffectObject(x, y, -rnd, c_arm, 3, 2);
       }
         upd1 = *((u16 *) (exSave + 4));
         upd1 -= 1;
@@ -106,12 +106,12 @@ void sub_08057FF0(u8 *entity)
         c_arm = randomSignedOffset(0xC000) + 0xFFFFC000;
         if (sub_08013D38(*((s32 *) (actor + 8))) < 0)
       {
-        sub_08058D60(x, y, rnd, c_arm, 2, 1);
+        createEffectObject(x, y, rnd, c_arm, 2, 1);
         *((u16 *) (exSave + 4)) -= 1;
       }
       else
       {
-        sub_08058D60(x, y, -rnd, c_arm, 2, 1);
+        createEffectObject(x, y, -rnd, c_arm, 2, 1);
         *((u16 *) (exSave + 4)) -= 1;
       }
         break;
@@ -124,11 +124,11 @@ void sub_08057FF0(u8 *entity)
         c_arm = randomSignedOffset(0x10000) + 0xFFFF8000;
         if (sub_08013D38(*((s32 *) (actor + 8))) >= 0)
       {
-        sub_08058D60(x, y, rnd, c_arm, 3, 2);
+        createEffectObject(x, y, rnd, c_arm, 3, 2);
       }
       else
       {
-        sub_08058D60(x, y, -rnd, c_arm, 3, 2);
+        createEffectObject(x, y, -rnd, c_arm, 3, 2);
       }
         *((u16 *) (exSave + 4)) -= 1;
         break;

@@ -1,7 +1,7 @@
 extern void setAnimationFrame(void *, void *, u16, u8);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern s32 fixedPointDistance(s32, s32);
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 extern struct { u8 _0[0x146C]; u16 keyInput; } gCameraState;
 typedef struct {
@@ -36,8 +36,8 @@ void sub_0805A5F4(u8 *arg0) {
         s32 zero = 0;
         chase->f_8 = 10;
         *(u8 *)(arg0 + *(s16 *)(arg0 + 0x22) * 2 + 0x19) = zero;
-        handlers = &gScriptCmdCallbackTable;
-        startScriptStep(arg0 + 0x18, arg0 + 0x22, *handlers);
+        handlers = &gScriptCallbackTable;
+        invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *handlers);
         return;
     } else {
         s32 zero;

@@ -1,8 +1,8 @@
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern s32 getSpriteFacingSign(void *);
 extern void sub_0808E05C(s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
-extern u8 gScriptCmdCallbackTable[];
+extern void invokeScriptStep(void *, void *, s32);
+extern u8 gScriptCallbackTable[];
 /* Decelerate the enemy toward zero velocity based on its facing direction; when velocity reaches zero, clear the script slot state and restart the script step. */ void applyDecelerationToZero(u8 *self)
 {
   u8 *actor = *((u8 **) (self + 0x38));
@@ -35,8 +35,8 @@ extern u8 gScriptCmdCallbackTable[];
         slotAddr += (u32) self;
         *((u8 *) (slotAddr + 0x19)) = 0;
       }
-      litPtr = (s32 *) gScriptCmdCallbackTable;
-      startScriptStep(self + 0x18, self + 0x22, *litPtr);
+      litPtr = (s32 *) gScriptCallbackTable;
+      invokeScriptStep(self + 0x18, self + 0x22, *litPtr);
     }
   }
   else
@@ -52,8 +52,8 @@ extern u8 gScriptCmdCallbackTable[];
         slotAddr += (u32) self;
         *((u8 *) (slotAddr + 0x19)) = 0;
       }
-      litBytes = gScriptCmdCallbackTable;
-      startScriptStep(self + 0x18, self + 0x22, *((s32 *) litBytes));
+      litBytes = gScriptCallbackTable;
+      invokeScriptStep(self + 0x18, self + 0x22, *((s32 *) litBytes));
     }
   }
 }

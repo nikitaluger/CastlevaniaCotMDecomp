@@ -1,5 +1,5 @@
 void setAnimationFrame(void *, void *, s32, s32);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 void sub_080C31E0(void *, s32);
 
 /* Copy the actor's position into its motion block, pick a direction from the
@@ -35,7 +35,7 @@ void scriptStepSetupAndDispatch(void *script)
         void *scriptData = (u8 *)script + 0x18;
         void *stepPtr = (u8 *)script + 0x22;
         s32 dispatchValue = *dispatchPtr;
-        startScriptStep(scriptData, stepPtr, dispatchValue);
+        invokeScriptStep(scriptData, stepPtr, dispatchValue);
 
         {
             s16 stepIndex = *(s16 *)((u8 *)script + 0x22);

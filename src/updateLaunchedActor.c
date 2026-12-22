@@ -14,7 +14,7 @@ M2C_UNK setAnimationFrame(s32, s32, s32, s32);
 M2C_UNK advanceMotion(void *, s32);
 M2C_UNK moveEntityWithCollision(void *, s32);
 M2C_UNK sub_08044FD4(s32, void *, void *, void *);
-M2C_UNK startScriptStep(void *, void *, s32);
+M2C_UNK invokeScriptStep(void *, void *, s32);
 
 /* Launched/thrown actor update: apply gravity or collision, pick fall/land animation, test contact, then clear the state. */
 /* Launched/thrown actor update: apply gravity or collision, pick fall/land animation, test contact, then clear the state. */ void updateLaunchedActor(void *self)
@@ -47,6 +47,6 @@ M2C_UNK startScriptStep(void *, void *, s32);
     setAnimationFrame(gfx, anim, 5, 0);
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) self) + 0x22))) * 2) + self)) + 0x19)) = 0;
     ptbl = &(*((s32 *) 0x08671BB0));
-    startScriptStep(self + 0x18, self + 0x22, *ptbl);
+    invokeScriptStep(self + 0x18, self + 0x22, *ptbl);
   }
 }

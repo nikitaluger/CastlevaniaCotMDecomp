@@ -61,7 +61,7 @@ extern void setAnimationFrame(struct SpawnSprite *a, u8 *b, int c, int d);
 extern void setAnimationReq(void *sprite, void *anim, void *req, s32 frame);
 extern struct SpawnEntity *allocEffectPart(void);
 extern void sub_080C31E0(void *a, u32 b);
-extern void startScriptStep(u8 *a, s16 *b, u32 c);
+extern void invokeScriptStep(u8 *a, s16 *b, u32 c);
 extern void registerScriptObject(void *a, u32 b);
 extern void copyPoseAttrs(void *dst, void *src);
 extern void setSpriteFlipForDirection(void *sprite, s32 dir);
@@ -71,7 +71,7 @@ extern u16 D_080CF934[];
 extern s16 D_080CF95C[];
 typedef struct { char pad[2]; u16 value; } __repair_member_u16_2;
 typedef struct { short value; } __repair_global_short;
-extern __repair_global_short gScriptCmdCallbackTable;
+extern __repair_global_short gScriptCallbackTable;
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 void spawnScriptedEffectWithPose(void *owner)
@@ -144,9 +144,9 @@ void spawnScriptedEffectWithPose(void *owner)
   registerScriptObject(owner, 0);
   (((__repair_member_u16_2 *) owner)->value) = 0x1000 | (*((u16 *) (((u8 *) owner) + 0x02)));
   *((u8 *) (((u8 *) owner) + (0x19 + (((s16) (*((u16 *) (((u8 *) owner) + 0x22)))) * 2)))) = 0;
-  cmdTable = &gScriptCmdCallbackTable.value;
+  cmdTable = &gScriptCallbackTable.value;
   entries = ((u8 *) owner) + 0x18;
-  startScriptStep(entries, (s16 *) (((u8 *) owner) + 0x22), *cmdTable);
+  invokeScriptStep(entries, (s16 *) (((u8 *) owner) + 0x22), *cmdTable);
   {
     s16 slot = *((s16 *) (((u8 *) owner) + 0x22));
     u8 *counterPtr = (u8 *) ((((s32) slot) * 2) + ((u32) owner));

@@ -40,7 +40,7 @@ struct CountdownEntry {
     u8 _8[0x50];
 };
 extern struct CountdownEntry gEnemyParamTable[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern u8 D_0846FEA8[];
 extern s32 syncViewPosition(void *, void *);
 extern void resetActionResultState(void *, void *, void *, void *);
@@ -49,7 +49,7 @@ extern void startEffectTimer(s32, s32, void *);
 extern void sub_0806A884(void *, void *);
 extern void stepDelayTimer(s32, void *);
 extern void sub_0806C6B0(void *, void *, void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /*
  * Runs one frame of this scripted-entity variant: clamps its countdown,
@@ -81,8 +81,8 @@ extern void startScriptStep(void *, void *, s32);
             stepPtr = (u8 *)((u32)(arg0->stepIndex * 2) + (u32)arg0);
             stepPtr[0x19] = posMode;
             {
-                u32 *eventPtr = &gScriptCmdCallbackTable;
-                startScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *eventPtr);
+                u32 *eventPtr = &gScriptCallbackTable;
+                invokeScriptStep((u8 *)arg0 + 0x18, (u8 *)arg0 + 0x22, *eventPtr);
             }
         }
         sub_0806A884(work, entity);

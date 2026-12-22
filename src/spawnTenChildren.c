@@ -1,4 +1,4 @@
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 void *createChildObject(void *arg, s32 size);
 
 struct S {
@@ -44,5 +44,5 @@ loop:
     *(u8 *)(d + 0x3C) = 3;
     *(u8 *)(owner + (s32)(*(s16 *)(owner + 0x22)) * 2 + 0x19) = zero;
     lit = (s32 *)0x08671BB0;
-    startScriptStep(owner + 0x18, owner + 0x22, *lit);
+    invokeScriptStep(owner + 0x18, owner + 0x22, *lit);
 }

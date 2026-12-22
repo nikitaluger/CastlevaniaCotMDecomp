@@ -1,7 +1,7 @@
 extern s32 scaleByRandom(s32);
 extern s32 randomSignedOffset(s32);
 extern void sub_08091B80(s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u16 D_08100860[];
 
 /* Select an animation value from a table by index, periodically spawn a child
@@ -32,7 +32,7 @@ extern u16 D_08100860[];
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
             {
                 s32 *eventPtr = (s32 *)0x08671BB0;
-                startScriptStep(self + 0x18, self + 0x22, *eventPtr);
+                invokeScriptStep(self + 0x18, self + 0x22, *eventPtr);
             }
         }
     }

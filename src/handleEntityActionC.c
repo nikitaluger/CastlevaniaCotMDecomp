@@ -1,7 +1,7 @@
 extern void setObjectAnimationFrame(void *, void *, s32, s32);
 extern void *spawnBudgetedEffect(s32, s32);
-extern void startScriptStep(void *, void *, s32);
-extern s32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, s32);
+extern s32 gScriptCallbackTable;
 struct S_02025FF0_F { u8 _0[0x1870]; u32 v; };
 extern struct S_02025FF0_F gMainWorkspace;
 struct FlagByte { u8 pad; u8 flag; };
@@ -40,7 +40,7 @@ struct FlagByte { u8 pad; u8 flag; };
             }
         }
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
-        lit = &gScriptCmdCallbackTable;
-        startScriptStep(self + 0x18, self + 0x22, *lit);
+        lit = &gScriptCallbackTable;
+        invokeScriptStep(self + 0x18, self + 0x22, *lit);
     }
 }

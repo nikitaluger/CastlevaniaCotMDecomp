@@ -5,12 +5,12 @@ struct GlobalState {
 };
 extern struct GlobalState gMainWorkspace;
 extern u16 D_080CE780[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 s32 getAngleFromDelta(s32, s32);
 void setAnimationFrame(void *, void *, s32, s32);
 void setPolarOffset(void *, s32, s32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 
 /* Set the entity's pose, then, when its tracking flag is set, give it a fixed-speed
  * velocity in a table-driven direction (mirrored by a direction flag) and advance
@@ -39,7 +39,7 @@ void startScriptStep(void *, void *, u32);
         }
         setPolarOffset(work, angle, 0x38000);
         *(u8 *)((u8 *)self + (*(s16 *)((u8 *)self + 0x22)) * 2 + 0x19) = 0;
-        handlerSlot = &gScriptCmdCallbackTable;
-        startScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *handlerSlot);
+        handlerSlot = &gScriptCallbackTable;
+        invokeScriptStep((u8 *)self + 0x18, (u8 *)self + 0x22, *handlerSlot);
     }
 }

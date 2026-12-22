@@ -14,7 +14,7 @@ extern u8 gMainWorkspace[];
 extern u8 gSpriteAnimDataTable[];
 extern u8 gSpriteKindTable[];
 extern u16 gAttackEffectAffineParams[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 struct KindEntry
 {
   u16 gfxA;
@@ -115,7 +115,7 @@ void sub_0803CA24(u8 *obj)
   }
   *((u8 *) ((((u32) ((*((s16 *) (obj + 0x22))) * 2)) + ((u32) obj)) + 0x19)) = (u8) __repair_phase_param;
   {
-    u32 *scriptCallback = (u32 *) gScriptCmdCallbackTable;
+    u32 *scriptCallback = (u32 *) gScriptCallbackTable;
     u8 *p18 = obj + 0x18;
     {
       {

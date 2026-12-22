@@ -1,5 +1,5 @@
 extern s32 sub_0808DBB4(s32 x, s32 y, s32 kind);
-extern s32 sub_0808DBF8(s32 x, s32 y, s32 kind);
+extern s32 spawnEffectAt(s32 x, s32 y, s32 kind);
 extern s32 spawnVariant2Effect(s32 x, s32 y, s32 kind);
 extern void sub_080C31E0(void *actor, s32 handler);
 
@@ -20,7 +20,7 @@ extern void sub_080C31E0(void *actor, s32 handler);
             sub_0808DBB4(*((s32 *) (((s8 *) arg0) + 0x4C)), *((s32 *) (((s8 *) arg0) + 0x9C)), 8);
             break;
           case 1:
-            sub_0808DBF8(*((s32 *) (((s8 *) arg0) + 0x4C)), *((s32 *) (((s8 *) arg0) + 0x9C)), 8);
+            spawnEffectAt(*((s32 *) (((s8 *) arg0) + 0x4C)), *((s32 *) (((s8 *) arg0) + 0x9C)), 8);
             break;
           case 2:
             spawnVariant2Effect(*((s32 *) (((s8 *) arg0) + 0x4C)), *((s32 *) (((s8 *) arg0) + 0x9C)), 8);

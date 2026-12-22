@@ -9,7 +9,7 @@ extern struct S_02025FF0 gMainWorkspace;
 extern s32 randomSignedOffset(s32);
 extern s32 scaleByRandom(s32);
 extern s32 signedRemainder(s32, s32);
-extern void sub_0802F604(s32, s32, s32, s32, s16);
+extern void spawnFixedPointEffectD3(s32, s32, s32, s32, s16);
 extern void sub_080C31E0(void *, s32);
 
 /* Spawn a jittered particle effect at the state's position, then advance its script once the step counter passes five. */ void spawnJitteredParticleEffect2(u8 *effect)
@@ -52,7 +52,7 @@ extern void sub_080C31E0(void *, s32);
   scale = 0x8000 - scaleByRandom(0x20000);
   tick = gMainWorkspace.f189C;
   frame = (s16) (tick % 4);
-  sub_0802F604(spawnX, spawnY, angle, scale, frame);
+  spawnFixedPointEffectD3(spawnX, spawnY, angle, scale, frame);
   if ((*((u8 *) ((effect + ((*((s16 *) (effect + 0x22))) * 2)) + 0x19))) > 5)
   {
     sub_080C31E0(effect, *((u32 *) (effect + 0x24)));

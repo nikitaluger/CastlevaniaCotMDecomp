@@ -2,8 +2,8 @@ extern void createChildObject(void *, int);
 extern void updateObjectTree(s32);
 extern void sub_08006234(void);
 extern void initCrossfadeGfxState(void);
-extern u8 sub_0808CB58(void);
-extern void startScriptStep(void *, void *, u32);
+extern u8 getSceneSpawnCategory(void);
+extern void invokeScriptStep(void *, void *, u32);
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 /* Sound-command slots in IWRAM. */
@@ -72,7 +72,7 @@ static inline u32 decrementCounter(s32 dummy, struct SoundCmd *p) {
     sub_08006234();
     *reloadFlag = 0;
   }
-  inputCode = sub_0808CB58();
+  inputCode = getSceneSpawnCategory();
   spawnFlag = gameState + 0x9B;
   spawnFlag = spawnFlag + inputCode;
   if ((*spawnFlag) == 0)
@@ -84,7 +84,7 @@ static inline u32 decrementCounter(s32 dummy, struct SoundCmd *p) {
   stepByte = (u8 *)((stepIndex * 2) + (u32)mainObj) + 0x19;
   *stepByte = 0;
   timerCallbackSlot = (u32 *) 0x08671BB0;
-  startScriptStep(mainObj + 0x18, mainObj + 0x22, *timerCallbackSlot);
+  invokeScriptStep(mainObj + 0x18, mainObj + 0x22, *timerCallbackSlot);
   L6F04:
   return;
 }

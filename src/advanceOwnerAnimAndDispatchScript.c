@@ -1,7 +1,7 @@
 extern s32 refreshMotionTrail(void *, void *);
 extern void decelerateTargetX(s32, void *);
 extern s32 sub_080C31E0(s32, s32);
-extern s32 startScriptStep(void *, void *, s32);
+extern s32 invokeScriptStep(void *, void *, s32);
 /* Behaviour callback: advance the owner's animation frame, set its tracking offsets
  * from the base angle, map the script state to a pose, and dispatch the next command
  * when the owner's timer expires. */
@@ -46,6 +46,6 @@ extern s32 startScriptStep(void *, void *, s32);
     *flag = 1;
     *((u8 *)((self + ((*((s16 *)(self + 0x22))) * 2)) + 0x19)) = zero;
     cmdTable = (s32 *)0x08671BB0;
-    startScriptStep(self + 0x18, self + 0x22, *cmdTable);
+    invokeScriptStep(self + 0x18, self + 0x22, *cmdTable);
   }
 }

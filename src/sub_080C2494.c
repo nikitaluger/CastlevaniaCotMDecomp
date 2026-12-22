@@ -1,4 +1,4 @@
-extern s32 sub_080C1764(void *work);
+extern s32 packDouble(void *work);
 s32 sub_080C2494(s32 a, s32 b, s32 c, long long d, volatile s32 e)
 {
   s32 buf[5];
@@ -10,5 +10,5 @@ s32 sub_080C2494(s32 a, s32 b, s32 c, long long d, volatile s32 e)
   buf[2] = c;
   buf[3] = dv;
   buf[4] = ev;
-  return sub_080C1764(buf);
+  return packDouble(buf);
 }

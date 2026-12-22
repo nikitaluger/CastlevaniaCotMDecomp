@@ -9,7 +9,7 @@ struct EffectPool {
     s32 registryHead;
     s32 activeHead;
 };
-extern struct EffectPool D_020279D0;
+extern struct EffectPool gObjectRegistry;
 extern u32 D_02020BC0;
 extern s32 D_02020BC4;
 extern u32 D_02020BC8;
@@ -30,14 +30,14 @@ s32 sub_080168E0(void) {
 
 /* Rewind the active-effect cursor to the start of its list. */
 void sub_080168C4(void) {
-    s32 head = D_020279D0.activeHead;
+    s32 head = gObjectRegistry.activeHead;
     D_02020BC4 = head;
     D_02020BCC = head;
 }
 
 /* Rewind the registry cursor to the start of its list. */
 void sub_080168A8(void) {
-    s32 head = D_020279D0.registryHead;
+    s32 head = gObjectRegistry.registryHead;
     D_02020BC0 = (u32)head;
     D_02020BC8 = (u32)head;
 }
@@ -55,7 +55,7 @@ void sub_08016910(void) {
         sub_080168A8();
         return;
     }
-    node = (void *)D_020279D0.registryHead;
+    node = (void *)gObjectRegistry.registryHead;
     if (node != NULL) {
         do {
             if (*(s32 *)node == data) {

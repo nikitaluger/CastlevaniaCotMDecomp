@@ -8,7 +8,7 @@ void *spawnVariant2Effect(int, int, unsigned short);
 void sub_08003D40(void *, void *);
 int stepDelayTimer(void *, void *);
 void startEffectTimer(void *, int, void *);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 volatile unsigned int sub_0807F758(void *entity)
 {
   unsigned char *ws;
@@ -81,7 +81,7 @@ volatile unsigned int sub_0807F758(void *entity)
     {
       short idx = *((short *) (((unsigned char *) entity) + 0x22));
       *((unsigned char *) ((((unsigned char *) entity) + (idx * 2)) + 0x19)) = 0;
-      do { do { startScriptStep(((unsigned char *) entity) + 0x18, ((unsigned char *) entity) + 0x22, *((void **) 0x08671BB0)); } while (0); } while (0);
+      do { do { invokeScriptStep(((unsigned char *) entity) + 0x18, ((unsigned char *) entity) + 0x22, *((void **) 0x08671BB0)); } while (0); } while (0);
     }
     goto lab_84a;
   }

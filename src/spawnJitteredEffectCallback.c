@@ -2,7 +2,7 @@ extern u8 gMainWorkspace[];
 
 s32 scaleByRandom(s32);
 s32 randomSignedOffset(s32);
-void sub_0808DBF8(s32, s32, s32);
+void spawnEffectAt(s32, s32, s32);
 void sub_080918B0(s32, s32, s32, s32, s32, s32);
 void sub_080C31E0(void *, s32);
 s32 signedRemainder(s32, s32);
@@ -36,7 +36,7 @@ s32 signedRemainder(s32, s32);
         sub_080918B0(posX, posY, speed, angle, 0x16C1,
             (s16)(((s32)(count + (s32)((u32)count >> 31)) >> 1) - (((((s32)(count + (s32)((u32)count >> 31)) >> 1) + (s32)((u32)(count + (s32)((u32)count >> 31)) >> 31)) >> 1) << 1) + 1));
     } else {
-        sub_0808DBF8(posX, posY, 8);
+        spawnEffectAt(posX, posY, 8);
     }
     {
         s16 scriptIdx = *(s16 *)((u8 *)behav + 0x22);

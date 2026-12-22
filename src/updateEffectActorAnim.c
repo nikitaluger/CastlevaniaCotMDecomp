@@ -1,6 +1,6 @@
 s32 setObjectAnimation(s32, s32, s32, s32);
 s32 advanceAnimTrack(s32, s32);
-s32 startScriptStep(void *, void *, s32);
+s32 invokeScriptStep(void *, void *, s32);
 
 /* Effect-actor update: advance the animation to step 0x11 and tick it; while the
  * animation is active, shift the work value by +/-1.0 per the script byte. On
@@ -39,6 +39,6 @@ s32 startScriptStep(void *, void *, s32);
     *((s8 *) (((s8 *) sprite) + 0x15)) = 0x28;
     *((s8 *) (((s8 *) (((*((s16 *) (((s8 *) arg0) + 0x22))) * 2) + arg0)) + 0x19)) = 0;
     lit = (s32 *) 0x08671BB0;
-    startScriptStep(arg0 + 0x18, arg0 + 0x22, *lit);
+    invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *lit);
   }
 }

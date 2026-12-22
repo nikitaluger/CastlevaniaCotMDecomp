@@ -61,7 +61,7 @@ struct Kind68GfxRecord {
 extern struct Kind68GfxRecord gEffectGfxTable[];
 extern u16 gKind68LayerAttrs[];
 extern char gKind68AnimDataTable[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -72,7 +72,7 @@ extern void initSpriteGraphics(void *, void *, s32);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 
 /*
@@ -143,9 +143,9 @@ ok:
         s16 idx = actor->step;
         *((u8 *)(((u32)idx * 2) + (u32)actor + 0x19)) = 0;
     }
-    scriptTablePtr = &gScriptCmdCallbackTable;
+    scriptTablePtr = &gScriptCallbackTable;
     scriptPtr = ((u8 *)actor) + 0x18;
-    startScriptStep(scriptPtr, ((u8 *)actor) + 0x22, (s32)(*scriptTablePtr));
+    invokeScriptStep(scriptPtr, ((u8 *)actor) + 0x22, (s32)(*scriptTablePtr));
     {
         s16 idx = actor->step;
         *((u8 *)(((u32)idx * 2) + (u32)actor + 0x19)) += 1;

@@ -4,7 +4,7 @@ struct S_02025FF0
   u32 v;
 };
 extern struct S_02025FF0 gMainWorkspace;
-s32 sub_0808DBF8(s32, s32, s32);
+s32 spawnEffectAt(s32, s32, s32);
 void sub_08005E80(u16);
 void sub_080C31E0(void *, s32);
 
@@ -20,7 +20,7 @@ void sub_08032E3C(void *arg0)
   {
     *((u8 *) (((u8 *) parent) + 0x80)) = 1;
   }
-  sub_0808DBF8(*((s32 *) (((u8 *) work) + 8)), (*((s32 *) (((u8 *) work) + 0xC))) + 0x80000, 8);
+  spawnEffectAt(*((s32 *) (((u8 *) work) + 8)), (*((s32 *) (((u8 *) work) + 0xC))) + 0x80000, 8);
   sub_08005E80(0x189);
   sub_080C31E0(arg0, *((s32 *) (((u8 *) arg0) + 0x24)));
 }

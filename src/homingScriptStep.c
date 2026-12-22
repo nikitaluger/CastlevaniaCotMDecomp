@@ -3,7 +3,7 @@ extern void stepAnimationTrack(s32 sprite, void *moverData);
 extern void advanceMotion(void *mover, s32 accel);
 extern void setPolarOffset(void *mover, s32 angle, s32 speed);
 extern s32 getAngleTurnDirection(s32 currentAngle, s32 targetAngle);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct S_02025FF0_B2034 { u8 _0[0x174C]; s32 f174C; s32 f1750; };
 extern struct S_02025FF0_B2034 gMainWorkspace;
@@ -30,6 +30,6 @@ extern struct S_02025FF0_B2034 gMainWorkspace;
     if (*(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) == 0x78) {
         *(u8 *)(self + (*(s16 *)(self + 0x22)) * 2 + 0x19) = 0;
         scriptCb = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *scriptCb);
+        invokeScriptStep(self + 0x18, self + 0x22, *scriptCb);
     }
 }

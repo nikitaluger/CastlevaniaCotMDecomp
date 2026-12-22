@@ -1,6 +1,6 @@
 extern s32 setEntityForm(s32, s32, s32);
 extern void *spawnEntity(void *, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 inline int addGfxOffset(int value)
 {
@@ -39,7 +39,7 @@ inline int addGfxOffset(int value)
   {
     const u32 *table = (const u32 *) 0x08671BB0;
     void *script = obj + 0x18;
-    startScriptStep(script, obj + 0x22, *table);
+    invokeScriptStep(script, obj + 0x22, *table);
     *((u8 *) (obj + ((*((s16 *) (obj + 0x22))) * 2) + 0x19)) += 1;
     gfxData = 2;
     pc = *((s16 *) (obj + 0x22));

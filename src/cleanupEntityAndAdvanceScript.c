@@ -1,10 +1,10 @@
 extern void sub_08005E80(s32);
-extern void sub_0808D0A4(s32);
+extern void SetWorkspaceFlagsByState(s32);
 extern void sub_080AAA30(void);
 extern void sub_080AAACC(void);
 extern void sub_080AACA0(void *);
 extern void sub_080C31E0(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 struct Body {
     u8 pad[0xEC];
@@ -47,7 +47,7 @@ struct Body {
     if ((*(u8 *)(parent + 0x4C) | *(u8 *)(parent + 0x50)) != 0) {
         sub_08005E80(0x82);
         sub_08005E80(0x186);
-        sub_0808D0A4(0xF);
+        SetWorkspaceFlagsByState(0xF);
     } else {
         sub_08005E80(0x188);
     }
@@ -58,7 +58,7 @@ struct Body {
     pStepCounter = (s32 *)0x08671BB0;
     {
         u8 *stepBase = (u8 *)self + 0x18;
-        startScriptStep(stepBase, (u8 *)self + 0x22, *pStepCounter);
+        invokeScriptStep(stepBase, (u8 *)self + 0x22, *pStepCounter);
     }
 
     stepIdx = *(s16 *)((u8 *)self + 0x22);

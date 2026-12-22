@@ -4,13 +4,13 @@ struct S_02025FF0_49EBC {
     u32 f1750;
 };
 extern struct S_02025FF0_49EBC gMainWorkspace;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern s32 getAngleFromDelta(s32, s32);
 extern void advanceMotion(void *, s32);
 extern void setAnimationReq(void *, void *, void *, s32);
 extern s32 advanceAnimationOffset(void *, void *, void *, void *);
 extern void sub_0804A650(void *, void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 /* Steps an enemy's attack decision: after its AI update, if its one-shot flag
  * is clear and the angle to the player falls in the firing window (mirrored
@@ -37,8 +37,8 @@ extern void startScriptStep(void *, void *, void *);
                 setAnimationReq(sprite, pose, ctrl, 0xC);
                 (object + *(s16 *)(object + 0x22) * 2)[0x19] = (u8)firedFlag;
                 {
-                    void **callback = &gScriptCmdCallbackTable;
-                    startScriptStep(object + 0x18, object + 0x22, *callback);
+                    void **callback = &gScriptCallbackTable;
+                    invokeScriptStep(object + 0x18, object + 0x22, *callback);
                 }
             }
         }

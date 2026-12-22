@@ -14,7 +14,7 @@ extern s32 sub_0804FFEC(s32, void *, void *, void *);
 extern void uploadPendingSpriteGraphic(void *, void *);
 extern void updateActorWorldPosition(void *);
 extern void playSound(s32);
-extern s32 sub_08050260(void *, s32);
+extern s32 applyDisplayState(void *, s32);
 extern void stepAnimationTrack(s32, void *);
 extern void sub_080502D0(s32, void *);
 extern void syncSpriteToWorldPosition(void *, s32);
@@ -73,7 +73,7 @@ doHits:
         }
     }
 
-    if (sub_08050260(self, sprite) != 0) goto finish;
+    if (applyDisplayState(self, sprite) != 0) goto finish;
 
     *(u32 *)(self + 0x14) = SCRIPT_DUAL_ATTACK_STEP_TABLE;
     *(u16 *)(self + 0x22) = *(u16 *)(self + 0x22) + 1;

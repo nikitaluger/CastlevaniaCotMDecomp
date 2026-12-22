@@ -34,7 +34,7 @@ extern void allocWorkSlot(void *, s32, s32, s32);
 extern void initSpriteGraphics(void *, s32, u8 *);
 extern void setAnimationFrame(void *, s32, s16, s32);
 extern void sub_080C31E0(void *, void *);
-extern void sub_0808DDB0(void);
+extern void repositionActorByCameraScroll(void);
 
 /*
  * Graphics setup for an entity: allocates a graphics object from the pool,
@@ -77,7 +77,7 @@ extern void sub_0808DDB0(void);
     gfx->f1C = (self->f6C & 0xF) | 0x80000000;
     gfx->f00 = gfx->f00 | gMainWorkspace.f18C2;
     self->f02 = 0x800 | self->f02;
-    callback = sub_0808DDB0;
+    callback = repositionActorByCameraScroll;
     self->f14 = callback;
     self->f22 = 1;
     sub_080C31E0(self, callback);

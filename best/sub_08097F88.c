@@ -2,7 +2,7 @@ extern s32 moduloInt(s32 a, s32 b);
 extern s32 hitTestEntities(void *obj);
 extern s32 terrainHasSolidFlags(u32 x, u32 y);
 extern s32 sub_0806D5C4(s32 a, s32 b);
-extern void sub_0808D7BC(s32 x, s32 y, s32 n, s32 z);
+extern void createScriptedObjectFromDef(s32 x, s32 y, s32 n, s32 z);
 extern void sub_080158BC(u8 *c, u8 *e);
 extern u8 gSpriteKindTable[];
 extern u8 gEffectGfxTable[];
@@ -145,7 +145,7 @@ s32 sub_08097F88(s32 a, u8 *b, u8 *c, Rec_sub_08097F88_d *d)
   }
   lim = (d->m32 << 16); y_web = lim + 0xFFFF8000; ret = y_web + gCameraState.rows[gMainWorkspace.liveMapIndex + 1][1];
   lim = d->m28 << 16; y = ret - lim;
-  sub_0808D7BC(x, y, cnt, 0);
+  createScriptedObjectFromDef(x, y, cnt, 0);
   if ((*((s32 *) (c + 0x18))) <= 0)
   {
     *((s32 *) (c + 0x18)) = 0;
@@ -192,7 +192,7 @@ s32 sub_08097F88(s32 a, u8 *b, u8 *c, Rec_sub_08097F88_d *d)
     x = (inline_fn2(d) + gCameraState.rows[gMainWorkspace.liveMapIndex + 1][0]) + (d->m26 << 16);
   }
   __repair_y_web_1 = (((d->m32 << 16) + 0xFFFF8000) + gCameraState.rows[gMainWorkspace.liveMapIndex + 1][1]) - (d->m28 << 16);
-  sub_0808D7BC(x, __repair_y_web_1, cnt, 0);
+  createScriptedObjectFromDef(x, __repair_y_web_1, cnt, 0);
   if ((*((u32 *) (c + 0x30))) != 0)
   {
     *((u32 *) ((*((u32 *) (c + 0x30))) + 8)) = (u32) ent;

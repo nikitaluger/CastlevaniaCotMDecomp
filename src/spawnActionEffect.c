@@ -3,7 +3,7 @@ void sub_0806D2D0(void *);
 u16 scalePercentSaturate16(u16, s32);
 void sub_08003A6C(void *, s32, const void *);
 void sub_0808449C(void);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
 
 extern u8 gGameStatus[];
@@ -14,7 +14,7 @@ extern u8 D_084A0780[];
 extern u8 D_084A0838[];
 extern u8 D_084A1A78[];
 extern u8 D_084A1AF8[];
-extern u32 gScriptCmdCallbackTable[];
+extern u32 gScriptCallbackTable[];
 
 /* The parent's action state holds the new effect at +0x2C. It is read back
  * through a volatile slot on every field store, just as the original does. */
@@ -120,9 +120,9 @@ void spawnActionEffect(void *parent)
         idx = *(s16 *)(self + 0x22);
         *(u8 *)(self + idx * 2 + 0x19) = 0;
 
-        scriptTable = gScriptCmdCallbackTable;
+        scriptTable = gScriptCallbackTable;
         stepPtr = self + 0x18;
-        startScriptStep(stepPtr, self + 0x22, (void *)*scriptTable);
+        invokeScriptStep(stepPtr, self + 0x22, (void *)*scriptTable);
 
         idx = *(s16 *)(self + 0x22);
         *(u8 *)(self + idx * 2 + 0x19) += 1;

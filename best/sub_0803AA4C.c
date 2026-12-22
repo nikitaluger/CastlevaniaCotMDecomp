@@ -76,7 +76,7 @@ void initSpriteGraphics(void *, void *, void *);
 void setObjectAnimationFrame(void *, void *, u32, u32);
 void *allocEffectPart(void);
 void sub_080C31E0(void *, u32);
-void startScriptStep(void *, void *, u32);
+void invokeScriptStep(void *, void *, u32);
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
 extern u32 gBudgetedEffectKindTable[];
@@ -84,7 +84,7 @@ extern u16 D_080CF1C0[];
 extern u8 D_080CF1D8[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 inline static u8 *inline_fn(u8 *arg0, struct Entity *arg1)
 {
   return arg0 + (arg1->offsetIndex << 3);
@@ -195,10 +195,10 @@ void sub_0803AA4C(struct Entity *entity)
   stepIndex = *((s16 *) (((u8 *) entity) + 0x22));
   *((((u8 *) entity) + (((s32) stepIndex) * 2)) + 0x19) = 0;
   {
-    u32 *timerCallback = &gScriptCmdCallbackTable;
+    u32 *timerCallback = &gScriptCallbackTable;
     u8 *steps = ((u8 *) entity) + 0x18;
     u8 *stepIndexPtr = ((u8 *) entity) + 0x22;
-    startScriptStep(steps, stepIndexPtr, *timerCallback);
+    invokeScriptStep(steps, stepIndexPtr, *timerCallback);
     {
       s16 stepA = *((s16 *) stepIndexPtr);
       u8 *stepByte = (u8 *) ((((s32) stepA) * 2) + ((u32) entity));

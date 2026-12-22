@@ -5,7 +5,7 @@ extern s32 sub_0805FEC8(u16);
 extern void resetMapRender(void);
 extern void setScreenTransition(s32);
 extern void postVramFill(s32, s32, s32, s32, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern u16 D_080CB062[];
 extern u8 gMenuState[];
 extern u8 gCameraState[];
@@ -32,7 +32,7 @@ extern u8 gCameraState[];
             *(u8 *)(self + scriptIndex * 2 + 0x19) = result;
             {
                 s32 *fnaddr = (s32 *)0x08671BC0;
-                startScriptStep(self + 0x18, self + 0x22, *fnaddr);
+                invokeScriptStep(self + 0x18, self + 0x22, *fnaddr);
             }
         }
     }

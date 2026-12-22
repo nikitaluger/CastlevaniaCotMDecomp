@@ -1,6 +1,6 @@
 void sub_080A0250(s32);
-void startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable;
+void invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable;
 
 /* Set the work state flag at +0x97, finalize each of the six sub-objects
  * listed at +0x48 and mark every object in the +0x30 list at +0x9C, then reset
@@ -22,7 +22,7 @@ void sub_0809F93C(u8 *arg0)
   }
   while (i <= 5);
   q = *((void **) (arg0 + 0x30));
-  resultTable = &gScriptCmdCallbackTable;
+  resultTable = &gScriptCallbackTable;
   if (q != NULL)
   {
     do
@@ -33,5 +33,5 @@ void sub_0809F93C(u8 *arg0)
     while (q != NULL);
   }
   *((u8 *) ((arg0 + ((*((s16 *) (arg0 + 0x22))) * 2)) + 0x19)) = 0;
-  startScriptStep(arg0 + 0x18, arg0 + 0x22, *resultTable);
+  invokeScriptStep(arg0 + 0x18, arg0 + 0x22, *resultTable);
 }

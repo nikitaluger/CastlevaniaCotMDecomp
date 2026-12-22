@@ -1,11 +1,11 @@
-extern s32 sub_080B1960(void *b, void *c);
+extern s32 applyDirectionNudge(void *b, void *c);
 extern s32 sub_080B318C(void *o);
 extern void sub_080B317C(void *o);
 extern void sub_080B2FFC(void *o);
 extern void advanceMotion(void *b, s32 v);
-extern void startScriptStep(void *ctx, void *idx, u32 fn);
+extern void invokeScriptStep(void *ctx, void *idx, u32 fn);
 extern void _call_via_r1(void *o, void *fn);
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 void sub_080B0F1C(u8 *o)
 {
@@ -19,7 +19,7 @@ void sub_080B0F1C(u8 *o)
     b = *(u8 **)(o + 0x3C);
     p = b + 0x48;
     c = *(u8 **)(o + 0x4C);
-    sub_080B1960(b, c);
+    applyDirectionNudge(b, c);
     if ((u32)(*(u32 *)(b + 8) + 0xFF5FFFFF) > 0x00BFFFFE) {
         goto l1;
     }
@@ -55,9 +55,9 @@ l1:
         u32 *scriptFn;
         stepIndex = *(s16 *)(o + 0x22);
         *(u8 *)(o + stepIndex * 2 + 0x19) = 0;
-        scriptFn = &gScriptCmdCallbackTable;
+        scriptFn = &gScriptCallbackTable;
         stepTable = o + 0x18;
-        startScriptStep(stepTable, o + 0x22, *scriptFn);
+        invokeScriptStep(stepTable, o + 0x22, *scriptFn);
         stepIndex = *(s16 *)(o + 0x22);
         *(u8 *)(o + stepIndex * 2 + 0x19) += 1;
         stepIndex = *(s16 *)(o + 0x22);

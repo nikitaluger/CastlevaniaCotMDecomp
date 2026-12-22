@@ -1,6 +1,6 @@
 extern void allocWorkSlot(void *self, s32 kind, s32 id, s32 slot);
 extern void sub_080C31E0(void *arg, void *func);
-extern void startScriptStep(void *stepData, void *stepIndex, s32 callback);
+extern void invokeScriptStep(void *stepData, void *stepIndex, s32 callback);
 
 /* Script step: attaches a kind-0x48 body object to slot 0, initialises the
  * script entity's counters and flags, then advances the script and dispatches
@@ -32,7 +32,7 @@ extern void startScriptStep(void *stepData, void *stepIndex, s32 callback);
     *(u8 *)(flagAddr + 0x19) = zero;
     scriptCb = (s32 *)0x08671BB0;
     stepData = self + 0x18;
-    startScriptStep(stepData, self + 0x22, *scriptCb);
+    invokeScriptStep(stepData, self + 0x22, *scriptCb);
     flagAddr2 = *(s16 *)(self + 0x22);
     flagAddr2 <<= 1;
     flagAddr2 += (u32)self;

@@ -4,7 +4,7 @@ extern void selectPoseParams(void *, void *);
 extern s32 setAnimationFrame(s32, s32, s32, s32);
 extern s32 absXFromFocus(s32);
 extern s32 signOf(s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Advances a main-object approach state: moves, animates, and dispatches a timer callback when the target is in range or the wait expires. */ void handleMainObjectApproach(void *entity)
 {
@@ -45,6 +45,6 @@ doAnim:
     __repair_phase_slot[0x19] = 0;
     {
         s32 *timerCallbacks = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *timerCallbacks);
+        invokeScriptStep(self + 0x18, self + 0x22, *timerCallbacks);
     }
 }

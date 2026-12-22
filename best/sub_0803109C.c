@@ -8,12 +8,12 @@ extern void *allocEffectPart(void);
 extern void *allocMotionTracker(void);
 extern void setTwoHitboxTiles(u8 *, u8 *);
 extern void sub_080C31E0(u8 *, u32);
-extern void startScriptStep(u8 *, u8 *, u32);
+extern void invokeScriptStep(u8 *, u8 *, u32);
 extern void destroyObject(void);
 extern u8 gSpriteAnimDataTable[];
 extern u16 gSpriteKindTable[];
 extern u16 D_080CEBA0[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 struct GlobalStateA
 {
   u8 _0[0x18A8];
@@ -194,10 +194,10 @@ void sub_0803109C(u8 *obj)
   *((u16 *) sprite) |= 0x1000;
   *((u8 *) ((obj + ((*((s16 *) (obj + 0x22))) * 2)) + 0x19)) = 0;
   {
-    const u32 *cb = &gScriptCmdCallbackTable;
+    const u32 *cb = &gScriptCallbackTable;
     do
     {
-      startScriptStep(obj + 0x18, obj + 0x22, *cb);
+      invokeScriptStep(obj + 0x18, obj + 0x22, *cb);
     }
     while (0);
   }

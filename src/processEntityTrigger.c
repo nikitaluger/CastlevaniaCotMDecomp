@@ -4,8 +4,8 @@
 extern s32 forceAnimationFrame(void *, void *, s32, s32);
 extern void setSpriteFlipForDirection(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 
 struct P2A { u8 pad[0x2A]; u8 f2A; };
 static inline u8 zero8(void) { return 0; }
@@ -40,9 +40,9 @@ static inline u8 zero8(void) { return 0; }
         scriptIndex = *(s16 *)((u8 *)arg0 + 0x22);
         ((u8 *)arg0)[scriptIndex * 2 + 0x19] = zero;
         {
-            void **callbacks = &gScriptCmdCallbackTable;
+            void **callbacks = &gScriptCallbackTable;
             scriptData = (u8 *)arg0 + 0x18;
-            startScriptStep(scriptData, (u8 *)arg0 + 0x22, *callbacks);
+            invokeScriptStep(scriptData, (u8 *)arg0 + 0x22, *callbacks);
         }
         scriptIndex = *(s16 *)((u8 *)arg0 + 0x22);
         ((u8 *)arg0)[scriptIndex * 2 + 0x19]++;

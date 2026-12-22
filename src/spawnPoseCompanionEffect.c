@@ -2,13 +2,13 @@ extern void *allocEffectPart(void);
 extern void cleanupFailedEffectSpawn(void *);
 extern u16 scalePercentSaturate16(u16, s32);
 extern void releaseEffectGroup(void);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 extern void _call_via_r1(void *, void *);
 
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
 extern u32 gPoseCompanionOffsets[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /*
  * Creates the render layer for the entity's current pose step, installs
@@ -71,9 +71,9 @@ void spawnPoseCompanionEffect(void *arg0)
     {
         *(u8 *)(mgr + *(s16 *)(mgr + 0x22) * 2 + 0x19) = 0;
         {
-            void **spawnFunc = &gScriptCmdCallbackTable;
+            void **spawnFunc = &gScriptCallbackTable;
             u8 *poseBase = mgr + 0x18;
-            startScriptStep(poseBase, mgr + 0x22, *spawnFunc);
+            invokeScriptStep(poseBase, mgr + 0x22, *spawnFunc);
             {
                 u8 *slot = (u8 *)(*(s16 *)(mgr + 0x22) * 2);
                 u8 *poseSlot = poseBase;

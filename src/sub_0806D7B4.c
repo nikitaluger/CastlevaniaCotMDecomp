@@ -1,5 +1,5 @@
 extern u8 gGameStatus[];
-extern void sub_0808D7BC(s32, s32, s32, s32);
+extern void createScriptedObjectFromDef(s32, s32, s32, s32);
 extern s32 divInt32(s32, s32);
 extern s32 getMapTileAttribute(s32, s32, s32);
 
@@ -49,7 +49,7 @@ void sub_0806D7B4(struct Vec *position, s32 amount)
             *value = *limit;
         }
     }
-    sub_0808D7BC(position->x, position->y + 0xFFE00000, amount >> 16, 2);
+    createScriptedObjectFromDef(position->x, position->y + 0xFFE00000, amount >> 16, 2);
 }
 
 /* Add `percent` percent of the accumulator limit (at least 1.0) through

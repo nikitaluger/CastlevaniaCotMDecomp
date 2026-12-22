@@ -14,7 +14,7 @@ struct S_base { u8 pad[0x554]; u16 val; };
 extern struct S_base gCameraState;
 s32 sub_080035AC(void *);
 void sub_080035DC(void *);
-void sub_08002DB4(void *, u16);
+void registerKeyedResource(void *, u16);
 
 static inline u32 mask_f00(void) { u32 m = 0xFFFF8000; return m; }
 
@@ -66,5 +66,5 @@ void sub_08002C94(struct S_08002C94 *arg0)
         mask <<= 1;
         i++;
     } while (i <= 7);
-    sub_08002DB4(arg0, gCameraState.val);
+    registerKeyedResource(arg0, gCameraState.val);
 }

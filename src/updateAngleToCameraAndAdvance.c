@@ -1,7 +1,7 @@
 extern s32 getAngleFromDelta(s32, s32);
 extern s32 getSpriteFacingSign(s32);
 extern void setPolarOffset(u8 *, s32, s32);
-extern void startScriptStep(u8 *, u8 *, u32);
+extern void invokeScriptStep(u8 *, u8 *, u32);
 
 struct CameraXY { u8 _0[0x174C]; s32 x; s32 y; };
 extern struct CameraXY gMainWorkspace;
@@ -39,6 +39,6 @@ extern struct CameraXY gMainWorkspace;
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     {
         s32 *stepCallback = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *stepCallback);
+        invokeScriptStep(self + 0x18, self + 0x22, *stepCallback);
     }
 }

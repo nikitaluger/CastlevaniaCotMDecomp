@@ -1,5 +1,5 @@
-void sub_080A0244(s32, s32);
-void startScriptStep(void *, void *, s32);
+void setEntityModeIfPresent(s32, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Clear the work state at +0x92 and set the +0x6C flag on each of the six
  * sub-objects listed there, then reset the script step and advance. */
@@ -20,7 +20,7 @@ void sub_0809F680(u8 *arg0)
       s32 *p = subObjects;
       do
       {
-        sub_080A0244(*(p++), 1);
+        setEntityModeIfPresent(*(p++), 1);
         i++;
       }
       while (i <= 5);
@@ -28,7 +28,7 @@ void sub_0809F680(u8 *arg0)
     *((u8 *) ((arg0 + ((*((s16 *) (arg0 + 0x22))) * 2)) + 0x19)) = 0;
     {
       s32 *resultTable = (s32 *) 0x08671BB0;
-      startScriptStep(scriptPtr, stepPtr, *resultTable);
+      invokeScriptStep(scriptPtr, stepPtr, *resultTable);
     }
   }
 }

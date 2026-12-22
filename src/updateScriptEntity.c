@@ -27,12 +27,12 @@ struct ScriptEntity {
 struct ScriptStep { u8 _0[0x19]; u8 counter; };
 
 extern u8 gPatrolBoundsTable[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 extern void stepAnimationTrack(void *, void *);
 extern void advanceMotion(void *, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
+extern void invokeScriptStep(void *, void *, void *);
 
 /* One tick of a scripted entity: advance its animation, then either dispatch
  * the current script step or patrol between bounds from gPatrolBoundsTable, flipping
@@ -59,11 +59,11 @@ extern void startScriptStep(void *, void *, void *);
     if (entity->mode != 0) {
         ((struct ScriptStep *)((u8 *)entity + entity->stepIndex * 2))->counter = 0;
         {
-            void **cbTable = &gScriptCmdCallbackTable;
+            void **cbTable = &gScriptCallbackTable;
             u8 *scriptEnd;
             script = (u8 *)entity + 0x18;
             scriptEnd = (u8 *)entity + 0x22;
-            startScriptStep(script, scriptEnd, *cbTable);
+            invokeScriptStep(script, scriptEnd, *cbTable);
         }
         ((struct ScriptStep *)((u8 *)entity + entity->stepIndex * 2))->counter++;
         script += entity->stepIndex * 2;

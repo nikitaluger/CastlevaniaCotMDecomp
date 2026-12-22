@@ -1,9 +1,9 @@
-extern u8 *D_03000C84;
-extern u8 *D_030026A4;
+extern u8 *gSpriteCursorAPtr;
+extern u8 *gSpriteCursorBPtr;
 
 s32 sub_080056D0(s32 a0, s32 a1)
 {
-    s32 dx = a0 - *(s32 *)D_03000C84;
+    s32 dx = a0 - *(s32 *)gSpriteCursorAPtr;
     s32 dy;
     s32 x;
     s32 y;
@@ -13,7 +13,7 @@ s32 sub_080056D0(s32 a0, s32 a1)
 
     x = dx >> 16;
 
-    dy = a1 - *(s32 *)D_030026A4;
+    dy = a1 - *(s32 *)gSpriteCursorBPtr;
 
     if (dy < 0)
         dy += 0xFFFF;

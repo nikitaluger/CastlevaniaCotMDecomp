@@ -3,9 +3,9 @@ s32 randomSignedOffset(s32);
 void spawnType211Effect(s32, s32, s32, s32, s32, s32);
 s16 divInt32(s16, s32);
 s16 signedRemainder(s16, s32);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 extern u8 gScriptedEffectAnimFrames[];
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 /* Periodic entity update: occasionally spawns an effect/projectile, counts down
  * a timer, and on expiry resets it and advances to the next script step. */
@@ -34,8 +34,8 @@ extern void *gScriptCmdCallbackTable;
     *(s16 *)(state + 0x14) = 3;
     *((u8 *)self + ((*(s16 *)(self + 0x22)) * 2) + 0x19) = 0;
     {
-      void **pBB0 = &gScriptCmdCallbackTable;
-      startScriptStep(self + 0x18, self + 0x22, *pBB0);
+      void **pBB0 = &gScriptCallbackTable;
+      invokeScriptStep(self + 0x18, self + 0x22, *pBB0);
     }
   }
 }

@@ -23,7 +23,7 @@ void sub_080BEAB0(void) {
 
 /* Fill the 0x1000-word buffer whose address is held at 0x02021F44 with the
  * repeated halfword 0x017C, then upload the palette sheet at 0x0841FBA4. */
-extern void sub_08097DF8(s32);
+extern void uploadSheetPalette(s32);
 struct FillBufPtr { u8 pad[0x12B4]; u32 dst; };
 extern struct FillBufPtr D_02021E90_2;
 void sub_080BEA50(void) {
@@ -34,7 +34,7 @@ void sub_080BEA50(void) {
     dma3[1] = *(u32 *)(0x02021E90 + 0x12B4);
     dma3[2] = 0x81001000;
     (void)dma3[2];
-    sub_08097DF8(0x0841FBA4);
+    uploadSheetPalette(0x0841FBA4);
 }
 
 /* Dispatch the command selected by the byte at 0x02021F11 from the jump table

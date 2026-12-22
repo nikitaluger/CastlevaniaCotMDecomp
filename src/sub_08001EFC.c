@@ -1,7 +1,7 @@
 extern u16 D_03000830[];
 extern u32 D_08671BB0[];
 
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 
 void sub_08001EFC(u8 *a0)
 {
@@ -16,7 +16,7 @@ void sub_08001EFC(u8 *a0)
         (a0 + (*(s16 *)(a0 + 0x22)) * 2)[0x19] = 0;
         handlerTable = (void **)D_08671BB0;
         ctx = a0 + 0x18;
-        startScriptStep(ctx, a0 + 0x22, *handlerTable);
+        invokeScriptStep(ctx, a0 + 0x22, *handlerTable);
         (a0 + (*(s16 *)(a0 + 0x22)) * 2)[0x19] = (a0 + (*(s16 *)(a0 + 0x22)) * 2)[0x19] + 1;
         off = *(u8 *)(ctx + ((*(s16 *)(a0 + 0x22)) << 1));
         ((void (*)(u8 *))(((u32 *)*(u32 *)(a0 + 0x14))[off]))(a0);

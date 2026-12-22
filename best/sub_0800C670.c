@@ -1,10 +1,10 @@
 extern void drawHudValue(u8 arg0, u16 arg1);
-extern void startScriptStep(void *arg0, void *arg1, s32 arg2);
+extern void invokeScriptStep(void *arg0, void *arg1, s32 arg2);
 extern void sub_080C31E0(void *arg0, void *arg1);
 extern u8 gCameraState[];
 extern u8 gGameStatus[];
 extern u8 gMainWorkspace[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 inline static u8 and0F(u8 b)
 {
   u32 m = 0x0F;
@@ -28,9 +28,11 @@ void sub_0800C670(u8 *arg0)
     u16 r;
     u8 *p94;
     u8 *q;
+    u16 temp;
+    temp = *pw;
     m1 = 0xC0;
     new_var2 = pw;
-    v = *pw;
+    v = temp;
     m1 &= v;
     if (m1 != 0)
     {
@@ -199,7 +201,7 @@ void sub_0800C670(u8 *arg0)
       *((arg0 + (idx * 2)) + 0x19) = zero;
       fp = (s32 *) 0x08671BB0;
       p18 = arg0 + 0x18;
-      startScriptStep(p18, arg0 + 0x22, *fp);
+      invokeScriptStep(p18, arg0 + 0x22, *fp);
       idx = *((s16 *) (arg0 + 0x22));
       *((arg0 + (idx * 2)) + 0x19) = (*((arg0 + (idx * 2)) + 0x19)) + 1;
       idx = *((s16 *) (arg0 + 0x22));

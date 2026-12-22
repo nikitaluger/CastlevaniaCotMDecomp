@@ -33,7 +33,7 @@ struct FrameDef { u8 _0[0x20]; u16 gfxA; u16 gfxB; u8 _24[4]; };
 struct ClearByte { u32 value; u8 byte; };
 extern struct FrameDef gEffectGfxTable[];
 extern u16 gKind66LayerParams[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 extern void *allocSpriteObject(void);
 extern void allocWorkSlot(void *, s32, s32, s32);
 extern void installUpdateHandler(void *, void *, void *);
@@ -42,7 +42,7 @@ extern void initSharedSpriteGraphics(void *, void *);
 extern void setAnimationFrame(void *, void *, s32, s32);
 extern void *allocEffectPart(void);
 extern void _call_via_r1(void *, u32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void updateActorEffectSubObject(void);
 void spawnKind66DirectionalEffect(u8 *entity)
 {
@@ -118,9 +118,9 @@ void spawnKind66DirectionalEffect(u8 *entity)
     flags |= 0x1000;
     *((u16 *) (entity + 2)) = flags;
     *((u8 *) ((entity + (((u32) (*((s16 *) (entity + 0x22)))) * 2)) + 0x19)) = clearByte.byte;
-    callbackTable = &gScriptCmdCallbackTable;
+    callbackTable = &gScriptCallbackTable;
     scriptPtr = entity + 0x18;
-    startScriptStep(scriptPtr, entity + 0x22, *callbackTable);
+    invokeScriptStep(scriptPtr, entity + 0x22, *callbackTable);
     *((u8 *) ((entity + (((u32) (*((s16 *) (entity + 0x22)))) * 2)) + 0x19)) = (*((u8 *) ((entity + (((u32) (*((s16 *) (entity + 0x22)))) * 2)) + 0x19))) + 1;
     stepPtr = scriptPtr + (((u32) (*((s16 *) (entity + 0x22)))) * 2);
     _call_via_r1(entity, *((u32 *) ((*((u32 *) (entity + 0x14))) + ((*((u8 *) stepPtr)) * 4))));

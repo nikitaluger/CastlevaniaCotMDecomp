@@ -1,5 +1,5 @@
 s32 isGameStatusFlagSet(u16);
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Scripted-actor step: when the flag test on the actor's movement state reports
  * set, apply the large negative X velocity (-0x8000), mark the state active,
@@ -17,7 +17,7 @@ void sub_08090928(void *self) {
         {
             s32 *advanceCb;
             advanceCb = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *advanceCb);
+            invokeScriptStep(self + 0x18, self + 0x22, *advanceCb);
         }
     }
 }

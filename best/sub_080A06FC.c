@@ -10,12 +10,12 @@ extern void installUpdateHandler(u32, u32, u32);
 extern void initSpawnedObject(u32, u32, u32, u32, u32);
 extern void sub_080A2D08(u32, u32, u32, u32);
 extern void setObjectAnimation(u32, u32, u32, u32);
-extern void sub_08097EF4(u32, u32, u32, u32);
+extern void uploadObjPaletteBlock(u32, u32, u32, u32);
 extern struct Res_080A06FC *allocEffectPart(void);
 extern u32 spawnBudgetedEffect(u32, u32);
 extern void sub_080C31E0(u32, u32);
 extern void registerScriptObject(u32, u32);
-extern void startScriptStep(u32, u32, u32);
+extern void invokeScriptStep(u32, u32, u32);
 extern void sub_080A0B20(void *);
 extern u8 D_083D5998[];
 extern u8 D_083D59B8[];
@@ -23,7 +23,7 @@ extern u16 D_08101A50[];
 extern struct T1_080A06FC gSpriteKindTable[];
 extern struct T2_080A06FC gEffectGfxTable[];
 extern struct Big_02025FF0 gMainWorkspace;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 void sub_080A06FC(struct A_080A06FC *a) {
     u8 *r4;
     struct Res_080A06FC *res;
@@ -46,8 +46,8 @@ void sub_080A06FC(struct A_080A06FC *a) {
     initSpawnedObject((u32)a, (u32)res, (u32)b, (u32)ptr, 0x54);
     sub_080A2D08((u32)res, (u32)r4, 0x40, 6); } while (0);
     setObjectAnimation((u32)res, (u32)r4, 0, 1);
-    sub_08097EF4(0, (u32)D_083D5998, 0, 1);
-    sub_08097EF4(0, (u32)D_083D59B8, 1, 1);
+    uploadObjPaletteBlock(0, (u32)D_083D5998, 0, 1);
+    uploadObjPaletteBlock(0, (u32)D_083D59B8, 1, 1);
     ptr = (u8 *)D_08101A50;
     b->f28 = allocEffectPart();
     if (b->f28 == NULL) goto fail;
@@ -85,7 +85,7 @@ fail:
         a->f02 |= 0x1000;
         idx2 = a->f22;
         *(abase + idx2 * 2 + 0x19) = 0;
-        { const u32 *D_08671BB0_ptr = &gScriptCmdCallbackTable; startScriptStep((u32)(abase + 0x18), (u32)(abase + 0x22), *D_08671BB0_ptr); }
+        { const u32 *D_08671BB0_ptr = &gScriptCallbackTable; invokeScriptStep((u32)(abase + 0x18), (u32)(abase + 0x22), *D_08671BB0_ptr); }
         idx2 = a->f22;
         *(abase + idx2 * 2 + 0x19) = *(abase + idx2 * 2 + 0x19) + 1;
         idx2 = a->f22;

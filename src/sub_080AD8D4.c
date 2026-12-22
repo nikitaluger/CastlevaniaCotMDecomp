@@ -1,7 +1,7 @@
 extern void sub_0800168C(void *, s32, s32, s32);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, void *);
+extern void *gScriptCallbackTable;
 
 void sub_080AD8D4(void *arg0)
 {
@@ -30,9 +30,9 @@ void sub_080AD8D4(void *arg0)
     stepIndex = *(s16 *)((u8 *)arg0 + 0x22);
     ((u8 *)arg0)[stepIndex * 2 + 0x19] = zero;
 
-    scriptHandlers = &gScriptCmdCallbackTable;
+    scriptHandlers = &gScriptCallbackTable;
     stepBase = (u8 *)arg0 + 0x18;
-    startScriptStep(stepBase, (u8 *)arg0 + 0x22, *scriptHandlers);
+    invokeScriptStep(stepBase, (u8 *)arg0 + 0x22, *scriptHandlers);
 
     stepIndex = *(s16 *)((u8 *)arg0 + 0x22);
     ((u8 *)arg0)[stepIndex * 2 + 0x19]++;

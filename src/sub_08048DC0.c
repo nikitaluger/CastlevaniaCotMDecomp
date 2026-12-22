@@ -4,10 +4,10 @@ extern void installUpdateHandler(void *, void *, void *);
 extern void updateScriptedEffectObject(void);
 extern u32 findKindIndex(s16);
 extern void initSpriteGraphics(void *, void *, void *);
-extern void sub_080492B8(void *, void *, s32);
+extern void updateFacingAnimation(void *, void *, s32);
 extern void *allocEffectPart(void);
 extern void sub_080C31E0(void *, u32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 
 extern u8 gEffectGfxTable[];
 extern u8 gSpriteAnimDataTable[];
@@ -15,7 +15,7 @@ extern u32 D_080CF8F8[];
 extern u16 D_080CF8F0[];
 extern u8 gMainWorkspace[];
 extern u8 gCameraState[];
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 struct Entity {
     u8 _0[2];
@@ -103,7 +103,7 @@ void sub_08048DC0(struct Entity *entity)
   graphics |= *((u16 *)(state + 0x18C2));
   sprite->graphics = (u16)graphics;
   initSpriteGraphics(sprite, anim, (void *)(gSpriteAnimDataTable + (12 * ((s32)part->animId))));
-  sub_080492B8(sprite, part, (s32)anim);
+  updateFacingAnimation(sprite, part, (s32)anim);
   config = (u8 *)D_080CF8F0;
   part->subEffect = (u32)allocEffectPart();
   if (part->subEffect == 0) goto fail;
@@ -150,10 +150,10 @@ cont:
   step = *((s16 *)(((u8 *)entity) + 0x22));
   *((((u8 *)entity) + (((s32)step) * 2)) + 0x19) = zero;
   {
-    u32 *gptr = &gScriptCmdCallbackTable;
+    u32 *gptr = &gScriptCallbackTable;
     u8 *p18 = ((u8 *)entity) + 0x18;
     u8 *p22 = ((u8 *)entity) + 0x22;
-    startScriptStep(p18, p22, *gptr);
+    invokeScriptStep(p18, p22, *gptr);
     { s16 i2 = *((s16 *)p22); u8 *p19 = (u8 *)((((s32)i2) * 2) + (u32)entity); p19[0x19] = (u8)(p19[0x19] + 1); }
     { s16 i3 = *((s16 *)p22); u8 *q = p18 + (((s32)i3) * 2); sub_080C31E0(entity, *((u32 *)((((u32)(*q)) * 4) + entity->dispatch))); }
   }

@@ -5,7 +5,7 @@ struct FloatParts {
     s32 exponent;
     u32 mantissa;
 };
-extern void sub_080C25B8(s32 *src, struct FloatParts *dst);
+extern void unpackFloatBits(s32 *src, struct FloatParts *dst);
 extern s32 packFloatBits(struct FloatParts *parts);
 
 /* Negates a float bit pattern: unpack it into parts, flip the sign field and
@@ -17,7 +17,7 @@ s32 sub_080C2DE4(s32 bits)
     s32 newSign;
 
     input = bits;
-    sub_080C25B8(&input, &parts);
+    unpackFloatBits(&input, &parts);
     newSign = 0;
     if (parts.sign == 0)
         newSign = 1;

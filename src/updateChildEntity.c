@@ -5,9 +5,9 @@ void spawnKind2CEntity(void *, s32, s32, s32);
 void setDirectionVector(void *, u32);
 void turnHeadingToward(void *, s32, s32, void *);
 void stepDelayTimer(void *, void *);
-void startScriptStep(void *, void *, void *);
+void invokeScriptStep(void *, void *, void *);
 void sub_080C31E0(void *, void *);
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 
 struct GameState {
     u8 _0[0x10];
@@ -47,9 +47,9 @@ extern struct GameState gMainWorkspace;
     tmp = 2;
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = check;
     {
-      void **animFn = &gScriptCmdCallbackTable;
+      void **animFn = &gScriptCallbackTable;
       u8 *slots = self + 0x18;
-      startScriptStep(slots, self + 0x22, *animFn);
+      invokeScriptStep(slots, self + 0x22, *animFn);
       {
         u8 *timer = (u8 *) ((*((s16 *) (self + 0x22))) * tmp);
         u8 *statePtr = slots;
@@ -71,9 +71,9 @@ extern struct GameState gMainWorkspace;
   {
     *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = remaining;
     {
-      void **animFn = &gScriptCmdCallbackTable;
+      void **animFn = &gScriptCallbackTable;
       u8 *slots = self + 0x18;
-      startScriptStep(slots, self + 0x22, *animFn);
+      invokeScriptStep(slots, self + 0x22, *animFn);
       {
         u8 *timer = (u8 *) ((*((s16 *) (self + 0x22))) * 2);
         u8 *statePtr = slots;

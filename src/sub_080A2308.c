@@ -1,5 +1,5 @@
 void stepAnimationTrack(void *, void *);
-void sub_0808D7BC(s32, s32, u32, u8);
+void createScriptedObjectFromDef(s32, s32, u32, u8);
 void sub_080C31E0(void *, void *);
 
 /* Step the entity's animation; when the track's spawn flag is set, clamp an
@@ -43,7 +43,7 @@ void sub_080A2308(void *entity)
       }
     }
     offset = (*((s32 *) (animTrack + 0x18)) = (s32) ((*((s32 *) (animTrack + 0x18))) + delta));
-    sub_0808D7BC(*((s32 *) (work + 8)), (*((s32 *) (work + 0xC))) + 0x200000, (u32) delta, 2U);
+    createScriptedObjectFromDef(*((s32 *) (work + 8)), (*((s32 *) (work + 0xC))) + 0x200000, (u32) delta, 2U);
     sub_080C31E0(entity, *((void **) (((u8 *) entity) + 0x24)));
   }
 }

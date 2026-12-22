@@ -1,7 +1,7 @@
 extern void advanceMotion(void *, s32);
 extern void setPolarOffset(void *, s32, s32);
-extern void sub_080B1960(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void applyDirectionNudge(void *, void *);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Move a scripted actor in a curving arc: ramp its speed toward a target,
  * turn it a little each frame, integrate the motion, then dispatch a
@@ -17,7 +17,7 @@ extern void startScriptStep(void *, void *, s32);
     param = *(u8 **)(self + 0x4C);
 
     if (*(s32 *)(body + 0x14) < 0) {
-        sub_080B1960(body, param);
+        applyDirectionNudge(body, param);
     }
 
     if (*(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) <= 0x5F) {
@@ -42,7 +42,7 @@ extern void startScriptStep(void *, void *, s32);
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
         {
             s32 *nv = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *nv);
+            invokeScriptStep(self + 0x18, self + 0x22, *nv);
         }
     }
 }

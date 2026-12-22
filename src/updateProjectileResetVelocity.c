@@ -14,7 +14,7 @@ extern s32 applyAreaSpecialBehavior(void *, void *, void *);
 extern void stepDelayTimer(void *, void *);
 extern void sub_0806D588(void *, void *);
 extern void sub_080C31E0(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 
 /* Updates a projectile that periodically resets its velocity: handles special
  * movement, ticks its timer and restarts the direction when it expires, projects
@@ -48,7 +48,7 @@ extern void startScriptStep(void *, void *, s32);
       byteZero = zero;
       *((u8 *) ((((u8 *) arg0) + ((*((s16 *) (((u8 *) arg0) + 0x22))) * 2)) + 0x19)) = byteZero;
       eventTable = (s32 *) 0x08671BB0;
-      startScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *eventTable);
+      invokeScriptStep(((u8 *) arg0) + 0x18, ((u8 *) arg0) + 0x22, *eventTable);
     }
   }
   stepDelayTimer(actor + 0x20, world);

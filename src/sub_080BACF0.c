@@ -1,4 +1,4 @@
-void sub_080BB940(void *, void *); /* drive the partner actor's vertical bob */
+void advanceObjectFrame(void *, void *); /* drive the partner actor's vertical bob */
 s32 sub_08098754(void *);          /* partner reached its finished state */
 void sub_080C31E8(void *, void *, s32, s32);
 
@@ -9,7 +9,7 @@ void sub_080BACF0(void *arg0) {
     u8 *self = (u8 *)arg0;
     void *work = *(void **)(self + 0x3C);
     void *partner = *(void **)(self + 0x4C);
-    sub_080BB940(work, partner);
+    advanceObjectFrame(work, partner);
     if (sub_08098754(partner) != 0) {
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x17) = 0;
         {

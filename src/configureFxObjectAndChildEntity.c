@@ -1,9 +1,9 @@
 extern void startEffectTimer(s32, s32, s32);
 extern void stepDelayTimer(s32, s32);
 extern void sub_0806D588(void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
-extern s32 gScriptCmdCallbackTable[];
+extern s32 gScriptCallbackTable[];
 
 /* Configures an FX object and its child entity for a scripted effect (sprite pointer,
  * effect spawn, movement seeds, position update), then advances the actor's script
@@ -22,8 +22,8 @@ extern s32 gScriptCmdCallbackTable[];
     sub_0806D588(fx);
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = 0;
     {
-        s32 *msgPtr = gScriptCmdCallbackTable;
-        startScriptStep(self + 0x18, self + 0x22, *msgPtr);
+        s32 *msgPtr = gScriptCallbackTable;
+        invokeScriptStep(self + 0x18, self + 0x22, *msgPtr);
     }
     *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) += 1;
     {

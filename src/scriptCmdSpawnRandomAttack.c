@@ -14,7 +14,7 @@ extern s32 rollProbability(s32);
 extern void sub_08059AA8(void);
 extern void setAttackHitboxFromAction(u8 *, u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 startScriptStep(u8 *, u8 *, s32);
+extern s32 invokeScriptStep(u8 *, u8 *, s32);
 
 struct SpriteDef {
   u8 _0;
@@ -162,7 +162,7 @@ void scriptCmdSpawnRandomAttack(struct ScriptThread *thread)
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     lit = (s32 *)0x08671BB0;
     cmdPtr = (u8 *)thread + 0x18;
-    startScriptStep(cmdPtr, (u8 *)thread + 0x22, *lit);
+    invokeScriptStep(cmdPtr, (u8 *)thread + 0x22, *lit);
     {
         u32 idx2 = 2 * (u32)thread->stateIndex;
         u8 *stateBytePtr;

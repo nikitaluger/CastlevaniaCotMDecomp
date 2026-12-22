@@ -1,6 +1,6 @@
 extern void startEffectTimer(void *, s32, void *);
 extern void sub_0806D588(void *, void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E0(void *, s32);
 extern void dispatchActorCallback(void *);
 
@@ -24,7 +24,7 @@ extern void dispatchActorCallback(void *);
     {
         const u32 *scriptTable = (const u32 *)0x08671BB0;
         void *entry = p + 0x18;
-        startScriptStep(entry, p + 0x22, *scriptTable);
+        invokeScriptStep(entry, p + 0x22, *scriptTable);
         *(u8 *)(p + (s32)*(s16 *)(p + 0x22) * 2 + 0x19) += 1;
         entry = (u8 *)entry + (s32)*(s16 *)(p + 0x22) * 2;
         sub_080C31E0(entity, *(u32 *)(*(u32 *)(p + 0x14) + *(u8 *)entry * 4));

@@ -1,4 +1,4 @@
-void sub_08000BE8(u8 *block);
+void freeHeapBlock(u8 *block);
 void sub_080016C4(u8 *arg0, s32 arg1)
 {
     u8 *slot;
@@ -15,7 +15,7 @@ void sub_080016C4(u8 *arg0, s32 arg1)
         off = arg1 << 4;
         slot = (u8 *)slot + 0x3C;
         slot = (u8 *)slot + off;
-        sub_08000BE8(*(void **)slot);
+        freeHeapBlock(*(void **)slot);
         *(void **)slot = (void *)zero;
     }
 }

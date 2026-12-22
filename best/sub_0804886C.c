@@ -6,7 +6,7 @@ extern s32 sub_08005910(s32, s32);
 extern void sub_08049180(void *, void *, void *, void *);
 extern void sub_08049160(void *, void *, void *, s32);
 extern void sub_080146D0(void *);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 extern void sub_080C31E8(void *, void *, s32, s32);
 
 struct HomingGamePos { u8 _0[0x174C]; s32 targetX; s32 targetY; };
@@ -35,49 +35,54 @@ void sub_0804886C(struct HomingEntity *entity)
   struct HomingSteer *steer;
   s32 collisionData;
   s32 r4;
+  struct HomingMotion *new_var;
+  u8 *new_var2;
   s32 t;
-
   sprite = entity->sprite;
   motion = entity->motion;
-  collisionData = (s32)((u8 *)motion + 0x34);
-  steer = (struct HomingSteer *)((u8 *)motion + 0x48);
+  collisionData = (s32) (((u8 *) motion) + 0x34);
+  steer = (struct HomingSteer *) (((u8 *) motion) + 0x48);
   sub_080148D8(sprite, motion->x);
-  sub_08049180(sprite, (void *)collisionData, motion, steer);
-  if (((struct HomingState *)((u8 *)entity + entity->stateIndex * 2))->state == 0x1E)
+  sub_08049180(sprite, (void *) collisionData, motion, steer);
+  if (((struct HomingState *) (((u8 *) entity) + (entity->stateIndex * 2)))->state == 0x1E)
   {
     s32 zero = 0;
     steer->_0 = zero;
     if (sub_08014964(motion->y) < 0)
     {
-      ((struct HomingState *)((u8 *)entity + entity->stateIndex * 2))->state = zero;
+      ((struct HomingState *) (((u8 *) entity) + (entity->stateIndex * 2)))->state = zero;
       {
         s32 *callback = &D_08671BD0;
-        sub_080C31E8((u8 *)entity + 0x18, (u8 *)entity + 0x22, 0, *callback);
+        sub_080C31E8(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, 0, *callback);
       }
     }
     else
     {
+      new_var2 = D_080CF924;
       r4 = sub_080057F8() & 0xF;
-      t = (sub_080059DC(D_02025FF0.targetX - motion->x, D_02025FF0.targetY - motion->y) & 0xF00000) >> 0x14;
-      if (r4 < D_080CF924[t])
+      t = sub_080059DC(D_02025FF0.targetX - motion->x, D_02025FF0.targetY - motion->y) & 0xF00000;
+      ;
+      new_var = motion;
+      if (r4 < new_var2[t >> 0x14])
       {
-        sub_08049160(sprite, (void *)collisionData, steer, 5);
-        ((struct HomingState *)((u8 *)entity + entity->stateIndex * 2))->state = zero;
+        sub_08049160(sprite, (void *) collisionData, steer, 5);
+        ((struct HomingState *) (((u8 *) entity) + (entity->stateIndex * 2)))->state = zero;
         {
-          s32 *callback = &D_08671BB0;
-          startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *callback);
+          s32 *callback_2 = &D_08671BB0;
+          invokeScriptStep(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, *callback_2);
         }
       }
       else
       {
-        t = sub_08005910(D_02025FF0.targetY - motion->y, D_02025FF0.targetX - motion->x);
-        t = (t + 0x8000); steer->angle = t & 0xFFFF;
+        t = sub_08005910(D_02025FF0.targetY - new_var->y, D_02025FF0.targetX - new_var->x);
+        t = t + 0x8000;
+        steer->angle = t & 0xFFFF;
         steer->speed = 0x18000;
-        sub_080146D0(motion);
-        ((struct HomingState *)((u8 *)entity + entity->stateIndex * 2))->state = zero;
+        sub_080146D0(new_var);
+        ((struct HomingState *) (((u8 *) entity) + (entity->stateIndex * 2)))->state = zero;
         {
-          s32 *callback = &D_08671BD0;
-          sub_080C31E8((u8 *)entity + 0x18, (u8 *)entity + 0x22, 6, *callback);
+          s32 *callback_3 = &D_08671BD0;
+          sub_080C31E8(((u8 *) entity) + 0x18, ((u8 *) entity) + 0x22, 6, *callback_3);
         }
       }
     }

@@ -11,7 +11,7 @@ extern void loadCompressedGraphicsAndSetupSpriteData(void);
 extern void registerScriptObject(u8 *, s32);
 extern void sub_080A3D34(void);
 extern void sub_080C31E0(u8 *, s32);
-extern void startScriptStep(u8 *, u8 *, s32);
+extern void invokeScriptStep(u8 *, u8 *, s32);
 struct E
 {
   u8 _0;
@@ -196,7 +196,7 @@ return;
   {
     s32 *st = (s32 *) 0x08671BB0;
     p18 = ((u8 *) a) + 0x18;
-    startScriptStep(p18, ((u8 *) a) + 0x22, *st);
+    invokeScriptStep(p18, ((u8 *) a) + 0x22, *st);
   }
   *((u8 *) ((((u8 *) a) + ((char) (2 * a->f22))) + 0x19)) += 1;
   do

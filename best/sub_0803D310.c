@@ -11,7 +11,7 @@ extern u32 scaleByRandom(u32);
 extern void updateFacingFlipTimer(void *, void *, u16 *, u16, s32);
 extern s32 getSpriteFacingSign(u8 *);
 extern s32 _call_via_r1(u8 *, s32);
-extern s32 startScriptStep(u8 *, u8 *, s32);
+extern s32 invokeScriptStep(u8 *, u8 *, s32);
 extern u8 gSpriteAnimDataTable[];
 
 struct RefSpawnLayer {
@@ -146,7 +146,7 @@ void sub_0803D310(struct RefSpawnThread *thread)
     thread->flags |= 0x1000;
     *(u8 *)((u8 *)thread + 2 * thread->stateIndex + 0x19) = 0;
     callbackSlot = (s32 *)MAIN_OBJ_TIMER_CALLBACK_TABLE;
-    startScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
+    invokeScriptStep((u8 *)thread + 0x18, (u8 *)thread + 0x22, *callbackSlot);
     {
         u32 timerAddr;
         u8 *timerByte;

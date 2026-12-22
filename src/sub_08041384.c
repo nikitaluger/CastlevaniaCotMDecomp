@@ -1,4 +1,4 @@
-extern s32 sub_08014620(s32, s32, u16);
+extern s32 spawnEffectForLayer(s32, s32, u16);
 extern void sub_080C31E0(void *, s32);
 
 /* Actor position block (16.16 fixed point). */
@@ -20,6 +20,6 @@ struct Actor {
 void sub_08041384(struct Actor *actor) {
     struct Pos *pos = actor->pos;
 
-    sub_08014620(pos->x, pos->y + 0xFFF40000, 8);
+    spawnEffectForLayer(pos->x, pos->y + 0xFFF40000, 8);
     sub_080C31E0(actor, actor->update);
 }

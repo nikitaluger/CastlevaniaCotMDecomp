@@ -1,4 +1,4 @@
-void startScriptStep(void *, void *, s32);
+void invokeScriptStep(void *, void *, s32);
 
 struct Timer { u8 _pad[0xC]; u16 count; };
 
@@ -19,6 +19,6 @@ void sub_0802FFB4(void *arg0) {
         zero = 0;
         *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
         script = (void **)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, (s32)*script);
+        invokeScriptStep(self + 0x18, self + 0x22, (s32)*script);
     }
 }

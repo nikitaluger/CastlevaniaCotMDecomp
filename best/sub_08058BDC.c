@@ -3,11 +3,13 @@ extern void _call_via_r1(void *a, void *fn);
 extern void stepAnimationTrack(void *owner, void *anim);
 extern void advanceMotion(void *work, s32 a);
 
-void sub_08058BDC(u8 *obj)
+void sub_08058BDC(u8 *obj_in)
 {
-    u8 *owner = *(u8 **)(obj + 0x38);
-    u8 *work = *(u8 **)(obj + 0x3C);
+  u8 * obj;
+    u8 *owner = *(u8 **)(obj_in + 0x38);
+    u8 *work = *(u8 **)(obj_in + 0x3C);
     u8 *anim = work + 0x34;
+  obj = obj_in;
 
     *(u8 *)(*(s32 *)(work + 0x28) + 1) = 1;
 
@@ -17,7 +19,7 @@ void sub_08058BDC(u8 *obj)
     }
 
     *(s32 *)(obj + 0x14) = 0x086630E8;
-    *(u16 *)(obj + 0x22) = *(u16 *)(obj + 0x22) + 1;
+    do { *(u16 *)(obj + 0x22) = *(u16 *)(obj + 0x22) + 1; } while (0);
     *(u8 *)(obj + 0x19 + *(s16 *)(obj + 0x22) * 2) =
         *(u8 *)(obj + 0x19 + *(s16 *)(obj + 0x22) * 2) + 1;
     _call_via_r1(obj, *(void **)(*(s32 *)(obj + 0x14) + *(u8 *)(obj + 0x18 + *(s16 *)(obj + 0x22) * 2) * 4));
@@ -26,7 +28,7 @@ void sub_08058BDC(u8 *obj)
     if (*(u16 *)(obj + 2) & 0x8000)
         return;
 
-    stepAnimationTrack(owner, anim);
+    do { do { stepAnimationTrack(owner, anim); } while (0); } while (0);
     advanceMotion(work, 0x16C1);
 
     if (*(u16 *)(obj + 0x84) & 1) {

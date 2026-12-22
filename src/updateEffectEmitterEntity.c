@@ -5,8 +5,8 @@ extern s32 randomSignedOffset(s32);
 extern void callOnMatchingObjects(s32, s32, s32, s32, void *);
 extern void spawnEffectParticle(s32, s32, s32, s32);
 extern void sub_080C0384(void);
-extern void startScriptStep(void *, void *, s32);
-extern u32 gScriptCmdCallbackTable;
+extern void invokeScriptStep(void *, void *, s32);
+extern u32 gScriptCallbackTable;
 
 struct Entity {
     u8 _0[0x18];
@@ -62,8 +62,8 @@ struct ScriptStep {
         callOnMatchingObjects(0, 0xC3 << 1, 3, 0, &sub_080C0384);
         ((struct ScriptStep *)((u8 *)entity + entity->f22 * 2))->f19 = 0;
         {
-            u32 *p = &gScriptCmdCallbackTable;
-            startScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *p);
+            u32 *p = &gScriptCallbackTable;
+            invokeScriptStep((u8 *)entity + 0x18, (u8 *)entity + 0x22, *p);
         }
     }
 }

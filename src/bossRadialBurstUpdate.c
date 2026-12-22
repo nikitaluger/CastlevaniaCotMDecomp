@@ -3,7 +3,7 @@ extern u32 scaleByRandom(u32);
 extern u32 nextRandomWord(void);
 extern void spawnEffectWithFlags(s32, s32, u16);
 extern u32 gTrigFuncTable;
-extern u32 gScriptCmdCallbackTable;
+extern u32 gScriptCallbackTable;
 
 typedef s32 (*trig_fn)(s32);
 typedef void (*callback_t)(void *, void *);
@@ -61,7 +61,7 @@ void bossRadialBurstUpdate(void *arg0) {
         } while (i <= 7);
         *(s32 *)(motion + 0x60) = 1;
         STATE = 0;
-        msgPtr = &gScriptCmdCallbackTable;
+        msgPtr = &gScriptCallbackTable;
         ((callback_t)(*msgPtr))(cbArg1, cbArg2);
     }
 }

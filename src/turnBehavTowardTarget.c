@@ -2,15 +2,15 @@ struct S_02025FF0b { u8 _0[0x1728]; u32 a; u32 b; };
 extern struct S_02025FF0b gMainWorkspace;
 extern u8 D_080CF11E[];
 extern s16 D_080CF12E[];
-extern s32 gScriptCmdCallbackTable;
+extern s32 gScriptCallbackTable;
 s32 getAngleFromDelta(s32, s32);
 s32 setObjectAnimationFrame(s32, s32, s32, s32);
 s32 stepAnimationTrack(s32, s32);
 s32 executeMoveCommand(void *, s32, s32);
 s32 setSpriteFlipForDirection(s32, s32);
-s32 sub_0803B0D8(void *, void *, s32);
-s32 sub_0803B0F8(void *, s32, void *, s32);
-s32 startScriptStep(void *, void *, s32);
+s32 setSpeedTowardPlayer(void *, void *, s32);
+s32 checkRoomEntryTransition(void *, s32, void *, s32);
+s32 invokeScriptStep(void *, void *, s32);
 
 /* Behaviour callback: set up the owner's facing from its contact/position state, run
  * the target's movement, and when the owner is in state 3 turn toward the target using
@@ -22,8 +22,8 @@ s32 startScriptStep(void *, void *, s32);
     s32 ownerInfo = (s32)((u8 *)owner + 0x34);
     u8 *ownerData = (u8 *)owner + 0x48;
     s32 dir;
-    sub_0803B0D8(owner, ownerData, 0x4000);
-    sub_0803B0F8(owner, target, ownerData, (s32)0x080CF114);
+    setSpeedTowardPlayer(owner, ownerData, 0x4000);
+    checkRoomEntryTransition(owner, target, ownerData, (s32)0x080CF114);
     executeMoveCommand(owner, 0x16C1, 0);
     stepAnimationTrack(target, ownerInfo);
     setSpriteFlipForDirection(target, *(s32 *)((u8 *)owner + 0x10));
@@ -42,6 +42,6 @@ s32 startScriptStep(void *, void *, s32);
         scriptIdx = *(s16 *)(self + 0x22);
         *(u8 *)(self + scriptIdx * 2 + 0x19) = zero;
         callbackTable = (s32 *)0x08671BB0;
-        startScriptStep(self + 0x18, self + 0x22, *callbackTable);
+        invokeScriptStep(self + 0x18, self + 0x22, *callbackTable);
     }
 }

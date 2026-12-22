@@ -8,9 +8,9 @@ struct Registry {
     void *freeList;
 };
 
-extern struct Registry D_020279D0;
+extern struct Registry gObjectRegistry;
 
 /* Current number of entries in the global registry. */
 s16 sub_08016814(void) {
-    return D_020279D0.count;
+    return gObjectRegistry.count;
 }

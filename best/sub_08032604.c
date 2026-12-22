@@ -6,7 +6,7 @@ extern void setObjectAnimationFrame(s32, void *, s32, s32);
 extern void sub_0803B7E4(void *, void *);
 extern void sub_0803B7E0(void *, void *);
 extern u8 gMainWorkspace[];
-extern void *gScriptCmdCallbackTable[];
+extern void *gScriptCallbackTable[];
 void sub_08032604(void *arg0)
 {
   u8 *self;
@@ -111,7 +111,7 @@ void sub_08032604(void *arg0)
 
   setObjectAnimationFrame((s32) sprite, animTrack, 0, 1);
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) = 0;
-  ((void (*)(void *, void *)) gScriptCmdCallbackTable[0])(self + 0x18, self + 0x22);
+  ((void (*)(void *, void *)) gScriptCallbackTable[0])(self + 0x18, self + 0x22);
   *((u8 *) ((self + ((*((s16 *) (self + 0x22))) * 2)) + 0x19)) += 1;
   stepIndex = *((s16 *) (self + 0x22));
   stepOffset = stepIndex * 2;

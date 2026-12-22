@@ -2,7 +2,7 @@ extern s32 isOutsideCameraBounds(s32, s32);
 extern s32 updateObjectDisplayState(void *, void *);
 extern s32 sub_080C31E0(s32, s32);
 extern void stepAnimationTrack(void *, void *);
-extern void sub_080507E0(void *, void *);
+extern void applyObjectKindAffineParams(void *, void *);
 extern u8 gCameraState[];
 extern u8 gMainWorkspace[];
 extern u8 D_0866E5CC[];
@@ -66,7 +66,7 @@ void updateObjectKindEffectSteps(u8 *arg0) {
     stepAnimationTrack(mainObj, p34);
 
 common:
-    sub_080507E0(mainObj, state);
+    applyObjectKindAffineParams(mainObj, state);
 
     coordTable = gCameraState;
     camTable = gMainWorkspace;

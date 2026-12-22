@@ -29,7 +29,7 @@ void sub_080B31C8(void) {
     copyBytes((u8 *)0x02021E90 + 0x12B4, (void *)0x0810294C, 0x40);
 }
 
-extern void sub_08097DF8(void *);
+extern void uploadSheetPalette(void *);
 
 void sub_080B31F4(void) {
     volatile u16 sp0;
@@ -39,5 +39,5 @@ void sub_080B31F4(void) {
     dma[1] = *(u32 *)((u8 *)0x02021E90 + 0x1334);
     dma[2] = 0x81001000;
     (void)dma[2];
-    sub_08097DF8((void *)0x083FF548);
+    uploadSheetPalette((void *)0x083FF548);
 }

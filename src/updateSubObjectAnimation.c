@@ -9,14 +9,14 @@ struct SceneState {
     u16 f18C2;
 };
 extern struct SceneState gMainWorkspace;
-extern void *gScriptCmdCallbackTable;
+extern void *gScriptCallbackTable;
 extern s32 stepDelayTimer(void *, void *);
 extern void startEffectTimer(void *, s32, s32);
 extern void cullOffscreenEntity(void *, void *);
 extern s32 checkGlobalStateChange(void *, void *, void *);
 extern void sub_0806D588(void *, void *);
 extern void sub_080C31E0(s32, s32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 
 /* Advance a sub-object's animation counters and step timer, dispatch a script
  * step when the timer expires, then sync its sprite and check scene state to
@@ -39,7 +39,7 @@ extern void startScriptStep(void *, void *, u32);
         if (countdown == 0) {
             *(s32 *)(state + 0x54) = 0x80;
             (entity + *(s16 *)(entity + 0x22) * 2)[0x19] = (u8)countdown;
-            { void **scriptCallbacks = &gScriptCmdCallbackTable; startScriptStep(entity + 0x18, entity + 0x22, (u32)*scriptCallbacks); }
+            { void **scriptCallbacks = &gScriptCallbackTable; invokeScriptStep(entity + 0x18, entity + 0x22, (u32)*scriptCallbacks); }
         }
         {
             struct SceneState *scene = &gMainWorkspace;

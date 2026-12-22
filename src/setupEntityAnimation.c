@@ -5,7 +5,7 @@ extern s32 allocWorkSlot(void *, s32, s32, s32);
 extern void *allocSpriteObject(void);
 extern s32 isGameStatusFlagSet(s32);
 extern void _call_via_r1(void *, s32);
-extern void startScriptStep(void *, void *, u32);
+extern void invokeScriptStep(void *, void *, u32);
 
 /* Loads graphics slot 3 and allocates an animation object for the entity,
  * initializes its fields from the global state word at gMainWorkspace+0x18C2, then
@@ -51,7 +51,7 @@ extern void startScriptStep(void *, void *, u32);
     {
         const u32 *callbackTable = (const u32 *)0x08671BB0;
         void *slot = entity + 0x18;
-        startScriptStep(slot, entity + 0x22, *callbackTable);
+        invokeScriptStep(slot, entity + 0x22, *callbackTable);
         *(u8 *)(entity + *(s16 *)(entity + 0x22) * 2 + 0x19) += 1;
         slot = (u8 *)slot + *(s16 *)(entity + 0x22) * 2;
         _call_via_r1(arg0, *(u32 *)(*(u32 *)(entity + 0x14) + *(u8 *)slot * 4));

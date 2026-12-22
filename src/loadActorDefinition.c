@@ -1,8 +1,8 @@
-/* Load an actor definition from D_080DF598[defIndex] into its work state:
+/* Load an actor definition from gActorDefinitions[defIndex] into its work state:
  * two fixed-point coordinates, four sprite parameters and five misc parameters
  * (the first of the latter masked by the shared result flags). */
 struct ActorDef { void *coords; void *spriteCfg; void *miscCfg; };
-extern struct ActorDef D_080DF598[];
+extern struct ActorDef gActorDefinitions[];
 
 struct ResultFlags { u8 _0[0x1510]; u8 mask; };
 extern struct ResultFlags gMainWorkspace;
@@ -21,8 +21,13 @@ struct WorkState {
     struct MiscCfgDst *volatile miscCfg;
 };
 
+/**
+ * Loads an actor definition record into the actor's work state: copies its two fixed-point
+ * coordinates, four sprite parameters and five misc parameters (the first masked by the shared result
+ * flags).
+ */
 void loadActorDefinition(struct WorkState *work, s32 defIndex) {
-    struct ActorDef *def = &D_080DF598[defIndex];
+    struct ActorDef *def = &gActorDefinitions[defIndex];
     u32 *coords = def->coords;
     struct SpriteCfgSrc *spriteSrc = def->spriteCfg;
     struct MiscCfgSrc *miscSrc = def->miscCfg;

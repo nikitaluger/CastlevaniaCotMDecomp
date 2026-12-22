@@ -1,5 +1,5 @@
 s32 moduloInt(s32, s32);
-void sub_080B0778(void);
+void spawnRandomOnScreenEffect(void);
 
 struct S3 { u32 a, b, c; };
 
@@ -11,6 +11,6 @@ void spawnTimedRandomEffect(u32 kind, u32 *state) {
     intervals = *(struct S3 *)0x0810224C;
     count = ++state[5];
     if (moduloInt(count, *(u32 *)((u8 *)&intervals + (indexShifted >> 22))) == 0) {
-        sub_080B0778();
+        spawnRandomOnScreenEffect();
     }
 }

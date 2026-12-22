@@ -3,7 +3,7 @@ extern void *allocSpriteObject(void);
 extern void sub_080B74C4(void);
 extern void sub_080B74F0(void);
 extern void _call_via_r1(void *, s32);
-extern void startScriptStep(void *, void *, s32);
+extern void invokeScriptStep(void *, void *, s32);
 static inline u8 zero8(void) { u8 v = 0; return v; }
 static inline u16 zero16(void) { u16 v = 0; return v; }
 
@@ -44,7 +44,7 @@ static inline u16 zero16(void) { u16 v = 0; return v; }
       {
         const u32 *lit = (const u32 *) 0x08671BB0;
         u8 *script = self + 0x18;
-        startScriptStep(script, self + 0x22, *lit);
+        invokeScriptStep(script, self + 0x22, *lit);
         *((u8 *) (self + ((*((s16 *) (self + 0x22))) * 2) + 0x19)) += 1;
         script = script + (2 * (*((s16 *) (self + 0x22))));
         _call_via_r1(self, *((u32 *) ((*((u32 *) (self + 0x14))) + ((*((u8 *) script)) * 4))));

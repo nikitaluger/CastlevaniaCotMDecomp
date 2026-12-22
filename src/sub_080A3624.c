@@ -1,7 +1,7 @@
 extern void updateAnimationTowardTarget(void *a, void *b, void *c, void *d);
 extern void forceAnimationFrame(void *a, void *b, s16 c, s32 d);
 extern void sub_08005E80(s32);
-extern void startScriptStep(void *a, void *b, s32 c);
+extern void invokeScriptStep(void *a, void *b, s32 c);
 extern s16 D_08101C60[];
 
 /* When a state reaches its final value, clear its value, launch the effect
@@ -29,7 +29,7 @@ void sub_080A3624(u8 *self) {
             *(u8 *)(self + *(s16 *)(self + 0x22) * 2 + 0x19) = zero;
             {
                 s32 *cbTable = (s32 *)0x08671BB0;
-                startScriptStep(self + 0x18, self + 0x22, *cbTable);
+                invokeScriptStep(self + 0x18, self + 0x22, *cbTable);
             }
         }
     }

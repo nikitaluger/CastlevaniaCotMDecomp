@@ -1,5 +1,5 @@
-void sub_0809C510(s32, s32, s32);
-void startScriptStep(void *, void *, s32);
+void updateVoicePanGains(s32, s32, s32);
+void invokeScriptStep(void *, void *, s32);
 
 /* Reconfigure this object's sound voice, then advance its phase counter by
  * -0x80; when the counter lands on the 0xD800 marker, reset the current
@@ -8,7 +8,7 @@ void sub_08099E2C(void *obj) {
     u8 *self = (u8 *)obj;
     u8 *sfx = *(u8 **)(self + 0x3C) + 0x48;
     u32 phase;
-    sub_0809C510(*(s32 *)(sfx + 0x08), *(s32 *)(sfx + 0x18), 2);
+    updateVoicePanGains(*(s32 *)(sfx + 0x08), *(s32 *)(sfx + 0x18), 2);
     phase = *(u16 *)(sfx + 0x24) - 0x80;
     *(u16 *)(sfx + 0x24) = phase;
     if ((phase << 16) == 0xD8000000) {
@@ -16,7 +16,7 @@ void sub_08099E2C(void *obj) {
         {
             s32 *tokenTable;
             tokenTable = (s32 *)0x08671BB0;
-            startScriptStep(self + 0x18, self + 0x22, *tokenTable);
+            invokeScriptStep(self + 0x18, self + 0x22, *tokenTable);
         }
     }
 }

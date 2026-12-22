@@ -12,17 +12,19 @@ s32 sub_0806B820(u8 *self, void *arg1, u8 *work, u8 *out)
     s32 st;
     s32 r;
 
-    gs = (u8 *)0x02025368;
     st = *(s32 *)(work + 0x5C);
+    gs = (u8 *)0x02025368;
 
-    ws = (u8 *)0x02025FF0;
     if (st > 0x0A)
         return 0;
+    ws = (u8 *)0x02025FF0;
     if (st != 0)
         goto done0;
 
     if (*(u32 *)(ws + 0x24) != 0) {
-        if ((*(u16 *)(ws + 0x2A) & 0x40) == 0)
+  u16 temp;
+        temp = *(u16 *)(ws + 0x2A);
+        if ((temp & 0x40) == 0)
             goto l93c;
     } else {
         if ((*(u16 *)((u8 *)0x02021E90 + 0x146E) & 0x40) == 0)

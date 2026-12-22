@@ -18,52 +18,71 @@ struct S {
 
 void sub_080C0BB0(struct S *self)
 {
-    u16 mask;
-    u16 f24;
-    u16 c;
-    u32 v;
-    u32 w;
-    s32 count;
-    struct Entry *p;
-
-    f24 = self->f24;
-    if (f24 == 0) {
-        return;
-    }
+  u16 mask;
+  u16 f24;
+  u16 c;
+  u32 v;
+  u32 w;
+  s32 count;
+  struct Entry *p;
+  f24 = self->f24;
+  if (f24 == 0)
+  {
+    return;
+  }
+  if (self)
+  {
     mask = 0xFFFF;
     c = --self->f26;
-    if ((c << 16) != 0) {
-        return;
+  }
+  else
+  {
+    mask = 0xFFFF;
+    c = --self->f26;
+  }
+  if ((c << 16) != 0)
+  {
+    return;
+  }
+  v = self->f28 - 0x10;
+  self->f28 = (u16) v;
+  w = v & mask;
+  if ((((s32) w) << 16) <= 0)
+  {
+    struct Entry *temp;
+    temp = self->ptr;
+    count = self->count;
+    p = temp;
+    if (count > 0)
+    {
+      do
+      {
+        sub_080C0020(self, (u8 *) p);
+        p->flags = 0;
+        count--;
+        p += 1;
+      }
+      while (count > 0);
     }
-    v = self->f28 - 0x10;
-    self->f28 = (u16)v;
-    w = v & mask;
-    if (((s32)w << 16) <= 0) {
-        struct Entry *temp;
-        temp = self->ptr;
-        count = self->count;
-        p = temp;
-        if (count > 0) {
-            do {
-                sub_080C0020(self, (u8 *)p);
-                p->flags = 0;
-                count--;
-                p += 1;
-            } while (count > 0);
+  }
+  else
+  {
+    self->f26 = f24;
+    count = self->count;
+    p = self->ptr;
+    if (count > 0)
+    {
+      do
+      {
+        if (p->flags & 0x80)
+        {
+          p->b13 = self->f28 >> 2;
+          p->flags = p->flags | 3;
         }
-    } else {
-        self->f26 = f24;
-        count = self->count;
-        p = self->ptr;
-        if (count > 0) {
-            do {
-                if (p->flags & 0x80) {
-                    p->b13 = self->f28 >> 2;
-                    p->flags = p->flags | 3;
-                }
-                count--;
-                p += 1;
-            } while (count > 0);
-        }
+        count--;
+        p += 1;
+      }
+      while (count > 0);
     }
+  }
 }

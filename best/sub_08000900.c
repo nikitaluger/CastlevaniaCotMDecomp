@@ -1,11 +1,15 @@
-void sub_08000900(u8 *src, u8 *dst, u32 count)
+void sub_08000900(u8 *src, u8 *dst_in, u32 count)
 {
+  u8 * dst;
     u8 *s = src;
-    u32 n = count;
+    u32 n;
     u8 *p;
     u8 *q;
     u8 *dd;
     u32 r;
+  dst = dst_in;
+    n = count;
+  dst_in = 0;
 
     if (n <= 3) {
         p = s;
